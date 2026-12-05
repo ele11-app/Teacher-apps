@@ -1,0 +1,56 @@
+gpu: emulation 
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.teacherapps.ilaw/app.teacherapps.shell.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.teacherapps.ilaw/app.teacherapps.shell.MainActivity
+TotalTime: 9560
+WaitTime: 9570
+Complete
+t=5 pid=2693 state=device
+t=10 pid=2693 state=device
+t=20 pid=2693 state=device
+t=30 pid=2693 state=device
+t=45 pid=2693 state=device
+t=60 pid=2693 state=device
+screenshot ok
+12-05 15:44:56.784  1949  2754 I A       : Loaded shared library: nativecrashreporter
+12-05 15:44:57.889   534   564 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-05 15:44:57.889   534   564 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-05 15:44:57.889   534   564 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-05 15:44:57.956   534   566 I ActivityManager: Start proc 2846:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-05 15:44:58.320   534   566 I ActivityManager: Start proc 2882:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.teacherapps.ilaw/org.chromium.content.app.SandboxedProcessService0:0}
+12-05 15:44:58.444  1696  2479 I AiAiAdaptiveAudio: AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+12-05 15:44:58.497   534   566 I ActivityManager: Start proc 2918:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-05 15:44:59.279  2882  2882 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-05 15:44:59.616  2449  2879 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-05 15:45:00.435  2693  3061 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-05 15:45:03.979   203   203 I tombstoned: registered intercept for pid 1472 and type kDebuggerdJavaBacktrace
+12-05 15:45:04.154   203   203 I tombstoned: received crash request for pid 1472
+12-05 15:45:04.154   203   203 I tombstoned: found intercept fd 512 for pid 1472 and type kDebuggerdJavaBacktrace
+12-05 15:45:04.154   203   203 W tombstoned: skipping tombstone file creation due to intercept
+12-05 15:45:04.165  1472  1485 I .gms.persistent: Wrote stack traces to tombstoned
+12-05 15:45:05.454   534   566 I ActivityManager: Start proc 3314:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-05 15:45:06.011   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 20666ms for start-requested
+12-05 15:45:06.035   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.GetToken in 1000ms for connection
+12-05 15:45:06.040   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 30642ms for start-requested
+12-05 15:45:06.040   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.fitness.service.recording.FitRecordingBroker in 40637ms for start-requested
+12-05 15:45:06.040   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 50636ms for connection
+12-05 15:45:06.040   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.PushMessagingRegistrarProxy in 60636ms for connection
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.lockbox.service.LockboxBrokerService in 70636ms for connection
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 80636ms for start-requested
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 90636ms for connection
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 100636ms for connection
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService in 110636ms for start-requested
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 120636ms for start-requested
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 130636ms for start-requested
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.wearable.service.WearableControlService in 140636ms for start-requested
+12-05 15:45:06.041   534  1835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 150636ms for connection
+12-05 15:45:08.498  3314  3415 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-05 15:45:20.222  1949  3982 W earchbox:search: Verification of byte[][] org.chromium.net.AndroidCertVerifyResult.getCertificateChainEncoded() took 152.379ms (262.50 bytecodes/s) (2248B approximate peak alloc)
+12-05 15:45:20.223  1949  3986 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (3982) at org.chromium.net.AndroidCertVerifyResult hc.b(byte[][], java.lang.String, java.lang.String)(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):36) waiters=0 in void hc.i() for 247ms
+12-05 15:45:24.313  4156  4261 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-05 15:45:26.267  1949  2873 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-05 15:45:30.607  1949  2401 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-05 15:45:33.719  1696  3653 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_crash
