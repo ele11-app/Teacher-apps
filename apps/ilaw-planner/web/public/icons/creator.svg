@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Creator</title>
+  <defs>
+    <linearGradient id="cr-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c595f2"/>
+      <stop offset="0.55" stop-color="#8d5fd9"/>
+      <stop offset="1" stop-color="#5a3aa6"/>
+    </linearGradient>
+    <radialGradient id="cr-glow" cx="120" cy="70" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6ecff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#f6ecff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cr-face">
+      <circle cx="168" cy="276" r="62"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#cr-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#cr-glow)"/>
+  <!-- the creator's ID card on a lanyard -->
+  <path d="M206 40 L236 150 M306 40 L276 150" stroke="#1d3557" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+  <g transform="rotate(-5 256 284)">
+    <rect x="86" y="160" width="340" height="236" rx="30" fill="#3b2275" opacity="0.22" transform="translate(8 12)"/>
+    <rect x="86" y="160" width="340" height="236" rx="30" fill="#fffdf8"/>
+    <rect x="216" y="140" width="80" height="40" rx="12" fill="#1d3557"/>
+    <rect x="240" y="152" width="32" height="10" rx="5" fill="#fffdf8" opacity="0.8"/>
+    <!-- photo: a teacher -->
+    <circle cx="168" cy="276" r="62" fill="#1d3557"/>
+    <g clip-path="url(#cr-face)">
+      <circle cx="168" cy="260" r="24" fill="#ffc561"/>
+      <path d="M118 340 C118 304 140 290 168 290 C196 290 218 304 218 340 Z" fill="#ffc561"/>
+    </g>
+    <!-- name and school -->
+    <rect x="252" y="232" width="138" height="20" rx="10" fill="#1d3557"/>
+    <rect x="252" y="270" width="120" height="13" rx="6.5" fill="#1d3557" opacity="0.35"/>
+    <rect x="252" y="298" width="92" height="13" rx="6.5" fill="#1d3557" opacity="0.35"/>
+    <!-- a little light (ilaw) -->
+    <path d="M384 330 C387 348 393 354 411 357 C393 360 387 366 384 384 C381 366 375 360 357 357 C375 354 381 348 384 330 Z" fill="#f59e3b"/>
+  </g>
+</svg>

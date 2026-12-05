@@ -203,6 +203,13 @@ body {
     }
 }
 
+/* Creator: the band behind the creator's initials, in the Creator icon's colours. */
+.creator-band {
+    background:
+        radial-gradient(60% 120% at 12% 0%, rgba(246, 236, 255, 0.55), rgba(246, 236, 255, 0) 70%),
+        linear-gradient(135deg, #c595f2 0%, #8d5fd9 55%, #5a3aa6 100%);
+}
+
 /* Lesson Plans: each subject is a notebook cover (its colour, a paper pattern, a stitched spine and a name label). */
 .cover {
     position: relative;

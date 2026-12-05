@@ -3,9 +3,10 @@ import Generator from './Generator';
 import Home from './Home';
 import type { AppStatus } from './Home';
 import Plans from './Plans';
+import Creator from './Creator';
 import { DOC_CSS } from './renderPlan';
 
-type View = 'home' | 'mugnai' | 'plans';
+type View = 'home' | 'mugnai' | 'plans' | 'creator';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -36,6 +37,7 @@ function routeOf(hash: string): Route | null {
         });
     if (parts[0] === 'mugnai') return { view: 'mugnai', path: [] };
     if (parts[0] === 'plans') return { view: 'plans', path: parts.slice(1, 3) };
+    if (parts[0] === 'creator') return { view: 'creator', path: [] };
     return { view: 'home', path: [] };
 }
 
@@ -118,6 +120,8 @@ function App() {
             go('#/mugnai');
         } else if (id === 'plans') {
             go('#/plans');
+        } else if (id === 'creator') {
+            go('#/creator');
         }
     };
 
@@ -156,6 +160,13 @@ function App() {
                             about: 'The lesson plans you made, by subject and term',
                             status: 'idle',
                         },
+                        {
+                            id: 'creator',
+                            name: 'Creator',
+                            icon: './icons/creator.svg',
+                            about: 'About the teacher who made this app',
+                            status: 'idle',
+                        },
                     ]}
                     onOpen={open}
                 />
@@ -172,6 +183,7 @@ function App() {
                     onDeleted={() => setPlansVersion((v) => v + 1)}
                 />
             )}
+            {view === 'creator' && <Creator onBack={() => up('')} backLabel="Home" />}
             {started && (
                 <div
                     hidden={view !== 'mugnai'}
