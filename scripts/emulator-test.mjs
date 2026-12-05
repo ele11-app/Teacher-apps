@@ -128,7 +128,8 @@ try {
 await safely('Page loads', async () => {
   const info = await page.run(`({
     title: document.title,
-    rootChildren: document.getElementById('root') ? document.getElementById('root').children.length : 0,
+    // Apps without a #root element (plain HTML apps) are checked on the page body.
+    rootChildren: (document.getElementById('root') || document.body).children.length,
     textLength: document.body.innerText.length,
     href: location.href
   })`);
