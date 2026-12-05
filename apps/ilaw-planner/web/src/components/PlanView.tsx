@@ -33,6 +33,7 @@ interface Props {
     /** Visual aids that can get the teacher's own picture. */
     pictureSlots: PictureSlot[];
     onChangePicture: (k: number, file: File | null) => Promise<void>;
+    onCheckPictures: () => Promise<void>;
     /** Each session's PowerPoint. */
     slideSlots: SlideSlot[];
     onDownloadSlides: (k: number) => Promise<void>;
@@ -181,7 +182,7 @@ export default function PlanView(props: Props) {
                     </label>
                 </div>
 
-                {panel === 'pics' && !props.building && <PicturesPanel slots={props.pictureSlots} disabled={props.building} onChange={props.onChangePicture} />}
+                {panel === 'pics' && !props.building && <PicturesPanel slots={props.pictureSlots} disabled={props.building} onChange={props.onChangePicture} onCheckAll={props.onCheckPictures} />}
 
                 {panel === 'slides' && <SlidesPanel slots={props.slideSlots} disabled={props.building} onDownload={props.onDownloadSlides} onMake={props.onMakeSlides} />}
 

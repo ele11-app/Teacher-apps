@@ -69,3 +69,68 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
     }
     return found;
 }
+
+// ---------- Checking pictures a plan already has ----------
+
+export interface RecheckNeed extends PictureNeed {
+    /** The picture used now (small JPEG, base64). */
+    current: { data: string; mimeType: string };
+}
+
+export type RecheckResult = { action: 'keep' } | { action: 'replace'; picture: FoundPicture } | { action: 'remove' };
+
+/**
+ * For pictures a plan already has (e.g. from before the check existed): the AI looks at the current
+ * picture next to new candidates and keeps it, swaps in a fitting one, or removes it.
+ * Needs the AI to answer: when it cannot (no key, today's limit used up), the error is thrown.
+ */
+export async function recheckPictures(needs: RecheckNeed[], lesson: LessonInfo, used: Set<string>): Promise<Record<string, RecheckResult>> {
+    const out: Record<string, RecheckResult> = {};
+    const lists: { need: RecheckNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] }[] = [];
+    for (const need of needs) {
+        let candidates: PictureCandidate[] = [];
+        let checked: ({ data: string; mimeType: string } | null)[] = [];
+        try {
+            candidates = await findCandidates(need.search || need.subject, used, 5);
+            checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
+        } catch {
+            candidates = [];
+        }
+        const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
+        // Image 1 is always the picture used now.
+        lists.push({ need, candidates: keep.map((x) => x.c), images: [need.current, ...keep.map((x) => x.img as { data: string; mimeType: string })] });
+    }
+    // A few pictures per AI request.
+    for (let start = 0; start < lists.length; start += 5) {
+        const batch = lists.slice(start, start + 5);
+        const res = await withRetry(() =>
+            post<{ picks: { item: string; best: number }[] }>('/api/pictures/choose', {
+                gradeLevel: lesson.gradeLevel,
+                learningArea: lesson.learningArea,
+                topic: lesson.topic,
+                items: batch.map((l) => ({ id: l.need.id, subject: l.need.subject, context: l.need.context, images: l.images })),
+            }),
+        );
+        const picks = Array.isArray(res.picks) ? res.picks : [];
+        for (const l of batch) {
+            const pick = picks.find((p) => p.item === l.need.id);
+            const best = pick ? pick.best : 0;
+            if (best === 1) {
+                out[l.need.id] = { action: 'keep' };
+                continue;
+            }
+            const cand = best > 1 ? l.candidates[best - 2] : undefined;
+            if (cand && !used.has(cand.fullUrl)) {
+                try {
+                    out[l.need.id] = { action: 'replace', picture: await downloadCandidate(cand) };
+                    used.add(cand.fullUrl);
+                    continue;
+                } catch {
+                    // could not download it: remove the wrong picture instead
+                }
+            }
+            out[l.need.id] = { action: 'remove' };
+        }
+    }
+    return out;
+}

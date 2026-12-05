@@ -331,6 +331,22 @@ export async function findCandidates(query: string, used: Set<string>, max = 6):
         .slice(0, max);
 }
 
+/** A small JPEG (at most 384 px) of a picture (data URL), as base64 for the AI. */
+export async function shrinkForCheck(dataUrl: string): Promise<{ data: string; mimeType: string }> {
+    const img = await loadImage(dataUrl);
+    const scale = Math.min(1, 384 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+    canvas.height = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('The picture could not be prepared.');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const url = canvas.toDataURL('image/jpeg', 0.7);
+    return { data: url.slice(url.indexOf(',') + 1), mimeType: 'image/jpeg' };
+}
+
 /** A small JPEG (at most 384 px) of a candidate, as base64 for the AI, or null if it cannot be downloaded. */
 export async function candidateForCheck(c: PictureCandidate): Promise<{ data: string; mimeType: string } | null> {
     for (const src of Array.from(new Set([c.thumbUrl, c.fullUrl]))) {
@@ -339,18 +355,7 @@ export async function candidateForCheck(c: PictureCandidate): Promise<{ data: st
             if (!res.ok) continue;
             const blob = await res.blob();
             if (!blob.type.startsWith('image/')) continue;
-            const img = await loadImage(await blobToDataUrl(blob));
-            const scale = Math.min(1, 384 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
-            canvas.height = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return null;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const url = canvas.toDataURL('image/jpeg', 0.7);
-            return { data: url.slice(url.indexOf(',') + 1), mimeType: 'image/jpeg' };
+            return await shrinkForCheck(await blobToDataUrl(blob));
         } catch {
             // try the other size
         }

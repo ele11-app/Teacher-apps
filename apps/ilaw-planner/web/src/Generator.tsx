@@ -41,8 +41,10 @@ import {
 import { lookupStandards, splitBowText, standardsSource } from './lib/bowParse';
 import { REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from './lib/fileText';
 import { REF_MAX_CHARS, deleteRef, loadRefs, pickExcerpt, saveRef, titleFromFile } from './lib/references';
-import { loadPictures, prunePictures, savePicture, stripPictureData, toJpeg } from './lib/pictures';
-import { choosePictures } from './lib/choosePictures';
+import { loadPictures, prunePictures, savePicture, shrinkForCheck, stripPictureData, toJpeg } from './lib/pictures';
+import type { FoundPicture } from './lib/pictures';
+import { choosePictures, recheckPictures } from './lib/choosePictures';
+import type { RecheckNeed } from './lib/choosePictures';
 import { composeDeck, deckParts, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
@@ -1417,6 +1419,136 @@ export default function Generator({
     }, [frame, snapshot, materials]);
 
     /**
+     * "Check all pictures": the AI looks again at every picture in the plan (visual aids) and its PowerPoints
+     * (slide photos) and keeps it, swaps in a fitting free photo, or removes it. The teacher's own pictures are
+     * left alone. Works on the plan as shown (edited text is kept) and saves it.
+     */
+    const checkAllPictures = async () => {
+        const root = docRef.current;
+        if (!root || !snapshot || !frame) return;
+        const ids: string[] = [];
+        materials.forEach((m) => {
+            if (m && m.picture && m.picture.source !== 'teacher') ids.push(m.picture.id);
+        });
+        decks.forEach((dk) => {
+            if (dk) dk.slides.forEach((sl) => sl.picture && sl.picture.source !== 'teacher' && ids.push(sl.picture.id));
+        });
+        if (!ids.length) {
+            setToast('This plan has no pictures from the internet to check.');
+            return;
+        }
+        const missing = ids.filter((id) => !picSrc[id]);
+        const stored = missing.length ? await loadPictures(missing) : {};
+        const srcOf = (id: string) => picSrc[id] || stored[id] || '';
+        const needs: RecheckNeed[] = [];
+        for (let i = 0; i < materials.length; i++) {
+            const m = materials[i];
+            if (!m || !m.picture || m.picture.source === 'teacher' || !srcOf(m.picture.id)) continue;
+            const req = m.visualAid.picture;
+            try {
+                needs.push({
+                    id: 'va' + (i + 1),
+                    subject: (req && req.subject) || m.picture.subject || m.visualAid.title,
+                    search: (req && req.search) || m.picture.subject || m.visualAid.title,
+                    context: 'visual aid "' + m.visualAid.title + '"',
+                    current: await shrinkForCheck(srcOf(m.picture.id)),
+                });
+            } catch {
+                // picture cannot be read: leave it
+            }
+        }
+        for (let i = 0; i < decks.length; i++) {
+            const dk = decks[i];
+            if (!dk) continue;
+            for (let j = 0; j < dk.slides.length; j++) {
+                const sl = dk.slides[j];
+                if (!sl.picture || sl.picture.source === 'teacher' || !srcOf(sl.picture.id)) continue;
+                const words = sl.pictureSearch || sl.picture.subject;
+                try {
+                    needs.push({
+                        id: 'p' + (i + 1) + '-' + j,
+                        subject: words + (sl.title ? ' (for the slide "' + sl.title + '")' : ''),
+                        search: words,
+                        context: 'slide "' + sl.title + '"',
+                        current: await shrinkForCheck(srcOf(sl.picture.id)),
+                    });
+                } catch {
+                    // picture cannot be read: leave it
+                }
+            }
+        }
+        const lesson = { gradeLevel: snapshot.form.gradeLevel, learningArea: snapshot.form.learningArea, topic: frame.lessonTitle };
+        let results;
+        try {
+            results = await recheckPictures(needs, lesson, new Set<string>());
+        } catch (e) {
+            setToast('The pictures could not be checked: ' + (e as Error).message);
+            return;
+        }
+        const newSrc: Record<string, string> = {};
+        const toRef = async (found: FoundPicture, subject: string, caption: string): Promise<PictureRef> => {
+            const id = newId();
+            await savePicture(id, found.dataUrl);
+            newSrc[id] = found.dataUrl;
+            return { id, subject, caption, source: found.source, creator: found.creator, license: found.license, link: found.link, width: found.width, height: found.height };
+        };
+        let kept = 0;
+        let replaced = 0;
+        let removed = 0;
+        const nextMats = materials.slice();
+        for (let i = 0; i < nextMats.length; i++) {
+            const m = nextMats[i];
+            const r = results['va' + (i + 1)];
+            if (!m || !m.picture || !r) continue;
+            const k = i + 1;
+            const fig = root.querySelector('figure.pic[data-k="' + k + '"]');
+            if (r.action === 'keep') {
+                kept += 1;
+            } else if (r.action === 'replace') {
+                const pic = await toRef(r.picture, m.picture.subject, m.picture.caption);
+                if (fig) fig.outerHTML = pictureFigure(pic, k, snapshot.form.language, r.picture.dataUrl);
+                nextMats[i] = { ...m, picture: pic };
+                replaced += 1;
+            } else {
+                if (fig) fig.remove();
+                nextMats[i] = { ...m, picture: null };
+                removed += 1;
+            }
+        }
+        const nextDecks = decks.slice();
+        for (let i = 0; i < nextDecks.length; i++) {
+            const dk = nextDecks[i];
+            if (!dk) continue;
+            const slides = dk.slides.slice();
+            let changed = false;
+            for (let j = 0; j < slides.length; j++) {
+                const sl = slides[j];
+                const r = results['p' + (i + 1) + '-' + j];
+                if (!sl.picture || !r) continue;
+                if (r.action === 'keep') {
+                    kept += 1;
+                } else if (r.action === 'replace') {
+                    slides[j] = { ...sl, picture: await toRef(r.picture, sl.picture.subject, '') };
+                    replaced += 1;
+                    changed = true;
+                } else {
+                    slides[j] = { ...sl, picture: null };
+                    removed += 1;
+                    changed = true;
+                }
+            }
+            if (changed) nextDecks[i] = { ...dk, slides };
+        }
+        setPicSrc((prev) => ({ ...prev, ...newSrc }));
+        setMaterials(nextMats);
+        setDecks(nextDecks);
+        const shown = root.innerHTML;
+        setLoadedHtml(shown);
+        persist(shown, true, planData ? { ...planData, materials: nextMats, decks: nextDecks as (SlideDeck | null)[] } : planData);
+        setToast('Pictures checked: ' + kept + ' kept, ' + replaced + ' replaced, ' + removed + ' removed. The plan is saved.');
+    };
+
+    /**
      * Puts the teacher's own picture (e.g., made in Canva or the Gemini app) in Visual Aid kD, or removes the picture.
      * Works on the plan as shown, so text the teacher edited is kept; the plan is saved right away.
      */
@@ -1703,6 +1835,7 @@ export default function Generator({
                         pictures={picSrc}
                         pictureSlots={pictureSlots}
                         onChangePicture={changePicture}
+                        onCheckPictures={checkAllPictures}
                         slideSlots={slideSlots}
                         onDownloadSlides={downloadSlides}
                         onMakeSlides={(k) => regeneratePart('p' + k)}
