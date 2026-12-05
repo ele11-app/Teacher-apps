@@ -27,15 +27,29 @@ async function openApp() {
   if (!pid) throw new Error('The app did not start');
   adb('forward --remove-all');
   adb(`forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);
-  for (let i = 0; i < 30; i++) {
+  let seen = 'nothing';
+  for (let i = 0; i < 60; i++) {
     try {
-      const pages = await (await fetch('http://127.0.0.1:9222/json')).json();
+      const reply = await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(4000) });
+      const pages = await reply.json();
+      seen = JSON.stringify(pages.map(p => p.type + ' ' + p.url));
       const page = pages.find(p => p.type === 'page' && p.url.includes('appassets'));
       if (page) return connect(page.webSocketDebuggerUrl);
-    } catch { /* not ready yet */ }
+    } catch (error) { seen = String(error.message || error); }
     await sleep(1000);
   }
-  throw new Error('Could not reach the app page');
+  throw new Error('Could not reach the app page (last seen: ' + seen + ')');
+}
+
+async function openAppWithRetry() {
+  try {
+    return await openApp();
+  } catch (error) {
+    console.log('First start did not answer (' + error.message + '), trying once more');
+    adb(`shell am force-stop ${pkg}`);
+    await sleep(2000);
+    return openApp();
+  }
 }
 
 async function connect(url) {
@@ -70,7 +84,7 @@ const safely = async (label, fn) => {
   try { await fn(); } catch (error) { check(false, label, String(error.message || error).slice(0, 300)); }
 };
 
-let page = await openApp();
+let page = await openAppWithRetry();
 await sleep(6000);
 shot('01-opened');
 
@@ -139,7 +153,7 @@ await safely('Saved data survives a restart', async () => {
   page.close();
   adb(`shell am force-stop ${pkg}`);
   await sleep(1500);
-  page = await openApp();
+  page = await openAppWithRetry();
   await sleep(4000);
   const kept = await page.run(`localStorage.getItem('restart-check')`);
   check(kept === 'kept', 'Saved data survives a restart', String(kept));
