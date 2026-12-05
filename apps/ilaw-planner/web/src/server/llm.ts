@@ -298,6 +298,16 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
     return parsed;
 }
 
+/** A structured (JSON) answer about text and pictures sent together (e.g. which photo fits a slide). */
+export async function aiJsonParts(o: { system: string; parts: Record<string, unknown>[]; schema: Record<string, unknown>; maxTokens: number; key?: string }): Promise<unknown> {
+    const key = await geminiKey(o.key || '');
+    if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
+    const text = await gemini(key, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema });
+    const parsed = parseJson(text);
+    if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
+    return parsed;
+}
+
 /** Text read from page images. */
 export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string }): Promise<string> {
     const key = await geminiKey(o.key || '');

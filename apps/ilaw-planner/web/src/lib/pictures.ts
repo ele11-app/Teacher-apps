@@ -240,6 +240,130 @@ export async function findFreePicture(query: string): Promise<FoundPicture | nul
     return null;
 }
 
+// ---------- Candidates for the AI to look at ----------
+
+/** One search result: a small version for the AI to check, and the larger one used in the plan. */
+export interface PictureCandidate {
+    thumbUrl: string;
+    fullUrl: string;
+    source: 'wikimedia' | 'openverse';
+    creator: string;
+    license: string;
+    link: string;
+}
+
+/** Up to `max` usable Wikimedia Commons results (pictures only, at least 300 px wide). */
+async function commonsCandidates(query: string, max: number): Promise<PictureCandidate[]> {
+    const url =
+        'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*' +
+        '&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' +
+        encodeURIComponent(query) +
+        '&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=' +
+        MAX_SIDE;
+    const res = await fetchWithTimeout(url, 12000);
+    if (!res.ok) return [];
+    const data = (await res.json()) as { query?: { pages?: Record<string, { index?: number; imageinfo?: Record<string, unknown>[] }> } };
+    const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+    const out: PictureCandidate[] = [];
+    for (const pg of pages) {
+        if (out.length >= max) break;
+        const ii = (pg.imageinfo && pg.imageinfo[0]) || {};
+        const mime = String(ii.mime || '');
+        const full = String(ii.thumburl || '');
+        const w = Number(ii.thumbwidth || ii.width || 0);
+        if (!OK_MIME.test(mime) || !full || w < 300) continue;
+        const meta = (ii.extmetadata || {}) as Record<string, { value?: string }>;
+        const v = (k: string) => (meta[k] && meta[k].value ? String(meta[k].value) : '');
+        out.push({
+            // Commons makes any width on request: a small one is enough for the check.
+            thumbUrl: full.replace('/' + MAX_SIDE + 'px-', '/330px-'),
+            fullUrl: full,
+            source: 'wikimedia',
+            creator: plain(v('Artist')).slice(0, 120) || 'Wikimedia Commons contributor',
+            license: plain(v('LicenseShortName')) || 'see the file page',
+            link: String(ii.descriptionurl || ''),
+        });
+    }
+    return out;
+}
+
+/** Up to `max` usable Openverse results. */
+async function openverseCandidates(query: string, max: number): Promise<PictureCandidate[]> {
+    const url = 'https://api.openverse.org/v1/images/?page_size=10&mature=false&q=' + encodeURIComponent(query);
+    const res = await fetchWithTimeout(url, 12000);
+    if (!res.ok) return [];
+    const data = (await res.json()) as { results?: Record<string, unknown>[] };
+    const out: PictureCandidate[] = [];
+    for (const r of data.results || []) {
+        if (out.length >= max) break;
+        const thumb = String(r.thumbnail || '');
+        const full = String(r.url || '');
+        if (!thumb && !full) continue;
+        const lic = String(r.license || '');
+        const licLabel = lic ? (lic === 'cc0' || lic === 'pdm' ? lic.toUpperCase() : 'CC ' + lic.toUpperCase() + (r.license_version ? ' ' + r.license_version : '')) : '';
+        out.push({
+            thumbUrl: thumb || full,
+            fullUrl: thumb || full,
+            source: 'openverse',
+            creator: String(r.creator || '').slice(0, 120) || 'unknown creator',
+            license: licLabel || 'open license',
+            link: String(r.foreign_landing_url || full),
+        });
+    }
+    return out;
+}
+
+/** Search results from both collections, without pictures this plan already uses. */
+export async function findCandidates(query: string, used: Set<string>, max = 6): Promise<PictureCandidate[]> {
+    const q = query.trim();
+    if (!q) return [];
+    const [commons, openverse] = await Promise.all([
+        commonsCandidates(q, 4).catch(() => [] as PictureCandidate[]),
+        openverseCandidates(q, 3).catch(() => [] as PictureCandidate[]),
+    ]);
+    const seen = new Set<string>();
+    return [...commons, ...openverse]
+        .filter((c) => {
+            if (used.has(c.fullUrl) || seen.has(c.fullUrl)) return false;
+            seen.add(c.fullUrl);
+            return true;
+        })
+        .slice(0, max);
+}
+
+/** A small JPEG (at most 384 px) of a candidate, as base64 for the AI, or null if it cannot be downloaded. */
+export async function candidateForCheck(c: PictureCandidate): Promise<{ data: string; mimeType: string } | null> {
+    for (const src of Array.from(new Set([c.thumbUrl, c.fullUrl]))) {
+        try {
+            const res = await fetchWithTimeout(src, 12000);
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            if (!blob.type.startsWith('image/')) continue;
+            const img = await loadImage(await blobToDataUrl(blob));
+            const scale = Math.min(1, 384 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+            canvas.height = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return null;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const url = canvas.toDataURL('image/jpeg', 0.7);
+            return { data: url.slice(url.indexOf(',') + 1), mimeType: 'image/jpeg' };
+        } catch {
+            // try the other size
+        }
+    }
+    return null;
+}
+
+/** Downloads the chosen candidate for the plan. */
+export async function downloadCandidate(c: PictureCandidate): Promise<FoundPicture> {
+    const img = await download(c.fullUrl);
+    return { ...img, source: c.source, creator: c.creator, license: c.license, link: c.link };
+}
+
 /** Saved plan HTML without the image data (the images stay in the device store and are put back when the plan opens). */
 export function stripPictureData(html: string): string {
     if (html.indexOf('data-pic-id') < 0) return html;

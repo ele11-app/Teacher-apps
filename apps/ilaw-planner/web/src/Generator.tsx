@@ -41,7 +41,8 @@ import {
 import { lookupStandards, splitBowText, standardsSource } from './lib/bowParse';
 import { REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from './lib/fileText';
 import { REF_MAX_CHARS, deleteRef, loadRefs, pickExcerpt, saveRef, titleFromFile } from './lib/references';
-import { findFreePicture, loadPictures, prunePictures, savePicture, stripPictureData, toJpeg } from './lib/pictures';
+import { loadPictures, prunePictures, savePicture, stripPictureData, toJpeg } from './lib/pictures';
+import { choosePictures } from './lib/choosePictures';
 import { composeDeck, deckParts, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
@@ -991,8 +992,12 @@ export default function Generator({
             if (!run.includes('s' + (j + 1))) matResolvers[j](useMats ? prevMats[j] || null : null);
         }
 
+        // Pictures already used in this plan, so the same photo is not repeated on other slides.
+        const usedPictures = new Set<string>();
+        const lesson = { gradeLevel: snap.form.gradeLevel, learningArea: snap.form.learningArea, topic: input.lessonTitle || input.topic || input.competency };
+
         /**
-         * The picture of session i's visual aid: the top free-to-use photo online (no AI drawing, to keep the app free).
+         * The picture of session i's visual aid: a free-to-use photo found online that the AI checked really shows it.
          * Never fails the session: without a picture the visual aid keeps its drawing description.
          */
         const addPicture = async (i: number, mats: SessionMaterials): Promise<SessionMaterials> => {
@@ -1001,8 +1006,13 @@ export default function Generator({
             let picture: PictureRef | null = null;
             try {
                 const id = newId();
-                const made = await findFreePicture(req.search || req.subject);
-                if (!made) throw new Error('No free photo found.');
+                const chosen = await choosePictures(
+                    [{ id: 'va', subject: req.subject, search: req.search, context: 'visual aid "' + (mats.visualAid.title || '') + '"' }],
+                    lesson,
+                    usedPictures,
+                );
+                const made = chosen.va;
+                if (!made) throw new Error('No fitting free photo found.');
                 await savePicture(id, made.dataUrl);
                 const dataUrl = made.dataUrl;
                 setPicSrc((prev) => ({ ...prev, [id]: dataUrl }));
@@ -1036,14 +1046,18 @@ export default function Generator({
                 return copy;
             });
 
-        /** Free photos for the slides that asked for one (at most 4 per deck); a slide without one keeps its text. */
+        /** Checked free photos for the slides that asked for one; a slide without a fitting one keeps its text. */
         const addDeckPictures = async (dk: SlideDeck): Promise<SlideDeck> => {
             const slides = dk.slides.slice();
+            const needs = slides
+                .map((sl, j) => ({ id: 's' + j, subject: sl.pictureSearch + (sl.title ? ' (for the slide "' + sl.title + '")' : ''), search: sl.pictureSearch, context: 'slide "' + sl.title + '"' }))
+                .filter((_, j) => !!slides[j].pictureSearch);
+            const chosen = needs.length ? await choosePictures(needs, lesson, usedPictures) : {};
             for (let j = 0; j < slides.length; j++) {
                 const q = slides[j].pictureSearch;
                 if (!q) continue;
                 try {
-                    const made = await findFreePicture(q);
+                    const made = chosen['s' + j];
                     if (!made) continue;
                     const id = newId();
                     await savePicture(id, made.dataUrl);

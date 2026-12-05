@@ -1,7 +1,7 @@
 // Runs inside the app (see src/lib/api.ts): the AI requests go straight from
 // the phone to Google Gemini with the teacher's own free key.
 import { json, error } from './sdk';
-import { AiBusyError, AiQuotaError, AiSetupError, aiJson, aiOcr, aiStatus } from './llm';
+import { AiBusyError, AiQuotaError, AiSetupError, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
 import type { JsonOpts } from './llm';
 import type { RouterContext, RouterResponse } from './sdk';
 import {
@@ -240,6 +240,87 @@ export async function handleMaterials(ctx: RouterContext): Promise<RouterRespons
         return json({ materials });
     } catch (e) {
         return failure(e, 'materials ' + k);
+    }
+}
+
+const PICK_SCHEMA = {
+    type: 'object',
+    properties: {
+        picks: {
+            type: 'array',
+            items: {
+                type: 'object',
+                properties: {
+                    item: { type: 'string', description: 'The item id' },
+                    best: { type: 'integer', description: 'Number of the image that fits, or 0 if none fits' },
+                    reason: { type: 'string', description: 'A few words' },
+                },
+                required: ['item', 'best'],
+            },
+        },
+    },
+    required: ['picks'],
+};
+
+/**
+ * Looks at the photos found online for each picture the plan needs and picks the one that really shows it,
+ * or none. Without this the top search result was used, which was often unrelated to the lesson.
+ */
+export async function handlePictureChoose(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const raw = Array.isArray(body.items) ? body.items.slice(0, 8) : [];
+    const items = raw
+        .map((x) => {
+            const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+            const images = (Array.isArray(o.images) ? o.images.slice(0, 6) : [])
+                .map((im) => {
+                    const i = (im && typeof im === 'object' ? im : {}) as Record<string, unknown>;
+                    return { data: typeof i.data === 'string' ? i.data : '', mimeType: typeof i.mimeType === 'string' ? i.mimeType : 'image/jpeg' };
+                })
+                .filter((i) => i.data.length > 100);
+            return { id: s(o.id, 40), subject: s(o.subject, 300), context: s(o.context, 300), images };
+        })
+        .filter((i) => i.id && i.subject && i.images.length);
+    if (!items.length) return json({ picks: [] });
+    const lesson = [s(body.gradeLevel, 60), s(body.learningArea, 120)].filter(Boolean).join(' ');
+    const topic = s(body.topic, 300);
+    const parts: Record<string, unknown>[] = [
+        {
+            text:
+                'You choose pictures for a ' + (lesson || 'school') + ' lesson' + (topic ? ' on "' + topic + '"' : '') + ' in the Philippines. ' +
+                'For each item below, look at its numbered candidate images and pick the ONE that clearly and correctly shows the item\'s subject, ' +
+                'so that a learner looking at it would learn something true about the subject. Answer 0 when none does. ' +
+                'Answer 0 for: pictures of something else that only shares a word with the subject; buildings, rooms, art, decorations or scenery that do not show the subject itself; ' +
+                'crowds or portraits of people; logos, screenshots, or pictures mostly made of small text; and maps or diagrams of a different place or idea. ' +
+                'A map, chart, or diagram is good when the subject is that map or diagram. When unsure, answer 0: no picture is better than a wrong one.',
+        },
+    ];
+    items.forEach((it) => {
+        parts.push({ text: '\nITEM ' + it.id + ' - subject: ' + it.subject + (it.context ? ' (used for: ' + it.context + ')' : '') + '. Candidates:' });
+        it.images.forEach((im, i) => {
+            parts.push({ text: 'Image ' + (i + 1) + ' of item ' + it.id + ':' });
+            parts.push({ inlineData: { mimeType: im.mimeType, data: im.data } });
+        });
+    });
+    try {
+        const out = (await aiJsonParts({
+            system: 'You are a careful teacher who checks that every picture in a lesson is accurate and on topic.',
+            parts,
+            schema: PICK_SCHEMA,
+            maxTokens: 900,
+            key: keyOf(body),
+        })) as Record<string, unknown>;
+        const picks = (Array.isArray(out.picks) ? out.picks : [])
+            .map((x) => {
+                const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+                const it = items.find((i) => i.id === s(o.item, 40));
+                const best = Math.round(Number(o.best)) || 0;
+                return it && best >= 1 && best <= it.images.length ? { item: it.id, best } : null;
+            })
+            .filter(Boolean);
+        return json({ picks });
+    } catch (e) {
+        return failure(e, 'picture check');
     }
 }
 
