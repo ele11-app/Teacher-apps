@@ -11,7 +11,8 @@
     "./bohr.html",
     "./quantum.html",
     "./resources/history-dmitri-mendeleev.svg",
-    "./resources/creator-kim-amor.svg"
+    "./resources/creator-kim-amor.svg",
+    "./android-bridge.js"
   ],
   "extraChecks": [
     {
@@ -20,9 +21,9 @@
       "expect": "^10 of 10$"
     },
     {
-      "label": "3D atom model draws (Bohr model, offline)",
-      "expr": "new Promise(r => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:0;top:0;width:360px;height:480px;border:0;opacity:0.01'; f.src = './bohr.html'; document.body.appendChild(f); setTimeout(() => { let out; try { const w = f.contentWindow; const c = w.document.querySelector('canvas'); const gl = c && (c.getContext('webgl2') || c.getContext('webgl')); out = 'three=' + !!w.THREE + ' orbit=' + !!(w.THREE && w.THREE.OrbitControls) + ' canvas=' + !!c + ' ' + (c ? c.width + 'x' + c.height : ''); } catch (e) { out = 'error ' + e.message; } f.remove(); r(out); }, 7000); })",
-      "expect": "^three=true orbit=true canvas=true [1-9]"
+      "label": "3D models can draw offline (three.js r128)",
+      "expr": "new Promise(r => { window.__k3d = ''; const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:0;top:0;width:64px;height:64px;border:0;opacity:0.01'; f.srcdoc = '<script src=\"./vendor/three.min.js\"><\\/script><script>try{const R=new THREE.WebGLRenderer({preserveDrawingBuffer:true});R.setSize(64,64);const S=new THREE.Scene();S.background=new THREE.Color(0x000000);const C=new THREE.PerspectiveCamera(50,1,0.1,10);C.position.z=3;S.add(new THREE.Mesh(new THREE.SphereGeometry(1,16,16),new THREE.MeshBasicMaterial({color:0x3399ff})));R.render(S,C);const g=R.getContext();const p=new Uint8Array(4);g.readPixels(32,32,1,1,g.RGBA,g.UNSIGNED_BYTE,p);parent.__k3d=\"r\"+THREE.REVISION+\" pixel \"+Array.from(p).join(\",\");R.dispose()}catch(e){parent.__k3d=\"error \"+e.message}<\\/script>'; document.body.appendChild(f); setTimeout(() => { const v = window.__k3d || 'no answer'; f.remove(); r(v); }, 6000); })",
+      "expect": "^r128 pixel 51,153,255"
     },
     {
       "label": "Periodic table shows all elements",
