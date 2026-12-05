@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 252" width="224" height="252">
+  <title>Noble gases</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26405f"/>
+      <stop offset="1" stop-color="#121f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#8fd3e8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd3e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="224" height="252" fill="url(#bg)"/>
+  <rect width="224" height="252" fill="url(#glow)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <rect x="70" y="14" width="84" height="32" rx="7" fill="#101b2e" stroke="#f6c28b" stroke-width="2.5"/>
+    <text x="112" y="37" font-size="19" font-weight="700" fill="#f6c28b">He</text>
+    <rect x="70" y="50" width="84" height="32" rx="7" fill="#101b2e" stroke="#ff7a6b" stroke-width="2.5"/>
+    <text x="112" y="73" font-size="19" font-weight="700" fill="#ff7a6b">Ne</text>
+    <rect x="70" y="86" width="84" height="32" rx="7" fill="#101b2e" stroke="#c59bff" stroke-width="2.5"/>
+    <text x="112" y="109" font-size="19" font-weight="700" fill="#c59bff">Ar</text>
+    <rect x="70" y="122" width="84" height="32" rx="7" fill="#101b2e" stroke="#9fe3ff" stroke-width="2.5"/>
+    <text x="112" y="145" font-size="19" font-weight="700" fill="#9fe3ff">Kr</text>
+    <rect x="70" y="158" width="84" height="32" rx="7" fill="#101b2e" stroke="#7fb7ff" stroke-width="2.5"/>
+    <text x="112" y="181" font-size="19" font-weight="700" fill="#7fb7ff">Xe</text>
+
+  </g>
+  <rect x="0" y="206" width="224" height="46" fill="#0b1526" opacity="0.55"/>
+  <text x="112.0" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#e6c37f">Noble gases</text>
+</svg>

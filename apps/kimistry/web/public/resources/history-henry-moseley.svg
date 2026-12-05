@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 252" width="224" height="252">
+  <title>Atomic number</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26405f"/>
+      <stop offset="1" stop-color="#121f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#8fd3e8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd3e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="224" height="252" fill="url(#bg)"/>
+  <rect width="224" height="252" fill="url(#glow)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <rect x="24" y="30" width="176" height="64" rx="6" fill="#0b1526" stroke="#3a5376" stroke-width="2"/>
+    <line x1="48" y1="36" x2="48" y2="88" stroke="#7fb7ff" stroke-width="4"/>
+    <line x1="74" y1="36" x2="74" y2="88" stroke="#7fb7ff" stroke-width="4"/>
+    <line x1="104" y1="36" x2="104" y2="88" stroke="#9fe3ff" stroke-width="4"/>
+    <line x1="132" y1="36" x2="132" y2="88" stroke="#c59bff" stroke-width="4"/>
+    <line x1="152" y1="36" x2="152" y2="88" stroke="#c59bff" stroke-width="4"/>
+    <line x1="178" y1="36" x2="178" y2="88" stroke="#f6c28b" stroke-width="4"/>
+    <text x="112" y="172" font-size="64" font-weight="700" fill="#fff0c7">Z</text>
+    <text x="112" y="196" font-size="14" fill="#8fd3e8">1, 2, 3 … 118</text>
+
+  </g>
+  <rect x="0" y="206" width="224" height="46" fill="#0b1526" opacity="0.55"/>
+  <text x="112.0" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#e6c37f">Atomic number</text>
+</svg>

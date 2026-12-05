@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a1a" />
+    <meta name="color-scheme" content="dark" />
+    <title>Kimistry</title>
+    <link rel="icon" type="image/png" href="/resources/favicon.png" />
+    <link rel="apple-touch-icon" href="/resources/favicon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/new-home-carousel.css" />
+<style>
+.dalton-controls{position:absolute;top:16px;right:16px;z-index:8;pointer-events:auto}
+.dalton-controls button{font:inherit;color:#e2e8f0;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 12px;box-shadow:0 8px 24px #0003;backdrop-filter:blur(12px)}
+#dalton-menu-toggle{width:42px;height:42px;border-radius:50%;font-size:21px}
+#dalton-control-panel{position:absolute;right:0;top:50px;width:210px;padding:12px;border-radius:16px;background:rgba(15,23,42,.9);border:1px solid rgba(255,255,255,.15);box-shadow:0 12px 32px #0005;backdrop-filter:blur(14px);display:grid;gap:8px}
+#dalton-control-panel[hidden],.dalton-controls[hidden]{display:none}
+#dalton-control-panel strong{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cbd5e1;padding:3px 2px 7px}
+#dalton-control-panel button{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+#dalton-control-panel button span{font-size:10px;color:#67e8f9}
+</style>
+  </head>
+  <body>
+    <section id="home-screen" class="home-screen">
+      <div class="home-brand">
+        <div class="home-brand-kicker"><span class="home-atom" aria-hidden="true">⚛</span><span class="home-kicker">CHEMISTRY LEARNING HUB</span></div>
+        <h1>Chemistry Explorer</h1>
+      </div>
+      <div class="home-launchers">
+        <button type="button" class="home-launcher history-launcher" data-open="history">
+          <span class="launcher-art history-art" aria-hidden="true"><span class="history-scroll">📜</span><span class="history-orbit">⚛</span></span>
+          <strong>History of the Periodic Table</strong><span>Meet the scientists behind the table</span>
+        </button>
+        <button type="button" class="home-launcher atomic-models-launcher" data-open="atomic-models">
+          <span class="launcher-art atomic-models-art" aria-hidden="true"><span class="mini-atom"><i></i><b></b><em></em></span></span>
+          <strong>Historical Development of Atomic Models</strong><span>Discover how atomic theory evolved</span>
+        </button>
+        <button type="button" class="home-launcher table-launcher" data-open="table">
+          <span class="launcher-art periodic-art" aria-hidden="true">
+            <span class="periodic-mini"><i>Li</i><i>Be</i><i>B</i><i>C</i><i>N</i><i>O</i><i>Na</i><i>Mg</i><i>Al</i><i>Si</i><i>P</i><i>S</i><i>Cl</i><i>Ar</i></span>
+            <span class="periodic-mini-center"><b>14</b><b>Be</b><b>Ne</b><b>Na</b><b>Al</b><b>Ca</b></span>
+          </span>
+          <strong>Explore the Elements</strong><span>All 118 elements &amp; periodic trends</span>
+        </button>
+        <button type="button" class="home-launcher games-launcher" data-open="games">
+          <span class="launcher-art game-art electron-quest-art" aria-hidden="true">
+            <svg class="electron-quest-atom" viewBox="0 0 180 92" role="presentation">
+              <defs>
+                <radialGradient id="electron-quest-core">
+                  <stop offset="0%" stop-color="#f4e5b0"/>
+                  <stop offset="48%" stop-color="#82d9f0"/>
+                  <stop offset="100%" stop-color="#438bc5"/>
+                </radialGradient>
+                <filter id="electron-quest-glow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g fill="none" stroke-linecap="round" filter="url(#electron-quest-glow)">
+                <ellipse cx="90" cy="46" rx="58" ry="21" stroke="#8fe6f5" stroke-width="2.2" transform="rotate(-27 90 46)"/>
+                <ellipse cx="90" cy="46" rx="58" ry="21" stroke="#7daeff" stroke-width="2.2" transform="rotate(27 90 46)"/>
+                <ellipse cx="90" cy="46" rx="58" ry="21" stroke="#b4a9f4" stroke-width="1.8" transform="rotate(90 90 46)"/>
+              </g>
+              <circle cx="90" cy="46" r="10" fill="url(#electron-quest-core)" filter="url(#electron-quest-glow)"/>
+              <circle cx="37" cy="24" r="4.2" fill="#a6f2ff" filter="url(#electron-quest-glow)"/>
+              <circle cx="144" cy="25" r="4.2" fill="#8dbaff" filter="url(#electron-quest-glow)"/>
+              <circle cx="90" cy="4" r="4.2" fill="#d0baff" filter="url(#electron-quest-glow)"/>
+              <circle cx="143" cy="68" r="2" fill="#f1d6a4"/>
+              <circle cx="36" cy="70" r="2" fill="#f1d6a4"/>
+            </svg>
+          </span>
+          <strong>Electron Quest</strong><span>Explore • Build • Master</span>
+        </button>
+        <button type="button" class="home-launcher atom-launcher" data-open="build-atom">
+          <span class="launcher-art atom-launcher-art" aria-hidden="true"><span class="atom-nucleus-art">p⁺ n⁰</span><span class="atom-electron-art">e⁻</span><span class="atom-electron-art second">e⁻</span><span class="atom-orbit-art"></span></span>
+          <strong>Build an Atom</strong><span>Drag protons, neutrons &amp; electrons</span>
+        </button>
+      </div>
+      <section class="home-info-tile" aria-label="About this learning app">
+        <div class="home-info-icon" aria-hidden="true">⚗</div>
+        <div class="home-info-copy">
+          <p class="home-info-headline">Explore elements, discover patterns, and challenge yourself.</p>
+          <p class="home-info-creator"><strong>Developer:</strong> Kim A. Amor</p>
+        </div>
+      </section>
+    </section>
+    <section id="history-screen" class="history-screen" hidden>
+      <header class="history-header"><button type="button" id="history-home" class="history-back">← Home</button><p class="history-kicker">THE STORY OF CHEMISTRY</p><h1>History of the Periodic Table</h1><p>Discover how generations of scientists found patterns in the elements and shaped the table we use today.</p></header>
+      <div class="history-timeline" aria-label="Timeline of scientists and their contributions">
+        <article class="history-person"><img src="/resources/history-antoine-lavoisier.jpg" alt="Portrait of Antoine Lavoisier" loading="eager"><div><time>1789</time><h2>Antoine Lavoisier</h2><p>Published a landmark list of 33 substances he considered elements and grouped them into gases, nonmetals, metals, and earths. The list helped establish a systematic way to classify substances, although it included items now known not to be elements.</p></div></article>
+        <article class="history-person"><img src="/resources/history-johann-dobereiner.jpg" alt="Portrait of Johann Wolfgang Döbereiner" loading="eager"><div><time>1817–1829</time><h2>Johann Wolfgang Döbereiner</h2><p>Recognized <strong>triads</strong>—sets of three elements with similar properties, such as lithium, sodium, and potassium. In some triads, the middle element's atomic mass was approximately the average of the other two.</p></div></article>
+        <article class="history-person"><img src="/resources/history-chancourtois.jpg" alt="Portrait of Alexandre-Émile Béguyer de Chancourtois" loading="eager"><div><time>1862</time><h2>Alexandre-Émile Béguyer de Chancourtois</h2><p>Arranged elements by increasing atomic weight on a spiral around a cylinder, the <strong>telluric screw</strong>. Elements with similar properties appeared in vertical alignments, an early visual demonstration of periodicity.</p></div></article>
+        <article class="history-person"><img src="/resources/history-john-newlands.jpg" alt="Portrait of John Newlands" loading="eager"><div><time>1864–1865</time><h2>John Newlands</h2><p>Proposed the <strong>Law of Octaves</strong>: when elements were arranged by increasing atomic weight, similar properties tended to recur at every eighth element. The pattern worked best among lighter elements and was initially criticized.</p></div></article>
+        <article class="history-person"><img src="/resources/history-julius-lothar-meyer.jpg" alt="Portrait of Julius Lothar Meyer" loading="eager"><div><time>1869–1870</time><h2>Julius Lothar Meyer</h2><p>Independently developed a periodic classification based on atomic weight and valence. His graph of atomic volume against atomic weight showed repeating physical-property patterns, supporting the idea of periodicity.</p></div></article>
+        <article class="history-person"><img src="/resources/history-dmitri-mendeleev.jpg" alt="Portrait of Dmitri Mendeleev" loading="eager"><div><time>1869</time><h2>Dmitri Mendeleev</h2><p>Published a table arranging elements mainly by increasing atomic weight and recurring chemical properties. He deliberately left <strong>gaps for undiscovered elements</strong>, predicted their properties, and sometimes adjusted the order to keep chemically similar elements together. Discoveries such as gallium and germanium strongly supported his system.</p></div></article>
+        <article class="history-person"><img src="/resources/history-william-ramsay.jpg" alt="Portrait of William Ramsay" loading="eager"><div><time>1894–1898</time><h2>William Ramsay</h2><p>With collaborators, helped identify and isolate the <strong>noble gases</strong>, including argon, helium, neon, krypton, and xenon. Their discovery added a new family to the periodic table.</p></div></article>
+        <article class="history-person"><img src="/resources/history-henry-moseley.jpg" alt="Portrait of Henry Moseley" loading="eager"><div><time>1913</time><h2>Henry Moseley</h2><p>Used X-ray spectra to show that each element has a characteristic <strong>atomic number</strong>. Ordering elements by atomic number—not atomic mass—resolved inconsistencies in earlier tables and established the basis of the modern periodic law.</p></div></article>
+        <article class="history-person"><img src="/resources/history-glenn-seaborg.jpg" alt="Glenn T. Seaborg standing beside a periodic table" loading="eager"><div><time>1940s–1950s</time><h2>Glenn T. Seaborg</h2><p>Helped discover several transuranium elements and advanced the <strong>actinide concept</strong>, placing the actinide series beneath the lanthanides. This proposal helped shape the familiar modern layout.</p></div></article>
+      </div>
+      <p class="history-sources">Historical references: <a href="https://www.asbmb.org/asbmb-today/science/020721/a-brief-history-of-the-periodic-table" target="_blank" rel="noopener noreferrer">ASBMB – A brief history of the periodic table</a> · <a href="https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table" target="_blank" rel="noopener noreferrer">OpenStax Chemistry 2e – The periodic table</a> · <a href="https://periodic-table.rsc.org/about" target="_blank" rel="noopener noreferrer">Royal Society of Chemistry</a></p>
+    </section>
+    <section id="atomic-models-screen" class="atomic-models-screen" hidden>
+      <header class="atomic-models-topbar"><strong>Dynamic Periodic Table Explorer</strong><button type="button" id="atomic-models-home" class="atomic-models-back">← Back</button></header>
+      <main class="atomic-models-content">
+        <div class="atomic-models-intro"><span class="atomic-models-accent"></span><h1>Historical Development<br class="atomic-title-break"> of Atomic Models</h1><p>From solid spheres to quantum clouds — the evolution of the atomic model.</p></div>
+        <div class="atomic-model-grid">
+          <article class="atomic-model-card"><span class="atomic-model-tag">1. Solid Sphere Model</span><div class="atomic-model-body"><div class="atomic-model-copy"><h2>John Dalton</h2><time>1803</time><p>Atoms are indivisible, solid spheres. Each element is made of its own kind of atom.</p></div><div class="model-visual dalton-visual" role="img" aria-label="Dalton model: one solid sphere"><span></span></div></div><details class="atomic-model-more"><summary>Learn More <span>→</span></summary><p>Dalton pictured atoms as tiny, solid particles. In his theory, atoms of one element were alike in mass and properties, and compounds formed when atoms combined in simple whole-number ratios.</p></details></article>
+          <article class="atomic-model-card"><span class="atomic-model-tag">2. Plum Pudding Model</span><div class="atomic-model-body"><div class="atomic-model-copy"><h2>J. J. Thomson</h2><time>1904</time><p>Electrons are embedded throughout a diffuse, positively charged sphere.</p></div><div class="model-visual thomson-visual" role="img" aria-label="Thomson plum pudding model: electrons embedded in a positive sphere"><span></span><i></i><i></i><i></i><i></i><i></i><i></i></div></div><details class="atomic-model-more"><summary>Learn More <span>→</span></summary><p>After discovering the electron, Thomson proposed that negative electrons were embedded in a spread-out region of positive charge. The atom as a whole was electrically neutral; there was no central nucleus in this model.</p></details></article>
+          <article class="atomic-model-card"><span class="atomic-model-tag">3. Nuclear Model</span><div class="atomic-model-body"><div class="atomic-model-copy"><h2>Ernest Rutherford</h2><time>1911</time><p>Atoms have a tiny, dense, positively charged nucleus and are mostly empty space.</p></div><div class="model-visual rutherford-visual" role="img" aria-label="Rutherford nuclear model with a central nucleus and orbiting electrons"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><b></b><i></i><i></i></div></div><details class="atomic-model-more"><summary>Learn More <span>→</span></summary><p>Evidence from the gold-foil experiment showed that most alpha particles passed through foil, while a few were strongly deflected. Rutherford concluded that positive charge and most atomic mass are concentrated in a very small nucleus.</p></details></article>
+          <article class="atomic-model-card"><span class="atomic-model-tag">4. Planetary Model (Bohr Model)</span><div class="atomic-model-body"><div class="atomic-model-copy"><h2>Niels Bohr</h2><time>1913</time><p>Electrons occupy specific energy levels around the nucleus.</p></div><div class="model-visual bohr-visual" role="img" aria-label="Bohr model with electrons on fixed circular energy levels"><span class="bohr-ring ring-one"></span><span class="bohr-ring ring-two"></span><span class="bohr-ring ring-three"></span><b></b><i></i><i></i><i></i></div></div><details class="atomic-model-more"><summary>Learn More <span>→</span></summary><p>Bohr proposed that electrons can occupy only certain allowed energy levels. They absorb or emit specific amounts of energy when moving between levels. This model successfully explained important features of hydrogen’s spectrum.</p></details></article>
+          <article class="atomic-model-card"><span class="atomic-model-tag">5. Quantum Mechanical Model</span><div class="atomic-model-body"><div class="atomic-model-copy"><h2>Erwin Schrödinger</h2><time>1926</time><p>Electrons are described by orbitals — regions of probability, not fixed paths.</p></div><div class="model-visual schrodinger-visual" role="img" aria-label="Quantum mechanical model showing an electron probability cloud around a nucleus"><span></span><b></b></div></div><details class="atomic-model-more"><summary>Learn More <span>→</span></summary><p>Schrödinger’s wave equation describes electron behavior using wavefunctions. The square of a wavefunction gives the probability density for finding an electron; orbitals are not literal tracks followed by electrons.</p></details></article>
+        </div>
+        <p class="atomic-models-note">These models are scientific representations developed from experimental evidence. Each model refined or replaced important parts of earlier explanations.</p>
+      </main>
+      <section class="atomic-detail-view" id="atomic-detail-view" aria-hidden="true">
+        <button type="button" class="atomic-detail-back" id="atomic-detail-back">← All atomic models</button>
+        <div class="atomic-detail-heading"><span>INTERACTIVE 3D MODEL</span><h2 id="atomic-detail-title"></h2><p id="atomic-detail-subtitle"></p></div>
+        <div class="atomic-detail-stage" id="atomic-detail-stage" aria-label="Drag to rotate the 3D atomic model" role="application">
+          <div class="atomic-detail-model" id="atomic-detail-model"></div>
+          <span class="atomic-detail-hint">↔ Drag to rotate · Explore every angle</span>
+          <div id="dalton-controls" class="dalton-controls" hidden>
+            <button type="button" id="dalton-menu-toggle" aria-label="Open sphere controls">☷</button>
+            <div id="dalton-control-panel" hidden>
+              <strong>Sphere Controls</strong>
+              <button type="button" id="dalton-cutaway">Cross-Section <span id="dalton-cutaway-status">Off</span></button>
+              <button type="button" id="dalton-auto-rotate">Auto-Rotate <span id="dalton-rotate-status">On</span></button>
+              <button type="button" id="dalton-reset-camera">Reset Camera</button>
+            </div>
+          </div>
+        </div>
+        <p class="atomic-detail-description" id="atomic-detail-description"></p>
+      </section>
+    </section>
+    <section id="creator-screen" class="creator-screen" hidden>
+      <main class="creator-content">
+        <div class="creator-emblem" aria-hidden="true">⚗</div>
+        <p class="creator-eyebrow">MEET THE CREATOR</p>
+        <article class="creator-panel">
+          <figure class="creator-photo"><img src="/resources/creator-kim-amor.jpg" alt="Photo of Kim A. Amor, creator of Kimistry" loading="eager" decoding="async"></figure>
+          <p class="creator-label">CREATED BY</p>
+          <h2>KIM A. AMOR</h2>
+          <div class="creator-divider"></div>
+          <p>Kimistry was created to help Grade 8 learners understand Chemistry better through interactive lessons, visual explorations, and engaging activities.</p>
+          <p>Its goal is to make Chemistry easier to explore, understand, and enjoy.</p>
+          <p>Kim is a teacher at Bal-os National High School and also enjoys cleaning and keeping the surroundings tidy.</p>
+        </article>
+      </main>
+    </section>
+    <div id="app-workspace" hidden>
+    <header>
+      <div class="workspace-heading"><button type="button" id="home-button" class="home-button">← Home</button><h1>Dynamic Periodic Table Explorer</h1></div>
+      <p class="workspace-description">Explore chemistry through one interactive table.</p>
+    </header>
+    <main>
+      <section class="controls">
+        <h2>Choose What to Explore</h2>
+        <select id="mode">
+          <option value="default">Reset / Default View</option>
+          <option value="groups">Show Groups</option>
+          <option value="periods">Show Periods</option>
+          <option value="classification">Show Metals, Metalloids &amp; Nonmetals</option>
+          <option value="blocks">Show Periodic Table Blocks (s, p, d, f)</option>
+          <option value="valence">Show Number of Valence Electrons</option>
+          <option value="size">Show Atomic Size Trend</option>
+          <option value="ionization">Show Ionization Energy Trend</option>
+          <option value="reactivity">Show Reactivity Trend</option></select
+        ><input
+          id="search"
+          placeholder="Search name, symbol or atomic number"
+        /><label id="subwrap" hidden
+          >Reactivity
+          <select id="sub">
+            <option value="metal">Metal</option>
+            <option value="nonmetal">Nonmetal</option>
+          </select></label
+        >
+        <p id="note"></p>
+      </section>
+      <section class="table-panel">
+        <div class="scroll"><div id="table" class="ptable"></div></div>
+        <div id="legend"></div>
+      </section>
+      <section class="details">
+        <article>
+          <h2 id="heading">Periodic patterns</h2>
+          <p id="explain">Choose a mode to explore.</p>
+          <p id="arrows"></p>
+          <p id="caveat">Trends are general and have exceptions.</p>
+        </article>
+        <article id="detail">
+          <h2>Element details</h2>
+          <p>Select a tile.</p>
+        </article>
+      </section>
+    </main>
+    </div>
+    <script>
+      // Keep the browser and installed-app system bars visible on every page.
+      // Fullscreen mode is intentionally not requested by Kimistry.
+      /*
+      const syncFullscreenButton = () => {
+        const active = Boolean(document.fullscreenElement);
+        fullscreenBtn.textContent = active ? "⤢ Exit fullscreen" : "⛶ Fullscreen";
+        fullscreenBtn.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+      };
+      fullscreenBtn.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();          } else {
+            await document.documentElement.requestFullscreen();
+          }
+        } catch (error) {
+          fullscreenBtn.textContent = "Fullscreen unavailable in this browser";
+        }
+      });
+      document.addEventListener("fullscreenchange", syncFullscreenButton);
+      if (!document.documentElement.requestFullscreen) {
+        fullscreenBtn.textContent = "Open from Home screen for fullscreen";
+      }
+      */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+      }
+    </script>
+    <script type="module" src="./src/main.ts"></script>
+    <script type="module">
+      const home=document.getElementById('home-screen');
+      const workspace=document.getElementById('app-workspace');
+      const showWorkspace=()=>{home.hidden=true;workspace.hidden=false;history.pushState({workspaceView:true},'','#table');window.scrollTo(0,0);};
+      const historyScreen=document.getElementById('history-screen');
+      const atomicModelsScreen=document.getElementById('atomic-models-screen');
+      const launcherTrack=document.querySelector('.home-launchers');
+      const launcherCards=Array.from(launcherTrack.querySelectorAll('.home-launcher'));
+      const launcherNames=launcherCards.map(card=>card.querySelector('strong')?.textContent||'Learning section');
+      let activeLauncher=1;
+      let swipeStartX=0;
+      let swipeStartY=0;
+      let swipePointer=null;
+      let swipeLastX=0;
+      let swipeLastTime=0;
+      let swipeVelocity=0;
+      let swipeDragging=false;
+      let suppressSwipeClick=false;
+      let carouselAnimating=false;
+      let pendingLauncherSteps=0;
+      let pendingLauncherDirection=0;
+      let swipePeakVelocity=0;
+      let momentumFrame=0;
+      let momentumActive=false;
+      let momentumProgress=0;
+      let momentumDirection=0;
+      let momentumTarget=0;
+      let ignoreLauncherClicksUntil=0;
+      let rotationGuardUntil=0;
+      let lastHomeOrientation=window.innerWidth>window.innerHeight?'landscape':'portrait';
+      // A launcher click is valid only if a fresh pointer press began on a launcher
+      // in the current orientation. This rejects stale clicks synthesized by rotation.
+      let launcherPointerDownAt=0;
+      let launcherPointerDownEpoch=0;
+      let launcherPointerDownOrientation='';
+      let launcherPointerId=-1;
+      let launcherPointerCard=null;
+      let launcherReleasedCard=null;
+      let launcherGestureReady=false;
+      let homeOrientationEpoch=0;
+      const readHomeOrientation=()=>window.innerWidth>window.innerHeight?'landscape':'portrait';
+      const readOrientationSignature=()=>readHomeOrientation()+':'+(screen.orientation?.angle??'na');
+      const resetLauncherGesture=()=>{
+        launcherPointerDownAt=0;
+        launcherPointerDownOrientation='';
+        launcherPointerId=-1;
+        launcherPointerCard=null;
+        launcherGestureReady=false;
+      };
+      // A launcher activation requires a complete, trusted pointerdown→pointerup
+      // on the same tile, with no orientation/viewport change during that gesture.
+      // This rejects Android's stale touch completion when rotation changes hit-testing.
+      const isFirstLayerLauncher=card=>{
+        if(!card||!launcherCards.includes(card)||getComputedStyle(card).pointerEvents==='none')return false;
+        const z=Number(getComputedStyle(card).zIndex)||0;
+        return launcherCards.every(other=>other===card||getComputedStyle(other).pointerEvents==='none'||z>=(Number(getComputedStyle(other).zIndex)||0));
+      };
+      document.addEventListener('pointerdown',event=>{
+        resetLauncherGesture();
+        launcherReleasedCard=null;
+        if(home.hidden||performance.now()<rotationGuardUntil||!event.isTrusted||!event.isPrimary)return;
+        const card=event.target.closest?.('.home-launcher');
+        if(!isFirstLayerLauncher(card))return;
+        launcherPointerDownAt=performance.now();
+        launcherPointerDownEpoch=homeOrientationEpoch;
+        launcherPointerDownOrientation=readOrientationSignature();
+        launcherPointerId=event.pointerId;
+        launcherPointerCard=card;
+      },true);
+      document.addEventListener('pointerup',event=>{
+        const card=event.target.closest?.('.home-launcher');
+        launcherGestureReady=Boolean(
+          !home.hidden&&event.isTrusted&&launcherPointerId===event.pointerId&&
+          launcherPointerCard&&isFirstLayerLauncher(launcherPointerCard)&&
+          launcherPointerDownAt>0&&launcherPointerDownEpoch===homeOrientationEpoch&&
+          launcherPointerDownOrientation===readOrientationSignature()&&
+          performance.now()-launcherPointerDownAt<1800&&
+          performance.now()>=rotationGuardUntil
+        );
+        launcherReleasedCard=launcherGestureReady?launcherPointerCard:null;
+        launcherPointerDownAt=0;
+        launcherPointerId=-1;
+        launcherPointerCard=null;
+        launcherPointerDownOrientation='';
+      },true);
+      document.addEventListener('pointercancel',resetLauncherGesture,true);
+      // Install this guard on document capture, ahead of the launcher-track handler.
+      // Android may synthesize a trusted click at the old touch point during rotation.
+      const armHomeRotationGuard=()=>{
+        if(home.hidden)return;
+        homeOrientationEpoch++;
+        launcherPointerDownAt=0;
+        rotationGuardUntil=performance.now()+1800;
+        ignoreLauncherClicksUntil=rotationGuardUntil;
+        swipePointer=null;
+        suppressSwipeClick=false;
+        clearDrag();
+      };
+      document.addEventListener('click',event=>{
+        if(!home.hidden&&performance.now()<rotationGuardUntil){
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },true);
+      const paintLauncher3D=(offset)=>{
+        launcherCards.forEach((card,index)=>{
+          const relOffset=index-offset;
+          const distance=Math.abs(relOffset);
+          const translateX=relOffset*67;
+          const translateZ=-distance*150;
+          const rotateY=relOffset*-25;
+          const scale=Math.max(.5,1-distance*.15);
+          const opacity=distance>2?0:Math.max(0,1-distance*.25);
+          card.style.transform='translate(-50%,-50%) translateX('+translateX.toFixed(3)+'%) translateZ('+translateZ.toFixed(2)+'px) rotateY('+rotateY.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';
+          card.style.opacity=opacity.toFixed(3);
+          card.style.zIndex=String(Math.round(100-distance*10));
+          card.style.filter=distance<.3?'brightness(1)':'brightness('+Math.max(.4,.7-distance*.1).toFixed(3)+')';
+          card.style.pointerEvents=distance<1.15?'auto':'none';
+        });
+      };
+      const paintLauncherCarousel=()=>{
+        launcherCards.forEach((card,index)=>{
+          const offset=index-activeLauncher;
+          card.classList.toggle('is-active',offset===0);
+          card.classList.toggle('is-previous',offset===-1);
+          card.classList.toggle('is-next',offset===1);
+          card.classList.toggle('is-hidden-card',Math.abs(offset)>1);
+          card.setAttribute('aria-current',offset===0?'true':'false');
+          card.setAttribute('tabindex',offset===0?'0':'-1');
+          card.setAttribute('aria-label',(offset===0?'Selected: ':'Bring to center: ')+launcherNames[index]);
+        });
+        paintLauncher3D(activeLauncher);
+        launcherTrack.dataset.activeIndex=String(activeLauncher);
+        const hint=document.getElementById('carousel-hint');
+        if(hint)hint.textContent=launcherNames[activeLauncher]+' · Swipe to explore';
+      };
+      const animateLauncherStep=(step)=>{
+        if(carouselAnimating)return;
+        const nextIndex=Math.max(0,Math.min(launcherCards.length-1,activeLauncher+step));
+        if(nextIndex===activeLauncher)return;
+        // Use the same staged handoff for taps, keyboard navigation and swipes.
+        // This keeps every navigation path on one continuous animation curve.
+        animateLauncherMomentum(step>0?1:-1,1,600,0);
+      };
+      const clearMomentumStyles=()=>{
+        launcherCards.forEach(card=>{
+          card.style.removeProperty('transform');
+          card.style.removeProperty('opacity');
+          card.style.removeProperty('filter');
+          card.style.removeProperty('z-index');
+          card.style.removeProperty('pointer-events');
+        });
+        launcherTrack.classList.remove('is-momentum');
+        momentumActive=false;
+        momentumProgress=0;
+        momentumDirection=0;
+        momentumTarget=0;
+        momentumFrame=0;
+      };
+      const stopMomentumAtNearest=()=>{
+        if(!momentumActive)return;
+        if(momentumFrame)cancelAnimationFrame(momentumFrame);
+        const nearest=Math.max(0,Math.min(launcherCards.length-1,Math.round(activeLauncher+momentumDirection*momentumProgress)));
+        activeLauncher=nearest;
+        clearMomentumStyles();
+        paintLauncherCarousel();
+        carouselAnimating=false;
+        pendingLauncherSteps=0;
+        pendingLauncherDirection=0;
+      };
+      const animateLauncherMomentum=(direction,steps,duration,initialProgress=0)=>{
+        if(carouselAnimating||steps<1)return;
+        carouselAnimating=true;
+        momentumActive=true;
+        momentumDirection=direction;
+        const startProgress=Math.max(0,Math.min(steps,initialProgress));
+        momentumProgress=startProgress;
+        momentumTarget=Math.max(0,Math.min(launcherCards.length-1,activeLauncher+direction*steps));
+        launcherTrack.classList.add('is-momentum');
+        launcherCards.forEach(card=>{
+          card.classList.remove('is-outgoing','is-incoming','is-queued');
+          card.style.removeProperty('--release-x');
+          card.style.removeProperty('--release-scale');
+          card.style.removeProperty('--incoming-release-scale');
+          card.style.removeProperty('--incoming-release-z');
+        });
+        const sideFraction=window.matchMedia('(max-width:520px)').matches?.58:
+          window.matchMedia('(min-width:700px)').matches?.67:.61;
+        const sideScale=parseFloat(getComputedStyle(launcherTrack).getPropertyValue('--carousel-side-scale'))||.78;
+        const sideRotate=parseFloat(getComputedStyle(launcherTrack).getPropertyValue('--carousel-side-rotate'))||13;
+        // Give every card a complete handoff window. A fast flick can cover
+        // several cards, but it must not compress each handoff into a fraction
+        // of the original duration.
+        // Match the initial momentum velocity to the finger's release velocity.
+        // The existing easing curve and staged handoff remain unchanged.
+        const perStepDuration=Math.max(500,Math.min(1300,duration*1.35));
+        const totalDuration=perStepDuration*(steps-startProgress);
+        const startTime=performance.now();
+        const clamp01=value=>Math.max(0,Math.min(1,value));
+        const smooth=value=>{const t=clamp01(value);return t*t*(3-2*t);};        const easeOut=value=>{const t=clamp01(value);return 1-Math.pow(1-t,3);};
+        const paintProgress=progress=>{
+          paintLauncher3D(activeLauncher+direction*progress);
+        };
+        const tick=now=>{
+          if(!momentumActive)return;
+          const linear=Math.min(1,(now-startTime)/Math.max(1,totalDuration));
+          const eased=1-Math.pow(1-linear,2.4);
+          momentumProgress=startProgress+(steps-startProgress)*eased;
+          paintProgress(momentumProgress);
+          if(linear<1){
+            momentumFrame=requestAnimationFrame(tick);
+          }else{
+            activeLauncher=momentumTarget;
+            clearMomentumStyles();
+            paintLauncherCarousel();
+            carouselAnimating=false;
+            pendingLauncherSteps=0;
+            pendingLauncherDirection=0;
+          }
+        };
+        // Preserve the held drag position as the exact first release frame.
+        paintProgress(startProgress);
+        momentumFrame=requestAnimationFrame(tick);
+      };
+      const moveLauncher=(step)=>animateLauncherStep(step);
+      const showHistory=()=>{home.hidden=true;workspace.hidden=true;atomicModelsScreen.hidden=true;historyScreen.hidden=false;history.pushState({historyView:true},'','#history');window.scrollTo(0,0);};
+      const showAtomicModels=()=>{home.hidden=true;workspace.hidden=true;historyScreen.hidden=true;atomicModelsScreen.hidden=false;history.pushState({atomicModelsView:true},'','#atomic-models');window.scrollTo(0,0);};
+      launcherTrack.addEventListener('click',event=>{
+        // Use the browser's completed click as the activation signal. On Android,
+        // pointerup can be retargeted or cancelled during fast taps; requiring a
+        // separately matched pointer sequence made users tap the same tile twice.
+        const pressedCard=launcherReleasedCard;
+        launcherReleasedCard=null;
+        resetLauncherGesture();
+        if(!event.isTrusted){
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        // Mobile browsers can synthesize a click at the old touch coordinates when
+        // the device rotates. Ignore that stale activation, not the carousel itself.
+        if(performance.now()<ignoreLauncherClicksUntil){
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        // A completed horizontal drag can generate a synthetic click. Consume it
+        // so hit-testing cannot overwrite the card selected by the swipe.
+        if(suppressSwipeClick){
+          suppressSwipeClick=false;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        // A normal tap opens only the currently front-most tile. Side tiles remain
+        // swipe-only, even when part of their cards are visibly exposed.
+        const eventCard=event.target.closest?.('.home-launcher');
+        const card=pressedCard||eventCard;
+        if(card!==launcherCards[activeLauncher]||!isFirstLayerLauncher(card)){
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        const destination=card.dataset.open;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if(destination==='table'){showWorkspace();return;}
+        if(destination==='history'){showHistory();return;}
+        if(destination==='atomic-models'){showAtomicModels();return;}
+        if(destination==='games'){
+          showWorkspace();
+          requestAnimationFrame(()=>document.dispatchEvent(new Event('open-aufbau-game')));
+          return;
+        }
+        if(destination==='build-atom'){
+          requestAnimationFrame(()=>document.dispatchEvent(new Event('open-build-atom-game')));
+        }
+      },true);
+      const clearDrag=()=>{
+        launcherTrack.classList.remove('is-dragging');
+        launcherCards.forEach(card=>{
+          card.style.removeProperty('--drag-x');
+          card.style.removeProperty('--drag-scale');
+          card.style.removeProperty('--live-scale');
+          card.style.removeProperty('--live-z');
+          card.style.removeProperty('--live-x');
+          card.style.removeProperty('--live-rotate');
+          card.style.removeProperty('--drag-rotate');
+        });
+        swipeDragging=false;
+      };
+      const handleHomeOrientationChange=()=>{
+        if(home.hidden)return;
+        lastHomeOrientation=window.innerWidth>window.innerHeight?'landscape':'portrait';
+        armHomeRotationGuard();
+        // Keep the current card selected; rotation only changes the responsive layout.
+        if(!carouselAnimating)paintLauncherCarousel();
+      };
+      window.addEventListener('orientationchange',handleHomeOrientationChange);
+      window.addEventListener('resize',()=>{
+        const nextOrientation=window.innerWidth>window.innerHeight?'landscape':'portrait';
+        if(nextOrientation!==lastHomeOrientation)handleHomeOrientationChange();
+      });
+      if(screen.orientation?.addEventListener){
+        screen.orientation.addEventListener('change',handleHomeOrientationChange);
+      }
+      if(window.visualViewport){
+        window.visualViewport.addEventListener('resize',()=>{
+          if(!home.hidden&&readHomeOrientation()!==lastHomeOrientation)handleHomeOrientationChange();
+        });
+      }
+      launcherTrack.addEventListener('pointerdown',event=>{
+        if(!home.hidden&&performance.now()<rotationGuardUntil){
+          event.preventDefault();
+          return;
+        }
+        if(event.pointerType==='mouse'&&event.button!==0)return;
+        suppressSwipeClick=false;
+        swipeStartX=event.clientX;swipeStartY=event.clientY;swipeLastX=event.clientX;
+        swipeLastTime=performance.now();swipeVelocity=0;swipePeakVelocity=0;swipePointer=event.pointerId;swipeDragging=false;
+      });
+      launcherTrack.addEventListener('pointermove',event=>{
+        if(swipePointer!==event.pointerId)return;
+        const dx=event.clientX-swipeStartX;const dy=event.clientY-swipeStartY;
+        if(!swipeDragging&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.1){
+          swipeDragging=true;launcherTrack.classList.add('is-dragging');
+        }
+        if(!swipeDragging)return;
+        if(carouselAnimating){
+          if(event.cancelable)event.preventDefault();
+          return;
+        }
+        const now=performance.now();const elapsed=Math.max(1,now-swipeLastTime);
+        swipeVelocity=(event.clientX-swipeLastX)/elapsed;
+        swipePeakVelocity=Math.max(swipePeakVelocity,Math.abs(swipeVelocity));
+        swipeLastX=event.clientX;swipeLastTime=now;
+        // Live tracking: the outgoing tile follows the finger and shrinks with
+        // the drag. The incoming side tile stays at its horizontal slot while
+        // it grows toward the viewer in direct proportion to finger travel.
+        const outgoing=launcherCards[activeLauncher];
+        const sideFraction=window.matchMedia('(max-width:520px)').matches?.58:
+          window.matchMedia('(min-width:700px)').matches?.67:.61;
+        const sideLimit=outgoing.offsetWidth*sideFraction;
+        const boundedDx=Math.max(-sideLimit,Math.min(sideLimit,dx));
+        const sideScale=parseFloat(getComputedStyle(launcherTrack).getPropertyValue('--carousel-side-scale'))||.78;
+        const sideRotate=parseFloat(getComputedStyle(launcherTrack).getPropertyValue('--carousel-side-rotate'))||13;
+        const progress=Math.min(1,Math.abs(boundedDx)/Math.max(1,outgoing.offsetWidth*sideFraction));
+        const incoming=launcherCards[activeLauncher+(dx<0?1:-1)];        // Match the live drag geometry to the momentum controller so release
+        // continues from the held position instead of resetting to center.
+        outgoing.style.setProperty('--drag-x',boundedDx+'px');
+        outgoing.style.setProperty('--drag-scale',(1-(1-sideScale)*progress).toFixed(3));
+        outgoing.style.setProperty('--drag-rotate',((dx<0?1:-1)*sideRotate*progress).toFixed(2)+'deg');
+        if(incoming){
+          // Let the outgoing tile yield before the incoming tile advances.
+          // Keep the second-layer tile completely still until the outgoing
+          // tile has yielded most of its side travel.
+          const incomingProgress=Math.max(0,Math.min(1,(progress-.72)/.28));
+          const easedIncoming=incomingProgress*incomingProgress*(3-2*incomingProgress);
+          incoming.style.setProperty('--live-x',((dx<0?1:-1)*sideFraction*100*(1-easedIncoming)).toFixed(3)+'%');
+          incoming.style.setProperty('--live-scale',(sideScale+(1-sideScale)*easedIncoming).toFixed(3));
+          incoming.style.setProperty('--live-rotate',((dx<0?-1:1)*sideRotate*(1-easedIncoming)).toFixed(2)+'deg');
+          incoming.style.setProperty('--live-z',(easedIncoming*55).toFixed(1)+'px');
+        }
+        if(event.cancelable)event.preventDefault();
+      },{passive:false});
+      launcherTrack.addEventListener('pointerup',event=>{
+        if(swipePointer!==event.pointerId)return;
+        const dx=event.clientX-swipeStartX;const dy=event.clientY-swipeStartY;
+        const now=performance.now();
+        const finalElapsed=Math.max(1,now-swipeLastTime);
+        const finalDelta=event.clientX-swipeLastX;
+        // Prefer the latest pointer-move velocity when pointerup contributes
+        // only a tiny coordinate correction; this avoids under-reading a fast flick.
+        const releaseVelocity=Math.abs(finalDelta)>=3&&finalElapsed<=45?finalDelta/finalElapsed:swipeVelocity;
+        const speed=Math.abs(releaseVelocity);
+        swipePointer=null;
+        const horizontal=swipeDragging&&Math.abs(dx)>Math.abs(dy)*1.1;
+        const direction=dx<0?1:-1;
+        const availableSteps=direction>0?launcherCards.length-1-activeLauncher:activeLauncher;
+        // Classify from release motion only; an earlier quick movement followed
+        // by a slow finish must not trigger extra cards.
+        let travelSteps=speed>=1.8?3:speed>=1.0?2:1;
+        travelSteps=Math.min(travelSteps,availableSteps);
+        const shouldAdvance=horizontal&&availableSteps>0&&(Math.abs(dx)>32||speed>.42);
+        if(horizontal)suppressSwipeClick=true;
+        const releaseOutgoing=launcherCards[activeLauncher];
+        const releaseSideFraction=window.matchMedia('(max-width:520px)').matches?.58:
+          window.matchMedia('(min-width:700px)').matches?.67:.61;
+        const releaseProgress=horizontal&&releaseOutgoing?Math.min(1,Math.abs(dx)/Math.max(1,releaseOutgoing.offsetWidth*releaseSideFraction)):0;
+        clearDrag();
+        if(shouldAdvance&&!carouselAnimating){
+          // Continue from the exact held drag fraction, preserving release speed.
+          // The ease-out curve starts at 3.2 times its average progress rate.
+          // Derive duration from measured finger speed and the actual side travel
+          // distance so release momentum continues at the same perceived speed.
+          const sideTravel=releaseOutgoing.offsetWidth*releaseSideFraction;
+          const duration=speed>.02?Math.max(320,Math.min(900,2.4*sideTravel/speed)):680;
+          animateLauncherMomentum(direction,travelSteps,duration,releaseProgress);
+        }else if(!horizontal&&carouselAnimating){
+          pendingLauncherSteps=0;
+          pendingLauncherDirection=0;
+        }
+      });
+      launcherTrack.addEventListener('pointercancel',()=>{swipePointer=null;clearDrag();});
+      launcherTrack.addEventListener('keydown',event=>{
+        if(event.key==='ArrowRight'){event.preventDefault();moveLauncher(1);}
+        if(event.key==='ArrowLeft'){event.preventDefault();moveLauncher(-1);}
+      });
+      paintLauncherCarousel();
+      document.getElementById('history-home').addEventListener('click',()=>history.back());
+      document.getElementById('atomic-models-home').addEventListener('click',()=>history.back());
+
+      // Tapping a diagram morphs that exact illustration into a full-screen interactive model.
+      const atomicDetail=document.getElementById('atomic-detail-view');
+      const atomicDetailStage=document.getElementById('atomic-detail-stage');
+      const atomicDetailModel=document.getElementById('atomic-detail-model');
+      const atomicDetailTitle=document.getElementById('atomic-detail-title');
+      const atomicDetailSubtitle=document.getElementById('atomic-detail-subtitle');
+      const atomicDetailDescription=document.getElementById('atomic-detail-description');
+      const atomicDetailHeading=atomicDetail.querySelector('.atomic-detail-heading');
+      const atomicDetailBack=document.getElementById('atomic-detail-back');
+      const atomicDetailHeadingHidden=hidden=>{
+        atomicDetailHeading.hidden=hidden;
+        atomicDetailStage.hidden=hidden;
+        atomicDetailDescription.hidden=hidden;
+        atomicDetail.style.background=hidden?'#1a1a2e':'transparent';
+      };
+      let atomicDetailOpen=false;
+      let atomicModelsReturnScrollY=0;
+      let atomicRotation={x:-12,y:24};
+      let atomicDrag=null;
+      const atomicModelInfo=[
+        {name:'Solid Sphere Model',scientist:'John Dalton · 1803',description:'Dalton described atoms as tiny, indivisible solid spheres. This 3D view represents the simple, uniform particle in his model.',kind:'dalton'},
+        {name:'Plum Pudding Model',scientist:'J. J. Thomson · 1904',description:'Thomson proposed a diffuse sphere of positive charge with negatively charged electrons embedded throughout it. There is no central nucleus in this model.',kind:'thomson'},
+        {name:'Nuclear Model',scientist:'Ernest Rutherford · 1911',description:'Rutherford’s model places nearly all positive charge and mass in a tiny central nucleus, with electrons outside it and mostly empty space in between.',kind:'rutherford'},
+        {name:'Planetary Model (Bohr Model)',scientist:'Niels Bohr · 1913',description:'Bohr proposed that electrons occupy specific allowed energy levels. The circular rings here represent those quantized levels, not literal planetary tracks.',kind:'bohr'},
+        {name:'Quantum Mechanical Model',scientist:'Erwin Schrödinger · 1926',description:'The modern model describes electrons with wavefunctions. The cloud represents regions of probability rather than fixed electron paths.',kind:'quantum'}
+      ];
+      // Build each model from real 3D vertices and render it with WebGL.
+      // The same geometry is used by the moving morph clone and the final viewer.
+      const atomicCanvasMarkup=()=>'<canvas class="atomic-webgl-canvas" aria-label="Interactive three-dimensional atomic model"></canvas>';
+      const atomicRenderers=[];
+      const makeAtomicRenderer=(canvas,kind)=>{
+        const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+        if(!gl){canvas.dataset.webgl='unavailable';return {render(){},destroy(){}};}
+        const vertexSource=`
+          attribute vec3 aPosition;
+          attribute vec3 aNormal;
+          attribute vec3 aColor;
+          uniform vec2 uRotation;
+          uniform float uPointSize;
+          uniform float uAlpha;
+          varying vec3 vNormal;
+          varying vec3 vColor;
+          varying vec3 vPosition;
+          void main(){
+            float cx=cos(uRotation.x),sx=sin(uRotation.x);
+            float cy=cos(uRotation.y),sy=sin(uRotation.y);
+            vec3 p=vec3(aPosition.x, aPosition.y*cx-aPosition.z*sx, aPosition.y*sx+aPosition.z*cx);
+            vec3 n=vec3(aNormal.x, aNormal.y*cx-aNormal.z*sx, aNormal.y*sx+aNormal.z*cx);
+            p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
+            n=vec3(n.x*cy+n.z*sy,n.y,-n.x*sy+n.z*cy);
+            float depth=3.2-p.z;
+            gl_Position=vec4(p.xy*2.45/depth,p.z*.18,1.0);
+            gl_PointSize=uPointSize;
+            vNormal=n;
+            vColor=aColor;
+            vPosition=p;
+          }`;
+        const fragmentSource=`
+          precision highp float;
+          varying vec3 vNormal;
+          varying vec3 vColor;
+          varying vec3 vPosition;
+          uniform float uAlpha;
+          uniform float uCutaway;
+          void main(){
+            if(uCutaway>.5 && vPosition.x>0.0)discard;
+            vec3 normal=normalize(vNormal);
+            // Shared camera-facing light with broad, smooth diffuse shading.
+            vec3 light=normalize(vec3(.16,.24,-1.0));
+            float diffuse=smoothstep(-.12,.82,dot(normal,light));
+            vec3 viewDirection=vec3(0.0,0.0,-1.0);
+            vec3 reflected=reflect(-light,normal);
+            float specular=pow(max(dot(reflected,viewDirection),0.0),24.0);
+            float shade=.78+.30*diffuse+.055*specular;
+            // No procedural stripe pattern: keep every model's surface clean.
+            gl_FragColor=vec4(vColor*shade,uAlpha);
+          }`;
+        const compile=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
+        const program=gl.createProgram();
+        gl.attachShader(program,compile(gl.VERTEX_SHADER,vertexSource));
+        gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragmentSource));
+        gl.linkProgram(program);
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+        gl.useProgram(program);
+        const positionLoc=gl.getAttribLocation(program,'aPosition');
+        const normalLoc=gl.getAttribLocation(program,'aNormal');
+        const colorLoc=gl.getAttribLocation(program,'aColor');
+        const rotationLoc=gl.getUniformLocation(program,'uRotation');
+        const pointSizeLoc=gl.getUniformLocation(program,'uPointSize');
+        const alphaLoc=gl.getUniformLocation(program,'uAlpha');
+        const cutawayLoc=gl.getUniformLocation(program,'uCutaway');
+        const buffer=gl.createBuffer();
+        const colors={stone:[.68,.68,.68],positive:[.91,.38,.58],electron:[.10,.68,.94],nucleus:[.92,.28,.24],orbit:[.25,.62,.78],cloud:[.26,.60,.94]};
+        const addSphere=(positions,normals,cols,cx,cy,cz,r,color,surfaceRelief=null)=>{
+          const lat=surfaceRelief?104:16,lon=surfaceRelief?144:24;
+          const point=(a,b)=>[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)];
+          for(let i=0;i<lat;i++)for(let j=0;j<lon;j++){
+            const a=i*Math.PI/lat,b=j*2*Math.PI/lon;
+            const p1=point(a,b),p2=point(a+Math.PI/lat,b),p3=point(a+Math.PI/lat,b+2*Math.PI/lon),p4=point(a,b+2*Math.PI/lon);
+            [p1,p2,p3,p1,p3,p4].forEach(p=>{
+              const relief=surfaceRelief?surfaceRelief(p):0;
+              positions.push(cx+p[0]*(r+relief),cy+p[1]*(r+relief),cz+p[2]*(r+relief));
+              normals.push(...p);
+              const vertexColor=typeof color==='function'?color(p):color;
+              cols.push(...vertexColor);
+            });
+          }
+        };
+        const addRing=(positions,cols,rx,ry,rz,tiltX,tiltY,tiltZ,color)=>{
+          for(let i=0;i<=160;i++){
+            const a=i*Math.PI*2/160;let x=Math.cos(a)*rx,y=Math.sin(a)*ry,z=0;
+            const x1=x*Math.cos(tiltZ)-y*Math.sin(tiltZ),y1=x*Math.sin(tiltZ)+y*Math.cos(tiltZ);
+            const y2=y1*Math.cos(tiltX)-z*Math.sin(tiltX),z2=y1*Math.sin(tiltX)+z*Math.cos(tiltX);
+            const x3=x1*Math.cos(tiltY)+z2*Math.sin(tiltY),z3=-x1*Math.sin(tiltY)+z2*Math.cos(tiltY);
+            positions.push(x3+0,y2+0,z3+0);cols.push(...color);
+          }
+        };
+        const render=()=>{
+          const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),dpr=Math.min(2,window.devicePixelRatio||1);
+          if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+          gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+          gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+          gl.uniform2f(rotationLoc,atomicRotation.x*Math.PI/180,atomicRotation.y*Math.PI/180);
+          gl.uniform1f(cutawayLoc,kind==='dalton'&&daltonCutaway?1:0);
+          const triangles=[],normals=[],triColors=[],lines=[],lineColors=[],points=[],pointColors=[];
+          const nucleus=colors.nucleus,electron=colors.electron,orbit=colors.orbit;
+          if(kind==='dalton'){
+            // Concrete-like relief: fine irregular aggregate, shallow pits, and
+            // a few elongated scars are displaced directly into the sphere mesh.
+            const reliefCenters=[];
+            for(let i=0;i<15;i++){
+              const y=1-2*(i+.5)/15;
+              const angle=i*2.3999632297;
+              const radial=Math.sqrt(1-y*y);
+              reliefCenters.push([Math.cos(angle)*radial,y,Math.sin(angle)*radial]);            }
+            const scarCenters=[
+              [.72,.18,.67],[-.55,.62,.55],[.12,-.78,.61],
+              [-.82,-.28,.42],[.48,-.68,-.55],[-.22,.34,-.91]
+            ].map(v=>{const m=Math.hypot(...v);return v.map(n=>n/m);});
+            // Natural concrete crazing: clustered, uneven fracture cells are
+            // deliberately irregular in size and placement, with warped edges.
+            const hash=(a,b,c)=>{
+              const v=Math.sin(a*127.1+b*311.7+c*74.7+19.19)*43758.5453;
+              return v-Math.floor(v);
+            };
+            const fractureSeeds=[];
+            const fractureAnchors=[];
+            for(let i=0;i<13;i++){
+              const y=1-2*(i+.5)/13,angle=i*2.3999632297+.31;
+              const radial=Math.sqrt(1-y*y);
+              fractureAnchors.push([Math.cos(angle)*radial,y,Math.sin(angle)*radial]);
+            }
+            fractureAnchors.forEach((anchor,index)=>{
+              const count=3+Math.floor(hash(index,4,9)*7);
+              for(let j=0;j<count;j++){
+                const jitter=.035+hash(index,j,2)*.24;
+                const a=hash(index,j,3)*Math.PI*2;
+                const b=(hash(index,j,5)-.5)*jitter;
+                const tangent=[-anchor[1],anchor[0],0];
+                const tl=Math.hypot(...tangent)||1;
+                const t=tangent.map(v=>v/tl);
+                const cross=[anchor[1]*t[2]-anchor[2]*t[1],anchor[2]*t[0]-anchor[0]*t[2],anchor[0]*t[1]-anchor[1]*t[0]];
+                const spread=anchor.map((v,k)=>v*Math.cos(jitter)+
+                  (t[k]*Math.cos(a)+cross[k]*Math.sin(a))*Math.sin(jitter));
+                const length=Math.hypot(...spread);
+                fractureSeeds.push(spread.map(v=>v/length));
+              }
+            });
+            const crackStrength=normal=>{
+              const warp=[
+                normal[0]+.035*Math.sin(normal[1]*17+normal[2]*11),
+                normal[1]+.031*Math.sin(normal[2]*19-normal[0]*13),
+                normal[2]+.033*Math.sin(normal[0]*15+normal[1]*21)
+              ];
+              const wl=Math.hypot(...warp),p=warp.map(v=>v/wl);
+              let nearest=2,second=2;
+              fractureSeeds.forEach(seed=>{
+                const dot=Math.max(-1,Math.min(1,p[0]*seed[0]+p[1]*seed[1]+p[2]*seed[2]));
+                const distance=1-dot;
+                if(distance<nearest){second=nearest;nearest=distance;}
+                else if(distance<second)second=distance;
+              });
+              const gap=Math.sqrt(Math.max(0,2*second))-Math.sqrt(Math.max(0,2*nearest));
+              const rough=hash(Math.floor(p[0]*180),Math.floor(p[1]*180),Math.floor(p[2]*180));
+              const width=.012+rough*.018+.009*Math.sin(p[0]*43+p[2]*29);
+              return Math.pow(Math.max(0,1-gap/width),1.18);
+            };
+            const concreteRelief=normal=>{
+              const fractures=crackStrength(normal);
+              const broadNoise=Math.sin(normal[0]*19+normal[1]*13-normal[2]*17)*.003+
+                Math.sin(normal[0]*37-normal[1]*29+normal[2]*23)*.0018;
+              const fineNoise=Math.sin(normal[0]*173+normal[1]*139-normal[2]*157)*.0011+
+                Math.sin(normal[0]*263-normal[1]*211+normal[2]*197)*.00065;
+              const crackRim=Math.exp(-Math.pow((fractures-.38)/.2,2));
+              let pits=0;
+              reliefCenters.forEach((center,i)=>{
+                const dot=Math.max(-1,Math.min(1,normal[0]*center[0]+normal[1]*center[1]+normal[2]*center[2]));
+                const d=Math.acos(dot),width=.025+(hash(i,2,8)*.055);
+                pits+=Math.exp(-Math.pow(d/width,2))*(.004+hash(i,4,3)*.009);
+              });
+              let scars=0;
+              scarCenters.forEach((center,i)=>{
+                const dot=Math.max(-1,Math.min(1,normal[0]*center[0]+normal[1]*center[1]+normal[2]*center[2]));
+                const d=Math.acos(dot),width=.008+hash(i,5,6)*.012;
+                scars+=Math.exp(-Math.pow(d/width,2))*(.004+hash(i,7,1)*.008);
+              });
+              return broadNoise+fineNoise-pits-scars-fractures*.019+crackRim*.004;
+            };
+            const concreteColor=normal=>{
+              const fractures=crackStrength(normal);
+              const grain=Math.sin(normal[0]*151+normal[1]*97-normal[2]*121)*.025+
+                Math.sin(normal[0]*239-normal[1]*181+normal[2]*203)*.014+
+                Math.sin(normal[0]*61+normal[1]*83+normal[2]*47)*.012;
+              const patch=hash(Math.floor(normal[0]*31),Math.floor(normal[1]*31),Math.floor(normal[2]*31));
+              const base=.39+grain+(patch-.5)*.065-fractures*.29;
+              return [base*.96,base,base*1.035];
+            };
+            addSphere(triangles,normals,triColors,0,0,0,.78,concreteColor,concreteRelief);
+          }
+          if(kind==='rutherford'||kind==='bohr'){
+            addSphere(triangles,normals,triColors,0,0,0,.16,nucleus);
+            const count=kind==='bohr'?3:2;
+            for(let i=0;i<count;i++){
+              const rx=.48+i*.18,ry=.31+i*.12,tx=(i===0?.2:i===1?1.05:1.65),ty=(i===0?.15:i===1?-.7:.65),tz=i*.72;
+              addRing(lines,lineColors,rx,ry,0,tx,ty,tz,orbit);
+              const angle=(i*1.8)+.6;
+              const ex=Math.cos(angle)*rx,ey=Math.sin(angle)*ry;
+              addSphere(triangles,normals,triColors,ex,ey,.02,.075,electron);
+              if(kind==='rutherford')addSphere(triangles,normals,triColors,-ex,-ey,-.02,.075,electron);
+            }
+          }
+          if(kind==='quantum'){
+            addSphere(triangles,normals,triColors,0,0,0,.13,nucleus);
+            // Deterministic 3D probability-density points form a volumetric cloud.
+            for(let i=0;i<1900;i++){
+              const u=((i*73)%997)/997,v=((i*193)%991)/991,q=((i*389)%983)/983;
+              const theta=u*Math.PI*2,phi=Math.acos(2*v-1);
+              const radius=.18+Math.pow(q,.55)*.92;
+              const x=Math.sin(phi)*Math.cos(theta)*radius,y=Math.cos(phi)*radius,z=Math.sin(phi)*Math.sin(theta)*radius;
+              points.push(x,y,z);pointColors.push(.22,.58,.94);
+            }
+          }
+          const draw=(data,colorData,mode,normalData,alpha=1,writeDepth=true)=>{
+            if(!data.length)return;
+            gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+            gl.enableVertexAttribArray(positionLoc);gl.vertexAttribPointer(positionLoc,3,gl.FLOAT,false,0,0);
+            const nbuf=gl.createBuffer();
+            const ns=normalData||new Array(data.length).fill(0);
+            gl.bindBuffer(gl.ARRAY_BUFFER,nbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(ns),gl.DYNAMIC_DRAW);
+            gl.enableVertexAttribArray(normalLoc);gl.vertexAttribPointer(normalLoc,3,gl.FLOAT,false,0,0);
+            const cbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(colorData),gl.DYNAMIC_DRAW);
+            gl.enableVertexAttribArray(colorLoc);gl.vertexAttribPointer(colorLoc,3,gl.FLOAT,false,0,0);
+            gl.uniform1f(pointSizeLoc,mode===gl.POINTS?3.2*dpr:1);
+            gl.uniform1f(alphaLoc,alpha);
+            gl.depthMask(writeDepth);
+            gl.drawArrays(mode,0,data.length/3);
+            gl.depthMask(true);
+            gl.deleteBuffer(nbuf);gl.deleteBuffer(cbuf);
+          };
+          draw(triangles,triColors,gl.TRIANGLES,normals);
+          draw(lines,lineColors,gl.LINE_STRIP,null);
+          draw(points,pointColors,gl.POINTS,null);
+        };
+        const destroy=()=>{gl.deleteProgram(program);gl.deleteBuffer(buffer);};
+        const renderer={render,destroy};renderer.render();atomicRenderers.push(renderer);return renderer;
+      };
+      let daltonCutaway=false;
+      let daltonAutoRotate=true;
+      let daltonAnimationFrame=0;
+      const updateDaltonControlLabels=()=>{
+        const cut=document.getElementById('dalton-cutaway-status');
+        const rotate=document.getElementById('dalton-rotate-status');
+        if(cut)cut.textContent=daltonCutaway?'On':'Off';
+        if(rotate)rotate.textContent=daltonAutoRotate?'On':'Off';
+      };
+      const daltonMenu=document.getElementById('dalton-menu-toggle');
+      const daltonPanel=document.getElementById('dalton-control-panel');
+      daltonMenu?.addEventListener('click',event=>{event.stopPropagation();daltonPanel.hidden=!daltonPanel.hidden;});
+      document.getElementById('dalton-cutaway')?.addEventListener('click',()=>{daltonCutaway=!daltonCutaway;updateDaltonControlLabels();paintAtomicRotation();});
+      document.getElementById('dalton-auto-rotate')?.addEventListener('click',()=>{daltonAutoRotate=!daltonAutoRotate;updateDaltonControlLabels();if(daltonAutoRotate)requestAnimationFrame(animateDaltonSphere);});
+      document.getElementById('dalton-reset-camera')?.addEventListener('click',()=>{atomicRotation={x:-12,y:24};daltonCutaway=false;daltonAutoRotate=true;updateDaltonControlLabels();if(daltonPanel)daltonPanel.hidden=true;paintAtomicRotation();requestAnimationFrame(animateDaltonSphere);});
+      const animateDaltonSphere=()=>{if(!atomicDetailOpen||!daltonAutoRotate)return;atomicRotation.y+=.28;paintAtomicRotation();daltonAnimationFrame=requestAnimationFrame(animateDaltonSphere);};
+      updateDaltonControlLabels();
+      const paintAtomicRotation=()=>atomicRenderers.forEach(renderer=>renderer.render());
+      const closeAtomicDetail=()=>{
+        atomicDetailOpen=false;
+        atomicDetailBack.hidden=false;
+        atomicDrag=null;
+        atomicModelsScreen.classList.add('atomic-detail-closing');
+        cancelAnimationFrame(daltonAnimationFrame);
+        atomicDetail.classList.remove('is-visible','is-preparing','is-revealing');
+        atomicDetail.setAttribute('aria-hidden','true');
+        atomicDetail.style.display='none';
+        atomicModelsScreen.classList.remove('atomic-detail-active','atomic-transforming');
+        requestAnimationFrame(()=>atomicModelsScreen.classList.remove('atomic-detail-closing'));
+        const clone=document.querySelector('.atomic-model-transition-clone');
+        if(clone)clone.remove();
+        atomicRenderers.splice(0).forEach(renderer=>renderer.destroy());
+        atomicDetailModel.innerHTML='';
+        const daltonFrame=document.getElementById('dalton-threejs-frame');
+        if(daltonFrame)daltonFrame.remove();
+        const rutherfordFrame=document.getElementById('rutherford-threejs-frame');
+        if(rutherfordFrame)rutherfordFrame.remove();
+        const plumPuddingFrame=document.getElementById('plum-pudding-threejs-frame');
+        if(plumPuddingFrame)plumPuddingFrame.remove();
+        const bohrFrame=document.getElementById('bohr-threejs-frame');
+        if(bohrFrame)bohrFrame.remove();
+        const quantumFrame=document.getElementById('quantum-threejs-frame');
+        if(quantumFrame)quantumFrame.remove();
+        atomicDetailStage.hidden=true;
+        atomicDetailHeadingHidden(false);
+        if(typeof setAtomicFooterVisible==='function')setAtomicFooterVisible(true);
+      };
+      const openAtomicDetailDirect=(index)=>{
+        // Remember the exact list position before the detail route covers the page.
+        atomicModelsReturnScrollY=window.scrollY;
+        const info=atomicModelInfo[index];
+        atomicDetailBack.hidden=info.kind==='bohr';
+        atomicDetailTitle.textContent=info.name;
+        atomicDetailSubtitle.textContent=info.scientist;
+        atomicDetailDescription.textContent=info.description;
+        atomicDetailHeadingHidden(info.kind==='dalton'||info.kind==='rutherford'||info.kind==='bohr');
+        const daltonControls=document.getElementById('dalton-controls');
+        if(daltonControls)daltonControls.hidden=true;
+        atomicDetailModel.innerHTML='';
+        atomicRotation={x:-12,y:24};
+        atomicDetailOpen=true;
+        if(typeof setAtomicFooterVisible==='function')setAtomicFooterVisible(false);
+        atomicDetail.style.display='flex';
+        atomicDetail.classList.add('is-visible');
+        atomicDetail.setAttribute('aria-hidden','false');
+        atomicModelsScreen.classList.add('atomic-detail-active');
+        // The native 3D stage sits above iframe-based viewers; hide it so it cannot intercept touch gestures.
+        atomicDetailStage.hidden=true;
+        if(info.kind==='dalton'){
+          const iframe=document.createElement('iframe');
+          iframe.id='dalton-threejs-frame';
+          iframe.title="Dalton's interactive solid sphere model";
+          iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+          iframe.setAttribute('allow','fullscreen');
+          iframe.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#1a1a2e;z-index:1';
+          iframe.srcdoc=`<!DOCTYPE html>
+<html lang="ceb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalton's Solid Sphere Atomic Model</title>
+<style>
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#1a1a2e;font-family:'Segoe UI',Arial,sans-serif}
+#info{position:absolute;top:78px;left:0;width:100%;box-sizing:border-box;padding:0 14px;text-align:center;color:white;font-size:26px;font-weight:bold;pointer-events:none;text-shadow:2px 2px 8px rgba(0,0,0,.8)}
+#subtitle{font-size:15px;font-weight:normal;color:#a0a0c0}
+@media(max-width:600px){#info{top:76px;font-size:23px}#subtitle{font-size:13px}}
+#instructions{position:absolute;bottom:30px;left:0;width:100%;box-sizing:border-box;text-align:center;color:#fff;font-size:15px;pointer-events:none;background:rgba(0,0,0,.3);padding:10px 8px}
+canvas{display:block;touch-action:none}
+</style>
+</head>
+<body>
+<div id="info">Dalton's Atomic Model<div id="subtitle">(Solid Sphere Model - Soft Minimal Shadow)</div></div>
+<div id="instructions">🖱️ Drag to rotate &nbsp;|&nbsp; Scroll or pinch to zoom</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>
+<script>
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x1a1a2e);
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,.1,1000);
+camera.position.z=5;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=.05;
+controls.enableZoom=true;
+controls.minDistance=2.8;
+controls.maxDistance=10;
+const geometry=new THREE.SphereGeometry(2,64,64);
+const material=new THREE.MeshStandardMaterial({color:0x3498db,roughness:.85,metalness:.05,emissive:0x2a6db0,emissiveIntensity:.65});
+const sphere=new THREE.Mesh(geometry,material);
+scene.add(sphere);
+const singleLight=new THREE.DirectionalLight(0xffffff,1);
+singleLight.position.set(5,5,5);
+scene.add(singleLight);
+const ambientLight=new THREE.AmbientLight(0xffffff,.18);
+scene.add(ambientLight);
+function animate(){
+ requestAnimationFrame(animate);
+ sphere.rotation.y+=.003;
+ sphere.rotation.x+=.001;
+ controls.update();
+ renderer.render(scene,camera);
+}
+window.addEventListener('resize',()=>{
+ camera.aspect=window.innerWidth/window.innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(window.innerWidth,window.innerHeight);
+});
+animate();
+<\/script>
+</body>
+</html>`;
+          atomicDetail.appendChild(iframe);
+        }else if(info.kind==='rutherford'){
+          const iframe=document.createElement('iframe');
+          iframe.id='rutherford-threejs-frame';
+          iframe.title='Rutherford interactive Nuclear Model';
+          iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+          iframe.setAttribute('allow','fullscreen');
+          iframe.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0a1a;z-index:1';
+          iframe.src='/rutherford.html';
+          atomicDetail.appendChild(iframe);
+        }else if(info.kind==='bohr'){
+          const iframe=document.createElement('iframe');
+          iframe.id='bohr-threejs-frame';
+          iframe.title='Bohr Model - Carbon Atom';
+          iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+          iframe.setAttribute('allow','fullscreen');
+          iframe.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#050510;z-index:1;display:block;pointer-events:auto;touch-action:none';
+          iframe.src='/bohr.html';
+          atomicDetail.appendChild(iframe);
+        }else if(info.kind==='thomson'){
+          const iframe=document.createElement('iframe');
+          iframe.id='plum-pudding-threejs-frame';
+          iframe.title='Plum Pudding Model - J.J. Thomson';
+          iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+          iframe.setAttribute('allow','fullscreen');
+          iframe.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0a1a;z-index:1;display:block;pointer-events:auto;touch-action:none';
+          iframe.src='/plum-pudding.html';
+          atomicDetail.appendChild(iframe);
+        }else if(info.kind==='quantum'){
+          atomicDetailHeadingHidden(true);
+          const iframe=document.createElement('iframe');
+          iframe.id='quantum-threejs-frame';
+          iframe.title='Quantum Mechanical Model - Fluorine 3D Viewer';
+          iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+          iframe.setAttribute('allow','fullscreen');
+          iframe.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:100dvh;border:0;background:#03030d;z-index:10001;display:block;pointer-events:auto;touch-action:none';
+          iframe.src='/quantum.html';
+          atomicDetail.appendChild(iframe);
+        }else{
+          const canvas=document.createElement('canvas');
+          canvas.className='atomic-webgl-canvas';
+          canvas.setAttribute('aria-label','Interactive three-dimensional atomic model');
+          atomicDetailModel.appendChild(canvas);
+          makeAtomicRenderer(canvas,info.kind);
+          atomicDetailStage.hidden=false;
+          atomicDetailHeadingHidden(false);
+          if(info.kind==='dalton'&&daltonAutoRotate)requestAnimationFrame(animateDaltonSphere);
+        }
+        history.pushState({atomicModelsView:true,atomicDetail:true},'','#atomic-model-'+(index+1));
+      };
+      document.querySelectorAll('.atomic-model-card .model-visual').forEach((visual,index)=>{
+        visual.setAttribute('tabindex','0');
+        visual.setAttribute('role','button');
+        visual.setAttribute('aria-label','Open interactive 3D '+atomicModelInfo[index].name);
+        const modelCard=visual.closest('.atomic-model-card');
+        const activate=()=>{
+          if(atomicDetailOpen)return;
+          openAtomicDetailDirect(index);
+        };
+        modelCard?.addEventListener('pointerup',event=>{
+          if(event.pointerType==='touch' && event.target instanceof Element && event.target.closest('.model-visual')){
+            event.preventDefault();
+            activate();
+          }
+        },true);
+        modelCard?.addEventListener('click',event=>{
+          if(event.target instanceof Element && event.target.closest('.model-visual'))activate();
+        },true);
+        visual.addEventListener('click',activate);
+        visual.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}});
+      });
+      document.getElementById('atomic-detail-back').addEventListener('click',()=>{
+        if(atomicDetailOpen){if(history.state?.atomicDetail)history.back();else closeAtomicDetail();}
+      });
+      atomicDetailStage.addEventListener('pointerdown',event=>{
+        if(!atomicDetailOpen||event.target.closest('.dalton-controls'))return;
+        if(daltonAutoRotate){daltonAutoRotate=false;updateDaltonControlLabels();}
+        atomicDrag={id:event.pointerId,x:event.clientX,y:event.clientY,baseX:atomicRotation.x,baseY:atomicRotation.y};
+        atomicDetailStage.setPointerCapture?.(event.pointerId);
+      });
+      atomicDetailStage.addEventListener('pointermove',event=>{
+        if(!atomicDrag||atomicDrag.id!==event.pointerId)return;
+        atomicRotation.x=Math.max(-75,Math.min(75,atomicDrag.baseX-(event.clientY-atomicDrag.y)*.55));
+        atomicRotation.y=atomicDrag.baseY-(event.clientX-atomicDrag.x)*.65;
+        paintAtomicRotation();
+      });
+      const endAtomicDrag=()=>{atomicDrag=null;};
+      atomicDetailStage.addEventListener('pointerup',endAtomicDrag);
+      atomicDetailStage.addEventListener('pointercancel',endAtomicDrag);
+      // The Atomic Models footer follows meaningful scroll direction: down hides,
+      // up reveals. Small movements are ignored to prevent jitter while reading.
+      const atomicFooter=document.querySelector('.atomic-models-topbar');
+      let atomicLastScrollY=window.scrollY;
+      let atomicScrollDelta=0;
+      let atomicFooterVisible=false;
+      const setAtomicFooterVisible=(visible,animate=false)=>{
+        if(!atomicFooter)return;
+        atomicFooterVisible=visible;
+        atomicFooter.classList.toggle('footer-hidden',!visible);
+        if(animate){
+          atomicFooter.classList.remove('footer-enter');
+          void atomicFooter.offsetWidth;
+          atomicFooter.classList.add('footer-enter');
+        }else{
+          atomicFooter.classList.remove('footer-enter');
+        }
+      };
+      const atomicPageObserver=new MutationObserver(()=>{
+        const isOpen=!atomicModelsScreen.hidden;
+        if(isOpen){
+          atomicLastScrollY=window.scrollY;
+          atomicScrollDelta=0;
+          setAtomicFooterVisible(true,true);
+        }else{
+          setAtomicFooterVisible(false);
+        }
+      });
+      atomicPageObserver.observe(atomicModelsScreen,{attributes:true,attributeFilter:['hidden']});
+      window.addEventListener('scroll',()=>{
+        if(atomicModelsScreen.hidden)return;
+        const currentY=window.scrollY;
+        const delta=currentY-atomicLastScrollY;
+        atomicLastScrollY=currentY;
+        if(currentY<=12){
+          atomicScrollDelta=0;
+          setAtomicFooterVisible(true);
+          return;
+        }
+        if(Math.sign(delta)!==Math.sign(atomicScrollDelta))atomicScrollDelta=0;
+        atomicScrollDelta+=delta;
+        if(atomicScrollDelta>=8){
+          setAtomicFooterVisible(false);
+          atomicScrollDelta=0;
+        }else if(atomicScrollDelta<=-8){
+          setAtomicFooterVisible(true);
+          atomicScrollDelta=0;
+        }
+      },{passive:true});
+      document.getElementById('home-button').addEventListener('click',()=>{
+        if(!document.getElementById('aufbau-snake')?.hidden)return;
+        history.back();
+      });
+      window.addEventListener('popstate',event=>{
+        if(event.state?.historyView){historyScreen.hidden=false;atomicModelsScreen.hidden=true;home.hidden=true;workspace.hidden=true;return;}
+        if(event.state?.atomicModelsView){
+          // Returning from a 3D detail route must dispose of its full-screen overlay.
+          // Otherwise its transparent layer remains above the model list and blocks taps.
+          if(atomicDetailOpen||atomicDetail.style.display!=='none')closeAtomicDetail();
+          atomicModelsScreen.hidden=false;historyScreen.hidden=true;home.hidden=true;workspace.hidden=true;
+          setAtomicFooterVisible(true);
+          // Restore after the list is visible again so the browser cannot clamp
+          // the saved position against the temporarily hidden page.
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            window.scrollTo(0,atomicModelsReturnScrollY);
+            atomicLastScrollY=atomicModelsReturnScrollY;
+            atomicScrollDelta=0;
+          }));
+          return;
+        }
+        if(!document.getElementById('creator-screen').hidden){document.getElementById('creator-screen').hidden=true;home.hidden=false;window.scrollTo(0,0);}
+        if(!historyScreen.hidden){historyScreen.hidden=true;home.hidden=false;window.scrollTo(0,0);}
+        if(!atomicModelsScreen.hidden){atomicModelsScreen.hidden=true;home.hidden=false;window.scrollTo(0,0);}
+        if(event.state?.workspaceView)return;
+        if(!workspace.hidden&&!document.getElementById('aufbau-snake')?.hidden===false){
+          workspace.hidden=true;home.hidden=false;window.scrollTo(0,0);
+        }else if(!workspace.hidden&&!document.getElementById('aufbau-snake')?.hidden){
+          workspace.hidden=true;home.hidden=false;window.scrollTo(0,0);
+        }
+      });
+    </script>
+    <script type="module" src="./src/new-home-carousel.js"></script>
+  </body>
+</html>

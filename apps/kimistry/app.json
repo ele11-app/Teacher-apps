@@ -1,0 +1,33 @@
+{
+  "appId": "app.teacherapps.kimistry",
+  "appName": "Kimistry",
+  "themeColor": "#0a0a1a",
+  "backgroundColor": "#0a0a1a",
+  "orientation": "unspecified",
+  "systemFonts": true,
+  "checkFiles": [
+    "./vendor/three.min.js",
+    "./vendor/OrbitControls.js",
+    "./bohr.html",
+    "./quantum.html",
+    "./resources/history-dmitri-mendeleev.svg",
+    "./resources/creator-kim-amor.svg"
+  ],
+  "extraChecks": [
+    {
+      "label": "History and creator pictures show",
+      "expr": "new Promise(r => setTimeout(() => { const imgs = Array.from(document.querySelectorAll('.history-person img, .creator-photo img')); r(imgs.filter(i => i.complete && i.naturalWidth > 0).length + ' of ' + imgs.length); }, 2500))",
+      "expect": "^10 of 10$"
+    },
+    {
+      "label": "3D atom model draws (Bohr model, offline)",
+      "expr": "new Promise(r => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;left:0;top:0;width:360px;height:480px;border:0;opacity:0.01'; f.src = './bohr.html'; document.body.appendChild(f); setTimeout(() => { let out; try { const w = f.contentWindow; const c = w.document.querySelector('canvas'); const gl = c && (c.getContext('webgl2') || c.getContext('webgl')); out = 'three=' + !!w.THREE + ' orbit=' + !!(w.THREE && w.THREE.OrbitControls) + ' canvas=' + !!c + ' ' + (c ? c.width + 'x' + c.height : ''); } catch (e) { out = 'error ' + e.message; } f.remove(); r(out); }, 7000); })",
+      "expect": "^three=true orbit=true canvas=true [1-9]"
+    },
+    {
+      "label": "Periodic table shows all elements",
+      "expr": "String(document.querySelectorAll('#table > *').length)",
+      "expect": "^1[1-9][0-9]$"
+    }
+  ]
+}

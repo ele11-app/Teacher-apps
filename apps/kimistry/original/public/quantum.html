@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quantum Mechanical Model - Fluorine</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: #03030d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            overscroll-behavior: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: none;
+        }
+
+        #canvas-container {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh; height: 100dvh;
+            touch-action: none;
+        }
+        #canvas-container canvas {
+            display: block; touch-action: none; outline: none;
+        }
+
+        #top-bar {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(6, 6, 22, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(130, 170, 255, 0.22);
+            padding: 12px 28px;
+            z-index: 10;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .title-section { display: flex; flex-direction: column; gap: 2px; }
+        .title-section h1 {
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #4dd0e1, #ba68c8, #ff8a65);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .title-section h2 {
+            font-size: 0.78rem; color: #aaa; font-weight: 400;
+        }
+
+        .legend {
+            display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex; align-items: center; gap: 7px;
+            font-size: 0.78rem; color: #ddd;
+        }
+        .legend-dot {
+            width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0;
+        }
+        .legend-dot.proton { background: radial-gradient(circle, #ff6b6b, #c0392b); box-shadow: 0 0 6px rgba(255,107,107,0.6); }
+        .legend-dot.neutron { background: radial-gradient(circle, #b0bec5, #546e7a); box-shadow: 0 0 6px rgba(176,190,197,0.4); }
+        .legend-dot.s1 { background: radial-gradient(circle, #4fc3f7, #01579b); box-shadow: 0 0 6px rgba(79,195,247,0.6); }
+        .legend-dot.s2 { background: radial-gradient(circle, #81c784, #1b5e20); box-shadow: 0 0 6px rgba(129,199,132,0.6); }
+        .legend-dot.p2 { background: radial-gradient(circle, #ffb74d, #bf360c); box-shadow: 0 0 6px rgba(255,183,77,0.6); }
+        .legend-dot.s3 { background: radial-gradient(circle, #ce93d8, #4a148c); box-shadow: 0 0 6px rgba(206,147,216,0.6); }
+
+        #controls-panel {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(6, 6, 22, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(130, 170, 255, 0.22);
+            padding: 14px 20px;
+            z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            gap: 14px; flex-wrap: wrap;
+            box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .control-group {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .control-group label {
+            font-size: 0.78rem; color: #aaa; white-space: nowrap;
+        }
+        .control-group input[type="range"] {
+            width: 90px; accent-color: #4dd0e1; cursor: pointer;
+        }
+
+        .btn {
+            background: rgba(77, 208, 225, 0.12);
+            border: 1px solid rgba(77, 208, 225, 0.35);
+            color: #4dd0e1;
+            padding: 7px 14px; border-radius: 8px;
+            cursor: pointer; font-size: 0.78rem;
+            transition: all 0.3s; white-space: nowrap;
+        }
+        .btn:hover { background: rgba(77, 208, 225, 0.25); border-color: rgba(77, 208, 225, 0.6); }
+        .btn.active {
+            background: rgba(77, 208, 225, 0.3);
+            border-color: #4dd0e1;
+            box-shadow: 0 0 12px rgba(77, 208, 225, 0.25);
+        }
+
+        .btn-1s { border-color: rgba(79,195,247,0.5); color: #4fc3f7; background: rgba(79,195,247,0.15); }
+        .btn-1s.active { background: rgba(79,195,247,0.35); border-color: #4fc3f7; box-shadow: 0 0 12px rgba(79,195,247,0.35); }
+        .btn-2s { border-color: rgba(129,199,132,0.5); color: #81c784; background: rgba(129,199,132,0.15); }
+        .btn-2s.active { background: rgba(129,199,132,0.35); border-color: #81c784; box-shadow: 0 0 12px rgba(129,199,132,0.35); }
+        .btn-2p { border-color: rgba(255,183,77,0.5); color: #ffb74d; background: rgba(255,183,77,0.15); }
+        .btn-2p.active { background: rgba(255,183,77,0.35); border-color: #ffb74d; box-shadow: 0 0 12px rgba(255,183,77,0.35); }
+        .btn-3s { border-color: rgba(206,147,216,0.5); color: #ce93d8; background: rgba(206,147,216,0.15); }
+        .btn-3s.active { background: rgba(206,147,216,0.35); border-color: #ce93d8; box-shadow: 0 0 12px rgba(206,147,216,0.35); }
+
+        #hint {
+            position: fixed; top: 75px; right: 20px;
+            color: rgba(255,255,255,0.35); font-size: 0.75rem;
+            z-index: 10;
+            background: rgba(6, 6, 22, 0.5);
+            padding: 6px 12px; border-radius: 8px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            #top-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 16px; }
+            .title-section h1 { font-size: 1.05rem; }
+            .legend { gap: 10px; }
+            .legend-item { font-size: 0.7rem; }
+            #controls-panel { gap: 8px; padding: 10px 12px; }
+            .control-group input[type="range"] { width: 60px; }
+            .btn { padding: 6px 10px; font-size: 0.7rem; }
+            #hint { top: 125px; }
+        }
+
+        @media (max-width: 420px) {
+            #top-bar { gap: 7px; padding: 8px 12px; }
+            .legend { gap: 7px; }
+            .legend-item { font-size: 0.64rem; gap: 5px; }
+            .legend-dot { width: 10px; height: 10px; }
+            #controls-panel { gap: 6px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
+            .btn { padding: 6px 8px; font-size: 0.66rem; }
+            .control-group { gap: 5px; }
+            .control-group label { font-size: 0.66rem; }
+            .control-group input[type="range"] { width: 48px; }
+            #hint { top: 118px; right: 10px; font-size: 0.64rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="top-bar">
+        <div class="title-section">
+            <h1>Quantum Mechanical Model — Fluorine</h1>
+            <h2>Electron Cloud Orbitals · Erwin Schrödinger, 1926</h2>
+        </div>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-dot proton"></div><span>Proton (+)</span></div>
+            <div class="legend-item"><div class="legend-dot neutron"></div><span>Neutron</span></div>
+            <div class="legend-item"><div class="legend-dot s1"></div><span>1s²</span></div>
+            <div class="legend-item"><div class="legend-dot s2"></div><span>2s²</span></div>
+            <div class="legend-item"><div class="legend-dot p2"></div><span>2p⁵</span></div>
+            <div class="legend-item"><div class="legend-dot s3"></div><span>3s (empty)</span></div>
+        </div>
+    </div>
+
+    <div id="hint">🖱️ Drag to rotate · Scroll/Pinch to zoom</div>
+
+    <div id="controls-panel">
+        <button class="btn btn-1s active" data-orbital="1s">1s</button>
+        <button class="btn btn-2s active" data-orbital="2s">2s</button>
+        <button class="btn btn-2p active" data-orbital="2p">2p</button>
+        <button class="btn btn-3s active" data-orbital="3s">3s</button>
+        <div class="control-group">
+            <label>Cloud Density:</label>
+            <input type="range" id="densityControl" min="20" max="100" value="70">
+        </div>
+        <div class="control-group">
+            <label>Point Size:</label>
+            <input type="range" id="sizeControl" min="1" max="6" value="2" step="0.5">
+        </div>
+        <button class="btn active" id="toggleRotation">Auto Rotate</button>
+        <button class="btn active" id="toggleBounds">Show Bounds</button>
+        <button class="btn" id="toggleAxes">Show Axes</button>
+        <button class="btn" id="resetView">Reset View</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        let scene, camera, renderer, controls;
+        let atomGroup, nucleusGroup;
+        let orbitalClouds = { '1s': null, '2s': null, '2p': null, '3s': null };
+        let boundarySpheres = { '1s': null, '2s': null, '2p': null, '3s': null };
+        let axesGroup;
+        let autoRotate = true;
+        let showAxes = false;
+        let showBounds = true;
+        let clock = new THREE.Clock();
+
+        // Fluorine: Z=9, F-19 has 9 protons, 10 neutrons
+        const PROTON_COUNT = 9;
+        const NEUTRON_COUNT = 10;
+
+        // Orbital radii (scaled for visual clarity, all fitting nicely on screen)
+        const ORBITAL_SCALES = {
+            '1s': { a: 0.55, maxR: 2.2, boundary: 1.6, color: 0x4fc3f7 },
+            '2s': { a: 0.95, maxR: 4.0, boundary: 3.2, color: 0x81c784 },
+            '2p': { a: 0.95, maxR: 4.2, boundary: 3.5, color: 0xffb74d },
+            '3s': { a: 1.35, maxR: 6.0, boundary: 5.2, color: 0xce93d8 },
+        };
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x03030d);
+
+            camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(6, 4, 8);
+
+            const container = document.getElementById('canvas-container');
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const canvas = renderer.domElement;
+            canvas.style.touchAction = 'none';
+            canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+            canvas.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+            canvas.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+            canvas.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+            canvas.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+            canvas.addEventListener('contextmenu', e => e.preventDefault());
+            container.appendChild(canvas);
+
+            controls = new THREE.OrbitControls(camera, canvas);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.08;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 1.0;
+            controls.minDistance = 3;
+            controls.maxDistance = 25;
+            controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+
+            scene.add(new THREE.AmbientLight(0x404060, 0.7));
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(5, 10, 7);
+            scene.add(dirLight);
+            const pLight1 = new THREE.PointLight(0x4fc3f7, 0.5, 20);
+            pLight1.position.set(-5, 3, -5);
+            scene.add(pLight1);
+            const pLight2 = new THREE.PointLight(0xce93d8, 0.4, 20);
+            pLight2.position.set(5, -3, 5);
+            scene.add(pLight2);
+
+            atomGroup = new THREE.Group();
+            scene.add(atomGroup);
+
+            createNucleus();
+            buildAllOrbitals();
+            createAxes();
+            createStarfield();
+
+            window.addEventListener('resize', onWindowResize);
+            window.addEventListener('orientationchange', () => setTimeout(onWindowResize, 100));
+
+            document.querySelectorAll('[data-orbital]').forEach(btn => {
+                btn.addEventListener('click', () => toggleOrbital(btn));
+            });
+            document.getElementById('densityControl').addEventListener('input', rebuildClouds);
+            document.getElementById('sizeControl').addEventListener('input', rebuildClouds);
+            document.getElementById('toggleRotation').addEventListener('click', toggleAutoRotation);
+            document.getElementById('toggleBounds').addEventListener('click', toggleBoundsVisibility);
+            document.getElementById('toggleAxes').addEventListener('click', toggleAxesVisibility);
+            document.getElementById('resetView').addEventListener('click', resetView);
+
+            document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+            document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+
+            animate();
+        }
+
+        function createNucleus() {
+            nucleusGroup = new THREE.Group();
+            atomGroup.add(nucleusGroup);
+
+            const positions = generateNucleusPositions(PROTON_COUNT + NEUTRON_COUNT);
+            const particleGeom = new THREE.SphereGeometry(0.13, 20, 20);
+
+            for (let i = 0; i < PROTON_COUNT + NEUTRON_COUNT; i++) {
+                const isProton = i < PROTON_COUNT;
+                const mat = new THREE.MeshPhysicalMaterial({
+                    color: isProton ? 0xe53935 : 0x90a4ae,
+                    emissive: isProton ? 0x8b0000 : 0x37474f,
+                    emissiveIntensity: isProton ? 0.6 : 0.2,
+                    roughness: 0.3, metalness: 0.4,
+                    clearcoat: 0.6, clearcoatRoughness: 0.2,
+                });
+                const particle = new THREE.Mesh(particleGeom, mat);
+                particle.position.set(positions[i].x, positions[i].y, positions[i].z);
+                particle.userData = {
+                    originalPos: particle.position.clone(),
+                    phase: Math.random() * Math.PI * 2
+                };
+                nucleusGroup.add(particle);
+            }
+
+            const glowGeom = new THREE.SphereGeometry(0.55, 32, 32);
+            const glowMat = new THREE.MeshBasicMaterial({
+                color: 0xff5252, transparent: true, opacity: 0.18,
+                side: THREE.BackSide, depthWrite: false,
+            });
+            const glow = new THREE.Mesh(glowGeom, glowMat);
+            glow.name = 'nucleusGlow';
+            nucleusGroup.add(glow);
+        }
+
+        function generateNucleusPositions(count) {
+            const positions = [];
+            const spacing = 0.22;
+            positions.push(new THREE.Vector3(0, 0, 0));
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                positions.push(new THREE.Vector3(Math.cos(a) * spacing, Math.sin(a) * spacing, 0));
+            }
+            for (let i = 0; i < 8; i++) {
+                const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+                const r = spacing * 1.7;
+                positions.push(new THREE.Vector3(
+                    Math.cos(a) * r, Math.sin(a) * r,
+                    (i % 2 === 0 ? 0.12 : -0.12)
+                ));
+            }
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                const r = spacing * 2.3;
+                positions.push(new THREE.Vector3(
+                    Math.cos(a) * r * 0.8, Math.sin(a) * r * 0.8,
+                    (i % 2 === 0 ? 0.2 : -0.2)
+                ));
+            }
+            return positions.slice(0, count);
+        }
+
+        // Probability-density samplers
+        function sample1s(count, scale) {
+            const points = [];
+            const a = scale.a;
+            const maxR = scale.maxR;
+            const peakVal = a * a * Math.exp(-2);
+            let attempts = 0;
+            while (points.length < count && attempts < count * 40) {
+                attempts++;
+                const r = Math.random() * maxR;
+                const prob = r * r * Math.exp(-2 * r / a);
+                if (Math.random() < prob / peakVal) {
+                    const theta = Math.acos(2 * Math.random() - 1);
+                    const phi = Math.random() * Math.PI * 2;
+                    points.push([
+                        r * Math.sin(theta) * Math.cos(phi),
+                        r * Math.sin(theta) * Math.sin(phi),
+                        r * Math.cos(theta)
+                    ]);
+                }
+            }
+            return points;
+        }
+
+        function sample2s(count, scale) {
+            const points = [];
+            const a = scale.a;
+            const maxR = scale.maxR;
+            let peakVal = 0;
+            for (let r = 0; r < maxR; r += 0.05) {
+                const f = (2 - r / a);
+                const v = r * r * f * f * Math.exp(-r / a);
+                if (v > peakVal) peakVal = v;
+            }
+            let attempts = 0;
+            while (points.length < count && attempts < count * 60) {
+                attempts++;
+                const r = Math.random() * maxR;
+                const f = (2 - r / a);
+                const prob = r * r * f * f * Math.exp(-r / a);
+                if (Math.random() < prob / peakVal) {
+                    const theta = Math.acos(2 * Math.random() - 1);
+                    const phi = Math.random() * Math.PI * 2;
+                    points.push([
+                        r * Math.sin(theta) * Math.cos(phi),
+                        r * Math.sin(theta) * Math.sin(phi),
+                        r * Math.cos(theta)
+                    ]);
+                }
+            }
+            return points;
+        }
+
+        function sample2p(count, scale) {
+            const points = [];
+            const a = scale.a;
+            const maxR = scale.maxR;
+            const peakR = 4 * a;
+            const peakVal = Math.pow(peakR, 4) * Math.exp(-peakR / a);
+            let attempts = 0;
+            while (points.length < count && attempts < count * 80) {
+                attempts++;
+                const r = Math.random() * maxR;
+                const theta = Math.acos(2 * Math.random() - 1);
+                const cosT = Math.cos(theta);
+                const prob = Math.pow(r, 4) * Math.exp(-r / a) * cosT * cosT;
+                if (Math.random() < prob / peakVal) {
+                    const phi = Math.random() * Math.PI * 2;
+                    points.push([
+                        r * Math.sin(theta) * Math.cos(phi),
+                        r * Math.sin(theta) * Math.sin(phi),
+                        r * cosT
+                    ]);
+                }
+            }
+            return points;
+        }
+
+        function sample3s(count, scale) {
+            const points = [];
+            const a = scale.a;
+            const maxR = scale.maxR;
+            let peakVal = 0;
+            for (let r = 0.05; r < maxR; r += 0.1) {
+                const sigma = r / a;
+                const poly = 27 - 18 * sigma + 2 * sigma * sigma;
+                const v = r * r * poly * poly * Math.exp(-2 * sigma / 3);
+                if (v > peakVal) peakVal = v;
+            }
+            let attempts = 0;
+            while (points.length < count && attempts < count * 150) {
+                attempts++;
+                const r = Math.random() * maxR;
+                const sigma = r / a;
+                const poly = 27 - 18 * sigma + 2 * sigma * sigma;
+                const prob = r * r * poly * poly * Math.exp(-2 * sigma / 3);
+                if (Math.random() < prob / peakVal) {
+                    const theta = Math.acos(2 * Math.random() - 1);
+                    const phi = Math.random() * Math.PI * 2;
+                    points.push([
+                        r * Math.sin(theta) * Math.cos(phi),
+                        r * Math.sin(theta) * Math.sin(phi),
+                        r * Math.cos(theta)
+                    ]);
+                }
+            }
+            return points;
+        }
+
+        function buildAllOrbitals() {
+            buildClouds();
+            buildBoundaries();
+        }
+
+        function buildClouds() {
+            Object.keys(orbitalClouds).forEach(key => {
+                if (orbitalClouds[key]) {
+                    orbitalClouds[key].forEach(obj => atomGroup.remove(obj));
+                }
+                orbitalClouds[key] = [];
+            });
+
+            const density = parseInt(document.getElementById('densityControl').value, 10) / 100;
+            const pointSize = parseFloat(document.getElementById('sizeControl').value);
+
+            const pts1s = sample1s(Math.floor(2500 * density), ORBITAL_SCALES['1s']);
+            createCloud(pts1s, ORBITAL_SCALES['1s'].color, pointSize, '1s');
+
+            const pts2s = sample2s(Math.floor(3000 * density), ORBITAL_SCALES['2s']);
+            createCloud(pts2s, ORBITAL_SCALES['2s'].color, pointSize, '2s');
+
+            const pts2pBase = sample2p(Math.floor(1500 * density), ORBITAL_SCALES['2p']);
+            createCloud(pts2pBase, ORBITAL_SCALES['2p'].color, pointSize, '2p');
+            const pts2pPx = pts2pBase.map(p => [p[2], p[1], -p[0]]);
+            createCloud(pts2pPx, 0xff8a65, pointSize, '2p');
+            const pts2pPy = pts2pBase.map(p => [p[0], p[2], -p[1]]);
+            createCloud(pts2pPy, 0xffcc80, pointSize, '2p');
+
+            const pts3s = sample3s(Math.floor(3500 * density), ORBITAL_SCALES['3s']);
+            createCloud(pts3s, ORBITAL_SCALES['3s'].color, pointSize, '3s');
+        }
+
+        function buildBoundaries() {
+            Object.keys(boundarySpheres).forEach(key => {
+                if (boundarySpheres[key]) {
+                    atomGroup.remove(boundarySpheres[key]);
+                    boundarySpheres[key] = null;
+                }
+            });
+
+            Object.keys(ORBITAL_SCALES).forEach(key => {
+                const scale = ORBITAL_SCALES[key];
+                const geom = new THREE.SphereGeometry(scale.boundary, 48, 48);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: scale.color,
+                    transparent: true,
+                    opacity: 0.05,
+                    side: THREE.BackSide,
+                    depthWrite: false,
+                });
+                const sphere = new THREE.Mesh(geom, mat);
+                sphere.userData.orbital = key;
+                sphere.name = 'boundary_' + key;
+                sphere.visible = showBounds;
+                atomGroup.add(sphere);
+                boundarySpheres[key] = sphere;
+            });
+        }
+
+        function createCloud(points, color, size, orbital) {
+            const geom = new THREE.BufferGeometry();
+            const positions = new Float32Array(points.length * 3);
+            const colors = new Float32Array(points.length * 3);
+            const baseColor = new THREE.Color(color);
+
+            for (let i = 0; i < points.length; i++) {
+                positions[i * 3] = points[i][0];
+                positions[i * 3 + 1] = points[i][1];
+                positions[i * 3 + 2] = points[i][2];
+
+                const dist = Math.sqrt(points[i][0] ** 2 + points[i][1] ** 2 + points[i][2] ** 2);
+                const variation = 0.7 + Math.random() * 0.3;
+                const fade = Math.max(0.5, 1 - dist * 0.08);
+                colors[i * 3] = baseColor.r * variation * fade;
+                colors[i * 3 + 1] = baseColor.g * variation * fade;
+                colors[i * 3 + 2] = baseColor.b * variation * fade;
+            }
+
+            geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const mat = new THREE.PointsMaterial({
+                size: size * 0.08,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.75,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true,
+            });
+
+            const cloud = new THREE.Points(geom, mat);
+            cloud.userData.orbital = orbital;
+            atomGroup.add(cloud);
+            orbitalClouds[orbital].push(cloud);
+        }
+
+        function createAxes() {
+            axesGroup = new THREE.Group();
+            axesGroup.visible = false;
+
+            const axisLength = 7;
+            const axisColors = [0xff5252, 0x69f0ae, 0x448aff];
+            const axisLabels = ['x', 'y', 'z'];
+
+            for (let i = 0; i < 3; i++) {
+                const dir = new THREE.Vector3();
+                dir.setComponent(i, 1);
+                const geom = new THREE.BufferGeometry().setFromPoints([
+                    new THREE.Vector3(0, 0, 0),
+                    dir.clone().multiplyScalar(axisLength)
+                ]);
+                const mat = new THREE.LineBasicMaterial({
+                    color: axisColors[i], transparent: true, opacity: 0.5,
+                });
+                axesGroup.add(new THREE.Line(geom, mat));
+
+                const geomNeg = new THREE.BufferGeometry().setFromPoints([
+                    new THREE.Vector3(0, 0, 0),
+                    dir.clone().multiplyScalar(-axisLength)
+                ]);
+                const matNeg = new THREE.LineBasicMaterial({
+                    color: axisColors[i], transparent: true, opacity: 0.2,
+                });
+                axesGroup.add(new THREE.Line(geomNeg, matNeg));
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 64;
+                canvas.height = 64;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#' + axisColors[i].toString(16).padStart(6, '0');
+                ctx.font = 'bold 48px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(axisLabels[i], 32, 32);
+                const texture = new THREE.CanvasTexture(canvas);
+                const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+                const sprite = new THREE.Sprite(spriteMat);
+                sprite.position.copy(dir.clone().multiplyScalar(axisLength + 0.4));
+                sprite.scale.set(0.4, 0.4, 0.4);
+                axesGroup.add(sprite);
+            }
+
+            atomGroup.add(axesGroup);
+        }
+
+        function createStarfield() {
+            const geom = new THREE.BufferGeometry();
+            const positions = [];
+            const colors = [];
+            for (let i = 0; i < 1500; i++) {
+                positions.push(
+                    (Math.random() - 0.5) * 100,
+                    (Math.random() - 0.5) * 100,
+                    (Math.random() - 0.5) * 100
+                );
+                const c = 0.5 + Math.random() * 0.5;
+                colors.push(c, c, c + Math.random() * 0.2);
+            }
+            geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            geom.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+            const mat = new THREE.PointsMaterial({
+                size: 0.12, transparent: true, opacity: 0.7, vertexColors: true,
+            });
+            scene.add(new THREE.Points(geom, mat));
+        }
+
+        function toggleOrbital(btn) {
+            const orbital = btn.dataset.orbital;
+            btn.classList.toggle('active');
+            const isActive = btn.classList.contains('active');
+            if (orbitalClouds[orbital]) {
+                orbitalClouds[orbital].forEach(cloud => cloud.visible = isActive);
+            }
+            if (boundarySpheres[orbital]) {
+                boundarySpheres[orbital].visible = isActive && showBounds;
+            }
+        }
+
+        function rebuildClouds() {
+            buildAllOrbitals();
+            document.querySelectorAll('[data-orbital]').forEach(btn => {
+                const orbital = btn.dataset.orbital;
+                const isActive = btn.classList.contains('active');
+                if (orbitalClouds[orbital]) {
+                    orbitalClouds[orbital].forEach(cloud => cloud.visible = isActive);
+                }
+                if (boundarySpheres[orbital]) {
+                    boundarySpheres[orbital].visible = isActive && showBounds;
+                }
+            });
+        }
+
+        function toggleAutoRotation() {
+            autoRotate = !autoRotate;
+            controls.autoRotate = autoRotate;
+            document.getElementById('toggleRotation').classList.toggle('active', autoRotate);
+        }
+
+        function toggleBoundsVisibility() {
+            showBounds = !showBounds;
+            document.getElementById('toggleBounds').classList.toggle('active', showBounds);
+            Object.keys(boundarySpheres).forEach(key => {
+                if (boundarySpheres[key]) {
+                    const btn = document.querySelector('[data-orbital="' + key + '"]');
+                    const orbitalActive = btn ? btn.classList.contains('active') : true;
+                    boundarySpheres[key].visible = showBounds && orbitalActive;
+                }
+            });
+        }
+
+        function toggleAxesVisibility() {
+            showAxes = !showAxes;
+            axesGroup.visible = showAxes;
+            document.getElementById('toggleAxes').classList.toggle('active', showAxes);
+        }
+
+        function resetView() {
+            camera.position.set(6, 4, 8);
+            camera.lookAt(0, 0, 0);
+            controls.reset();
+            controls.autoRotate = autoRotate;
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            if (nucleusGroup) {
+                nucleusGroup.children.forEach(child => {
+                    if (child.userData && child.userData.originalPos) {
+                        const p = child.userData.phase;
+                        const v = 0.012;
+                        child.position.x = child.userData.originalPos.x + Math.sin(time * 2 + p) * v;
+                        child.position.y = child.userData.originalPos.y + Math.cos(time * 2.3 + p) * v;
+                        child.position.z = child.userData.originalPos.z + Math.sin(time * 1.7 + p + 1) * v;
+                    }
+                });
+                const glow = nucleusGroup.getObjectByName('nucleusGlow');
+                if (glow) {
+                    const pulse = 1 + Math.sin(time * 1.5) * 0.06;
+                    glow.scale.set(pulse, pulse, pulse);
+                    glow.material.opacity = 0.15 + Math.sin(time * 2) * 0.04;
+                }
+            }
+
+            Object.values(orbitalClouds).flat().forEach((cloud, i) => {
+                if (cloud && cloud.visible) {
+                    const pulse = 1 + Math.sin(time * 0.4 + i * 0.3) * 0.01;
+                    cloud.scale.set(pulse, pulse, pulse);
+                }
+            });
+
+            Object.values(boundarySpheres).forEach((sphere, i) => {
+                if (sphere && sphere.visible) {
+                    const pulse = 1 + Math.sin(time * 0.6 + i * 0.5) * 0.008;
+                    sphere.scale.set(pulse, pulse, pulse);
+                }
+            });
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        init();
+    </script>
+</body>
+</html>

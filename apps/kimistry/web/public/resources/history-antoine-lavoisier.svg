@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 252" width="224" height="252">
+  <title>List of elements</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26405f"/>
+      <stop offset="1" stop-color="#121f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#8fd3e8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd3e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="224" height="252" fill="url(#bg)"/>
+  <rect width="224" height="252" fill="url(#glow)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <rect x="40" y="26" width="144" height="160" rx="6" fill="#f3e6c4"/>
+    <rect x="30" y="18" width="164" height="18" rx="9" fill="#d9c08a"/>
+    <rect x="30" y="178" width="164" height="18" rx="9" fill="#d9c08a"/>
+    <text x="112" y="74" font-size="40" font-weight="700" fill="#5a3b12">33</text>
+    <circle cx="62" cy="95" r="4" fill="#9b6a2a"/><text x="66" y="100" font-size="15" fill="#5a3b12" text-anchor="start" dx="8">gases</text>
+    <circle cx="62" cy="115" r="4" fill="#9b6a2a"/><text x="66" y="120" font-size="15" fill="#5a3b12" text-anchor="start" dx="8">nonmetals</text>
+    <circle cx="62" cy="135" r="4" fill="#9b6a2a"/><text x="66" y="140" font-size="15" fill="#5a3b12" text-anchor="start" dx="8">metals</text>
+    <circle cx="62" cy="155" r="4" fill="#9b6a2a"/><text x="66" y="160" font-size="15" fill="#5a3b12" text-anchor="start" dx="8">earths</text>
+
+  </g>
+  <rect x="0" y="206" width="224" height="46" fill="#0b1526" opacity="0.55"/>
+  <text x="112.0" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#e6c37f">List of elements</text>
+</svg>

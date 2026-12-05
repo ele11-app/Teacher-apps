@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 252" width="224" height="252">
+  <title>Law of Octaves</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26405f"/>
+      <stop offset="1" stop-color="#121f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#8fd3e8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd3e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="224" height="252" fill="url(#bg)"/>
+  <rect width="224" height="252" fill="url(#glow)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <rect x="18" y="78" width="22" height="96" rx="4" fill="#f1d48f" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="42" y="78" width="22" height="96" rx="4" fill="#e9eef5" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="66" y="78" width="22" height="96" rx="4" fill="#e9eef5" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="90" y="78" width="22" height="96" rx="4" fill="#e9eef5" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="114" y="78" width="22" height="96" rx="4" fill="#e9eef5" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="138" y="78" width="22" height="96" rx="4" fill="#e9eef5" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="162" y="78" width="22" height="96" rx="4" fill="#e9eef5" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="186" y="78" width="22" height="96" rx="4" fill="#f1d48f" stroke="#121f35" stroke-width="1.5"/>
+    <rect x="33" y="78" width="14" height="58" rx="2" fill="#0f1a2c"/>
+    <rect x="57" y="78" width="14" height="58" rx="2" fill="#0f1a2c"/>
+    <rect x="105" y="78" width="14" height="58" rx="2" fill="#0f1a2c"/>
+    <rect x="129" y="78" width="14" height="58" rx="2" fill="#0f1a2c"/>
+    <rect x="153" y="78" width="14" height="58" rx="2" fill="#0f1a2c"/>
+    <path d="M29 70 Q112 10 195 70" fill="none" stroke="#e6c37f" stroke-width="3"/>
+    <text x="112" y="46" font-size="20" font-weight="700" fill="#fff0c7">8th</text>
+    <text x="29" y="196" font-size="15" font-weight="700" fill="#fff0c7">Li</text><text x="195" y="196" font-size="15" font-weight="700" fill="#fff0c7">Na</text>
+
+  </g>
+  <rect x="0" y="206" width="224" height="46" fill="#0b1526" opacity="0.55"/>
+  <text x="112.0" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#e6c37f">Law of Octaves</text>
+</svg>

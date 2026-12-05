@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutherford Atomic Model - 3D</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #0a0a1a;
+    overflow: hidden;
+    color: #fff;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  #canvas-container {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
+    position: fixed;
+    inset: 0;
+    background: #0a0a1a;
+    overflow: hidden;
+  }
+  canvas { display: block; }
+
+  #title-bar {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+  #title-bar h1 {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff6b6b, #6bb5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2px;
+  }
+  #title-bar .subtitle {
+    font-size: 11px;
+    color: #556688;
+    letter-spacing: 1px;
+  }
+
+  #info-bar {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 40, 0.65);
+    border: 1px solid rgba(100, 140, 255, 0.15);
+    border-radius: 10px;
+    padding: 7px 18px;
+    font-size: 11px;
+    color: #667799;
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  #bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(8, 8, 30, 0.92);
+    border-top: 1px solid rgba(100, 140, 255, 0.2);
+    backdrop-filter: blur(16px);
+    z-index: 10;
+    padding: 10px 16px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .control-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .slider-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .slider-control label {
+    font-size: 11px;
+    color: #8899bb;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .slider-control .val-badge {
+    font-size: 10px;
+    color: #6bb5ff;
+    background: rgba(107, 181, 255, 0.12);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+  }
+  .slider-control input[type="range"] {
+    width: 80px;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(100, 140, 255, 0.15);
+    outline: none;
+  }
+  .slider-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6bb5ff, #4488dd);
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(107, 181, 255, 0.5);
+    transition: transform 0.2s;
+  }
+  .slider-control input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  .divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(100, 140, 255, 0.15);
+  }
+
+  .toggle-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .toggle-control .t-label {
+    font-size: 11px;
+    color: #8899bb;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .toggle-control .t-status {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+  }
+  .t-status.on { background: rgba(80, 220, 140, 0.15); color: #50dc8c; }
+  .t-status.off { background: rgba(255, 100, 100, 0.15); color: #ff6464; }
+
+  .toggle-switch {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    left: 2px;
+    bottom: 2px;
+    background: #556677;
+    border-radius: 50%;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .toggle-switch input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #4488ff, #66aaff);
+    border-color: rgba(100, 170, 255, 0.4);
+    box-shadow: 0 0 10px rgba(68, 136, 255, 0.3);
+  }
+  .toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+    background: #ffffff;
+  }
+
+  .reset-btn {
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 100, 100, 0.3);
+    background: rgba(255, 100, 100, 0.08);
+    color: #ff8888;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .reset-btn:hover {
+    background: rgba(255, 100, 100, 0.2);
+    color: #ffaaaa;
+    border-color: rgba(255, 100, 100, 0.5);
+  }
+
+  .legend {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: #667799;
+  }
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .legend-dot.nucleus { background: radial-gradient(#ff6644, #cc2222); box-shadow: 0 0 5px rgba(255,100,68,0.6); }
+  .legend-dot.cyan { background: #00e5ff; box-shadow: 0 0 5px rgba(0,229,255,0.6); }
+  .legend-dot.magenta { background: #ff00e5; box-shadow: 0 0 5px rgba(255,0,229,0.6); }
+  .legend-dot.yellow { background: #ffea00; box-shadow: 0 0 5px rgba(255,234,0,0.6); }
+  .legend-dot.lime { background: #76ff03; box-shadow: 0 0 5px rgba(118,255,3,0.6); }
+
+  @media (max-width: 1000px) {
+    #bottom-bar { gap: 8px; padding: 8px 10px 10px; }
+    .slider-control input[type="range"] { width: 60px; }
+    .divider { display: none; }
+    .control-section { gap: 6px; }
+  }
+  @media (max-width: 700px) {
+    #bottom-bar { padding: 8px 8px 10px; gap: 6px; }
+    .slider-control input[type="range"] { width: 50px; }
+    .slider-control label { font-size: 10px; }
+    .toggle-control .t-label { font-size: 10px; }
+    #info-bar { font-size: 10px; padding: 6px 12px; }
+  }
+
+  /* Portrait phone layout: keep every control visible and prevent collisions. */
+  @media (max-width: 700px) and (orientation: portrait) {
+    #bottom-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 8px 10px;
+      max-height: 54vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      padding: 10px 10px calc(12px + env(safe-area-inset-bottom));
+    }
+    #bottom-bar > .control-section:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 7px;
+      width: 100%;
+    }
+    #bottom-bar > .control-section:first-child .slider-control {
+      display: grid;
+      grid-template-columns: 78px minmax(55px, 1fr) 38px;
+      align-items: center;
+      width: 100%;
+      gap: 7px;
+    }
+    .slider-control label { font-size: 10px; }
+    .slider-control input[type="range"] {
+      width: 100%;
+      min-width: 0;
+    }
+    .slider-control .val-badge { min-width: 38px; }
+    #bottom-bar > .control-section:not(:first-child) {
+      justify-content: center;
+      min-width: 0;
+    }
+    .toggle-control { gap: 5px; }
+    .toggle-control .t-label { font-size: 10px; }
+    .toggle-switch { width: 36px; }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(16px);
+    }
+    #reset-btn {
+      grid-column: 1 / -1;
+      justify-self: center;
+      min-width: 110px;
+      min-height: 32px;
+    }
+    .legend {
+      grid-column: 1 / -1;
+      justify-content: center;
+      gap: 7px 10px;
+      width: 100%;
+    }
+    .legend-item { font-size: 9px; }
+  }
+
+  @media (max-width: 380px) and (orientation: portrait) {
+    #bottom-bar { gap: 7px 6px; padding-left: 8px; padding-right: 8px; }
+    #bottom-bar > .control-section:first-child .slider-control {
+      grid-template-columns: 72px minmax(45px, 1fr) 36px;
+      gap: 5px;
+    }
+    .toggle-control .t-label { font-size: 9px; }
+    .toggle-control .t-status { font-size: 8px; min-width: 22px; }
+    .toggle-switch { width: 32px; }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(12px);
+    }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-container">
+  <div id="title-bar">
+    <h1>⚛ Rutherford Atomic Model</h1>
+    <div class="subtitle">NUCLEAR MODEL · 1911</div>
+  </div>
+
+  <div id="info-bar">🖱 Drag to rotate · Scroll to zoom · Right-click to pan</div>
+
+  <div id="bottom-bar">
+    <div class="control-section">
+      <div class="slider-control">
+        <label>⚡ Speed</label>
+        <input type="range" id="speed-slider" min="0" max="3" step="0.1" value="1">
+        <span class="val-badge" id="speed-val">1.0x</span>
+      </div>
+      <div class="slider-control">
+        <label>🔵 Orbit</label>
+        <input type="range" id="size-slider" min="0.5" max="2" step="0.1" value="1">
+        <span class="val-badge" id="size-val">1.0x</span>
+      </div>
+      <div class="slider-control">
+        <label>🔴 Nucleus</label>
+        <input type="range" id="nucleus-slider" min="0.5" max="2" step="0.1" value="1">
+        <span class="val-badge" id="nucleus-val">1.0x</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="control-section">
+      <div class="toggle-control">
+        <span class="t-label">🔄 Rotate</span>
+        <span class="t-status on" id="rotate-status">ON</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="auto-rotate-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <div class="toggle-control">
+        <span class="t-label">⭕ Orbits</span>
+        <span class="t-status on" id="orbits-status">ON</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="orbits-toggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="reset-btn" id="reset-btn">↩ Reset</button>
+
+    <div class="divider"></div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot nucleus"></div>Nucleus</div>
+      <div class="legend-item"><div class="legend-dot cyan"></div>X-Axis</div>
+      <div class="legend-item"><div class="legend-dot magenta"></div>Y-Axis</div>
+      <div class="legend-item"><div class="legend-dot yellow"></div>+45°</div>
+      <div class="legend-item"><div class="legend-dot lime"></div>-45°</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function() {
+  const container = document.getElementById('canvas-container');
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(6, 4, 8);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x0a0a1a, 1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.5;
+  controls.minDistance = 3;
+  controls.maxDistance = 25;
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0x334466, 0.5);
+  scene.add(ambientLight);
+
+  const pointLight1 = new THREE.PointLight(0xffffff, 1.0, 50);
+  pointLight1.position.set(5, 5, 5);
+  pointLight1.castShadow = true;
+  scene.add(pointLight1);
+
+  const pointLight2 = new THREE.PointLight(0x6688ff, 0.5, 50);
+  pointLight2.position.set(-5, -3, -5);
+  scene.add(pointLight2);
+
+  // Stars background
+  const starsGeometry = new THREE.BufferGeometry();
+  const starsCount = 2000;
+  const starsPositions = new Float32Array(starsCount * 3);
+  for (let i = 0; i < starsCount * 3; i++) {
+    starsPositions[i] = (Math.random() - 0.5) * 100;
+  }
+  starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPositions, 3));
+  const starsMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, transparent: true, opacity: 0.6 });
+  const stars = new THREE.Points(starsGeometry, starsMaterial);
+  scene.add(stars);
+
+  // ===================== NUCLEUS =====================
+  const nucleusGroup = new THREE.Group();
+  nucleusGroup.position.set(0, 0, 0);
+
+  // Core sphere - multi-colored appearance via vertex colors
+  const nucleusGeo = new THREE.SphereGeometry(0.55, 64, 64);
+  const nucleusMat = new THREE.MeshPhongMaterial({
+    color: 0xff4422,
+    emissive: 0x881100,
+    shininess: 120,
+    specular: 0xffaa88
+  });
+  const nucleus = new THREE.Mesh(nucleusGeo, nucleusMat);
+  nucleus.castShadow = true;
+  nucleusGroup.add(nucleus);
+
+  // Inner proton/neutron cluster - small spheres inside
+  const clusterColors = [0xff6644, 0xffaa44, 0xff4466, 0xff8844, 0xff5533, 0xffcc44, 0xff3355, 0xff9944];
+  const clusterPositions = [
+    [0.15, 0.1, 0.1], [-0.1, 0.15, -0.12], [0.05, -0.18, 0.15],
+    [-0.15, -0.05, -0.1], [0.12, 0.05, -0.18], [-0.08, -0.12, 0.1],
+    [0.1, -0.1, -0.05], [-0.12, 0.08, 0.12]
+  ];
+  const clusterMeshes = [];
+  clusterPositions.forEach((pos, i) => {
+    const cGeo = new THREE.SphereGeometry(0.18, 24, 24);
+    const cMat = new THREE.MeshPhongMaterial({
+      color: clusterColors[i],
+      emissive: 0x441100,
+      shininess: 80
+    });
+    const cMesh = new THREE.Mesh(cGeo, cMat);
+    cMesh.position.set(pos[0], pos[1], pos[2]);
+    nucleusGroup.add(cMesh);
+    clusterMeshes.push(cMesh);
+  });
+
+  // Glow layers
+  const glowGeo1 = new THREE.SphereGeometry(0.85, 32, 32);
+  const glowMat1 = new THREE.MeshBasicMaterial({ color: 0xff4422, transparent: true, opacity: 0.18 });
+  const glow1 = new THREE.Mesh(glowGeo1, glowMat1);
+  nucleusGroup.add(glow1);
+
+  const glowGeo2 = new THREE.SphereGeometry(1.2, 32, 32);
+  const glowMat2 = new THREE.MeshBasicMaterial({ color: 0xff2200, transparent: true, opacity: 0.08 });
+  const glow2 = new THREE.Mesh(glowGeo2, glowMat2);
+  nucleusGroup.add(glow2);
+
+  scene.add(nucleusGroup);
+
+  // ===================== ORBITS & ELECTRONS =====================
+  const ORBIT_RADIUS = 2.8;
+  const orbitConfigs = [
+    {
+      name: 'X-Axis (Y-Z plane)',
+      color: 0x00e5ff,
+      electronColor: 0x00e5ff,
+      // Ring in Y-Z plane: normal = X-axis
+      // Rotation: rotate 90° around Y axis (so XY-plane ring becomes YZ-plane)
+      rotX: 0, rotY: Math.PI / 2, rotZ: 0,
+      // Parametric base (in ring's local XY): (r*cos, r*sin, 0) then apply rotation
+      // After rotY=90°: x' = z, y' = y, z' = -x  =>  (0, r*sin, -r*cos)
+      // We'll compute directly
+      paramFn: (theta, r) => {
+        // Y-Z plane circle
+        return new THREE.Vector3(0, Math.cos(theta) * r, Math.sin(theta) * r);
+      }
+    },
+    {
+      name: 'Y-Axis (X-Z plane)',
+      color: 0xff00e5,
+      electronColor: 0xff00e5,
+      // Ring in X-Z plane: normal = Y-axis
+      // Rotation: rotate 90° around X axis
+      rotX: Math.PI / 2, rotY: 0, rotZ: 0,
+      paramFn: (theta, r) => {
+        // X-Z plane circle
+        return new THREE.Vector3(Math.cos(theta) * r, 0, Math.sin(theta) * r);
+      }
+    },
+    {
+      name: '+X-Y Diagonal (45°)',
+      color: 0xffea00,
+      electronColor: 0xffea00,
+      // 45° rotation around Z-axis from Y-Z plane
+      // Start with Y-Z plane points, rotate 45° around Z
+      rotX: 0, rotY: Math.PI / 2, rotZ: Math.PI / 4,
+      paramFn: (theta, r) => {
+        const cos45 = Math.cos(Math.PI / 4);
+        const sin45 = Math.sin(Math.PI / 4);
+        // Base Y-Z circle
+        const x0 = 0;
+        const y0 = Math.cos(theta) * r;
+        const z0 = Math.sin(theta) * r;
+        // Rotate around Z by 45°
+        const x = x0 * cos45 - y0 * sin45;
+        const y = x0 * sin45 + y0 * cos45;
+        const z = z0;
+        return new THREE.Vector3(x, y, z);
+      }
+    },
+    {
+      name: '-X-Y Diagonal (-45°)',
+      color: 0x76ff03,
+      electronColor: 0x76ff03,
+      // -45° rotation around Z-axis from Y-Z plane
+      rotX: 0, rotY: Math.PI / 2, rotZ: -Math.PI / 4,
+      paramFn: (theta, r) => {
+        const cos45 = Math.cos(-Math.PI / 4);
+        const sin45 = Math.sin(-Math.PI / 4);
+        const x0 = 0;
+        const y0 = Math.cos(theta) * r;
+        const z0 = Math.sin(theta) * r;
+        const x = x0 * cos45 - y0 * sin45;
+        const y = x0 * sin45 + y0 * cos45;
+        const z = z0;
+        return new THREE.Vector3(x, y, z);
+      }
+    }
+  ];
+
+  const orbitLines = [];
+  const electronGroups = []; // each orbit has 2 electrons
+  let baseSpeed = 1.0;
+  let baseSize = 1.0;
+  let showOrbits = true;
+
+  orbitConfigs.forEach((config, idx) => {
+    // Create orbit ring visual using TubeGeometry for better 3D appearance
+    const ringPoints = [];
+    const segments = 128;
+    for (let i = 0; i <= segments; i++) {
+      const theta = (i / segments) * Math.PI * 2;
+      const p = config.paramFn(theta, ORBIT_RADIUS);
+      ringPoints.push(p);
+    }
+    const ringCurve = new THREE.CatmullRomCurve3(ringPoints, true);
+    const tubeGeo = new THREE.TubeGeometry(ringCurve, 128, 0.025, 8, true);
+    const tubeMat = new THREE.MeshPhongMaterial({
+      color: config.color,
+      emissive: config.color,
+      emissiveIntensity: 0.4,
+      transparent: true,
+      opacity: 0.7,
+      shininess: 100
+    });
+    const orbitRing = new THREE.Mesh(tubeGeo, tubeMat);
+    scene.add(orbitRing);
+    orbitLines.push(orbitRing);
+
+    // Create 2 electrons for this orbit
+    const electrons = [];
+    for (let e = 0; e < 2; e++) {
+      const eGeo = new THREE.SphereGeometry(0.16, 32, 32);
+      const eMat = new THREE.MeshPhongMaterial({
+        color: config.electronColor,
+        emissive: config.electronColor,
+        emissiveIntensity: 0.5,
+        shininess: 150,
+        specular: 0xffffff
+      });
+      const electron = new THREE.Mesh(eGeo, eMat);
+      electron.castShadow = true;
+
+      // Electron glow
+      const eGlowGeo = new THREE.SphereGeometry(0.28, 16, 16);
+      const eGlowMat = new THREE.MeshBasicMaterial({
+        color: config.electronColor,
+        transparent: true,
+        opacity: 0.25
+      });
+      const eGlow = new THREE.Mesh(eGlowGeo, eGlowMat);
+      electron.add(eGlow);
+
+      scene.add(electron);
+      electrons.push({
+        mesh: electron,
+        angle: (e / 2) * Math.PI * 2, // offset by 180°
+        speed: 0.6 + idx * 0.1
+      });
+    }
+    electronGroups.push(electrons);
+  });
+
+  // ===================== ANIMATION =====================
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+    const elapsed = clock.getElapsedTime();
+
+    // Update electrons - each follows its orbit's parametric path
+    orbitConfigs.forEach((config, idx) => {
+      const r = ORBIT_RADIUS * baseSize;
+      electronGroups[idx].forEach(e => {
+        e.angle += e.speed * baseSpeed * delta;
+        const pos = config.paramFn(e.angle, r);
+        e.mesh.position.copy(pos);
+      });
+    });
+
+    // Nucleus subtle pulse and rotation
+    const pulse = 1 + Math.sin(elapsed * 2.5) * 0.04;
+    nucleus.scale.set(pulse, pulse, pulse);
+    glow1.scale.set(pulse, pulse, pulse);
+    glow2.scale.set(pulse, pulse, pulse);
+
+    // Slowly rotate cluster spheres for multi-colored effect
+    clusterMeshes.forEach((m, i) => {
+      m.position.x = clusterPositions[i][0] + Math.sin(elapsed * 0.5 + i) * 0.02;
+      m.position.y = clusterPositions[i][1] + Math.cos(elapsed * 0.5 + i) * 0.02;
+    });
+
+    nucleusGroup.rotation.y = elapsed * 0.08;
+
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  // ===================== UI CONTROLS =====================
+  const speedSlider = document.getElementById('speed-slider');
+  const speedVal = document.getElementById('speed-val');
+  speedSlider.addEventListener('input', (e) => {
+    baseSpeed = parseFloat(e.target.value);
+    speedVal.textContent = baseSpeed.toFixed(1) + 'x';
+  });
+
+  const sizeSlider = document.getElementById('size-slider');
+  const sizeVal = document.getElementById('size-val');
+  sizeSlider.addEventListener('input', (e) => {
+    baseSize = parseFloat(e.target.value);
+    sizeVal.textContent = baseSize.toFixed(1) + 'x';
+    // Rebuild orbit rings with new radius
+    orbitLines.forEach((ring, idx) => {
+      scene.remove(ring);
+      ring.geometry.dispose();
+      const config = orbitConfigs[idx];
+      const r = ORBIT_RADIUS * baseSize;
+      const ringPoints = [];
+      const segments = 128;
+      for (let i = 0; i <= segments; i++) {
+        const theta = (i / segments) * Math.PI * 2;
+        const p = config.paramFn(theta, r);
+        ringPoints.push(p);
+      }
+      const ringCurve = new THREE.CatmullRomCurve3(ringPoints, true);
+      ring.geometry = new THREE.TubeGeometry(ringCurve, 128, 0.025, 8, true);
+      scene.add(ring);
+    });
+  });
+
+  const nucleusSlider = document.getElementById('nucleus-slider');
+  const nucleusVal = document.getElementById('nucleus-val');
+  nucleusSlider.addEventListener('input', (e) => {
+    const ns = parseFloat(e.target.value);
+    nucleusVal.textContent = ns.toFixed(1) + 'x';
+    nucleus.scale.set(ns, ns, ns);
+    glow1.scale.set(ns, ns, ns);
+    glow2.scale.set(ns, ns, ns);
+    clusterMeshes.forEach(m => m.scale.set(ns, ns, ns));
+  });
+
+  const autoRotateToggle = document.getElementById('auto-rotate-toggle');
+  const rotateStatus = document.getElementById('rotate-status');
+  autoRotateToggle.addEventListener('change', () => {
+    controls.autoRotate = autoRotateToggle.checked;
+    rotateStatus.textContent = autoRotateToggle.checked ? 'ON' : 'OFF';
+    rotateStatus.className = 't-status ' + (autoRotateToggle.checked ? 'on' : 'off');
+  });
+
+  const orbitsToggle = document.getElementById('orbits-toggle');
+  const orbitsStatus = document.getElementById('orbits-status');
+  orbitsToggle.addEventListener('change', () => {
+    showOrbits = orbitsToggle.checked;
+    orbitLines.forEach(line => { line.visible = showOrbits; });
+    orbitsStatus.textContent = showOrbits ? 'ON' : 'OFF';
+    orbitsStatus.className = 't-status ' + (showOrbits ? 'on' : 'off');
+  });
+
+  const resetBtn = document.getElementById('reset-btn');
+  resetBtn.addEventListener('click', () => {
+    camera.position.set(6, 4, 8);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+</script>
+</body>
+</html>

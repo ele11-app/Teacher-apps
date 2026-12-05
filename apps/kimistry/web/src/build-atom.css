@@ -1,0 +1,611 @@
+.atom-game{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle at 50% 25%,#244c70,#10253b 72%);color:#f4f7ff;padding:clamp(6px,1.5vw,18px);box-sizing:border-box;overflow:auto;font-family:inherit;touch-action:none;overscroll-behavior:contain;-webkit-overflow-scrolling:auto}
+.atom-game[hidden]{display:none!important}
+.atom-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto}
+.atom-top h1{margin:2px 0;font-size:clamp(1.25rem,3.5vw,1.9rem)}
+.atom-top small{color:#8edacb;font-weight:900;letter-spacing:.16em}
+.atom-top button,.atom-footer button{border:0;border-radius:12px;padding:9px 13px;font-weight:850;cursor:pointer}
+.atom-top button,#atom-restart{background:#28445f;color:#f2f7ff}
+.atom-score{display:grid;text-align:right;gap:4px;color:#a8c3d9;font-size:.85rem}
+.atom-score b{color:#ffe08b}
+.atom-instruction{max-width:1100px;margin:10px auto;text-align:center;font-size:clamp(.82rem,2vw,1.05rem);font-weight:750}.isotope-notation{display:inline-block;position:relative;vertical-align:middle;margin:0 .7em 0 .85em;padding:0 .04em;font-size:1.8em;line-height:1;color:#fff}.isotope-notation strong{display:inline-block;font-size:1em;line-height:1;letter-spacing:.01em;padding:0;white-space:nowrap}.notation-left{position:absolute;left:-.62em;top:0;width:.55em;height:100%;font-size:.48em;line-height:1}.notation-left sup,.notation-left sub{position:absolute;right:0;display:block;margin:0;padding:0;line-height:1}.notation-left sup{top:0}.notation-left sub{bottom:0}.notation-charge{position:absolute;top:.02em;left:calc(100% + .10em);right:auto;font-size:.42em;line-height:1;min-width:.8em;text-align:left;white-space:nowrap;transform:none}
+.atom-model-wrap{display:flex;justify-content:center;align-items:center;width:100%}
+.atom-model{width:min(76vw, min(54vh, 420px));min-width:245px;aspect-ratio:1;position:relative;margin:0 auto;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;transition:filter .2s}
+.atom-model.drop-ready{filter:drop-shadow(0 0 15px #ffe08b)}
+#atom-orbit-svg{display:block;width:100%;height:100%;overflow:visible}
+.energy-orbit{fill:none;stroke:#8ab8df;stroke-width:1.5;opacity:.72}
+.energy-label{fill:#d9edff;font-size:11px;font-weight:900;text-anchor:middle;paint-order:stroke;stroke:#102b45;stroke-width:3px;stroke-linejoin:round}
+.proton-marker{fill:#398be8;stroke:#d6eaff;stroke-width:1.5}
+.neutron-marker{fill:#35bd7c;stroke:#d9ffeb;stroke-width:1.5}
+.electron-marker{fill:#f0525c;stroke:#ffe1e2;stroke-width:1.6}
+.atom-center-label{display:none}
+.atom-shell-key{display:none!important;position:absolute;bottom:-8px;left:0;right:0;text-align:center;color:#d6e8f8;font-size:clamp(.58rem,1.4vw,.72rem);font-weight:800;line-height:1.35;pointer-events:none;text-shadow:0 1px 3px #071523}
+.atom-legend{display:flex;justify-content:center;gap:clamp(12px,4vw,30px);flex-wrap:wrap;margin:14px auto 10px;color:#e4eff8;font-size:.82rem;font-weight:800}
+.atom-legend span{display:flex;align-items:center;gap:7px;white-space:nowrap;min-width:max-content}
+.legend-dot,.source-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #ffffffa8}
+.proton-dot{background:#398be8}
+.neutron-dot{background:#35bd7c}
+.electron-dot{background:#f0525c}
+.atom-trays{max-width:850px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.atom-tray{background:#ffffff12;border:1px solid #ffffff25;border-radius:15px;padding:9px;text-align:center}
+.atom-tray h3{margin:0 0 8px;font-size:.75rem;letter-spacing:.08em;color:#c5d8eb}
+.atom-tray h3 span{display:block;color:#ffe08b;font-size:.95rem;margin-top:3px}
+.atom-particle-source{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.atom-particle-source button{width:38px;height:38px;border:2px solid #fff8;border-radius:50%;display:grid;place-items:center;background:#ffffff10;cursor:grab;touch-action:none;box-shadow:0 4px 10px #0004}
+.atom-particle-source button:active{cursor:grabbing;transform:scale(1.08)}
+.source-dot{width:19px;height:19px}
+.atom-feedback{text-align:center;min-height:1.4em;font-weight:800;color:#ffe08b;margin:9px auto}
+.atom-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.atom-primary{background:linear-gradient(135deg,#ffe08b,#e8a64e);color:#30200d}
+#atom-reset{background:linear-gradient(135deg,#ff626b,#c92335);color:#fff;border:1px solid #ff9aa2;box-shadow:0 3px 9px #0004}
+.atom-reset-flyer{position:fixed;z-index:100020;width:11px;height:11px;border:1.5px solid #ffffffd9;border-radius:50%;pointer-events:none;box-shadow:0 2px 8px #0006;will-change:transform,opacity}
+.atom-reset-flyer.proton-dot{background:#398be8}
+.atom-reset-flyer.neutron-dot{background:#35bd7c}
+.atom-reset-flyer.electron-dot{background:#f0525c}
+#atom-reset:disabled{opacity:.72;cursor:wait}
+.atom-help{text-align:center;color:#a9c3d8;font-size:.72rem;margin:8px auto}
+.atom-result{position:fixed;inset:0;z-index:3;background:#071523d9;display:grid;place-items:center;padding:20px}
+.atom-result[hidden]{display:none}
+.atom-result>div{max-width:400px;text-align:center;background:#203a52;border:1px solid #ffffff35;border-radius:22px;padding:28px;box-shadow:0 20px 70px #0008}
+.atom-result h2{color:#ffe08b}
+.atom-drag-ghost{position:fixed;z-index:100010;transform:translate(-50%,-50%);width:25px;height:25px;border:2px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 5px 18px #0008;will-change:left,top}.atom-game svg,.atom-game [data-particle]{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+/* Landscape: keep the atom/legend in the left column and all three particle trays in the right column. */
+@media(orientation:landscape) and (max-height:820px){
+ .atom-game{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(230px,30vw)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto!important;grid-template-areas:'top top' 'instruction instruction' 'model trays' 'legend trays' 'feedback feedback' 'footer footer' 'help help'!important;column-gap:clamp(12px,2vw,26px);row-gap:3px;}
+ .atom-top{grid-area:top!important}.atom-instruction{grid-area:instruction!important}
+ .atom-model-wrap{grid-area:model!important;min-height:0;height:100%;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;overflow:visible;padding:0 0 12px;box-sizing:border-box;}
+ .atom-model{width:min(64vh,100%,500px)!important;height:auto;max-height:calc(100% - 12px);min-width:0;aspect-ratio:1;flex:0 1 auto;}
+ .atom-legend{grid-area:legend!important;align-self:start;justify-self:center;margin:5px auto 2px;padding:3px 8px;display:flex;flex-wrap:nowrap;gap:clamp(8px,1.3vw,16px);font-size:clamp(.68rem,1.1vw,.82rem);line-height:1.25;white-space:nowrap;}
+ .atom-legend span{white-space:nowrap;min-width:max-content;gap:5px;}
+ .atom-trays{grid-area:trays!important;align-self:stretch;justify-self:stretch;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:none;min-height:0;gap:clamp(7px,1.4vh,14px);}
+ .atom-tray{flex:1 1 0;min-height:0;padding:clamp(7px,1.2vh,12px);display:flex;flex-direction:column;justify-content:center;}
+ .atom-feedback{grid-area:feedback!important}.atom-footer{grid-area:footer!important}.atom-help{grid-area:help!important}
+ .energy-label{font-size:12px;stroke-width:3.5px;}
+}
+@media(orientation:landscape) and (max-height:560px){.atom-model{width:min(58vh,100%,400px)!important}.atom-legend{font-size:.65rem;gap:7px}.atom-tray{padding:4px}.atom-particle-source button{width:26px;height:26px}.source-dot{width:14px;height:14px}.atom-help{display:none}}
+
+@media(max-width:600px){.atom-model{width:min(86vw,390px);min-width:0}.atom-trays{gap:6px}.atom-tray{padding:8px 4px}.atom-tray h3{font-size:.65rem}.atom-particle-source button{width:35px;height:35px}.atom-top button{padding:8px}.atom-help{font-size:.65rem}}
+@media(orientation:landscape) and (max-height:820px){.atom-game{height:100dvh;min-height:0;padding:6px 12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,30vw);grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto;grid-template-areas:'top top' 'instruction instruction' 'model trays' 'legend trays' 'feedback feedback' 'footer footer' 'help help';column-gap:clamp(12px,2vw,26px);row-gap:3px;align-content:stretch}.atom-top{grid-area:top;gap:8px;width:100%;max-width:none}.atom-top h1{font-size:clamp(1.05rem,2.6vw,1.5rem)}.atom-top button{padding:7px 10px}.atom-instruction{grid-area:instruction;margin:2px auto;font-size:clamp(.72rem,1.5vw,.88rem);width:100%;max-width:none}.atom-model-wrap{grid-area:model;min-height:0;min-width:0;align-self:center;justify-content:center;padding-bottom:7px;box-sizing:border-box}.atom-model{width:min(64vh, min(100%, 500px));height:auto;max-height:100%;min-width:0;flex:0 1 auto}.atom-legend{grid-area:legend;align-self:start;justify-self:center;margin:9px auto 4px;padding:4px 8px;gap:clamp(10px,1.8vw,20px);font-size:clamp(.72rem,1.25vw,.86rem);line-height:1.35;white-space:nowrap}.atom-trays{grid-area:trays;display:flex;flex-direction:column;justify-content:center;gap:clamp(7px,1.4vh,14px);width:100%;max-width:none;min-height:0;align-self:center}.atom-tray{padding:clamp(7px,1.2vh,12px);flex:1 1 0;display:flex;flex-direction:column;justify-content:center;min-height:0}.atom-tray h3{margin-bottom:5px;font-size:clamp(.65rem,1.2vw,.82rem)}.atom-particle-source{gap:clamp(4px,.7vw,8px)}.atom-particle-source button{width:clamp(27px,4.2vh,38px);height:clamp(27px,4.2vh,38px)}.source-dot{width:clamp(14px,2.4vh,19px);height:clamp(14px,2.4vh,19px)}.atom-feedback{grid-area:feedback;margin:3px auto;min-height:1em;font-size:.8rem}.atom-footer{grid-area:footer;gap:7px}.atom-footer button{padding:6px 10px;font-size:.8rem}.atom-help{grid-area:help;margin:2px auto;font-size:.6rem}}
+@media(orientation:landscape) and (max-height:560px){.atom-model{width:min(58vh, min(100%, 400px))}.atom-tray{padding:5px}.atom-particle-source button{width:26px;height:26px}.source-dot{width:14px;height:14px}.atom-help{display:none}}
+
+/* Final landscape layout override: lock trays to the right column. */
+@media (orientation: landscape) and (max-height: 820px) {
+  #build-atom-game.atom-game {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 30vw) !important;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto auto !important;
+    grid-template-areas:
+      'top top'
+      'instruction instruction'
+      'model trays'
+      'legend trays'
+      'feedback feedback'
+      'footer footer'
+      'help help' !important;
+    align-items: center;
+    overflow: hidden !important;
+  }
+  #build-atom-game > .atom-top { grid-area: top !important; }
+  #build-atom-game > .atom-instruction { grid-area: instruction !important; }
+  #build-atom-game > .atom-model-wrap { grid-area: model !important; min-width: 0; min-height: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  #build-atom-game > .atom-legend { grid-area: legend !important; justify-self: center; align-self: start; margin: 4px auto; }
+  #build-atom-game > .atom-trays { grid-area: trays !important; display: flex !important; flex-direction: column !important; justify-content: center; align-self: stretch; width: 100%; max-width: none; min-width: 0; min-height: 0; margin: 0; }
+  #build-atom-game > .atom-trays > .atom-tray { flex: 1 1 0; min-height: 0; }
+  #build-atom-game > .atom-feedback { grid-area: feedback !important; }
+  #build-atom-game > .atom-footer { grid-area: footer !important; }
+  #build-atom-game > .atom-help { grid-area: help !important; }
+  #build-atom-game .atom-model { width: min(64vh, 100%, 500px) !important; max-height: 100%; min-width: 0; }
+}
+
+/* The landscape game layout uses an ID selector and !important. Keep [hidden]
+   stronger than that layout rule so rotating the homepage cannot reveal the game. */
+#build-atom-game.atom-game[hidden] {
+  display: none !important;
+}
+
+/* Mode picker appears before either Build an Atom experience starts. */
+#build-atom-game.mode-select > :not(.atom-mode-select) {
+  display: none !important;
+}
+.atom-mode-select {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  box-sizing: border-box;
+  overflow: auto;
+  background: radial-gradient(circle at 50% 18%, #244c70, #10253b 72%);
+}
+.atom-mode-select[hidden] { display: none !important; }
+#build-atom-game:not(.mode-select) #atom-mode-select { display: none !important; pointer-events: none !important; }
+#build-atom-game.mode-select #atom-mode-select { display: grid !important; pointer-events: auto !important; }
+
+/* Keep all three Build an Atom screens edge-to-edge, including mobile safe areas. */
+html, body { background: #10253b; }
+#build-atom-game.atom-game {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding-top: max(8px, env(safe-area-inset-top)) !important;
+  padding-right: max(8px, env(safe-area-inset-right)) !important;
+  padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  padding-left: max(8px, env(safe-area-inset-left)) !important;
+  background: radial-gradient(circle at 50% 25%, #244c70, #10253b 72%) !important;
+}
+#build-atom-game .atom-mode-select {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)) !important;
+  background: radial-gradient(circle at 50% 18%, #244c70, #10253b 72%) !important;
+}
+#build-atom-game #atom-modes[hidden] { display: none !important; }
+.atom-mode-card {
+  width: min(100%, 560px);
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+.atom-mode-kicker {
+  margin: 0;
+  color: #8edacb;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+.atom-mode-card h2 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.atom-mode-card > p:not(.atom-mode-kicker) { margin: 0 0 6px; color: #c5d8eb; }
+.atom-mode-choice {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid #8edacb66;
+  border-radius: 18px;
+  background: #ffffff12;
+  color: #f4f7ff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.atom-mode-choice.challenge {
+  border-color: #ffe08b88;
+  background: #ffe08b12;
+}
+.atom-mode-choice:active { transform: scale(.985); }
+.atom-mode-choice strong { font-size: 1.15rem; }
+.atom-mode-choice span { color: #c5d8eb; line-height: 1.45; font-size: .9rem; }
+.atom-mode-home, .atom-modes-button {
+  justify-self: center;
+  border: 1px solid #ffffff45;
+  border-radius: 12px;
+  padding: 9px 16px;
+  background: #ffffff12;
+  color: #f4f7ff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.atom-explore-unknown { color: #ffd98b; font-size: .72rem; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .atom-mode-select { padding: 10px 24px; }
+  .atom-mode-card { width: min(100%, 680px); gap: 8px; }
+  .atom-mode-choice { padding: 11px 16px; }
+}
+
+/* Radioactive-isotope cue: gently vibrate only the proton/neutron groups in the nucleus.
+   Electron markers are in a separate SVG layer and are intentionally unaffected. */
+@keyframes nucleus-particle-vibration {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-1.2px, .7px) rotate(-1.2deg); }
+  40% { transform: translate(1.1px, -.8px) rotate(1deg); }
+  60% { transform: translate(-.8px, -.5px) rotate(-.8deg); }
+  80% { transform: translate(.9px, .6px) rotate(1deg); }
+}
+#atom-model.unstable-nucleus #atom-nucleus-dots > [data-particle="p"],
+#atom-model.unstable-nucleus #atom-nucleus-dots > [data-particle="n"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nucleus-particle-vibration 180ms ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #atom-model.unstable-nucleus #atom-nucleus-dots > [data-particle="p"],
+  #atom-model.unstable-nucleus #atom-nucleus-dots > [data-particle="n"] {
+    animation: none;
+  }
+}
+
+/* Larger invisible pickup targets; the particle artwork stays unchanged. */
+.atom-particle-source button {
+  position: relative;
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px;
+  min-height: 54px;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  touch-action: none;
+}
+.atom-particle-source button::before {
+  content: '';
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  border: 2px solid #ffffff88;
+  border-radius: 50%;
+  background: #ffffff10;
+  box-shadow: 0 4px 10px #0004;
+  pointer-events: none;
+}
+.atom-particle-source button .source-dot {
+  position: relative;
+  z-index: 1;
+}
+.atom-particle-source button:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 600px) {
+  .atom-particle-source button::before {
+    width: 35px;
+    height: 35px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .atom-particle-source button {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+    min-height: 46px;
+  }
+  .atom-particle-source button::before {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Wide landscape composition: keep the atom large on the left and the
+   challenge information and particle trays grouped on the right. */
+@media (orientation: landscape) and (min-width: 650px) and (max-height: 820px) {
+  #build-atom-game.atom-game {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    min-height: 0;
+    padding: 8px 14px;
+    overflow: hidden !important;
+  }
+
+  #build-atom-game > .atom-top {
+    display: contents !important;
+  }
+
+  #build-atom-game #atom-exit {
+    position: absolute;
+    top: 5%;
+    left: 1.5%;
+    z-index: 2;
+    padding: 8px 12px;
+  }
+
+  #build-atom-game .atom-heading {
+    position: absolute;
+    top: 1.5%;
+    right: 2%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0;
+    text-align: left;
+    z-index: 2;
+  }
+
+  #build-atom-game .atom-heading h1 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+    line-height: 1.1;
+  }
+
+  #build-atom-game .atom-heading small {
+    font-size: clamp(.62rem, 1.2vw, .78rem);
+    letter-spacing: .18em;
+  }
+
+  #build-atom-game .atom-score {
+    position: absolute;
+    top: 3%;
+    left: 43%;
+    transform: translateX(-50%);
+    display: grid;
+    gap: 3px;
+    text-align: center;
+    font-size: clamp(.72rem, 1.4vw, .9rem);
+    z-index: 2;
+  }
+
+  #build-atom-game > .atom-instruction {
+    position: absolute;
+    top: 11%;
+    left: 52%;
+    right: auto;
+    width: 25%;
+    max-width: none;
+    margin: 0;
+    text-align: left;
+    font-size: clamp(.82rem, 1.6vw, 1.05rem);
+    line-height: 1.2;
+    z-index: 1;
+  }
+
+  #build-atom-game > .atom-model-wrap {
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(90vh, 46vw, 440px);
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  #build-atom-game .atom-model {
+    width: 100% !important;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    min-width: 0;
+    flex: none;
+    aspect-ratio: 1;
+  }
+
+  #build-atom-game > .atom-legend {
+    position: absolute;
+    left: 3%;
+    bottom: 1.5%;
+    width: min(46vw, 440px);
+    margin: 0;
+    padding: 0 4px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 2vw, 24px);
+    font-size: clamp(.68rem, 1.2vw, .82rem);
+    white-space: nowrap;
+  }
+
+  #build-atom-game > .atom-trays {
+    position: absolute;
+    top: 25%;
+    right: 1.5%;
+    bottom: 17%;
+    width: 29%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between;
+    gap: clamp(6px, 1.4vh, 12px);
+  }
+
+  #build-atom-game > .atom-trays > .atom-tray {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: clamp(6px, 1.2vh, 11px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #build-atom-game .atom-tray h3 {
+    margin-bottom: 5px;
+    font-size: clamp(.65rem, 1.2vw, .82rem);
+  }
+
+  #build-atom-game .atom-particle-source {
+    gap: 4px;
+  }
+
+  #build-atom-game > .atom-feedback {
+    position: absolute;
+    right: 1.5%;
+    bottom: 10.5%;
+    width: 29%;
+    margin: 0;
+    min-height: 1.1em;
+    font-size: clamp(.72rem, 1.3vw, .86rem);
+  }
+
+  #build-atom-game > .atom-footer {
+    position: absolute;
+    right: 1.5%;
+    bottom: 2%;
+    width: 29%;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #build-atom-game > .atom-help {
+    display: none;
+  }
+
+  /* Keep the particle trays full-sized; labels and pickup targets stay
+     centered and readable inside each container. */
+  #build-atom-game > .atom-trays {
+    top: 25%;
+    bottom: 17%;
+    gap: clamp(6px, 1.2vh, 12px);
+    justify-content: space-between;
+  }
+
+  #build-atom-game > .atom-trays > .atom-tray {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    padding: clamp(6px, 1vh, 10px);
+    gap: 3px;
+  }
+
+  #build-atom-game .atom-tray h3 {
+    flex: 0 0 auto;
+    margin: 0 0 3px;
+    line-height: 1.15;
+    font-size: clamp(.66rem, 1.1vw, .8rem);
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+
+  #build-atom-game .atom-tray h3 span {
+    margin-top: 2px;
+    line-height: 1.15;
+  }
+
+  #build-atom-game .atom-particle-source {
+    flex: 0 0 auto;
+    min-height: 0;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Restore the generous invisible pickup area and original visible ring. */
+  #build-atom-game .atom-particle-source button {
+    width: 54px !important;
+    height: 54px !important;
+    min-width: 54px;
+    min-height: 54px;
+    flex: 0 0 54px;
+  }
+
+  #build-atom-game .atom-particle-source button::before {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Put the particle instruction directly under the game title. */
+  #build-atom-game > .atom-feedback {
+    position: absolute;
+    top: 12%;
+    right: 2%;
+    left: auto;
+    bottom: auto;
+    width: 22%;
+    min-height: 1.2em;
+    margin: 0;
+    padding: 0 2px;
+    box-sizing: border-box;
+    font-size: clamp(.58rem, .9vw, .72rem);
+    line-height: 1.2;
+    text-align: left;
+    z-index: 2;
+  }
+
+  /* Slightly wider/taller trays so particle names and pickup controls fit. */
+  #build-atom-game > .atom-trays {
+    top: 25%;
+    right: 1.5%;
+    bottom: 10%;
+    width: 32%;
+    gap: clamp(7px, 1.3vh, 13px);
+  }
+
+  #build-atom-game > .atom-trays > .atom-tray {
+    padding: clamp(8px, 1.2vh, 12px);
+    gap: 5px;
+  }
+
+  #build-atom-game .atom-tray h3 {
+    font-size: clamp(.7rem, 1.2vw, .86rem);
+    line-height: 1.1;
+    margin: 0 0 2px;
+    letter-spacing: .04em;
+  }
+
+  #build-atom-game .atom-tray h3 span {
+    display: inline-block;
+    margin: 0 0 0 5px;
+    font-size: .9em;
+    line-height: 1.1;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+
+  #build-atom-game .atom-particle-source {
+    gap: clamp(4px, .6vw, 8px);
+  }
+
+  /* Keep the label and larger notation high in the right-side open area,
+     with the notation centered immediately beneath the label. */
+  #build-atom-game > .atom-instruction {
+    top: 7%;
+    left: 50%;
+    width: 30%;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  #build-atom-game .atom-prompt-label {
+    position: static;
+    display: block;
+    width: 100%;
+    margin: 0 0 clamp(4px, .7vh, 7px);
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(.78rem, 1.25vw, .92rem);
+    line-height: 1.2;
+    color: #ffe08b;
+  }
+
+  #build-atom-game .atom-prompt-notation {
+    display: block;
+    width: 100%;
+    text-align: center;
+    line-height: 1;
+  }
+
+  #build-atom-game .isotope-notation {
+    display: inline-block;
+    position: relative;
+    vertical-align: top;
+    margin: 0 auto;
+    font-size: clamp(2.6rem, 5vw, 3.7rem);
+    line-height: 1.1;
+  }
+
+  /* The symbol's own rendered width determines where its charge begins,
+     so one- and two-letter symbols both get the correct close spacing. */
+  #build-atom-game .isotope-notation strong {
+    display: inline-block;
+    padding: 0;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  #build-atom-game .notation-charge {
+    top: .02em;
+    left: calc(100% + .10em);
+    right: auto;
+    transform: none;
+    font-size: .42em;
+    line-height: 1;
+    min-width: .8em;
+    white-space: nowrap;
+  }
+}

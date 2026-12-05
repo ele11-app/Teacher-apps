@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 252" width="224" height="252">
+  <title>Predicted gaps</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26405f"/>
+      <stop offset="1" stop-color="#121f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#8fd3e8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd3e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="224" height="252" fill="url(#bg)"/>
+  <rect width="224" height="252" fill="url(#glow)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <rect x="22" y="22" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="43.0" y="47.48" font-size="18" font-weight="700" fill="#c9d6e8">B</text>
+    <rect x="68" y="22" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="89.0" y="47.48" font-size="18" font-weight="700" fill="#c9d6e8">C</text>
+    <rect x="114" y="22" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="135.0" y="47.48" font-size="18" font-weight="700" fill="#c9d6e8">N</text>
+    <rect x="160" y="22" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="181.0" y="47.48" font-size="18" font-weight="700" fill="#c9d6e8">O</text>
+    <rect x="22" y="64" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="43.0" y="89.48" font-size="18" font-weight="700" fill="#c9d6e8">Al</text>
+    <rect x="68" y="64" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="89.0" y="89.48" font-size="18" font-weight="700" fill="#c9d6e8">Si</text>
+    <rect x="114" y="64" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="135.0" y="89.48" font-size="18" font-weight="700" fill="#c9d6e8">P</text>
+    <rect x="160" y="64" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="181.0" y="89.48" font-size="18" font-weight="700" fill="#c9d6e8">S</text>
+    <rect x="22" y="106" width="42" height="38" rx="7" fill="#3b3112" stroke="#e6c37f" stroke-width="2.5"/>
+    <text x="43.0" y="131.48" font-size="18" font-weight="700" fill="#e6c37f">?</text>
+    <rect x="68" y="106" width="42" height="38" rx="7" fill="#3b3112" stroke="#e6c37f" stroke-width="2.5"/>
+    <text x="89.0" y="131.48" font-size="18" font-weight="700" fill="#e6c37f">?</text>
+    <rect x="114" y="106" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="135.0" y="131.48" font-size="18" font-weight="700" fill="#c9d6e8">As</text>
+    <rect x="160" y="106" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="181.0" y="131.48" font-size="18" font-weight="700" fill="#c9d6e8">Se</text>
+    <rect x="22" y="148" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="43.0" y="173.48" font-size="18" font-weight="700" fill="#c9d6e8">In</text>
+    <rect x="68" y="148" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="89.0" y="173.48" font-size="18" font-weight="700" fill="#c9d6e8">Sn</text>
+    <rect x="114" y="148" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="135.0" y="173.48" font-size="18" font-weight="700" fill="#c9d6e8">Sb</text>
+    <rect x="160" y="148" width="42" height="38" rx="7" fill="#1d3253" stroke="#3a5376" stroke-width="2.5"/>
+    <text x="181.0" y="173.48" font-size="18" font-weight="700" fill="#c9d6e8">Te</text>
+
+  </g>
+  <rect x="0" y="206" width="224" height="46" fill="#0b1526" opacity="0.55"/>
+  <text x="112.0" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#e6c37f">Predicted gaps</text>
+</svg>

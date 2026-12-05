@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plum Pudding Model - J.J. Thomson</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a1a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; color: #fff; touch-action: none; }
+        #canvas-container { width: 100vw; height: 100vh; position: relative; touch-action: none; }
+        #canvas-container canvas { display: block; width: 100%; height: 100%; touch-action: none; pointer-events: auto; }
+        #top-bar { position: fixed; top: 0; left: 0; right: 0; background: rgba(10, 10, 30, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(100, 150, 255, 0.25); padding: 12px 28px; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5); }
+        .title-section { display: flex; flex-direction: column; gap: 2px; }
+        .title-section h1 { font-size: 1.25rem; background: linear-gradient(135deg, #64b5f6, #ce93d8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
+        .title-section h2 { font-size: 0.78rem; color: #aaa; font-weight: 400; }
+        .legend { display: flex; gap: 22px; align-items: center; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #ddd; }
+        .legend-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
+        .legend-dot.sphere { background: radial-gradient(circle, rgba(255, 200, 100, 0.8), rgba(255, 150, 50, 0.3)); border: 1px solid rgba(255, 200, 100, 0.6); box-shadow: 0 0 8px rgba(255, 200, 100, 0.4); }
+        .legend-dot.negative { background: radial-gradient(circle, #64b5f6, #1565c0); box-shadow: 0 0 8px rgba(100, 181, 246, 0.5); }
+        #controls-panel { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10, 10, 30, 0.92); backdrop-filter: blur(12px); border-top: 1px solid rgba(100, 150, 255, 0.25); padding: 14px 24px; z-index: 10; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5); }
+        .control-group { display: flex; align-items: center; gap: 10px; }
+        .control-group label { font-size: 0.8rem; color: #aaa; white-space: nowrap; }
+        .control-group input[type="range"] { width: 100px; accent-color: #64b5f6; cursor: pointer; }
+        .btn { background: rgba(100, 150, 255, 0.15); border: 1px solid rgba(100, 150, 255, 0.35); color: #64b5f6; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; transition: all 0.3s; white-space: nowrap; }
+        .btn:hover { background: rgba(100, 150, 255, 0.3); border-color: rgba(100, 150, 255, 0.6); }
+        .btn.active { background: rgba(100, 150, 255, 0.35); border-color: #64b5f6; box-shadow: 0 0 12px rgba(100, 150, 255, 0.2); }
+        #hint { position: absolute; top: 75px; right: 20px; color: rgba(255,255,255,0.35); font-size: 0.75rem; z-index: 10; background: rgba(10, 10, 30, 0.5); padding: 6px 12px; border-radius: 8px; backdrop-filter: blur(6px); }
+        @media (max-width: 768px) {
+            #top-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 16px; }
+            .title-section h1 { font-size: 1.05rem; }
+            .legend { gap: 14px; }
+            .legend-item { font-size: 0.75rem; }
+            #controls-panel { gap: 12px; padding: 10px 16px; }
+            .control-group input[type="range"] { width: 70px; }
+            .btn { padding: 6px 12px; font-size: 0.75rem; }
+            #hint { top: 110px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="top-bar">
+        <div class="title-section"><h1>Plum Pudding Model</h1><h2>J.J. Thomson, 1904</h2></div>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-dot sphere"></div><span>Positive charge sphere (+)</span></div>
+            <div class="legend-item"><div class="legend-dot negative"></div><span>Electrons (−)</span></div>
+        </div>
+    </div>
+    <div id="hint">🖱️ Drag to rotate · Scroll to zoom</div>
+    <div id="controls-panel">
+        <div class="control-group"><label>Electrons:</label><input type="range" id="electronCount" min="3" max="20" value="8"></div>
+        <div class="control-group"><label>Atom Size:</label><input type="range" id="atomSize" min="50" max="150" value="100"></div>
+        <button class="btn active" id="toggleRotation">Auto Rotate</button>
+        <button class="btn" id="toggleCutaway">Cutaway View</button>
+        <button class="btn" id="resetView">Reset View</button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        let scene, camera, renderer, controls;
+        let positiveSphere, positiveSphereInner, positiveSphereGlow;
+        let electrons = [];
+        let electronGlows = [];
+        let electronLabels = [];
+        let autoRotate = true;
+        let cutawayMode = false;
+        let clock = new THREE.Clock();
+        let atomGroup;
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a0a1a);
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(4, 3, 5);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.localClippingEnabled = true;
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+            // Explicitly reserve touch gestures for the 3D canvas, including touches that start on the atom mesh.
+            renderer.domElement.style.touchAction = 'none';
+            renderer.domElement.style.pointerEvents = 'auto';
+            renderer.domElement.style.display = 'block';
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enabled = true;
+            controls.enableRotate = true;
+            controls.enableZoom = true;
+            controls.enablePan = false;
+            controls.touches.ONE = THREE.TOUCH.ROTATE;
+            controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 1.5;
+            controls.minDistance = 3;
+            controls.maxDistance = 15;
+            const ambientLight = new THREE.AmbientLight(0x404060, 0.6);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 10, 7);
+            scene.add(directionalLight);
+            const pointLight1 = new THREE.PointLight(0x64b5f6, 0.5, 20);
+            pointLight1.position.set(-5, 3, -5);
+            scene.add(pointLight1);
+            const pointLight2 = new THREE.PointLight(0xffaa44, 0.4, 20);
+            pointLight2.position.set(5, -3, 5);
+            scene.add(pointLight2);
+            const pointLight3 = new THREE.PointLight(0xce93d8, 0.3, 20);
+            pointLight3.position.set(0, 5, -3);
+            scene.add(pointLight3);
+            atomGroup = new THREE.Group();
+            scene.add(atomGroup);
+            createPositiveSphere();
+            createElectrons(8);
+            createStars();
+            window.addEventListener('resize', onWindowResize);
+            document.getElementById('electronCount').addEventListener('input', onElectronCountChange);
+            document.getElementById('atomSize').addEventListener('input', onAtomSizeChange);
+            document.getElementById('toggleRotation').addEventListener('click', toggleAutoRotation);
+            document.getElementById('toggleCutaway').addEventListener('click', toggleCutaway);
+            document.getElementById('resetView').addEventListener('click', resetView);
+            animate();
+        }
+
+        function createPositiveSphere() {
+            const sphereGeom = new THREE.SphereGeometry(2, 64, 64);
+            const sphereMat = new THREE.MeshPhysicalMaterial({
+                color: 0xffcc66, transparent: true, opacity: 0.22, roughness: 0.15,
+                metalness: 0.0, transmission: 0.5, thickness: 2.0, side: THREE.DoubleSide,
+                depthWrite: false, emissive: 0xff8833, emissiveIntensity: 0.15,
+            });
+            positiveSphere = new THREE.Mesh(sphereGeom, sphereMat);
+            positiveSphere.name = 'positiveSphere';
+            atomGroup.add(positiveSphere);
+            const innerGeom = new THREE.SphereGeometry(1.92, 64, 64);
+            const innerMat = new THREE.MeshPhysicalMaterial({
+                color: 0xff9944, transparent: true, opacity: 0.1, roughness: 0.5,
+                emissive: 0xff7722, emissiveIntensity: 0.4, side: THREE.BackSide, depthWrite: false,
+            });
+            positiveSphereInner = new THREE.Mesh(innerGeom, innerMat);
+            positiveSphereInner.name = 'positiveSphereInner';
+            atomGroup.add(positiveSphereInner);
+            const glowGeom = new THREE.SphereGeometry(2.15, 48, 48);
+            const glowMat = new THREE.MeshBasicMaterial({
+                color: 0xffaa44, transparent: true, opacity: 0.06, side: THREE.BackSide, depthWrite: false,
+            });
+            positiveSphereGlow = new THREE.Mesh(glowGeom, glowMat);
+            positiveSphereGlow.name = 'positiveSphereGlow';
+            atomGroup.add(positiveSphereGlow);
+            addChargeSymbols();
+        }
+
+        function addChargeSymbols() {
+            const existing = atomGroup.children.filter(c => c.name === 'chargeSymbol');
+            existing.forEach(c => atomGroup.remove(c));
+            const positions = [
+                [0, 2.15, 0], [0, -2.15, 0], [2.15, 0, 0], [-2.15, 0, 0],
+                [0, 0, 2.15], [0, 0, -2.15], [1.52, 1.52, 0], [-1.52, 1.52, 0],
+                [1.52, 0, 1.52], [-1.52, 0, 1.52], [0, 1.52, 1.52], [0, -1.52, 1.52],
+            ];
+            positions.forEach(pos => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 64; canvas.height = 64;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'rgba(255, 180, 80, 0.8)';
+                ctx.font = 'bold 48px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('+', 32, 32);
+                const texture = new THREE.CanvasTexture(canvas);
+                const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+                const sprite = new THREE.Sprite(spriteMat);
+                sprite.position.set(pos[0], pos[1], pos[2]);
+                sprite.scale.set(0.4, 0.4, 0.4);
+                sprite.name = 'chargeSymbol';
+                atomGroup.add(sprite);
+            });
+        }
+
+        function createElectrons(count) {
+            electrons.forEach(e => atomGroup.remove(e));
+            electronGlows.forEach(g => atomGroup.remove(g));
+            electronLabels.forEach(l => atomGroup.remove(l));
+            electrons = []; electronGlows = []; electronLabels = [];
+            const maxRadius = 1.55;
+            for (let i = 0; i < count; i++) {
+                let x, y, z;
+                if (count <= 6) {
+                    const angle = (i / count) * Math.PI * 2;
+                    const ringRadius = maxRadius * 0.6;
+                    x = Math.cos(angle) * ringRadius; z = Math.sin(angle) * ringRadius; y = 0;
+                } else if (count <= 10) {
+                    const ring = i < Math.ceil(count / 2) ? 0 : 1;
+                    const indexInRing = ring === 0 ? i : i - Math.ceil(count / 2);
+                    const countInRing = ring === 0 ? Math.ceil(count / 2) : Math.floor(count / 2);
+                    const angle = (indexInRing / countInRing) * Math.PI * 2;
+                    const ringRadius = maxRadius * 0.55;
+                    x = Math.cos(angle) * ringRadius; z = Math.sin(angle) * ringRadius;
+                    y = ring === 0 ? maxRadius * 0.35 : -maxRadius * 0.35;
+                } else {
+                    const phi = Math.acos(1 - 2 * (i + 0.5) / count);
+                    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                    const r = maxRadius * (0.4 + Math.random() * 0.5);
+                    x = r * Math.sin(phi) * Math.cos(theta);
+                    y = r * Math.cos(phi);
+                    z = r * Math.sin(phi) * Math.sin(theta);
+                }
+                const electronGeom = new THREE.SphereGeometry(0.15, 32, 32);
+                const electronMat = new THREE.MeshPhysicalMaterial({
+                    color: 0x4488ff, emissive: 0x2255cc, emissiveIntensity: 0.9,
+                    roughness: 0.15, metalness: 0.6, clearcoat: 1.0, clearcoatRoughness: 0.1,
+                });
+                const electron = new THREE.Mesh(electronGeom, electronMat);
+                electron.position.set(x, y, z);
+                electron.castShadow = true;
+                electron.userData = {
+                    originalPos: new THREE.Vector3(x, y, z),
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.5 + Math.random() * 0.5,
+                    amplitude: 0.04 + Math.random() * 0.04
+                };
+                atomGroup.add(electron); electrons.push(electron);
+                const glowGeom = new THREE.SphereGeometry(0.28, 16, 16);
+                const glowMat = new THREE.MeshBasicMaterial({
+                    color: 0x6699ff, transparent: true, opacity: 0.18, depthWrite: false,
+                });
+                const glow = new THREE.Mesh(glowGeom, glowMat);
+                glow.position.copy(electron.position);
+                atomGroup.add(glow); electronGlows.push(glow);
+                const canvas = document.createElement('canvas');
+                canvas.width = 64; canvas.height = 64;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'rgba(130, 200, 255, 0.95)';
+                ctx.font = 'bold 56px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('−', 32, 32);
+                const texture = new THREE.CanvasTexture(canvas);
+                const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+                const sprite = new THREE.Sprite(spriteMat);
+                sprite.position.set(x, y + 0.32, z);
+                sprite.scale.set(0.28, 0.28, 0.28);
+                sprite.name = 'electronLabel';
+                atomGroup.add(sprite); electronLabels.push(sprite);
+            }
+        }
+
+        function createStars() {
+            const starsGeom = new THREE.BufferGeometry();
+            const starPositions = [];
+            for (let i = 0; i < 2000; i++) {
+                starPositions.push((Math.random() - 0.5) * 100, (Math.random() - 0.5) * 100, (Math.random() - 0.5) * 100);
+            }
+            starsGeom.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+            const starsMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.1, transparent: true, opacity: 0.6 });
+            const stars = new THREE.Points(starsGeom, starsMat);
+            scene.add(stars);
+        }
+
+        function onElectronCountChange(e) { createElectrons(parseInt(e.target.value)); }
+        function onAtomSizeChange(e) {
+            const size = parseInt(e.target.value) / 100;
+            atomGroup.scale.set(size, size, size);
+        }
+        function toggleAutoRotation() {
+            autoRotate = !autoRotate;
+            controls.autoRotate = autoRotate;
+            document.getElementById('toggleRotation').classList.toggle('active', autoRotate);
+        }
+        function toggleCutaway() {
+            cutawayMode = !cutawayMode;
+            document.getElementById('toggleCutaway').classList.toggle('active', cutawayMode);
+            const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+            if (cutawayMode) {
+                positiveSphere.material.clippingPlanes = [clipPlane];
+                positiveSphere.material.side = THREE.FrontSide;
+                positiveSphere.material.needsUpdate = true;
+                positiveSphereInner.material.clippingPlanes = [clipPlane];
+                positiveSphereInner.material.side = THREE.FrontSide;
+                positiveSphereInner.material.needsUpdate = true;
+                positiveSphereGlow.material.clippingPlanes = [clipPlane];
+                positiveSphereGlow.material.side = THREE.FrontSide;
+                positiveSphereGlow.material.needsUpdate = true;
+                electrons.forEach((e, i) => {
+                    const show = e.position.z >= -0.1;
+                    e.visible = show; electronGlows[i].visible = show;
+                    if (electronLabels[i]) electronLabels[i].visible = show;
+                });
+                atomGroup.children.forEach(child => {
+                    if (child.name === 'chargeSymbol' && child.position.z < -0.1) child.visible = false;
+                });
+            } else {
+                positiveSphere.material.clippingPlanes = [];
+                positiveSphere.material.side = THREE.DoubleSide;
+                positiveSphere.material.needsUpdate = true;
+                positiveSphereInner.material.clippingPlanes = [];
+                positiveSphereInner.material.side = THREE.BackSide;
+                positiveSphereInner.material.needsUpdate = true;
+                positiveSphereGlow.material.clippingPlanes = [];
+                positiveSphereGlow.material.side = THREE.BackSide;
+                positiveSphereGlow.material.needsUpdate = true;
+                electrons.forEach((e, i) => {
+                    e.visible = true; electronGlows[i].visible = true;
+                    if (electronLabels[i]) electronLabels[i].visible = true;
+                });
+                atomGroup.children.forEach(child => {
+                    if (child.name === 'chargeSymbol') child.visible = true;
+                });
+            }
+        }
+        function resetView() {
+            camera.position.set(4, 3, 5);
+            camera.lookAt(0, 0, 0);
+            controls.reset();
+            controls.autoRotate = autoRotate;
+        }
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+            electrons.forEach((electron, i) => {
+                const data = electron.userData;
+                const offsetX = Math.sin(time * data.speed + data.phase) * data.amplitude;
+                const offsetY = Math.cos(time * data.speed * 0.7 + data.phase) * data.amplitude;
+                const offsetZ = Math.sin(time * data.speed * 0.5 + data.phase + 1) * data.amplitude;
+                electron.position.x = data.originalPos.x + offsetX;
+                electron.position.y = data.originalPos.y + offsetY;
+                electron.position.z = data.originalPos.z + offsetZ;
+                if (electronGlows[i]) {
+                    electronGlows[i].position.copy(electron.position);
+                    electronGlows[i].material.opacity = 0.14 + Math.sin(time * 2 + data.phase) * 0.06;
+                }
+                if (electronLabels[i]) {
+                    electronLabels[i].position.set(electron.position.x, electron.position.y + 0.32, electron.position.z);
+                }
+            });
+            if (positiveSphereInner) {
+                const pulse = 1 + Math.sin(time * 0.5) * 0.015;
+                positiveSphereInner.scale.set(pulse, pulse, pulse);
+            }
+            if (positiveSphereGlow) {
+                const glowPulse = 1 + Math.sin(time * 0.3) * 0.02;
+                positiveSphereGlow.scale.set(glowPulse, glowPulse, glowPulse);
+                positiveSphereGlow.material.opacity = 0.04 + Math.sin(time * 0.4) * 0.02;
+            }
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        init();
+    </script>
+</body>
+</html>

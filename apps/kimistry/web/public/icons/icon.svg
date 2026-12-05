@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Kimistry</title>
+  <defs>
+    <radialGradient id="k-bg" cx="180" cy="120" r="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2b1f63"/>
+      <stop offset="0.6" stop-color="#151036"/>
+      <stop offset="1" stop-color="#0a0a1a"/>
+    </radialGradient>
+    <linearGradient id="k-orbit" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="k-core" cx="256" cy="244" r="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6d6"/>
+      <stop offset="0.7" stop-color="#f5e9b8"/>
+      <stop offset="1" stop-color="#e6c37f"/>
+    </radialGradient>
+    <filter id="k-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#k-bg)"/>
+  <g fill="none" stroke="url(#k-orbit)" stroke-width="20" filter="url(#k-glow)">
+    <ellipse cx="256" cy="256" rx="190" ry="72"/>
+    <ellipse cx="256" cy="256" rx="190" ry="72" transform="rotate(60 256 256)"/>
+    <ellipse cx="256" cy="256" rx="190" ry="72" transform="rotate(-60 256 256)"/>
+  </g>
+  <g filter="url(#k-glow)">
+    <circle cx="446" cy="256" r="20" fill="#34d399"/>
+    <circle cx="161" cy="91" r="20" fill="#a78bfa"/>
+    <circle cx="161" cy="421" r="20" fill="#60a5fa"/>
+  </g>
+  <circle cx="256" cy="256" r="72" fill="url(#k-core)"/>
+  <path d="M226 210 V302 M226 258 L270 210 M240 244 L274 302" stroke="#1d1446" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

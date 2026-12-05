@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 252" width="224" height="252">
+  <title>Atomic volume</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#26405f"/>
+      <stop offset="1" stop-color="#121f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#8fd3e8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd3e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="224" height="252" fill="url(#bg)"/>
+  <rect width="224" height="252" fill="url(#glow)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <path d="M30 26 V178 H200" fill="none" stroke="#fff0c7" stroke-width="2.5"/>
+    <path d="M34 150 L42 92 L52 160 L66 150 L78 72 L92 158 L108 150 L122 46 L138 160 L154 148 L168 40 L184 154 L196 140" fill="none" stroke="#e6c37f" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="42" cy="92" r="5.5" fill="#8fd3e8"/>
+    <circle cx="78" cy="72" r="5.5" fill="#8fd3e8"/>
+    <circle cx="122" cy="46" r="5.5" fill="#8fd3e8"/>
+    <circle cx="168" cy="40" r="5.5" fill="#8fd3e8"/>
+    <text x="22" y="104" font-size="12" fill="#8fd3e8" transform="rotate(-90 22 104)">volume</text>
+    <text x="115" y="196" font-size="12" fill="#8fd3e8">atomic weight</text>
+
+  </g>
+  <rect x="0" y="206" width="224" height="46" fill="#0b1526" opacity="0.55"/>
+  <text x="112.0" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#e6c37f">Atomic volume</text>
+</svg>

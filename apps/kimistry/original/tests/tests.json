@@ -1,0 +1,274 @@
+[
+  {
+    "name": "Build an Atom planetary model places particles correctly",
+    "sanity": true,
+    "viewport": "mobile",
+    "covers": [
+      "fourth homepage launcher opens Build an Atom",
+      "nucleus is centered inside concentric K through Q energy levels",
+      "protons are blue and neutrons are green and individually visible without a nucleus outline or dark backdrop",
+      "electrons are red and evenly spaced around energy-level rings",
+      "shell capacities follow K2 L8 M18 N32 O50 P72 Q98",
+      "every placed electron is individually rendered in its assigned shell, including all 18 M-shell and all 32 N-shell positions when filled",
+      "each active shell label reports visible placed electrons against physical shell capacity, such as M 18/18 and N 32/32",
+      "electron visualization is based on actual placed count, not the challenge target, so extra electrons remain visible even for hydrogen and other small atoms",
+      "electrons beyond the K-shell capacity continue onto L, then M, N, and subsequent shells without disappearing",
+      "isotope shorthand displays mass number upper-left, atomic number lower-left, and a clearly separated right superscript charge without overlapping the element symbol",
+      "ion challenges occur more frequently than neutral challenges, with common positive and negative ion charges represented",
+      "particle trays have no maximum quantity and allow repeated dragging of the same particle type",
+      "placed proton, neutron, and electron markers have enlarged invisible pickup hit areas for quick touch and mouse selection while their visible circles remain unchanged in size",
+      "source particle buttons have enlarged invisible pickup hit areas while their visible circles and tray tile layout remain unchanged",
+      "wide landscape Build an Atom layout keeps a near full-height planetary model on the left, the 'Build the atom shown' label and isotope notation at the upper-left of the right information area, the game title at the upper-right, and three stacked particle trays on the right",
+      "added particles can be dragged from the atom back anywhere inside the matching Proton, Neutron, or Electron tile to remove them, without requiring a drop on the small circular particle button",
+      "Reset responds on the first tap and clears placed particle state immediately without waiting for its non-blocking return animation; captured particles visibly travel to their matching source containers while the current element, isotope notation, and challenge remain unchanged",
+      "nucleus stability is recalculated from the currently placed proton and neutron counts using verified stable-isotope mass numbers for elements 1 through 50",
+      "radioactive isotope combinations vibrate only nucleus protons and neutrons, while stable isotope combinations stop vibrating and electrons never vibrate",
+      "carbon-12 (6 protons, 6 neutrons) is still while carbon-14 (6 protons, 8 neutrons) vibrates",
+      "Check Atom validates on release, shows correct or incorrect feedback, and never advances to Next Challenge from the same tap",
+      "Next Challenge appears only after a correct answer and requires a separate user tap",
+      "Restart immediately resets the game to a fresh first challenge on one tap",
+      "all 50 elements with atomic numbers 1 through 50 are included",
+      "each new game shuffles a fresh order with every element appearing exactly once and no repeats"
+    ],
+    "description": "Verifies the complete drag-and-drop atom-building workflow and planetary model on a phone-sized viewport.",
+    "steps": [
+      "Open Build an Atom from the fourth homepage tile",
+      "Drag blue proton and green neutron particles into the central nucleus",
+      "Drag red electron particles onto the planetary model until the target electron count is reached",
+      "Immediately after placing particles, tap Reset once; verify the atom counts clear at once, the return animation continues without blocking interaction, and the target element and isotope notation stay the same",
+      "On a radioactive isotope, verify blue protons and green neutrons gently vibrate in place while red electrons stay still",
+      "On a stable isotope, verify nucleus particles remain still",
+      "Place particles again, tap Check Atom once and release; verify visible correct feedback and that the same tap does not advance the challenge",
+      "Verify Next Challenge is visible after a correct answer, then tap it separately to advance",
+      "Try Check Atom with an incorrect particle count and verify incorrect feedback appears while the same challenge remains active",
+      "Tap Restart once and verify the game immediately returns to a fresh Level 1 challenge with zero points"
+    ],
+    "expected": "Each new game uses a freshly shuffled order of all 50 elements (atomic numbers 1–50), with no repeats within a game; the game displays 10 levels of five challenges. Check Atom validates on the completed tap/release and displays correct or incorrect feedback; a correct result reveals Next Challenge but does not advance until a separate tap, while an incorrect result leaves the same challenge active. Every challenge shows isotope shorthand with mass number upper-left, atomic number lower-left, and net charge upper-right including 0 for neutral atoms; each added proton and neutron appears as a distinct blue or green particle at the nucleus center without a surrounding outline or dark backdrop; particles can be dragged from the atom and returned by releasing anywhere inside the matching Proton, Neutron, or Electron tile, including its label and empty padding area, without aiming at the small circular button; the Reset button responds to one tap, immediately clears all placed particle counts, and animates captured particles toward their source containers without blocking interaction or changing the current target element or isotope notation; particle trays can be reused without quantity caps; the planetary model remains correct and a correctly built atom earns points."
+  },
+  {
+    "name": "Reject incorrect particle placement",
+    "viewport": "desktop",
+    "covers": [
+      "particles dropped outside the atom model are rejected",
+      "incorrect particle regions do not increment totals",
+      "feedback guides corrections"
+    ],
+    "description": "Checks that particles cannot be placed outside the atom model and that totals remain accurate.",
+    "steps": [
+      "Open Build an Atom",
+      "Drag a proton outside the atom model",
+      "Drag the proton onto the atom model",
+      "Complete the remaining particle placements"
+    ],
+    "expected": "Drops outside the model do not change counts; valid placements increment the correct particle total."
+  },
+  {
+    "name": "All existing homepage destinations remain available",
+    "viewport": "mobile",
+    "covers": [
+      "History tile remains functional",
+      "Periodic Table tile still opens the 118-element explorer",
+      "Electron Quest tile still opens the Aufbau Challenge",
+      "four-tile-homepage-carousel-remains-swipeable",
+      "release velocity controls continuous multi-tile momentum and travel is clamped at the first and last cards",
+      "release momentum initial speed matches measured finger velocity and adapts duration to finger speed",
+      "carousel tile movement is about 12 percent slower while preserving the same staged choreography",
+      "carousel momentum follows a gentle ease-out speed curve, starting smoothly and gradually decelerating to a complete stop while release speed remains matched to finger velocity",
+      "tiny pointerup coordinate corrections do not incorrectly slow a fast finger flick",
+      "a tap during continuous momentum stops at the nearest tile and cancels further travel",
+      "a second swipe during an active transition is queued and begins promptly after the shortened handoff",
+      "outgoing tile is capped at the rear side-tile position during drag and retreat animation",
+      "incoming tile uses one uninterrupted motion curve with no mid-animation easing reset or pause, scaling smoothly toward center",
+      "outgoing tile moves continuously to the side slot without recoil, bounce, or reverse movement",
+      "carousel tile shadows continuously track tile scale and position, growing softer/smaller toward the side and deeper toward center",
+      "carousel tile faces stay crisp with no abrupt blur or backdrop-filter compositing changes",
+      "outgoing tile retreats and shrinks, then incoming tile centers after their edges clear",
+      "third tile begins entering shortly after the incoming tile starts moving toward center, follows it during the same transition, and reverse swipe mirrors the sequence",
+      "carousel release momentum begins at the exact held drag position without snapping the outgoing tile back to center",
+      "drag-time incoming tile position, scale, rotation, and depth match the first momentum frame",
+      "carousel stacking order remains stable during outgoing retreat and transfers once at the outgoing/incoming phase boundary",
+      "tiles never visually pass through or jump across another tile during slow drags, release momentum, or multi-card flicks",
+      "the third-layer tile remains behind the second-layer tile until it has moved into the side slot, then advances smoothly toward center"
+    ],
+    "description": "Regression check for the four homepage destinations, including Electron Quest and Build an Atom.",
+    "steps": [
+      "Open History and return Home",
+      "Open Explore the Elements and return Home",
+      "Open Electron Quest and start the Aufbau Challenge",
+      "Return Home and swipe to Build an Atom",
+      "Return Home, start at an earlier tile, and make a slow short swipe; verify only one card advances",
+      "Drag the active tile partway toward the side, hold briefly, then release; verify momentum continues from the held position without snapping to center",
+      "Make a fast horizontal flick toward the final card; verify the carousel advances multiple cards without wrapping",
+      "Repeat the same swipe with slow, medium, and fast finger movement; verify release momentum starts at the corresponding finger speed while preserving the same staged tile choreography",
+      "While momentum is continuing, tap the carousel and verify the remaining queued travel stops after the current tile handoff",
+      "During a tile handoff, perform a second swipe in the same direction and verify the next tile begins moving promptly after the first handoff"
+    ],
+    "expected": "All three original destinations still work, and the fourth tile remains reachable in the homepage carousel. During a swipe, the outgoing tile stops at the side position occupied by the tile behind the center card and never travels farther outward; the same cap is respected by the release animation in portrait, mobile, and desktop layouts. The outgoing tile remains fully opaque throughout the animation and at its side-slot resting position, never passes the responsive side-slot limiter, moves continuously to that position without recoil, bounce, reverse movement, or a settling correction. The queued side tile ends at the exact responsive side-slot transform, scale, rotation, depth, and opacity used by its resting CSS state, so neither side tile shifts or bounces when animation classes are removed. The incoming tile starts from the exact responsive side-slot size and position and continuously translates toward center while scaling up for the full transition, with no stationary pause, visible jump, opacity flicker, or abrupt size change, before settling at the exact centered size and position. Each outgoing and incoming tile's shadow changes in sync with its scale and position; the outgoing animation ends with the exact same shadow as the resting side tile so there is no sudden post-animation shadow change, and the tile faces remain crisp throughout the swipe without abrupt blur changes. Each handoff uses a strict staged relay in both directions: the outgoing center tile reaches its side-layer position before the incoming tile starts moving. Until that moment, the incoming tile remains exactly at its original second-layer position, scale, rotation, and depth, with no early enlargement. It then translates toward center and scales up together over a smooth, unhurried motion. The rear tile stays in the third layer until the incoming tile has substantially cleared the side slot, then moves into that slot. Multi-card flicks preserve a full handoff duration for every card instead of compressing several handoffs into one short animation. No tile crosses through another, and each handoff begins from the exact settled positions of the previous one. During continuous momentum, the center slot is front-most, side tiles remain behind it, and rear tiles remain behind the side layer. Stacking order stays stable throughout the outgoing retreat; after the outgoing tile reaches its side slot at the .55 phase boundary, the center layer transfers once to the incoming tile as its movement begins. Z-index never changes frame by frame, preventing the outgoing tile from appearing to teleport to the second layer. A third-layer tile stays behind the second-layer tile until it has moved into the side layer, then continues smoothly toward center without jumping over the front card. When the user holds a tile partway toward the side and releases, the outgoing tile continues from that exact held position with no snap back to center; the incoming tile's horizontal position, scale, rotation, and depth match the first momentum frame. Each handoff takes about 810 ms at the default tap duration, with the same staged phase boundaries, a smoother outgoing retreat, and a gentler overall ease-out speed curve: movement begins at a controlled pace, gradually decelerates, and settles to a stop without an abrupt brake. Release speed remains matched to measured finger velocity. A slow swipe advances exactly one card. A faster flick glides continuously across two cards, and a very fast flick can glide across up to three cards, clamped at the first or last card without wrapping. The release animation's initial progress velocity matches the measured finger velocity, with duration derived from finger speed and responsive side-travel distance; a fast flick continues faster than a slow swipe without changing the staged outgoing/incoming/rear tile choreography. Tiny pointerup coordinate corrections must not replace a valid recent pointer-move velocity. A tap during the glide stops smoothly at the nearest tile. A tap while momentum is queued cancels all remaining travel and lets only the current tile handoff finish cleanly. If the user completes a second swipe before the first handoff ends, that direction is queued and the next tile begins its transition immediately after the first handoff cleanup, without an extra idle pause."
+  },
+  {
+    "name": "Open the Atomic Models learning page from its homepage tile",
+    "viewport": "mobile",
+    "covers": [
+      "Atomic Models tile appears immediately after History of the Periodic Table",
+      "Atomic Models tile follows the homepage carousel and keeps the approved minimalist warm neumorphic style",
+      "Atomic Models page opens from the centered homepage tile",
+      "five atomic models appear in chronological order with their proponents and scientific illustrations",
+      "Learn More disclosures reveal concise explanations for each atomic model",
+      "Back returns from Atomic Models to the homepage",
+      "returning from any 3D atomic model with the Android or browser Back action restores the exact previous Atomic Models list scroll position",
+      "the service worker precaches the complete app shell, Build an Atom modules, atomic model libraries, and learning-page portraits for offline use",
+      "tapping a model diagram smoothly morphs that exact illustration into a centered full-screen 3D model while the page content blurs",
+      "the selected 3D atomic model responds continuously to pointer and touch dragging to rotate through different viewing angles",
+      "all five atomic models are rendered as actual WebGL geometry with X, Y, and Z depth rather than CSS gradient illustrations",
+      "the morph clone and final viewer use matching 3D geometry and finish with a seamless last-frame handoff",
+      "the centered stationary 3D viewer remains hidden until the traveling morph object physically reaches the center, for every atomic model",
+      "all five atomic models use a camera-facing front light with broad bright illumination and only a small soft lower-left shadow",
+      "Atomic Models page content stays blurred throughout the active 3D view",
+      "background page cannot scroll or respond to swipes while the 3D viewer is open, but the 3D model remains draggable and rotatable",
+      "shared WebGL shading stays smooth and stripe-free across all five 3D atomic models",
+      "Dalton viewer provides working Cross-Section, Auto-Rotate, and Reset Camera controls",
+      "Thomson's positive sphere is translucent and all blue electrons remain visible at distinct interior XYZ depths while rotating",
+      "Rutherford Nuclear Model opens a dedicated interactive 3D page with working controls and no in-page Back button; device Back returns to the model list"
+    ],
+    "description": "Verifies the new Atomic Models destination, its five chronological model cards, expandable explanations, and return navigation.",
+    "steps": [
+      "Open the homepage and swipe once from History of the Periodic Table to the next tile",
+      "Verify the Atomic Models & Their Proponents tile appears after History and has the warm minimalist cream card design",
+      "Tap the centered Atomic Models tile",
+      "Verify Dalton, Thomson, Rutherford, Bohr, and Schrödinger appear in chronological order with their corresponding model illustrations and dates",
+      "Open Learn More on each model and verify its explanation expands",
+      "Tap Dalton's model illustration and verify only the traveling 3D object is visible while it moves from the card toward the center",
+      "After morphing, open Sphere Controls, toggle Cross-Section, turn Auto-Rotate off, and use Reset Camera to restore the default view and rotation",
+      "Verify the stationary centered viewer stays hidden during travel and appears only after the traveling object reaches the center",
+      "Repeat the morph for Thomson, Rutherford, Bohr, and Schrödinger; verify Bohr opens the supplied full-screen Carbon Bohr viewer with its orbit-speed slider, Auto Rotate, Show Orbits, Show Labels, Reset View, and touch rotation controls",
+      "Swipe left and right across the 3D model and verify its horizontal rotation follows the swipe direction naturally; also verify broad front illumination and a small lower-left shadow remain visible",
+      "While the 3D model is open, verify the page remains blurred, background scrolling is locked, and the sticky floating footer is absent; swipe outside the model and confirm the page does not move, then drag the model and confirm it rotates",
+      "Close the 3D model and verify the Atomic Models page and its footer return normally",
+      "Scroll down to Thomson's model, open its 3D view, press the device Back action, and verify the list returns to the same scroll position; repeat with another model",
+      "Load Kimistry online once, wait for offline resources to cache, enable airplane mode, reload, open the periodic table and Build an Atom, then open Dalton and Thomson 3D models",
+      "Rotate Dalton's solid sphere and verify naturally clustered, nonuniform concrete cracking with varied polygon sizes, jagged branching fissures, dark recessed seams, irregular flaking, and rough charcoal-gray patches that rotate with the mesh",
+      "Repeat the lighting check on Rutherford, Bohr, and Schrödinger to verify the same light direction is shared by every model",
+      "Tap Rutherford Nuclear Model, test its sliders and toggles, press Reset, then use the phone Back action to return to the model list",
+      "Tap the Planetary Model diagram and verify the supplied Bohr Model - Carbon Atom page opens instead of the previous built-in Bohr viewer; test touch rotation, pinch zoom, orbit speed, toggles, and Reset View", 
+      "Open Thomson's Plum Pudding Model and verify the pink positive sphere is semitransparent, with blue electron spheres visibly scattered inside rather than hidden behind an opaque shell",
+      "Rotate Thomson's model through multiple angles and verify the interior blue electrons remain visible through the translucent sphere",
+      "Verify the front-facing area stays illuminated and the lower-left side retains a soft shadow as the model rotates",
+      "Tap All atomic models and verify the model list is clear and interactive again",
+      "Tap Back and verify the homepage carousel returns"
+    ],
+    "expected": "The second homepage tile is Atomic Models & Their Proponents, immediately after History of the Periodic Table. It uses a restrained cream, beige, peach, and orange minimalist card treatment, without decorative leaves, floating spheres, pearls, or pedestal elements. Opening it shows five accurate chronological model cards: Dalton solid sphere (1803), Thomson plum pudding (1904), Rutherford nuclear model (1911), Bohr fixed energy levels (1913), and Schrödinger quantum mechanical orbitals/probability cloud (1926). Each Learn More disclosure expands a concise explanation. Back returns to the homepage without changing the carousel's existing swipe and momentum behavior. All five 3D models receive light from the camera-facing side (negative Z), slightly above and right; the front remains broadly bright and only a small, soft shadow appears toward the lower-left. While the 3D viewer is open, the Atomic Models page content remains blurred at the same depth throughout the active view, the background page is fixed and cannot scroll or respond to touch swipes, and the floating footer is hidden. Only the 3D model stage accepts drag gestures and rotates; closing the viewer restores normal page scrolling and footer navigation. Dalton's solid sphere closely follows the supplied weathered concrete reference: naturally clustered crack fields with strongly varied cell sizes, jagged branching fissures of uneven widths, deep charcoal seams, broken flakes, tiny pores, and rough irregular plates. Avoid evenly spaced or repeating crack cells, uniform speckles, bead-like marks, and smooth gradients; all relief rotates as part of the mesh. Horizontal dragging follows the user's finger direction: swiping left turns the model left, and swiping right turns it right. Horizontal dragging follows the user's finger direction: swiping left turns the model left, and swiping right turns it right."
+  },
+  {
+    "name": "Build an Atom restarts when exited",
+    "viewport": "mobile",
+    "covers": [
+      "leaving Build an Atom returns to homepage",
+      "reopening starts at Level 1 with zero score"
+    ],
+    "description": "Verifies that leaving the game clears the current attempt.",
+    "steps": [
+      "Open Build an Atom and place some particles",
+      "Tap Home",
+      "Open Build an Atom again"
+    ],
+    "expected": "The game returns to the homepage and starts a fresh Level 1 challenge with an empty atom, zero points, and a newly shuffled order of all 50 elements."
+  },
+  {
+    "name": "Homepage stays on the launcher carousel after device rotation",
+    "viewport": "mobile",
+    "covers": [
+      "launcher activation requires a complete trusted pointerdown and pointerup on the same tile",
+      "pointer gestures spanning orientation or viewport rotation are invalidated before click activation",
+      "portrait-to-landscape rotation does not activate Build an Atom or another launcher",
+      "hidden Build an Atom container stays display:none despite the landscape grid rule using !important",
+      "selected homepage carousel tile remains selected after rotation",
+      "homepage carousel remains swipeable and keeps its existing transition animation in landscape"
+    ],
+    "description": "Verifies that a viewport rotation cannot generate a launcher activation and only changes the homepage's responsive layout.",
+    "steps": [
+      "Open the homepage and leave the launcher carousel idle",
+      "Rotate the device from portrait to landscape",
+      "Verify that the document capture-phase rotation guard consumes any generated click before the launcher-track handler",
+      "Wait for the homepage to settle",
+      "Swipe the carousel once and release"
+    ],
+    "expected": "Rotating the device never opens or reveals Build an Atom or another destination. The hidden game container must remain display:none even when the landscape layout applies display:grid!important to the game ID. A launcher only activates after a trusted pointerdown and pointerup on the same tile, with matching orientation signature and orientation epoch; a gesture crossing rotation, a cancelled gesture, an untrusted click, or a click without a completed pointer sequence is rejected. The homepage remains visible with the same selected tile, and normal swipe and zoom/retreat animation remains available in landscape."
+  },
+  {
+    "name": "Explore mode updates isotope notation from placed particles",
+    "viewport": "mobile",
+    "covers": [
+      "Build an Atom opens with a choice between Explore and Challenge",
+      "Back button inside Explore and Challenge returns to the mode chooser without leaving Build an Atom",
+      "Android system Back from the mode chooser exits directly to the homepage in one press",
+      "Explore mode reuses the particle drag-and-drop atom model and animations",
+      "Explore mode starts with blank isotope notation",
+      "mass number updates from placed protons plus neutrons",
+      "atomic number updates from placed proton count",
+      "net charge updates from proton count minus electron count",
+      "Explore mode keeps the Modes button and visible Points label while hiding challenge-only controls",
+      "existing Challenge mode remains available and keeps its target isotope workflow"
+    ],
+    "description": "Verifies the new free-build mode calculates isotope notation from the particles actually placed while preserving the existing challenge mode.",
+    "steps": [
+      "Open Build an Atom and verify the Explore and Challenge choices appear",
+      "Choose Explore and verify the existing atom model, particle trays, drag behavior, and animations are available",
+      "Verify isotope notation is blank before placing any protons",
+      "Place 6 protons, 6 neutrons, and 6 electrons",
+      "Verify the notation shows Carbon with mass number 12, atomic number 6, and charge 0",
+      "Add one electron and verify charge changes to 1- without changing A or Z",
+      "Remove that electron and verify charge returns to 0",
+      "Tap Back and verify the Explore/Challenge chooser appears without returning to the homepage",
+      "Choose Challenge and verify the existing challenge interface opens",
+      "Tap Back again and verify the chooser appears; use its Home button to return to the homepage"
+    ],
+    "expected": "Build an Atom first offers Explore and Challenge. Explore reuses the same atom model and particle interactions, begins with no isotope notation, and updates A=p+n, Z=p, and C=p-e after every particle addition or removal. Six protons, six neutrons, and six electrons display carbon-12 with neutral charge; an additional electron changes the charge to 1-. Explore keeps the Modes button available and displays the Points label without enabling challenge-only scoring actions or Check Atom. Challenge remains the existing level-based target-building game with its Check Atom and scoring workflow. The top-left Back button in either mode returns to the Explore/Challenge chooser and does not navigate to the homepage; only the Home button on the chooser exits to the homepage."
+  },
+  {
+    "name": "Quantum Mechanical Model opens the dedicated 3D electron-cloud viewer",
+    "viewport": "mobile",
+    "covers": [
+      "only the Quantum Mechanical Model diagram opens the dedicated quantum.html viewer",
+      "Fluorine nucleus displays 9 protons and 10 neutrons",
+      "1s, 2s, 2p and 3s electron-cloud orbitals can be toggled independently",
+      "cloud density and point size controls rebuild the electron clouds",
+      "auto rotation, orbital bounds, coordinate axes, reset view, drag rotation and pinch zoom work",
+      "closing the quantum viewer returns to the Atomic Models list without changing other atomic model viewers"
+    ],
+    "description": "Verifies the Quantum Mechanical Model diagram opens the supplied dedicated Three.js viewer and that its main controls remain interactive.",
+    "steps": [
+      "Open Atomic Models & Their Proponents and tap the Quantum Mechanical Model diagram",
+      "Verify the full-screen Fluorine electron-cloud viewer appears with its legend and bottom controls",
+      "Toggle the 1s, 2s, 2p and 3s orbital buttons independently",
+      "Adjust Cloud Density and Point Size and verify the clouds rebuild",
+      "Pause Auto Rotate, drag to rotate, pinch to zoom, toggle Show Bounds and Show Axes, then tap Reset View",
+      "Use the device Back action and verify the Atomic Models list returns",
+      "Open Dalton or Bohr and verify its existing viewer still opens unchanged"
+    ],
+    "expected": "Only the Quantum Mechanical Model diagram opens the dedicated quantum.html viewer. The viewer shows a fluorine-19 nucleus with 9 protons and 10 neutrons, colored 1s², 2s², 2p⁵ and empty 3s probability clouds, and the supplied legend and controls. Orbital visibility, density, point size, auto-rotation, boundary visibility, axes, reset, drag rotation and pinch zoom are functional. Device Back closes the viewer and restores the Atomic Models list. Existing Dalton, Thomson, Rutherford and Bohr viewers and all other app pages retain their previous behavior."
+  },
+  {
+    "name": "Open the About the Creator page from the final homepage card",
+    "viewport": "mobile",
+    "covers": [
+      "sixth and final homepage carousel card is About the Creator",
+      "creator page identifies KIM A. AMOR",
+      "creator biography states the author teaches at Bal-os National High School and enjoys cleaning",
+      "creator page explains the app was made to help Grade 8 learners understand Chemistry better",
+      "creator page uses the homepage background palette and returns Home through the back control or device Back",
+      "creator information card has a fully opaque solid gradient background",
+      "creator portrait is bundled in app resources and precached for offline viewing"
+    ],
+    "description": "Verifies the final carousel card opens the creator information page and that the page can be closed safely.",
+    "steps": [
+      "Swipe through the homepage carousel until the final card appears",
+      "Verify the final card is About the Creator and uses the same visual card effects as the other destinations",
+      "Tap the centered card",
+      "Verify KIM A. AMOR and the Grade 8 Chemistry purpose statement appear inside a fully opaque card on the same dark gradient background as the homepage, including the bundled creator portrait",
+      "Verify the biography says the creator teaches at Bal-os National High School and enjoys cleaning and keeping the surroundings tidy",
+      "Tap Home and verify the homepage carousel returns",
+      "Open the creator page again and use the device Back action"
+    ],
+    "expected": "The sixth and final homepage card is About the Creator. Opening it displays KIM A. AMOR and the message: Kimistry was created to help Grade 8 learners understand Chemistry better through interactive lessons, visual explorations, and engaging activities. The creator page uses the homepage's dark gradient background and matching purple, blue, and green accents. Its information card has a fully opaque purple-blue-green gradient with no transparency or backdrop blur. The creator portrait is loaded from /resources/creator-kim-amor.jpg, bundled in the app, and precached by the service worker for offline viewing. Both its Home control and the device Back action return to the homepage. Existing cards, destinations, carousel gestures, and animations remain unchanged."
+  }
+]
