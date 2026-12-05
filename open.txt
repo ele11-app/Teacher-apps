@@ -1,0 +1,33 @@
+gpu: emulation 
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.teacherapps.ilaw/app.teacherapps.shell.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.teacherapps.ilaw/app.teacherapps.shell.MainActivity
+TotalTime: 10888
+WaitTime: 11149
+Complete
+t=5 pid=2679 state=device
+t=10 pid=2679 state=device
+t=20 pid=2679 state=device
+t=30 pid=2679 state=device
+t=45 pid=2679 state=device
+t=60 pid=2679 state=device
+screenshot ok
+12-05 15:44:58.886  1755  2082 I AiAiAdaptiveAudio: AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+12-05 15:44:59.707   539   571 I ActivityManager: Start proc 2804:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-05 15:45:00.211   539   571 I ActivityManager: Start proc 2857:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.teacherapps.ilaw/org.chromium.content.app.SandboxedProcessService0:0}
+12-05 15:45:00.259   539   571 I ActivityManager: Start proc 2862:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-05 15:45:00.584  2679  2845 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-05 15:45:00.606  2857  2857 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-05 15:45:04.319  1646  1786 E AndroidFutures: Timeout exceeded waiting on crashApplicationOnFailure future. Waited 6000 MILLISECONDS. Allowing future npd@e855363[status=PENDING, delegate=[lmz@fbedb60[status=PENDING]]] to continue anyway.
+12-05 15:45:06.287  1881  3152 I A       : Loaded shared library: nativecrashreporter
+12-05 15:45:06.587   539   571 I ActivityManager: Start proc 3213:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-05 15:45:06.803  2718  3087 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-05 15:45:10.923  3213  3382 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-05 15:45:15.606  1881  2398 W earchbox:search: Verification of void org.chromium.net.impl.CronetLibraryLoader.a(android.content.Context, hr) took 110.267ms (1070.12 bytecodes/s) (4360B approximate peak alloc)
+12-05 15:45:21.630   539   595 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.BootCompletedJob$BootCompletedJobService in 1000ms for connection
+12-05 15:45:21.630   539   595 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService in 10998ms for connection
+12-05 15:45:23.850  1881  2959 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-05 15:45:25.410  3984  4082 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
