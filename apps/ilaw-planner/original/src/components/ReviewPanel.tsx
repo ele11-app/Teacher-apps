@@ -1,0 +1,181 @@
+import { useState } from 'react';
+import { ChevronLeft, RotateCcw, Sparkles } from 'lucide-react';
+import type { Frame } from '../types';
+import { Card, Field, inputCls, Notice } from './ui';
+
+interface Props {
+    frame: Frame;
+    onBuild: (f: Frame) => void;
+    onRegenerate: () => void;
+    onBack: () => void;
+}
+
+const DOMAINS = [
+    { key: 'K', label: 'Knowledge', hint: 'What learners will know or understand (e.g., identify, describe, explain).' },
+    { key: 'S', label: 'Skills', hint: 'What learners will be able to do (e.g., classify, measure, construct, solve).' },
+    { key: 'A', label: 'Affective', hint: 'The attitude or value learners will show (e.g., appreciate, value, show concern for).' },
+] as const;
+
+const toLines = (arr: string[]) => arr.join('\n');
+const fromLines = (s: string) =>
+    s
+        .split('\n')
+        .map((x) => x.replace(/^\s*[-•*\d.)]+\s*/, '').trim())
+        .filter(Boolean);
+
+export default function ReviewPanel(props: Props) {
+    const [f, setF] = useState<Frame>(props.frame);
+    const [objText, setObjText] = useState<string[]>(props.frame.sessions.map((s) => toLines(s.objectives)));
+    // Knowledge, skills, affective objective of each session.
+    const [ksa, setKsa] = useState<string[][]>(props.frame.sessions.map((s) => [0, 1, 2].map((j) => s.objectives[j] || '')));
+    const setKsaAt = (i: number, j: number, v: string) =>
+        setKsa((all) => all.map((row, a) => (a === i ? row.map((x, b) => (b === j ? v : x)) : row)));
+    // The BoW suggested activity each session is built on (editable).
+    const [bowAct, setBowAct] = useState<string[]>(props.frame.sessions.map((s) => s.bowActivity || ''));
+    const showBowAct = props.frame.sessions.some((s) => s.bowActivity);
+    const missing = f.sessions.filter((s, i) => s.domains && ksa[i].some((x) => !x.trim())).map((s) => s.session);
+    const [scopeIn, setScopeIn] = useState(toLines(props.frame.scopeIn));
+    const [scopeOut, setScopeOut] = useState(toLines(props.frame.scopeOut));
+
+    const set = <K extends keyof Frame>(k: K, v: Frame[K]) => setF((x) => ({ ...x, [k]: v }));
+    const setLc = (k: keyof Frame['learnerContext'], v: string) => setF((x) => ({ ...x, learnerContext: { ...x.learnerContext, [k]: v } }));
+    const setFocus = (i: number, v: string) =>
+        setF((x) => ({ ...x, sessions: x.sessions.map((s, j) => (j === i ? { ...s, focus: v } : s)) }));
+
+    const build = () => {
+        props.onBuild({
+            ...f,
+            scopeIn: fromLines(scopeIn),
+            scopeOut: fromLines(scopeOut),
+            sessions: f.sessions.map((s, i) => ({
+                ...(s.domains
+                    ? { ...s, objectives: ksa[i].map((x) => x.replace(/\s+/g, ' ').trim()) }
+                    : { ...s, objectives: fromLines(objText[i] || '') }),
+                bowActivity: (bowAct[i] || '').trim(),
+            })),
+        });
+    };
+
+    return (
+        <div className="space-y-5">
+            <Notice>
+                <b>Review the Intentions.</b> These objectives drive every activity and test item. Edit anything that does not fit your learners, then build the full plan.
+            </Notice>
+
+            <Card title="Intentions" subtitle="Lesson goal, competency, and standards">
+                <Field label="Lesson title">
+                    <input className={inputCls} value={f.lessonTitle} onChange={(e) => set('lessonTitle', e.target.value)} />
+                </Field>
+                <Field label="Intention (what learners should master)">
+                    <textarea className={inputCls + ' min-h-[60px]'} value={f.intention} onChange={(e) => set('intention', e.target.value)} />
+                </Field>
+                <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
+                    <Field label="Learning competency">
+                        <textarea className={inputCls + ' min-h-[60px]'} value={f.learningCompetency} onChange={(e) => set('learningCompetency', e.target.value)} />
+                    </Field>
+                    <Field label="Code">
+                        <input className={inputCls} value={f.competencyCode} onChange={(e) => set('competencyCode', e.target.value)} />
+                    </Field>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Content standard">
+                        <textarea className={inputCls + ' min-h-[70px]'} value={f.contentStandard} onChange={(e) => set('contentStandard', e.target.value)} />
+                    </Field>
+                    <Field label="Performance standard">
+                        <textarea className={inputCls + ' min-h-[70px]'} value={f.performanceStandard} onChange={(e) => set('performanceStandard', e.target.value)} />
+                    </Field>
+                    <Field label="Covered in this plan (one per line)">
+                        <textarea className={inputCls + ' min-h-[90px]'} value={scopeIn} onChange={(e) => setScopeIn(e.target.value)} />
+                    </Field>
+                    <Field label="Not yet — later competencies (one per line)">
+                        <textarea className={inputCls + ' min-h-[90px]'} value={scopeOut} onChange={(e) => setScopeOut(e.target.value)} />
+                    </Field>
+                </div>
+            </Card>
+
+            <Card
+                title="Objectives per session"
+                subtitle={
+                    f.sessions.length +
+                    ' session(s). ' +
+                    (f.sessions.some((s) => s.domains) ? 'Three objectives each: knowledge, skills, and affective.' : 'One objective per line.')
+                }
+            >
+                {f.sessions.map((s, i) => (
+                    <div key={s.session} className="rounded-xl border border-stone-200 p-3">
+                        <Field label={'Session ' + s.session + ' focus'}>
+                            <input className={inputCls} value={s.focus} onChange={(e) => setFocus(i, e.target.value)} />
+                        </Field>
+                        {showBowAct && (
+                            <Field label="BoW suggested activity for this session" className="mt-3" hint="The main activity and activity sheet are built on this. Leave blank for none.">
+                                <textarea
+                                    aria-label={'Session ' + s.session + ' BoW activity'}
+                                    className={inputCls + ' min-h-[48px]'}
+                                    value={bowAct[i] || ''}
+                                    onChange={(e) => setBowAct((arr) => arr.map((t, j) => (j === i ? e.target.value : t)))}
+                                />
+                            </Field>
+                        )}
+                        {s.domains ? (
+                            <div className="mt-3 space-y-3">
+                                {DOMAINS.map((d, j) => (
+                                    <Field key={d.key} label={j + 1 + '. ' + d.label} hint={d.hint}>
+                                        <textarea
+                                            aria-label={'Session ' + s.session + ' ' + d.label.toLowerCase() + ' objective'}
+                                            className={inputCls + ' min-h-[56px]' + (ksa[i][j].trim() ? '' : ' border-amber-400')}
+                                            value={ksa[i][j]}
+                                            onChange={(e) => setKsaAt(i, j, e.target.value)}
+                                        />
+                                    </Field>
+                                ))}
+                            </div>
+                        ) : (
+                            <Field label="Objectives" className="mt-3">
+                                <textarea
+                                    aria-label={'Session ' + s.session + ' objectives'}
+                                    className={inputCls + ' min-h-[80px]'}
+                                    value={objText[i] || ''}
+                                    onChange={(e) => setObjText((arr) => arr.map((t, j) => (j === i ? e.target.value : t)))}
+                                />
+                            </Field>
+                        )}
+                    </div>
+                ))}
+                {missing.length > 0 && (
+                    <Notice tone="warn">
+                        Session {missing.join(', ')}: fill in all three objectives (knowledge, skills, affective). An empty one is left out of the plan.
+                    </Notice>
+                )}
+            </Card>
+
+            <Card title="Learner context" subtitle="You know your learners best — adjust these.">
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Strengths and prior knowledge">
+                        <textarea className={inputCls + ' min-h-[70px]'} value={f.learnerContext.strengths} onChange={(e) => setLc('strengths', e.target.value)} />
+                    </Field>
+                    <Field label="Interests and engagement hooks">
+                        <textarea className={inputCls + ' min-h-[70px]'} value={f.learnerContext.interests} onChange={(e) => setLc('interests', e.target.value)} />
+                    </Field>
+                    <Field label="Possible barriers to learning">
+                        <textarea className={inputCls + ' min-h-[70px]'} value={f.learnerContext.barriers} onChange={(e) => setLc('barriers', e.target.value)} />
+                    </Field>
+                    <Field label="Accommodations and support">
+                        <textarea className={inputCls + ' min-h-[70px]'} value={f.learnerContext.accommodations} onChange={(e) => setLc('accommodations', e.target.value)} />
+                    </Field>
+                </div>
+            </Card>
+
+            <div className="sticky bottom-3 z-10 flex flex-col gap-2 sm:flex-row">
+                <button type="button" onClick={props.onBack} className="flex items-center justify-center gap-1 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-700 shadow">
+                    <ChevronLeft className="h-4 w-4" /> Settings
+                </button>
+                <button type="button" onClick={props.onRegenerate} className="flex items-center justify-center gap-1 rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-700 shadow">
+                    <RotateCcw className="h-4 w-4" /> Redo intentions
+                </button>
+                <button type="button" onClick={build} className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-3 text-base font-bold text-white shadow-lg">
+                    <Sparkles className="h-5 w-5 text-amber-300" /> Build full lesson plan
+                </button>
+            </div>
+        </div>
+    );
+}

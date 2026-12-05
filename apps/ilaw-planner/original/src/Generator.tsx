@@ -1,0 +1,1708 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, History } from 'lucide-react';
+import type {
+    Assessment,
+    BowContext,
+    BowDetails,
+    BowEntry,
+    BowState,
+    BuildTask,
+    DiffSheets,
+    FormState,
+    Frame,
+    PlanData,
+    SavedPlan,
+    SessionMaterials,
+    PerformanceTask,
+    PictureRef,
+    RefDoc,
+    SessionPlan,
+    Snapshot,
+    StdStatus,
+    TaskStatus,
+} from './types';
+import { DEFAULT_FORM, MATERIALS, sessionCountOf, testMinutesOf } from './options';
+import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
+import { deleteBowById, deletePlan, loadBowById, loadBowLibrary, loadForm, loadPlans, newId, saveBowById, saveForm, savePlan, setActiveBow } from './lib/storage';
+import type { BowLibrary } from './lib/storage';
+import type { BowSaveResult } from './lib/storage';
+import {
+    assembleAssessment,
+    diffSource,
+    flowSummary,
+    materialsSummary,
+    normalizeDiff,
+    normalizeFrame,
+    normalizeMaterials,
+    normalizePerformanceTask,
+    normalizeSession,
+    taughtSummary,
+} from './lib/normalize';
+import { lookupStandards, splitBowText, standardsSource } from './lib/bowParse';
+import { REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from './lib/fileText';
+import { REF_MAX_CHARS, deleteRef, loadRefs, pickExcerpt, saveRef, titleFromFile } from './lib/references';
+import { findFreePicture, loadPictures, prunePictures, savePicture, stripPictureData, toJpeg } from './lib/pictures';
+import { composeDeck, deckParts, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
+import type { SlideDeck } from './lib/slides';
+import { deckPictureIds, downloadDeck } from './lib/pptxExport';
+import type { SlideSlot } from './components/SlidesPanel';
+import { entryWhens, findWeek, termOf, termWordOf, weekLabel } from './lib/bowWeek';
+import {
+    blocksOf,
+    changeDays,
+    fitDays,
+    lastBlockOfTerm,
+    pacingView,
+    partsOf,
+    planBlock,
+    rowsInfo,
+    scheduledIn,
+    segmentDays,
+    segmentsFor,
+    termBlocks,
+    termKey,
+    termsWithoutWeeks,
+    weekText,
+} from './lib/bowPacing';
+import type { BlockPlan, PacingView } from './lib/bowPacing';
+import type { Planner } from './components/BowPanel';
+import type { WeekMatch } from './lib/bowWeek';
+import { planTestParts } from './lib/testPlan';
+import { pictureFigure, renderPlan } from './renderPlan';
+import FormView from './components/FormView';
+import ReviewPanel from './components/ReviewPanel';
+import PlanView from './components/PlanView';
+import SavedDrawer from './components/SavedDrawer';
+import { Spinner } from './components/ui';
+
+type Stage = 'form' | 'framing' | 'review' | 'building' | 'done';
+
+/** A new, empty BoW with its own id (saved once a file is read). */
+const emptyBow = (): BowState => ({ id: newId(), entries: [], selectedIds: [], rawText: '', chunks: [], fileName: '', method: '', useRaw: false, truncated: false });
+
+/** A saved BoW, with its text parts rebuilt the same way they were first made. */
+function openBow(id: string): BowState | null {
+    const saved = id ? loadBowById(id) : null;
+    return saved ? { ...saved, chunks: saved.rawText ? splitBowText(saved.rawText).chunks : [] } : null;
+}
+
+/** Competency fields filled from a BoW row; cleared when another BoW is used. */
+const NO_COMPETENCY = { competency: '', competencyCode: '', topic: '', contentStandard: '', performanceStandard: '' };
+
+function initialForm(): FormState {
+    const saved = loadForm();
+    const merged = { ...DEFAULT_FORM, ...(saved || {}) } as FormState;
+    // Guard against older or partial saved data.
+    (['learnerProfile', 'materials', 'activityStyles', 'manualPerSession', 'itemTypes'] as const).forEach((k) => {
+        if (!Array.isArray(merged[k])) merged[k] = DEFAULT_FORM[k].slice();
+    });
+    if (merged.planBy !== 'week' && merged.planBy !== 'competency') merged.planBy = 'competency';
+    if (!(merged.competencyPart >= 1)) merged.competencyPart = 1;
+    return merged;
+}
+
+/** Set the number of sessions to the BoW days (1-10). */
+function withSessions(f: FormState, days: number): FormState {
+    if (!(days > 0 && days <= 10)) return f;
+    const next = { ...f };
+    if (days === 1) next.planMode = 'daily';
+    else if (f.planMode === 'weekly' && days >= 3 && days <= 5) next.weeklySessions = days;
+    else {
+        next.planMode = 'custom';
+        next.customSessions = days;
+    }
+    return next;
+}
+
+/** The Budget of Work saved on this device, with its text parts rebuilt the same way they were first made. */
+/** Changes when the term, week, BoW or its pacing changes; the week's competencies are then selected again. */
+function weekKeyOf(form: FormState, bow: BowState): string {
+    return [form.term, form.week, bow.fileName, bow.entries.length, bow.daysPerWeek || 5, JSON.stringify(bow.pacing || {})].join('|');
+}
+
+/** The BoW in use when the app opens (the one used last). */
+function initialBow(): BowState {
+    return openBow(loadBowLibrary().active) || emptyBow();
+}
+
+/** Only the fields the AI needs; teacher and school names are never sent. */
+function buildInput(form: FormState, bow: BowContext, refTitles: string[] = []) {
+    const count = sessionCountOf(form);
+    return {
+        gradeLevel: form.gradeLevel,
+        learningArea: form.learningArea,
+        term: form.term,
+        week: form.week,
+        language: form.language,
+        lessonTitle: form.lessonTitle,
+        topic: form.topic,
+        competency: form.competency,
+        competencyCode: form.competencyCode,
+        contentStandard: form.contentStandard,
+        performanceStandard: form.performanceStandard,
+        sessions: count,
+        minutes: form.minutes,
+        classSize: form.classSize,
+        learnerProfile: form.learnerProfile,
+        classNotes: form.classNotes,
+        materialsAvailable: form.materials,
+        materialsNotAvailable: MATERIALS.filter((m) => !form.materials.includes(m)),
+        otherMaterials: form.otherMaterials,
+        approach: form.approach,
+        activityMode: form.activityMode,
+        activityStyles: form.activityStyles,
+        manualGeneral: form.manualGeneral,
+        manualPerSession: Array.from({ length: count }, (_, i) => form.manualPerSession[i] || ''),
+        includeTest: form.includeTest,
+        testMinutes: testMinutesOf(form),
+        testStyle: form.testStyle,
+        itemTypes: form.itemTypes,
+        itemCount: form.itemCount,
+        pisaUnits: form.pisaUnits,
+        // Typed references plus the titles of the uploaded references used for this plan.
+        references: [form.references.trim(), ...refTitles].filter(Boolean).join('; '),
+        includeMaterials: form.includeMaterials !== false,
+        includePictures: form.includeMaterials !== false && form.includePictures !== false,
+        bow: {
+            // The BoW's suggested activities, resources and assessment travel with each selected row.
+            selected: bow.selected.map((e) => ({
+                ...e,
+                activities: e.details ? e.details.activities : '',
+                resources: e.details ? e.details.resources : '',
+                assessment: e.details ? e.details.assessment : '',
+                performanceTask: e.details ? e.details.performanceTask || '' : '',
+            })),
+            previous: bow.previous,
+            next: bow.next,
+            rawExcerpt: bow.rawExcerpt,
+            allottedDays: bow.allottedDays,
+            portion: bow.portion || null,
+            schedule: bow.schedule || null,
+        },
+    };
+}
+
+function validate(form: FormState): string {
+    if (!form.gradeLevel) return 'Please choose the grade level.';
+    if (!form.learningArea.trim()) return 'Please enter the learning area.';
+    if (!form.competency.trim()) return 'Please enter the learning competency (or pick it from your Budget of Work).';
+    if (!form.minutes || form.minutes < 20 || form.minutes > 240) return 'Minutes per session must be between 20 and 240.';
+    if (form.activityMode === 'manual') {
+        const count = sessionCountOf(form);
+        const any = form.manualGeneral.trim() || form.manualPerSession.slice(0, count).some((t) => t && t.trim());
+        if (!any) return 'Describe how the activities should be designed, or switch to Auto-design activities.';
+    }
+    if (form.includeTest && form.testStyle === 'regular' && !form.itemTypes.length) return 'Choose at least one test item type.';
+    return '';
+}
+
+/** What the whole lesson is about, for finding the matching parts of the uploaded references. */
+const lessonQuery = (snap: Snapshot) => [snap.form.competency, snap.form.topic, snap.form.lessonTitle].filter(Boolean).join(' ');
+
+/** What one session is about: its focus, objectives, and BoW activity. */
+const sessionQuery = (fr: Frame, k: number) => {
+    const fs = fr.sessions[k - 1];
+    return fs ? [fs.focus, ...fs.objectives, fs.bowActivity || ''].join(' ') : '';
+};
+
+/** "Science 8 LM — PDF page 12; Science 8 LM — PDF page 13" from an excerpt's SOURCE lines. */
+const refPlaces = (excerpt: string) =>
+    Array.from(new Set((excerpt.match(/^SOURCE: .+$/gm) || []).map((h) => h.slice(8).trim())))
+        .slice(0, 8)
+        .join('; ');
+
+/** BoW details read with the current reader (performance task kept apart from the assessment). */
+// v4: standards looked up with the competency's term and topic, and checked against it.
+const isCurrentDetails = (e: BowEntry) => !!e.details && (e.details.v || 0) >= 4;
+
+const taskLabel = (key: string) =>
+    key === 'test'
+        ? 'End-of-lesson test'
+        : key === 'pt'
+          ? 'Performance task'
+          : /^p\d+$/.test(key)
+            ? 'PowerPoint ' + key.slice(1)
+            : /^d\d+$/.test(key)
+              ? 'Differentiation ' + key.slice(1)
+              : 'Session ' + key.slice(1);
+
+/** Session of this plan whose end introduces a BoW performance task (null when it was given in an earlier part). */
+const ptGivenSession = (bow: BowContext, e: BowEntry): number | null => {
+    const seg = bow.schedule ? bow.schedule.find((x) => x.id === e.id) : undefined;
+    return seg ? (seg.fromDay === 1 ? seg.fromSession : null) : 1;
+};
+
+/** Selected BoW competencies whose BoW gives a performance task. */
+const ptaskEntries = (bow: BowContext) => bow.selected.filter((e) => e.details && e.details.performanceTask);
+
+export default function Generator({
+    onHome,
+    backLabel = 'Home',
+    onStage,
+    openRequest = null,
+    plansVersion = 0,
+}: {
+    onHome?: () => void;
+    /** Where the back button goes: the home screen or the Lesson Plans app. */
+    backLabel?: string;
+    onStage?: (stage: Stage) => void;
+    /** A saved plan to open, asked for by the Lesson Plans app (n changes on each request). */
+    openRequest?: { id: string; n: number } | null;
+    /** Changes when the Lesson Plans app deleted a plan. */
+    plansVersion?: number;
+} = {}) {
+    const [form, setFormState] = useState<FormState>(initialForm);
+    const [bow, setBowState] = useState<BowState>(initialBow);
+    const [library, setLibrary] = useState<BowLibrary>(loadBowLibrary);
+    // The BoW in use before "Add another BoW", to go back to on Cancel.
+    const beforeAdd = useRef('');
+    const [bowSaved, setBowSaved] = useState<BowSaveResult>('');
+    const [weekMatch, setWeekMatch] = useState<WeekMatch | null>(null);
+    const [bowFocus, setBowFocus] = useState(0);
+    const [stage, setStage] = useState<Stage>('form');
+    // The home screen shows when a plan is being made, and when it is ready.
+    useEffect(() => {
+        if (onStage) onStage(stage);
+    }, [stage, onStage]);
+    const [formError, setFormError] = useState('');
+    const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+    const [frame, setFrame] = useState<Frame | null>(null);
+    const [materials, setMaterials] = useState<(SessionMaterials | null)[]>([]);
+    const [sessions, setSessions] = useState<(SessionPlan | null)[]>([]);
+    const [assessment, setAssessment] = useState<Assessment | null>(null);
+    const [ptasks, setPtasks] = useState<PerformanceTask[] | null>(null);
+    // Each session's PowerPoint (AI-written slides): undefined while being made, null when it could not be made.
+    const [decks, setDecks] = useState<(SlideDeck | null | undefined)[]>([]);
+    // Each session's support sheet and extension task (for the differentiated instruction).
+    const [diffs, setDiffs] = useState<(DiffSheets | null | undefined)[]>([]);
+    const [tasks, setTasks] = useState<BuildTask[]>([]);
+    const [loadedHtml, setLoadedHtml] = useState<string | null>(null);
+    const [planId, setPlanId] = useState('');
+    const [plans, setPlans] = useState<SavedPlan[]>(loadPlans);
+    const [showSaved, setShowSaved] = useState(false);
+    const [toast, setToast] = useState('');
+    const [stdStatus, setStdStatus] = useState<StdStatus>('');
+    const docRef = useRef<HTMLDivElement>(null);
+    const autoSaved = useRef(false);
+    const stdRequest = useRef(0);
+    // Term, week and pacing already set when the app opened: keep the saved selection instead of re-selecting.
+    const lastWeekKey = useRef(weekKeyOf(form, bow));
+    const paceBusy = useRef<Set<string>>(new Set());
+    const [paceLoading, setPaceLoading] = useState<string[]>([]);
+    const autoStd = useRef({ cs: '', ps: '' });
+    // BoW details lookups in flight (one per BoW row), and rows already re-read automatically this visit.
+    const detailsInflight = useRef<Map<string, Promise<BowDetails | null>>>(new Map());
+    const detailsAutoTried = useRef<Set<string>>(new Set());
+    // References the teacher uploaded (photos, PDF, Word): kept in the browser's IndexedDB until removed.
+    const [refs, setRefs] = useState<RefDoc[]>([]);
+    const [refStatus, setRefStatus] = useState('');
+    const [refError, setRefError] = useState('');
+    const refSaveTimers = useRef<Map<string, number>>(new Map());
+    // Pictures of the visual aids shown on screen (id -> image data); also kept in the device's picture store.
+    const [picSrc, setPicSrc] = useState<Record<string, string>>({});
+
+    // Pictures no saved plan uses are removed after a few days.
+    useEffect(() => {
+        const keep = new Set<string>();
+        loadPlans().forEach((p) => {
+            ((p.data && p.data.materials) || []).forEach((m) => {
+                if (m && m.picture) keep.add(m.picture.id);
+            });
+            ((p.data && p.data.decks) || []).forEach((dk) =>
+                (dk ? dk.slides : []).forEach((x) => {
+                    if (x.picture) keep.add(x.picture.id);
+                }),
+            );
+            (p.html.match(/data-pic-id="[^"]+"/g) || []).forEach((a) => keep.add(a.slice(13, -1)));
+        });
+        prunePictures(keep, 3 * 24 * 3600 * 1000);
+    }, []);
+
+    useEffect(() => {
+        loadRefs().then((list) => setRefs((cur) => (cur.length ? cur : list)));
+    }, []);
+
+    const addRefs = async (files: File[]) => {
+        setRefError('');
+        const photos = files.filter(isImageFile);
+        const others = files.filter((f) => !isImageFile(f));
+        const readFor = { grade: form.gradeLevel, area: form.learningArea };
+        const made: RefDoc[] = [];
+        const problems: string[] = [];
+        const add = (title: string, fileName: string, r: { text: string; method: string; pages?: number }) => {
+            const text = r.text.trim();
+            if (text.replace(/^\[[^\]]*\]$/gm, '').replace(/\s/g, '').length < 40) {
+                problems.push('No text could be read from "' + fileName + '". If it is a photo, retake it in good light, flat and in focus.');
+                return;
+            }
+            if (text.length > REF_MAX_CHARS) problems.push('"' + fileName + '" is very long: only its first part (about 150 pages) is used. Upload the pages for this lesson instead.');
+            made.push({ id: newId(), title, fileName, method: r.method, pages: r.pages || 0, text: text.slice(0, REF_MAX_CHARS), use: true, readFor, addedAt: Date.now() + made.length });
+        };
+        try {
+            for (const f of others) {
+                try {
+                    add(titleFromFile(f.name), f.name, await extractReferenceText(f, setRefStatus));
+                } catch (e) {
+                    problems.push(errorMessage(e));
+                }
+            }
+            if (photos.length) {
+                try {
+                    const r = await extractReferencePhotos(photos, setRefStatus);
+                    const many = photos.length > 1;
+                    add(many ? 'Uploaded pages (' + Math.min(photos.length, REF_MAX_OCR) + ' photos)' : titleFromFile(photos[0].name), many ? photos.length + ' photos' : photos[0].name, r);
+                    if (photos.length > REF_MAX_OCR) problems.push('Only the first ' + REF_MAX_OCR + ' photos were read. Add the rest as another upload.');
+                } catch (e) {
+                    problems.push('The photos could not be read: ' + errorMessage(e));
+                }
+            }
+        } finally {
+            setRefStatus('');
+        }
+        let unsaved = 0;
+        for (const r of made) if (!(await saveRef(r))) unsaved += 1;
+        if (made.length) setRefs((list) => [...list, ...made]);
+        if (unsaved) problems.push('This device could not keep ' + (unsaved > 1 ? 'these references' : 'this reference') + ': it is used now but will be gone when the app is closed.');
+        if (problems.length) setRefError(problems.join(' '));
+    };
+
+    const updateRef = (id: string, patch: Partial<Pick<RefDoc, 'title' | 'use'>>) => {
+        setRefs((list) => {
+            const next = list.map((r) => (r.id === id ? { ...r, ...patch } : r));
+            const changed = next.find((r) => r.id === id);
+            // Saved shortly after the last change (typing a title does not rewrite the stored text on every key).
+            const t = refSaveTimers.current.get(id);
+            if (t) window.clearTimeout(t);
+            if (changed) refSaveTimers.current.set(id, window.setTimeout(() => saveRef(changed), 600));
+            return next;
+        });
+    };
+
+    const removeRef = (id: string) => {
+        const t = refSaveTimers.current.get(id);
+        if (t) window.clearTimeout(t);
+        setRefs((list) => list.filter((r) => r.id !== id));
+        deleteRef(id);
+    };
+
+    /** The parts of this plan's uploaded references that match `main` (and, at half weight, `context`). */
+    const refExcerpt = (snap: Snapshot, main: string, budget: number, context = '') => {
+        const ids = snap.refIds || [];
+        if (!ids.length) return '';
+        return pickExcerpt(refs.filter((r) => ids.includes(r.id)), main, budget, context);
+    };
+
+    const setForm = useCallback((u: (f: FormState) => FormState) => setFormState(u), []);
+    const setBow = useCallback((u: (b: BowState) => BowState) => setBowState(u), []);
+
+    useEffect(() => {
+        saveForm(form);
+    }, [form]);
+
+    // On opening, an empty grade or learning area is filled from the BoW in use.
+    useEffect(() => {
+        const rf = bow.readFor;
+        if (!rf) return;
+        setFormState((f) => ({
+            ...f,
+            gradeLevel: f.gradeLevel || rf.grade || '',
+            learningArea: f.learningArea || rf.area || '',
+        }));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Keep each Budget of Work on this device until the teacher removes it.
+    useEffect(() => {
+        const result = saveBowById(bow);
+        setBowSaved(result);
+        if (result === 'ok' || result === 'slim') setLibrary(loadBowLibrary());
+    }, [bow]);
+
+    useEffect(() => {
+        if (!toast) return;
+        const t = setTimeout(() => setToast(''), 3500);
+        return () => clearTimeout(t);
+    }, [toast]);
+
+    // A short note (at most every 20 seconds) while a part waits to be tried again, so the page does not look stuck.
+    useEffect(() => {
+        let last = 0;
+        setRetryListener((msg) => {
+            if (Date.now() - last < 20000) return;
+            last = Date.now();
+            setToast(msg);
+        });
+        return () => setRetryListener(null);
+    }, []);
+
+    const sessionCount = sessionCountOf(form);
+    const testMinutes = testMinutesOf(form);
+
+    // Term and weeks of every BoW row, for finding the competency of the week the teacher types.
+    const whens = useMemo(() => entryWhens(bow.entries), [bow.entries]);
+
+    // Pacing: competencies that share weeks in the BoW are taught one after another, each for its own number of days.
+    const perWeek = bow.daysPerWeek || 5;
+    const blockPlans = useMemo<BlockPlan[]>(() => {
+        // Rows with weeks form blocks by shared weeks; a term with no weeks in the BoW is one block over its weeks.
+        const blocks = blocksOf(bow.entries, whens).concat(termBlocks(bow.entries, whens, bow.termWeeks));
+        const last = lastBlockOfTerm(blocks);
+        return blocks.map((b) => {
+            const t = termKey(b.term);
+            const reserve = last.get(t) === b.key && bow.reserve ? bow.reserve[t] || 0 : 0;
+            return planBlock(b, bow.entries, bow.pacing ? bow.pacing[b.key] : undefined, perWeek, reserve);
+        });
+    }, [bow.entries, whens, bow.pacing, perWeek, bow.termWeeks, bow.reserve]);
+    const rowInfo = useMemo(() => rowsInfo(blockPlans, bow.entries, perWeek), [blockPlans, bow.entries, perWeek]);
+
+    // Plan by competency: pick the term, then one competency; its paced days set the sessions.
+    const compMode = form.planBy !== 'week';
+    const termWord = termWordOf(bow.entries);
+    const termNum = termOf(form.term);
+    const bowTerms = useMemo(
+        () => Array.from(new Set(whens.map((w) => w.term).filter((t): t is number => t !== null))).sort((a, b) => a - b),
+        [whens],
+    );
+    /** The active term's key for settings, or null while no term is chosen. */
+    const activeTerm = bowTerms.length ? (termNum === null ? null : String(termNum)) : '';
+    /** Which competency (and which of its days) each run of sessions teaches, for these rows and the typed week. */
+    const scheduleFor = (ids: string[], week: string) => segmentsFor(bow.entries, blockPlans, ids, week, perWeek);
+
+    const bowCtx = useMemo<BowContext>(() => {
+        const idx = bow.entries.map((e, i) => (bow.selectedIds.includes(e.id) ? i : -1)).filter((i) => i >= 0);
+        const selected = idx.map((i) => bow.entries[i]);
+        const first = idx.length ? idx[0] : -1;
+        const last = idx.length ? idx[idx.length - 1] : -1;
+        const previous = first > 0 ? bow.entries.slice(Math.max(0, first - 2), first) : [];
+        const next = last >= 0 ? bow.entries.slice(last + 1, last + 4) : [];
+        let schedule = selected.length ? segmentsFor(bow.entries, blockPlans, bow.selectedIds, form.week, perWeek) : null;
+        if (compMode && schedule && schedule.length === 1) {
+            // One competency (or one part of it), whatever the Week field says.
+            const seg = schedule[0];
+            const parts = partsOf(seg.totalDays);
+            const part = parts[Math.min(form.competencyPart || 1, parts.length) - 1];
+            schedule = [{ ...seg, fromDay: part.from, toDay: part.to, fromSession: 1, toSession: part.to - part.from + 1 }];
+        }
+        const allottedDays = schedule ? segmentDays(schedule) : selected.reduce((sum, e) => sum + (e.days || 0), 0);
+        const rawExcerpt = !selected.length && bow.useRaw ? bow.rawText.slice(0, 6000) : '';
+        return { selected, previous, next, rawExcerpt, allottedDays, portion: null, schedule };
+    }, [bow, blockPlans, perWeek, form.week, compMode, form.competencyPart]);
+
+    /**
+     * What the BoW gives for these rows (standards, suggested activities, resources, assessment, performance task).
+     * Rows already read with the current reader (v: 4) are not read again; others are looked up and saved with the BoW.
+     * Returns each row's details (the older ones when a lookup fails; null when there are none).
+     */
+    const refreshDetails = async (rows: BowEntry[]): Promise<(BowDetails | null)[]> => {
+        const bowId = bow.id || '';
+        const chunks = bow.chunks;
+        const found = await Promise.all(
+            rows.map((e) => {
+                if (isCurrentDetails(e)) return Promise.resolve(e.details as BowDetails);
+                const key = bowId + ':' + e.id;
+                let p = detailsInflight.current.get(key);
+                if (!p) {
+                    p = lookupStandards(chunks, e, standardsSource(bow.rawText, bow.entries, whens, e))
+                        .catch(() => null)
+                        .finally(() => detailsInflight.current.delete(key));
+                    detailsInflight.current.set(key, p);
+                }
+                return p;
+            }),
+        );
+        const fresh = rows.map((e, k) => (!isCurrentDetails(e) && found[k] ? found[k] : null));
+        if (fresh.some(Boolean)) {
+            // Standards in the form that came from an older lookup of these rows are replaced by the new ones.
+            setFormState((f) => {
+                let cs = f.contentStandard;
+                let ps = f.performanceStandard;
+                rows.forEach((e, k) => {
+                    const o = e.details;
+                    const n = fresh[k];
+                    if (!o || !n) return;
+                    if (o.contentStandard && cs.trim() === o.contentStandard.trim()) cs = n.contentStandard;
+                    if (o.performanceStandard && ps.trim() === o.performanceStandard.trim()) ps = n.performanceStandard;
+                });
+                if (cs === f.contentStandard && ps === f.performanceStandard) return f;
+                autoStd.current = { cs, ps };
+                return { ...f, contentStandard: cs, performanceStandard: ps };
+            });
+            setBowState((b) =>
+                (b.id || '') !== bowId
+                    ? b
+                    : {
+                          ...b,
+                          entries: b.entries.map((x) => {
+                              const k = rows.findIndex((e) => e.id === x.id);
+                              return k >= 0 && fresh[k] ? { ...x, details: fresh[k] as BowDetails } : x;
+                          }),
+                      },
+            );
+        }
+        return rows.map((e, k) => found[k] || e.details || null);
+    };
+
+    // A competency selected before the BoW reader kept the performance task apart (saved with older details)
+    // is read again as soon as the app shows it, without tapping it again.
+    useEffect(() => {
+        if (!bow.chunks.length || !bow.selectedIds.length) return;
+        const stale = bow.entries
+            .filter((e) => bow.selectedIds.includes(e.id) && e.details && !isCurrentDetails(e))
+            .filter((e) => !detailsAutoTried.current.has((bow.id || '') + ':' + e.id))
+            .slice(0, 4);
+        if (!stale.length) return;
+        stale.forEach((e) => detailsAutoTried.current.add((bow.id || '') + ':' + e.id));
+        refreshDetails(stale);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [bow.id, bow.selectedIds, bow.entries, bow.chunks.length]);
+
+    const onBowSelect = (ids: string[], opts?: { days?: number; week?: string; part?: number }) => {
+        setBowState((b) => ({ ...b, selectedIds: ids }));
+        const sel = bow.entries.filter((e) => ids.includes(e.id));
+        if (!sel.length) {
+            stdRequest.current += 1;
+            setStdStatus('');
+            return;
+        }
+        const schedule = scheduleFor(ids, form.week);
+        const days = opts && opts.days !== undefined ? opts.days : schedule ? segmentDays(schedule) : sel.reduce((sum, e) => sum + (e.days || 0), 0);
+        const topics = Array.from(new Set(sel.map((e) => e.topic).filter(Boolean)));
+        setFormState((f) => {
+            const competency = sel.map((e) => e.competency).join('\n');
+            // Another competency: the standards and topic of the one before never stay (they are looked up again below).
+            const changed = competency.trim() !== f.competency.trim();
+            const next: FormState = {
+                ...f,
+                competency,
+                competencyCode: sel.map((e) => e.code).filter(Boolean).join('; '),
+                topic: topics.join('; ') || (changed ? '' : f.topic),
+            };
+            if (changed) {
+                next.contentStandard = '';
+                next.performanceStandard = '';
+                autoStd.current = { cs: '', ps: '' };
+            }
+            if (opts && opts.week !== undefined) next.week = opts.week;
+            if (opts && opts.part) next.competencyPart = opts.part;
+            return withSessions(next, days);
+        });
+        // Look up what the BoW gives for the selected rows (standards, suggested activities, resources, assessment).
+        // Each row is looked up once and kept with the saved BoW.
+        if (bow.chunks.length) {
+            const req = ++stdRequest.current;
+            const rows = sel.slice(0, 4);
+            setStdStatus('loading');
+            rows.forEach((e) => detailsAutoTried.current.add((bow.id || '') + ':' + e.id));
+            // Standards the app filled in from the BoW before (for any competency, by an older lookup too) are
+            // replaced by the new lookup; only what the teacher typed is kept.
+            const fromBow = new Set<string>();
+            bow.entries.forEach((e) => {
+                if (e.details) [e.details.contentStandard, e.details.performanceStandard].forEach((x) => x && fromBow.add(x.trim()));
+            });
+            refreshDetails(rows)
+                .then((found) => {
+                    if (req !== stdRequest.current) return;
+                    const r = found[0];
+                    if (!r) throw new Error('lookup failed');
+                    const cs = (r.contentStandard || '').trim();
+                    const ps = (r.performanceStandard || '').trim();
+                    setFormState((f) => {
+                        const auto = (v: string, last: string) => !v.trim() || v === last || fromBow.has(v.trim());
+                        const canCs = auto(f.contentStandard, autoStd.current.cs);
+                        const canPs = auto(f.performanceStandard, autoStd.current.ps);
+                        const next = {
+                            ...f,
+                            contentStandard: canCs ? cs : f.contentStandard,
+                            performanceStandard: canPs ? ps : f.performanceStandard,
+                        };
+                        autoStd.current = { cs: next.contentStandard, ps: next.performanceStandard };
+                        return next;
+                    });
+                    setStdStatus(cs || ps ? 'found' : 'none');
+                })
+                .catch(() => {
+                    if (req === stdRequest.current) setStdStatus('error');
+                });
+        }
+    };
+
+    /** Ask the app to estimate the days of each competency in a block (when the BoW does not give them all). */
+    const requestPacing = (plan: BlockPlan, fresh = false) => {
+        const key = plan.block.key;
+        if (paceBusy.current.has(key)) return;
+        paceBusy.current.add(key);
+        setPaceLoading((l) => l.concat(key));
+        const rows = plan.block.idx.map((i) => bow.entries[i]);
+        const fixed = rows.map((e) => e.days || 0);
+        withRetry(() =>
+            post<{ days: number[]; reasons: string[] }>('/api/bow/pace', {
+                gradeLevel: form.gradeLevel,
+                learningArea: form.learningArea,
+                span: (plan.block.term !== null ? termWord + ' ' + plan.block.term + ', ' : '') + weekLabel(plan.block.weeks),
+                totalDays: plan.total,
+                daysPerWeek: perWeek,
+                competencies: rows.map((e) => ({ competency: e.competency, code: e.code, topic: e.topic, days: e.days || 0 })),
+                fresh,
+            }),
+        )
+            .then((r) => {
+                const raw = rows.map((_, k) => (Array.isArray(r.days) ? Number(r.days[k]) || 1 : 1));
+                const days = fitDays(raw, fixed, plan.total);
+                const reasons = rows.map((_, k) => (Array.isArray(r.reasons) ? String(r.reasons[k] || '') : ''));
+                setBowState((b) => ({ ...b, pacing: { ...(b.pacing || {}), [key]: { days, source: 'ai', reasons, total: plan.total } } }));
+            })
+            .catch(() => {
+                // Keep an even split so the week can still be planned; the teacher can try again or set the days.
+                setBowState((b) => ({ ...b, pacing: { ...(b.pacing || {}), [key]: { days: plan.days, source: 'equal', total: plan.total } } }));
+            })
+            .finally(() => {
+                paceBusy.current.delete(key);
+                setPaceLoading((l) => l.filter((x) => x !== key));
+            });
+    };
+
+    // Find the competency for the term and week typed in step 1 and select it in the BoW list. When several
+    // competencies share the weeks, select only those whose paced days fall in this week.
+    useEffect(() => {
+        if (compMode) {
+            setWeekMatch(null);
+            return;
+        }
+        const key = weekKeyOf(form, bow);
+        const timer = setTimeout(() => {
+            let m = findWeek(bow.entries, whens, form.term, form.week);
+            if (m && m.status === 'noweeks') {
+                // The BoW gives no weeks: use the term's pacing over the school weeks the teacher entered.
+                const cand = blockPlans
+                    .filter((pl) => pl.block.key.startsWith('term|') && (termNum === null || pl.block.term === null || pl.block.term === termNum))
+                    .flatMap((pl) => pl.block.idx.map((i) => bow.entries[i].id));
+                if (cand.length) m = { ...m, status: 'found', ids: cand };
+            }
+            if (!m || m.status !== 'found') {
+                setWeekMatch(m);
+                return;
+            }
+            const involved = blockPlans.filter((pl) => pl.block.idx.some((i) => m.ids.includes(bow.entries[i].id)));
+            const pending = involved.filter((pl) => pl.needsEstimate);
+            if (pending.length) {
+                setWeekMatch({ ...m, status: 'pacing' });
+                pending.forEach((pl) => requestPacing(pl));
+                return;
+            }
+            const ids = scheduledIn(bow.entries, blockPlans, m.ids, form.week, perWeek);
+            if (!ids.length) {
+                setWeekMatch({ ...m, status: 'free', ids: [] });
+                return;
+            }
+            setWeekMatch({ ...m, ids });
+            if (lastWeekKey.current === key) return;
+            lastWeekKey.current = key;
+            // Also re-apply when only the pacing changed, so the number of sessions follows the new days.
+            onBowSelect(ids);
+            setBowFocus((n) => n + 1);
+        }, 600);
+        return () => clearTimeout(timer);
+        // onBowSelect and the selection are read when the timer fires; re-run only when the term, week, BoW or pacing changes.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [form.term, form.week, bow.entries, whens, blockPlans, compMode]);
+
+    // Plan by competency: estimate the days of the chosen term's competencies (once; kept with the BoW).
+    useEffect(() => {
+        if (!compMode || activeTerm === null) return;
+        // Wait until the teacher stops typing (e.g. the number of school weeks) before estimating.
+        const timer = setTimeout(() => {
+            blockPlans
+                .filter((pl) => pl.needsEstimate && (activeTerm === '' || pl.block.term === null || termKey(pl.block.term) === activeTerm))
+                .forEach((pl) => requestPacing(pl));
+        }, 900);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [compMode, activeTerm, blockPlans]);
+
+    /** Select one competency (or one part of it) and set the sessions and the Week field from its paced days. */
+    const applyCompetency = (id: string, partN: number) => {
+        const e = bow.entries.find((x) => x.id === id);
+        if (!e) return;
+        const ri = rowInfo[id];
+        const days = ri ? ri.days : e.days || 0;
+        const parts = days > 0 ? partsOf(days) : [];
+        const part = parts.length ? parts[Math.min(Math.max(1, partN), parts.length) - 1] : null;
+        onBowSelect([id], {
+            days: part ? part.to - part.from + 1 : days,
+            week: ri && part ? weekText(ri.weeksFor(part.from, part.to)) : undefined,
+            part: part ? part.n : 1,
+        });
+    };
+
+    const compPick = compMode && bow.selectedIds.length === 1 ? bow.selectedIds[0] : null;
+
+    // When the pacing changes, keep the chosen competency's sessions and weeks in step with its days.
+    useEffect(() => {
+        if (!compPick) return;
+        const ri = rowInfo[compPick];
+        if (!ri) return;
+        const parts = partsOf(ri.days);
+        const part = parts[Math.min(form.competencyPart || 1, parts.length) - 1];
+        const days = part.to - part.from + 1;
+        const week = weekText(ri.weeksFor(part.from, part.to));
+        if (days !== sessionCount || week !== form.week || part.n !== form.competencyPart) {
+            setFormState((f) => withSessions({ ...f, week, competencyPart: part.n }, days));
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [rowInfo, compPick]);
+
+    const planner: Planner = useMemo(() => {
+        const sel = compPick ? bow.entries.find((e) => e.id === compPick) : null;
+        const ri = compPick ? rowInfo[compPick] : undefined;
+        const days = ri ? ri.days : sel ? sel.days || 0 : 0;
+        const parts = days > 10 ? partsOf(days).map((p) => ({ ...p, when: ri ? ri.whenFor(p.from, p.to) : '' })) : [];
+        const noWeeks = termsWithoutWeeks(bow.entries, whens);
+        const rows: Planner['rows'] = {};
+        Object.entries(rowInfo).forEach(([id, r]) => (rows[id] = { days: r.days, when: r.when, estimated: r.source === 'ai' || r.source === 'equal' }));
+        return {
+            mode: compMode ? 'competency' : 'week',
+            terms: bowTerms.map((n) => ({ n, label: termWord + ' ' + n })),
+            term: termNum,
+            termRows: bowTerms.length ? (termNum === null ? [] : bow.entries.filter((_, i) => whens[i] && (whens[i].term === termNum || whens[i].term === null)).map((e) => e.id)) : null,
+            rows,
+            parts,
+            part: Math.min(form.competencyPart || 1, Math.max(1, parts.length)),
+            weeksNeeded: activeTerm !== null && noWeeks.includes(activeTerm),
+            termWeeks: activeTerm !== null && bow.termWeeks ? bow.termWeeks[activeTerm] || 0 : 0,
+            reserve: activeTerm !== null && bow.reserve ? bow.reserve[activeTerm] || 0 : 0,
+            estimating: paceLoading.length > 0,
+            termLabel: activeTerm ? termWord + ' ' + activeTerm : 'this term',
+        };
+    }, [compMode, compPick, bow.entries, bow.termWeeks, bow.reserve, rowInfo, whens, bowTerms, termNum, termWord, activeTerm, form.competencyPart, paceLoading]);
+
+    // With a BoW competency (or week) chosen, the number of sessions is the paced days: shown in step 3, not chosen.
+    const lockedDays = bow.selectedIds.length && bowCtx.allottedDays > 0 && bowCtx.allottedDays <= 10 ? bowCtx.allottedDays : 0;
+    useEffect(() => {
+        if (lockedDays && lockedDays !== sessionCount) setFormState((f) => withSessions(f, lockedDays));
+    }, [lockedDays, sessionCount]);
+
+
+    // ---- Several BoWs (one per subject or class) ----
+    /** Use another saved BoW: its grade and learning area come with it; the competency is picked again. */
+    const switchBow = (id: string) => {
+        const next = openBow(id);
+        if (!next) return;
+        const hadPick = bow.selectedIds.length > 0;
+        stdRequest.current += 1;
+        setStdStatus('');
+        setBowState({ ...next, selectedIds: [] });
+        setActiveBow(id);
+        setLibrary(loadBowLibrary());
+        const rf = next.readFor;
+        setFormState((f) => ({
+            ...f,
+            ...(rf && rf.grade ? { gradeLevel: rf.grade } : {}),
+            ...(rf && rf.area ? { learningArea: rf.area } : {}),
+            ...(hadPick ? NO_COMPETENCY : {}),
+        }));
+    };
+
+    const addBow = () => {
+        beforeAdd.current = bow.fileName || bow.entries.length ? bow.id || '' : '';
+        if (bow.selectedIds.length) setFormState((f) => ({ ...f, ...NO_COMPETENCY }));
+        stdRequest.current += 1;
+        setStdStatus('');
+        setBowState(emptyBow());
+    };
+
+    const cancelAddBow = () => {
+        const back = beforeAdd.current || (library.items.length ? library.items[0].id : '');
+        if (back) switchBow(back);
+    };
+
+    /** Remove the BoW in use; the next saved one (if any) is used instead. */
+    const removeBow = () => {
+        const lib = bow.id ? deleteBowById(bow.id) : library;
+        setLibrary(lib);
+        stdRequest.current += 1;
+        setStdStatus('');
+        if (bow.selectedIds.length) setFormState((f) => ({ ...f, ...NO_COMPETENCY }));
+        const next = lib.active ? openBow(lib.active) : null;
+        if (next) {
+            setBowState({ ...next, selectedIds: [] });
+            const rf = next.readFor;
+            setFormState((f) => ({ ...f, ...(rf && rf.grade ? { gradeLevel: rf.grade } : {}), ...(rf && rf.area ? { learningArea: rf.area } : {}) }));
+        } else {
+            setBowState(emptyBow());
+        }
+    };
+
+    const bowLibrary = {
+        items: library.items.map((m) => ({ id: m.id, label: m.label + (m.fileName && m.fileName !== m.label ? ' · ' + m.fileName : '') })),
+        activeId: bow.id || '',
+        onSwitch: switchBow,
+        onAdd: addBow,
+        onCancelAdd: cancelAddBow,
+        onRemove: removeBow,
+    };
+
+    /** The plan's week: from the chosen competency (or part) when planning by competency; the typed week otherwise. */
+    const planWeek = (): string => {
+        if (!compMode) return form.week.trim();
+        const ri = compPick ? rowInfo[compPick] : undefined;
+        if (!ri) return '';
+        const parts = partsOf(ri.days);
+        const part = parts[Math.min(form.competencyPart || 1, parts.length) - 1];
+        return weekText(ri.weeksFor(part.from, part.to));
+    };
+
+    const plannerActions = {
+        // Switching to week mode starts with an empty week, so nothing is selected until the teacher types one.
+        onMode: (m: 'competency' | 'week') => setFormState((f) => ({ ...f, planBy: m, week: m === 'week' ? '' : f.week })),
+        onTerm: (n: number) => {
+            setFormState((f) => ({ ...f, term: termWord + ' ' + n }));
+            const keep = bow.selectedIds.filter((id) => {
+                const i = bow.entries.findIndex((e) => e.id === id);
+                return i >= 0 && (whens[i].term === n || whens[i].term === null);
+            });
+            if (keep.length !== bow.selectedIds.length) setBowState((b) => ({ ...b, selectedIds: keep }));
+        },
+        onPick: (id: string) => {
+            if (compPick === id) onBowSelect([]);
+            else applyCompetency(id, 1);
+        },
+        onPart: (n: number) => {
+            if (compPick) applyCompetency(compPick, n);
+        },
+        onTermWeeks: (w: number) => {
+            if (activeTerm === null) return;
+            const v = Math.min(30, Math.round(w) || 0);
+            setBowState((b) => {
+                const termWeeks = { ...(b.termWeeks || {}) };
+                if (v >= 1) termWeeks[activeTerm] = v;
+                else delete termWeeks[activeTerm];
+                return { ...b, termWeeks };
+            });
+        },
+        onReserve: (d: number) => {
+            if (activeTerm === null) return;
+            setBowState((b) => ({ ...b, reserve: { ...(b.reserve || {}), [activeTerm]: Math.max(0, Math.min(20, d)) } }));
+        },
+    };
+
+    // Pacing panels for the blocks of the selected competencies (or of this week's competencies while estimating).
+    const pacingViews = useMemo<PacingView[]>(() => {
+        const ids = bow.selectedIds.length ? bow.selectedIds : weekMatch && weekMatch.status === 'pacing' ? weekMatch.ids : [];
+        const termWord = weekMatch ? weekMatch.termWord : 'Term';
+        // Planning by competency, the chosen competency's block is always shown, so its days can be changed there.
+        return blockPlans
+            .filter((pl) => (compMode || pl.block.idx.length > 1 || pl.block.weeks.length > 1) && pl.block.idx.some((i) => ids.includes(bow.entries[i].id)))
+            .map((pl) => pacingView(pl, bow.entries, perWeek, termWord, form.week, paceLoading.includes(pl.block.key)));
+    }, [blockPlans, bow.selectedIds, bow.entries, weekMatch, perWeek, form.week, paceLoading, compMode]);
+
+    const sessionLock = useMemo(() => {
+        if (!lockedDays) return null;
+        let detail = '';
+        if (compMode && compPick && rowInfo[compPick]) {
+            const ri = rowInfo[compPick];
+            const parts = partsOf(ri.days);
+            const part = parts[Math.min(form.competencyPart || 1, parts.length) - 1];
+            detail =
+                (parts.length > 1 ? 'Part ' + part.n + ' of ' + parts.length + ': days ' + part.from + '–' + part.to + ' of ' + ri.days + ' · ' : '') +
+                (form.term ? form.term + ', ' : '') +
+                ri.whenFor(part.from, part.to);
+        } else if (!compMode && form.week.trim()) {
+            detail = (form.term ? form.term + ', ' : '') + 'Week ' + form.week.trim();
+        }
+        return { days: lockedDays, detail, canAdjust: pacingViews.length > 0 };
+    }, [lockedDays, compMode, compPick, rowInfo, form.competencyPart, form.term, form.week, pacingViews]);
+
+    const setPaceDays = (key: string, k: number, days: number) => {
+        const pl = blockPlans.find((x) => x.block.key === key);
+        if (!pl) return;
+        const next = changeDays(pl.days, k, days, pl.total);
+        setBowState((b) => ({ ...b, pacing: { ...(b.pacing || {}), [key]: { days: next, source: 'teacher', reasons: pl.reasons, total: pl.total } } }));
+    };
+
+    const reestimatePace = (key: string) => {
+        const pl = blockPlans.find((x) => x.block.key === key);
+        if (pl) requestPacing(pl, true);
+    };
+
+    const setDaysPerWeek = (d: number) => setBowState((b) => ({ ...b, daysPerWeek: d }));
+
+    const applyWeekMatch = () => {
+        if (!weekMatch || weekMatch.status !== 'found') return;
+        onBowSelect(weekMatch.ids);
+        setBowFocus((n) => n + 1);
+    };
+
+    const updateTask = (key: string, patch: Partial<BuildTask>) =>
+        setTasks((list) => list.map((t) => (t.key === key ? { ...t, ...patch } : t)));
+
+    const buildPlan = async (fr: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
+        const n = fr.sessions.length;
+        const ptRows = ptaskEntries(snap.bow);
+        const slidesOn = snap.form.includeSlides !== false;
+        const matsOn = snap.form.includeMaterials !== false;
+        const keys = [
+            ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
+            ...(slidesOn ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
+            ...(matsOn ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
+            ...(ptRows.length ? ['pt'] : []),
+            ...(snap.form.includeTest ? ['test'] : []),
+        ];
+        const run = only || keys;
+        setFrame(fr);
+        setLoadedHtml(null);
+        setStage('building');
+        autoSaved.current = false;
+        setTasks((prev) =>
+            keys.map((k) => {
+                if (run.includes(k)) return { key: k, label: taskLabel(k), status: 'pending' as TaskStatus };
+                return prev.find((t) => t.key === k) || { key: k, label: taskLabel(k), status: 'done' as TaskStatus };
+            }),
+        );
+        const useMats = snap.form.includeMaterials !== false;
+        const usePics = useMats && snap.form.includePictures !== false;
+        const prevMats = only ? materials : [];
+        const prevSessions = only ? sessions : [];
+        if (!only) {
+            setMaterials(Array.from({ length: n }, () => null));
+            setSessions(Array.from({ length: n }, () => null));
+            setAssessment(null);
+            setPtasks(null);
+            setDecks(Array.from({ length: n }, () => undefined));
+            setDiffs(Array.from({ length: n }, () => undefined));
+        } else {
+            setDecks((prev) => Array.from({ length: n }, (_, i) => (run.includes('p' + (i + 1)) ? undefined : prev[i])));
+            setDiffs((prev) => Array.from({ length: n }, (_, i) => (run.includes('d' + (i + 1)) ? undefined : prev[i])));
+            setMaterials((prev) => Array.from({ length: n }, (_, i) => (run.includes('s' + (i + 1)) ? null : prev[i] || null)));
+            setSessions((prev) => prev.map((s, i) => (run.includes('s' + (i + 1)) ? null : s)));
+            if (run.includes('test')) setAssessment(null);
+            if (run.includes('pt')) setPtasks(null);
+        }
+        const input = buildInput(snap.form, snap.bow, snap.refTitles);
+
+        // Each session's materials are written first; the test waits for all of them so it assesses what they teach.
+        const matResolvers: ((m: SessionMaterials | null) => void)[] = [];
+        const matPromises = Array.from(
+            { length: n },
+            (_, j) => new Promise<SessionMaterials | null>((resolve) => {
+                matResolvers[j] = resolve;
+            }),
+        );
+        for (let j = 0; j < n; j++) {
+            if (!run.includes('s' + (j + 1))) matResolvers[j](useMats ? prevMats[j] || null : null);
+        }
+
+        /**
+         * The picture of session i's visual aid: the top free-to-use photo online (no AI drawing, to keep the app free).
+         * Never fails the session: without a picture the visual aid keeps its drawing description.
+         */
+        const addPicture = async (i: number, mats: SessionMaterials): Promise<SessionMaterials> => {
+            const req = mats.visualAid.picture;
+            if (!usePics || !req || !req.subject) return mats;
+            let picture: PictureRef | null = null;
+            try {
+                const id = newId();
+                const made = await findFreePicture(req.search || req.subject);
+                if (!made) throw new Error('No free photo found.');
+                await savePicture(id, made.dataUrl);
+                const dataUrl = made.dataUrl;
+                setPicSrc((prev) => ({ ...prev, [id]: dataUrl }));
+                picture = {
+                    id,
+                    subject: req.subject,
+                    caption: req.caption,
+                    source: made.source,
+                    creator: made.creator,
+                    license: made.license,
+                    link: made.link,
+                    width: made.width,
+                    height: made.height,
+                };
+            } catch {
+                picture = null;
+            }
+            const next: SessionMaterials = { ...mats, picture };
+            setMaterials((prev) => {
+                const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
+                copy[i - 1] = next;
+                return copy;
+            });
+            return next;
+        };
+
+        const setDeck = (i: number, dk: SlideDeck | null) =>
+            setDecks((prev) => {
+                const copy = Array.from({ length: n }, (_, j) => prev[j]);
+                copy[i - 1] = dk;
+                return copy;
+            });
+
+        /** Free photos for the slides that asked for one (at most 4 per deck); a slide without one keeps its text. */
+        const addDeckPictures = async (dk: SlideDeck): Promise<SlideDeck> => {
+            const slides = dk.slides.slice();
+            for (let j = 0; j < slides.length; j++) {
+                const q = slides[j].pictureSearch;
+                if (!q) continue;
+                try {
+                    const made = await findFreePicture(q);
+                    if (!made) continue;
+                    const id = newId();
+                    await savePicture(id, made.dataUrl);
+                    const dataUrl = made.dataUrl;
+                    setPicSrc((prev) => ({ ...prev, [id]: dataUrl }));
+                    slides[j] = {
+                        ...slides[j],
+                        picture: { id, subject: q, caption: '', source: made.source, creator: made.creator, license: made.license, link: made.link, width: made.width, height: made.height },
+                    };
+                } catch {
+                    // keep the slide without a photo
+                }
+            }
+            return { ...dk, slides };
+        };
+
+        const setDiff = (i: number, d: DiffSheets | null) =>
+            setDiffs((prev) => {
+                const copy = Array.from({ length: n }, (_, j) => prev[j]);
+                copy[i - 1] = d;
+                return copy;
+            });
+
+        /** Session i's support sheet and extension task, made from its activity sheet and the plan's differentiation. */
+        const makeDiff = async (i: number, sp: SessionPlan, mats: SessionMaterials | null) => {
+            const key = 'd' + i;
+            if (!mats) {
+                setDiff(i, null);
+                updateTask(key, { status: 'error', error: 'The support and extension sheets of Session ' + i + ' need its learning materials.' });
+                return;
+            }
+            updateTask(key, { status: 'running', error: undefined });
+            try {
+                const fs = fr.sessions[i - 1];
+                const r = await withRetry(() =>
+                    post<{ sheets: unknown }>('/api/plan/differentiate', {
+                        input,
+                        source: diffSource(fr.lessonTitle, sp, mats, fs ? fs.focus : '', fs ? fs.objectives : [], snap.form.minutes),
+                        fresh,
+                    }),
+                );
+                const d = normalizeDiff(r.sheets, i);
+                if (!d) throw new Error('The sheets came back empty. Please retry.');
+                setDiff(i, d);
+                updateTask(key, { status: 'done' });
+            } catch (e) {
+                setDiff(i, null);
+                updateTask(key, { status: 'error', error: 'Support and extension sheets for Session ' + i + ': ' + (e as Error).message });
+            }
+        };
+
+        /** Session i's PowerPoint: the AI writes the slides of its lesson flow (in 1-2 parts); the app checks and keeps them. */
+        const makeDeck = async (i: number, sp: SessionPlan, mats: SessionMaterials | null) => {
+            const key = 'p' + i;
+            updateTask(key, { status: 'running', error: undefined });
+            try {
+                const withPt = ptRows.some((e) => ptGivenSession(snap.bow, e) === i);
+                const ins = insertPhases(sp, i === n && !!snap.form.includeTest, withPt);
+                const parts = deckParts(sp, snap.form.minutes);
+                const hasPic = !!(mats && mats.picture);
+                const raws = await Promise.all(
+                    parts.map((part) =>
+                        withRetry(() =>
+                            post<{ deck: unknown }>('/api/plan/slides', {
+                                input,
+                                source: slideSource({ form: snap.form, frame: fr }, i, sp, mats, ins, part, hasPic, usePics),
+                                fresh,
+                            }),
+                        ).then((r) => r.deck),
+                    ),
+                );
+                const fs = fr.sessions[i - 1];
+                let dk = normalizeDeck(raws, parts, sp, mats, guessTheme(snap.form.learningArea, fr.lessonTitle + ' ' + snap.form.topic), fs ? fs.objectives : [], snap.form.language);
+                if (usePics) dk = await addDeckPictures(dk);
+                setDeck(i, dk);
+                updateTask(key, { status: 'done' });
+            } catch (e) {
+                setDeck(i, null);
+                updateTask(key, { status: 'error', error: 'PowerPoint for Session ' + i + ': ' + (e as Error).message });
+            }
+        };
+
+        const sessionJobs = run
+            .filter((k) => /^s\d+$/.test(k))
+            .map((k) => async () => {
+                const i = Number(k.slice(1));
+                updateTask(k, { status: 'running', error: undefined });
+                // The parts of the uploaded references that match this session.
+                const sessionRefs = refExcerpt(snap, sessionQuery(fr, i), useMats ? 6000 : 4000, lessonQuery(snap));
+                try {
+                    let mats: SessionMaterials | null = null;
+                    try {
+                        if (useMats) {
+                            const mr = await withRetry(() =>
+                                post<{ materials: unknown }>('/api/plan/materials', { input, frame: fr, session: i, refs: sessionRefs, fresh }),
+                            );
+                            const made = normalizeMaterials(mr.materials, i);
+                            mats = made;
+                            setMaterials((prev) => {
+                                const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
+                                copy[i - 1] = made;
+                                return copy;
+                            });
+                        }
+                    } finally {
+                        matResolvers[i - 1](mats);
+                    }
+                    // The picture comes before the lesson flow, so the flow can refer to it.
+                    if (mats) mats = await addPicture(i, mats);
+                    const summary = materialsSummary(mats);
+                    // Lesson flow from the materials, then the checks that match both.
+                    const flowRes = await withRetry(() =>
+                        post<{ session: unknown }>('/api/plan/session', {
+                            input,
+                            frame: fr,
+                            session: i,
+                            step: 'flow',
+                            materials: summary,
+                            // With materials, only where the reference parts are (so learners can be told which pages to open).
+                            refs: useMats ? refPlaces(sessionRefs) : sessionRefs,
+                            fresh,
+                        }),
+                    );
+                    const supportRes = await withRetry(() =>
+                        post<{ session: unknown }>('/api/plan/session', {
+                            input,
+                            frame: fr,
+                            session: i,
+                            step: 'support',
+                            flow: flowSummary(flowRes.session),
+                            materials: summary,
+                            fresh,
+                        }),
+                    );
+                    const flowObj = flowRes.session && typeof flowRes.session === 'object' ? (flowRes.session as Record<string, unknown>) : {};
+                    const supportObj = supportRes.session && typeof supportRes.session === 'object' ? (supportRes.session as Record<string, unknown>) : {};
+                    const sp = normalizeSession({ ...supportObj, ...flowObj }, i, snap.form.minutes, i === n && snap.form.includeTest ? input.testMinutes : 0);
+                    if (!sp.flow.length) throw new Error('Session ' + i + ' came back empty. Please retry.');
+                    setSessions((prev) => {
+                        const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
+                        copy[i - 1] = sp;
+                        return copy;
+                    });
+                    updateTask(k, { status: 'done' });
+                    // The PowerPoint follows the finished lesson flow; the support and extension sheets follow its differentiation.
+                    await Promise.all([run.includes('p' + i) ? makeDeck(i, sp, mats) : null, run.includes('d' + i) ? makeDiff(i, sp, mats) : null]);
+                } catch (e) {
+                    updateTask(k, { status: 'error', error: (e as Error).message });
+                    if (run.includes('p' + i)) {
+                        setDeck(i, null);
+                        updateTask('p' + i, { status: 'error', error: 'The PowerPoint waits for Session ' + i + '. Use "Retry failed parts".' });
+                    }
+                    if (run.includes('d' + i)) {
+                        setDiff(i, null);
+                        updateTask('d' + i, { status: 'error', error: 'The support and extension sheets wait for Session ' + i + '. Use "Retry failed parts".' });
+                    }
+                }
+            });
+
+        // PowerPoints made again for sessions that are kept.
+        const deckJobs = run
+            .filter((k) => /^p\d+$/.test(k) && !run.includes('s' + k.slice(1)))
+            .map((k) => async () => {
+                const i = Number(k.slice(1));
+                const sp = prevSessions[i - 1];
+                if (!sp) {
+                    setDeck(i, null);
+                    updateTask(k, { status: 'error', error: 'Session ' + i + ' must be made first.' });
+                    return;
+                }
+                await makeDeck(i, sp, (useMats ? prevMats[i - 1] : null) || null);
+            });
+
+        const testJob = async () => {
+            if (!run.includes('test')) return;
+            updateTask('test', { status: 'running', error: undefined });
+            try {
+                const taught = taughtSummary(await Promise.all(matPromises));
+                const parts = planTestParts(snap.form);
+                const results: unknown[][] = parts.map(() => []);
+                await runPool(
+                    parts.map((part, idx) => async () => {
+                        const r = await withRetry(() => post<{ sections: unknown[] }>('/api/plan/assessment', { input, frame: fr, part, taught, fresh }));
+                        results[idx] = Array.isArray(r.sections) ? r.sections : [];
+                    }),
+                    2,
+                );
+                const a = assembleAssessment(results.flat(), snap.form, fr, input.testMinutes);
+                if (!a.sections.length) throw new Error('The test came back empty. Please retry.');
+                setAssessment(a);
+                updateTask('test', { status: 'done' });
+            } catch (e) {
+                updateTask('test', { status: 'error', error: (e as Error).message });
+            }
+        };
+
+        // The BoW performance task: done outside the sessions, introduced at the end of the competency's first session.
+        const ptJob = async () => {
+            if (!run.includes('pt') || !ptRows.length) return;
+            updateTask('pt', { status: 'running', error: undefined });
+            try {
+                const made: PerformanceTask[] = [];
+                for (const e of ptRows) {
+                    const seg = snap.bow.schedule ? snap.bow.schedule.find((x) => x.id === e.id) : undefined;
+                    const given = seg ? (seg.fromDay === 1 ? seg.fromSession : null) : 1;
+                    const due = seg ? (seg.toDay === seg.totalDays ? seg.toSession : null) : n;
+                    const timing =
+                        (given ? 'introduced at the end of Session ' + given + ' of this plan' : 'introduced in an earlier part of this competency') +
+                        '; ' +
+                        (due ? 'due after Session ' + due + ' of this plan' : 'due after the next part of this competency');
+                    const r = await withRetry(() =>
+                        post<{ ptask: unknown }>('/api/plan/ptask', {
+                            input,
+                            frame: fr,
+                            code: e.code,
+                            competency: e.competency,
+                            timing,
+                            refs: refExcerpt(snap, (e.details ? e.details.performanceTask : '') + ' ' + e.competency, 2500),
+                            fresh,
+                        }),
+                    );
+                    made.push(normalizePerformanceTask(r.ptask, e, given, due));
+                }
+                setPtasks(made);
+                updateTask('pt', { status: 'done' });
+            } catch (e) {
+                updateTask('pt', { status: 'error', error: (e as Error).message });
+            }
+        };
+
+        // Support and extension sheets made again for sessions that are kept.
+        const diffJobs = run
+            .filter((k) => /^d\d+$/.test(k) && !run.includes('s' + k.slice(1)))
+            .map((k) => async () => {
+                const i = Number(k.slice(1));
+                const sp = prevSessions[i - 1];
+                if (!sp) {
+                    setDiff(i, null);
+                    updateTask(k, { status: 'error', error: 'Session ' + i + ' must be made first.' });
+                    return;
+                }
+                await makeDiff(i, sp, (useMats ? prevMats[i - 1] : null) || null);
+            });
+
+        await Promise.all([runPool([...sessionJobs, ...deckJobs, ...diffJobs], 3), testJob(), ptJob()]);
+        setStage('done');
+    };
+
+    const generate = async (fresh = false) => {
+        const err = validate(form);
+        if (err) {
+            setFormError(err);
+            return;
+        }
+        setFormError('');
+        // The week printed in the plan: from the chosen competency's pacing, or the week typed when planning by week.
+        const usedRefs = refs.filter((r) => r.use && r.text.trim());
+        let snap: Snapshot = {
+            form: { ...form, week: planWeek(), manualPerSession: form.manualPerSession.slice() },
+            bow: bowCtx,
+            refIds: usedRefs.map((r) => r.id),
+            refTitles: usedRefs.map((r) => r.title.trim() || titleFromFile(r.fileName)),
+        };
+        setSnapshot(snap);
+        setFrame(null);
+        setMaterials([]);
+        setSessions([]);
+        setAssessment(null);
+        setPtasks(null);
+        setDecks([]);
+        setDiffs([]);
+        setTasks([]);
+        setLoadedHtml(null);
+        setPlanId('');
+        setStage('framing');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try {
+            // Selected competencies whose BoW details are missing or older (performance task not kept apart) are read first,
+            // so the plan gets the BoW activities and the performance task in their own places.
+            const stale = snap.bow.selected.slice(0, 8);
+            if (bow.chunks.length && stale.some((e) => !isCurrentDetails(e))) {
+                const det = await refreshDetails(stale);
+                snap = {
+                    ...snap,
+                    bow: { ...snap.bow, selected: snap.bow.selected.map((e, k) => (k < det.length && det[k] ? { ...e, details: det[k] as BowDetails } : e)) },
+                };
+                setSnapshot(snap);
+            }
+            const input = buildInput(snap.form, snap.bow, snap.refTitles);
+            const lessonRefs = refExcerpt(snap, lessonQuery(snap), 5000, snap.form.contentStandard);
+            const [core, extras] = await Promise.all([
+                withRetry(() => post<{ frame: unknown }>('/api/plan/frame', { input, refs: lessonRefs, fresh })),
+                withRetry(() => post<{ extras: unknown }>('/api/plan/frame-extras', { input, refs: refExcerpt(snap, lessonQuery(snap), 2500), fresh })).catch(() => ({ extras: {} })),
+            ]);
+            const coreObj = core.frame && typeof core.frame === 'object' ? (core.frame as Record<string, unknown>) : {};
+            const extrasObj = extras.extras && typeof extras.extras === 'object' ? (extras.extras as Record<string, unknown>) : {};
+            const fr = normalizeFrame({ ...extrasObj, ...coreObj }, sessionCountOf(snap.form), snap.form);
+            setFrame(fr);
+            if (snap.form.reviewFirst) setStage('review');
+            else await buildPlan(fr, snap, fresh);
+        } catch (e) {
+            setFormError('Could not draft the lesson plan: ' + (e as Error).message);
+            setStage('form');
+        }
+    };
+
+    const planData: PlanData | null =
+        frame && snapshot ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[] } : null;
+
+    const planHtml = useMemo(() => {
+        if (loadedHtml !== null) return loadedHtml;
+        if (!frame || !snapshot) return '';
+        const status: Record<string, TaskStatus> = {};
+        tasks.forEach((t) => {
+            status[t.key] = t.status;
+        });
+        return renderPlan({ ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[] }, status, picSrc);
+    }, [loadedHtml, frame, snapshot, materials, sessions, assessment, ptasks, decks, diffs, tasks, picSrc]);
+
+    const title = frame ? frame.lessonTitle : 'ILAW Lesson Plan';
+    const subtitle = snapshot
+        ? [snapshot.form.learningArea, snapshot.form.gradeLevel, (frame ? frame.sessions.length : 1) + ' session(s)'].filter(Boolean).join(' · ')
+        : '';
+
+    const persist = (html: string, silent: boolean, data: SavedPlan['data'] = planData) => {
+        const id = planId || newId();
+        // The images stay in the device's picture store; the saved plan keeps their ids.
+        const rec: SavedPlan = { id, title, subtitle, savedAt: Date.now(), html: stripPictureData(html), data };
+        const res = savePlan(rec);
+        setPlans(res.plans);
+        setPlanId(id);
+        if (!silent) setToast(res.ok ? 'Saved on this device.' : 'Browser storage is full. Download a Word copy instead.');
+    };
+
+    // Auto-save once when a plan finishes.
+    useEffect(() => {
+        if (stage !== 'done' || autoSaved.current || !frame || loadedHtml !== null) return;
+        autoSaved.current = true;
+        persist(planHtml, true);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [stage, planHtml]);
+
+    const saveNow = () => {
+        const html = docRef.current ? docRef.current.innerHTML : planHtml;
+        persist(html, false);
+    };
+
+    /** The visual aids of this plan, for the Pictures panel (only when the plan has learning materials). */
+    const pictureSlots = useMemo(() => {
+        if (!frame || !snapshot || snapshot.form.includeMaterials === false) return [];
+        return frame.sessions
+            .map((fs) => {
+                const m = materials[fs.session - 1];
+                return m ? { k: fs.session, title: m.visualAid.title, has: !!m.picture } : null;
+            })
+            .filter((x): x is { k: number; title: string; has: boolean } => !!x);
+    }, [frame, snapshot, materials]);
+
+    /**
+     * Puts the teacher's own picture (e.g., made in Canva or the Gemini app) in Visual Aid kD, or removes the picture.
+     * Works on the plan as shown, so text the teacher edited is kept; the plan is saved right away.
+     */
+    const changePicture = async (k: number, file: File | null) => {
+        const root = docRef.current;
+        if (!root || !snapshot) return;
+        const anchor = root.querySelector('[data-vis="' + k + '"]');
+        const fig = root.querySelector('figure.pic[data-k="' + k + '"]');
+        if (!anchor && !fig) {
+            setToast('This plan was made before pictures could be added. Generate it again to add pictures.');
+            return;
+        }
+        let picture: PictureRef | null = null;
+        if (file) {
+            const url = URL.createObjectURL(file);
+            try {
+                const img = await toJpeg(url);
+                const m = materials[k - 1];
+                const req = m && m.visualAid.picture;
+                picture = {
+                    id: newId(),
+                    subject: (req && req.subject) || (m ? m.visualAid.title : ''),
+                    caption: (req && req.caption) || (m ? m.visualAid.title : ''),
+                    source: 'teacher',
+                    creator: '',
+                    license: '',
+                    link: '',
+                    width: img.width,
+                    height: img.height,
+                };
+                if (!(await savePicture(picture.id, img.dataUrl))) setToast('This device could not keep the picture; it will be gone when the app is closed.');
+                const pid = picture.id;
+                setPicSrc((prev) => ({ ...prev, [pid]: img.dataUrl }));
+                const html = pictureFigure(picture, k, snapshot.form.language, img.dataUrl);
+                const note = root.querySelector('.pic-none[data-k="' + k + '"]');
+                if (fig) fig.outerHTML = html;
+                else if (note) note.outerHTML = html;
+                else if (anchor) anchor.insertAdjacentHTML('afterend', html);
+            } catch {
+                setToast('That picture could not be opened. Use a JPG or PNG image.');
+                return;
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        } else if (fig) {
+            fig.remove();
+        }
+        const nextMats = Array.from({ length: Math.max(materials.length, k) }, (_, j) => materials[j] || null);
+        const cur = nextMats[k - 1];
+        if (cur) nextMats[k - 1] = { ...cur, picture };
+        setMaterials(nextMats);
+        // Keep the plan as it is on screen (with any edited text) instead of re-drawing it from the data.
+        const shown = root.innerHTML;
+        setLoadedHtml(shown);
+        persist(shown, true, planData ? { ...planData, materials: nextMats } : planData);
+        setToast(file ? 'Picture added to Visual Aid ' + k + 'D and saved.' : 'Picture removed from Visual Aid ' + k + 'D and saved.');
+    };
+
+    const retryFailed = () => {
+        if (!frame || !snapshot) return;
+        const failed = tasks.filter((t) => t.status === 'error').map((t) => t.key);
+        if (failed.length) buildPlan(frame, snapshot, false, failed);
+    };
+
+    const regeneratePart = (key: string) => {
+        if (!frame || !snapshot) return;
+        // A session made again gets a new PowerPoint and new support and extension sheets too, so they keep following it.
+        const k = key.slice(1);
+        const parts = [key];
+        if (/^s\d+$/.test(key) && snapshot.form.includeSlides !== false) parts.push('p' + k);
+        if (/^s\d+$/.test(key) && snapshot.form.includeMaterials !== false) parts.push('d' + k);
+        buildPlan(frame, snapshot, true, parts);
+    };
+
+    /** The PowerPoints of this plan, for the PowerPoint panel. */
+    const slideSlots: SlideSlot[] = useMemo(() => {
+        if (!frame || !snapshot || !planData) return [];
+        const making = tasks.filter((t) => /^p\d+$/.test(t.key) && (t.status === 'running' || t.status === 'pending')).map((t) => Number(t.key.slice(1)));
+        if (snapshot.form.includeSlides === false && !decks.some(Boolean) && !making.length) return [];
+        return frame.sessions.map((fs) => {
+            const k = fs.session;
+            const dk = decks[k - 1];
+            if (dk) return { k, focus: fs.focus, status: 'ready' as const, count: (composeDeck(planData, k) || []).length };
+            if (making.includes(k)) return { k, focus: fs.focus, status: 'making' as const, count: 0 };
+            return { k, focus: fs.focus, status: dk === null ? ('failed' as const) : ('none' as const), count: 0 };
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [frame, snapshot, decks, tasks, sessions, materials, assessment, ptasks]);
+
+    /** Builds session k's PowerPoint (.pptx) on this device and downloads it. */
+    const downloadSlides = async (k: number) => {
+        if (!planData) return;
+        try {
+            const ids = deckPictureIds(planData, k).filter((id) => !picSrc[id]);
+            const pics = ids.length ? { ...picSrc, ...(await loadPictures(ids)) } : picSrc;
+            const count = await downloadDeck(planData, k, pics);
+            setToast(count ? 'PowerPoint for Session ' + k + ' downloaded (' + count + ' slides).' : 'Session ' + k + ' has no PowerPoint yet.');
+        } catch (e) {
+            console.error('PowerPoint', e);
+            setToast('Could not create the PowerPoint. Please try again.');
+        }
+    };
+
+    const openSaved = (p: SavedPlan) => {
+        setShowSaved(false);
+        setPlanId(p.id);
+        setLoadedHtml(p.html);
+        autoSaved.current = true;
+        if (p.data) {
+            setSnapshot({ form: p.data.form, bow: p.data.bow, refIds: p.data.refIds, refTitles: p.data.refTitles });
+            setFrame(p.data.frame);
+            setMaterials(p.data.materials || []);
+            setSessions(p.data.sessions);
+            setAssessment(p.data.assessment);
+            setPtasks(p.data.ptasks || null);
+            setDecks(p.data.decks || []);
+            setDiffs(p.data.diffs || []);
+            const n = p.data.frame.sessions.length;
+            const hasPt = !!(p.data.ptasks && p.data.ptasks.length);
+            const keys = [
+                ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
+                ...(p.data.decks ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
+                // Plans saved before the sheets existed can make them (Differentiation n in "Not satisfied with a part?").
+                ...(p.data.form.includeMaterials !== false ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
+                ...(hasPt ? ['pt'] : []),
+                ...(p.data.form.includeTest ? ['test'] : []),
+            ];
+            setTasks(keys.map((k) => ({ key: k, label: taskLabel(k), status: 'done' as TaskStatus })));
+        } else {
+            setSnapshot(null);
+            setFrame(null);
+            setTasks([]);
+        }
+        setStage('done');
+        window.scrollTo({ top: 0 });
+    };
+
+    // A plan picked in the Lesson Plans app opens here.
+    const openedRequest = useRef(0);
+    useEffect(() => {
+        if (!openRequest || openRequest.n === openedRequest.current) return;
+        openedRequest.current = openRequest.n;
+        if (stage === 'framing' || stage === 'building') {
+            setToast('MugnAi is still making a plan. Open the other one from Saved plans when it is done.');
+            return;
+        }
+        const p = loadPlans().find((x) => x.id === openRequest.id);
+        if (p) openSaved(p);
+        else setToast('That plan is no longer saved on this device.');
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [openRequest]);
+
+    // A plan deleted in the Lesson Plans app: the list is read again, and the open plan, if it was that one, is
+    // saved as a new plan next time.
+    useEffect(() => {
+        if (!plansVersion) return;
+        const list = loadPlans();
+        setPlans(list);
+        if (planId && !list.some((p) => p.id === planId)) setPlanId('');
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [plansVersion]);
+
+    const removeSaved = (id: string) => {
+        setPlans(deletePlan(id));
+        if (id === planId) setPlanId('');
+    };
+
+    const showPlan = stage === 'building' || stage === 'done';
+
+    return (
+        <div className="min-h-screen bg-paper text-stone-900">
+            <header className="no-print border-b border-stone-200 bg-navy text-white">
+                <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 py-2.5 pl-2 pr-3 sm:gap-3 sm:px-4">
+                    <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+                        {onHome && (
+                            <button
+                                type="button"
+                                onClick={onHome}
+                                aria-label={backLabel === 'Home' ? 'Home' : 'Back to ' + backLabel}
+                                title={backLabel === 'Home' ? 'Home' : 'Back to ' + backLabel}
+                                className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-white/90 hover:bg-white/10 sm:pr-2.5"
+                            >
+                                <ChevronLeft className="h-5 w-5" />
+                                <span className="hidden sm:inline">{backLabel}</span>
+                            </button>
+                        )}
+                        <button type="button" className="flex min-w-0 items-center gap-2.5 text-left" onClick={() => {
+                                if (stage !== 'framing' && stage !== 'building') setStage('form');
+                            }}>
+                            <img src="/icons/mugnai.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                            <span className="min-w-0">
+                                <span className="block truncate text-base font-bold leading-tight tracking-wide">MugnAi</span>
+                                <span className="block truncate text-[11px] text-amber-200/90">ILAW Lesson Plan Generator · DO 016, s. 2026</span>
+                            </span>
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={() => setShowSaved(true)}
+                        className="flex shrink-0 items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-sm font-medium hover:bg-white/10"
+                    >
+                        <History className="h-4 w-4" /> <span className="hidden sm:inline">Saved plans</span><span className="sm:hidden">Saved</span>{plans.length ? ' (' + plans.length + ')' : ''}
+                    </button>
+                </div>
+            </header>
+
+            <main className="mx-auto max-w-5xl px-4 pb-16 pt-5">
+                {stage === 'form' && (
+                    <div className="no-print mb-5">
+                        <h1 className="text-2xl font-bold text-navy sm:text-3xl">Plan a lesson in the ILAW format</h1>
+                        <p className="mt-1 max-w-3xl text-[15px] text-stone-600">
+                            Intentions, Learning Experience, Assessing Learning, and Ways Forward &mdash; scoped to your Budget of Work and built only from the materials you
+                            actually have. You review the objectives; the generator drafts the rest.
+                        </p>
+                    </div>
+                )}
+
+                {stage === 'form' && (
+                    <FormView
+                        form={form}
+                        setForm={setForm}
+                        bow={bow}
+                        bowSaved={bowSaved}
+                        setBow={setBow}
+                        onBowSelect={onBowSelect}
+                        weekMatch={weekMatch}
+                        onApplyWeekMatch={applyWeekMatch}
+                        bowFocus={bowFocus}
+                        pacing={pacingViews}
+                        onPaceDays={setPaceDays}
+                        onReestimate={reestimatePace}
+                        onDaysPerWeek={setDaysPerWeek}
+                        forWeek={!!bowCtx.schedule && !!form.week.trim() && !compMode}
+                        planner={planner}
+                        plannerActions={plannerActions}
+                        sessionLock={sessionLock}
+                        bowLibrary={bowLibrary}
+                        stdStatus={stdStatus}
+                        allottedDays={bowCtx.allottedDays}
+                        sessionCount={sessionCount}
+                        testMinutes={testMinutes}
+                        onGenerate={() => generate(false)}
+                        busy={false}
+                        error={formError}
+                        references={{ list: refs, status: refStatus, error: refError, onAdd: addRefs, onUpdate: updateRef, onRemove: removeRef }}
+                        hasPlan={!!(frame || loadedHtml)}
+                        onViewPlan={() => setStage(frame && !tasks.length && snapshot ? 'review' : 'done')}
+                    />
+                )}
+
+                {stage === 'framing' && (
+                    <div className="no-print flex flex-col items-center gap-3 rounded-2xl border border-stone-200 bg-white px-6 py-16 text-center">
+                        <Spinner className="!h-8 !w-8 text-amber-500" />
+                        <p className="text-lg font-semibold text-navy">Drafting the Intentions...</p>
+                        <p className="max-w-md text-sm text-stone-600">
+                            Unpacking the competency into session objectives and checking the scope against your Budget of Work. This usually takes 10-30 seconds.
+                        </p>
+                    </div>
+                )}
+
+                {stage === 'review' && frame && snapshot && (
+                    <ReviewPanel
+                        frame={frame}
+                        onBack={() => setStage('form')}
+                        onRegenerate={() => generate(true)}
+                        onBuild={(f) => buildPlan(f, snapshot, false)}
+                    />
+                )}
+
+                {showPlan && (
+                    <PlanView
+                        html={planHtml}
+                        hasMaterials={materials.some(Boolean)}
+                        docRef={docRef}
+                        title={title}
+                        building={stage === 'building'}
+                        tasks={tasks}
+                        canRegenerate={!!(frame && snapshot)}
+                        onBack={() => setStage('form')}
+                        onSave={saveNow}
+                        onRetryFailed={retryFailed}
+                        onRegenerate={regeneratePart}
+                        notify={setToast}
+                        pictures={picSrc}
+                        pictureSlots={pictureSlots}
+                        onChangePicture={changePicture}
+                        slideSlots={slideSlots}
+                        onDownloadSlides={downloadSlides}
+                        onMakeSlides={(k) => regeneratePart('p' + k)}
+                    />
+                )}
+            </main>
+
+            {showSaved && <SavedDrawer plans={plans} onOpen={openSaved} onDelete={removeSaved} onClose={() => setShowSaved(false)} />}
+
+            {toast && (
+                <div role="status" className="no-print fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm text-white shadow-lg">
+                    {toast}
+                </div>
+            )}
+        </div>
+    );
+}

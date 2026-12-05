@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>MugnAi</title>
+  <defs>
+    <linearGradient id="mg-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffc561"/>
+      <stop offset="0.55" stop-color="#fb9a3e"/>
+      <stop offset="1" stop-color="#ef6a26"/>
+    </linearGradient>
+    <linearGradient id="mg-slide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27466f"/>
+      <stop offset="1" stop-color="#1d3557"/>
+    </linearGradient>
+    <radialGradient id="mg-glow" cx="120" cy="70" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#mg-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#mg-glow)"/>
+  <!-- the PowerPoint: a slide behind the page -->
+  <g transform="rotate(9 330 318)">
+    <rect x="196" y="236" width="252" height="164" rx="22" fill="url(#mg-slide)"/>
+    <rect x="222" y="262" width="96" height="16" rx="8" fill="#ffc561"/>
+    <rect x="222" y="296" width="168" height="12" rx="6" fill="#faf6ee" opacity="0.55"/>
+    <rect x="222" y="322" width="128" height="12" rx="6" fill="#faf6ee" opacity="0.55"/>
+  </g>
+  <!-- the lesson plan: a page in front -->
+  <g transform="rotate(-8 196 262)">
+    <path d="M112 130 H254 L300 176 V390 A20 20 0 0 1 280 410 H132 A20 20 0 0 1 112 390 V150 A20 20 0 0 1 132 130 Z" fill="#7a2e0a" opacity="0.18"/>
+    <path d="M104 118 H246 L292 164 V378 A20 20 0 0 1 272 398 H124 A20 20 0 0 1 104 378 V138 A20 20 0 0 1 124 118 Z" fill="#fffdf8"/>
+    <path d="M246 118 V150 A14 14 0 0 0 260 164 H292 Z" fill="#f1e4cb"/>
+    <rect x="134" y="190" width="104" height="16" rx="8" fill="#1d3557"/>
+    <rect x="134" y="226" width="128" height="11" rx="5.5" fill="#1d3557" opacity="0.35"/>
+    <rect x="134" y="252" width="128" height="11" rx="5.5" fill="#1d3557" opacity="0.35"/>
+    <rect x="134" y="278" width="96" height="11" rx="5.5" fill="#1d3557" opacity="0.35"/>
+    <rect x="134" y="318" width="128" height="11" rx="5.5" fill="#1d3557" opacity="0.35"/>
+    <rect x="134" y="344" width="72" height="11" rx="5.5" fill="#1d3557" opacity="0.35"/>
+  </g>
+  <!-- the AI: a spark -->
+  <path d="M386 64 C392 104 404 116 444 122 C404 128 392 140 386 180 C380 140 368 128 328 122 C368 116 380 104 386 64 Z" fill="#ffffff"/>
+  <path d="M440 178 C442 192 446 196 460 198 C446 200 442 204 440 218 C438 204 434 200 420 198 C434 196 438 192 440 178 Z" fill="#ffffff" opacity="0.85"/>
+</svg>

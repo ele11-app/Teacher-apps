@@ -1,0 +1,284 @@
+// JSON schemas for structured AI output. Each call is kept small so it finishes well within the 30-second limit.
+
+type Schema = Record<string, unknown>;
+
+function str(description?: string): Schema {
+    return description ? { type: 'string', description } : { type: 'string' };
+}
+
+function strArr(description?: string): Schema {
+    return description
+        ? { type: 'array', items: { type: 'string' }, description }
+        : { type: 'array', items: { type: 'string' } };
+}
+
+function int(description?: string): Schema {
+    return description ? { type: 'integer', description } : { type: 'integer' };
+}
+
+function obj(properties: Record<string, Schema>, description?: string): Schema {
+    const base: Schema = { type: 'object', properties, required: Object.keys(properties) };
+    if (description) base.description = description;
+    return base;
+}
+
+export const FRAME_CORE_SCHEMA: Schema = obj({
+    lessonTitle: str('Short, learner-friendly lesson title'),
+    intention: str('1-2 sentences: what learners should master by the end of all sessions'),
+    learningCompetency: str('The learning competency, copied exactly as given'),
+    competencyCode: str('Competency code copied exactly, or an empty string if none was given'),
+    contentStandard: str('Content standard'),
+    performanceStandard: str('Performance standard'),
+    scopeIn: strArr('Specific content covered by this competency in these sessions'),
+    scopeOut: strArr('Content from later competencies that must NOT be taught yet'),
+    sessions: {
+        type: 'array',
+        items: obj({
+            session: int('Session number starting at 1'),
+            focus: str('Focus of the session in a short phrase'),
+            objectiveKnowledge: str(
+                'Knowledge (cognitive) objective: what learners will know or understand. One sentence starting with an observable action verb, e.g. identify, describe, explain, compare.',
+            ),
+            objectiveSkills: str(
+                'Skills (psychomotor/process) objective: what learners will be able to do or perform. One sentence starting with an action verb, e.g. classify, measure, construct, solve, demonstrate.',
+            ),
+            objectiveAffective: str(
+                'Affective objective: the attitude or value learners will show, tied to the session content. One sentence starting with an affective verb, e.g. appreciate, value, show concern for, practice.',
+            ),
+            bowActivity: str('The BoW suggested activity (or part of it) this session uses as its main activity, copied briefly; empty if none'),
+        }),
+    },
+});
+
+export const FRAME_EXTRAS_SCHEMA: Schema = obj({
+    learnerContext: obj({
+        strengths: str('Strengths and prior knowledge'),
+        interests: str('Interests and engagement hooks'),
+        barriers: str('Possible barriers to learning'),
+        accommodations: str('Accommodations and support'),
+    }),
+    preLesson: strArr('Teacher preparation steps before the lessons'),
+    primaryMaterials: strArr('Primary learning resources, only from the available materials'),
+    emergencyAlternatives: strArr('Backup resources for class suspension, power outage, or absent learners'),
+    integration: obj({
+        otherAreas: str('Integration with other learning areas'),
+        specialTopics: str('Special topics / career awareness'),
+        values: str('Values integration'),
+        technology: str('Technology (future integration), only if feasible'),
+    }),
+    references: strArr('References; never invent titles or page numbers'),
+});
+
+export const SESSION_FLOW_SCHEMA: Schema = obj({
+    session: int('Session number'),
+    materials: strArr('Materials needed in this session, only from the available list or free local materials'),
+    mainActivity: obj({
+        title: str('Activity title'),
+        grouping: str('Grouping and number of learners per group'),
+        procedure: strArr('Numbered steps of the activity'),
+        expectedOutput: str('What learners produce'),
+    }),
+    flow: {
+        type: 'array',
+        description: 'Lesson phases in order; minutes must add up to the session length',
+        items: obj({
+            phase: str('Phase name'),
+            minutes: int('Minutes for this phase'),
+            teacher: strArr('Concrete teacher instructions, including what to say or write'),
+            students: strArr('Student actions and expected responses, with likely correct answers'),
+            questions: strArr('Guiding questions for this phase (may be empty)'),
+        }),
+    },
+    examples: strArr('2-4 contextualized examples from local Filipino life'),
+});
+
+export const SESSION_SUPPORT_SCHEMA: Schema = obj({
+    differentiation: obj({
+        support: str('For learners who need more support'),
+        onLevel: str('For on-level learners'),
+        advanced: str('For advanced learners'),
+    }),
+    synthesis: obj({
+        closing: str('Closing discussion question'),
+        exitTicket: str('Exit ticket with its expected answer'),
+        realLife: str('Real-life connection'),
+    }),
+    formative: obj({
+        description: str('What the formative check is'),
+        tasks: strArr('2-5 sample tasks or questions, each with the answer'),
+        administration: str('How and when it is given'),
+        useOfResults: str('How results are used, with a decision rule'),
+        scoring: str('Simple rubric or scoring guide'),
+        accommodations: str('Accommodations for diverse learners'),
+    }),
+    waysForward: obj({
+        homework: str('Homework / take-home task needing no internet or special materials'),
+        enrichment: str('Enrichment'),
+        remediation: str('Remediation'),
+        family: str('Family engagement'),
+    }),
+});
+
+export const TEST_PART_SCHEMA: Schema = obj({
+    sections: {
+        type: 'array',
+        items: obj({
+            title: str('Part or unit title without numbering'),
+            directions: str('Directions for this part'),
+            context: str('PISA context type (personal, occupational, societal, scientific), or empty'),
+            stimulus: str('Stimulus text for PISA-style units, or empty'),
+            tableHeaders: strArr('Column headers of a stimulus data table, or empty'),
+            tableRows: { type: 'array', items: obj({ cells: strArr() }) },
+            matchingOptions: strArr('Column B options for matching type, or empty'),
+            items: {
+                type: 'array',
+                items: obj({
+                    number: int('Item number within this part, starting at 1'),
+                    format: str('Item format'),
+                    question: str('Question or stem'),
+                    choices: strArr('Options without letters, for multiple choice; otherwise empty'),
+                    statements: strArr('Statements for complex multiple choice (Yes/No or True/False); otherwise empty'),
+                    answer: str('Correct answer'),
+                    scoring: str('Scoring guide: full/partial/no credit, or rubric, or rationale'),
+                    objective: str('Label of the objective measured, e.g. S1.2'),
+                    level: str('Cognitive level, or PISA process and proficiency level'),
+                }),
+            },
+        }),
+    },
+});
+
+export const BOW_SCHEMA: Schema = obj({
+    entries: {
+        type: 'array',
+        items: obj({
+            period: str('Term/quarter and week as written, or empty if not shown in this part'),
+            topic: str('Topic or content, or empty'),
+            competency: str('Learning competency text, verbatim'),
+            code: str('Competency code verbatim, or empty'),
+            days: { type: 'number', description: 'Number of days/sessions allotted, or 0 if not stated' },
+        }),
+    },
+});
+
+export const STANDARDS_SCHEMA: Schema = obj({
+    contentStandard: str('Content standard copied verbatim, or empty'),
+    performanceStandard: str('Performance standard copied verbatim, or empty'),
+    standardsMatch: { type: 'boolean', description: 'true only when the copied standards belong to this competency (same subject matter, same term)' },
+    activities: str('Suggested learning activities for this competency as written in the BoW, or empty'),
+    resources: str('Learning resources listed for this competency in the BoW, or empty'),
+    assessment: str('Suggested assessment (quizzes, checks) for this competency in the BoW, not the performance task, or empty'),
+    performanceTask: str('Suggested performance task (product, project, or output) for this competency in the BoW, or empty'),
+});
+
+export const PTASK_SCHEMA: Schema = obj({
+    title: str('Short title of the performance task'),
+    task: str('The task as given to learners, 2-4 sentences: what they will make or do and why'),
+    output: str('The product learners submit'),
+    grouping: str('Individual, pairs, or small groups (with roles)'),
+    materials: strArr('Readily available or free materials needed'),
+    steps: strArr('3-6 steps learners follow outside class'),
+    rubric: {
+        type: 'array',
+        items: obj({
+            criterion: str('What is assessed'),
+            excellent: str('Descriptor for 4 - Excellent'),
+            good: str('Descriptor for 3 - Good'),
+            fair: str('Descriptor for 2 - Fair'),
+            poor: str('Descriptor for 1 - Needs improvement'),
+        }),
+    },
+});
+
+export const PACE_SCHEMA: Schema = obj({
+    days: { type: 'array', items: { type: 'integer' }, description: 'Days for each competency, in order' },
+    reasons: strArr('One short reason per competency, in order'),
+});
+
+export const MATERIALS_SCHEMA: Schema = obj({
+    teacherNotes: obj({
+        keyConcepts: strArr('4-8 accurate key points the teacher explains, in teaching order'),
+        workedExamples: strArr('1-3 worked examples or model answers, each complete'),
+        misconceptions: strArr('1-3 common misconceptions and how to correct them'),
+    }),
+    reading: obj({
+        title: str('Title of the learner reading'),
+        text: str('Self-contained learner reading text at the grade reading level; paragraphs separated by blank lines'),
+        keyTerms: { type: 'array', items: obj({ term: str('Term'), meaning: str('Simple meaning') }) },
+        checkQuestions: strArr('2-4 comprehension questions'),
+    }),
+    activitySheet: obj({
+        title: str('Activity sheet title'),
+        grouping: str('Grouping'),
+        materialsNeeded: strArr('Physical materials needed (available or free local materials only)'),
+        instructions: strArr('Numbered learner instructions'),
+        tableHeaders: strArr('Column headers of the data or answer table, or empty'),
+        tableRows: { type: 'array', items: obj({ cells: strArr() }) },
+        tasks: strArr('Questions or tasks learners answer'),
+        answerKey: strArr('Answers to the tasks and expected table entries'),
+    }),
+    visualAid: obj({
+        title: str('Title of the board / manila paper visual'),
+        layout: strArr('What to write or draw, part by part'),
+        wordCards: strArr('Words or phrases for flashcards or strips, or empty'),
+        picture: obj({
+            subject: str('What the one picture shows, or empty'),
+            search: str('2-5 English words to find a free photo or diagram of it, or empty'),
+            caption: str('One sentence telling learners what to notice, or empty'),
+        }),
+    }),
+    factCheck: strArr('Specific facts (names, dates, numbers) the teacher should verify before class'),
+});
+
+/** Slide themes (same ids as src/lib/slides.ts THEMES). */
+export const SLIDE_THEME_IDS = ['earth', 'water', 'nature', 'space', 'health', 'math', 'history', 'language', 'tech', 'arts', 'values', 'classic'];
+export const SLIDE_LAYOUT_IDS = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
+
+/** One part of a session's PowerPoint (all slides of the part's lesson flow phases). */
+export const SLIDES_SCHEMA: Schema = obj({
+    theme: { type: 'string', enum: SLIDE_THEME_IDS, description: 'The color theme whose topic fits this lesson best' },
+    iCan: strArr('Part 1: exactly 3 learner-friendly "I can ..." statements, one per objective (knowledge, skills, values). Part 2: an empty array.'),
+    slides: {
+        type: 'array',
+        description: 'The slides of this part, in lesson flow order',
+        items: obj({
+            phase: int('Number of the LESSON FLOW phase in which this slide is shown'),
+            layout: { type: 'string', enum: SLIDE_LAYOUT_IDS, description: 'How the slide is laid out' },
+            title: str('Slide title, at most 8 words'),
+            bullets: strArr('0-5 short lines shown on the slide, each at most 14 words'),
+            question: str('question / truefalse: the question or statement shown big (never its answer); example: the problem; otherwise an empty string'),
+            answer: str('question / truefalse: the answer, in 1-3 short lines for learners (shown on the NEXT slide); otherwise an empty string'),
+            useVisualAid: { type: 'boolean', description: 'true when this slide shows the picture of the Visual Aid' },
+            pictureSearch: str('2-5 English words to find a free real photo for this slide, or an empty string'),
+            notes: str('Speaker notes, at most 60 words: what the teacher says and does here, and the expected answers'),
+        }),
+    },
+    checkAnswers: strArr('The correct answer of each Quick Check item, in order (empty array when the Quick Check is not in this part)'),
+    exitAnswer: str('A model answer to the exit ticket (empty string when the exit ticket is not in this part)'),
+});
+
+/** The differentiated instruction's two learner sheets for one session (support and extension) and the teacher's answer guide. */
+export const DIFF_SCHEMA: Schema = obj({
+    support: obj({
+        title: str('Short title of the support sheet'),
+        instructions: strArr('3-5 short, simple steps for the learners'),
+        organizerHeaders: strArr('Column headers of the graphic organizer or table (2-4 columns)'),
+        organizerRows: {
+            type: 'array',
+            description: 'Rows of the organizer (at most 6)',
+            items: obj({ cells: strArr('One cell per column: text that models the answer, or an empty string for the learners to fill in') }),
+        },
+        wordBank: strArr('4-10 words or short phrases the learners may use'),
+        sentenceStarters: strArr('2-4 sentence starters'),
+        tasks: strArr('2-4 short tasks: the main tasks in smaller, guided steps'),
+    }),
+    extension: obj({
+        title: str('Short title of the extension task'),
+        task: str('The challenge, in 2-3 sentences'),
+        steps: strArr('2-4 steps'),
+        questions: strArr('1-3 guide questions that need deeper thinking'),
+        output: str('What the learners hand in or present'),
+        criteria: strArr('2-4 success criteria'),
+    }),
+    answerGuide: strArr('For the teacher only: the answers for the empty cells and the tasks of the support sheet, then what a good extension answer includes (3-8 lines)'),
+});

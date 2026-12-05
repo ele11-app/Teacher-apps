@@ -20,18 +20,33 @@ jobs:
       apps: ${{ steps.list.outputs.apps }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - id: list
         env:
           ONE_APP: ${{ github.event.inputs.app }}
+          BEFORE: ${{ github.event.before }}
         run: |
+          all=$(ls apps | jq -R . | jq -cs .)
           if [ -n "$ONE_APP" ]; then
-            echo "apps=$(printf '%s' "$ONE_APP" | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+            apps=$(printf '%s' "$ONE_APP" | jq -R . | jq -cs .)
+          elif [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            apps="$all"
           else
-            echo "apps=$(ls apps | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+            echo "Changed files:"; echo "$changed"
+            if echo "$changed" | grep -qE '^(android|scripts|shared|\.github)/'; then
+              apps="$all"
+            else
+              apps=$(echo "$changed" | grep -E '^apps/' | cut -d/ -f2 | sort -u | while read a; do [ -d "apps/$a" ] && echo "$a"; done | jq -R . | jq -cs .)
+            fi
           fi
+          echo "Apps to build: $apps"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
 
   build:
     needs: list
+    if: needs.list.outputs.apps != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -93,6 +108,7 @@ jobs:
 
   test:
     needs: [list, build]
+    if: needs.list.outputs.apps != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -134,6 +150,7 @@ jobs:
 
   release:
     needs: [list, build]
+    if: needs.list.outputs.apps != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

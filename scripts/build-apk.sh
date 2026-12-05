@@ -13,6 +13,10 @@ ASSETS="$ROOT/android/web-assets/$APP"
 rm -rf "$ASSETS"
 mkdir -p "$ASSETS/www"
 cp -R "$ROOT/apps/$APP/web/dist/." "$ASSETS/www/"
+# Apps that load the shared Android helper always get its latest version.
+if grep -q 'android-bridge.js' "$ROOT/apps/$APP/web/index.html"; then
+  cp "$ROOT/shared/android-bridge.js" "$ASSETS/www/android-bridge.js"
+fi
 
 WEB_DEBUG=false
 SUFFIX=""

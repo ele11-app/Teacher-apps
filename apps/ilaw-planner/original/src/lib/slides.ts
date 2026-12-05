@@ -1,0 +1,904 @@
+// PowerPoint per session: what the AI writes (SlideDeck), and how the full deck is put together from the plan.
+// The deck follows the lesson flow phase by phase; the check, exit ticket, test, performance task and answer key
+// slides are taken straight from the plan (no AI), so they always match it. The "(Slide n)" labels in the
+// lesson flow come from composeDeck, so they always point to the right slide.
+import type { PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+
+export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
+export const SLIDE_LAYOUTS: SlideLayout[] = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
+
+/** One slide the AI wrote for a phase of the lesson flow. */
+export interface AiSlide {
+    /** Lesson flow phase (0-based). */
+    phase: number;
+    layout: SlideLayout;
+    title: string;
+    bullets: string[];
+    question: string;
+    /** Speaker notes: what the teacher says and does, expected answers, minutes. */
+    notes: string;
+    /** Show the session's Visual Aid picture on this slide. */
+    useVisualAid: boolean;
+    /** Words to find a free photo for this slide ('' = none). */
+    pictureSearch: string;
+    /** The photo found for this slide (kept in the device's picture store). */
+    picture?: PictureRef | null;
+    /** question / truefalse: the answer, shown on its own slide right after the question. */
+    answer?: string;
+}
+
+/** The AI-written part of one session's PowerPoint. */
+export interface SlideDeck {
+    theme: string;
+    /** "I can..." objectives for learners. */
+    iCan: string[];
+    slides: AiSlide[];
+    /** Answers to the Quick Check items, in order (shown on the slide after the check). */
+    checkAnswers?: string[];
+    /** A model answer to the exit ticket (shown on the slide after it). */
+    exitAnswer?: string;
+    madeAt: number;
+}
+
+// ---------- Themes ----------
+
+export interface SlideTheme {
+    id: string;
+    name: string;
+    /** Light background of the content slides. */
+    bg: string;
+    /** Strong color: title slide, title bars, numbers (white text on it). */
+    accent: string;
+    /** Dark color for titles on the light background. */
+    dark: string;
+    /** Soft panel color on the light background. */
+    soft: string;
+    /** Highlight for key words. */
+    highlight: string;
+    /** Main text color. */
+    text: string;
+}
+
+/** Fixed themes, checked for contrast (white on accent, dark/text on bg and soft at least 4.5:1). */
+export const THEMES: SlideTheme[] = [
+    { id: 'earth', name: 'Earth and fire (volcanoes, earthquakes, heat, energy)', bg: 'FFF7ED', accent: 'C2410C', dark: '7C2D12', soft: 'FFEDD5', highlight: 'B45309', text: '292524' },
+    { id: 'water', name: 'Water and sky (water, weather, climate, oceans, air)', bg: 'EFF6FF', accent: '1D4ED8', dark: '1E3A8A', soft: 'DBEAFE', highlight: '1D4ED8', text: '1F2937' },
+    { id: 'nature', name: 'Nature (plants, animals, ecosystems, environment, farming)', bg: 'F0FDF4', accent: '15803D', dark: '14532D', soft: 'DCFCE7', highlight: '15803D', text: '1F2937' },
+    { id: 'space', name: 'Space (astronomy, the solar system, light)', bg: 'EEF2FF', accent: '4338CA', dark: '312E81', soft: 'E0E7FF', highlight: '4338CA', text: '1F2937' },
+    { id: 'health', name: 'Health and the body (human body, nutrition, health, PE)', bg: 'FFF1F2', accent: 'BE123C', dark: '881337', soft: 'FFE4E6', highlight: 'BE123C', text: '1F2937' },
+    { id: 'math', name: 'Mathematics (numbers, geometry, measurement, data)', bg: 'F0FDFA', accent: '0F766E', dark: '134E4A', soft: 'CCFBF1', highlight: '0F766E', text: '1F2937' },
+    { id: 'history', name: 'History and society (Araling Panlipunan, history, culture, economics)', bg: 'FDF8F0', accent: '92400E', dark: '78350F', soft: 'FBEBD3', highlight: '92400E', text: '292524' },
+    { id: 'language', name: 'Language and literature (English, Filipino, reading, writing)', bg: 'F5F3FF', accent: '6D28D9', dark: '4C1D95', soft: 'EDE9FE', highlight: '6D28D9', text: '1F2937' },
+    { id: 'tech', name: 'Technology and matter (TLE, ICT, chemistry, electricity, machines)', bg: 'ECFEFF', accent: '0E7490', dark: '164E63', soft: 'CFFAFE', highlight: '0E7490', text: '1F2937' },
+    { id: 'arts', name: 'Arts and music (MAPEH arts, music, dance)', bg: 'FDF4FF', accent: 'A21CAF', dark: '701A75', soft: 'FAE8FF', highlight: 'A21CAF', text: '1F2937' },
+    { id: 'values', name: 'Values (GMRC, Values Education, EsP, citizenship)', bg: 'FEFCE8', accent: 'A16207', dark: '713F12', soft: 'FEF3C7', highlight: 'A16207', text: '292524' },
+    { id: 'classic', name: 'Classic (any other topic)', bg: 'F8FAFC', accent: '1D3557', dark: '1D3557', soft: 'E2E8F0', highlight: 'B45309', text: '1F2937' },
+];
+
+export function themeById(id: string): SlideTheme {
+    return THEMES.find((t) => t.id === id) || THEMES[THEMES.length - 1];
+}
+
+/** A theme from the learning area and topic, when the AI did not pick one. */
+export function guessTheme(area: string, topic: string): string {
+    const t = (area + ' ' + topic).toLowerCase();
+    const rules: [RegExp, string][] = [
+        [/volcan|earthquake|bulkan|lindol|heat|init|energy|enerhiya|fire|apoy|rock|bato/, 'earth'],
+        [/water|tubig|weather|panahon|climate|klima|ocean|karagatan|typhoon|bagyo|cloud|ulap|rain|ulan|air\b|hangin/, 'water'],
+        [/plant|halaman|animal|hayop|ecosystem|ecolog|environment|kapaligiran|farm|agri|cell|selula/, 'nature'],
+        [/space|planet|solar|star|bituin|moon|buwan|astronom|light|liwanag/, 'space'],
+        [/health|kalusugan|body|katawan|nutrition|nutrisyon|physical education|\bpe\b|sakit|disease/, 'health'],
+        [/math|matematika|number|bilang|fraction|geometry|algebra|measure|sukat|statistic|probab/, 'math'],
+        [/araling panlipunan|\bap\b|history|kasaysayan|culture|kultura|econom|ekonomiya|society|lipunan|government|pamahalaan/, 'history'],
+        [/english|filipino|reading|pagbasa|writing|pagsulat|literature|panitikan|grammar|gramatika|language|wika/, 'language'],
+        [/tle|ict|technology|teknolohiya|computer|chemistr|matter|materya|electric|kuryente|machine|makina/, 'tech'],
+        [/mapeh|music|musika|arts|sining|dance|sayaw/, 'arts'],
+        [/gmrc|values|esp|edukasyon sa pagpapakatao|good manners|citizenship|pagpapahalaga/, 'values'],
+    ];
+    for (const [rx, id] of rules) if (rx.test(t)) return id;
+    return 'classic';
+}
+
+// ---------- Where the plan's own slides go in the flow ----------
+
+const RX_TEST = /end-of-lesson|pangwakas|summative|\btest\b|pagsusulit/i;
+const RX_CHECK = /assess|check|formative|evaluat|pagtataya|pagsusuri|tayahin/i;
+const RX_PRACTICE = /independent|application|apply|practice|pagsasanay|paglalapat/i;
+const RX_EXIT = /exit|synthes|clos|wrap|reflect|paglalahat|pagbubuod|lagom|pagninilay|repleksiyon/i;
+
+export interface InsertPhases {
+    /** Phase (0-based) where the formative check questions go. */
+    check: number;
+    /** Phase where the exit ticket goes. */
+    exit: number;
+    /** Phase where the end-of-lesson test goes (-1 = no test in this session). */
+    test: number;
+    /** Phase where the performance task is introduced (-1 = not in this session). */
+    pt: number;
+}
+
+/** Where the check, exit ticket, test and performance task slides go, from the phase names (same result every time). */
+export function insertPhases(sp: SessionPlan, withTest: boolean, withPt: boolean): InsertPhases {
+    const names = sp.flow.map((p) => p.phase || '');
+    const n = names.length;
+    const lastIdx = (rx: RegExp, skip = -1) => {
+        for (let i = n - 1; i >= 0; i--) if (i !== skip && rx.test(names[i])) return i;
+        return -1;
+    };
+    let test = -1;
+    if (withTest && n) {
+        test = lastIdx(RX_TEST);
+        if (test < 0) test = n - 1;
+    }
+    const lastNonTest = test === n - 1 && n > 1 ? n - 2 : n - 1;
+    // The formative check: the phase its "administration" names, else an assessment phase, else practice, else synthesis.
+    const admin = (sp.formative.administration + ' ' + sp.formative.description).toLowerCase();
+    let check = -1;
+    for (let i = 0; i < n; i++) {
+        const nm = names[i].toLowerCase().replace(/\(.*?\)/g, '').trim();
+        if (i !== test && nm.length > 3 && admin.includes(nm)) check = i;
+    }
+    if (check < 0) check = lastIdx(RX_CHECK, test);
+    if (check < 0) check = lastIdx(RX_PRACTICE, test);
+    if (check < 0) check = lastIdx(RX_EXIT, test);
+    if (check < 0) check = Math.max(0, lastNonTest);
+    let exit = lastIdx(RX_EXIT, test);
+    if (exit < 0 || exit < check) exit = Math.max(check, lastNonTest);
+    return { check, exit, test, pt: withPt ? Math.max(0, lastNonTest) : -1 };
+}
+
+// ---------- Splitting the AI work (each request must finish within 30 seconds) ----------
+
+/** Most AI-written slides per session (title and objectives make 25). */
+export const MAX_AI_SLIDES = 23;
+
+export interface DeckPart {
+    index: number;
+    of: number;
+    /** Phases covered (0-based, inclusive). */
+    from: number;
+    to: number;
+    maxSlides: number;
+}
+
+/** One request for short sessions; two (first and second half of the flow) for longer ones. */
+export function deckParts(sp: SessionPlan, minutes: number): DeckPart[] {
+    const n = Math.max(1, sp.flow.length);
+    if (n < 4 || minutes < 40) return [{ index: 1, of: 1, from: 0, to: n - 1, maxSlides: Math.min(14, MAX_AI_SLIDES) }];
+    const half = Math.ceil(n / 2);
+    return [
+        { index: 1, of: 2, from: 0, to: half - 1, maxSlides: 12 },
+        { index: 2, of: 2, from: half, to: n - 1, maxSlides: 11 },
+    ];
+}
+
+/** What one slides request needs from the plan (sent to the server). */
+export function slideSource(
+    d: { form: PlanData['form']; frame: PlanData['frame'] },
+    k: number,
+    sp: SessionPlan,
+    mats: SessionMaterials | null,
+    ins: InsertPhases,
+    part: DeckPart,
+    hasPicture: boolean,
+    searchPhotos: boolean,
+) {
+    const fs = d.frame.sessions[k - 1];
+    return {
+        session: k,
+        sessions: d.frame.sessions.length,
+        lessonTitle: d.frame.lessonTitle,
+        focus: fs ? fs.focus : '',
+        objectives: fs ? fs.objectives.filter((o) => o && o.trim()) : [],
+        minutes: d.form.minutes,
+        flow: sp.flow.map((p, i) => ({ n: i + 1, phase: p.phase, minutes: p.minutes, teacher: p.teacher, students: p.students, questions: p.questions })),
+        mainActivity: sp.mainActivity,
+        examples: sp.examples.slice(0, 6),
+        closing: sp.synthesis.closing,
+        realLife: sp.synthesis.realLife,
+        homework: sp.waysForward.homework,
+        materials: mats
+            ? {
+                  keyConcepts: mats.teacherNotes.keyConcepts.slice(0, 8),
+                  workedExamples: mats.teacherNotes.workedExamples.slice(0, 4),
+                  misconceptions: mats.teacherNotes.misconceptions.slice(0, 4),
+                  keyTerms: mats.reading.keyTerms.slice(0, 8),
+                  activityTitle: mats.activitySheet.title,
+                  grouping: mats.activitySheet.grouping,
+                  materialsNeeded: mats.activitySheet.materialsNeeded.slice(0, 8),
+                  instructions: mats.activitySheet.instructions.slice(0, 10),
+                  tasks: mats.activitySheet.tasks.slice(0, 8),
+                  visualTitle: mats.visualAid.title,
+                  wordCards: mats.visualAid.wordCards.slice(0, 10),
+                  pictureCaption: hasPicture && mats.visualAid.picture ? mats.visualAid.picture.caption || mats.visualAid.picture.subject : '',
+              }
+            : null,
+        checkTasks: sp.formative.tasks.slice(0, 8),
+        exitTicket: sp.synthesis.exitTicket,
+        inserts: { check: ins.check + 1, exit: ins.exit + 1, test: ins.test + 1, pt: ins.pt + 1 },
+        part: { index: part.index, of: part.of, from: part.from + 1, to: part.to + 1, maxSlides: part.maxSlides },
+        pictures: searchPhotos,
+    };
+}
+
+// ---------- Checking what the AI wrote (no AI) ----------
+
+const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const strs = (v: unknown, items: number, max: number): string[] =>
+    Array.isArray(v) ? v.map((x) => str(x, max)).filter(Boolean).slice(0, items) : [];
+const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+/** "None", "N/A", "Wala" and the like mean nothing. */
+const none = (t: string): string => (/^(none|n\/a|na|wala|-+|null)\.?$/i.test(t) ? '' : t);
+
+/**
+ * Puts the parts together and checks them against the lesson flow: slides are in flow order and inside their part's
+ * phases, at most MAX_AI_SLIDES, no answer-key text on a slide. (composeDeck gives every phase at least one slide.)
+ */
+export function normalizeDeck(
+    rawParts: unknown[],
+    parts: DeckPart[],
+    sp: SessionPlan,
+    mats: SessionMaterials | null,
+    fallbackTheme: string,
+    objectives: string[],
+    language = 'English',
+): SlideDeck {
+    const first = obj(rawParts[0]);
+    const theme = THEMES.some((t) => t.id === first.theme) ? String(first.theme) : fallbackTheme;
+    let iCan = strs(first.iCan, 3, 200);
+    if (!iCan.length) iCan = objectives.filter(Boolean).slice(0, 3);
+    const n = sp.flow.length;
+    let slides: AiSlide[] = [];
+    rawParts.forEach((raw, pi) => {
+        const part = parts[pi];
+        const list = Array.isArray(obj(raw).slides) ? (obj(raw).slides as unknown[]) : [];
+        list.forEach((x) => {
+            const o = obj(x);
+            let phase = Math.round(Number(o.phase)) - 1;
+            if (!Number.isFinite(phase)) phase = part ? part.from : 0;
+            if (part) phase = Math.min(part.to, Math.max(part.from, phase));
+            phase = Math.min(Math.max(0, n - 1), Math.max(0, phase));
+            const layout = SLIDE_LAYOUTS.includes(o.layout as SlideLayout) ? (o.layout as SlideLayout) : 'bullets';
+            const s: AiSlide = {
+                phase,
+                layout,
+                title: str(o.title, 100),
+                bullets: strs(o.bullets, 6, 200).map(none).filter(Boolean),
+                question: none(str(o.question, 260)),
+                notes: none(str(o.notes, 900)),
+                useVisualAid: o.useVisualAid === true,
+                pictureSearch: none(str(o.pictureSearch, 60)),
+                answer: none(str(o.answer, 400)),
+            };
+            if (s.title || s.bullets.length || s.question) slides.push(separateAnswer(s, language));
+        });
+    });
+    // Flow order (the AI's order is kept within a phase).
+    slides = slides.map((s, i) => ({ s, i })).sort((a, b) => a.s.phase - b.s.phase || a.i - b.i).map((x) => x.s);
+    // At most MAX_AI_SLIDES: take from the phase with the most slides (each keeps at least one).
+    while (slides.length > MAX_AI_SLIDES) {
+        const count = new Map<number, number>();
+        slides.forEach((s) => count.set(s.phase, (count.get(s.phase) || 0) + 1));
+        let best = -1;
+        let most = 1;
+        count.forEach((c, p) => {
+            if (c > most) {
+                most = c;
+                best = p;
+            }
+        });
+        if (best < 0) break;
+        let idx = -1;
+        slides.forEach((s, i) => {
+            if (s.phase === best) idx = i;
+        });
+        slides.splice(idx, 1);
+    }
+    // No answers on the slides: lines that repeat the activity sheet's answer key are moved to the notes.
+    const answers = (mats ? mats.activitySheet.answerKey : []).map((a) => a.toLowerCase().replace(/^\s*\d+[.)]\s*/, '').trim()).filter((a) => a.length > 12);
+    const leaks = (t: string) => answers.some((a) => t.toLowerCase().includes(a));
+    slides = slides.map((s) => {
+        const moved = s.bullets.filter(leaks);
+        if (!moved.length) return s;
+        return { ...s, bullets: s.bullets.filter((b) => !leaks(b)), notes: (s.notes + ' Answers: ' + moved.join(' / ')).trim() };
+    });
+    // The Visual Aid picture on at most 2 slides; photo searches on at most 5.
+    let vis = 0;
+    let search = 0;
+    slides = slides.map((s) => {
+        const useVisualAid = s.useVisualAid && vis < 2;
+        if (useVisualAid) vis += 1;
+        let pictureSearch = useVisualAid ? '' : s.pictureSearch;
+        if (pictureSearch && (search >= 5 || s.layout === 'question' || s.layout === 'truefalse')) pictureSearch = '';
+        if (pictureSearch) search += 1;
+        return { ...s, useVisualAid, pictureSearch };
+    });
+    const pick = (key: string, items: number) => {
+        for (const raw of rawParts) {
+            const list = strs(obj(raw)[key], items, 300).map(none);
+            if (list.some(Boolean)) return list;
+        }
+        return [];
+    };
+    const checkAnswers = pick('checkAnswers', 10);
+    let exitAnswer = '';
+    rawParts.forEach((raw) => {
+        if (!exitAnswer) exitAnswer = none(str(obj(raw).exitAnswer, 500));
+    });
+    return { theme, iCan, slides, checkAnswers, exitAnswer, madeAt: Date.now() };
+}
+
+/** "Expected: ..." or "Answer: ..." in the notes (decks made before answers had their own field). */
+function answerFromNotes(notes: string): string {
+    const m = notes.match(/(?:expected(?: answers?)?|answers?|sagot|tamang sagot)\s*[:\-–]\s*([^\n]+)/i);
+    return m ? m[1].trim() : '';
+}
+
+const ANSWER_LINE = /^(answers?|sagot|tamang sagot|expected( answers?)?|possible answers?|halimbawang sagot|key)\s*[:\-–]\s*/i;
+
+/**
+ * Where an answer starts inside a question or task: "Answer:", "(Answer: ...)", "Expected answer:", "Sagot:", "Key:" ...
+ * after the start of a sentence or a bracket, so "Write your answer: ..." is not taken for one.
+ */
+const ANSWER_MARK =
+    /(^|[.?!;\n—–]\s*|\s*[([]\s*)((?:the\s+)?(?:correct|expected|possible|sample|model|suggested)\s+(?:answers?|responses?)|answers?(?:\s+key)?|ans\.?|(?:tamang|posibleng|inaasahang|halimbawang)\s+sagot|sagot|expected|key)\s*(?::|=|\s[-–]\s)\s*/i;
+
+/**
+ * A question or task with its answer written in it (the lesson plan keeps them together for the teacher), split into
+ * what learners see and the answer. Learner slides never show the answer next to its question.
+ */
+export function splitAnswer(text: string): { question: string; answer: string } {
+    const t = (text || '').trim();
+    const m = ANSWER_MARK.exec(t);
+    if (!m) return { question: t, answer: '' };
+    const lead = m[1];
+    let question = t.slice(0, m.index + (/^[.?!]/.test(lead.trim()) ? 1 : 0)).trim();
+    let answer = t.slice(m.index + m[0].length).trim();
+    if (/[([]/.test(lead)) {
+        // "(Answer: X) then ..." : the answer ends at the closing bracket; the rest stays with the question.
+        const close = answer.search(/[)\]]/);
+        if (close >= 0) {
+            const rest = answer.slice(close + 1).trim();
+            answer = answer.slice(0, close).trim();
+            if (rest) question = (question + ' ' + rest).trim();
+        }
+    }
+    question = question.replace(/[\s:;,—–-]+$/, '');
+    if (question.length < 5 || !answer) return { question: t, answer: '' };
+    return { question, answer };
+}
+
+/** An answer as the lines of its slide: "1. ... 2. ... 3. ..." written on one line become one line each. */
+function answerLines(text: string): string[] {
+    const lines = (text || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    if (lines.length === 1 && (lines[0].match(/(?:^|\s)\d{1,2}[.)]\s/g) || []).length >= 2) {
+        return lines[0].split(/\s(?=\d{1,2}[.)]\s)/).map((x) => x.trim().replace(/[,;]$/, '')).filter(Boolean);
+    }
+    return lines;
+}
+
+/**
+ * Questions and answers never share a slide: answer lines on a question slide move to its answer (shown on the next
+ * slide), and a "bullets" slide whose title asks a question becomes a question slide with its lines as the answer.
+ */
+function separateAnswer(s: AiSlide, language: string): AiSlide {
+    let { layout, title, bullets, question } = s;
+    let answer = s.answer || '';
+    // An answer written inside the question ("... ? Answer: ...") moves to the answer slide.
+    const inQ = splitAnswer(question);
+    if (inQ.answer) {
+        question = inQ.question;
+        if (layout === 'example') {
+            if (!bullets.length) bullets = [inQ.answer];
+        } else if (!answer) answer = inQ.answer;
+    }
+    if (layout === 'bullets' && !question && /\?\s*$/.test(title) && bullets.length) {
+        question = title;
+        title = language === 'Filipino' ? 'Pag-isipan' : 'Think About It';
+        answer = answer || bullets.join('\n');
+        bullets = [];
+        layout = 'question';
+    }
+    if (layout === 'question' || layout === 'truefalse') {
+        const moved = bullets.filter((b) => ANSWER_LINE.test(b));
+        const a = answer.toLowerCase();
+        bullets = bullets.filter((b) => !ANSWER_LINE.test(b) && !(a.length > 8 && b.length > 8 && (a.includes(b.toLowerCase()) || b.toLowerCase().includes(a))));
+        if (moved.length && !answer) answer = moved.map((b) => b.replace(ANSWER_LINE, '')).join('\n');
+        bullets = bullets.map((b) => splitAnswer(b).question).slice(0, 2);
+    }
+    return { ...s, layout, title, bullets, question, answer };
+}
+
+// ---------- The full deck ----------
+
+export type SlideKind = 'title' | 'objectives' | 'lesson' | 'answer' | 'check' | 'exit' | 'testIntro' | 'test' | 'ptask' | 'keyDivider' | 'key';
+
+export interface ComposedSlide {
+    kind: SlideKind;
+    /** Lesson flow phase (0-based); -1 for the answer key. */
+    phase: number;
+    layout: SlideLayout | 'title' | 'table' | 'divider' | 'matching' | 'answer' | 'problem';
+    /** Small label above the title (e.g., the phase name). */
+    tag: string;
+    title: string;
+    bullets: string[];
+    question: string;
+    notes: string;
+    picture?: PictureRef | null;
+    /** For tables (rubric, answer key, matching). */
+    table?: { headers: string[]; rows: string[][]; widths?: number[] };
+    /** Numbered list (steps, test items). */
+    numbered?: boolean;
+    /** Items of a test slide (question + choices). */
+    items?: { number: number; question: string; choices: string[]; statements: string[]; blank: boolean }[];
+    /** Answer slides: the question being answered (shown small above the answer). */
+    prompt?: string;
+    /** Answer slides for a list of questions (e.g., the Quick Check). */
+    pairs?: { q: string; a: string }[];
+}
+
+interface SlideLabels {
+    iCan: string;
+    check: string;
+    checkNote: string;
+    exit: string;
+    test: string;
+    directions: string;
+    time: string;
+    minutes: string;
+    pt: string;
+    ptSteps: string;
+    ptMaterials: string;
+    ptOutput: string;
+    ptGrouping: string;
+    ptDue: string;
+    ptRubric: string;
+    criterion: string;
+    levels: string[];
+    keyTitle: string;
+    keyNote: string;
+    keyActivity: string;
+    keyCheck: string;
+    keyTest: string;
+    answer: string;
+    session: string;
+    columnA: string;
+    columnB: string;
+    statement: string;
+    trueFalse: string;
+    afterSession: string;
+    continued: string;
+    answerTitle: string;
+    answersTitle: string;
+    solution: string;
+    example: string;
+    checkAnswers: string;
+    exitAnswer: string;
+}
+
+const LABELS: Record<'English' | 'Filipino', SlideLabels> = {
+    English: {
+        iCan: 'Today, I can…',
+        check: 'Quick Check',
+        checkNote: 'Answer on your own paper.',
+        exit: 'Exit Ticket',
+        test: 'End-of-Lesson Test',
+        directions: 'Directions',
+        time: 'Time',
+        minutes: 'minutes',
+        pt: 'Performance Task',
+        ptSteps: 'Steps',
+        ptMaterials: 'Materials',
+        ptOutput: 'Output',
+        ptGrouping: 'Grouping',
+        ptDue: 'Due',
+        ptRubric: 'Rubric',
+        criterion: 'Criterion',
+        levels: ['4 – Excellent', '3 – Good', '2 – Fair', '1 – Needs improvement'],
+        keyTitle: 'Answer Key',
+        keyNote: 'Show only after the learners finish.',
+        keyActivity: 'Activity Sheet',
+        keyCheck: 'Quick Check – scoring guide',
+        keyTest: 'End-of-Lesson Test',
+        answer: 'Answer',
+        session: 'Session',
+        columnA: 'Column A',
+        columnB: 'Column B',
+        statement: 'Statement',
+        trueFalse: 'TRUE or FALSE?',
+        afterSession: 'After Session',
+        continued: '(continued)',
+        answerTitle: 'Answer',
+        answersTitle: 'Possible Answers',
+        solution: 'Solution',
+        example: 'Example',
+        checkAnswers: 'Quick Check: Answers',
+        exitAnswer: 'Exit Ticket: Possible Answer',
+    },
+    Filipino: {
+        iCan: 'Sa araw na ito, kaya kong…',
+        check: 'Mabilisang Pagsusuri',
+        checkNote: 'Sagutin sa sariling papel.',
+        exit: 'Exit Ticket',
+        test: 'Pangwakas na Pagtataya',
+        directions: 'Panuto',
+        time: 'Oras',
+        minutes: 'minuto',
+        pt: 'Gawaing Pagganap',
+        ptSteps: 'Mga Hakbang',
+        ptMaterials: 'Mga Kagamitan',
+        ptOutput: 'Awtput',
+        ptGrouping: 'Pangkatan',
+        ptDue: 'Ipapasa',
+        ptRubric: 'Rubrik',
+        criterion: 'Pamantayan',
+        levels: ['4 – Napakahusay', '3 – Mahusay', '2 – Katamtaman', '1 – Kailangan pang paunlarin'],
+        keyTitle: 'Susi sa Pagwawasto',
+        keyNote: 'Ipakita lamang pagkatapos sumagot ng mga mag-aaral.',
+        keyActivity: 'Activity Sheet',
+        keyCheck: 'Mabilisang Pagsusuri – gabay sa pagmamarka',
+        keyTest: 'Pangwakas na Pagtataya',
+        answer: 'Sagot',
+        session: 'Sesyon',
+        columnA: 'Hanay A',
+        columnB: 'Hanay B',
+        statement: 'Pahayag',
+        trueFalse: 'TAMA o MALI?',
+        afterSession: 'Pagkatapos ng Sesyon',
+        continued: '(karugtong)',
+        answerTitle: 'Sagot',
+        answersTitle: 'Mga Posibleng Sagot',
+        solution: 'Solusyon',
+        example: 'Halimbawa',
+        checkAnswers: 'Mabilisang Pagsusuri: Mga Sagot',
+        exitAnswer: 'Exit Ticket: Posibleng Sagot',
+    },
+};
+
+export function slideLabels(language: string): SlideLabels {
+    return language === 'Filipino' ? LABELS.Filipino : LABELS.English;
+}
+
+/** Groups items so each slide stays readable: weights add up to at most 1 per slide. */
+function packItems<T>(items: T[], weight: (x: T) => number): T[][] {
+    const out: T[][] = [];
+    let cur: T[] = [];
+    let w = 0;
+    items.forEach((it) => {
+        const x = weight(it);
+        if (cur.length && w + x > 1.001) {
+            out.push(cur);
+            cur = [];
+            w = 0;
+        }
+        cur.push(it);
+        w += x;
+    });
+    if (cur.length) out.push(cur);
+    return out;
+}
+
+const isTF = (it: TestItem) => /true|false|tama|mali/i.test(it.format) && !it.choices.length && !it.statements.length;
+const isOpenItem = (it: TestItem) => /open|constructed|short answer|essay|performance|explain/i.test(it.format) && !it.choices.length && !it.statements.length;
+
+function itemWeight(it: TestItem): number {
+    if (it.statements.length) return 1;
+    if (isTF(it)) return 0.25;
+    if (it.choices.length) {
+        const len = it.question.length + it.choices.join(' ').length;
+        return len > 260 ? 1 : 0.5;
+    }
+    if (isOpenItem(it)) return 0.5;
+    return 1 / 3;
+}
+
+function testSlides(sections: TestSection[], L: SlideLabels, phase: number, title: string, directions: string, minutes: number): ComposedSlide[] {
+    const out: ComposedSlide[] = [];
+    out.push({
+        kind: 'testIntro',
+        phase,
+        layout: 'statement',
+        tag: L.test,
+        title: title || L.test,
+        bullets: [directions, minutes ? L.time + ': ' + minutes + ' ' + L.minutes : ''].filter(Boolean),
+        question: '',
+        notes: '',
+    });
+    sections.forEach((sec) => {
+        const head = sec.title + (sec.context ? ' – ' + sec.context : '');
+        if (sec.stimulus || sec.tableRows.length) {
+            out.push({
+                kind: 'test',
+                phase,
+                layout: sec.tableRows.length ? 'table' : 'statement',
+                tag: L.test,
+                title: head,
+                bullets: [sec.directions, sec.stimulus].filter(Boolean),
+                question: '',
+                notes: '',
+                table: sec.tableRows.length ? { headers: sec.tableHeaders, rows: sec.tableRows.map((r) => r.cells) } : undefined,
+            });
+        }
+        if (sec.matchingOptions.length) {
+            const max = Math.max(sec.items.length, sec.matchingOptions.length);
+            const rows: string[][] = [];
+            for (let i = 0; i < max; i++) {
+                const it = sec.items[i];
+                const opt = sec.matchingOptions[i];
+                rows.push([it ? '____ ' + it.number + '. ' + it.question : '', opt ? 'ABCDEFGHIJKLMNOP'[i] + '. ' + opt : '']);
+            }
+            for (let i = 0; i < rows.length; i += 6) {
+                out.push({
+                    kind: 'test',
+                    phase,
+                    layout: 'matching',
+                    tag: L.test,
+                    title: head + (i ? ' ' + L.continued : ''),
+                    bullets: i ? [] : [sec.directions].filter(Boolean),
+                    question: '',
+                    notes: '',
+                    table: { headers: [L.columnA, L.columnB], rows: rows.slice(i, i + 6), widths: [0.55, 0.45] },
+                });
+            }
+            return;
+        }
+        packItems(sec.items, itemWeight).forEach((group, gi) => {
+            out.push({
+                kind: 'test',
+                phase,
+                layout: 'question',
+                tag: L.test,
+                title: head + (gi ? ' ' + L.continued : ''),
+                bullets: gi ? [] : [sec.directions].filter(Boolean),
+                question: '',
+                notes: '',
+                items: group.map((it) => ({ number: it.number, question: splitAnswer(it.question).question, choices: it.choices, statements: it.statements, blank: !it.choices.length && !it.statements.length && !isTF(it) })),
+            });
+        });
+    });
+    return out;
+}
+
+function ptaskSlides(pt: PerformanceTask, L: SlideLabels, phase: number): ComposedSlide[] {
+    const due = pt.dueSession ? L.afterSession + ' ' + pt.dueSession : '';
+    const out: ComposedSlide[] = [
+        {
+            kind: 'ptask',
+            phase,
+            layout: 'bullets',
+            tag: L.pt,
+            title: pt.title || L.pt,
+            bullets: [pt.task, pt.output ? L.ptOutput + ': ' + pt.output : '', pt.grouping ? L.ptGrouping + ': ' + pt.grouping : '', due ? L.ptDue + ': ' + due : ''].filter(Boolean),
+            question: '',
+            notes: pt.fromBow ? 'BoW: ' + pt.fromBow : '',
+        },
+    ];
+    if (pt.steps.length) {
+        out.push({
+            kind: 'ptask',
+            phase,
+            layout: 'steps',
+            tag: L.pt,
+            title: L.ptSteps,
+            bullets: pt.steps.slice(0, 8),
+            question: '',
+            notes: pt.materials.length ? L.ptMaterials + ': ' + pt.materials.join(', ') : '',
+            numbered: true,
+        });
+    }
+    if (pt.rubric.length) {
+        out.push({
+            kind: 'ptask',
+            phase,
+            layout: 'table',
+            tag: L.pt,
+            title: L.ptRubric,
+            bullets: [],
+            question: '',
+            notes: '',
+            table: { headers: [L.criterion, ...L.levels], rows: pt.rubric.slice(0, 5).map((r) => [r.criterion, r.excellent, r.good, r.fair, r.poor]), widths: [0.2, 0.2, 0.2, 0.2, 0.2] },
+        });
+    }
+    return out;
+}
+
+/** Splits text such as "1. a; 2. b" into lines for a slide. */
+function lines(text: string): string[] {
+    return text
+        .replace(/\.\s+(?=\d+[.)]\s)/g, '.\n')
+        .split(/\n|;\s+(?=\d)/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+}
+
+/**
+ * The whole PowerPoint of session k, in flow order: title, objectives, the AI slides of each phase with the plan's
+ * own check / exit ticket / performance task / test slides in the phase where they are given, then the answer key.
+ */
+export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
+    const deck = d.decks ? d.decks[k - 1] : null;
+    const sp = d.sessions[k - 1];
+    if (!deck || !sp) return null;
+    const L = slideLabels(d.form.language);
+    const n = d.frame.sessions.length;
+    const mats = d.materials ? d.materials[k - 1] : null;
+    const pts = (d.ptasks || []).filter((p) => p.givenSession === k);
+    const withTest = k === n && !!d.form.includeTest;
+    const ins = insertPhases(sp, withTest, pts.length > 0);
+    const fs = d.frame.sessions[k - 1];
+    const visual = mats && mats.picture ? mats.picture : null;
+    const out: ComposedSlide[] = [];
+    const firstPicture = visual || deck.slides.map((s) => s.picture).find((p) => !!p) || null;
+    out.push({
+        kind: 'title',
+        phase: 0,
+        layout: 'title',
+        tag: [d.form.learningArea, d.form.gradeLevel].filter(Boolean).join(' · '),
+        title: d.frame.lessonTitle,
+        bullets: [L.session + ' ' + k + (fs && fs.focus ? ': ' + fs.focus : '')],
+        question: '',
+        notes: '',
+        picture: firstPicture,
+    });
+    out.push({
+        kind: 'objectives',
+        phase: 0,
+        layout: 'steps',
+        tag: L.session + ' ' + k,
+        title: L.iCan,
+        bullets: deck.iCan.length ? deck.iCan : fs ? fs.objectives.filter(Boolean) : [],
+        question: '',
+        notes: fs ? fs.objectives.filter(Boolean).join(' / ') : '',
+        numbered: true,
+    });
+    const a = withTest ? d.assessment : null;
+    for (let p = 0; p < sp.flow.length; p++) {
+        const ph = sp.flow[p];
+        const before = out.length;
+        deck.slides
+            .filter((s) => s.phase === p)
+            .forEach((s) => {
+                const notes = s.notes + (s.notes ? '\n' : '') + '(' + ph.phase + ', ' + ph.minutes + ' min)';
+                const picture = s.useVisualAid ? visual || s.picture || null : s.picture || null;
+                // Decks made earlier are checked again: no answer is ever shown next to its question.
+                const inQ = splitAnswer(s.question);
+                if (s.layout === 'example') {
+                    // A worked example: the problem first, the solution on the next slide.
+                    const problem = inQ.question || s.title;
+                    const steps = s.bullets.length ? s.bullets : inQ.answer ? [inQ.answer] : [];
+                    out.push({ kind: 'lesson', phase: p, layout: 'problem', tag: ph.phase, title: s.title || L.example, bullets: [], question: problem, notes, picture });
+                    if (steps.length) {
+                        out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.solution, bullets: steps, question: '', notes: '', prompt: problem, numbered: steps.length > 1 });
+                    }
+                    return;
+                }
+                const ask = s.layout === 'question' || s.layout === 'truefalse';
+                const shown = ask ? s.bullets.map((b) => splitAnswer(b).question).filter((b) => !ANSWER_LINE.test(b)) : s.bullets;
+                out.push({ kind: 'lesson', phase: p, layout: s.layout, tag: ph.phase, title: s.title, bullets: shown, question: inQ.question, notes, picture, numbered: s.layout === 'steps' });
+                const answer = s.answer || inQ.answer || answerFromNotes(s.notes);
+                if (ask && answer) {
+                    const lines = answerLines(answer);
+                    out.push({
+                        kind: 'answer',
+                        phase: p,
+                        layout: 'answer',
+                        tag: ph.phase,
+                        title: lines.length > 1 ? L.answersTitle : L.answerTitle,
+                        bullets: lines,
+                        question: '',
+                        notes: '',
+                        prompt: inQ.question || s.title,
+                    });
+                }
+            });
+        if (p === ins.check && sp.formative.tasks.length) {
+            const f = sp.formative;
+            // The plan writes each task with its answer (for the teacher): learners see only the task.
+            const tasks = f.tasks.map(splitAnswer);
+            const groups = packItems(
+                tasks.map((x) => x.question),
+                (t) => (t.length > 160 ? 1 : t.length > 90 ? 0.5 : 1 / 3),
+            );
+            groups.forEach((g, gi) =>
+                out.push({
+                    kind: 'check',
+                    phase: p,
+                    layout: 'steps',
+                    tag: ph.phase,
+                    title: L.check + (gi ? ' ' + L.continued : ''),
+                    bullets: g,
+                    question: gi ? '' : L.checkNote,
+                    notes: [f.description, f.administration, f.scoring ? 'Scoring: ' + f.scoring : ''].filter(Boolean).join('\n'),
+                    numbered: true,
+                }),
+            );
+            // The answers come right after the check, on their own slides.
+            const answers = deck.checkAnswers || [];
+            if (answers.some(Boolean) || tasks.some((x) => x.answer)) {
+                const pairs = tasks.map((x, i) => ({ q: x.question, a: answers[i] || x.answer })).filter((x) => x.a);
+                packItems(pairs, (x) => (x.q.length + x.a.length > 220 ? 1 : x.q.length + x.a.length > 110 ? 0.5 : 1 / 3)).forEach((g, gi) =>
+                    out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.checkAnswers + (gi ? ' ' + L.continued : ''), bullets: [], question: '', notes: '', pairs: g }),
+                );
+            }
+        }
+        if (p === ins.exit && sp.synthesis.exitTicket) {
+            // The plan writes the exit ticket with its expected answer (for the teacher): the answer gets its own slide.
+            const ex = splitAnswer(sp.synthesis.exitTicket);
+            out.push({ kind: 'exit', phase: p, layout: 'question', tag: ph.phase, title: L.exit, bullets: [], question: ex.question, notes: sp.synthesis.closing });
+            const exAnswer = splitAnswer(deck.exitAnswer || '').answer || deck.exitAnswer || ex.answer;
+            if (exAnswer) {
+                out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.exitAnswer, bullets: answerLines(exAnswer), question: '', notes: '', prompt: ex.question });
+            }
+        }
+        if (p === ins.pt) pts.forEach((pt) => out.push(...ptaskSlides(pt, L, p)));
+        if (p === ins.test && a && a.sections.length) out.push(...testSlides(a.sections, L, p, a.title, a.generalDirections, a.timeMinutes));
+        // Every phase of the flow has at least one slide: one made from the flow when there is none.
+        if (out.length === before) {
+            out.push(
+                ph.questions.length
+                    ? {
+                          kind: 'lesson',
+                          phase: p,
+                          layout: 'question',
+                          tag: ph.phase,
+                          title: ph.phase,
+                          bullets: ph.questions.slice(1, 3).map((q) => splitAnswer(q).question),
+                          question: splitAnswer(ph.questions[0]).question,
+                          notes: ph.teacher.join(' '),
+                      }
+                    : { kind: 'lesson', phase: p, layout: 'bullets', tag: ph.phase, title: ph.phase, bullets: ph.students.slice(0, 4), question: '', notes: ph.teacher.join(' ') },
+            );
+        }
+    }
+    // Answer key: last, behind a divider.
+    const key: ComposedSlide[] = [];
+    if (mats && mats.activitySheet.answerKey.length) {
+        const ak = mats.activitySheet.answerKey;
+        const per = Math.ceil(ak.length / Math.ceil(ak.length / 8));
+        for (let i = 0; i < ak.length; i += per) {
+            key.push({ kind: 'key', phase: -1, layout: 'steps', tag: L.keyTitle, title: L.keyActivity + ' ' + k + 'C' + (i ? ' ' + L.continued : ''), bullets: ak.slice(i, i + per), question: '', notes: '', numbered: true });
+        }
+    }
+    if (sp.formative.scoring) {
+        key.push({ kind: 'key', phase: -1, layout: 'bullets', tag: L.keyTitle, title: L.keyCheck, bullets: lines(sp.formative.scoring).slice(0, 8), question: '', notes: '' });
+    }
+    if (a && a.sections.length) {
+        const all = a.sections.flatMap((s) => s.items);
+        const per = Math.ceil(all.length / Math.ceil(all.length / 10));
+        for (let i = 0; i < all.length; i += per) {
+            key.push({
+                kind: 'key',
+                phase: -1,
+                layout: 'table',
+                tag: L.keyTitle,
+                title: L.keyTest + (i ? ' ' + L.continued : ''),
+                bullets: [],
+                question: '',
+                notes: all.slice(i, i + per).filter((it) => it.scoring).map((it) => it.number + '. ' + it.scoring).join('\n'),
+                table: { headers: ['#', L.answer], rows: all.slice(i, i + per).map((it) => [String(it.number), it.answer]), widths: [0.12, 0.88] },
+            });
+        }
+    }
+    if (key.length) {
+        out.push({ kind: 'keyDivider', phase: -1, layout: 'divider', tag: '', title: L.keyTitle, bullets: [L.keyNote], question: '', notes: '' });
+        out.push(...key);
+    }
+    return out;
+}
+
+/** "(Slide 3)" or "(Slides 3–5)" for each phase of session k's lesson flow ('' when it has no deck). */
+export function flowSlideLabels(d: PlanData, k: number): string[] {
+    const slides = composeDeck(d, k);
+    const sp = d.sessions[k - 1];
+    if (!slides || !sp) return [];
+    return sp.flow.map((_, p) => {
+        const nums: number[] = [];
+        slides.forEach((s, i) => {
+            if (s.phase === p) nums.push(i + 1);
+        });
+        if (!nums.length) return '';
+        const lo = nums[0];
+        const hi = nums[nums.length - 1];
+        return lo === hi ? '(Slide ' + lo + ')' : '(Slides ' + lo + '–' + hi + ')';
+    });
+}

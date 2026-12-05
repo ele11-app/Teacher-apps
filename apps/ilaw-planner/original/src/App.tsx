@@ -1,0 +1,197 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Generator from './Generator';
+import Home from './Home';
+import type { AppStatus } from './Home';
+import Plans from './Plans';
+import { DOC_CSS } from './renderPlan';
+
+type View = 'home' | 'mugnai' | 'plans';
+interface Route {
+    view: View;
+    /** Lesson Plans: [subject] or [subject, term]. */
+    path: string[];
+}
+
+/** '' for the home screen, else the address of a screen ("#/mugnai", "#/plans/science/2"). */
+function norm(hash: string): string {
+    return !hash || hash === '#' || hash === '#/' ? '' : hash;
+}
+
+/** The screen named in the address, or null for an in-page link (#something) that is not a screen. */
+function routeOf(hash: string): Route | null {
+    const h = norm(hash);
+    if (!h) return { view: 'home', path: [] };
+    if (!h.startsWith('#/')) return null;
+    const parts = h
+        .slice(2)
+        .split(/[?]/)[0]
+        .split('/')
+        .filter(Boolean)
+        .map((x) => {
+            try {
+                return decodeURIComponent(x);
+            } catch {
+                return x;
+            }
+        });
+    if (parts[0] === 'mugnai') return { view: 'mugnai', path: [] };
+    if (parts[0] === 'plans') return { view: 'plans', path: parts.slice(1, 3) };
+    return { view: 'home', path: [] };
+}
+
+function App() {
+    const [route, setRoute] = useState<Route>(() => routeOf(window.location.hash) || { view: 'home', path: [] });
+    const view = route.view;
+    // MugnAi stays open in the background once started, so a plan being made keeps going on the other screens.
+    const [started, setStarted] = useState(view === 'mugnai');
+    const [stage, setStage] = useState('form');
+    // Objectives or a plan that finished while the teacher was on another screen.
+    const [ready, setReady] = useState<'' | 'review' | 'ready'>('');
+    const [opening, setOpening] = useState<{ x: number; y: number } | null>(null);
+    const [openRequest, setOpenRequest] = useState<{ id: string; n: number } | null>(null);
+    // Changes when a plan is deleted in Lesson Plans, so MugnAi reads its saved plans again.
+    const [plansVersion, setPlansVersion] = useState(0);
+    // The screens visited in this visit, so Back goes where the teacher came from instead of adding a page.
+    const trail = useRef<string[]>([norm(window.location.hash)]);
+    const scrollY = useRef(0);
+    const viewRef = useRef(view);
+    viewRef.current = view;
+
+    useEffect(() => {
+        // The app puts each screen back where it was itself (the browser would scroll the wrong screen on Back).
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        const onHash = () => {
+            const r = routeOf(window.location.hash);
+            if (!r) return;
+            const h = norm(window.location.hash);
+            const t = trail.current;
+            if (t.length > 1 && t[t.length - 2] === h) t.pop();
+            else if (t[t.length - 1] !== h) t.push(h);
+            if (viewRef.current === 'mugnai' && r.view !== 'mugnai') scrollY.current = window.scrollY;
+            setRoute(r);
+        };
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, []);
+
+    useEffect(() => {
+        if (view === 'mugnai') {
+            setStarted(true);
+            setReady('');
+            window.scrollTo(0, scrollY.current);
+        } else {
+            window.scrollTo(0, 0);
+        }
+        // The page behind the home screen's wallpaper (seen when a phone bounces at the edges).
+        document.body.style.backgroundColor = view === 'home' ? '#132744' : '';
+    }, [view, route.path.join('/')]);
+
+    const stageRef = useRef(stage);
+    const onStage = useCallback((s: string) => {
+        const wasBusy = stageRef.current === 'framing' || stageRef.current === 'building';
+        stageRef.current = s;
+        setStage(s);
+        if (wasBusy && viewRef.current !== 'mugnai' && (s === 'review' || s === 'done')) setReady(s === 'review' ? 'review' : 'ready');
+    }, []);
+
+    const go = useCallback((hash: string) => {
+        window.location.hash = hash;
+    }, []);
+
+    /** One screen up: back in history when the teacher came from there, else straight to it. */
+    const up = useCallback((parent: string) => {
+        const t = trail.current;
+        if (t.length > 1 && t[t.length - 2] === parent) {
+            window.history.back();
+            return;
+        }
+        if (viewRef.current === 'mugnai') scrollY.current = window.scrollY;
+        window.history.replaceState(window.history.state, '', parent || window.location.pathname + window.location.search);
+        t[t.length - 1] = parent;
+        setRoute(routeOf(parent) || { view: 'home', path: [] });
+    }, []);
+
+    const open = (id: string, from: DOMRect) => {
+        if (id === 'mugnai') {
+            // Where the icon is, on the page MugnAi will show (it comes back at its last scroll position).
+            setOpening({ x: from.left + from.width / 2, y: from.top + from.height / 2 + scrollY.current });
+            go('#/mugnai');
+        } else if (id === 'plans') {
+            go('#/plans');
+        }
+    };
+
+    const openPlan = useCallback(
+        (id: string) => {
+            scrollY.current = 0;
+            setOpening(null);
+            setOpenRequest({ id, n: Date.now() });
+            go('#/mugnai');
+        },
+        [go],
+    );
+
+    // MugnAi's back button goes to the screen it was opened from.
+    const from = trail.current.length > 1 ? trail.current[trail.current.length - 2] : '';
+    const mugnaiBack = useCallback(() => up(trail.current.length > 1 ? trail.current[trail.current.length - 2] : ''), [up]);
+    const status: AppStatus = stage === 'framing' || stage === 'building' ? 'busy' : ready || 'idle';
+
+    return (
+        <>
+            <style>{DOC_CSS}</style>
+            {view === 'home' && (
+                <Home
+                    apps={[
+                        {
+                            id: 'mugnai',
+                            name: 'MugnAi',
+                            icon: '/icons/mugnai.svg',
+                            about: 'ILAW lesson plans with a PowerPoint and learning materials for each session',
+                            status,
+                        },
+                        {
+                            id: 'plans',
+                            name: 'Lesson Plans',
+                            icon: '/icons/plans.svg',
+                            about: 'The lesson plans you made, by subject and term',
+                            status: 'idle',
+                        },
+                    ]}
+                    onOpen={open}
+                />
+            )}
+            {view === 'plans' && (
+                <Plans
+                    path={route.path}
+                    version={stage + ready + plansVersion}
+                    go={go}
+                    up={up}
+                    backLabel="Home"
+                    openPlan={openPlan}
+                    openMugnai={() => go('#/mugnai')}
+                    onDeleted={() => setPlansVersion((v) => v + 1)}
+                />
+            )}
+            {started && (
+                <div
+                    hidden={view !== 'mugnai'}
+                    className={opening && view === 'mugnai' ? 'app-open' : undefined}
+                    style={opening ? { transformOrigin: opening.x + 'px ' + opening.y + 'px' } : undefined}
+                    onAnimationEnd={(e) => {
+                        if (e.target === e.currentTarget) setOpening(null);
+                    }}
+                >
+                    <Generator
+                        onHome={mugnaiBack}
+                        backLabel={from.startsWith('#/plans') ? 'Lesson Plans' : 'Home'}
+                        onStage={onStage}
+                        openRequest={openRequest}
+                        plansVersion={plansVersion}
+                    />
+                </div>
+            )}
+        </>
+    );
+}
+
+export default App;

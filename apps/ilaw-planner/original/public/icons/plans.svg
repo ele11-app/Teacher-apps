@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Lesson Plans</title>
+  <defs>
+    <linearGradient id="lp-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#58c9bd"/>
+      <stop offset="0.55" stop-color="#2a9d96"/>
+      <stop offset="1" stop-color="#16717a"/>
+    </linearGradient>
+    <radialGradient id="lp-glow" cx="120" cy="70" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9fffb" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#e9fffb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#lp-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#lp-glow)"/>
+  <!-- back folder: navy, tab on the left -->
+  <path d="M96 150 A18 18 0 0 1 114 132 H196 A18 18 0 0 1 212 142 L224 162 H398 A18 18 0 0 1 416 180 V330 H96 Z" fill="#1d3557"/>
+  <!-- middle folder: amber, tab in the middle -->
+  <path d="M96 208 A18 18 0 0 1 114 190 H398 A18 18 0 0 1 416 208 V350 H96 Z" fill="#f59e3b"/>
+  <path d="M206 190 A16 16 0 0 1 220 180 H300 A16 16 0 0 1 314 190 Z" fill="#f59e3b"/>
+  <!-- front folder: paper, tab on the right -->
+  <path d="M84 262 A20 20 0 0 1 104 242 H408 A20 20 0 0 1 428 262 V386 A24 24 0 0 1 404 410 H108 A24 24 0 0 1 84 386 Z" fill="#fffdf8"/>
+  <path d="M300 242 A16 16 0 0 1 314 230 H396 A16 16 0 0 1 410 242 Z" fill="#fffdf8"/>
+  <rect x="122" y="292" width="150" height="18" rx="9" fill="#1d3557"/>
+  <rect x="122" y="330" width="230" height="13" rx="6.5" fill="#1d3557" opacity="0.35"/>
+  <rect x="122" y="360" width="180" height="13" rx="6.5" fill="#1d3557" opacity="0.35"/>
+</svg>

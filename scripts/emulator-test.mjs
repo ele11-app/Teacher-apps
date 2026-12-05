@@ -143,6 +143,26 @@ await safely('Pop-up messages show', async () => {
   await sleep(1000);
 });
 
+// Checks that only some apps need (listed in apps/<app>/app.json).
+for (const extra of appConfig.extraChecks || []) {
+  await safely(extra.label, async () => {
+    const value = String(await page.run(extra.expr));
+    check(new RegExp(extra.expect).test(value), extra.label, value.slice(0, 300));
+  });
+}
+
+if (appConfig.checkPrint) {
+  await safely('Print screen opens', async () => {
+    await page.run(`setTimeout(() => window.print(), 10); true`);
+    await sleep(6000);
+    shot('03b-print');
+    const ui = adb('exec-out uiautomator dump /dev/tty');
+    check(ui.includes('com.android.printspooler'), 'Print screen opens');
+    adb('shell input keyevent KEYCODE_BACK');
+    await sleep(2000);
+  });
+}
+
 await safely('Saved data survives a restart', async () => {
   await page.run(`localStorage.setItem('restart-check', 'kept'); true`);
   // Like a teacher would: keep using the app a moment, switch away, and
@@ -167,6 +187,17 @@ await safely('Screens open', async () => {
   shot('04-home');
   const buttons = await page.run(`Array.from(document.querySelectorAll('nav button, .tabs button, [role=tab]')).map(b => b.textContent.trim()).filter(Boolean)`);
   console.log('Tabs: ' + JSON.stringify(buttons));
+  let step = 20;
+  for (const screen of appConfig.screens || []) {
+    if (screen.click) {
+      await page.run(`(() => { const t = ${JSON.stringify(screen.click)}; const b = Array.from(document.querySelectorAll('button, a, [role=button]')).find(x => x.textContent.includes(t)); if (b) b.click(); return !!b; })()`);
+    }
+    if (screen.scrollTo) {
+      await page.run(`(() => { const t = ${JSON.stringify(screen.scrollTo)}; const el = Array.from(document.querySelectorAll('h1,h2,h3,p,label,span,div')).find(x => x.children.length === 0 && x.textContent.includes(t)); if (el) el.scrollIntoView({ block: 'center' }); return !!el; })()`);
+    }
+    await sleep(1500);
+    shot(String(step++) + '-' + (screen.click || screen.scrollTo).replace(/[^a-z0-9]+/gi, '-').toLowerCase());
+  }
   let index = 5;
   for (const label of buttons.slice(0, 5)) {
     await page.run(`(() => { const b = Array.from(document.querySelectorAll('nav button, .tabs button, [role=tab]')).find(x => x.textContent.trim() === ${JSON.stringify(label)}); if (b) b.click(); return true; })()`);

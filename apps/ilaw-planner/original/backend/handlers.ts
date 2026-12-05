@@ -1,0 +1,458 @@
+import { ai, json, error } from '@appdeploy/sdk';
+import { AI_TIME_LIMIT_MS, AiBusyError, AiQuotaError, AiSetupError, BACKUP_AI, aiJson, aiOcr, aiStatus, withTimeout } from './llm';
+import type { JsonOpts } from './llm';
+import type { RouterContext, RouterResponse } from '@appdeploy/sdk';
+import {
+    BOW_SCHEMA,
+    FRAME_CORE_SCHEMA,
+    FRAME_EXTRAS_SCHEMA,
+    MATERIALS_SCHEMA,
+    PACE_SCHEMA,
+    PTASK_SCHEMA,
+    SESSION_FLOW_SCHEMA,
+    SESSION_SUPPORT_SCHEMA,
+    SLIDES_SCHEMA,
+    DIFF_SCHEMA,
+    STANDARDS_SCHEMA,
+    TEST_PART_SCHEMA,
+} from './schemas';
+import {
+    bowPrompt,
+    frameCorePrompt,
+    frameExtrasPrompt,
+    materialsPrompt,
+    pacePrompt,
+    picturePrompt,
+    ptaskPrompt,
+    readFlowSummary,
+    readMaterialsSummary,
+    readFrame,
+    readInput,
+    readSlidesSource,
+    readDiffSource,
+    diffPrompt,
+    readStdContext,
+    readTestPart,
+    s,
+    sessionFlowPrompt,
+    sessionSupportPrompt,
+    slidesPrompt,
+    standardsPrompt,
+    systemPrompt,
+    testPartPrompt,
+} from './prompts';
+import type { PlanInput } from './prompts';
+
+function failure(err: unknown, label: string): RouterResponse {
+    if (err instanceof AiQuotaError) {
+        return json({ error: err.message, retryAfter: err.retryAfter, daily: err.daily }, 429);
+    }
+    if (err instanceof AiBusyError) {
+        return json({ error: err.message, retryAfter: err.retryAfter, busy: true }, 503);
+    }
+    if (err instanceof AiSetupError) {
+        return json({ error: err.message, setup: true }, 400);
+    }
+    const e = err as { statusCode?: number; responseText?: string; message?: string } | null;
+    console.error(label + ' failed', e && (e.message || e.statusCode));
+    if (e && e.message === 'TIMEOUT') {
+        return error('The AI took too long to answer. Please try again.', 504);
+    }
+    if (e && e.statusCode === 429) {
+        return error('The AI service is busy right now. Please wait a few seconds and try again.', 429);
+    }
+    if (e && e.statusCode != null) {
+        return error('The AI service returned an error (' + e.statusCode + '). Please try again.', 502);
+    }
+    return error((e && e.message) || 'The AI request failed. Please try again.', 502);
+}
+
+/** The teacher's own Gemini key, when the app sent one (never logged or returned); or the backup AI, when asked for. */
+function keyOf(body: Record<string, unknown>): string {
+    if (body.useBackup === true) return BACKUP_AI;
+    return typeof body.aiKey === 'string' ? body.aiKey.trim().slice(0, 200) : '';
+}
+
+/** A structured answer from the app's AI (Gemini when a key is set; see llm.ts). */
+function generateJson(opts: JsonOpts): Promise<unknown> {
+    return aiJson(opts);
+}
+
+function bodyOf(ctx: RouterContext): Record<string, unknown> {
+    const b = ctx.body;
+    return b && typeof b === 'object' && !Array.isArray(b) ? (b as Record<string, unknown>) : {};
+}
+
+function inputOr400(body: Record<string, unknown>): PlanInput | RouterResponse {
+    try {
+        return readInput(body.input);
+    } catch (e) {
+        return error((e as Error).message || 'Invalid input.', 400);
+    }
+}
+
+/** Excerpts of the teacher's uploaded references chosen for this request (see src/lib/references.ts). */
+function refsOf(body: Record<string, unknown>): string {
+    return s(body.refs, 9000);
+}
+
+function isResponse(x: unknown): x is RouterResponse {
+    return !!x && typeof x === 'object' && 'statusCode' in (x as Record<string, unknown>);
+}
+
+export async function handleFrame(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    try {
+        const frame = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: frameCorePrompt(input, refsOf(body)),
+            schema: FRAME_CORE_SCHEMA,
+            maxTokens: 3500,
+            temperature: 0.4,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ frame });
+    } catch (e) {
+        return failure(e, 'frame');
+    }
+}
+
+export async function handleFrameExtras(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    try {
+        const extras = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: frameExtrasPrompt(input, refsOf(body)),
+            schema: FRAME_EXTRAS_SCHEMA,
+            maxTokens: 2500,
+            temperature: 0.5,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ extras });
+    } catch (e) {
+        return failure(e, 'frame extras');
+    }
+}
+
+export async function handleSession(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const frame = readFrame(body.frame);
+    if (!frame.sessions.length) return error('The lesson frame is missing. Generate the intentions first.', 400);
+    const k = Math.round(Number(body.session));
+    if (!Number.isFinite(k) || k < 1 || k > frame.sessions.length) return error('Invalid session number.', 400);
+    const support = body.step === 'support';
+    try {
+        const session = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: support
+                ? sessionSupportPrompt(input, frame, k, readFlowSummary(body.flow), readMaterialsSummary(body.materials))
+                : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body)),
+            schema: support ? SESSION_SUPPORT_SCHEMA : SESSION_FLOW_SCHEMA,
+            maxTokens: support ? 2500 : 4000,
+            temperature: 0.6,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ session });
+    } catch (e) {
+        return failure(e, 'session ' + k + (support ? ' support' : ' flow'));
+    }
+}
+
+/** One part of a session's PowerPoint: the slides of some lesson flow phases (see src/lib/slides.ts). */
+export async function handleSlides(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const src = readSlidesSource(body.source);
+    if (!src.flow.length) return error('The lesson flow of this session is missing. Generate the session first.', 400);
+    try {
+        const deck = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: slidesPrompt(input, src),
+            schema: SLIDES_SCHEMA,
+            maxTokens: 4600,
+            temperature: 0.5,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ deck });
+    } catch (e) {
+        return failure(e, 'slides ' + src.session + ' part ' + src.part.index);
+    }
+}
+
+/** Session k's support sheet and extension task, made to match the plan's differentiated instruction. */
+export async function handleDifferentiate(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const src = readDiffSource(body.source);
+    const df = src.differentiation;
+    if (!src.activity.title && !src.activity.tasks.length && !src.activity.instructions.length && !df.support && !df.advanced) {
+        return error('Session ' + src.session + ' has no activity or differentiation yet. Generate the session first.', 400);
+    }
+    try {
+        const sheets = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: diffPrompt(input, src),
+            schema: DIFF_SCHEMA,
+            maxTokens: 2600,
+            temperature: 0.5,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ sheets });
+    } catch (e) {
+        return failure(e, 'differentiate ' + src.session);
+    }
+}
+
+export async function handleMaterials(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const frame = readFrame(body.frame);
+    if (!frame.sessions.length) return error('The lesson frame is missing. Generate the intentions first.', 400);
+    const k = Math.round(Number(body.session));
+    if (!Number.isFinite(k) || k < 1 || k > frame.sessions.length) return error('Invalid session number.', 400);
+    try {
+        const materials = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: materialsPrompt(input, frame, k, refsOf(body)),
+            schema: MATERIALS_SCHEMA,
+            maxTokens: 4500,
+            temperature: 0.4,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ materials });
+    } catch (e) {
+        return failure(e, 'materials ' + k);
+    }
+}
+
+/** An illustration for a visual aid, used when no free-to-use photo was found online. Returns a base64 image. */
+export async function handlePicture(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const subject = s(body.subject, 300);
+    if (!subject) return error('What the picture should show is missing.', 400);
+    try {
+        const result = await withTimeout(
+            ai.imageGen({
+                prompt: picturePrompt(input, subject, s(body.caption, 300)),
+                maxOutputBytes: 900000,
+                cache: body.fresh !== true,
+            }),
+            AI_TIME_LIMIT_MS,
+        );
+        const img = result.image;
+        if (!img || !img.data) return error('No picture was made. Please try again.', 502);
+        return json({ image: { data: img.data, mimeType: img.mimeType || 'image/png' } });
+    } catch (e) {
+        return failure(e, 'picture');
+    }
+}
+
+/** The BoW's suggested performance task as a ready-to-give task with a rubric (done outside the sessions). */
+export async function handlePerformanceTask(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const frame = readFrame(body.frame);
+    const code = s(body.code, 80);
+    const competency = s(body.competency, 800);
+    const entry = input.bow.selected.find((e) => (code && e.code === code) || e.competency === competency);
+    if (!entry || !entry.performanceTask) return error('The Budget of Work gives no performance task for this competency.', 400);
+    try {
+        const ptask = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: ptaskPrompt(input, frame, entry, s(body.timing, 200), refsOf(body)),
+            schema: PTASK_SCHEMA,
+            maxTokens: 2200,
+            temperature: 0.4,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ ptask });
+    } catch (e) {
+        return failure(e, 'performance task');
+    }
+}
+
+export async function handleAssessment(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const frame = readFrame(body.frame);
+    if (!frame.sessions.length) return error('The lesson frame is missing. Generate the intentions first.', 400);
+    const part = readTestPart(body.part);
+    try {
+        const out = (await generateJson({
+            system: systemPrompt(input.language),
+            prompt: testPartPrompt(input, frame, part, s(body.taught, 4000)),
+            schema: TEST_PART_SCHEMA,
+            maxTokens: 3500,
+            temperature: 0.4,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        })) as Record<string, unknown>;
+        return json({ sections: Array.isArray(out.sections) ? out.sections : [] });
+    } catch (e) {
+        return failure(e, 'assessment part');
+    }
+}
+
+const BOW_CHUNK_MAX = 9000;
+
+export async function handleBowParse(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const text = typeof body.text === 'string' ? body.text.slice(0, BOW_CHUNK_MAX) : '';
+    if (text.replace(/\s/g, '').length < 20) return json({ entries: [] });
+    const part = Math.max(1, Math.round(Number(body.part)) || 1);
+    const parts = Math.max(part, Math.round(Number(body.parts)) || 1);
+    try {
+        const data = (await aiJson({
+            system: 'You read DepEd Budget of Work (BoW) documents precisely and never invent rows.',
+            prompt: bowPrompt(s(body.gradeLevel, 60), s(body.learningArea, 120), part, parts),
+            content: text,
+            schema: BOW_SCHEMA,
+            maxTokens: 3500,
+            temperature: 0.1,
+            fresh: false,
+            key: keyOf(body),
+        })) as Record<string, unknown>;
+        const rawEntries = Array.isArray(data.entries) ? data.entries : [];
+        const entries = rawEntries
+            .map((x) => {
+                const e = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+                const days = Number(e.days);
+                return {
+                    period: s(e.period, 120),
+                    topic: s(e.topic, 300),
+                    competency: s(e.competency, 800),
+                    code: s(e.code, 80),
+                    days: Number.isFinite(days) && days > 0 ? Math.min(60, Math.round(days)) : 0,
+                };
+            })
+            .filter((e) => e.competency.length > 3)
+            .slice(0, 80);
+        return json({ entries });
+    } catch (e) {
+        return failure(e, 'bow parse part ' + part);
+    }
+}
+
+export async function handleBowStandards(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const excerpt = typeof body.excerpt === 'string' ? body.excerpt.slice(-15000) : '';
+    const competency = s(body.competency, 800);
+    if (!excerpt.trim() || !competency) return json({ contentStandard: '', performanceStandard: '' });
+    try {
+        const data = (await aiJson({
+            system: 'You read DepEd Budget of Work (BoW) documents precisely and copy text verbatim.',
+            prompt: standardsPrompt(competency, s(body.code, 80), readStdContext(body.context)),
+            content: excerpt,
+            schema: STANDARDS_SCHEMA,
+            maxTokens: 1600,
+            temperature: 0,
+            fresh: false,
+            key: keyOf(body),
+        })) as Record<string, unknown>;
+        // Standards the AI itself says belong to another term or topic are not used (the plan drafts them instead).
+        const fits = data.standardsMatch !== false;
+        return json({
+            contentStandard: fits ? s(data.contentStandard, 1500) : '',
+            performanceStandard: fits ? s(data.performanceStandard, 1500) : '',
+            activities: s(data.activities, 1500),
+            resources: s(data.resources, 400),
+            assessment: s(data.assessment, 600),
+            performanceTask: s(data.performanceTask, 1200),
+        });
+    } catch (e) {
+        return failure(e, 'bow standards');
+    }
+}
+
+/** Estimate how many days each competency of a BoW block needs, within the block's school days. */
+export async function handleBowPace(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const total = Math.round(Number(body.totalDays));
+    const perWeek = Math.round(Number(body.daysPerWeek)) || 5;
+    const raw = Array.isArray(body.competencies) ? body.competencies.slice(0, 40) : [];
+    const items = raw.map((x) => {
+        const e = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+        const days = Number(e.days);
+        return {
+            competency: s(e.competency, 600),
+            code: s(e.code, 80),
+            topic: s(e.topic, 200),
+            days: Number.isFinite(days) && days > 0 ? Math.min(60, Math.round(days)) : 0,
+        };
+    });
+    if (!items.length || items.some((x) => !x.competency) || !(total >= items.length && total <= 150)) {
+        return error('Send the competencies and the total number of school days.', 400);
+    }
+    try {
+        const out = (await generateJson({
+            system: 'You are an experienced DepEd curriculum planner. You pace competencies realistically for public school classes.',
+            prompt: pacePrompt(s(body.gradeLevel, 60), s(body.learningArea, 120), s(body.span, 80) || 'these weeks', total, perWeek, items),
+            schema: PACE_SCHEMA,
+            maxTokens: 1800,
+            temperature: 0.2,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        })) as Record<string, unknown>;
+        const days = Array.isArray(out.days) ? out.days.map((d) => Math.round(Number(d)) || 0) : [];
+        const reasons = Array.isArray(out.reasons) ? out.reasons.map((r) => s(r, 120)) : [];
+        return json({ days: days.slice(0, items.length), reasons: reasons.slice(0, items.length) });
+    } catch (e) {
+        return failure(e, 'bow pace');
+    }
+}
+
+export async function handleOcr(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const list = Array.isArray(body.images) ? body.images.slice(0, 3) : [];
+    const images = list
+        .map((x) => {
+            const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+            const data = typeof o.data === 'string' ? o.data : '';
+            const mimeType = typeof o.mimeType === 'string' && o.mimeType.startsWith('image/') ? o.mimeType : 'image/jpeg';
+            return { data, mimeType };
+        })
+        .filter((i) => i.data.length > 100);
+    if (!images.length) return error('No readable image was received.', 400);
+    const bytes = images.reduce((sum, i) => sum + Math.floor(i.data.length * 0.75), 0);
+    if (bytes > 5.8 * 1024 * 1024) return error('The pages are too large to read at once. Upload fewer pages.', 413);
+    try {
+        const text = await aiOcr({
+            images,
+            key: keyOf(body),
+            prompt:
+                body.kind === 'reference'
+                    ? 'Transcribe all text on this page of a textbook, learner\'s material, or module in reading order: headings, paragraphs, definitions, examples, activities, questions, captions, and the printed page number (write it as "Printed page: N" on its own line). For tables, write one row per line with the cells separated by " | ". For each picture, diagram, map, or chart, write one line in square brackets describing it and its labels, e.g. [Figure: parts of a volcano labelled crater, vent, magma chamber]. Do not add anything that is not on the page.'
+                    : 'Transcribe all text on these Budget of Work pages in reading order. For tables, write one table row per line with the cells separated by " | ". Copy competency codes exactly as printed.',
+            maxTokens: 4000,
+        });
+        return json({ text: text || '' });
+    } catch (e) {
+        return failure(e, 'ocr');
+    }
+}
+
+/** Which AI the app uses and whether the Gemini key works (GET: the app's key; POST with aiKey: a teacher's key). */
+export async function handleAiStatus(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    return json(await aiStatus(keyOf(body)));
+}

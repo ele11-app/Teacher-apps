@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Generate a daily ILAW plan with a regular test",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "intentions drafting (POST /api/plan/frame)",
+      "session generation (POST /api/plan/session)",
+      "regular test generation (POST /api/plan/assessment)",
+      "daily plan mode",
+      "intentions review step",
+      "auto-save to saved plans"
+    ],
+    "description": "Verifies a teacher can generate a complete one-session ILAW plan with objectives review and a 5-item regular test.",
+    "steps": [
+      "On the home screen, tap the 'MugnAi' app icon to open the lesson plan generator",
+      "Select 'Grade 5' in the Grade level dropdown",
+      "Type 'Science' in the Learning area field",
+      "Type 'Describe the parts of a flower and their functions' in the Learning competency field",
+      "Make sure 'Daily' is selected under Number of sessions and 'Regular test' is selected under Assessment",
+      "Click 'Generate ILAW Lesson Plan' and wait for the 'Review the Intentions' screen",
+      "Click 'Build full lesson plan' and wait until the progress panel disappears (up to 2 minutes)"
+    ],
+    "expected": "The plan shows the headings Intentions, Learning Experience, Assessing Learning and Ways Forward, a Session 1 lesson flow table, an 'Answer Key and Scoring Guide' section, and the header button reads 'Saved plans (1)'."
+  },
+  {
+    "name": "Frame the competency from a pasted Budget of Work",
+    "viewport": "desktop",
+    "covers": [
+      "Budget of Work parsing (POST /api/bow/parse)",
+      "competency selection from BoW",
+      "session count matched to BoW days",
+      "plan by competency: term buttons and days from the BoW"
+    ],
+    "description": "Verifies pasted BoW rows are parsed into selectable competencies that fill the competency fields and the number of sessions.",
+    "steps": [
+      "On the home screen, tap the 'MugnAi' app icon to open the lesson plan generator",
+      "Select 'Grade 4' in the Grade level dropdown and type 'Mathematics' in the Learning area field",
+      "Click 'Paste BoW text instead'",
+      "Paste these three lines into the Budget of Work text box: 'Term 1 | Week 1 | Whole numbers | Read and write numbers up to 100 000 | M4NS-Ia-1 | 3 days' then 'Term 1 | Week 2 | Whole numbers | Round numbers to the nearest thousand and ten thousand | M4NS-Ib-2 | 2 days' then 'Term 1 | Week 3 | Addition | Add numbers up to 100 000 with regrouping | M4NS-Ic-3 | 4 days'",
+      "Click 'Analyze BoW' and wait for the competency list",
+      "Tap the 'Term 1' button above the competency list",
+      "Tap the competency about rounding numbers"
+    ],
+    "expected": "Three competencies are listed; after tapping the rounding competency the Learning competency field contains 'Round numbers to the nearest thousand and ten thousand', the Competency code field contains 'M4NS-Ib-2', and the sessions summary reads 'Planning 2 sessions'."
+  },
+  {
+    "name": "Block generation without a learning competency on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "required competency validation",
+      "mobile form layout",
+      "home screen app icon"
+    ],
+    "description": "Verifies the generator refuses to start when the learning competency is missing.",
+    "steps": [
+      "On the home screen, tap the 'MugnAi' app icon to open the lesson plan generator",
+      "Select 'Grade 3' in the Grade level dropdown",
+      "Type 'English' in the Learning area field",
+      "Leave the Learning competency field empty",
+      "Scroll down and tap 'Generate ILAW Lesson Plan'"
+    ],
+    "expected": "The home screen shows a greeting and the MugnAi icon; after opening MugnAi, an error message containing 'Please enter the learning competency' is visible and the 'Review the Intentions' screen does not appear."
+  },
+  {
+    "name": "Two-day plan with teacher-designed activity and PISA-style test",
+    "viewport": "desktop",
+    "covers": [
+      "custom number of days",
+      "manual activity design input",
+      "PISA-style test generation",
+      "multi-session building"
+    ],
+    "description": "Verifies a custom 2-session plan follows the teacher's activity design and includes a PISA-style test with a scoring guide.",
+    "steps": [
+      "On the home screen, tap the 'MugnAi' app icon to open the lesson plan generator",
+      "Select 'Grade 6' in the Grade level dropdown and type 'Mathematics' in the Learning area field",
+      "Type 'Solve routine and non-routine problems involving percentage' in the Learning competency field",
+      "Under Number of sessions click 'Custom days' and set Number of days to 2",
+      "Under Learning activities click 'I will describe them' and type 'Groups of 5 compute discounts using price tags from a pretend sari-sari store made of empty boxes' in the general activity box",
+      "Under Assessment click 'PISA-style test'",
+      "Uncheck the option to review the Intentions first",
+      "Click 'Generate ILAW Lesson Plan' and wait until the progress panel disappears (up to 3 minutes)"
+    ],
+    "expected": "The plan shows Session 1 and Session 2 lesson flows, a section titled 'End-of-Lesson Assessment (PISA-Style Test)', and an 'Answer Key and Scoring Guide' table."
+  },
+  {
+    "name": "Show a visible error when drafting the intentions fails",
+    "viewport": "desktop",
+    "covers": [
+      "backend error handling for POST /api/plan/frame",
+      "user-visible error state"
+    ],
+    "description": "Verifies a failed AI call returns the teacher to the form with a clear error instead of a blank plan.",
+    "qa_faults": [
+      {
+        "method": "POST",
+        "path": "/api/plan/frame",
+        "status": 500,
+        "body_json": {
+          "error": "simulated_failure"
+        }
+      }
+    ],
+    "steps": [
+      "On the home screen, tap the 'MugnAi' app icon to open the lesson plan generator",
+      "Select 'Grade 2' in the Grade level dropdown and type 'Mathematics' in the Learning area field",
+      "Type 'Add numbers up to 1000 without regrouping' in the Learning competency field",
+      "Click 'Generate ILAW Lesson Plan' and wait"
+    ],
+    "expected": "An error message starting with 'Could not draft the lesson plan' is visible on the form and no lesson plan is shown."
+  },
+  {
+    "name": "Keep the Budget of Work after reloading the page",
+    "viewport": "mobile",
+    "covers": [
+      "Budget of Work saved on the device",
+      "BoW kept after reload until removed",
+      "two-step Remove of the saved BoW"
+    ],
+    "description": "Verifies a parsed Budget of Work and its competency list stay after the page is reloaded, and are cleared only after confirming Remove.",
+    "steps": [
+      "On the home screen, tap the 'MugnAi' app icon to open the lesson plan generator",
+      "Select 'Grade 4' in the Grade level dropdown and type 'Mathematics' in the Learning area field",
+      "Tap 'Paste BoW text instead'",
+      "Paste these two lines into the Budget of Work text box: 'Term 1 | Week 1 | Whole numbers | Read and write numbers up to 100 000 | M4NS-Ia-1 | 3 days' then 'Term 1 | Week 2 | Whole numbers | Round numbers to the nearest thousand and ten thousand | M4NS-Ib-2 | 2 days'",
+      "Tap 'Analyze BoW' and wait for the competency list",
+      "Reload the page",
+      "Check that the competency list is still shown",
+      "Tap 'Remove' next to 'Pasted text', then tap 'Remove' again in the confirmation box",
+      "Reload the page"
+    ],
+    "expected": "After the first reload, 'Pasted text', the note 'Saved on this device' and the two competencies are still shown. After confirming Remove and reloading, the 'Upload Budget of Work' box is shown and no competency list is visible."
+  }
+]

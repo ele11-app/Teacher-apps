@@ -1,0 +1,433 @@
+// Converts the on-screen plan (including the teacher's edits) into a real Word (.docx) file.
+import type { IRunOptions, Paragraph, ParagraphChild, Table, TableCell, TableRow } from 'docx';
+import type { PaperKey } from './exportDoc';
+
+type Docx = typeof import('docx');
+type Block = Paragraph | Table;
+
+interface RunStyle {
+    bold?: boolean;
+    italics?: boolean;
+    color?: string;
+    size?: number;
+}
+
+const NAVY = '1D3557';
+const BODY_SIZE = 21; // half-points (10.5 pt)
+const TWIP_PER_IN = 1440;
+const MARGIN = Math.round(0.6 * TWIP_PER_IN);
+
+const PAGE: Record<PaperKey, { w: number; h: number }> = {
+    a4: { w: 11906, h: 16838 },
+    letter: { w: 12240, h: 15840 },
+    legal: { w: 12240, h: 18720 },
+};
+
+const BLOCK_TAGS = new Set([
+    'p', 'div', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'blockquote', 'figure', 'figcaption',
+]);
+
+class Converter {
+    private d: Docx;
+    private contentWidth: number;
+    private lineCount = 0;
+
+    constructor(d: Docx, contentWidth: number) {
+        this.d = d;
+        this.contentWidth = contentWidth;
+    }
+
+    // ---------- inline runs ----------
+
+    private runs(node: Node, style: RunStyle, out: ParagraphChild[]): void {
+        const d = this.d;
+        if (node.nodeType === Node.TEXT_NODE) {
+            const text = (node.textContent || '').replace(/\s+/g, ' ');
+            if (text) out.push(new d.TextRun({ text, ...this.runOpts(style) }));
+            return;
+        }
+        if (!(node instanceof HTMLElement)) return;
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'br') {
+            out.push(new d.TextRun({ text: '', break: 1 }));
+            return;
+        }
+        const next: RunStyle = { ...style };
+        if (tag === 'b' || tag === 'strong' || node.classList.contains('lbl')) next.bold = true;
+        if (tag === 'i' || tag === 'em' || node.classList.contains('muted')) next.italics = true;
+        if (node.classList.contains('muted')) next.color = '666666';
+        if (node.classList.contains('ltr')) {
+            next.bold = true;
+            next.color = 'F4A259';
+        }
+        node.childNodes.forEach((c) => this.runs(c, next, out));
+        if (node.classList.contains('ltr')) out.push(new d.TextRun({ text: '   ' }));
+    }
+
+    private runOpts(style: RunStyle): IRunOptions {
+        const o: { bold?: boolean; italics?: boolean; color?: string; size?: number } = {};
+        if (style.bold) o.bold = true;
+        if (style.italics) o.italics = true;
+        if (style.color) o.color = style.color;
+        if (style.size) o.size = style.size;
+        return o;
+    }
+
+    private trimRuns(nodes: Node[]): boolean {
+        return nodes.some((n) => (n.nodeType === Node.TEXT_NODE ? (n.textContent || '').trim().length > 0 : n instanceof HTMLElement && (n.tagName === 'BR' || (n.textContent || '').trim().length > 0)));
+    }
+
+    // ---------- blocks ----------
+
+    /** Convert the children of a container into Word blocks, grouping inline content into paragraphs. */
+    blocks(el: HTMLElement, style: RunStyle = {}): Block[] {
+        const out: Block[] = [];
+        let pending: Node[] = [];
+        const flush = () => {
+            if (pending.length && this.trimRuns(pending)) {
+                const kids: ParagraphChild[] = [];
+                pending.forEach((n) => this.runs(n, style, kids));
+                out.push(new this.d.Paragraph({ children: kids }));
+            }
+            pending = [];
+        };
+        el.childNodes.forEach((n) => {
+            if (n instanceof HTMLElement && BLOCK_TAGS.has(n.tagName.toLowerCase())) {
+                flush();
+                out.push(...this.block(n, style));
+            } else {
+                pending.push(n);
+            }
+        });
+        flush();
+        return out;
+    }
+
+    private para(el: HTMLElement, style: RunStyle, extra: Record<string, unknown> = {}): Paragraph {
+        const kids: ParagraphChild[] = [];
+        el.childNodes.forEach((c) => this.runs(c, style, kids));
+        return new this.d.Paragraph({ children: kids, ...extra });
+    }
+
+    private block(el: HTMLElement, style: RunStyle): Block[] {
+        const d = this.d;
+        const tag = el.tagName.toLowerCase();
+        const cls = el.classList;
+        const center = cls.contains('kicker') || cls.contains('school') || cls.contains('subtitle');
+        const result: Block[] = [];
+
+        if (cls.contains('page-break')) {
+            result.push(new d.Paragraph({ children: [new d.PageBreak()] }));
+        }
+
+        if (tag === 'h1') {
+            result.push(this.para(el, { ...style, bold: true, size: 30 }, { alignment: d.AlignmentType.CENTER, spacing: { before: 120, after: 60 } }));
+            return result;
+        }
+        if (tag === 'h2') {
+            result.push(
+                this.para(el, { ...style, bold: true, size: 24, color: 'FFFFFF' }, {
+                    shading: { type: d.ShadingType.CLEAR, color: 'auto', fill: NAVY },
+                    spacing: { before: 280, after: 120 },
+                    keepNext: true,
+                }),
+            );
+            return result;
+        }
+        if (tag === 'h3') {
+            result.push(
+                this.para(el, { ...style, bold: true, size: 22, color: NAVY }, {
+                    border: { bottom: { style: d.BorderStyle.SINGLE, size: 6, color: 'B8C4D6', space: 1 } },
+                    spacing: { before: 220, after: 80 },
+                    keepNext: true,
+                }),
+            );
+            return result;
+        }
+        if (tag === 'h4' || tag === 'h5' || tag === 'h6') {
+            result.push(this.para(el, { ...style, bold: true }, { spacing: { before: 180, after: 60 }, keepNext: true }));
+            return result;
+        }
+        if (tag === 'ul' || tag === 'ol') {
+            let i = 0;
+            el.childNodes.forEach((li) => {
+                if (!(li instanceof HTMLElement) || li.tagName.toLowerCase() !== 'li') return;
+                i += 1;
+                const kids: ParagraphChild[] = [];
+                if (tag === 'ol') kids.push(new d.TextRun({ children: [i + '.', new d.Tab()], ...this.runOpts(style) }));
+                const inner: HTMLElement[] = [];
+                li.childNodes.forEach((c) => {
+                    if (c instanceof HTMLElement && BLOCK_TAGS.has(c.tagName.toLowerCase())) inner.push(c);
+                    else this.runs(c, style, kids);
+                });
+                const opts = tag === 'ol'
+                    ? { indent: { left: 360, hanging: 300 }, tabStops: [{ type: d.TabStopType.LEFT, position: 360 }] }
+                    : { bullet: { level: 0 } };
+                result.push(new d.Paragraph({ children: kids, spacing: { after: 20 }, ...opts }));
+                inner.forEach((b) => result.push(...this.block(b, style)));
+            });
+            return result;
+        }
+        if (tag === 'table') {
+            result.push(...this.table(el, style));
+            return result;
+        }
+        if (tag === 'figure') {
+            result.push(...this.figure(el, style));
+            return result;
+        }
+        if (tag === 'div' && (cls.contains('activity') || cls.contains('stimulus'))) {
+            result.push(this.box(el, style, cls.contains('activity') ? 'FBF7EE' : 'F7F7F7'));
+            return result;
+        }
+        if (tag === 'div' && cls.contains('line')) {
+            this.lineCount += 1;
+            result.push(
+                new d.Paragraph({
+                    children: [],
+                    border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: this.lineCount % 2 ? '999999' : '9A9A9A', space: 1 } },
+                    spacing: { before: 120, after: 60 },
+                }),
+            );
+            return result;
+        }
+        if (tag === 'div' && cls.contains('choice')) {
+            result.push(this.para(el, style, { indent: { left: 360 }, spacing: { after: 20 } }));
+            return result;
+        }
+        if (tag === 'div' && (cls.contains('pending') || cls.contains('failed'))) {
+            result.push(this.para(el, { ...style, italics: true }));
+            return result;
+        }
+        if (tag === 'p') {
+            const s: RunStyle = { ...style };
+            if (cls.contains('note')) {
+                s.size = 18;
+                s.color = '555555';
+            }
+            if (cls.contains('kicker')) {
+                s.size = 18;
+                s.color = '444444';
+            }
+            if (cls.contains('school')) {
+                s.bold = true;
+                s.size = 22;
+            }
+            if (cls.contains('lbl')) s.bold = true;
+            result.push(this.para(el, s, center ? { alignment: d.AlignmentType.CENTER } : {}));
+            return result;
+        }
+        // Generic containers (session, item, test-sheet, answer-key, gq, plain divs from editing).
+        const s: RunStyle = cls.contains('gq') ? { ...style, color: NAVY } : style;
+        result.push(...this.blocks(el, s));
+        return result;
+    }
+
+    /** A picture (kept as a data URL on screen) with its caption, centred; without the image only the caption is kept. */
+    private figure(el: HTMLElement, style: RunStyle): Block[] {
+        const d = this.d;
+        const out: Block[] = [];
+        const img = el.querySelector('img');
+        const src = img ? img.getAttribute('src') || '' : '';
+        const m = src.match(/^data:image\/(jpeg|jpg|png);base64,(.+)$/);
+        if (img && m) {
+            const bin = atob(m[2]);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const w0 = Number(img.getAttribute('data-w')) || img.naturalWidth || 800;
+            const h0 = Number(img.getAttribute('data-h')) || img.naturalHeight || 600;
+            // At most the text width and about 9 cm tall (pixels at 96 dpi; 15 twips per pixel).
+            const scale = Math.min(1, Math.floor(this.contentWidth / 15) / w0, 340 / h0);
+            out.push(
+                new d.Paragraph({
+                    alignment: d.AlignmentType.CENTER,
+                    keepNext: true,
+                    // Auto line spacing, or the picture is clipped to one line's height in some apps.
+                    spacing: { before: 80, after: 40, line: 240, lineRule: d.LineRuleType.AUTO },
+                    children: [
+                        new d.ImageRun({
+                            type: m[1] === 'png' ? 'png' : 'jpg',
+                            data: bytes,
+                            transformation: { width: Math.round(w0 * scale), height: Math.round(h0 * scale) },
+                        }),
+                    ],
+                }),
+            );
+        }
+        const cap = el.querySelector('figcaption');
+        if (cap) out.push(this.para(cap as HTMLElement, { ...style, size: 18 }, { alignment: d.AlignmentType.CENTER, spacing: { after: 100 } }));
+        return out;
+    }
+
+    private box(el: HTMLElement, style: RunStyle, fill: string): Table {
+        const d = this.d;
+        const children = this.ensurePara(this.blocks(el, style));
+        return new d.Table({
+            width: { size: this.contentWidth, type: d.WidthType.DXA },
+            columnWidths: [this.contentWidth],
+            borders: this.borders('7D8A9C'),
+            rows: [
+                new d.TableRow({
+                    children: [
+                        new d.TableCell({
+                            children,
+                            width: { size: this.contentWidth, type: d.WidthType.DXA },
+                            shading: { type: d.ShadingType.CLEAR, color: 'auto', fill },
+                            margins: { top: 80, bottom: 80, left: 140, right: 140 },
+                        }),
+                    ],
+                }),
+            ],
+        });
+    }
+
+    private borders(color: string | null) {
+        const d = this.d;
+        const line = color
+            ? { style: d.BorderStyle.SINGLE, size: 4, color }
+            : { style: d.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+        return { top: line, bottom: line, left: line, right: line, insideHorizontal: line, insideVertical: line };
+    }
+
+    /** Word requires every cell to end with a paragraph. */
+    private ensurePara(blocks: Block[]): Block[] {
+        if (!blocks.length || !(blocks[blocks.length - 1] instanceof this.d.Paragraph)) {
+            blocks.push(new this.d.Paragraph({ children: [] }));
+        }
+        return blocks;
+    }
+
+    private rowsOf(table: HTMLElement): { tr: HTMLTableRowElement; head: boolean }[] {
+        const rows: { tr: HTMLTableRowElement; head: boolean }[] = [];
+        Array.from(table.children).forEach((sec) => {
+            const t = sec.tagName.toLowerCase();
+            if (t === 'tr') rows.push({ tr: sec as HTMLTableRowElement, head: false });
+            if (t === 'thead' || t === 'tbody' || t === 'tfoot') {
+                Array.from(sec.children).forEach((tr) => {
+                    if (tr.tagName.toLowerCase() === 'tr') rows.push({ tr: tr as HTMLTableRowElement, head: t === 'thead' });
+                });
+            }
+        });
+        return rows;
+    }
+
+    private table(el: HTMLElement, style: RunStyle): Block[] {
+        const d = this.d;
+        const rows = this.rowsOf(el);
+        if (!rows.length) return [];
+        const cellsOf = (tr: HTMLTableRowElement) =>
+            Array.from(tr.children).filter((c) => /^(td|th)$/i.test(c.tagName)) as HTMLTableCellElement[];
+        const span = (c: HTMLTableCellElement) => Math.max(1, Number(c.getAttribute('colspan')) || 1);
+        const cols = Math.max(...rows.map((r) => cellsOf(r.tr).reduce((n, c) => n + span(c), 0)), 1);
+
+        // Column widths: use explicit % widths (or the 22% row-header class) from the first full row.
+        const pct: (number | null)[] = Array.from({ length: cols }, () => null);
+        const model = rows.find((r) => cellsOf(r.tr).length === cols) || rows[0];
+        let ci = 0;
+        cellsOf(model.tr).forEach((c) => {
+            const m = (c.getAttribute('style') || '').match(/width:\s*([\d.]+)%/);
+            const w = m ? Number(m[1]) : c.classList.contains('rowh') ? 22 : null;
+            if (w !== null && span(c) === 1) pct[ci] = w;
+            ci += span(c);
+        });
+        const used = pct.reduce<number>((a, b) => a + (b || 0), 0);
+        const free = pct.filter((p) => p === null).length;
+        const each = free ? Math.max(5, (100 - used) / free) : 0;
+        const fractions = pct.map((p) => (p === null ? each : p));
+        const total = fractions.reduce((a, b) => a + b, 0);
+        const widths = fractions.map((f) => Math.round((f / total) * this.contentWidth));
+
+        const borderless = el.classList.contains('sig') || el.classList.contains('learner-head');
+        const trs: TableRow[] = rows.map(({ tr, head }) => {
+            let col = 0;
+            const cells: TableCell[] = cellsOf(tr).map((c) => {
+                const sp = Math.min(span(c), cols - col);
+                const w = widths.slice(col, col + sp).reduce((a, b) => a + b, 0);
+                col += sp;
+                const isTh = c.tagName.toLowerCase() === 'th';
+                const cellStyle: RunStyle = isTh ? { ...style, bold: true } : { ...style };
+                if (c.classList.contains('note')) {
+                    cellStyle.size = 18;
+                    cellStyle.color = '555555';
+                }
+                const fill = borderless ? null : isTh ? (head ? 'DDE5F0' : 'EEF2F7') : null;
+                return new d.TableCell({
+                    children: this.ensurePara(this.blocks(c, cellStyle)),
+                    columnSpan: sp > 1 ? sp : undefined,
+                    width: { size: w, type: d.WidthType.DXA },
+                    shading: fill ? { type: d.ShadingType.CLEAR, color: 'auto', fill } : undefined,
+                    margins: borderless ? { top: 120, bottom: 40, left: 0, right: 120 } : { top: 60, bottom: 60, left: 100, right: 100 },
+                });
+            });
+            // Pad short rows so Word does not misalign columns.
+            if (col < cols) {
+                const w = widths.slice(col).reduce((a, b) => a + b, 0);
+                cells.push(new d.TableCell({ children: [new d.Paragraph({ children: [] })], columnSpan: cols - col > 1 ? cols - col : undefined, width: { size: w, type: d.WidthType.DXA } }));
+            }
+            return new d.TableRow({ children: cells, tableHeader: head || undefined, cantSplit: false });
+        });
+
+        return [
+            new d.Table({
+                rows: trs,
+                width: { size: this.contentWidth, type: d.WidthType.DXA },
+                columnWidths: widths,
+                layout: d.TableLayoutType.FIXED,
+                borders: this.borders(borderless ? null : '7D8A9C'),
+            }),
+            new d.Paragraph({ children: [], spacing: { after: 80 } }),
+        ];
+    }
+}
+
+function safeName(title: string): string {
+    const base = title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_').slice(0, 60);
+    return base || 'ILAW_Lesson_Plan';
+}
+
+/** Build a .docx Blob from the plan element. */
+export async function buildDocx(el: HTMLElement, title: string, paper: PaperKey): Promise<Blob> {
+    const d = await import('docx');
+    const page = PAGE[paper];
+    const contentWidth = page.w - 2 * MARGIN;
+    const conv = new Converter(d, contentWidth);
+    const children = conv.blocks(el);
+    const doc = new d.Document({
+        creator: 'ILAW Lesson Plan Generator',
+        title,
+        description: 'DepEd ILAW lesson plan (DO 016, s. 2026)',
+        styles: {
+            default: {
+                document: {
+                    run: { font: 'Arial', size: BODY_SIZE },
+                    paragraph: { spacing: { after: 60, line: 264 } },
+                },
+            },
+        },
+        sections: [
+            {
+                properties: {
+                    page: {
+                        size: { width: page.w, height: page.h },
+                        margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN },
+                    },
+                },
+                children,
+            },
+        ],
+    });
+    return d.Packer.toBlob(doc);
+}
+
+/** Build a .docx from the plan element and download it. */
+export async function downloadDocx(el: HTMLElement, title: string, paper: PaperKey): Promise<void> {
+    const blob = await buildDocx(el, title, paper);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = safeName(title) + '.docx';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}

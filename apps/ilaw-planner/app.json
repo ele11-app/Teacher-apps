@@ -1,0 +1,29 @@
+{
+  "appId": "app.teacherapps.ilaw",
+  "appName": "ILAW Planner",
+  "themeColor": "#1d3557",
+  "backgroundColor": "#faf6ee",
+  "orientation": "unspecified",
+  "checkPrint": true,
+  "extraChecks": [
+    {
+      "label": "Google Gemini can be reached from the app",
+      "expr": "fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': 'not-a-real-key' } }).then(r => r.text().then(t => r.status + ' ' + t.slice(0, 160))).catch(e => 'blocked ' + e.name + ': ' + e.message)",
+      "expect": "^(400|403) "
+    },
+    {
+      "label": "App pictures load from inside the APK",
+      "expr": "Promise.all(['./icons/mugnai.svg','./icons/plans.svg','./android-bridge.js'].map(u => fetch(u).then(r => u + ' ' + r.status))).then(a => a.join(' | '))",
+      "expect": "mugnai.svg 200 \\| ./icons/plans.svg 200 \\| ./android-bridge.js 200"
+    }
+  ],
+  "screens": [
+    {
+      "click": "MugnAi"
+    },
+    {
+      "scrollTo": "AI service"
+    }
+  ],
+  "checkFiles": []
+}

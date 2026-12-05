@@ -13,6 +13,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.text.InputType;
 import android.util.Base64;
@@ -349,6 +352,22 @@ public class MainActivity extends Activity {
     // ---------- Saving downloads ----------
 
     private class Bridge {
+        /** window.print(): opens Android's print screen (which also offers "Save as PDF"). */
+        @JavascriptInterface
+        public void print(String jobName) {
+            runOnUiThread(() -> {
+                if (webView == null) return;
+                String name = cleanFileName(jobName);
+                PrintManager printManager = (PrintManager) getSystemService(PRINT_SERVICE);
+                if (printManager == null) {
+                    Toast.makeText(MainActivity.this, "Printing is not available on this phone.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter(name);
+                printManager.print(name, adapter, new PrintAttributes.Builder().build());
+            });
+        }
+
         @JavascriptInterface
         public void saveFile(String base64, String fileName, String mimeType) {
             final byte[] bytes = decode(base64);

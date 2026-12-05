@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="glow" cx="256" cy="236" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#f4a259" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f4a259" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="256" y1="84" x2="256" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#f4732a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#1d3557"/>
+  <circle cx="256" cy="236" r="190" fill="url(#glow)"/>
+  <path d="M256 84 C304 152 344 192 344 248 C344 300 304 332 256 332 C208 332 168 300 168 248 C168 192 208 152 256 84 Z" fill="url(#flame)"/>
+  <path d="M256 176 C280 212 298 234 298 262 C298 290 278 306 256 306 C234 306 214 290 214 262 C214 234 232 212 256 176 Z" fill="#ffe08a"/>
+  <path d="M256 352 C214 322 156 314 92 326 L92 420 C156 408 214 414 256 444 Z" fill="#faf6ee"/>
+  <path d="M256 352 C298 322 356 314 420 326 L420 420 C356 408 298 414 256 444 Z" fill="#e9e1cf"/>
+  <path d="M256 352 L256 444" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
+</svg>

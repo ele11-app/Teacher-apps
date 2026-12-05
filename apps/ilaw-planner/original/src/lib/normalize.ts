@@ -1,0 +1,471 @@
+import type { Assessment, BowEntry, DiffSheets, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+
+export const KSA: ObjDomain[] = ['K', 'S', 'A'];
+
+type Raw = Record<string, unknown>;
+
+const o = (v: unknown): Raw => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Raw) : {});
+
+export const str = (v: unknown): string => {
+    if (typeof v === 'string') return v.trim();
+    if (typeof v === 'number') return String(v);
+    return '';
+};
+
+export const strs = (v: unknown): string[] => {
+    if (Array.isArray(v)) return v.map(str).filter((x) => x.length > 0 && x.toLowerCase() !== 'none');
+    const one = str(v);
+    return one ? [one] : [];
+};
+
+const num = (v: unknown, fallback = 0): number => {
+    const n = typeof v === 'number' ? v : Number(v);
+    return Number.isFinite(n) ? n : fallback;
+};
+
+export function normalizeFrame(raw: unknown, count: number, form: FormState): Frame {
+    const r = o(raw);
+    const lc = o(r.learnerContext);
+    const ig = o(r.integration);
+    const rawSessions = Array.isArray(r.sessions) ? r.sessions : [];
+    const sessions = Array.from({ length: count }, (_, i) => {
+        const s = o(rawSessions[i]);
+        // One knowledge, one skills, and one affective objective per session, always in that order.
+        const fallback = strs(s.objectives);
+        return {
+            session: i + 1,
+            focus: str(s.focus) || 'Session ' + (i + 1),
+            objectives: [
+                str(s.objectiveKnowledge) || fallback[0] || '',
+                str(s.objectiveSkills) || fallback[1] || '',
+                str(s.objectiveAffective) || fallback[2] || '',
+            ],
+            domains: KSA.slice(),
+            bowActivity: str(s.bowActivity),
+        };
+    });
+    return {
+        lessonTitle: form.lessonTitle.trim() || str(r.lessonTitle) || form.topic || 'Lesson Plan',
+        intention: str(r.intention),
+        // The teacher's / BoW competency is the source of truth.
+        learningCompetency: form.competency.trim() || str(r.learningCompetency),
+        competencyCode: form.competencyCode.trim() || str(r.competencyCode),
+        contentStandard: form.contentStandard.trim() || str(r.contentStandard),
+        performanceStandard: form.performanceStandard.trim() || str(r.performanceStandard),
+        scopeIn: strs(r.scopeIn),
+        scopeOut: strs(r.scopeOut),
+        sessions,
+        learnerContext: {
+            strengths: str(lc.strengths),
+            interests: str(lc.interests),
+            barriers: str(lc.barriers),
+            accommodations: str(lc.accommodations),
+        },
+        preLesson: strs(r.preLesson),
+        primaryMaterials: strs(r.primaryMaterials),
+        emergencyAlternatives: strs(r.emergencyAlternatives),
+        integration: {
+            otherAreas: str(ig.otherAreas),
+            specialTopics: str(ig.specialTopics),
+            values: str(ig.values),
+            technology: str(ig.technology),
+        },
+        references: strs(r.references),
+    };
+}
+
+/** Scale phase minutes so they add up to the session length exactly. */
+function fitMinutes(mins: number[], total: number): number[] {
+    const sum = mins.reduce((a, b) => a + b, 0);
+    if (!mins.length || sum === total) return mins;
+    if (sum <= 0) {
+        const each = Math.floor(total / mins.length);
+        const out = mins.map(() => each);
+        out[out.length - 1] += total - each * mins.length;
+        return out;
+    }
+    const scaled = mins.map((m) => Math.max(1, Math.round((m * total) / sum)));
+    const diff = total - scaled.reduce((a, b) => a + b, 0);
+    let idx = 0;
+    scaled.forEach((m, i) => {
+        if (m > scaled[idx]) idx = i;
+    });
+    scaled[idx] = Math.max(1, scaled[idx] + diff);
+    return scaled;
+}
+
+export function normalizeSession(raw: unknown, k: number, minutes: number, testMinutes: number): SessionPlan {
+    const r = o(raw);
+    const ma = o(r.mainActivity);
+    const df = o(r.differentiation);
+    const sy = o(r.synthesis);
+    const fm = o(r.formative);
+    const wf = o(r.waysForward);
+    const flowRaw = Array.isArray(r.flow) ? r.flow : [];
+    let flow = flowRaw.map((x) => {
+        const p = o(x);
+        return {
+            phase: str(p.phase) || 'Activity',
+            minutes: Math.max(0, Math.round(num(p.minutes))),
+            teacher: strs(p.teacher),
+            students: strs(p.students),
+            questions: strs(p.questions),
+        };
+    });
+    if (flow.length) {
+        // Keep the reserved test time fixed when present; fit the other phases around it.
+        const testIdx = testMinutes > 0 ? flow.findIndex((p) => /assess|pagtataya|test|pagsusulit/i.test(p.phase)) : -1;
+        if (testIdx >= 0 && testMinutes < minutes) {
+            const others = flow.filter((_, i) => i !== testIdx).map((p) => p.minutes);
+            const fitted = fitMinutes(others, minutes - testMinutes);
+            let j = 0;
+            flow = flow.map((p, i) => {
+                if (i === testIdx) return { ...p, minutes: testMinutes };
+                const m = fitted[j];
+                j += 1;
+                return { ...p, minutes: m };
+            });
+        } else {
+            const fitted = fitMinutes(flow.map((p) => p.minutes), minutes);
+            flow = flow.map((p, i) => ({ ...p, minutes: fitted[i] }));
+        }
+    }
+    return {
+        session: k,
+        materials: strs(r.materials),
+        mainActivity: {
+            title: str(ma.title),
+            grouping: str(ma.grouping),
+            procedure: strs(ma.procedure),
+            expectedOutput: str(ma.expectedOutput),
+        },
+        flow,
+        examples: strs(r.examples),
+        differentiation: { support: str(df.support), onLevel: str(df.onLevel), advanced: str(df.advanced) },
+        synthesis: { closing: str(sy.closing), exitTicket: str(sy.exitTicket), realLife: str(sy.realLife) },
+        formative: {
+            description: str(fm.description),
+            tasks: strs(fm.tasks),
+            administration: str(fm.administration),
+            useOfResults: str(fm.useOfResults),
+            scoring: str(fm.scoring),
+            accommodations: str(fm.accommodations),
+        },
+        waysForward: {
+            homework: str(wf.homework),
+            enrichment: str(wf.enrichment),
+            remediation: str(wf.remediation),
+            family: str(wf.family),
+        },
+    };
+}
+
+export function normalizeAssessment(raw: unknown): Assessment {
+    const r = o(raw);
+    const sectionsRaw = Array.isArray(r.sections) ? r.sections : [];
+    let counter = 0;
+    const sections: TestSection[] = sectionsRaw.map((x) => {
+        const s = o(x);
+        const itemsRaw = Array.isArray(s.items) ? s.items : [];
+        const items: TestItem[] = itemsRaw.map((y) => {
+            const it = o(y);
+            counter += 1;
+            return {
+                number: counter,
+                format: str(it.format),
+                question: str(it.question),
+                choices: strs(it.choices).map((c) => c.replace(/^\s*[A-Ha-h][.)]\s+/, '')),
+                statements: strs(it.statements),
+                answer: str(it.answer),
+                scoring: str(it.scoring),
+                objective: str(it.objective),
+                level: str(it.level),
+            };
+        });
+        const rows = Array.isArray(s.tableRows) ? s.tableRows : [];
+        return {
+            title: str(s.title),
+            directions: str(s.directions),
+            context: str(s.context),
+            stimulus: str(s.stimulus),
+            tableHeaders: strs(s.tableHeaders),
+            tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map(str) : [] })),
+            matchingOptions: strs(s.matchingOptions).map((c) => c.replace(/^\s*[A-Za-z][.)]\s+/, '')),
+            items,
+        };
+    }).filter((s) => s.items.length > 0);
+    const tosRaw = Array.isArray(r.tos) ? r.tos : [];
+    return {
+        title: str(r.title) || 'End-of-Lesson Assessment',
+        generalDirections: str(r.generalDirections),
+        timeMinutes: Math.round(num(r.timeMinutes)),
+        sections,
+        tos: tosRaw.map((x) => {
+            const t = o(x);
+            return {
+                objective: str(t.objective),
+                itemNumbers: str(t.itemNumbers),
+                count: Math.round(num(t.count)),
+                levels: str(t.levels),
+            };
+        }).filter((t) => t.objective),
+    };
+}
+
+/** Short summary of a session's lesson flow, sent with the second request so its checks match the activity. */
+export function flowSummary(raw: unknown): { mainActivity: string; procedure: string[]; phases: string[]; materials: string[] } {
+    const r = o(raw);
+    const ma = o(r.mainActivity);
+    const flow = Array.isArray(r.flow) ? r.flow : [];
+    return {
+        mainActivity: str(ma.title),
+        procedure: strs(ma.procedure).slice(0, 8),
+        phases: flow.map((p) => str(o(p).phase) + ' (' + Math.round(num(o(p).minutes)) + ' min)').slice(0, 8),
+        materials: strs(r.materials).slice(0, 12),
+    };
+}
+
+function ranges(nums: number[]): string {
+    const sorted = Array.from(new Set(nums)).sort((a, b) => a - b);
+    const out: string[] = [];
+    let i = 0;
+    while (i < sorted.length) {
+        let j = i;
+        while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j += 1;
+        out.push(j > i ? sorted[i] + '-' + sorted[j] : String(sorted[i]));
+        i = j + 1;
+    }
+    return out.join(', ');
+}
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+/** Join the separately generated test parts into one test with continuous numbering and a computed TOS. */
+export function assembleAssessment(rawSections: unknown[], form: FormState, frame: Frame, minutes: number): Assessment {
+    const fil = form.language === 'Filipino';
+    const base = normalizeAssessment({
+        title: fil ? 'Pangwakas na Pagtataya' : 'End-of-Lesson Assessment',
+        generalDirections: fil
+            ? 'Basahin nang mabuti ang bawat aytem. Isulat ang iyong sagot sa sagutang papel o sa kuwaderno.'
+            : 'Read each item carefully. Write your answers on your answer sheet or in your notebook.',
+        timeMinutes: minutes,
+        sections: rawSections,
+    });
+
+    // Merge consecutive parts of the same item type (except matching, which needs its own Column B).
+    const merged: TestSection[] = [];
+    base.sections.forEach((sec) => {
+        const prev = merged[merged.length - 1];
+        const same = prev && prev.title.toLowerCase() === sec.title.toLowerCase() && !sec.matchingOptions.length && !prev.matchingOptions.length && !sec.stimulus;
+        if (same) prev.items = prev.items.concat(sec.items);
+        else merged.push({ ...sec, items: sec.items.slice() });
+    });
+
+    let n = 0;
+    const sections = merged.map((sec, i) => {
+        const clean = sec.title.replace(/^(part|bahagi|unit|yunit)\s+[ivx0-9]+\s*[.:-]?\s*/i, '').trim();
+        const label = form.testStyle === 'pisa'
+            ? (fil ? 'Yunit ' : 'Unit ') + (i + 1) + (clean ? ': ' + clean : '')
+            : (fil ? 'Bahagi ' : 'Part ') + (ROMAN[i] || String(i + 1)) + '. ' + (clean || '');
+        return {
+            ...sec,
+            title: label,
+            items: sec.items.map((it) => {
+                n += 1;
+                return { ...it, number: n };
+            }),
+        };
+    });
+
+    // Table of specifications from the objective labels (S1.2 = session 1, objective 2).
+    const labelText: Record<string, string> = {};
+    const domainName: Record<string, string> = fil
+        ? { K: 'Kaalaman', S: 'Kasanayan', A: 'Pagpapahalaga' }
+        : { K: 'Knowledge', S: 'Skills', A: 'Affective' };
+    frame.sessions.forEach((s) => s.objectives.forEach((obj, i) => {
+        if (!obj) return;
+        const d = s.domains ? domainName[s.domains[i]] : '';
+        labelText['S' + s.session + '.' + (i + 1)] = (d ? '(' + d + ') ' : '') + obj;
+    }));
+    const groups = new Map<string, { nums: number[]; levels: string[] }>();
+    sections.forEach((sec) => sec.items.forEach((it) => {
+        const m = it.objective.match(/S\d+\.\d+/i);
+        const key = m ? m[0].toUpperCase() : it.objective.trim() || (fil ? 'Pangkalahatan' : 'General');
+        const g = groups.get(key) || { nums: [], levels: [] };
+        g.nums.push(it.number);
+        const lvl = it.level.split(/[-–(]/)[0].trim();
+        if (lvl && !g.levels.includes(lvl)) g.levels.push(lvl);
+        groups.set(key, g);
+    }));
+    const tos = Array.from(groups.entries())
+        .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
+        .map(([key, g]) => ({
+            objective: labelText[key] ? key + ' ' + labelText[key] : key,
+            itemNumbers: ranges(g.nums),
+            count: g.nums.length,
+            levels: g.levels.slice(0, 4).join(', '),
+        }));
+
+    return { ...base, sections, tos };
+}
+
+export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
+    const r = o(raw);
+    const tn = o(r.teacherNotes);
+    const rd = o(r.reading);
+    const as = o(r.activitySheet);
+    const va = o(r.visualAid);
+    const terms = Array.isArray(rd.keyTerms) ? rd.keyTerms : [];
+    const rows = Array.isArray(as.tableRows) ? as.tableRows : [];
+    return {
+        session: k,
+        teacherNotes: {
+            keyConcepts: strs(tn.keyConcepts),
+            workedExamples: strs(tn.workedExamples),
+            misconceptions: strs(tn.misconceptions),
+        },
+        reading: {
+            title: str(rd.title),
+            text: str(rd.text),
+            keyTerms: terms
+                .map((t) => ({ term: str(o(t).term), meaning: str(o(t).meaning) }))
+                .filter((t) => t.term),
+            checkQuestions: strs(rd.checkQuestions),
+        },
+        activitySheet: {
+            title: str(as.title),
+            grouping: str(as.grouping),
+            materialsNeeded: strs(as.materialsNeeded),
+            instructions: strs(as.instructions).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
+            tableHeaders: strs(as.tableHeaders),
+            tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map(str) : [] })),
+            tasks: strs(as.tasks).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
+            answerKey: strs(as.answerKey),
+        },
+        visualAid: {
+            title: str(va.title),
+            layout: strs(va.layout),
+            wordCards: strs(va.wordCards),
+            picture: { subject: str(o(va.picture).subject), search: str(o(va.picture).search), caption: str(o(va.picture).caption) },
+        },
+        factCheck: strs(r.factCheck),
+    };
+}
+
+/** Compact summary of a session's materials, sent with the lesson-flow and checks requests so they use the same content. */
+export function materialsSummary(m: SessionMaterials | null | undefined) {
+    if (!m) return null;
+    return {
+        keyConcepts: m.teacherNotes.keyConcepts.slice(0, 8),
+        workedExamples: m.teacherNotes.workedExamples.slice(0, 3),
+        readingTitle: m.reading.title,
+        keyTerms: m.reading.keyTerms.map((t) => t.term).slice(0, 8),
+        activityTitle: m.activitySheet.title,
+        grouping: m.activitySheet.grouping,
+        steps: m.activitySheet.instructions.slice(0, 10),
+        tasks: m.activitySheet.tasks.slice(0, 8),
+        visualTitle: m.visualAid.title,
+        // Only when a picture was actually added, so the lesson flow never refers to a missing one.
+        pictureCaption: m.picture && m.visualAid.picture ? m.visualAid.picture.caption || m.visualAid.picture.subject : '',
+    };
+}
+
+/** What the materials taught, per session, so test items assess only that content. */
+export function taughtSummary(list: (SessionMaterials | null | undefined)[]): string {
+    return list
+        .filter((m): m is SessionMaterials => !!m)
+        .map((m) =>
+            'Session ' + m.session + ': ' + m.teacherNotes.keyConcepts.slice(0, 6).join(' / ') +
+            (m.reading.keyTerms.length ? ' | Key terms: ' + m.reading.keyTerms.map((t) => t.term + ' = ' + t.meaning).slice(0, 6).join('; ') : ''),
+        )
+        .join('\n')
+        .slice(0, 3900);
+}
+
+export function normalizePerformanceTask(raw: unknown, e: BowEntry, givenSession: number | null, dueSession: number | null): PerformanceTask {
+    const r = o(raw);
+    const rubric = Array.isArray(r.rubric)
+        ? r.rubric
+              .map((x) => {
+                  const c = o(x);
+                  return { criterion: str(c.criterion), excellent: str(c.excellent), good: str(c.good), fair: str(c.fair), poor: str(c.poor) };
+              })
+              .filter((c) => c.criterion)
+              .slice(0, 6)
+        : [];
+    return {
+        competency: e.competency,
+        code: e.code,
+        fromBow: e.details ? e.details.performanceTask : '',
+        title: str(r.title) || 'Performance Task',
+        task: str(r.task),
+        output: str(r.output),
+        grouping: str(r.grouping),
+        materials: strs(r.materials),
+        steps: strs(r.steps),
+        rubric,
+        givenSession,
+        dueSession,
+    };
+}
+
+/** The support sheet and extension task as the AI wrote them, checked; null when there is nothing usable. */
+export function normalizeDiff(raw: unknown, k: number): DiffSheets | null {
+    const r = o(raw);
+    const su = o(r.support);
+    const ex = o(r.extension);
+    const noNum = (x: string) => x.replace(/^\s*\d+[.)]\s+/, '');
+    const headers = strs(su.organizerHeaders).slice(0, 4);
+    const width = Math.max(headers.length, 1);
+    const rows = (Array.isArray(su.organizerRows) ? su.organizerRows : []).slice(0, 6).map((row) => {
+        const cells = (Array.isArray(o(row).cells) ? (o(row).cells as unknown[]) : []).map((c) => (typeof c === 'string' ? c.trim() : str(c)));
+        while (cells.length < width) cells.push('');
+        return { cells: cells.slice(0, Math.max(width, 1)) };
+    });
+    const d: DiffSheets = {
+        session: k,
+        support: {
+            title: str(su.title),
+            instructions: strs(su.instructions).map(noNum).slice(0, 6),
+            organizerHeaders: headers,
+            organizerRows: rows,
+            wordBank: strs(su.wordBank).slice(0, 12),
+            sentenceStarters: strs(su.sentenceStarters).slice(0, 5),
+            tasks: strs(su.tasks).map(noNum).slice(0, 5),
+        },
+        extension: {
+            title: str(ex.title),
+            task: str(ex.task),
+            steps: strs(ex.steps).map(noNum).slice(0, 5),
+            questions: strs(ex.questions).map(noNum).slice(0, 4),
+            output: str(ex.output),
+            criteria: strs(ex.criteria).slice(0, 5),
+        },
+        answerGuide: strs(r.answerGuide).slice(0, 10),
+    };
+    const supportOk = d.support.instructions.length + d.support.tasks.length + d.support.organizerRows.length > 0;
+    const extensionOk = !!d.extension.task || d.extension.steps.length > 0;
+    return supportOk || extensionOk ? d : null;
+}
+
+/** What the server needs about session k to make its support sheet and extension task. */
+export function diffSource(lessonTitle: string, sp: SessionPlan, mats: SessionMaterials, focus: string, objectives: string[], minutes: number) {
+    const a = mats.activitySheet;
+    return {
+        session: sp.session,
+        lessonTitle,
+        focus,
+        objectives,
+        minutes,
+        differentiation: sp.differentiation,
+        activity: {
+            title: a.title,
+            grouping: a.grouping,
+            instructions: a.instructions,
+            tableHeaders: a.tableHeaders,
+            tableRows: a.tableRows.map((r) => r.cells),
+            tasks: a.tasks,
+        },
+        reading: { title: mats.reading.title, keyTerms: mats.reading.keyTerms.map((t) => t.term) },
+    };
+}
