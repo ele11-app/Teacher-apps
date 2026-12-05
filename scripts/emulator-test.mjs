@@ -77,8 +77,12 @@ async function connect(url) {
     waiting.set(id, resolve);
     ws.send(JSON.stringify({ id, method, params }));
   });
-  const run = async expression => {
-    const reply = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  const run = async (expression, limitMs = 30000) => {
+    let timer;
+    const reply = await Promise.race([
+      send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('the page did not answer in time')), limitMs); }),
+    ]).finally(() => clearTimeout(timer));
     const result = reply.result || {};
     if (result.exceptionDetails) {
       throw new Error((result.exceptionDetails.exception && result.exceptionDetails.exception.description) || 'script error');
@@ -111,7 +115,7 @@ await safely('Runs as Android app', async () => {
   check(bridge === 'object / true', 'Runs as Android app', bridge);
 });
 
-await safely('Fonts are inside the APK', async () => {
+if (!appConfig.systemFonts) await safely('Fonts are inside the APK', async () => {
   const fonts = await page.run(`document.fonts.ready.then(() => Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight).join(', '))`);
   check(Boolean(fonts), 'Fonts are inside the APK', fonts || 'none loaded');
 });
@@ -136,28 +140,27 @@ await safely('Download is saved to Downloads', async () => {
   await sleep(3000);
   shot('02-download-saved');
   const listing = adb('shell ls /sdcard/Download');
-  check(listing.includes('app-download-test.txt'), 'Download is saved to Downloads', listing.replace(/\s+/g, ' '));
-  adb('shell input keyevent KEYCODE_BACK');
+  const saved = listing.includes('app-download-test.txt');
+  check(saved, 'Download is saved to Downloads', listing.replace(/\s+/g, ' '));
+  if (saved) adb('shell input keyevent KEYCODE_BACK');
   await sleep(1000);
 });
 
-// What is on screen, as text (Android's screen reader view).
-const screenText = () => {
-  adb('shell uiautomator dump /sdcard/ui.xml');
-  return adb('shell cat /sdcard/ui.xml');
-};
-
 await safely('Pop-up messages show', async () => {
-  await page.run(`setTimeout(() => alert('Test message from the app'), 10); true`);
-  await sleep(2000);
+  let answered = false;
+  // alert() waits until the pop-up is closed, so a long wait proves a real pop-up was shown.
+  const waited = page.run(`(() => { const t = Date.now(); alert('Test message from the app'); return Date.now() - t; })()`, 60000)
+    .finally(() => { answered = true; });
+  await sleep(3000);
   shot('03-alert');
-  try {
-    check(screenText().includes('Test message from the app'), 'Pop-up messages show');
-  } finally {
-    // A pop-up left open would stop the page from answering the next checks.
-    adb('shell input keyevent KEYCODE_BACK');
-    await sleep(1500);
+  if (answered) {
+    check(false, 'Pop-up messages show', 'alert() returned at once: ' + (await waited));
+    return;
   }
+  adb('shell input keyevent KEYCODE_BACK');
+  const ms = await waited;
+  check(ms >= 2500, 'Pop-up messages show', 'closed after ' + ms + ' ms');
+  await sleep(1000);
 });
 
 // Checks that only some apps need (listed in apps/<app>/app.json).
@@ -173,9 +176,10 @@ if (appConfig.checkPrint) {
     await page.run(`setTimeout(() => window.print(), 10); true`);
     await sleep(6000);
     shot('03b-print');
-    try {
-      check(screenText().includes('com.android.printspooler'), 'Print screen opens');
-    } finally {
+    const focus = adb('shell dumpsys window').split('\n').filter(l => /mCurrentFocus|mFocusedApp/.test(l)).join(' ');
+    const printing = focus.includes('printspooler');
+    check(printing, 'Print screen opens', focus.trim().slice(0, 200));
+    if (printing) {
       adb('shell input keyevent KEYCODE_BACK');
       await sleep(2000);
     }

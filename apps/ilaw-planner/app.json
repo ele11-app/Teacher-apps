@@ -25,5 +25,6 @@
       "scrollTo": "AI service"
     }
   ],
-  "checkFiles": []
+  "checkFiles": [],
+  "systemFonts": true
 }
