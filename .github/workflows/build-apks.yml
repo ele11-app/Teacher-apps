@@ -1,0 +1,149 @@
+name: Build Android apps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App folder to build (leave blank for all)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          ONE_APP: ${{ github.event.inputs.app }}
+        run: |
+          if [ -n "$ONE_APP" ]; then
+            echo "apps=$(printf '%s' "$ONE_APP" | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+          else
+            echo "apps=$(ls apps | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.list.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Build the web app
+        working-directory: apps/${{ matrix.app }}/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Prepare the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          elif [ -f android/keystore/teacher-apps.jks ]; then
+            echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/android/keystore/teacher-apps.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing key found, so this APK is signed with a temporary key."
+          fi
+
+      - name: Build the APKs
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          bash scripts/build-apk.sh "${{ matrix.app }}" "${{ github.run_number }}" release
+          bash scripts/build-apk.sh "${{ matrix.app }}" "${{ github.run_number }}" test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.app }}
+          path: out/*.apk
+          if-no-files-found: error
+
+  test:
+    needs: [list, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.list.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-${{ matrix.app }}
+          path: out
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the app on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          script: bash scripts/smoke-test.sh ${{ matrix.app }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-${{ matrix.app }}
+          path: test-output
+
+  release:
+    needs: [list, build]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.list.outputs.apps) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-${{ matrix.app }}
+          path: out
+      - name: Put the APK on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ matrix.app }}-latest
+        run: |
+          rm -f out/*-test.apk
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --target "${{ github.sha }}" --title "${{ matrix.app }} (latest)" \
+              --notes "Download the .apk file below on your Android phone and open it to install."
+          for old in $(gh release view "$TAG" --json assets --jq '.assets[].name'); do
+            gh release delete-asset "$TAG" "$old" --yes
+          done
+          gh release upload "$TAG" out/*.apk --clobber

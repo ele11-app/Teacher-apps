@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Each classroom app is built from this one Android shell. The workflow passes
+// the app's id, name, colours, web files and icons with -P options.
+def opt = { String key, String fallback -> project.hasProperty(key) ? project.property(key).toString() : fallback }
+def keystorePath = System.getenv('KEYSTORE_PATH')
+
+android {
+    namespace 'app.teacherapps.shell'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId opt('appId', 'app.teacherapps.demo')
+        minSdk 24
+        targetSdk 35
+        versionCode Integer.parseInt(opt('versionCode', '1'))
+        versionName opt('versionName', '1.0')
+        resValue 'string', 'app_name', opt('appName', 'Teacher App')
+        resValue 'color', 'brand', opt('themeColor', '#4a5fe0')
+        resValue 'color', 'page_background', opt('backgroundColor', '#ffffff')
+        resValue 'bool', 'web_debug', opt('webDebug', 'false')
+        manifestPlaceholders = [screenOrientation: opt('orientation', 'unspecified')]
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = [opt('webAssets', 'web-assets')]
+            res.srcDirs += [opt('appRes', 'app-res')]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

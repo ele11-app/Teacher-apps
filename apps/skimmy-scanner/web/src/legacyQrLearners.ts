@@ -1,0 +1,113 @@
+// Old printed QR codes (JSON payloads with ids like M013 or STU-xxxxxx).
+// Learner names are not stored here: each entry keeps only a one-way
+// fingerprint of the learner's name and section, used to match an old QR
+// code to the learner already saved on this device.
+export type LegacyQrLearner = {
+  id: string;
+  key: string;
+};
+
+export const legacyQrKey = (name: string, section: string) => {
+  const text = name.trim().toLowerCase() + '|' + section.trim().toLowerCase();
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index++) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+};
+
+export const legacyQrLearners: LegacyQrLearner[] = [
+  { id: 'M001', key: 'e54c3235' },
+  { id: 'M002', key: 'd9de1942' },
+  { id: 'M003', key: '9a88a020' },
+  { id: 'M004', key: 'c9c6d729' },
+  { id: 'M005', key: '05120259' },
+  { id: 'M006', key: '80090884' },
+  { id: 'M007', key: 'dd375651' },
+  { id: 'M008', key: '0d933c03' },
+  { id: 'M009', key: 'fd98d705' },
+  { id: 'M010', key: '63b8bea5' },
+  { id: 'M011', key: '8c7731a7' },
+  { id: 'M012', key: 'e0aba312' },
+  { id: 'M013', key: 'e24759cc' },
+  { id: 'M014', key: '56aa777e' },
+  { id: 'M015', key: 'ebb89b92' },
+  { id: 'M016', key: '97f91e4f' },
+  { id: 'M017', key: 'f0616092' },
+  { id: 'M018', key: 'b9df0135' },
+  { id: 'M019', key: '65ce07c2' },
+  { id: 'M020', key: '5373f1e7' },
+  { id: 'M021', key: 'fc7e426b' },
+  { id: 'M022', key: 'a6b8eb6d' },
+  { id: 'M023', key: 'fba8d617' },
+  { id: 'M024', key: '85395c9e' },
+  { id: 'M025', key: '187fabca' },
+  { id: 'M026', key: '4d578557' },
+  { id: 'F001', key: '9c76ba92' },
+  { id: 'F002', key: '756948e7' },
+  { id: 'F003', key: 'a5b6fd19' },
+  { id: 'F004', key: '4cce2f46' },
+  { id: 'F005', key: 'a0aa0a38' },
+  { id: 'F006', key: '2f718f82' },
+  { id: 'F007', key: '5961903d' },
+  { id: 'F008', key: '1ccb090c' },
+  { id: 'F009', key: '2cdd1d38' },
+  { id: 'F010', key: '91d7ced5' },
+  { id: 'F011', key: '425d9679' },
+  { id: 'F012', key: '34d7d5c2' },
+  { id: 'F013', key: '455cd6a0' },
+  { id: 'F014', key: 'd880d5f1' },
+  { id: 'F015', key: 'ed85df8e' },
+  { id: 'F016', key: 'cb9f9ac7' },
+  { id: 'F017', key: 'd9a8820c' },
+  { id: 'F018', key: 'e39f0eec' },
+  { id: 'F019', key: '719507cb' },
+  { id: 'STU-43KD4D', key: 'bda1d8d1' },
+  { id: 'STU-REJBD4', key: '4952ee88' },
+  { id: 'STU-HY2ODY', key: 'b5268eff' },
+  { id: 'STU-5TTYGI', key: 'f2cea22e' },
+  { id: 'STU-NTPNZJ', key: '539bcb43' },
+  { id: 'STU-AT7OKK', key: '0386fdc1' },
+  { id: 'STU-X59KEJ', key: 'be1ad0cc' },
+  { id: 'STU-URAV9L', key: '6896099e' },
+  { id: 'STU-TCU3BN', key: 'b4be22fe' },
+  { id: 'STU-HF36DZ', key: '90861371' },
+  { id: 'STU-0MXN2L', key: '4b394549' },
+  { id: 'STU-R0QQMF', key: '0f9a96da' },
+  { id: 'STU-HLHPZZ', key: 'b0e15bed' },
+  { id: 'STU-1T7PQZ', key: 'efaed26c' },
+  { id: 'STU-EF02OS', key: '09333bac' },
+  { id: 'STU-GKRAH7', key: 'bf8d4816' },
+  { id: 'STU-STQ70L', key: '95d6a233' },
+  { id: 'STU-ATPF7C', key: 'f6fc223f' },
+  { id: 'STU-5YHAHY', key: '2903ebcc' },
+  { id: 'STU-LMMVAC', key: '24505381' },
+  { id: 'STU-8E3OSQ', key: 'af6be4c8' },
+  { id: 'STU-XF0VLB', key: 'b586ddac' },
+  { id: 'STU-NW7M37', key: '7f8eb7ff' },
+  { id: 'STU-5O876C', key: '612206d0' },
+  { id: 'STU-YM3LZ8', key: 'e1f02ef8' },
+  { id: 'STU-JRKCGL', key: 'c2213302' },
+  { id: 'STU-XJMHT4', key: 'bdb7af02' },
+  { id: 'STU-N3ZSPR', key: '7f56cb95' },
+  { id: 'STU-OSJ8UC', key: 'bcd671e5' },
+  { id: 'STU-T9B54P', key: '77e3aacf' },
+  { id: 'STU-4HC2L5', key: 'bc06efad' },
+  { id: 'STU-P98YAY', key: 'af66d55e' },
+  { id: 'STU-A4LXVX', key: '26c5bd53' },
+  { id: 'STU-QPRDVF', key: '69e6d18e' },
+  { id: 'STU-UDSTMZ', key: 'ba33d79f' },
+  { id: 'STU-9YKXJL', key: '15e56613' },
+  { id: 'STU-G1RJC7', key: '29065ec3' },
+  { id: 'STU-7G9M3L', key: 'e70206ad' },
+  { id: 'STU-RW4TO8', key: '8336ecce' },
+  { id: 'STU-9X0YXY', key: '8391d6d7' },
+  { id: 'STU-0GN021', key: 'a5484e21' },
+  { id: 'STU-EYSNE0', key: '702d32aa' },
+  { id: 'STU-MACRJU', key: '4b35569e' },
+  { id: 'STU-A8FXSY', key: 'd4e50f5e' },
+  { id: 'STU-UGJ93N', key: '93316a39' },
+  { id: 'STU-AIXPC8', key: 'e4a92c04' },
+  { id: 'STU-HU30BK', key: 'cbcaa25e' },
+];

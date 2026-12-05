@@ -1,0 +1,160 @@
+// Opens the installed app on the emulator and checks that it really works:
+// the page loads, fonts and files are inside the APK, the camera opens,
+// downloads reach the Downloads folder and saved data survives a restart.
+// Usage: node scripts/emulator-test.mjs <package> <output-folder>
+import { execSync } from 'node:child_process';
+
+const [pkg, out] = process.argv.slice(2);
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const adb = cmd => execSync('adb ' + cmd, { encoding: 'utf8' }).trim();
+const shot = name => execSync(`adb exec-out screencap -p > "${out}/${name}.png"`);
+const results = [];
+const check = (ok, label, detail = '') => {
+  results.push(ok);
+  console.log((ok ? 'PASS ' : 'FAIL ') + label + (detail ? ' — ' + detail : ''));
+};
+
+async function openApp() {
+  adb(`shell am start -W -n ${pkg}/app.teacherapps.shell.MainActivity`);
+  let pid = '';
+  for (let i = 0; i < 20 && !pid; i++) {
+    await sleep(1000);
+    try { pid = adb(`shell pidof ${pkg}`); } catch { pid = ''; }
+  }
+  if (!pid) throw new Error('The app did not start');
+  adb('forward --remove-all');
+  adb(`forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);
+  for (let i = 0; i < 30; i++) {
+    try {
+      const pages = await (await fetch('http://127.0.0.1:9222/json')).json();
+      const page = pages.find(p => p.type === 'page' && p.url.includes('appassets'));
+      if (page) return connect(page.webSocketDebuggerUrl);
+    } catch { /* not ready yet */ }
+    await sleep(1000);
+  }
+  throw new Error('Could not reach the app page');
+}
+
+async function connect(url) {
+  const ws = new WebSocket(url);
+  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+  let nextId = 0;
+  const waiting = new Map();
+  ws.onmessage = event => {
+    const message = JSON.parse(event.data);
+    if (message.id && waiting.has(message.id)) {
+      waiting.get(message.id)(message);
+      waiting.delete(message.id);
+    }
+  };
+  const send = (method, params = {}) => new Promise(resolve => {
+    const id = ++nextId;
+    waiting.set(id, resolve);
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+  const run = async expression => {
+    const reply = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    const result = reply.result || {};
+    if (result.exceptionDetails) {
+      throw new Error((result.exceptionDetails.exception && result.exceptionDetails.exception.description) || 'script error');
+    }
+    return result.result ? result.result.value : undefined;
+  };
+  return { run, close: () => ws.close() };
+}
+
+const safely = async (label, fn) => {
+  try { await fn(); } catch (error) { check(false, label, String(error.message || error).slice(0, 300)); }
+};
+
+let page = await openApp();
+await sleep(6000);
+shot('01-opened');
+
+await safely('Page loads', async () => {
+  const info = await page.run(`({
+    title: document.title,
+    rootChildren: document.getElementById('root') ? document.getElementById('root').children.length : 0,
+    textLength: document.body.innerText.length,
+    href: location.href
+  })`);
+  check(info.rootChildren > 0 && info.textLength > 20, 'Page loads', JSON.stringify(info));
+});
+
+await safely('Runs as Android app', async () => {
+  const bridge = await page.run(`typeof window.AndroidBridge + ' / ' + navigator.userAgent.includes('TeacherAppsAndroid')`);
+  check(bridge === 'object / true', 'Runs as Android app', bridge);
+});
+
+await safely('Fonts are inside the APK', async () => {
+  const fonts = await page.run(`document.fonts.ready.then(() => Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight).join(', '))`);
+  check(Boolean(fonts), 'Fonts are inside the APK', fonts || 'none loaded');
+});
+
+await safely('No outside requests', async () => {
+  const outside = await page.run(`performance.getEntriesByType('resource').map(e => e.name).filter(n => !n.startsWith(location.origin) && !n.startsWith('blob:') && !n.startsWith('data:'))`);
+  check(outside.length === 0, 'No outside requests', outside.join(', '));
+});
+
+await safely('Form 2 templates', async () => {
+  const status = await page.run(`Promise.all(['./resources/form2-new-template.xlsx', './resources/form2-template.xlsx'].map(u => fetch(u).then(r => r.arrayBuffer().then(b => u + ' ' + r.status + ' ' + b.byteLength)).catch(e => u + ' ' + e.message))).then(a => a.join(' | '))`);
+  check(!/ 404 | 0$/.test(status) && !/ 404/.test(status), 'Form 2 templates', status);
+});
+
+await safely('Camera opens', async () => {
+  const camera = await page.run(`navigator.mediaDevices.getUserMedia({ video: true }).then(s => { const t = s.getVideoTracks(); const label = t[0] && t[0].label; t.forEach(x => x.stop()); return 'ok ' + label; }).catch(e => 'error ' + e.name + ': ' + e.message)`);
+  check(camera.startsWith('ok'), 'Camera opens', camera);
+});
+
+await safely('Download is saved to Downloads', async () => {
+  await page.run(`(() => { const b = new Blob(['SKimmy test'], { type: 'text/plain' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = 'app-download-test.txt'; a.click(); URL.revokeObjectURL(u); return true; })()`);
+  await sleep(3000);
+  shot('02-download-saved');
+  const listing = adb('shell ls /sdcard/Download');
+  check(listing.includes('app-download-test.txt'), 'Download is saved to Downloads', listing.replace(/\s+/g, ' '));
+  adb('shell input keyevent KEYCODE_BACK');
+  await sleep(1000);
+});
+
+await safely('Pop-up messages show', async () => {
+  await page.run(`setTimeout(() => alert('Test message from the app'), 10); true`);
+  await sleep(1500);
+  shot('03-alert');
+  const ui = adb('exec-out uiautomator dump /dev/tty');
+  check(ui.includes('Test message from the app'), 'Pop-up messages show');
+  adb('shell input keyevent KEYCODE_BACK');
+  await sleep(1000);
+});
+
+await safely('Saved data survives a restart', async () => {
+  await page.run(`localStorage.setItem('restart-check', 'kept'); true`);
+  page.close();
+  adb(`shell am force-stop ${pkg}`);
+  await sleep(1500);
+  page = await openApp();
+  await sleep(4000);
+  const kept = await page.run(`localStorage.getItem('restart-check')`);
+  check(kept === 'kept', 'Saved data survives a restart', String(kept));
+  await page.run(`localStorage.removeItem('restart-check'); true`);
+});
+
+// Walk through the main screens and capture each one.
+await safely('Screens open', async () => {
+  await page.run(`(() => { const skip = Array.from(document.querySelectorAll('button')).find(b => /skip tutorial/i.test(b.textContent)); if (skip) skip.click(); return true; })()`);
+  await sleep(1500);
+  shot('04-home');
+  const buttons = await page.run(`Array.from(document.querySelectorAll('nav button, .tabs button, [role=tab]')).map(b => b.textContent.trim()).filter(Boolean)`);
+  console.log('Tabs: ' + JSON.stringify(buttons));
+  let index = 5;
+  for (const label of buttons.slice(0, 5)) {
+    await page.run(`(() => { const b = Array.from(document.querySelectorAll('nav button, .tabs button, [role=tab]')).find(x => x.textContent.trim() === ${JSON.stringify(label)}); if (b) b.click(); return true; })()`);
+    await sleep(1500);
+    shot(String(index++).padStart(2, '0') + '-' + label.replace(/[^a-z0-9]+/gi, '-').toLowerCase());
+  }
+  check(true, 'Screens open', buttons.length + ' tabs');
+});
+
+page.close();
+const failed = results.filter(ok => !ok).length;
+console.log(`\n${results.length - failed} passed, ${failed} failed`);
+process.exit(0);

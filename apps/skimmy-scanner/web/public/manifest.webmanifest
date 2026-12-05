@@ -1,0 +1,15 @@
+{
+  "name": "SKimmy Scanner",
+  "short_name": "SKimmy",
+  "description": "You come, I scan. Classroom QR attendance and Form 2.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#4a5fe0",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

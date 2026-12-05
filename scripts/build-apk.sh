@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Builds one classroom app into an APK.
+# Usage: scripts/build-apk.sh <app-folder> <build-number> [test]
+set -euo pipefail
+APP="$1"
+BUILD_NUMBER="${2:-1}"
+VARIANT="${3:-release}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CONF="$ROOT/apps/$APP/app.json"
+get() { node -e 'const c = require(process.argv[1]); process.stdout.write(String(c[process.argv[2]] ?? ""))' "$CONF" "$1"; }
+
+ASSETS="$ROOT/android/web-assets/$APP"
+rm -rf "$ASSETS"
+mkdir -p "$ASSETS/www"
+cp -R "$ROOT/apps/$APP/web/dist/." "$ASSETS/www/"
+
+WEB_DEBUG=false
+SUFFIX=""
+if [ "$VARIANT" = "test" ]; then WEB_DEBUG=true; SUFFIX="-test"; fi
+
+cd "$ROOT/android"
+gradle --no-daemon --console=plain assembleRelease \
+  -PappId="$(get appId)" \
+  -PappName="$(get appName)" \
+  -PthemeColor="$(get themeColor)" \
+  -PbackgroundColor="$(get backgroundColor)" \
+  -Porientation="$(get orientation)" \
+  -PversionCode="$BUILD_NUMBER" \
+  -PversionName="1.0.$BUILD_NUMBER" \
+  -PwebDebug="$WEB_DEBUG" \
+  -PwebAssets="$ASSETS" \
+  -PappRes="$ROOT/apps/$APP/android-res"
+
+mkdir -p "$ROOT/out"
+NAME="$(get appName | tr -c 'A-Za-z0-9\n' '-')"
+cp app/build/outputs/apk/release/app-release.apk "$ROOT/out/$NAME-1.0.$BUILD_NUMBER$SUFFIX.apk"
+ls -la "$ROOT/out"
