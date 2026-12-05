@@ -127,6 +127,9 @@ jobs:
         with:
           name: test-${{ matrix.app }}
           path: test-output
+      - name: Save the test results on the test-results/<app> branch
+        if: always()
+        run: bash scripts/publish-branch.sh "test-results/${{ matrix.app }}" test-output
 
   release:
     needs: [list, build]
@@ -158,3 +161,11 @@ jobs:
             gh release delete-asset "$TAG" "$old" --yes
           done
           gh release upload "$TAG" out/*.apk --clobber
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Save the APK on the apk/<app> branch
+        run: |
+          if ls out/*.apk > /dev/null 2>&1; then
+            cd repo && bash scripts/publish-branch.sh "apk/${{ matrix.app }}" ../out
+          fi

@@ -131,6 +131,11 @@ await safely('Pop-up messages show', async () => {
 
 await safely('Saved data survives a restart', async () => {
   await page.run(`localStorage.setItem('restart-check', 'kept'); true`);
+  // Like a teacher would: keep using the app a moment, switch away, and
+  // later Android closes the app in the background.
+  await sleep(8000);
+  adb('shell input keyevent KEYCODE_HOME');
+  await sleep(3000);
   page.close();
   adb(`shell am force-stop ${pkg}`);
   await sleep(1500);
