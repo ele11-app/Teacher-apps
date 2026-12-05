@@ -1,10 +1,13 @@
 // Opens the installed app on the emulator and checks that it really works:
 // the page loads, fonts and files are inside the APK, the camera opens,
 // downloads reach the Downloads folder and saved data survives a restart.
-// Usage: node scripts/emulator-test.mjs <package> <output-folder>
+// Usage: node scripts/emulator-test.mjs <package> <output-folder> <app.json>
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
-const [pkg, out] = process.argv.slice(2);
+const [pkg, out, appJson] = process.argv.slice(2);
+const appConfig = appJson ? JSON.parse(readFileSync(appJson, 'utf8')) : {};
+const extraFiles = appConfig.checkFiles || [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const adb = cmd => execSync('adb ' + cmd, { encoding: 'utf8' }).trim();
 const shot = name => execSync(`adb exec-out screencap -p > "${out}/${name}.png"`);
@@ -96,9 +99,9 @@ await safely('No outside requests', async () => {
   check(outside.length === 0, 'No outside requests', outside.join(', '));
 });
 
-await safely('Form 2 templates', async () => {
-  const status = await page.run(`Promise.all(['./resources/form2-new-template.xlsx', './resources/form2-template.xlsx'].map(u => fetch(u).then(r => r.arrayBuffer().then(b => u + ' ' + r.status + ' ' + b.byteLength)).catch(e => u + ' ' + e.message))).then(a => a.join(' | '))`);
-  check(!/ 404 | 0$/.test(status) && !/ 404/.test(status), 'Form 2 templates', status);
+await safely('Files inside the APK load', async () => {
+  const files = await page.run(`Promise.all(Array.from(document.querySelectorAll('link[rel=manifest], link[rel=icon]')).map(l => l.href).concat(${JSON.stringify(extraFiles)}.map(f => new URL(f, location.href).href)).map(u => fetch(u).then(r => r.arrayBuffer().then(b => u.split('/').pop() + ' ' + r.status + ' ' + b.byteLength)).catch(e => u + ' ' + e.message))).then(a => a.join(' | '))`);
+  check(!/ (404|500) /.test(files) && !/ 0( |$)/.test(files), 'Files inside the APK load', files);
 });
 
 await safely('Camera opens', async () => {

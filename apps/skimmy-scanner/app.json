@@ -3,5 +3,8 @@
   "appName": "SKimmy Scanner",
   "themeColor": "#4a5fe0",
   "backgroundColor": "#f3f6fb",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "checkFiles": [
+    "./resources/form2-new-template.xlsx"
+  ]
 }

@@ -2,7 +2,7 @@ const CACHE_NAME = 'qr-attendance-record-shell-v2';
 const APP_ROOT = new URL('./', self.location.href);
 const INDEX_URL = new URL('index.html', APP_ROOT).href;
 // Files the app needs offline that are not referenced from index.html.
-const PRECACHE_RESOURCES = ['resources/form2-new-template.xlsx', 'resources/form2-template.xlsx'];
+const PRECACHE_RESOURCES = ['resources/form2-new-template.xlsx'];
 const ASSET_TYPES = ['.js', '.css', '.webmanifest', '.json', '.png', '.svg', '.ico', '.woff', '.woff2'];
 
 // Save the app shell, its scripts and styles, and the Form 2 templates on the
