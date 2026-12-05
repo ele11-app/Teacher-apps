@@ -9,8 +9,16 @@ const [pkg, out, appJson] = process.argv.slice(2);
 const appConfig = appJson ? JSON.parse(readFileSync(appJson, 'utf8')) : {};
 const extraFiles = appConfig.checkFiles || [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const adb = cmd => execSync('adb ' + cmd, { encoding: 'utf8' }).trim();
-const shot = name => execSync(`adb exec-out screencap -p > "${out}/${name}.png"`);
+const adb = cmd => execSync('adb ' + cmd, { encoding: 'utf8', timeout: 90000 }).trim();
+// Screenshots help me review the app but are not checks: a failed one is noted and skipped.
+const shot = name => {
+  try {
+    execSync(`adb exec-out screencap -p > "${out}/${name}.png"`, { timeout: 60000 });
+  } catch (error) {
+    console.log('(screenshot ' + name + ' skipped: ' + String(error.message).split('\n')[0] + ')');
+    try { execSync('adb wait-for-device', { timeout: 120000 }); } catch { /* emulator gone */ }
+  }
+};
 const results = [];
 const check = (ok, label, detail = '') => {
   results.push(ok);
