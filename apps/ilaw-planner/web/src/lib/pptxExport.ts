@@ -51,9 +51,10 @@ function contain(pic: PictureRef, x: number, y: number, w: number, h: number) {
 
 function credit(pic: PictureRef, language: string): string {
     const fil = language === 'Filipino';
-    if (pic.source === 'teacher') return '';
+    if (pic.source === 'teacher' || pic.source === 'diagram') return '';
     if (pic.source === 'ai') return fil ? 'Larawang gawa ng AI' : 'AI-generated illustration';
-    const via = pic.source === 'wikimedia' ? (fil ? 'mula sa Wikimedia Commons' : 'via Wikimedia Commons') : fil ? 'mula sa Openverse' : 'via Openverse';
+    const site = pic.source === 'wikimedia' ? 'Wikimedia Commons' : pic.source === 'pixabay' ? 'Pixabay' : pic.source === 'pexels' ? 'Pexels' : 'Openverse';
+    const via = (fil ? 'mula sa ' : 'via ') + site;
     return (fil ? 'Larawan: ' : 'Photo: ') + [pic.creator, pic.license, via].filter(Boolean).join(', ');
 }
 

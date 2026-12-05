@@ -2,7 +2,7 @@
 // with the teacher's own free key (saved only on this phone).
 
 /** How long one AI request may take (phones on mobile data can be slow). */
-export const AI_TIME_LIMIT_MS = 60000;
+export const AI_TIME_LIMIT_MS = 45000;
 
 /** Shown when no key is saved yet. */
 export const NO_KEY_MESSAGE =
@@ -172,12 +172,15 @@ interface GeminiReq {
     parts: Record<string, unknown>[];
     maxTokens: number;
     schema?: Record<string, unknown>;
+    /** 'lite': try the faster Flash-Lite models first (for quick checks such as choosing pictures). */
+    prefer?: 'lite';
 }
 
 /** One generateContent call, trying the next model when one is gone, overloaded, or its free limit is used up. */
 async function gemini(key: string, req: GeminiReq): Promise<string> {
     const deadline = Date.now() + AI_TIME_LIMIT_MS;
-    const all = await modelsFor(key, deadline);
+    const listed = await modelsFor(key, deadline);
+    const all = req.prefer === 'lite' ? [...listed.filter((m) => /lite/.test(m)), ...listed.filter((m) => !/lite/.test(m))] : listed;
     const now = Date.now();
     const isBusy = (m: string) => (busyUntil.get(m) || 0) > now;
     const models = [...all.filter((m) => !isBusy(m)), ...all.filter(isBusy)];
@@ -281,6 +284,8 @@ export interface JsonOpts {
     fresh: boolean;
     /** The teacher's own Gemini key, if any. */
     key?: string;
+    /** 'lite': try the faster Flash-Lite models first (smaller side parts), leaving Flash's free limit for the main parts. */
+    prefer?: 'lite';
 }
 
 /** A structured (JSON) answer. */
@@ -292,6 +297,7 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
         parts: [{ text: o.content ? o.prompt + '\n\nCONTENT TO READ:\n' + o.content : o.prompt }],
         maxTokens: o.maxTokens,
         schema: o.schema,
+        prefer: o.prefer,
     });
     const parsed = parseJson(text);
     if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
@@ -299,10 +305,10 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
 }
 
 /** A structured (JSON) answer about text and pictures sent together (e.g. which photo fits a slide). */
-export async function aiJsonParts(o: { system: string; parts: Record<string, unknown>[]; schema: Record<string, unknown>; maxTokens: number; key?: string }): Promise<unknown> {
+export async function aiJsonParts(o: { system: string; parts: Record<string, unknown>[]; schema: Record<string, unknown>; maxTokens: number; key?: string; prefer?: 'lite' }): Promise<unknown> {
     const key = await geminiKey(o.key || '');
     if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
-    const text = await gemini(key, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema });
+    const text = await gemini(key, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer });
     const parsed = parseJson(text);
     if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
     return parsed;

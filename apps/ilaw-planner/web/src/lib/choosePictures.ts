@@ -27,19 +27,20 @@ export interface LessonInfo {
 /** The fitting picture for each need that has one (by need id). Never throws. */
 export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, used: Set<string>): Promise<Record<string, FoundPicture>> {
     const found: Record<string, FoundPicture> = {};
-    const lists: { need: PictureNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] }[] = [];
-    for (const need of needs) {
-        try {
-            const candidates = await findCandidates(need.search || need.subject, used, 6);
-            const checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
-            const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
-            if (keep.length) {
-                lists.push({ need, candidates: keep.map((x) => x.c), images: keep.map((x) => x.img as { data: string; mimeType: string }) });
+    // All the searches run at the same time (they used to run one after another, which was slow).
+    const gathered = await Promise.all(
+        needs.map(async (need) => {
+            try {
+                const candidates = await findCandidates(need.search || need.subject, used, 7);
+                const checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
+                const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
+                return keep.length ? { need, candidates: keep.map((x) => x.c), images: keep.map((x) => x.img as { data: string; mimeType: string }) } : null;
+            } catch {
+                return null;
             }
-        } catch {
-            // no candidates for this one
-        }
-    }
+        }),
+    );
+    const lists = gathered.filter((l): l is { need: PictureNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] } => !!l);
     if (!lists.length) return found;
     let picks: { item: string; best: number }[] = [];
     try {
@@ -56,17 +57,19 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
         // The check could not run (e.g. today's free limit is used up): no pictures rather than unchecked ones.
         return found;
     }
-    for (const pick of picks) {
-        const list = lists.find((l) => l.need.id === pick.item);
-        const cand = list && list.candidates[pick.best - 1];
-        if (!list || !cand || used.has(cand.fullUrl)) continue;
-        try {
-            found[list.need.id] = await downloadCandidate(cand);
+    await Promise.all(
+        picks.map(async (pick) => {
+            const list = lists.find((l) => l.need.id === pick.item);
+            const cand = list && list.candidates[pick.best - 1];
+            if (!list || !cand || used.has(cand.fullUrl)) return;
             used.add(cand.fullUrl);
-        } catch {
-            // could not download the chosen one: leave it out
-        }
-    }
+            try {
+                found[list.need.id] = await downloadCandidate(cand);
+            } catch {
+                // could not download the chosen one: leave it out
+            }
+        }),
+    );
     return found;
 }
 
@@ -86,20 +89,21 @@ export type RecheckResult = { action: 'keep' } | { action: 'replace'; picture: F
  */
 export async function recheckPictures(needs: RecheckNeed[], lesson: LessonInfo, used: Set<string>): Promise<Record<string, RecheckResult>> {
     const out: Record<string, RecheckResult> = {};
-    const lists: { need: RecheckNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] }[] = [];
-    for (const need of needs) {
-        let candidates: PictureCandidate[] = [];
-        let checked: ({ data: string; mimeType: string } | null)[] = [];
-        try {
-            candidates = await findCandidates(need.search || need.subject, used, 5);
-            checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
-        } catch {
-            candidates = [];
-        }
-        const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
-        // Image 1 is always the picture used now.
-        lists.push({ need, candidates: keep.map((x) => x.c), images: [need.current, ...keep.map((x) => x.img as { data: string; mimeType: string })] });
-    }
+    const lists = await Promise.all(
+        needs.map(async (need) => {
+            let candidates: PictureCandidate[] = [];
+            let checked: ({ data: string; mimeType: string } | null)[] = [];
+            try {
+                candidates = await findCandidates(need.search || need.subject, used, 7);
+                checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
+            } catch {
+                candidates = [];
+            }
+            const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
+            // Image 1 is always the picture used now.
+            return { need, candidates: keep.map((x) => x.c), images: [need.current, ...keep.map((x) => x.img as { data: string; mimeType: string })] };
+        }),
+    );
     // A few pictures per AI request.
     for (let start = 0; start < lists.length; start += 5) {
         const batch = lists.slice(start, start + 5);

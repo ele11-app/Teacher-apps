@@ -1,4 +1,5 @@
 import type { SlideDeck } from './lib/slides';
+import type { DiagramSpec } from './lib/diagram';
 
 export type Lang = 'English' | 'Filipino';
 export type PlanMode = 'daily' | 'weekly' | 'custom';
@@ -259,6 +260,8 @@ export interface SessionMaterials {
         wordCards: string[];
         /** The one picture asked for (empty subject = none). */
         picture?: { subject: string; search: string; caption: string };
+        /** A diagram the app draws itself from exact data (instead of a photo). */
+        diagram?: DiagramSpec | null;
     };
     factCheck: string[];
     /** The picture added for the visual aid: undefined while it is being found, null when none could be added. */
@@ -272,7 +275,7 @@ export interface PictureRef {
     subject: string;
     caption: string;
     /** teacher = a picture the teacher added (e.g., made in Canva or the Gemini app). */
-    source: 'wikimedia' | 'openverse' | 'ai' | 'teacher';
+    source: 'wikimedia' | 'openverse' | 'pixabay' | 'pexels' | 'diagram' | 'ai' | 'teacher';
     /** Who made it (found photos). */
     creator: string;
     license: string;

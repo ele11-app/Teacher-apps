@@ -43,10 +43,18 @@ import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -366,6 +374,63 @@ public class MainActivity extends Activity {
                 PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter(name);
                 printManager.print(name, adapter, new PrintAttributes.Builder().build());
             });
+        }
+
+        /**
+         * Downloads a file for the page (https only, up to 8 MB) and hands it back as base64 through
+         * window.__androidHttp(id, reply). Used for photo sites whose files the page may not read directly.
+         */
+        @JavascriptInterface
+        public void httpGet(String url, String headersJson, String requestId) {
+            new Thread(() -> {
+                JSONObject reply = new JSONObject();
+                HttpURLConnection connection = null;
+                try {
+                    Uri uri = Uri.parse(url);
+                    if (!"https".equals(uri.getScheme())) throw new IllegalArgumentException("Only https addresses are allowed");
+                    connection = (HttpURLConnection) new URL(url).openConnection();
+                    connection.setConnectTimeout(15000);
+                    connection.setReadTimeout(25000);
+                    connection.setInstanceFollowRedirects(true);
+                    connection.setRequestProperty("User-Agent", "TeacherApps/1.0 (Android)");
+                    if (headersJson != null && !headersJson.isEmpty()) {
+                        JSONObject headers = new JSONObject(headersJson);
+                        Iterator<String> names = headers.keys();
+                        while (names.hasNext()) {
+                            String name = names.next();
+                            connection.setRequestProperty(name, headers.getString(name));
+                        }
+                    }
+                    int status = connection.getResponseCode();
+                    InputStream in = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    if (in != null) {
+                        byte[] buffer = new byte[16384];
+                        int read;
+                        while ((read = in.read(buffer)) > 0) {
+                            out.write(buffer, 0, read);
+                            if (out.size() > 8 * 1024 * 1024) throw new IllegalStateException("The file is too large");
+                        }
+                        in.close();
+                    }
+                    reply.put("status", status);
+                    reply.put("type", connection.getContentType() == null ? "" : connection.getContentType());
+                    reply.put("data", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+                } catch (Exception e) {
+                    try {
+                        reply = new JSONObject();
+                        reply.put("error", String.valueOf(e.getMessage()));
+                    } catch (JSONException ignored) {
+                        // reply stays empty: the page treats it as a failed download
+                    }
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+                final String script = "window.__androidHttp && window.__androidHttp(" + JSONObject.quote(requestId) + "," + reply + ")";
+                runOnUiThread(() -> {
+                    if (webView != null) webView.evaluateJavascript(script, null);
+                });
+            }).start();
         }
 
         @JavascriptInterface

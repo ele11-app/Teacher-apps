@@ -16,6 +16,10 @@ function int(description?: string): Schema {
     return description ? { type: 'integer', description } : { type: 'integer' };
 }
 
+function num(description?: string): Schema {
+    return description ? { type: 'number', description } : { type: 'number' };
+}
+
 function obj(properties: Record<string, Schema>, description?: string): Schema {
     const base: Schema = { type: 'object', properties, required: Object.keys(properties) };
     if (description) base.description = description;
@@ -225,6 +229,33 @@ export const MATERIALS_SCHEMA: Schema = obj({
             subject: str('What the one picture shows, or empty'),
             search: str('2-5 English words to find a free photo or diagram of it, or empty'),
             caption: str('One sentence telling learners what to notice, or empty'),
+        }),
+        diagram: obj({
+            kind: { type: 'string', enum: ['none', 'coordinates', 'bar', 'line', 'cycle', 'flow', 'timeline'], description: 'The kind of diagram the app should draw, or none' },
+            title: str('Diagram title'),
+            xLabel: str('x-axis title (coordinates, bar, line), or empty'),
+            yLabel: str('y-axis title (coordinates, bar, line), or empty'),
+            xMin: num('Lowest x value shown (coordinates, line), or 0'),
+            xMax: num('Highest x value shown (coordinates, line), or 0'),
+            xStep: num('Distance between x grid lines, or 0'),
+            yMin: num('Lowest y value shown, or 0'),
+            yMax: num('Highest y value shown, or 0'),
+            yStep: num('Distance between y grid lines, or 0'),
+            xUnit: str('Unit written after x values, e.g. "°E", or empty'),
+            yUnit: str('Unit written after y values, e.g. "°N" or " mm", or empty'),
+            points: {
+                type: 'array',
+                items: obj({ label: str('Short label, may include the values'), x: num('x value (for bar: 0)'), y: num('y value') }),
+                description: 'coordinates: points to plot; line: data points; bar: one bar each (label and y); otherwise empty',
+            },
+            shape: strArr('coordinates: labels of the points joined in order by a thick line (e.g. a boundary), or empty'),
+            shapeClosed: { type: 'boolean', description: 'true when the shape line returns to the first point' },
+            shapeLabel: str('Text written inside the shape, or empty'),
+            items: {
+                type: 'array',
+                items: obj({ label: str('Stage or event'), detail: str('One short phrase') }),
+                description: 'cycle, flow, timeline: 3-8 stages or events in order; otherwise empty',
+            },
         }),
     }),
     factCheck: strArr('Specific facts (names, dates, numbers) the teacher should verify before class'),

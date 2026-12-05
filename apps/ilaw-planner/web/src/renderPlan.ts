@@ -214,6 +214,9 @@ const EN: Labels = {
     picPhoto: 'Photo',
     viaCommons: 'via Wikimedia Commons',
     viaOpenverse: 'via Openverse',
+    viaPixabay: 'via Pixabay',
+    viaPexels: 'via Pexels',
+    picDiagram: 'Diagram drawn by the app from the plan\'s data. Check the values before using it.',
     picAi: 'AI-generated illustration, not a photograph. Check that it is accurate before using it.',
     wordCards: 'Word cards',
     factCheck: 'Verify before class',
@@ -386,6 +389,9 @@ const FIL: Labels = {
     picPhoto: 'Larawan',
     viaCommons: 'mula sa Wikimedia Commons',
     viaOpenverse: 'mula sa Openverse',
+    viaPixabay: 'mula sa Pixabay',
+    viaPexels: 'mula sa Pexels',
+    picDiagram: 'Diagram na iginuhit ng app mula sa datos ng plano. Suriin muna ang mga halaga bago gamitin.',
     picAi: 'Ilustrasyong gawa ng AI, hindi tunay na litrato. Suriin muna kung tama bago gamitin.',
     wordCards: 'Word cards',
     factCheck: 'Suriin bago magklase',
@@ -843,13 +849,16 @@ function pictureBlock(m: SessionMaterials, k: number, L: Labels, pics: Record<st
 
 /** Figure kD: the picture with its caption and credit. */
 function figureHtml(pic: PictureRef, k: number, L: Labels, src: string): string {
+    const via =
+        pic.source === 'wikimedia' ? L.viaCommons : pic.source === 'pixabay' ? L.viaPixabay : pic.source === 'pexels' ? L.viaPexels : L.viaOpenverse;
     const credit =
         pic.source === 'ai'
             ? esc(L.picAi)
-            : pic.source === 'teacher'
-              ? esc(L.picTeacher)
-              : esc(L.picPhoto + ': ' + pic.creator + ', ' + pic.license + ', ' + (pic.source === 'wikimedia' ? L.viaCommons : L.viaOpenverse)) +
-                (pic.link ? ' &ndash; ' + esc(pic.link) : '');
+            : pic.source === 'diagram'
+              ? esc(L.picDiagram)
+              : pic.source === 'teacher'
+                ? esc(L.picTeacher)
+                : esc(L.picPhoto + ': ' + pic.creator + ', ' + pic.license + ', ' + via) + (pic.link ? ' &ndash; ' + esc(pic.link) : '');
     return (
         '<figure class="pic" data-k="' + k + '"><img data-pic-id="' + esc(pic.id) + '"' + (src ? ' src="' + esc(src) + '"' : '') + ' alt="' + esc(pic.subject || pic.caption) + '" data-w="' + pic.width + '" data-h="' + pic.height + '">' +
         '<figcaption><b>' + L.figure + ' ' + k + 'D.</b> ' + esc(pic.caption || pic.subject) + '<br><span class="credit">' + credit + '</span></figcaption></figure>'

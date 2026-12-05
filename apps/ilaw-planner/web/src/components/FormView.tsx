@@ -20,6 +20,7 @@ import type { BowLibraryView, Planner, PlannerActions } from './BowPanel';
 import BowPanel from './BowPanel';
 import RefsPanel from './RefsPanel';
 import AiPanel from './AiPanel';
+import PhotoKeysPanel from './PhotoKeysPanel';
 import ComboBox from './ComboBox';
 
 /** Sections typed before on this phone, newest first, offered as choices in the Section box. */
@@ -474,8 +475,10 @@ export default function FormView(props: Props) {
                             onChange={(e) => set('includePictures', e.target.checked)}
                         />
                         <span>
-                            <b>Add a picture to each visual aid:</b> the top free-to-use photo found online (Wikimedia Commons or Openverse, with credit). When none is
-                            found, the visual aid keeps its drawing description, and you can add your own picture later. Needs internet. Check each picture before class.
+                            <b>Add a picture to each visual aid:</b> maps on a grid, graphs, cycles, processes and timelines are drawn by the app from the lesson's exact
+                            facts; other pictures are free-to-use photos found online (Wikimedia Commons, Openverse, and Pixabay or Pexels if you add their free keys in
+                            step 7), with credit, and Gemini checks that each one fits the lesson. When none fits, the visual aid keeps its drawing description, and you can
+                            add your own picture later. Needs internet. Check each picture before class.
                         </span>
                     </label>
                 )}
@@ -619,6 +622,7 @@ export default function FormView(props: Props) {
                     <textarea className={inputCls + ' min-h-[80px]'} value={form.aiDeclaration} onChange={(e) => set('aiDeclaration', e.target.value)} />
                 </Field>
                 <AiPanel />
+                {form.includeMaterials !== false && form.includePictures !== false && <PhotoKeysPanel />}
                 <label className="flex items-start gap-2 text-sm text-stone-700">
                     <input type="checkbox" className="mt-0.5 h-4 w-4 accent-amber-600" checked={form.reviewFirst} onChange={(e) => set('reviewFirst', e.target.checked)} />
                     <span>

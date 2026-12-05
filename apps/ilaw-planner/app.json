@@ -20,6 +20,16 @@
       "label": "Choice lists open (position of school head)",
       "expr": "(async () => { const b = Array.from(document.querySelectorAll('button, a, [role=button]')).find(x => x.textContent.includes('MugnAi')); if (b) b.click(); await new Promise(r => setTimeout(r, 1500)); const el = document.querySelector('#school-head-position'); if (!el) return 'no box'; el.focus(); el.click(); await new Promise(r => setTimeout(r, 800)); const opts = Array.from(document.querySelectorAll('[role=listbox] [role=option]')).map(o => o.textContent); el.blur(); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return opts.length + ' choices: ' + opts.slice(0, 3).join(', '); })()",
       "expect": "^14 choices: Principal I, Principal II, Principal III"
+    },
+    {
+      "label": "The app's own downloader reaches Pixabay",
+      "expr": "new Promise(r => { const id = 'check-http'; const prev = window.__androidHttp; window.__androidHttp = (i, rep) => { if (i === id) { window.__androidHttp = prev; r((rep.status || 'error') + ' ' + (rep.error || rep.type || '')); } else if (prev) prev(i, rep); }; window.AndroidBridge.httpGet('https://pixabay.com/api/?key=not-a-real-key&q=volcano', '{}', id); setTimeout(() => r('timeout'), 25000); })",
+      "expect": "^(400|401|403) "
+    },
+    {
+      "label": "Diagrams can be drawn into pictures",
+      "expr": "new Promise(r => { const svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"#fff\"/><polygon points=\"50,250 50,150 120,80 300,80 300,250\" fill=\"#d62828\" fill-opacity=\"0.1\" stroke=\"#d62828\" stroke-width=\"5\"/><text x=\"200\" y=\"40\" font-size=\"24\" text-anchor=\"middle\">PAR</text></svg>'; const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 400; c.height = 300; c.getContext('2d').drawImage(img, 0, 0); r('png ' + c.toDataURL('image/png').length); }; img.onerror = () => r('failed'); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); })",
+      "expect": "^png [0-9]{4,}"
     }
   ],
   "screens": [

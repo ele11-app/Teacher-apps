@@ -120,17 +120,75 @@ export async function toJpeg(src: string): Promise<{ dataUrl: string; width: num
     return { dataUrl: canvas.toDataURL('image/jpeg', 0.82), width: w, height: h };
 }
 
-async function fetchWithTimeout(url: string, ms: number): Promise<Response> {
+// ---------- Downloading (with the Android app's own downloader as a fallback) ----------
+
+interface NativeReply {
+    status?: number;
+    type?: string;
+    data?: string;
+    error?: string;
+}
+type NativeBridge = { httpGet?: (url: string, headers: string, id: string) => void };
+const nativeWaiting = new Map<string, (r: NativeReply) => void>();
+let nativeCount = 0;
+
+function nativeBridge(): NativeBridge | null {
+    const b = (window as unknown as { AndroidBridge?: NativeBridge }).AndroidBridge;
+    return b && typeof b.httpGet === 'function' ? b : null;
+}
+
+if (typeof window !== 'undefined') {
+    (window as unknown as { __androidHttp?: (id: string, r: NativeReply) => void }).__androidHttp = (id, r) => {
+        const done = nativeWaiting.get(id);
+        if (done) {
+            nativeWaiting.delete(id);
+            done(r);
+        }
+    };
+}
+
+/** A download done by the Android app itself, for sites whose files a web page may not read directly. */
+function nativeGet(url: string, headers: Record<string, string>, ms: number): Promise<Response> {
+    const bridge = nativeBridge();
+    if (!bridge || !bridge.httpGet) return Promise.reject(new Error('Download failed.'));
+    return new Promise((resolve, reject) => {
+        nativeCount += 1;
+        const id = 'h' + nativeCount + '-' + Date.now();
+        const timer = window.setTimeout(() => {
+            nativeWaiting.delete(id);
+            reject(new Error('TIMEOUT'));
+        }, ms + 5000);
+        nativeWaiting.set(id, (r) => {
+            window.clearTimeout(timer);
+            if (r.error || typeof r.status !== 'number') {
+                reject(new Error(r.error || 'Download failed.'));
+                return;
+            }
+            const bin = atob(r.data || '');
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const type = (r.type || '').split(';')[0].trim() || 'application/octet-stream';
+            const status = r.status >= 200 && r.status <= 599 ? r.status : 500;
+            resolve(new Response(new Blob([bytes], { type }), { status, headers: { 'Content-Type': type } }));
+        });
+        bridge.httpGet!(url, JSON.stringify(headers), id);
+    });
+}
+
+async function fetchWithTimeout(url: string, ms: number, headers: Record<string, string> = {}): Promise<Response> {
     const ctl = new AbortController();
     const t = window.setTimeout(() => ctl.abort(), ms);
     try {
-        return await fetch(url, { signal: ctl.signal, credentials: 'omit' });
+        return await fetch(url, { signal: ctl.signal, credentials: 'omit', headers });
+    } catch (e) {
+        // The browser may refuse to hand over files from some sites; the Android app can fetch them itself.
+        if ((e as Error).name !== 'AbortError' && nativeBridge()) return nativeGet(url, headers, ms);
+        throw e;
     } finally {
         window.clearTimeout(t);
     }
 }
 
-/** Downloads an image and prepares it for the plan. */
 async function download(url: string): Promise<{ dataUrl: string; width: number; height: number }> {
     const res = await fetchWithTimeout(url, 15000);
     if (!res.ok) throw new Error('Download failed (' + res.status + ').');
@@ -145,7 +203,7 @@ export interface FoundPicture {
     dataUrl: string;
     width: number;
     height: number;
-    source: 'wikimedia' | 'openverse';
+    source: 'wikimedia' | 'openverse' | 'pixabay' | 'pexels';
     creator: string;
     license: string;
     link: string;
@@ -246,7 +304,7 @@ export async function findFreePicture(query: string): Promise<FoundPicture | nul
 export interface PictureCandidate {
     thumbUrl: string;
     fullUrl: string;
-    source: 'wikimedia' | 'openverse';
+    source: 'wikimedia' | 'openverse' | 'pixabay' | 'pexels';
     creator: string;
     license: string;
     link: string;
@@ -313,16 +371,87 @@ async function openverseCandidates(query: string, max: number): Promise<PictureC
     return out;
 }
 
-/** Search results from both collections, without pictures this plan already uses. */
+// ---------- Pixabay and Pexels (optional free keys, saved on this phone) ----------
+
+const PHOTO_KEYS = 'ilaw.photoKeys';
+
+export interface PhotoKeys {
+    pixabay: string;
+    pexels: string;
+}
+
+export function loadPhotoKeys(): PhotoKeys {
+    try {
+        const v = JSON.parse(localStorage.getItem(PHOTO_KEYS) || '{}') as Partial<PhotoKeys>;
+        return { pixabay: typeof v.pixabay === 'string' ? v.pixabay : '', pexels: typeof v.pexels === 'string' ? v.pexels : '' };
+    } catch {
+        return { pixabay: '', pexels: '' };
+    }
+}
+
+export function savePhotoKeys(keys: PhotoKeys): void {
+    try {
+        localStorage.setItem(PHOTO_KEYS, JSON.stringify({ pixabay: keys.pixabay.trim(), pexels: keys.pexels.trim() }));
+    } catch {
+        // storage blocked: the keys are used for this visit only
+    }
+}
+
+/** Up to `max` Pixabay results (free Pixabay License; the pictures are saved in the plan, as Pixabay asks). */
+async function pixabayCandidates(query: string, max: number, key: string): Promise<PictureCandidate[]> {
+    const url =
+        'https://pixabay.com/api/?key=' + encodeURIComponent(key) + '&q=' + encodeURIComponent(query.slice(0, 100)) +
+        '&image_type=all&safesearch=true&per_page=10&lang=en';
+    const res = await fetchWithTimeout(url, 12000);
+    if (!res.ok) return [];
+    const data = (await res.json()) as { hits?: Record<string, unknown>[] };
+    return (data.hits || [])
+        .filter((h) => h.webformatURL)
+        .slice(0, max)
+        .map((h) => ({
+            thumbUrl: String(h.webformatURL),
+            fullUrl: String(h.largeImageURL || h.webformatURL),
+            source: 'pixabay' as const,
+            creator: String(h.user || '').slice(0, 120) || 'Pixabay contributor',
+            license: 'Pixabay Content License',
+            link: String(h.pageURL || 'https://pixabay.com'),
+        }));
+}
+
+/** Up to `max` Pexels results (free Pexels License; photographer and Pexels are credited). */
+async function pexelsCandidates(query: string, max: number, key: string): Promise<PictureCandidate[]> {
+    const url = 'https://api.pexels.com/v1/search?per_page=8&query=' + encodeURIComponent(query.slice(0, 100));
+    const res = await fetchWithTimeout(url, 12000, { Authorization: key });
+    if (!res.ok) return [];
+    const data = (await res.json()) as { photos?: { url?: string; photographer?: string; src?: Record<string, string> }[] };
+    return (data.photos || [])
+        .filter((p) => p.src && (p.src.medium || p.src.large))
+        .slice(0, max)
+        .map((p) => ({
+            thumbUrl: String((p.src && (p.src.medium || p.src.large)) || ''),
+            fullUrl: String((p.src && (p.src.large || p.src.medium)) || ''),
+            source: 'pexels' as const,
+            creator: String(p.photographer || '').slice(0, 120) || 'Pexels photographer',
+            license: 'Pexels License',
+            link: String(p.url || 'https://www.pexels.com'),
+        }));
+}
+
+/** Search results from all the collections, without pictures this plan already uses. */
 export async function findCandidates(query: string, used: Set<string>, max = 6): Promise<PictureCandidate[]> {
     const q = query.trim();
     if (!q) return [];
-    const [commons, openverse] = await Promise.all([
-        commonsCandidates(q, 4).catch(() => [] as PictureCandidate[]),
-        openverseCandidates(q, 3).catch(() => [] as PictureCandidate[]),
+    const keys = loadPhotoKeys();
+    const extra = !!(keys.pixabay || keys.pexels);
+    const none = [] as PictureCandidate[];
+    const [commons, openverse, pixabay, pexels] = await Promise.all([
+        commonsCandidates(q, extra ? 3 : 4).catch(() => none),
+        openverseCandidates(q, extra ? 1 : 3).catch(() => none),
+        keys.pixabay ? pixabayCandidates(q, 2, keys.pixabay).catch(() => none) : none,
+        keys.pexels ? pexelsCandidates(q, 2, keys.pexels).catch(() => none) : none,
     ]);
     const seen = new Set<string>();
-    return [...commons, ...openverse]
+    return [...commons, ...pixabay, ...pexels, ...openverse]
         .filter((c) => {
             if (used.has(c.fullUrl) || seen.has(c.fullUrl)) return false;
             seen.add(c.fullUrl);
@@ -331,10 +460,10 @@ export async function findCandidates(query: string, used: Set<string>, max = 6):
         .slice(0, max);
 }
 
-/** A small JPEG (at most 384 px) of a picture (data URL), as base64 for the AI. */
+/** A small JPEG (at most 320 px) of a picture (data URL), as base64 for the AI. */
 export async function shrinkForCheck(dataUrl: string): Promise<{ data: string; mimeType: string }> {
     const img = await loadImage(dataUrl);
-    const scale = Math.min(1, 384 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const scale = Math.min(1, 320 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
     canvas.height = Math.max(1, Math.round((img.naturalHeight || 1) * scale));

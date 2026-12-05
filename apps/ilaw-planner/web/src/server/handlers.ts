@@ -136,6 +136,7 @@ export async function handleFrameExtras(ctx: RouterContext): Promise<RouterRespo
             temperature: 0.5,
             fresh: body.fresh === true,
             key: keyOf(body),
+            prefer: 'lite',
         });
         return json({ extras });
     } catch (e) {
@@ -212,6 +213,7 @@ export async function handleDifferentiate(ctx: RouterContext): Promise<RouterRes
             temperature: 0.5,
             fresh: body.fresh === true,
             key: keyOf(body),
+            prefer: 'lite',
         });
         return json({ sheets });
     } catch (e) {
@@ -272,7 +274,7 @@ export async function handlePictureChoose(ctx: RouterContext): Promise<RouterRes
     const items = raw
         .map((x) => {
             const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
-            const images = (Array.isArray(o.images) ? o.images.slice(0, 6) : [])
+            const images = (Array.isArray(o.images) ? o.images.slice(0, 8) : [])
                 .map((im) => {
                     const i = (im && typeof im === 'object' ? im : {}) as Record<string, unknown>;
                     return { data: typeof i.data === 'string' ? i.data : '', mimeType: typeof i.mimeType === 'string' ? i.mimeType : 'image/jpeg' };
@@ -309,6 +311,7 @@ export async function handlePictureChoose(ctx: RouterContext): Promise<RouterRes
             schema: PICK_SCHEMA,
             maxTokens: 900,
             key: keyOf(body),
+            prefer: 'lite',
         })) as Record<string, unknown>;
         const picks = (Array.isArray(out.picks) ? out.picks : [])
             .map((x) => {

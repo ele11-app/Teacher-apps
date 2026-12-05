@@ -1,4 +1,5 @@
 import type { Assessment, BowEntry, DiffSheets, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+import { readDiagram } from './diagram';
 
 export const KSA: ObjDomain[] = ['K', 'S', 'A'];
 
@@ -347,6 +348,7 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
             layout: strs(va.layout),
             wordCards: strs(va.wordCards),
             picture: { subject: str(o(va.picture).subject), search: str(o(va.picture).search), caption: str(o(va.picture).caption) },
+            diagram: readDiagram(va.diagram),
         },
         factCheck: strs(r.factCheck),
     };
@@ -366,7 +368,7 @@ export function materialsSummary(m: SessionMaterials | null | undefined) {
         tasks: m.activitySheet.tasks.slice(0, 8),
         visualTitle: m.visualAid.title,
         // Only when a picture was actually added, so the lesson flow never refers to a missing one.
-        pictureCaption: m.picture && m.visualAid.picture ? m.visualAid.picture.caption || m.visualAid.picture.subject : '',
+        pictureCaption: m.picture ? (m.visualAid.picture && (m.visualAid.picture.caption || m.visualAid.picture.subject)) || m.picture.caption || m.picture.subject : '',
     };
 }
 

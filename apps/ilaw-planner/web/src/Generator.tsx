@@ -44,6 +44,7 @@ import { REF_MAX_CHARS, deleteRef, loadRefs, pickExcerpt, saveRef, titleFromFile
 import { loadPictures, prunePictures, savePicture, shrinkForCheck, stripPictureData, toJpeg } from './lib/pictures';
 import type { FoundPicture } from './lib/pictures';
 import { choosePictures, recheckPictures } from './lib/choosePictures';
+import { diagramPng } from './lib/diagram';
 import type { RecheckNeed } from './lib/choosePictures';
 import { composeDeck, deckParts, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
@@ -1004,15 +1005,43 @@ export default function Generator({
          */
         const addPicture = async (i: number, mats: SessionMaterials): Promise<SessionMaterials> => {
             const req = mats.visualAid.picture;
-            if (!usePics || !req || !req.subject) return mats;
+            const dg = mats.visualAid.diagram;
+            if (!usePics) return mats;
             let picture: PictureRef | null = null;
-            try {
+            // A map grid, graph, cycle, process or timeline: the app draws it exactly from the lesson's data.
+            if (dg) {
+                try {
+                    const img = await diagramPng(dg);
+                    const id = newId();
+                    await savePicture(id, img.dataUrl);
+                    setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
+                    picture = {
+                        id,
+                        subject: dg.title || mats.visualAid.title,
+                        caption: (req && req.caption) || dg.title || mats.visualAid.title,
+                        source: 'diagram',
+                        creator: '',
+                        license: '',
+                        link: '',
+                        width: img.width,
+                        height: img.height,
+                    };
+                } catch {
+                    picture = null;
+                }
+            }
+            if (!picture && (!req || !req.subject)) return mats;
+            if (!picture && req) try {
                 const id = newId();
-                const chosen = await choosePictures(
-                    [{ id: 'va', subject: req.subject, search: req.search, context: 'visual aid "' + (mats.visualAid.title || '') + '"' }],
-                    lesson,
-                    usedPictures,
-                );
+                // At most about half a minute, so a slow photo search never holds up the lesson.
+                const chosen = await Promise.race([
+                    choosePictures(
+                        [{ id: 'va', subject: req.subject, search: req.search, context: 'visual aid "' + (mats.visualAid.title || '') + '"' }],
+                        lesson,
+                        usedPictures,
+                    ),
+                    new Promise<Record<string, never>>((resolve) => window.setTimeout(() => resolve({}), 35000)),
+                ]);
                 const made = chosen.va;
                 if (!made) throw new Error('No fitting free photo found.');
                 await savePicture(id, made.dataUrl);
@@ -1054,7 +1083,13 @@ export default function Generator({
             const needs = slides
                 .map((sl, j) => ({ id: 's' + j, subject: sl.pictureSearch + (sl.title ? ' (for the slide "' + sl.title + '")' : ''), search: sl.pictureSearch, context: 'slide "' + sl.title + '"' }))
                 .filter((_, j) => !!slides[j].pictureSearch);
-            const chosen = needs.length ? await choosePictures(needs, lesson, usedPictures) : {};
+            // At most about a minute for the slide photos; slides without one keep their text.
+            const chosen = needs.length
+                ? await Promise.race([
+                      choosePictures(needs, lesson, usedPictures),
+                      new Promise<Record<string, never>>((resolve) => window.setTimeout(() => resolve({}), 60000)),
+                  ])
+                : {};
             for (let j = 0; j < slides.length; j++) {
                 const q = slides[j].pictureSearch;
                 if (!q) continue;
@@ -1428,10 +1463,10 @@ export default function Generator({
         if (!root || !snapshot || !frame) return;
         const ids: string[] = [];
         materials.forEach((m) => {
-            if (m && m.picture && m.picture.source !== 'teacher') ids.push(m.picture.id);
+            if (m && m.picture && m.picture.source !== 'teacher' && m.picture.source !== 'diagram') ids.push(m.picture.id);
         });
         decks.forEach((dk) => {
-            if (dk) dk.slides.forEach((sl) => sl.picture && sl.picture.source !== 'teacher' && ids.push(sl.picture.id));
+            if (dk) dk.slides.forEach((sl) => sl.picture && sl.picture.source !== 'teacher' && sl.picture.source !== 'diagram' && ids.push(sl.picture.id));
         });
         if (!ids.length) {
             setToast('This plan has no pictures from the internet to check.');
@@ -1443,7 +1478,7 @@ export default function Generator({
         const needs: RecheckNeed[] = [];
         for (let i = 0; i < materials.length; i++) {
             const m = materials[i];
-            if (!m || !m.picture || m.picture.source === 'teacher' || !srcOf(m.picture.id)) continue;
+            if (!m || !m.picture || m.picture.source === 'teacher' || m.picture.source === 'diagram' || !srcOf(m.picture.id)) continue;
             const req = m.visualAid.picture;
             try {
                 needs.push({
@@ -1462,7 +1497,7 @@ export default function Generator({
             if (!dk) continue;
             for (let j = 0; j < dk.slides.length; j++) {
                 const sl = dk.slides[j];
-                if (!sl.picture || sl.picture.source === 'teacher' || !srcOf(sl.picture.id)) continue;
+                if (!sl.picture || sl.picture.source === 'teacher' || sl.picture.source === 'diagram' || !srcOf(sl.picture.id)) continue;
                 const words = sl.pictureSearch || sl.picture.subject;
                 try {
                     needs.push({

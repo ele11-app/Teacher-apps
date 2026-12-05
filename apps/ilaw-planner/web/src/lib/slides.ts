@@ -210,7 +210,7 @@ export function slideSource(
                   tasks: mats.activitySheet.tasks.slice(0, 8),
                   visualTitle: mats.visualAid.title,
                   wordCards: mats.visualAid.wordCards.slice(0, 10),
-                  pictureCaption: hasPicture && mats.visualAid.picture ? mats.visualAid.picture.caption || mats.visualAid.picture.subject : '',
+                  pictureCaption: hasPicture && mats.picture ? (mats.visualAid.picture && (mats.visualAid.picture.caption || mats.visualAid.picture.subject)) || mats.picture.caption || mats.picture.subject : '',
               }
             : null,
         checkTasks: sp.formative.tasks.slice(0, 8),

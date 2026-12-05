@@ -630,7 +630,11 @@ export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = ''):
         '- visualAid: what the teacher writes or draws on the chalkboard or manila paper, part by part (titles, labels, a simple diagram described in words), plus word cards if useful.' +
             (p.includePictures
                 ? ' visualAid.picture: the ONE picture that would help learners most in this session (subject: what it shows, e.g. "Mayon Volcano in Albay, an active stratovolcano"; search: 2-5 English words to find a free photo or diagram of it, e.g. "Mayon Volcano" or "volcano cross section diagram"; caption: one sentence in the plan language telling learners what to notice). Prefer a real, well-known example (Philippine when possible) or a standard diagram. The app adds the top free-to-use photo found online; if none is found, the teacher draws it. Leave all three empty if no picture would help. Still describe the board drawing completely, for classes that cannot print or project.'
-                : ' visualAid.picture: empty strings (no pictures in this plan). Describe every picture so the teacher can draw it, and never refer to a photo that is not provided.'),
+                : ' visualAid.picture: empty strings (no pictures in this plan). Describe every picture so the teacher can draw it, and never refer to a photo that is not provided.') +
+            ' visualAid.diagram: when the best visual for this session is a map grid with coordinates, a bar or line graph, a cycle, a step-by-step process, or a timeline, give it as data and the app draws it exactly' +
+            ' (kind; title; for coordinates/bar/line the axis titles, ranges, grid steps and units, and the points with their exact values; for a boundary or path on a coordinate grid, shape = the point labels in order; for cycle/flow/timeline, 3-8 items in order).' +
+            ' Use only correct, standard values from the competency or the references (never made-up data; for practice data, say "sample data" in the title).' +
+            ' A diagram replaces the photo, so then leave visualAid.picture empty. Otherwise kind "none".',
         printing
             ? '- Printing is available, but keep each sheet to one page.'
             : '- Printing is NOT available: keep the reading and the activity sheet short enough for the teacher to write on the board or manila paper and for learners to copy in their notebooks.',
