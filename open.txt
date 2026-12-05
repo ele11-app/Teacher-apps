@@ -1,0 +1,18 @@
+gpu: emulation 
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.teacherapps.ilaw/app.teacherapps.shell.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.teacherapps.ilaw/app.teacherapps.shell.MainActivity
+TotalTime: 4394
+WaitTime: 4401
+Complete
+t=5 pid= state=device
+t=10 pid= state=device
+t=20 pid= state=device
+t=30 pid= state=device
+t=45 pid= state=device
+t=60 pid= state=device
+error: closed
+- waiting for device -
