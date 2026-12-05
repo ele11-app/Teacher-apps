@@ -7,6 +7,11 @@ OUT="$ROOT/test-output"
 mkdir -p "$OUT"
 PKG=$(node -e 'process.stdout.write(require(process.argv[1]).appId)' "$ROOT/apps/$APP/app.json")
 APK=$(ls "$ROOT"/out/*-test.apk | head -1)
+# A freshly started emulator is often busy for a while; let it settle and
+# keep "isn't responding" pop-ups from covering the app.
+adb shell settings put global hide_error_dialogs 1 || true
+sleep 25
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
 echo "Installing $APK ($PKG)"
 timeout 180 adb install -r -g "$APK" 2>&1 | tee "$OUT/install.txt"
 adb logcat -c

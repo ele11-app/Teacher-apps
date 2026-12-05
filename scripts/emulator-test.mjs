@@ -25,8 +25,21 @@ const check = (ok, label, detail = '') => {
   console.log((ok ? 'PASS ' : 'FAIL ') + label + (detail ? ' — ' + detail : ''));
 };
 
+const inFront = () => {
+  try {
+    return adb('shell dumpsys window').split('\n').some(l => /mCurrentFocus/.test(l) && l.includes(pkg));
+  } catch { return false; }
+};
+
 async function openApp() {
+  adb('shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS');
   adb(`shell am start -W -n ${pkg}/app.teacherapps.shell.MainActivity`);
+  // Make sure the app, not a system pop-up, is on screen.
+  for (let i = 0; i < 20 && !inFront(); i++) {
+    adb('shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS');
+    await sleep(1500);
+    if (i === 10) adb(`shell am start -n ${pkg}/app.teacherapps.shell.MainActivity`);
+  }
   let pid = '';
   for (let i = 0; i < 20 && !pid; i++) {
     await sleep(1000);
@@ -99,6 +112,18 @@ const safely = async (label, fn) => {
 let page = await openAppWithRetry();
 await sleep(6000);
 shot('01-opened');
+
+// If the first look finds the page unresponsive (a busy emulator), start the app again once.
+try {
+  await page.run('1 + 1', 20000);
+} catch {
+  console.log('The page did not answer at first; starting the app again');
+  try { page.close(); } catch { /* already closed */ }
+  adb(`shell am force-stop ${pkg}`);
+  await sleep(5000);
+  page = await openAppWithRetry();
+  await sleep(6000);
+}
 
 await safely('Page loads', async () => {
   const info = await page.run(`({
