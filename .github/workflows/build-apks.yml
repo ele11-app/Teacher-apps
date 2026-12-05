@@ -139,7 +139,7 @@ jobs:
           cores: 3
           ram-size: 4096M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -no-snapshot -camera-back emulated
           script: bash scripts/smoke-test.sh ${{ matrix.app }}
       - uses: actions/upload-artifact@v4
         if: always()

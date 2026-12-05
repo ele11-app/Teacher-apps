@@ -141,14 +141,23 @@ await safely('Download is saved to Downloads', async () => {
   await sleep(1000);
 });
 
+// What is on screen, as text (Android's screen reader view).
+const screenText = () => {
+  adb('shell uiautomator dump /sdcard/ui.xml');
+  return adb('shell cat /sdcard/ui.xml');
+};
+
 await safely('Pop-up messages show', async () => {
   await page.run(`setTimeout(() => alert('Test message from the app'), 10); true`);
-  await sleep(1500);
+  await sleep(2000);
   shot('03-alert');
-  const ui = adb('exec-out uiautomator dump /dev/tty');
-  check(ui.includes('Test message from the app'), 'Pop-up messages show');
-  adb('shell input keyevent KEYCODE_BACK');
-  await sleep(1000);
+  try {
+    check(screenText().includes('Test message from the app'), 'Pop-up messages show');
+  } finally {
+    // A pop-up left open would stop the page from answering the next checks.
+    adb('shell input keyevent KEYCODE_BACK');
+    await sleep(1500);
+  }
 });
 
 // Checks that only some apps need (listed in apps/<app>/app.json).
@@ -164,10 +173,12 @@ if (appConfig.checkPrint) {
     await page.run(`setTimeout(() => window.print(), 10); true`);
     await sleep(6000);
     shot('03b-print');
-    const ui = adb('exec-out uiautomator dump /dev/tty');
-    check(ui.includes('com.android.printspooler'), 'Print screen opens');
-    adb('shell input keyevent KEYCODE_BACK');
-    await sleep(2000);
+    try {
+      check(screenText().includes('com.android.printspooler'), 'Print screen opens');
+    } finally {
+      adb('shell input keyevent KEYCODE_BACK');
+      await sleep(2000);
+    }
   });
 }
 
