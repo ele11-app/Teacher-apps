@@ -58,24 +58,31 @@ jobs:
 
       - name: Prepare the signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SIGNING_BUNDLE: ${{ secrets.SIGNING_BUNDLE }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-          elif [ -f android/keystore/teacher-apps.jks ]; then
-            echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/android/keystore/teacher-apps.jks" >> "$GITHUB_ENV"
-          else
-            echo "::warning::No signing key found, so this APK is signed with a temporary key."
+          if [ -z "$SIGNING_BUNDLE" ]; then
+            echo "::warning::The SIGNING_BUNDLE secret is missing, so only a test build is made. Add it under Settings > Secrets and variables > Actions."
+            echo "NO_SIGNING=1" >> "$GITHUB_ENV"
+            exit 0
           fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$SIGNING_BUNDLE" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/signing/bundle.zip"
+          unzip -q -o "$RUNNER_TEMP/signing/bundle.zip" -d "$RUNNER_TEMP/signing"
+          prop() { grep "^$1=" "$RUNNER_TEMP/signing/signing.properties" | cut -d= -f2-; }
+          echo "::add-mask::$(prop storePassword)"
+          echo "::add-mask::$(prop keyPassword)"
+          {
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/signing/$(prop storeFile)"
+            echo "KEYSTORE_PASSWORD=$(prop storePassword)"
+            echo "KEY_ALIAS=$(prop keyAlias)"
+            echo "KEY_PASSWORD=$(prop keyPassword)"
+          } >> "$GITHUB_ENV"
 
       - name: Build the APKs
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          bash scripts/build-apk.sh "${{ matrix.app }}" "${{ github.run_number }}" release
+          if [ -z "${NO_SIGNING:-}" ]; then
+            bash scripts/build-apk.sh "${{ matrix.app }}" "${{ github.run_number }}" release
+          fi
           bash scripts/build-apk.sh "${{ matrix.app }}" "${{ github.run_number }}" test
 
       - uses: actions/upload-artifact@v4
@@ -140,6 +147,10 @@ jobs:
           TAG: ${{ matrix.app }}-latest
         run: |
           rm -f out/*-test.apk
+          if ! ls out/*.apk > /dev/null 2>&1; then
+            echo "No signed APK in this run (signing key secret missing), so nothing to release."
+            exit 0
+          fi
           gh release view "$TAG" > /dev/null 2>&1 || \
             gh release create "$TAG" --target "${{ github.sha }}" --title "${{ matrix.app }} (latest)" \
               --notes "Download the .apk file below on your Android phone and open it to install."
