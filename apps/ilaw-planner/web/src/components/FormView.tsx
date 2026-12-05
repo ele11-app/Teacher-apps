@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import type { BowState, FormState, PlanMode, RefDoc, StdStatus } from '../types';
 import {
@@ -19,6 +20,30 @@ import type { BowLibraryView, Planner, PlannerActions } from './BowPanel';
 import BowPanel from './BowPanel';
 import RefsPanel from './RefsPanel';
 import AiPanel from './AiPanel';
+import ComboBox from './ComboBox';
+
+/** Sections typed before on this phone, newest first, offered as choices in the Section box. */
+const SECTIONS_KEY = 'ilaw.sections';
+function loadSections(): string[] {
+    try {
+        const list = JSON.parse(localStorage.getItem(SECTIONS_KEY) || '[]');
+        return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : [];
+    } catch {
+        return [];
+    }
+}
+function rememberSection(name: string): string[] {
+    const clean = name.trim();
+    const list = loadSections();
+    if (!clean) return list;
+    const next = [clean, ...list.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 20);
+    try {
+        localStorage.setItem(SECTIONS_KEY, JSON.stringify(next));
+    } catch {
+        // storage full or blocked: the box still works for typing
+    }
+    return next;
+}
 
 /** Common DepEd titles of the person who checks the plan; any other title can be typed. */
 const HEAD_POSITIONS = [
@@ -147,6 +172,11 @@ function WeekNote(props: { match: WeekMatch | null; term: string; selectedIds: s
 export default function FormView(props: Props) {
     const { form, setForm, sessionCount } = props;
     const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
+    // The saved section (from earlier plans) is offered too, even before any new one is typed.
+    const [sections, setSections] = useState(() => {
+        const list = loadSections();
+        return form.section && !list.includes(form.section) ? [form.section, ...list] : list;
+    });
 
     const matchDays = () => {
         const d = Math.min(10, Math.max(1, props.allottedDays));
@@ -193,19 +223,13 @@ export default function FormView(props: Props) {
                         />
                     </Field>
                     <Field label="Position of school head" htmlFor="school-head-position" hint="Pick from the list or type it.">
-                        <input
+                        <ComboBox
                             id="school-head-position"
-                            list="head-positions"
-                            className={inputCls}
                             value={form.schoolHeadPosition || ''}
-                            onChange={(e) => set('schoolHeadPosition', e.target.value)}
+                            onChange={(v) => set('schoolHeadPosition', v)}
+                            options={HEAD_POSITIONS}
                             placeholder="e.g., Principal I, Head Teacher III, Teacher-in-Charge"
                         />
-                        <datalist id="head-positions">
-                            {HEAD_POSITIONS.map((p) => (
-                                <option key={p} value={p} />
-                            ))}
-                        </datalist>
                     </Field>
                     <Field label="Grade level" required htmlFor="grade">
                         <select id="grade" className={inputCls} value={form.gradeLevel} onChange={(e) => set('gradeLevel', e.target.value)}>
@@ -215,16 +239,19 @@ export default function FormView(props: Props) {
                             ))}
                         </select>
                     </Field>
-                    <Field label="Section">
-                        <input className={inputCls} value={form.section} onChange={(e) => set('section', e.target.value)} placeholder="e.g., Sampaguita" />
+                    <Field label="Section" htmlFor="section" hint="Pick a section you used before, or type a new one.">
+                        <ComboBox
+                            id="section"
+                            value={form.section}
+                            onChange={(v) => set('section', v)}
+                            onCommit={(v) => setSections(rememberSection(v))}
+                            options={sections}
+                            emptyNote="Sections you type are remembered here for next time."
+                            placeholder="e.g., Sampaguita"
+                        />
                     </Field>
-                    <Field label="Learning area" required htmlFor="area">
-                        <input id="area" list="areas" className={inputCls} value={form.learningArea} onChange={(e) => set('learningArea', e.target.value)} placeholder="e.g., Science" />
-                        <datalist id="areas">
-                            {LEARNING_AREAS.map((a) => (
-                                <option key={a} value={a} />
-                            ))}
-                        </datalist>
+                    <Field label="Learning area" required htmlFor="area" hint="Pick from the list or type it.">
+                        <ComboBox id="area" value={form.learningArea} onChange={(v) => set('learningArea', v)} options={LEARNING_AREAS} placeholder="e.g., Science" />
                     </Field>
                     <Field label="Language of the plan">
                         <select className={inputCls} value={form.language} onChange={(e) => set('language', e.target.value as FormState['language'])}>

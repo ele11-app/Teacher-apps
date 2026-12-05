@@ -215,11 +215,14 @@ await safely('Screens open', async () => {
     if (screen.click) {
       await page.run(`(() => { const t = ${JSON.stringify(screen.click)}; const b = Array.from(document.querySelectorAll('button, a, [role=button]')).find(x => x.textContent.includes(t)); if (b) b.click(); return !!b; })()`);
     }
+    if (screen.focus) {
+      await page.run(`(() => { const el = document.querySelector(${JSON.stringify(screen.focus)}); if (el) { el.focus(); el.click(); } return !!el; })()`);
+    }
     if (screen.scrollTo) {
       await page.run(`(() => { const t = ${JSON.stringify(screen.scrollTo)}; const el = Array.from(document.querySelectorAll('h1,h2,h3,p,label,span,div')).find(x => x.children.length === 0 && x.textContent.includes(t)); if (el) el.scrollIntoView({ block: 'center' }); return !!el; })()`);
     }
     await sleep(1500);
-    shot(String(step++) + '-' + (screen.click || screen.scrollTo).replace(/[^a-z0-9]+/gi, '-').toLowerCase());
+    shot(String(step++) + '-' + (screen.click || screen.focus || screen.scrollTo).replace(/[^a-z0-9]+/gi, '-').toLowerCase());
   }
   let index = 5;
   for (const label of buttons.slice(0, 5)) {

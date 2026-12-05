@@ -15,11 +15,19 @@
       "label": "App pictures load from inside the APK",
       "expr": "Promise.all(['./icons/mugnai.svg','./icons/plans.svg','./android-bridge.js'].map(u => fetch(u).then(r => u + ' ' + r.status))).then(a => a.join(' | '))",
       "expect": "mugnai.svg 200 \\| ./icons/plans.svg 200 \\| ./android-bridge.js 200"
+    },
+    {
+      "label": "Choice lists open (position of school head)",
+      "expr": "(async () => { const b = Array.from(document.querySelectorAll('button, a, [role=button]')).find(x => x.textContent.includes('MugnAi')); if (b) b.click(); await new Promise(r => setTimeout(r, 1500)); const el = document.querySelector('#school-head-position'); if (!el) return 'no box'; el.focus(); el.click(); await new Promise(r => setTimeout(r, 800)); const opts = Array.from(document.querySelectorAll('[role=listbox] [role=option]')).map(o => o.textContent); el.blur(); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return opts.length + ' choices: ' + opts.slice(0, 3).join(', '); })()",
+      "expect": "^14 choices: Principal I, Principal II, Principal III"
     }
   ],
   "screens": [
     {
       "click": "MugnAi"
+    },
+    {
+      "focus": "#school-head-position"
     },
     {
       "scrollTo": "AI service"
