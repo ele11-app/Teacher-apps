@@ -26,6 +26,5 @@
       "expr": "new Promise(r => { location.hash = '#/location'; setTimeout(() => { const c = document.querySelector('canvas'); const t = document.body.innerText.includes('Location of volcanoes'); location.hash = '#/'; r('page=' + t + ' canvas=' + !!c); }, 6000); })",
       "expect": "^page=true canvas=true$"
     }
-  ],
-  "testFrameMs": 1000
+  ]
 }

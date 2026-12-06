@@ -55,44 +55,11 @@ async function openApp() {
       const pages = await reply.json();
       seen = JSON.stringify(pages.map(p => p.type + ' ' + p.url));
       const page = pages.find(p => p.type === 'page' && p.url.includes('appassets'));
-      if (page) return slowFrames(await connect(page.webSocketDebuggerUrl));
+      if (page) return connect(page.webSocketDebuggerUrl);
     } catch (error) { seen = String(error.message || error); }
     await sleep(1000);
   }
   throw new Error('Could not reach the app page (last seen: ' + seen + ')');
-}
-
-// Apps with heavy 3D (app.json "testFrameMs"): the emulator draws with a software GPU,
-// which can keep the page too busy to answer. In the test only, let such an app draw one
-// frame every testFrameMs instead of 60 a second, then load it again with that in place.
-async function slowFrames(p) {
-  const ms = Number(appConfig.testFrameMs || 0);
-  if (!ms) return p;
-  const source = `(() => {
-    const raf = window.requestAnimationFrame.bind(window);
-    const caf = window.cancelAnimationFrame.bind(window);
-    const waiting = new Map();
-    let next = 0;
-    window.requestAnimationFrame = cb => {
-      const id = ++next, entry = {};
-      entry.timer = setTimeout(() => { entry.frame = raf(t => { waiting.delete(id); cb(t); }); }, ${ms});
-      waiting.set(id, entry);
-      return id;
-    };
-    window.cancelAnimationFrame = id => {
-      const entry = waiting.get(id);
-      if (!entry) return;
-      clearTimeout(entry.timer);
-      if (entry.frame) caf(entry.frame);
-      waiting.delete(id);
-    };
-  })();`;
-  const within = (promise, limitMs) => Promise.race([promise, sleep(limitMs)]);
-  await within(p.send('Page.addScriptToEvaluateOnNewDocument', { source }), 15000);
-  await within(p.send('Page.reload', {}), 15000);
-  await sleep(5000);
-  console.log('(test only: frames slowed to one every ' + ms + ' ms)');
-  return p;
 }
 
 async function openAppWithRetry() {
@@ -135,7 +102,7 @@ async function connect(url) {
     }
     return result.result ? result.result.value : undefined;
   };
-  return { run, send, close: () => ws.close() };
+  return { run, close: () => ws.close() };
 }
 
 const safely = async (label, fn) => {
