@@ -25,7 +25,8 @@ import type {
 } from './types';
 import { DEFAULT_FORM, MATERIALS, sessionCountOf, testMinutesOf } from './options';
 import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
-import { RESULTS_EVENT, gameSource, gameSummary, normalizeGame, receiveResults } from './lib/game';
+import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults } from './lib/game';
+import { addGameMedia } from './lib/gameMedia';
 import type { GameSlot } from './components/GamePanel';
 import { deleteBowById, deletePlan, loadBowById, loadBowLibrary, loadForm, loadPlans, newId, saveBowById, saveForm, savePlan, setActiveBow } from './lib/storage';
 import type { BowLibrary } from './lib/storage';
@@ -334,6 +335,7 @@ export default function Generator({
                 }),
             );
             (p.html.match(/data-pic-id="[^"]+"/g) || []).forEach((a) => keep.add(a.slice(13, -1)));
+            ((p.data && p.data.games) || []).forEach((g) => gameMediaIds(g).forEach((id) => keep.add(id)));
         });
         prunePictures(keep, 3 * 24 * 3600 * 1000);
     }, []);
@@ -1213,6 +1215,17 @@ export default function Generator({
                 return copy;
             });
 
+        /** Real photos and a short clip for session i's group activity (never fails: without them the tasks still work). */
+        const gameMediaFor = async (i: number, g: GroupActivity): Promise<GroupActivity> => {
+            try {
+                const withMedia = await addGameMedia(g, lesson, usedPictures);
+                setGame(i, withMedia);
+                return withMedia;
+            } catch {
+                return g;
+            }
+        };
+
         /** Session i's interactive group activity on phones; never fails the session (it then has none). */
         const makeGame = async (i: number, mats: SessionMaterials | null, keepTitle = ''): Promise<GroupActivity | null> => {
             const key = 'g' + i;
@@ -1308,8 +1321,10 @@ export default function Generator({
                     // The picture comes before the lesson flow, so the flow can refer to it.
                     if (mats) mats = await addPicture(i, mats);
                     // The group activity comes next, so the lesson flow and the checks can use it.
-                    const game = run.includes('g' + i) ? await makeGame(i, mats) : prevGames[i - 1] || null;
+                    let game = run.includes('g' + i) ? await makeGame(i, mats) : prevGames[i - 1] || null;
                     const gameInfo = game ? gameSummary(game) : undefined;
+                    // Its real photos and clip are found while the lesson flow is written.
+                    const withMedia = game && run.includes('g' + i) && usePics ? gameMediaFor(i, game) : null;
                     const summary = materialsSummary(mats);
                     // Lesson flow from the materials, then the checks that match both.
                     const flowRes = await withRetry(() =>
@@ -1352,6 +1367,7 @@ export default function Generator({
                         run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
                         run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
                     ]);
+                    if (withMedia) game = await withMedia;
                     // Last, the final check of the whole session, so all its parts agree.
                     if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null, game });
                 } catch (e) {
@@ -1386,7 +1402,8 @@ export default function Generator({
                 const mats = (useMats ? prevMats[i - 1] : null) || null;
                 // A group activity made again keeps its title, so the lesson flow still names it.
                 const old = prevGames[i - 1];
-                const game = run.includes('g' + i) ? await makeGame(i, mats, old ? old.title : '') : old || null;
+                let game = run.includes('g' + i) ? await makeGame(i, mats, old ? old.title : '') : old || null;
+                if (game && run.includes('g' + i) && usePics) game = await gameMediaFor(i, game);
                 const [dk, df] = await Promise.all([
                     run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
                     run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),

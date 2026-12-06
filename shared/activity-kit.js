@@ -313,7 +313,10 @@
     var image = str(s.image, 4000000);
     var ratio = clamp(num(s.ratio, 0) || 16 / 10, 0.5, 2.5);
     var bg = str(s.bg, 24);
-    return { image: image || undefined, ratio: ratio, bg: /^#[0-9a-f]{3,8}$/i.test(bg) ? bg : undefined, objects: objects };
+    var out = { image: image || undefined, ratio: ratio, bg: /^#[0-9a-f]{3,8}$/i.test(bg) ? bg : undefined, objects: objects };
+    var credit = str(s.credit, 200);
+    if (credit) out.credit = credit;
+    return out;
   }
   function nameOf(list, v) {
     // finds an entry by its number (1 = first), id, or name
@@ -836,11 +839,11 @@
   }
   /** A scene with boxes; contents: {boxId: html}. */
   function sceneBox(scene, slots, contents, extra) {
-    var h = '<div class="ak-scene" style="padding-top:' + round(100 / (scene.ratio || 1.6), 3) + '%">' + sceneSvg(scene);
+    var h = '<div class="ak-scene' + (scene.image ? ' photo' : '') + '" style="padding-top:' + round(100 / (scene.ratio || 1.6), 3) + '%">' + sceneSvg(scene);
     (slots || []).forEach(function (z, i) {
       h += '<div class="ak-zone' + (z.multi ? ' multi' : '') + '" data-slot="' + esc(z.id) + '" style="' + boxStyle(z) + '"><span class="ak-zone-n">' + esc(z.text || String(i + 1)) + '</span>' + ((contents && contents[z.id]) || '') + '</div>';
     });
-    return h + (extra || '') + '</div>';
+    return h + (extra || '') + '</div>' + (scene.credit ? '<div class="ak-cap">' + esc(scene.credit) + '</div>' : '');
   }
   K.sceneSvg = sceneSvg;
 
@@ -879,6 +882,8 @@
     '.ak-svg{position:absolute;left:0;top:0;width:100%;height:100%}',
     '.ak-zone{position:absolute;border:2.5px dashed #2e86ab;border-radius:10px;background:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:2px;box-sizing:border-box;overflow:hidden}',
     '.ak-zone.multi{background:rgba(255,255,255,.45)}',
+    '.ak-scene.photo .ak-zone{background:rgba(255,255,255,.35);border-color:#ffd43b;border-style:solid;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}',
+    '.ak-scene.photo .ak-zone-n{color:#000;background:#ffd43b;border-radius:4px;padding:0 3px}',
     '.ak-zone-n{position:absolute;left:2px;top:1px;font:800 11px system-ui,sans-serif;color:#2e86ab}',
     '.ak-zone .ak-chip{font-size:11px;line-height:1.1;padding:2px 5px;border-radius:7px;border-width:1.5px;box-shadow:none;max-height:100%;overflow:hidden}',
     '.ak-zone .ak-chip.emo{font-size:22px;padding:0 2px;border:0;background:transparent}',

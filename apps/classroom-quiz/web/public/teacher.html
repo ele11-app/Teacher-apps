@@ -391,6 +391,25 @@ function drawQs(){
     };
   });
 }
+/** Pictures and videos inside imported questions (from ILAW) are saved on the class server first, so they are stored once. */
+async function storeMedia(questions,status){
+  const found=[];const walk=v=>{if(typeof v==='string'){if(/^data:(image|video|audio)\//.test(v)&&!found.includes(v))found.push(v)}else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk)};
+  walk(questions);
+  if(!found.length) return questions;
+  const urls={};
+  for(const [n,d] of found.entries()){
+    if(status)status('Saving pictures and videos… '+(n+1)+' of '+found.length);
+    const blob=await (await fetch(d)).blob();
+    const mime=d.slice(5,d.indexOf(';'));
+    const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/svg+xml':'svg','video/mp4':'mp4','video/webm':'webm','audio/mpeg':'mp3'}[mime]||'bin';
+    urls[d]=await new Promise((ok,bad)=>{const x=new XMLHttpRequest();x.open('POST','/api/teacher/media?ext='+ext);
+      x.onload=()=>{try{const j=JSON.parse(x.responseText);x.status<300?ok(j.url):bad(new Error(j.error||'Upload failed'))}catch(e){bad(new Error('Upload failed'))}};
+      x.onerror=()=>bad(new Error('Upload failed'));x.send(blob)});
+  }
+  if(status)status('');
+  const swap=v=>typeof v==='string'?(urls[v]||v):Array.isArray(v)?v.map(swap):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,swap(x)])):v;
+  return swap(questions);
+}
 /** Uploads a picture (made smaller first) or a video to the class server. */
 async function uploadMedia(file,status){
   if(!file) return null;
@@ -496,7 +515,8 @@ function checkImport(){
 }
 $('#btnImpSave').onclick=async()=>{
   $('#btnImpSave').disabled=true;
-  try{for(const a of IMP) await api('/api/teacher/activity',{activity:{...a,questions:a.questions.map(withKey),open:false,showScore:true}});
+  try{for(const a of IMP){const stored=await storeMedia(a.questions,t=>msg('#impMsg',t,'info'));
+      await api('/api/teacher/activity',{activity:{...a,questions:stored.map(withKey),open:false,showScore:true}})}
     await load();IMPORTING=false;renderActs();
     $('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">Imported '+IMP.length+' activit'+(IMP.length==1?'y':'ies')+'. Tap Open when you are ready.</div>');
   }catch(e){msg('#impMsg',e.message,'err');$('#btnImpSave').disabled=false}

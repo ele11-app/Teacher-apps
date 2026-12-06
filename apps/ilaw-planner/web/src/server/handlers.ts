@@ -19,6 +19,7 @@ import {
     TEST_PART_SCHEMA,
     REVIEW_SCHEMA,
     GAME_SCHEMA,
+    LOCATE_SCHEMA,
 } from './schemas';
 import {
     bowPrompt,
@@ -46,6 +47,7 @@ import {
     readReviewSource,
     reviewPrompt,
     gamePrompt,
+    locatePrompt,
     readGameSummary,
     readGameSource,
 } from './prompts';
@@ -570,5 +572,26 @@ export async function handleGame(ctx: RouterContext): Promise<RouterResponse> {
         return json({ game });
     } catch (e) {
         return failure(e, 'group activity ' + src.session);
+    }
+}
+
+/** Finds named parts on a photo (for labeling or tapping a real photo in a group activity). */
+export async function handleLocate(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const img = (body.image && typeof body.image === 'object' ? body.image : {}) as Record<string, unknown>;
+    const data = typeof img.data === 'string' ? img.data : '';
+    const names = (Array.isArray(body.names) ? body.names : []).map((x) => s(x, 80)).filter(Boolean).slice(0, 10);
+    if (data.length < 100 || !names.length) return error('Nothing to look for.', 400);
+    try {
+        const out = await aiJsonParts({
+            system: 'You locate parts of objects in photos for a science teacher. You are exact and honest about what is visible.',
+            parts: [{ text: locatePrompt(s(body.subject, 300), names) }, { inlineData: { mimeType: typeof img.mimeType === 'string' ? img.mimeType : 'image/jpeg', data } }],
+            schema: LOCATE_SCHEMA,
+            maxTokens: 800,
+            key: keyOf(body),
+        });
+        return json({ located: out });
+    } catch (e) {
+        return failure(e, 'finding parts on a photo');
     }
 }

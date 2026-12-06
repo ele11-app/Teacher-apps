@@ -4,7 +4,7 @@ import { Eye, Printer, RotateCcw, Send, Upload, X } from 'lucide-react';
 import type { GameResults, GroupActivity } from '../types';
 import { AK } from '../lib/activityKit';
 import type { ActivityItem, KitView } from '../lib/activityKit';
-import { PAPER_CSS, paperHtml, sendToQuiz } from '../lib/game';
+import { PAPER_CSS, paperHtml, resolveGame, sendToQuiz } from '../lib/game';
 import { Notice, Spinner } from './ui';
 
 export interface GameSlot {
@@ -139,10 +139,36 @@ function Results({ r, game }: { r: GameResults; game: GroupActivity }) {
     );
 }
 
+/** "3 photos, 1 video" for an activity. */
+function mediaCount(g: GroupActivity): string {
+    const photos = g.items.filter((it) => (it.media && it.media.kind === 'image') || !!(it.scene && (it.scene as { image?: string }).image)).length;
+    const videos = g.items.filter((it) => it.media && it.media.kind === 'video').length;
+    return [photos ? photos + ' picture' + (photos === 1 ? '' : 's') : '', videos ? videos + ' video' + (videos === 1 ? '' : 's') : ''].filter(Boolean).join(', ');
+}
+
 export default function GamePanel(props: Props) {
     const [open, setOpen] = useState<Record<number, 'try' | 'key' | ''>>({});
     const [paper, setPaper] = useState<GroupActivity | null>(null);
     const [msg, setMsg] = useState('');
+    const [sending, setSending] = useState('');
+    // The activities with their stored photos and clips put back in, for the previews and the paper version.
+    const [ready, setReady] = useState<Record<string, GroupActivity>>({});
+    const gamesKey = props.slots.map((sl) => (sl.game ? sl.game.id + ':' + JSON.stringify(sl.game.items).length : '')).join('|');
+    useEffect(() => {
+        let live = true;
+        props.slots.forEach((sl) => {
+            const g = sl.game;
+            if (!g) return;
+            resolveGame(g).then((r) => {
+                if (live) setReady((x) => ({ ...x, [g.id]: r }));
+            });
+        });
+        return () => {
+            live = false;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [gamesKey]);
+    const shown = (g: GroupActivity) => ready[g.id] || g;
     useEffect(addCss, []);
     useEffect(() => {
         document.body.classList.toggle('gp-printing', !!paper);
@@ -150,13 +176,20 @@ export default function GamePanel(props: Props) {
     }, [paper]);
     const toggle = (k: number, v: 'try' | 'key') => setOpen((o) => ({ ...o, [k]: o[k] === v ? '' : v }));
 
-    const send = (g: GroupActivity) => {
-        const direct = sendToQuiz(g, props.lessonTitle);
-        props.notify(
-            direct
-                ? 'Sent to Classroom Quiz. Check it there, then tap Import.'
-                : 'Saved the activity file. In Classroom Quiz, open Activities, tap Import, and choose this file.',
-        );
+    const send = async (g: GroupActivity) => {
+        setSending(g.id);
+        try {
+            const direct = await sendToQuiz(g, props.lessonTitle);
+            props.notify(
+                direct
+                    ? 'Sent to Classroom Quiz. Check it there, then tap Import.'
+                    : 'Saved the activity file. In Classroom Quiz, open Activities, tap Import, and choose this file.',
+            );
+        } catch {
+            props.notify('Could not prepare the activity. Please try again.');
+        } finally {
+            setSending('');
+        }
     };
 
     const readFile = (file: File | undefined) => {
@@ -199,11 +232,12 @@ export default function GamePanel(props: Props) {
                                 <p className="text-xs text-stone-500">
                                     {g.use === 'main' ? 'Main activity' : 'Formative check (team game)'} · {g.items.length} tasks · {g.minutes} minutes ·{' '}
                                     {g.items.map((it) => (AK.TYPES[it.type] || { icon: '' }).icon).join(' ')}
+                                    {mediaCount(g) ? ' · ' + mediaCount(g) : ''}
                                 </p>
                                 {g.goal && <p className="mt-1 text-sm text-stone-700">{g.goal}</p>}
                                 <div className="mt-2 flex flex-wrap gap-2">
-                                    <button type="button" className={primary} onClick={() => send(g)}>
-                                        <Send className="h-4 w-4" /> Send to Classroom Quiz
+                                    <button type="button" className={primary} disabled={sending === g.id} onClick={() => send(g)}>
+                                        {sending === g.id ? <Spinner className="!h-4 !w-4" /> : <Send className="h-4 w-4" />} Send to Classroom Quiz
                                     </button>
                                     <button type="button" className={btn + (open[sl.k] === 'try' ? ' !border-amber-500 !bg-amber-50' : '')} onClick={() => toggle(sl.k, 'try')}>
                                         <Eye className="h-4 w-4" /> Try it
@@ -211,14 +245,14 @@ export default function GamePanel(props: Props) {
                                     <button type="button" className={btn + (open[sl.k] === 'key' ? ' !border-amber-500 !bg-amber-50' : '')} onClick={() => toggle(sl.k, 'key')}>
                                         Answers
                                     </button>
-                                    <button type="button" className={btn} onClick={() => setPaper(g)}>
+                                    <button type="button" className={btn} onClick={() => setPaper(shown(g))}>
                                         <Printer className="h-4 w-4" /> Paper version &amp; role cards
                                     </button>
                                     <button type="button" className={btn} disabled={props.building} onClick={() => props.onRemake(sl.k)}>
                                         <RotateCcw className="h-4 w-4" /> New one
                                     </button>
                                 </div>
-                                {open[sl.k] === 'try' && <TryIt game={g} />}
+                                {open[sl.k] === 'try' && <TryIt game={shown(g)} />}
                                 {open[sl.k] === 'key' && (
                                     <div className="mt-3 space-y-3">
                                         {g.intro && (
@@ -226,7 +260,7 @@ export default function GamePanel(props: Props) {
                                                 <b>Say:</b> {g.intro}
                                             </p>
                                         )}
-                                        {g.items.map((it, i) => (
+                                        {shown(g).items.map((it, i) => (
                                             <div key={it.id} className="rounded-xl border border-stone-200 bg-white p-3">
                                                 <Html html={AK.answerHtml(it, { number: i + 1, showType: true })} />
                                             </div>

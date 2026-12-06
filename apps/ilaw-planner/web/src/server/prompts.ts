@@ -1458,10 +1458,25 @@ export function gamePrompt(p: PlanInput, x: GameSource): string {
         x.diagramStages.length ? '  * diagram: label the visual aid\'s diagram (see above).' : null,
         '  * sort: 2-4 groups and 4-10 cards. order: 3-7 steps in the correct order. match: 3-6 pairs. plot: points on a graph (xAxis, yAxis with min, max, step; marks exactly on the grid; table with the data when the group must plot from data) or on a number line (numberLine true, no yAxis).',
         '  * mc / tf / short: quick reasoning checks, a picture is not available. For mc, choiceWhy says why each choice is right or wrong.',
+        '- PICTURES AND VIDEO (the app finds real ones online, checks that they fit, and gives credit; the teacher does nothing):',
+        '  * picture: give 2-4 tasks a real photo that shows a real object, organism, material, place, event or process of the lesson (e.g. "a basalt rock sample", "Mayon Volcano erupting"). subject = exactly what it must show; search = 2-4 English words. Each task must still make sense without the photo; never ask about details only that photo could show (its colors, positions or numbers).',
+        '  * photo (place or tap only): when the task is about the visible parts of a real thing (the parts of a flower, the parts of a volcano, a plant cell under a microscope, a circuit), set photo so the groups label or tap the REAL photo. For place, each zone name is a part the app will find on the photo (keep your drawn scene and zone positions as the backup); for tap, list the correct part name(s) in tapParts. Only for parts that are clearly visible in ordinary photos.',
+        '  * video: at most ONE task gets a short real video clip of a process or event that is hard to imagine from words (an eruption, lightning, a chemical reaction, a moving object, an animal behavior). subject and search like a picture. The task must be answerable from the lesson; the clip makes it real.',
         '- Every task: prompt (a direct instruction to the group, at most 30 words), points (1 per part; 2-4 for a slider goal or a build), hint (a clue that helps without giving the answer), explain (why the answer is correct, 1-2 sentences). Every card, token, step and pair has a "why" (1 sentence) that the app shows when a group gets it wrong.',
         '- Accuracy first: every answer must be correct and agree with the session content; classifications, sequences, values, formulas, targets and points must be exact. Use simple numbers learners can work with.',
         '- Write for ' + p.gradeLevel + ' learners in ' + p.language + '.',
         '',
-        'BEFORE RETURNING, CHECK: each answer is correct; every group, zone and output named by a card, token, goal or view exists with exactly that name; each slider goal can be reached with the given min, max and step; marks are inside the axes and on the grid; scene shapes do not cover the boxes; nothing needs a photo, video, sound or internet.',
+        'BEFORE RETURNING, CHECK: each answer is correct; every group, zone and output named by a card, token, goal or view exists with exactly that name; each slider goal can be reached with the given min, max and step; marks are inside the axes and on the grid; scene shapes do not cover the boxes; every task still works if its photo or video cannot be found; nothing needs sound or internet in class.',
     ].filter((x): x is string => x !== null).join('\n');
+}
+
+// ---------- Finding parts on a photo (labeling and tapping real photos) ----------
+
+export function locatePrompt(subject: string, names: string[]): string {
+    return [
+        'This photo should show: ' + subject + '.',
+        'For each part below, decide if it is clearly visible in the photo and give the CENTER of that part as x = percent of the photo width from the left edge (0-100) and y = percent of the photo height from the top edge (0-100).',
+        'Be precise: the point must lie ON the part itself. Set found = false when the part is hidden, too small to see, cut off, or you are not sure which area it is.',
+        'Parts: ' + names.map((n) => '"' + n + '"').join(', '),
+    ].join('\n');
 }

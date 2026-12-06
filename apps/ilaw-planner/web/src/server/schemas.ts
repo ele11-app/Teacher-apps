@@ -395,6 +395,10 @@ const GAME_ITEM: Schema = some(
         marks: arr(some({ x: num(), y: num(), label: str() }, ['x', 'y']), 'plot: the correct points'),
         line: bool('plot: join the points with a line'),
         table: some({ headers: strArr(), rows: arr(some({ cells: strArr() }, ['cells'])) }, ['headers', 'rows'], 'a data table shown with the task'),
+        picture: some({ subject: str('exactly what the photo must show'), search: str('2-4 English search words') }, ['subject', 'search'], 'a real photo shown above the task (the app finds and checks it)'),
+        photo: some({ subject: str('exactly what the photo must show, with all the parts visible'), search: str('2-4 English search words') }, ['subject', 'search'], 'place/tap: use a real photo as the picture (the app finds the parts on it); the drawn scene is the backup'),
+        tapParts: strArr('tap with a photo: the name(s) of the part(s) that are correct to tap'),
+        video: some({ subject: str('what the short clip must show'), search: str('2-4 English search words') }, ['subject', 'search'], 'a short real video clip shown above the task (at most one task)'),
     },
     ['type', 'prompt', 'points', 'explain'],
 );
@@ -406,4 +410,16 @@ export const GAME_SCHEMA: Schema = obj({
     minutes: int('Minutes the groups work on the phone'),
     items: arr(GAME_ITEM, '5-8 tasks'),
     reportOut: strArr('2-3 questions the reporters answer after the activity'),
+});
+
+export const LOCATE_SCHEMA: Schema = obj({
+    parts: {
+        type: 'array',
+        items: obj({
+            name: str('The part name, copied exactly'),
+            found: { type: 'boolean', description: 'true only when the part is clearly visible in the photo' },
+            x: num('Center of the part: percent of the photo width from the left (0-100)'),
+            y: num('Center of the part: percent of the photo height from the top (0-100)'),
+        }),
+    },
 });

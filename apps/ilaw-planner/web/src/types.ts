@@ -219,6 +219,19 @@ export interface GroupActivity {
     /** Questions for the reporters after the activity. */
     reportOut: string[];
     made: number;
+    /** Real photos and video clips the AI asked for; the app finds, checks and attaches them. */
+    wants?: MediaWant[];
+}
+
+/** A photo or clip a task should have (kept so it can be looked for again). */
+export interface MediaWant {
+    item: string;
+    /** picture: shown above the task; photo: the task's picture to label or tap; video: a short clip above the task. */
+    kind: 'picture' | 'photo' | 'video';
+    subject: string;
+    search: string;
+    /** photo: the parts to find on it (box names, or the parts to tap). */
+    parts?: string[];
 }
 
 /** Scores that came back from Classroom Quiz for one group activity. */

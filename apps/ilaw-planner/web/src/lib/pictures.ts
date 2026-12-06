@@ -94,7 +94,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     });
 }
 
-function blobToDataUrl(b: Blob): Promise<string> {
+export function blobToDataUrl(b: Blob): Promise<string> {
     return new Promise((resolve, reject) => {
         const r = new FileReader();
         r.onload = () => resolve(String(r.result || ''));
@@ -103,10 +103,10 @@ function blobToDataUrl(b: Blob): Promise<string> {
     });
 }
 
-/** A JPEG data URL at most 900 px on its longest side (white behind transparent parts), with its size. */
-export async function toJpeg(src: string): Promise<{ dataUrl: string; width: number; height: number }> {
+/** A JPEG data URL at most 900 px (or maxSide) on its longest side (white behind transparent parts), with its size. */
+export async function toJpeg(src: string, maxSide = MAX_SIDE): Promise<{ dataUrl: string; width: number; height: number }> {
     const img = await loadImage(src);
-    const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
     const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
     const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
     const canvas = document.createElement('canvas');
@@ -175,7 +175,7 @@ function nativeGet(url: string, headers: Record<string, string>, ms: number): Pr
     });
 }
 
-async function fetchWithTimeout(url: string, ms: number, headers: Record<string, string> = {}): Promise<Response> {
+export async function fetchWithTimeout(url: string, ms: number, headers: Record<string, string> = {}): Promise<Response> {
     const ctl = new AbortController();
     const t = window.setTimeout(() => ctl.abort(), ms);
     try {

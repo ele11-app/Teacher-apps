@@ -4,7 +4,8 @@ import { AK } from './activityKit';
 import type { ActivityItem } from './activityKit';
 import { diagramLabelBoxes, diagramPng } from './diagram';
 import type { DiagramSpec } from './diagram';
-import type { GameResults, GroupActivity, SessionMaterials } from '../types';
+import type { GameResults, GroupActivity, MediaWant, SessionMaterials } from '../types';
+import { savePicture } from './pictures';
 import { loadPlans, newId, savePlan } from './storage';
 
 const o = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
@@ -40,13 +41,16 @@ async function diagramItem(raw: Record<string, unknown>, dg: DiagramSpec): Promi
     if (boxes.length < 3) return null;
     const blank = { ...dg, items: dg.items.map((it) => ({ label: ' ', detail: it.detail })) };
     const img = await diagramPng(blank);
+    // kept in the phone's picture store, like the other pictures of the plan
+    const id = newId();
+    const src = (await savePicture(id, img.dataUrl)) ? 'idb:' + id : img.dataUrl;
     return {
         type: 'place',
         text: str(raw.prompt, 600) || 'Drag each name to its place in the diagram.',
         points: boxes.length,
         hint: str(raw.hint, 400),
         explain: str(raw.explain, 900),
-        scene: { image: img.dataUrl, ratio: img.width / img.height },
+        scene: { image: src, ratio: img.width / img.height },
         zones: boxes.map((b) => ({ name: b.label, x: b.x, y: b.y, w: b.w, h: b.h })),
         tokens: boxes.map((b) => ({ text: b.label, zones: [b.label], why: b.detail ? b.label + ': ' + b.detail : '' })),
     };
@@ -83,6 +87,7 @@ export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'asse
     const r = o(raw);
     const problems: string[] = [];
     const items: ActivityItem[] = [];
+    const wants: MediaWant[] = [];
     const dg = mats && mats.visualAid.diagram ? mats.visualAid.diagram : null;
     for (const it of Array.isArray(r.items) ? r.items.slice(0, 10) : []) {
         const ri = o(it);
@@ -97,8 +102,10 @@ export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'asse
         }
         const p: string[] = [];
         const item = AK.normalize(x, p);
-        if (item) items.push(item);
-        else problems.push((str(ri.prompt, 50) || String(ri.type)) + ': ' + p.join(', '));
+        if (item) {
+            items.push(item);
+            wants.push(...wantsOf(ri, item, wants.some((w) => w.kind === 'video')));
+        } else problems.push((str(ri.prompt, 50) || String(ri.type)) + ': ' + p.join(', '));
     }
     if (items.length < 3) throw new Error('The group activity came back with too few usable tasks' + (problems.length ? ' (' + problems.slice(0, 3).join('; ') + ')' : '') + '. Please retry.');
     const minutes = Math.round(Number(r.minutes));
@@ -113,7 +120,61 @@ export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'asse
         items,
         reportOut: strs(r.reportOut, 300).slice(0, 4),
         made: Date.now(),
+        wants: wants.slice(0, 8),
     };
+}
+
+/** The real photos and clip the AI asked for on one task. */
+function wantsOf(raw: Record<string, unknown>, item: ActivityItem, hasVideo: boolean): MediaWant[] {
+    const out: MediaWant[] = [];
+    const ask = (v: unknown) => {
+        const x = o(v);
+        const subject = str(x.subject, 300);
+        return subject ? { subject, search: str(x.search, 100) || subject.slice(0, 60) } : null;
+    };
+    const photo = ask(raw.photo);
+    if (photo && item.type === 'place' && !(item.scene as Record<string, unknown>).image) {
+        const parts = ((item.zones as { name: string }[]) || []).map((z) => z.name).filter(Boolean);
+        if (parts.length >= 2) out.push({ item: item.id, kind: 'photo', ...photo, parts });
+    }
+    if (photo && item.type === 'tap') {
+        const parts = strs(raw.tapParts, 80);
+        if (parts.length) out.push({ item: item.id, kind: 'photo', ...photo, parts });
+    }
+    const video = ask(raw.video);
+    if (video && !hasVideo) out.push({ item: item.id, kind: 'video', ...video });
+    else {
+        const picture = ask(raw.picture);
+        if (picture && item.type !== 'place' && item.type !== 'tap') out.push({ item: item.id, kind: 'picture', ...picture });
+    }
+    return out;
+}
+
+/** Ids of the pictures and clips of an activity kept in the phone's picture store ("idb:<id>"). */
+export function gameMediaIds(g: GroupActivity | null | undefined): string[] {
+    if (!g) return [];
+    return Array.from(new Set((JSON.stringify(g.items).match(/idb:[a-z0-9]+/g) || []).map((x) => x.slice(4))));
+}
+
+/** The activity with its stored pictures and clips put back in (for previews, printing and Classroom Quiz). */
+export async function resolveGame(g: GroupActivity): Promise<GroupActivity> {
+    const ids = gameMediaIds(g);
+    if (!ids.length) return g;
+    const { loadPictures } = await import('./pictures');
+    const found = await loadPictures(ids);
+    const fix = (v: unknown): unknown => {
+        if (typeof v === 'string' && v.startsWith('idb:')) return found[v.slice(4)] || '';
+        if (Array.isArray(v)) return v.map(fix);
+        if (v && typeof v === 'object') {
+            const out: Record<string, unknown> = {};
+            for (const [k, x] of Object.entries(v)) out[k] = fix(x);
+            // a picture or clip that is no longer stored is left out
+            if ('src' in out && out.src === '') return undefined;
+            return out;
+        }
+        return v;
+    };
+    return { ...g, items: g.items.map((it) => fix(it) as ActivityItem) };
 }
 
 /** What the lesson flow and the formative check need to know about the activity. */
@@ -147,7 +208,8 @@ export function quizPackage(g: GroupActivity, lessonTitle: string): string {
 export const QUIZ_APP = 'app.teacherapps.classroomquiz';
 
 /** Sends the activity to Classroom Quiz on this phone; false when it must be imported from a file instead. */
-export function sendToQuiz(g: GroupActivity, lessonTitle: string): boolean {
+export async function sendToQuiz(stored: GroupActivity, lessonTitle: string): Promise<boolean> {
+    const g = await resolveGame(stored);
     const bridge = (window as unknown as { AndroidBridge?: { sendToApp?: (a: string, b: string, c: string, d: string) => string } }).AndroidBridge;
     const name = 'ILAW group activity - ' + g.title.replace(/[^\w\s.-]/g, '').slice(0, 50) + '.json';
     if (bridge && bridge.sendToApp) {
@@ -225,6 +287,7 @@ const ROLE_CARDS = [
 
 /** The paper version (for when a phone or the hotspot fails), the role cards and the answer key, ready to print. */
 export function paperHtml(g: GroupActivity, lessonTitle: string, groups = 6): string {
+    // the paper version needs resolved pictures (see resolveGame)
     const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
     const head =
         '<div class="gp-head"><div class="gp-kicker">' + esc(lessonTitle) + ' · Session ' + g.session + '</div><h1>👥 ' + esc(g.title) + '</h1>' +

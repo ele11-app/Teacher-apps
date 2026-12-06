@@ -613,7 +613,7 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         ? '<div class="activity"><p><span class="lbl">👥 ' + L.game + ': ' + esc(g.title) + '</span> <span class="muted">(' +
         (g.use === 'main' ? L.gameMain : L.gameCheck) + ' · ' + g.items.length + ' ' + L.gameTasks + ' · ' + g.minutes + ' ' + L.minutes + ' · ' + L.gameGroups + ')</span></p>' +
         (g.goal ? '<p>' + esc(g.goal) + '</p>' : '') +
-        '<ol>' + g.items.map((it) => '<li>[' + esc((AK.TYPES[it.type] || { name: it.type }).name) + '] ' + esc(it.text) + '<br><span class="muted">' + L.gameAnswer + ': ' + esc(AK.answerText(it)) + '</span></li>').join('') + '</ol>' +
+        '<ol>' + g.items.map((it) => '<li>[' + esc((AK.TYPES[it.type] || { name: it.type }).name) + (it.media ? (it.media.kind === 'video' ? ' 🎬' : ' 📷') : '') + (it.scene && (it.scene as { image?: string }).image ? ' 🖼' : '') + '] ' + esc(it.text) + '<br><span class="muted">' + L.gameAnswer + ': ' + esc(AK.answerText(it)) + '</span></li>').join('') + '</ol>' +
         (g.reportOut.length ? '<p><span class="lbl">' + L.gameReport + ':</span></p>' + list(g.reportOut) : '') +
         '<p class="note">' + L.gameNote + '</p></div>'
         : '';
