@@ -400,15 +400,18 @@ function timeline(spec: DiagramSpec): string {
  * "label the diagram" activity: the picture is drawn without the names and learners drag them back.
  */
 export function diagramLabelBoxes(spec: DiagramSpec): { label: string; detail: string; x: number; y: number; w: number; h: number }[] {
+    // Each stage's whole box (in % of the picture): the groups drop the stage names there.
     const n = spec.items.length;
     let centers: { x: number; y: number }[] = [];
     let bw = 0;
+    let bh = 0;
     if (spec.kind === 'cycle') {
         const cx = W / 2;
         const cy = H / 2 + 40;
         const rx = n <= 4 ? 360 : 400;
         const ry = n <= 4 ? 230 : 250;
         bw = n <= 4 ? 300 : n <= 6 ? 250 : 210;
+        bh = n <= 6 ? 130 : 115;
         centers = spec.items.map((_, i) => {
             const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
             return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
@@ -418,6 +421,7 @@ export function diagramLabelBoxes(spec: DiagramSpec): { label: string; detail: s
         const perRow = Math.ceil(n / rows);
         const gap = 60;
         bw = Math.min(280, (W - 80 - gap * (perRow - 1)) / perRow);
+        bh = rows === 1 ? 220 : 190;
         const rowY = rows === 1 ? [H / 2 + 30] : [300, 590];
         centers = spec.items.map((_, i) => {
             const r = Math.floor(i / perRow);
@@ -428,21 +432,15 @@ export function diagramLabelBoxes(spec: DiagramSpec): { label: string; detail: s
             return { x: x0 + c * (bw + gap), y: rowY[r] };
         });
     } else return [];
-    return spec.items.map((it, i) => {
-        // the name's line is at the top of the text block (one blank line, then the detail)
-        const detail = it.detail ? wrap(it.detail, bw - 24, 18, 3) : [];
-        const total = 29 + (detail.length ? 8 + detail.length * 22 : 0);
-        const top = centers[i].y - total / 2;
-        const zh = 46;
-        return {
-            label: it.label,
-            detail: it.detail,
-            x: Math.round((centers[i].x / W) * 1000) / 10,
-            y: Math.round(((top + 14) / H) * 1000) / 10,
-            w: Math.round(((bw - 16) / W) * 1000) / 10,
-            h: Math.round((zh / H) * 1000) / 10,
-        };
-    });
+    const pct = (v: number, of: number) => Math.round((v / of) * 1000) / 10;
+    return spec.items.map((it, i) => ({
+        label: it.label,
+        detail: it.detail,
+        x: pct(centers[i].x, W),
+        y: pct(centers[i].y, H),
+        w: pct(bw - 8, W),
+        h: pct(bh - 8, H),
+    }));
 }
 
 /** The diagram as an SVG document (1200 × 800). */

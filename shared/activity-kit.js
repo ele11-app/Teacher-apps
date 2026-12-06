@@ -471,7 +471,8 @@
           y: clamp(num(z.y, 50), 0, 100),
           w: clamp(num(z.w, it.multi ? 26 : 22), 6, 100),
           h: clamp(num(z.h, it.multi ? 22 : 11), 5, 100),
-          show: str(z.show, 30) || undefined
+          show: str(z.show, 30) || undefined,
+          hint: str(z.hint, 160) || undefined
         };
       }).filter(Boolean).slice(0, 12);
       if (it.zones.length < 2) { problems.push('place needs 2 boxes'); return false; }
@@ -684,7 +685,7 @@
       pub.multi = !!it.multi;
       pub.chips = shuffled(it.tokens, it.id).map(function (x) { return { id: x.id, text: x.text, emoji: x.emoji }; });
       pub.slots = it.zones.map(function (z, i) {
-        return { id: z.id, text: z.show || String(i + 1), x: z.x, y: z.y, w: z.w, h: z.h, multi: !!it.multi };
+        return { id: z.id, text: z.show || String(i + 1), x: z.x, y: z.y, w: z.w, h: z.h, multi: !!it.multi, hint: z.hint || undefined };
       });
       key = { slots: it.tokens.filter(function (x) { return x.zones.length; }).map(function (x) { return { id: x.id, kind: 'eq', accept: x.zones.slice() }; }) };
     }
@@ -841,7 +842,12 @@
   function sceneBox(scene, slots, contents, extra) {
     var h = '<div class="ak-scene' + (scene.image ? ' photo' : '') + '" style="padding-top:' + round(100 / (scene.ratio || 1.6), 3) + '%">' + sceneSvg(scene);
     (slots || []).forEach(function (z, i) {
-      h += '<div class="ak-zone' + (z.multi ? ' multi' : '') + '" data-slot="' + esc(z.id) + '" style="' + boxStyle(z) + '"><span class="ak-zone-n">' + esc(z.text || String(i + 1)) + '</span>' + ((contents && contents[z.id]) || '') + '</div>';
+      var inside = (contents && contents[z.id]) || '';
+      // a box too small to read a card in is made bigger around its center
+      var box = z.multi ? z : { x: z.x, y: z.y, w: Math.max(z.w, 17), h: Math.max(z.h, 11) };
+      box = { x: clamp(box.x, box.w / 2, 100 - box.w / 2), y: clamp(box.y, box.h / 2, 100 - box.h / 2), w: box.w, h: box.h };
+      h += '<div class="ak-zone' + (z.multi ? ' multi' : '') + (inside ? ' filled' : '') + '" data-slot="' + esc(z.id) + '" style="' + boxStyle(box) + '"><span class="ak-zone-n">' + esc(z.text || String(i + 1)) + '</span>' +
+        (inside || (z.hint ? '<span class="ak-zone-hint">' + esc(z.hint) + '</span>' : '')) + '</div>';
     });
     return h + (extra || '') + '</div>' + (scene.credit ? '<div class="ak-cap">' + esc(scene.credit) + '</div>' : '');
   }
@@ -866,9 +872,11 @@
     '.ak-chip.sel{border-color:var(--ak-brand);background:#fff6d6;box-shadow:0 0 0 3px #f3c623}',
     '.ak-chip.ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;transform:scale(1.06);box-shadow:0 8px 24px rgba(0,0,0,.25)}',
     '.ak-chip.lifted{opacity:.3}',
+    '.ak-chip.flying{position:relative;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.25)}',
     '.ak-chip.good{border-color:var(--ak-good);background:#e3f5ea}.ak-chip.bad{border-color:var(--ak-bad);background:#fde8e6}',
     '.ak-slot{min-height:50px;border:2px dashed #9fb4c9;border-radius:12px;padding:6px;background:#f4f8fc;display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
-    '.ak-slot.hot,.ak-zone.hot,.ak-bank.hot{background:#fff6d6;border-color:#f3c623}',
+    '.ak-zone.hot,.ak-bank.hot,.ak-group.hot,.ak-row.hot .ak-slot{background:#fff1b8;border-color:#e0a800;box-shadow:0 0 0 3px rgba(243,198,35,.45)}',
+    '.ak-row[data-slot],.ak-group[data-slot]{cursor:pointer}',
     '.ak-rows{display:grid;gap:8px;margin-top:8px}',
     '.ak-row{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}',
     '.ak-row.match{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}',
@@ -877,15 +885,18 @@
     '.ak-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}',
     '.ak-group{border:2px solid #9fb4c9;border-radius:14px;background:#f4f8fc;padding:8px;min-height:110px}',
     '.ak-group h4{margin:0 0 6px;font-size:15px;text-align:center;color:#24456e}',
-    '.ak-group .ak-slot{border:0;background:transparent;min-height:70px;padding:0}',
+    '.ak-group .ak-drop{display:flex;flex-wrap:wrap;gap:6px;min-height:70px;align-content:flex-start}',
     '.ak-scene{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--ak-line);background:#fff;margin:6px 0}',
     '.ak-svg{position:absolute;left:0;top:0;width:100%;height:100%}',
-    '.ak-zone{position:absolute;border:2.5px dashed #2e86ab;border-radius:10px;background:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:2px;box-sizing:border-box;overflow:hidden}',
+    '.ak-zone{position:absolute;border:2.5px dashed #2e86ab;border-radius:10px;background:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:3px;box-sizing:border-box}',
+    '.ak-zone.filled{border-style:solid;border-color:#1f6f9f;background:rgba(255,255,255,.9)}',
+    '.ak-zone-hint{display:block;width:100%;text-align:center;font:500 11px/1.15 system-ui,sans-serif;color:#4a5563;overflow:hidden;pointer-events:none}',
     '.ak-zone.multi{background:rgba(255,255,255,.45)}',
     '.ak-scene.photo .ak-zone{background:rgba(255,255,255,.35);border-color:#ffd43b;border-style:solid;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}',
     '.ak-scene.photo .ak-zone-n{color:#000;background:#ffd43b;border-radius:4px;padding:0 3px}',
-    '.ak-zone-n{position:absolute;left:2px;top:1px;font:800 11px system-ui,sans-serif;color:#2e86ab}',
-    '.ak-zone .ak-chip{font-size:11px;line-height:1.1;padding:2px 5px;border-radius:7px;border-width:1.5px;box-shadow:none;max-height:100%;overflow:hidden}',
+    '.ak-zone-n{position:absolute;left:-7px;top:-9px;min-width:16px;height:16px;line-height:16px;text-align:center;font:800 11px system-ui,sans-serif;color:#fff;background:#2e86ab;border-radius:8px;padding:0 3px;z-index:2;pointer-events:none}',
+    '.ak-zone:not(.multi) .ak-chip:not(.emo){width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.08;padding:1px 3px;border-radius:7px;border-width:1.5px;box-shadow:none;overflow:hidden;word-break:break-word;background:#fff8d6;border-color:#e0b100;color:#1f2328}',
+    '.ak-zone.multi .ak-chip{font-size:12px;line-height:1.1;padding:2px 6px;border-radius:7px;box-shadow:none}',
     '.ak-zone .ak-chip.emo{font-size:22px;padding:0 2px;border:0;background:transparent}',
     '.ak-tap{position:absolute;inset:0;cursor:crosshair}',
     '.ak-pin{position:absolute;transform:translate(-50%,-100%);font-size:30px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}',
@@ -1058,6 +1069,8 @@
   }
 
   // Cards that go into boxes: put in order, sort, match, label or move.
+  // A dragged card goes into the box it overlaps most (the whole group, row or box counts, not just one spot);
+  // a box that holds one card swaps its card with the one dropped on it, and moved cards slide to their new place.
   function renderBank(body, pub, opts, emit) {
     var doc = body.ownerDocument;
     var assign = {};
@@ -1066,12 +1079,18 @@
     pub.slots.forEach(function (s) { slotIds[s.id] = s; });
     pub.chips.forEach(function (c) { if (start[c.id] && slotIds[start[c.id]]) assign[c.id] = start[c.id]; });
     var sel = null;
-    var help = { order: 'Tap a card, then tap its place (1 = first). You can also drag it.', sort: 'Tap a card, then tap the group where it belongs. You can also drag it.',
-      match: 'Tap a card, then tap the box beside its partner. You can also drag it.', place: 'Tap a card, then tap the box where it goes. You can also drag it.' }[pub.layout];
+    var help = { order: 'Drag each card to its place (1 = first), or tap a card and then its place. Drop a card on a filled place to swap them.',
+      sort: 'Drag each card into its group, or tap a card and then the group.',
+      match: 'Drag each card next to its partner, or tap a card and then the box. Drop a card on a filled box to swap them.',
+      place: 'Drag each card onto its box, or tap a card and then the box. Drop a card on a filled box to swap them.' }[pub.layout];
     function inSlot(id) {
       return pub.chips.filter(function (c) { return assign[c.id] === id; }).map(function (c) { return chipHtml(c, sel === c.id ? 'sel' : '', pub.layout === 'place'); }).join('');
     }
-    function draw() {
+    function draw(flyFrom) {
+      // where every card is now, so the ones that move can slide to their new place
+      var before = {};
+      body.querySelectorAll('[data-chip]').forEach(function (el) { before[el.dataset.chip] = el.getBoundingClientRect(); });
+      if (flyFrom) for (var k in flyFrom) before[k] = flyFrom[k];
       var bank = '<div class="ak-bank" data-slot="">' + pub.chips.filter(function (c) { return !assign[c.id]; }).map(function (c) { return chipHtml(c, sel === c.id ? 'sel' : ''); }).join('') + '</div>';
       var h = '<div class="ak-help">' + esc(help) + '</div>';
       if (pub.layout === 'place') {
@@ -1080,30 +1099,46 @@
         h += sceneBox(pub.scene, pub.slots, contents) + bank;
       } else if (pub.layout === 'sort') {
         h += bank + '<div class="ak-groups">' + pub.slots.map(function (s) {
-          return '<div class="ak-group"><h4>' + esc(s.text) + '</h4><div class="ak-slot" data-slot="' + esc(s.id) + '">' + inSlot(s.id) + '</div></div>';
+          return '<div class="ak-group" data-slot="' + esc(s.id) + '"><h4>' + esc(s.text) + '</h4><div class="ak-drop">' + inSlot(s.id) + '</div></div>';
         }).join('') + '</div>';
       } else if (pub.layout === 'match') {
         h += bank + '<div class="ak-rows">' + pub.slots.map(function (s) {
-          return '<div class="ak-row match"><div class="ak-left">' + esc(s.text) + '</div><div class="ak-slot" data-slot="' + esc(s.id) + '">' + inSlot(s.id) + '</div></div>';
+          return '<div class="ak-row match" data-slot="' + esc(s.id) + '"><div class="ak-left">' + esc(s.text) + '</div><div class="ak-slot">' + inSlot(s.id) + '</div></div>';
         }).join('') + '</div>';
       } else {
         h += bank + '<div class="ak-rows">' + pub.slots.map(function (s) {
-          return '<div class="ak-row"><div class="ak-num">' + esc(s.text) + '</div><div class="ak-slot" data-slot="' + esc(s.id) + '">' + inSlot(s.id) + '</div></div>';
+          return '<div class="ak-row" data-slot="' + esc(s.id) + '"><div class="ak-num">' + esc(s.text) + '</div><div class="ak-slot">' + inSlot(s.id) + '</div></div>';
         }).join('') + '</div>';
       }
       body.innerHTML = h;
+      K.fit(body);
+      body.querySelectorAll('[data-chip]').forEach(function (el) {
+        var b = before[el.dataset.chip];
+        if (!b) return;
+        var a = el.getBoundingClientRect(), dx = b.left - a.left, dy = b.top - a.top;
+        if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+        el.style.transition = 'none';
+        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        void el.offsetWidth;
+        el.style.transition = 'transform .32s cubic-bezier(.2,.8,.3,1)';
+        el.style.transform = '';
+        el.classList.add('flying');
+        setTimeout(function () { el.style.transition = ''; el.classList.remove('flying'); }, 360);
+      });
     }
     function value() {
       var v = {};
       for (var k in assign) v[k] = assign[k];
       return v;
     }
-    function place(chipId, slotId) {
+    function place(chipId, slotId, flyFrom) {
       var from = assign[chipId] || '';
+      if (slotId === from) { sel = null; draw(flyFrom); return; }
       if (slotId) {
         var s = slotIds[slotId];
         if (!s) return;
         if (!s.multi) {
+          // the card already there trades places with the one dropped on it
           pub.chips.forEach(function (c) {
             if (c.id !== chipId && assign[c.id] === slotId) {
               if (from) assign[c.id] = from; else delete assign[c.id];
@@ -1113,7 +1148,7 @@
         assign[chipId] = slotId;
       } else delete assign[chipId];
       sel = null;
-      draw();
+      draw(flyFrom);
       emit(value());
     }
     draw();
@@ -1132,18 +1167,50 @@
       if (sel && slot) place(sel, slot.dataset.slot);
     });
     // drag and drop with a finger or a mouse
-    var drag = null;
+    var drag = null, scroller = 0, lastX = 0, lastY = 0;
     body.addEventListener('pointerdown', function (e) {
       var chip = e.target.closest('[data-chip]');
       if (!chip || (e.pointerType === 'mouse' && e.button !== 0)) return;
       drag = { id: chip.dataset.chip, x: e.clientX, y: e.clientY, el: chip, ghost: null, pid: e.pointerId };
     });
-    function hotAt(x, y) {
-      body.querySelectorAll('.hot').forEach(function (h) { h.classList.remove('hot'); });
-      var under = doc.elementFromPoint(x, y);
-      var slot = under && under.closest ? under.closest('[data-slot]') : null;
-      if (slot && body.contains(slot)) { slot.classList.add('hot'); return slot; }
-      return null;
+    /** The box under the finger; when the finger is over no box, the box the dragged card overlaps most. */
+    function targetFor(rect, x, y) {
+      var best = null, bestArea = 0, under = null;
+      var all = body.querySelectorAll('[data-slot]');
+      all.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        // boxes on a picture sit on top of the picture: the smallest box under the finger wins
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && (!under || r.width * r.height < under.a)) under = { el: el, a: r.width * r.height };
+      });
+      if (under) return under.el;
+      all.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var w = Math.min(rect.right, r.right) - Math.max(rect.left, r.left);
+        var h = Math.min(rect.bottom, r.bottom) - Math.max(rect.top, r.top);
+        if (w <= 0 || h <= 0) return;
+        // a card fully over a small box counts as fully in it
+        var area = w * h / Math.min(rect.width * rect.height, r.width * r.height);
+        if (area > bestArea) { bestArea = area; best = el; }
+      });
+      return best;
+    }
+    function hot(el) {
+      body.querySelectorAll('.hot').forEach(function (h) { if (h !== el) h.classList.remove('hot'); });
+      if (el) el.classList.add('hot');
+    }
+    function follow(x, y) {
+      drag.ghost.style.left = (x - drag.ox) + 'px';
+      drag.ghost.style.top = (y - drag.oy) + 'px';
+      hot(targetFor(drag.ghost.getBoundingClientRect(), x, y));
+    }
+    // near the top or bottom of the screen the page scrolls, so far boxes can be reached
+    function autoScroll() {
+      if (!drag || !drag.ghost) { scroller = 0; return; }
+      var win = doc.defaultView, edge = 70, v = 0;
+      if (lastY < edge) v = -Math.ceil((edge - lastY) / 5);
+      else if (lastY > win.innerHeight - edge) v = Math.ceil((lastY - (win.innerHeight - edge)) / 5);
+      if (v) { win.scrollBy(0, v); follow(lastX, lastY); }
+      scroller = win.requestAnimationFrame(autoScroll);
     }
     doc.addEventListener('pointermove', move, { passive: false });
     doc.addEventListener('pointerup', up);
@@ -1157,44 +1224,75 @@
         drag.ghost = drag.el.cloneNode(true);
         drag.ghost.classList.add('ghost');
         drag.ghost.classList.remove('sel');
-        drag.ghost.style.width = r.width + 'px';
-        drag.ox = drag.x - r.left;
+        // a long card is carried narrower, so it does not cover the boxes around the one it is going to
+        var gw = Math.max(60, Math.min(r.width, 220));
+        drag.ghost.style.width = gw + 'px';
+        drag.ox = Math.min(drag.x - r.left, gw - 12);
         drag.oy = drag.y - r.top;
         doc.body.appendChild(drag.ghost);
         drag.el.classList.add('lifted');
+        sel = null;
+        if (!scroller) scroller = doc.defaultView.requestAnimationFrame(autoScroll);
       }
       e.preventDefault();
-      drag.ghost.style.left = (e.clientX - drag.ox) + 'px';
-      drag.ghost.style.top = (e.clientY - drag.oy) + 'px';
-      hotAt(e.clientX, e.clientY);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      follow(e.clientX, e.clientY);
     }
     function up(e) {
       if (!drag || e.pointerId !== drag.pid) return;
       var d = drag;
       drag = null;
       if (!d.ghost) return;
+      var gr = d.ghost.getBoundingClientRect();
+      var slot = targetFor(gr, e.clientX, e.clientY);
       d.ghost.remove();
       lastDrag = Date.now();
-      var slot = hotAt(e.clientX, e.clientY);
-      body.querySelectorAll('.hot').forEach(function (h) { h.classList.remove('hot'); });
-      if (slot) place(d.id, slot.dataset.slot);
-      else draw();
+      hot(null);
+      var fly = {};
+      fly[d.id] = gr;
+      if (slot) place(d.id, slot.dataset.slot, fly);
+      else draw(fly);
     }
     function cancel() {
       if (drag && drag.ghost) drag.ghost.remove();
       drag = null;
+      hot(null);
       draw();
     }
     return {
       value: value,
       answered: function () { return Object.keys(assign).length > 0; },
       destroy: function () {
+        if (scroller) doc.defaultView.cancelAnimationFrame(scroller);
         doc.removeEventListener('pointermove', move);
         doc.removeEventListener('pointerup', up);
         doc.removeEventListener('pointercancel', cancel);
       }
     };
   }
+
+  /**
+   * Makes the cards placed in small boxes on a picture readable: each card's text is made as large as fits its box.
+   * Pages that show the kit's answer or feedback views call it after putting them on the screen.
+   */
+  K.fit = function (root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.ak-zone').forEach(function (z) {
+      var items = z.querySelectorAll('.ak-chip:not(.emo), .ak-zone-hint');
+      if (!items.length) return;
+      var W = z.clientWidth - 6, H = z.clientHeight - 6;
+      if (W <= 0 || H <= 0) return;
+      items.forEach(function (c) {
+        var size = 17;
+        c.style.fontSize = size + 'px';
+        while (size > 8 && (c.scrollWidth > W + 1 || c.scrollHeight > H / items.length + 1)) {
+          size -= 0.5;
+          c.style.fontSize = size + 'px';
+        }
+      });
+    });
+  };
 
   function renderTap(body, pub, opts, emit) {
     var v = parseValue(opts.value).p || '';

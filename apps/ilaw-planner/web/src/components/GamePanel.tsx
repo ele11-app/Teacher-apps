@@ -59,7 +59,12 @@ function KitItem({ item, n, onValue }: { item: ActivityItem; n: number; onValue:
 }
 
 function Html({ html }: { html: string }) {
-    return <div dangerouslySetInnerHTML={{ __html: html }} />;
+    const ref = useRef<HTMLDivElement>(null);
+    // cards placed on a picture are sized to be readable
+    useEffect(() => {
+        if (ref.current) AK.fit(ref.current);
+    }, [html]);
+    return <div ref={ref} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 function TryIt({ game }: { game: GroupActivity }) {

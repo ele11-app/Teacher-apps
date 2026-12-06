@@ -1053,6 +1053,10 @@ function ding(){
 document.addEventListener('pointerdown',()=>{try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}},{once:true});
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/student=([^&]+)/);if(m&&S){CUR_STU=decodeURIComponent(m[1]);tab('scores')}});
 boot();
+
+// cards placed on pictures are sized to be readable wherever the kit's views appear
+(function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(()=>window.ActivityKit&&ActivityKit.fit(document.body),60)};
+  new MutationObserver(go).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',go);document.addEventListener('toggle',go,true)})();
 </script>
 </body>
 </html>

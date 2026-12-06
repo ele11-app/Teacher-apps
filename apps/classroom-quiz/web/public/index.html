@@ -284,6 +284,10 @@ $('#lnkSwitch').onclick=leave;$('#lnkLeave').onclick=leave;
   else if(store.get('cq_sid')) login(store.get('cq_sid'));
   else show('vLogin');
 })();
+
+// cards placed on pictures are sized to be readable wherever the kit's views appear
+(function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(()=>window.ActivityKit&&ActivityKit.fit(document.body),60)};
+  new MutationObserver(go).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',go);document.addEventListener('toggle',go,true)})();
 </script>
 </body>
 </html>

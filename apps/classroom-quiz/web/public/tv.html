@@ -149,6 +149,10 @@ async function poll(){
 async function doLogin(){try{await api('/api/login',{pin:$('#pin').value});$('#pin').value='';poll()}catch(e){if(e.message!=='login')$('#pinMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>'}}
 $('#btnPin').onclick=doLogin;$('#pin').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 (async()=>{try{INFO=await api('/api/info')}catch(e){}BASE=base();poll();setInterval(poll,1500);setInterval(tickClock,500)})();
+
+// cards placed on pictures are sized to be readable wherever the kit's views appear
+(function(){let t=0;const go=()=>{clearTimeout(t);t=setTimeout(()=>window.ActivityKit&&ActivityKit.fit(document.body),60)};
+  new MutationObserver(go).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',go);document.addEventListener('toggle',go,true)})();
 </script>
 </body>
 </html>

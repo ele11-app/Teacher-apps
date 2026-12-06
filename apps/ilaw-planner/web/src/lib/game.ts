@@ -39,7 +39,8 @@ export function gameSource(k: number, use: 'main' | 'assessment', focus: string,
 async function diagramItem(raw: Record<string, unknown>, dg: DiagramSpec): Promise<Record<string, unknown> | null> {
     const boxes = diagramLabelBoxes(dg);
     if (boxes.length < 3) return null;
-    const blank = { ...dg, items: dg.items.map((it) => ({ label: ' ', detail: it.detail })) };
+    // the boxes are drawn empty; each box shows its stage's description as the clue until a name is dropped on it
+    const blank = { ...dg, items: dg.items.map(() => ({ label: ' ', detail: '' })) };
     const img = await diagramPng(blank);
     // kept in the phone's picture store, like the other pictures of the plan
     const id = newId();
@@ -51,7 +52,7 @@ async function diagramItem(raw: Record<string, unknown>, dg: DiagramSpec): Promi
         hint: str(raw.hint, 400),
         explain: str(raw.explain, 900),
         scene: { image: src, ratio: img.width / img.height },
-        zones: boxes.map((b) => ({ name: b.label, x: b.x, y: b.y, w: b.w, h: b.h })),
+        zones: boxes.map((b) => ({ name: b.label, x: b.x, y: b.y, w: b.w, h: b.h, hint: b.detail })),
         tokens: boxes.map((b) => ({ text: b.label, zones: [b.label], why: b.detail ? b.label + ': ' + b.detail : '' })),
     };
 }

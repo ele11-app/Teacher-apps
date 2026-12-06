@@ -39,6 +39,7 @@ interface Kit {
     sceneSvg(scene: unknown): string;
     formula(src: string): (vars: Record<string, number>) => number;
     injectCss(doc?: Document): void;
+    fit(root: HTMLElement): void;
     css: string;
     uid(n?: number): string;
 }
