@@ -37,6 +37,10 @@ h1.big{font-size:clamp(24px,3vw,50px);margin:0 0 .6vw;text-align:center}
 .marks{display:flex;flex-wrap:wrap;gap:1vw;justify-content:center;margin-top:1.4vw}
 .marks span{background:#fff;color:#1f2a37;border-radius:99px;padding:.5vw 1.2vw;font-weight:700;font-size:clamp(15px,1.4vw,24px);border:4px solid #ccc}
 .card{color:#1f2a37}
+.ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px;background:rgba(15,27,45,.92);opacity:.35;transition:opacity .2s;z-index:9}
+.ctl:hover,.ctl:focus-within,.ctl.on{opacity:1}
+.ctl button{padding:8px 14px;font-size:15px;background:#2f6f4f}.ctl button.alt{background:#3b4b63}
+.wrap{padding-bottom:70px}
 </style>
 </head>
 <body>
@@ -50,6 +54,8 @@ h1.big{font-size:clamp(24px,3vw,50px);margin:0 0 .6vw;text-align:center}
   </section>
   <section id="vTv" class="hide"></section>
 </main>
+<!-- Controls, for when this screen is the teacher's phone shown on the TV (screen mirroring) -->
+<div class="ctl hide" id="ctl"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -112,9 +118,33 @@ function draw(){
       return '<span style="border-color:'+esc(g.color)+'">'+esc(g.emoji+' '+g.name)+' '+(d?(d.correct===true?'✅':d.earned>0?'◐':d.correct===false?'❌':'📝'):'—')+'</span>'}).join('')+'</div>';
   }
 }
+async function act(body){try{await api('/api/teacher/groups/phase',Object.assign({sessionId:L.session.id},body));poll()}catch(e){}}
+let ctlKey='';
+function controls(){
+  const c=$('#ctl');
+  if(!L){c.classList.add('hide');return}
+  const s=L.session,a=L.activity||{questions:[]};
+  const key=s?s.phase+'/'+(s.showItem||0)+'/'+a.questions.length:'none';
+  c.classList.remove('hide');
+  if(key===ctlKey)return;ctlKey=key;
+  const b=[['◀ Teacher page','home','alt']];
+  if(s&&s.phase==='join') b.push(['▶ Start','start']);
+  if(s&&s.phase==='work') b.push(['+1 min','more','alt'],['⏹ Results','results']);
+  if(s&&s.phase==='results') b.push(['💬 Answers','answers'],['✔ End','end','alt']);
+  if(s&&s.phase==='answers') b.push(['◀','prev','alt'],['▶','next','alt'],['🏁 Results','results'],['✔ End','end','alt']);
+  c.innerHTML=b.map(x=>'<button class="'+(x[2]||'')+'" data-c="'+x[1]+'">'+esc(x[0])+'</button>').join('');
+  c.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{
+    const k=el.dataset.c,si=(s&&s.showItem)||0;
+    if(k==='home'){location.href='/teacher';return}
+    if(k==='start')act({phase:'work'});if(k==='more')act({addMinutes:1});if(k==='results')act({phase:'results'});
+    if(k==='answers')act({phase:'answers',showItem:0});if(k==='end')act({phase:'done'});
+    if(k==='prev')act({showItem:Math.max(0,si-1)});if(k==='next')act({showItem:Math.min(a.questions.length-1,si+1)});
+  });
+}
+document.addEventListener('pointerdown',()=>{const c=$('#ctl');c.classList.add('on');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('on'),4000)});
 function tickClock(){const c=$('#clock');if(!c||!L||!L.session)return;const k=clock();c.textContent=k.t;c.classList.toggle('late',k.late)}
 async function poll(){
-  try{L=await api('/api/teacher/live');L.skew=Date.now()-L.now;$('#vLogin').classList.add('hide');$('#vTv').classList.remove('hide');draw()}catch(e){}
+  try{L=await api('/api/teacher/live');L.skew=Date.now()-L.now;$('#vLogin').classList.add('hide');$('#vTv').classList.remove('hide');draw();controls()}catch(e){}
 }
 async function doLogin(){try{await api('/api/login',{pin:$('#pin').value});$('#pin').value='';poll()}catch(e){if(e.message!=='login')$('#pinMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>'}}
 $('#btnPin').onclick=doLogin;$('#pin').onkeydown=e=>{if(e.key==='Enter')doLogin()};
