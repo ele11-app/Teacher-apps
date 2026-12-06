@@ -671,7 +671,7 @@ export function readMaterialsSummary(raw: unknown): MaterialsSummary | null {
         steps: sa(o.steps, 10, 300),
         tasks: sa(o.tasks, 8, 300),
         visualTitle: s(o.visualTitle, 200),
-        pictureCaption: s(o.pictureCaption, 300),
+        pictureCaption: s(o.pictureCaption, 700),
     };
     return m.activityTitle || m.keyConcepts.length ? m : null;
 }
@@ -684,7 +684,7 @@ function materialsBlock(m: MaterialsSummary, k: number): string {
         '- Material ' + k + 'B Learner Reading: "' + m.readingTitle + '" - key terms: ' + m.keyTerms.join(', '),
         '- Material ' + k + 'C Activity Sheet: "' + m.activityTitle + '"' + (m.grouping ? ' (' + m.grouping + ')' : '') + ' - steps: ' + m.steps.join(' / '),
         m.tasks.length ? '  Activity tasks: ' + m.tasks.join(' / ') : null,
-        '- Material ' + k + 'D Visual Aid: "' + m.visualTitle + '"' + (m.pictureCaption ? ' - it includes a picture (Figure ' + k + 'D): ' + m.pictureCaption : ''),
+        '- Material ' + k + 'D Visual Aid: "' + m.visualTitle + '"' + (m.pictureCaption ? ' - it includes a picture (Figure ' + k + 'D): ' + m.pictureCaption + '. When the flow uses this picture, refer only to what it shows.' : ''),
     ].filter((x): x is string => x !== null).join('\n');
 }
 
@@ -1062,7 +1062,7 @@ export function readSlidesSource(raw: unknown): SlidesSource {
                   tasks: sa(m.tasks, 8, 300),
                   visualTitle: s(m.visualTitle, 200),
                   wordCards: sa(m.wordCards, 10, 80),
-                  pictureCaption: s(m.pictureCaption, 300),
+                  pictureCaption: s(m.pictureCaption, 700),
               }
             : null,
         checkTasks: sa(o.checkTasks, 8, 400),
@@ -1137,7 +1137,7 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
                   (m.materialsNeeded.length ? ' | materials: ' + m.materialsNeeded.join(', ') : '') + (m.tasks.length ? ' | tasks: ' + m.tasks.join(' / ') : '')
                 : null,
             m.visualTitle ? '- Visual Aid ' + k + 'D "' + m.visualTitle + '"' + (m.wordCards.length ? ' | word cards: ' + m.wordCards.join(', ') : '') : null,
-            m.pictureCaption ? '- PICTURE AVAILABLE: Visual Aid ' + k + 'D has a photo (' + m.pictureCaption + ').' : '- No picture is available for Visual Aid ' + k + 'D.',
+            m.pictureCaption ? '- PICTURE AVAILABLE: Visual Aid ' + k + 'D has a picture: ' + m.pictureCaption + '. On the slide that shows it, the title, bullets, questions and notes must be about exactly what this picture shows.' : '- No picture is available for Visual Aid ' + k + 'D.',
         );
     }
     const ins = x.inserts;
@@ -1157,7 +1157,7 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
         '1. FOLLOW THE FLOW: write slides only for ' + range + ', in order, with at least one slide for every one of these phases (except a phase whose only content the app adds, see rule 7). Set "phase" to the phase number. Use only the activities, questions, examples, terms and facts of this plan and its materials. Never add a new activity, question, example or fact, and never contradict the plan.',
         '2. NUMBER OF SLIDES: between ' + minSlides + ' and ' + part.maxSlides + '. Decide by the content and the minutes: about one slide per 2-4 minutes of a phase; more slides for content-heavy phases (explicit teaching of key concepts, worked examples, key terms), fewer for long hands-on work (one slide with the steps, groups, materials and time is enough).',
         '3. FOR LEARNERS: slides are read by ' + p.gradeLevel + ' learners. Short words they know, a title of at most 8 words, at most 5 lines of at most 14 words. One idea per slide. Teacher instructions never go on a slide: put them in the notes.',
-        '4. EFFECTIVE SLIDE TYPES (layout): "question" = one guiding question of the plan per slide, shown big (bullets: only a short think prompt such as "Think-Pair-Share: 1 minute to think" when the flow uses one); "steps" = activity steps of Activity Sheet ' + k + 'C with groups, materials and time; "terms" = up to 4 key terms written "term: meaning"; "truefalse" = one common misconception as a statement to judge; "example" = a worked example: the problem in "question" and the solution steps in "bullets", one step per line, the final answer last (the app shows the problem first and the solution on the next slide); "statement" = one key idea, or the values / real-life connection; "picture" = the Visual Aid picture with what to notice; "bullets" = information only, never a question in its title.',
+        '4. EFFECTIVE SLIDE TYPES (layout): "question" = one guiding question of the plan per slide, shown big (bullets: only a short think prompt such as "Think-Pair-Share: 1 minute to think" when the flow uses one); "steps" = activity steps of Activity Sheet ' + k + 'C with groups, materials and time; "terms" = up to 4 key terms written "term: meaning"; "truefalse" = one common misconception as a statement to judge; "example" = a worked example: the problem in "question" and the solution steps in "bullets", one step per line, the final answer last (the app shows the problem first and the solution on the next slide); "statement" = one key idea, or the values / real-life connection; "picture" = the Visual Aid picture with what to notice in it (only what that picture really shows, as described under PICTURE AVAILABLE); "bullets" = information only, never a question in its title.',
         '5. INCLUDE, when their phase is in this part: a hook slide with a question; the key concepts; the main activity steps; one misconception "truefalse" slide when misconceptions are given; the values / real-life connection (from the affective objective); a synthesis slide with sentence starters (e.g., "Today I learned that ..."); and a homework slide at the end of the last phase when there is homework.',
         '6. QUESTIONS AND ANSWERS ARE ON SEPARATE SLIDES: a slide that asks something never shows its answer. For every "question" and "truefalse" slide write the answer in "answer" (1-3 short lines learners can read; for "truefalse" start with TRUE or FALSE (in Filipino: TAMA or MALI) and say why; for open or opinion questions give 2-3 sample answers on separate lines). The app shows the answer on the next slide. Answers to the activity tasks stay only in the notes.',
         inserted.length

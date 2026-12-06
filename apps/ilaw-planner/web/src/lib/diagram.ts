@@ -438,3 +438,35 @@ export function diagramPng(spec: DiagramSpec): Promise<{ dataUrl: string; width:
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
 }
+
+const KIND_WORDS: Record<Exclude<DiagramKind, 'none'>, string> = {
+    coordinates: 'a map grid with coordinates',
+    bar: 'a bar graph',
+    line: 'a line graph',
+    cycle: 'a cycle diagram',
+    flow: 'a step-by-step flow diagram',
+    timeline: 'a timeline',
+};
+
+const withUnit = (v: number, unit: string) => String(Math.round(v * 100) / 100) + (unit || '');
+
+/**
+ * What a drawn diagram shows, in words, for the lesson flow and the slides: so they talk about what is really on the
+ * picture (its stages, points or values), not about a photo the AI first had in mind.
+ */
+export function diagramSummary(d: DiagramSpec): string {
+    if (d.kind === 'none') return '';
+    let body = '';
+    if (d.kind === 'cycle' || d.kind === 'flow' || d.kind === 'timeline') {
+        body = d.items.map((it, i) => i + 1 + '. ' + it.label + (it.detail ? ' (' + it.detail + ')' : '')).join(' -> ');
+        if (d.kind === 'cycle' && d.items.length) body += ' -> back to 1';
+    } else if (d.kind === 'coordinates') {
+        body = d.points.map((p) => p.label + ' at ' + withUnit(p.x, d.xUnit) + ', ' + withUnit(p.y, d.yUnit)).join('; ');
+        if (d.shape.length) body += (body ? '. ' : '') + (d.shapeLabel || 'A boundary') + ' joins ' + d.shape.join(', ');
+    } else {
+        body =
+            (d.yLabel ? d.yLabel : 'values') + (d.xLabel ? ' by ' + d.xLabel : '') + ': ' +
+            d.points.map((p) => (p.label || withUnit(p.x, d.xUnit)) + ' = ' + withUnit(p.y, d.yUnit)).join('; ');
+    }
+    return (KIND_WORDS[d.kind] + ' drawn by the app (not a photo), "' + d.title + '": ' + body).slice(0, 700);
+}

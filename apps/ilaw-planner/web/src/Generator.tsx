@@ -1018,7 +1018,7 @@ export default function Generator({
                     picture = {
                         id,
                         subject: dg.title || mats.visualAid.title,
-                        caption: (req && req.caption) || dg.title || mats.visualAid.title,
+                        caption: dg.title || mats.visualAid.title,
                         source: 'diagram',
                         creator: '',
                         license: '',

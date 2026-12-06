@@ -3,6 +3,7 @@
 // slides are taken straight from the plan (no AI), so they always match it. The "(Slide n)" labels in the
 // lesson flow come from composeDeck, so they always point to the right slide.
 import type { PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+import { visualAidPictureText } from './normalize';
 
 export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
 export const SLIDE_LAYOUTS: SlideLayout[] = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
@@ -210,7 +211,7 @@ export function slideSource(
                   tasks: mats.activitySheet.tasks.slice(0, 8),
                   visualTitle: mats.visualAid.title,
                   wordCards: mats.visualAid.wordCards.slice(0, 10),
-                  pictureCaption: hasPicture && mats.picture ? (mats.visualAid.picture && (mats.visualAid.picture.caption || mats.visualAid.picture.subject)) || mats.picture.caption || mats.picture.subject : '',
+                  pictureCaption: hasPicture ? visualAidPictureText(mats) : '',
               }
             : null,
         checkTasks: sp.formative.tasks.slice(0, 8),

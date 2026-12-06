@@ -1,5 +1,5 @@
 import type { Assessment, BowEntry, DiffSheets, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
-import { readDiagram } from './diagram';
+import { diagramSummary, readDiagram } from './diagram';
 
 export const KSA: ObjDomain[] = ['K', 'S', 'A'];
 
@@ -368,7 +368,7 @@ export function materialsSummary(m: SessionMaterials | null | undefined) {
         tasks: m.activitySheet.tasks.slice(0, 8),
         visualTitle: m.visualAid.title,
         // Only when a picture was actually added, so the lesson flow never refers to a missing one.
-        pictureCaption: m.picture ? (m.visualAid.picture && (m.visualAid.picture.caption || m.visualAid.picture.subject)) || m.picture.caption || m.picture.subject : '',
+        pictureCaption: visualAidPictureText(m),
     };
 }
 
@@ -470,4 +470,14 @@ export function diffSource(lessonTitle: string, sp: SessionPlan, mats: SessionMa
         },
         reading: { title: mats.reading.title, keyTerms: mats.reading.keyTerms.map((t) => t.term) },
     };
+}
+
+/**
+ * What the picture in a session's Visual Aid really shows, for the lesson flow and the slides ('' when it has none).
+ * A diagram the app drew is described from its own data, never from the photo the AI first asked for.
+ */
+export function visualAidPictureText(m: SessionMaterials): string {
+    if (!m.picture) return '';
+    if (m.picture.source === 'diagram' && m.visualAid.diagram) return diagramSummary(m.visualAid.diagram);
+    return (m.visualAid.picture && (m.visualAid.picture.caption || m.visualAid.picture.subject)) || m.picture.caption || m.picture.subject;
 }
