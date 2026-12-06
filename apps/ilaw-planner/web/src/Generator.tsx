@@ -20,9 +20,13 @@ import type {
     Snapshot,
     StdStatus,
     TaskStatus,
+    GameResults,
+    GroupActivity,
 } from './types';
 import { DEFAULT_FORM, MATERIALS, sessionCountOf, testMinutesOf } from './options';
 import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
+import { RESULTS_EVENT, gameSource, gameSummary, normalizeGame, receiveResults } from './lib/game';
+import type { GameSlot } from './components/GamePanel';
 import { deleteBowById, deletePlan, loadBowById, loadBowLibrary, loadForm, loadPlans, newId, saveBowById, saveForm, savePlan, setActiveBow } from './lib/storage';
 import type { BowLibrary } from './lib/storage';
 import type { BowSaveResult } from './lib/storage';
@@ -170,6 +174,7 @@ function buildInput(form: FormState, bow: BowContext, refTitles: string[] = []) 
         references: [form.references.trim(), ...refTitles].filter(Boolean).join('; '),
         includeMaterials: form.includeMaterials !== false,
         includePictures: form.includeMaterials !== false && form.includePictures !== false,
+        includeGames: form.includeGames !== false,
         bow: {
             // The BoW's suggested activities, resources and assessment travel with each selected row.
             selected: bow.selected.map((e) => ({
@@ -233,7 +238,9 @@ const taskLabel = (key: string) =>
               ? 'Differentiation ' + key.slice(1)
               : /^r\d+$/.test(key)
                 ? 'Final check ' + key.slice(1)
-                : 'Session ' + key.slice(1);
+                : /^g\d+$/.test(key)
+                  ? 'Group activity ' + key.slice(1)
+                  : 'Session ' + key.slice(1);
 
 /** Session of this plan whose end introduces a BoW performance task (null when it was given in an earlier part). */
 const ptGivenSession = (bow: BowContext, e: BowEntry): number | null => {
@@ -284,6 +291,10 @@ export default function Generator({
     const [decks, setDecks] = useState<(SlideDeck | null | undefined)[]>([]);
     // Each session's support sheet and extension task (for the differentiated instruction).
     const [diffs, setDiffs] = useState<(DiffSheets | null | undefined)[]>([]);
+    // Each session's interactive group activity on phones (Classroom Quiz): null = none or could not be made.
+    const [games, setGames] = useState<(GroupActivity | null | undefined)[]>([]);
+    // Scores that came back from Classroom Quiz, by group activity id.
+    const [gameResults, setGameResults] = useState<Record<string, GameResults>>({});
     const [tasks, setTasks] = useState<BuildTask[]>([]);
     const [loadedHtml, setLoadedHtml] = useState<string | null>(null);
     const [planId, setPlanId] = useState('');
@@ -949,8 +960,10 @@ export default function Generator({
         const ptRows = ptaskEntries(snap.bow);
         const slidesOn = snap.form.includeSlides !== false;
         const matsOn = snap.form.includeMaterials !== false;
+        const gameOn = (i: number) => snap.form.includeGames !== false && !!(fr.sessions[i] && fr.sessions[i].groupGame);
         const keys = [
             ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
+            ...Array.from({ length: n }, (_, i) => (gameOn(i) ? 'g' + (i + 1) : '')).filter(Boolean),
             ...(slidesOn ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
             ...(matsOn ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
             // The final check of each finished session, like a master teacher reviewing it before class.
@@ -975,7 +988,9 @@ export default function Generator({
         const prevSessions = only ? sessions : [];
         const prevDecks = only ? decks : [];
         const prevDiffs = only ? diffs : [];
+        const prevGames = only ? games : [];
         if (!only) {
+            setGames(Array.from({ length: n }, () => undefined));
             setMaterials(Array.from({ length: n }, () => null));
             setSessions(Array.from({ length: n }, () => null));
             setAssessment(null);
@@ -985,6 +1000,7 @@ export default function Generator({
         } else {
             setDecks((prev) => Array.from({ length: n }, (_, i) => (run.includes('p' + (i + 1)) ? undefined : prev[i])));
             setDiffs((prev) => Array.from({ length: n }, (_, i) => (run.includes('d' + (i + 1)) ? undefined : prev[i])));
+            setGames((prev) => Array.from({ length: n }, (_, i) => (run.includes('g' + (i + 1)) ? undefined : prev[i])));
             setMaterials((prev) => Array.from({ length: n }, (_, i) => (run.includes('s' + (i + 1)) ? null : prev[i] || null)));
             setSessions((prev) => prev.map((s, i) => (run.includes('s' + (i + 1)) ? null : s)));
             if (run.includes('test')) setAssessment(null);
@@ -1190,6 +1206,38 @@ export default function Generator({
             }
         };
 
+        const setGame = (i: number, g: GroupActivity | null) =>
+            setGames((prev) => {
+                const copy = Array.from({ length: n }, (_, j) => prev[j]);
+                copy[i - 1] = g;
+                return copy;
+            });
+
+        /** Session i's interactive group activity on phones; never fails the session (it then has none). */
+        const makeGame = async (i: number, mats: SessionMaterials | null, keepTitle = ''): Promise<GroupActivity | null> => {
+            const key = 'g' + i;
+            updateTask(key, { status: 'running', error: undefined });
+            const fs = fr.sessions[i - 1];
+            const use = fs && fs.groupGame === 'assessment' ? 'assessment' : 'main';
+            const source = gameSource(i, use, fs ? fs.focus : '', fs ? fs.objectives : [], mats);
+            let lastError = '';
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const r = await withRetry(() => post<{ game: unknown }>('/api/plan/game', { input, source, fresh: fresh || attempt > 0 }));
+                    const g = await normalizeGame(r.game, i, use, mats);
+                    if (keepTitle) g.title = keepTitle;
+                    setGame(i, g);
+                    updateTask(key, { status: 'done' });
+                    return g;
+                } catch (e) {
+                    lastError = (e as Error).message;
+                }
+            }
+            setGame(i, null);
+            updateTask(key, { status: 'error', error: 'Group activity for Session ' + i + ': ' + lastError });
+            return null;
+        };
+
         /**
          * The final check of finished session i: the AI compares its lesson flow, materials, picture, slides and sheets,
          * and the app puts its corrections in place. Never fails the session: without the check the parts stay as written.
@@ -1224,6 +1272,7 @@ export default function Generator({
                         });
                     if (res.parts.deck) setDeck(i, res.parts.deck);
                     if (res.parts.diff) setDiff(i, res.parts.diff);
+                    if (res.parts.game) setGame(i, res.parts.game);
                 }
                 updateTask(key, { status: 'done' });
             } catch (e) {
@@ -1258,6 +1307,9 @@ export default function Generator({
                     }
                     // The picture comes before the lesson flow, so the flow can refer to it.
                     if (mats) mats = await addPicture(i, mats);
+                    // The group activity comes next, so the lesson flow and the checks can use it.
+                    const game = run.includes('g' + i) ? await makeGame(i, mats) : prevGames[i - 1] || null;
+                    const gameInfo = game ? gameSummary(game) : undefined;
                     const summary = materialsSummary(mats);
                     // Lesson flow from the materials, then the checks that match both.
                     const flowRes = await withRetry(() =>
@@ -1267,6 +1319,7 @@ export default function Generator({
                             session: i,
                             step: 'flow',
                             materials: summary,
+                            game: gameInfo,
                             // With materials, only where the reference parts are (so learners can be told which pages to open).
                             refs: useMats ? refPlaces(sessionRefs) : sessionRefs,
                             fresh,
@@ -1280,6 +1333,7 @@ export default function Generator({
                             step: 'support',
                             flow: flowSummary(flowRes.session),
                             materials: summary,
+                            game: gameInfo,
                             fresh,
                         }),
                     );
@@ -1299,9 +1353,10 @@ export default function Generator({
                         run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
                     ]);
                     // Last, the final check of the whole session, so all its parts agree.
-                    if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null });
+                    if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null, game });
                 } catch (e) {
                     updateTask(k, { status: 'error', error: (e as Error).message });
+                    if (run.includes('g' + i) && !games[i - 1]) updateTask('g' + i, { status: 'error', error: 'The group activity waits for Session ' + i + '. Use "Retry failed parts".' });
                     if (run.includes('p' + i)) {
                         setDeck(i, null);
                         updateTask('p' + i, { status: 'error', error: 'The PowerPoint waits for Session ' + i + '. Use "Retry failed parts".' });
@@ -1316,7 +1371,7 @@ export default function Generator({
 
         // Sessions that are kept: their PowerPoint, support sheets and final check made again (the check comes last).
         const keptJobs = Array.from({ length: n }, (_, j) => j + 1)
-            .filter((i) => !run.includes('s' + i) && (run.includes('p' + i) || run.includes('d' + i) || run.includes('r' + i)))
+            .filter((i) => !run.includes('s' + i) && (run.includes('p' + i) || run.includes('d' + i) || run.includes('r' + i) || run.includes('g' + i)))
             .map((i) => async () => {
                 const sp = prevSessions[i - 1];
                 if (!sp) {
@@ -1329,11 +1384,14 @@ export default function Generator({
                     return;
                 }
                 const mats = (useMats ? prevMats[i - 1] : null) || null;
+                // A group activity made again keeps its title, so the lesson flow still names it.
+                const old = prevGames[i - 1];
+                const game = run.includes('g' + i) ? await makeGame(i, mats, old ? old.title : '') : old || null;
                 const [dk, df] = await Promise.all([
                     run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
                     run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
                 ]);
-                if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null });
+                if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null, game });
             });
 
         const testJob = async () => {
@@ -1456,7 +1514,9 @@ export default function Generator({
     };
 
     const planData: PlanData | null =
-        frame && snapshot ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[] } : null;
+        frame && snapshot
+            ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[], games: games as (GroupActivity | null)[], gameResults }
+            : null;
 
     const planHtml = useMemo(() => {
         if (loadedHtml !== null) return loadedHtml;
@@ -1465,8 +1525,12 @@ export default function Generator({
         tasks.forEach((t) => {
             status[t.key] = t.status;
         });
-        return renderPlan({ ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[] }, status, picSrc);
-    }, [loadedHtml, frame, snapshot, materials, sessions, assessment, ptasks, decks, diffs, tasks, picSrc]);
+        return renderPlan(
+            { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[], games: games as (GroupActivity | null)[], gameResults },
+            status,
+            picSrc,
+        );
+    }, [loadedHtml, frame, snapshot, materials, sessions, assessment, ptasks, decks, diffs, games, gameResults, tasks, picSrc]);
 
     const title = frame ? frame.lessonTitle : 'ILAW Lesson Plan';
     const subtitle = snapshot
@@ -1709,8 +1773,10 @@ export default function Generator({
         const parts = [key];
         if (/^s\d+$/.test(key) && snapshot.form.includeSlides !== false) parts.push('p' + k);
         if (/^s\d+$/.test(key) && snapshot.form.includeMaterials !== false) parts.push('d' + k);
+        const fsk = frame.sessions[Number(k) - 1];
+        if (/^s\d+$/.test(key) && snapshot.form.includeGames !== false && fsk && fsk.groupGame) parts.push('g' + k);
         // Anything made again is checked again with the rest of its session.
-        if (/^[spd]\d+$/.test(key)) parts.push('r' + k);
+        if (/^[spdg]\d+$/.test(key)) parts.push('r' + k);
         buildPlan(frame, snapshot, true, parts);
     };
 
@@ -1728,6 +1794,41 @@ export default function Generator({
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [frame, snapshot, decks, tasks, sessions, materials, assessment, ptasks]);
+
+    /** The group activities of this plan, for the Group play panel. */
+    const gameSlots: GameSlot[] = useMemo(() => {
+        if (!frame) return [];
+        const making = tasks.filter((t) => /^g\d+$/.test(t.key) && (t.status === 'running' || t.status === 'pending')).map((t) => Number(t.key.slice(1)));
+        return frame.sessions
+            .filter((fs) => fs.groupGame || games[fs.session - 1])
+            .map((fs) => {
+                const g = games[fs.session - 1];
+                const status: GameSlot['status'] = g ? 'ready' : making.includes(fs.session) || (g === undefined && stage === 'building') ? 'making' : 'failed';
+                return { k: fs.session, focus: fs.focus, game: g, status, results: g ? gameResults[g.id] : undefined };
+            });
+    }, [frame, games, gameResults, tasks, stage]);
+
+    // Results from Classroom Quiz for a group activity of the open plan: into the Reflections, and saved.
+    const saveAfterResults = useRef(false);
+    useEffect(() => {
+        const on = (e: Event) => {
+            const d = (e as CustomEvent<{ gameId: string; results: GameResults }>).detail;
+            if (!games.some((g) => g && g.id === d.gameId)) return;
+            (e as CustomEvent & { handled?: boolean }).handled = true;
+            setGameResults((prev) => ({ ...prev, [d.gameId]: d.results }));
+            setLoadedHtml(null);
+            saveAfterResults.current = true;
+            setToast('Classroom Quiz results added to the Reflections.');
+        };
+        window.addEventListener(RESULTS_EVENT, on);
+        return () => window.removeEventListener(RESULTS_EVENT, on);
+    }, [games]);
+    useEffect(() => {
+        if (!saveAfterResults.current || !planData || stage !== 'done') return;
+        saveAfterResults.current = false;
+        persist(planHtml, true);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [gameResults, planHtml]);
 
     /** What the final check of each session found and corrected (sessions checked so far). */
     const checkSlots: CheckSlot[] = useMemo(() => {
@@ -1768,10 +1869,13 @@ export default function Generator({
             setPtasks(p.data.ptasks || null);
             setDecks(p.data.decks || []);
             setDiffs(p.data.diffs || []);
+            setGames(p.data.games || []);
+            setGameResults(p.data.gameResults || {});
             const n = p.data.frame.sessions.length;
             const hasPt = !!(p.data.ptasks && p.data.ptasks.length);
             const keys = [
                 ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
+                ...Array.from({ length: n }, (_, i) => (p.data && p.data.frame.sessions[i] && p.data.frame.sessions[i].groupGame ? 'g' + (i + 1) : '')).filter(Boolean),
                 ...(p.data.decks ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
                 // Plans saved before the sheets existed can make them (Differentiation n in "Not satisfied with a part?").
                 ...(p.data.form.includeMaterials !== false ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
@@ -1945,6 +2049,9 @@ export default function Generator({
                         onMakeSlides={(k) => regeneratePart('p' + k)}
                         checkSlots={checkSlots}
                         onCheckSession={(k) => regeneratePart('r' + k)}
+                        gameSlots={gameSlots}
+                        onRemakeGame={(k) => regeneratePart('g' + k)}
+                        onGameResults={receiveResults}
                     />
                 )}
             </main>

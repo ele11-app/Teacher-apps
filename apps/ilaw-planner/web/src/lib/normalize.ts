@@ -1,4 +1,4 @@
-import type { Assessment, BowEntry, DiffSheets, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+import type { GameUse, Assessment, BowEntry, DiffSheets, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
 import { diagramSummary, readDiagram } from './diagram';
 
 export const KSA: ObjDomain[] = ['K', 'S', 'A'];
@@ -43,8 +43,11 @@ export function normalizeFrame(raw: unknown, count: number, form: FormState): Fr
             ],
             domains: KSA.slice(),
             bowActivity: str(s.bowActivity),
+            groupGame: (form.includeGames === false ? '' : s.groupGame === 'main' || s.groupGame === 'assessment' ? s.groupGame : '') as GameUse,
         };
     });
+    // Every plan (one competency or one part of it) has at least one group activity: the last session's check.
+    if (form.includeGames !== false && sessions.length && !sessions.some((x) => x.groupGame)) sessions[sessions.length - 1].groupGame = 'assessment';
     return {
         lessonTitle: form.lessonTitle.trim() || str(r.lessonTitle) || form.topic || 'Lesson Plan',
         intention: str(r.intention),

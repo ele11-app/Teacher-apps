@@ -14,6 +14,7 @@ import {
     handlePerformanceTask,
     handlePictureChoose,
     handleReview,
+    handleGame,
     handleSession,
     handleSlides,
 } from './handlers';
@@ -35,6 +36,7 @@ const routes: Record<string, (ctx: RouterContext) => Promise<RouterResponse>> = 
     '/api/plan/ptask': handlePerformanceTask,
     '/api/pictures/choose': handlePictureChoose,
     '/api/plan/review': handleReview,
+    '/api/plan/game': handleGame,
 };
 
 /** Runs one request and returns { status, data } like a web server would. */

@@ -5,6 +5,7 @@ import type { AppStatus } from './Home';
 import Plans from './Plans';
 import Creator from './Creator';
 import { DOC_CSS } from './renderPlan';
+import { receiveResults } from './lib/game';
 
 type View = 'home' | 'mugnai' | 'plans' | 'creator';
 interface Route {
@@ -58,6 +59,27 @@ function App() {
     const scrollY = useRef(0);
     const viewRef = useRef(view);
     viewRef.current = view;
+
+    // Classroom Quiz sends a group activity's scores straight to this app (Android), or the teacher opens the file.
+    useEffect(() => {
+        const w = window as unknown as { __androidIncoming?: (name: string, text: string) => void; AndroidBridge?: { takeIncoming?: () => string } };
+        w.__androidIncoming = (_name, text) => {
+            const msg = receiveResults(text);
+            window.setTimeout(() => window.alert(msg), 50);
+        };
+        try {
+            const x = w.AndroidBridge && w.AndroidBridge.takeIncoming ? w.AndroidBridge.takeIncoming() : '';
+            if (x) {
+                const o = JSON.parse(x) as { name: string; text: string };
+                w.__androidIncoming(o.name, o.text);
+            }
+        } catch {
+            // nothing was sent
+        }
+        return () => {
+            delete w.__androidIncoming;
+        };
+    }, []);
 
     useEffect(() => {
         // The app puts each screen back where it was itself (the browser would scroll the wrong screen on Back).

@@ -13,7 +13,9 @@
     "./qrcode.js",
     "./style.css",
     "./android-bridge.js",
-    "./icon.svg"
+    "./icon.svg",
+    "./activity-kit.js",
+    "./tv.html"
   ],
   "extraChecks": [
     {
@@ -40,6 +42,21 @@
       "label": "Hotspot address list answers",
       "expr": "fetch('/api/info').then(r => r.json()).then(j => 'ips ' + JSON.stringify(j.ips))",
       "expect": "^ips \\["
+    },
+    {
+      "label": "Group play: groups, roles, one score for every member",
+      "expr": "(async () => { const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json()); await post('/api/teacher/students', { students: [{ name: 'G1' }, { name: 'G2' }, { name: 'G3' }, { name: 'G4' }] }); const it = ActivityKit.normalize({ type: 'order', text: 'Put in order', items: ['One', 'Two', 'Three'] }); const pk = ActivityKit.prepare(it); const a = await post('/api/teacher/activity', { activity: { title: 'Group check', questions: [Object.assign({}, it, { pub: pk.pub, key: pk.key })] } }); const g = await post('/api/teacher/groups/make', { activityId: a.id, count: 2 }); await post('/api/teacher/groups/phase', { sessionId: g.session.id, phase: 'work' }); const grp = g.session.groups[0]; const ans = {}; it.items.forEach((x, i) => ans[x.id] = 'p' + (i + 1)); const r = await post('/api/group/submit', { token: grp.token, answers: { [it.id]: JSON.stringify(ans) } }); const st = await fetch('/api/teacher/state').then(x => x.json()); const n = st.submissions.filter(s => s.groupKey === g.session.id + '/' + grp.id && s.score === r.score).length; await post('/api/teacher/groups/phase', { sessionId: g.session.id, phase: 'done' }); return 'score ' + r.score + '/' + r.max + ' members ' + n + '/' + grp.members.length + ' roles ' + Object.values(grp.roles).includes('Phone handler'); })()",
+      "expect": "^score 3/3 members (\\d+)/\\1 roles true$"
+    },
+    {
+      "label": "TV screen is served",
+      "expr": "fetch('/tv').then(r => r.text()).then(t => t.includes('TV') && t.includes('activity-kit') ? 'tv page' : 'missing')",
+      "expect": "^tv page$"
+    },
+    {
+      "label": "Can hand files to ILAW Planner",
+      "expr": "typeof AndroidBridge.sendToApp + ' ' + typeof AndroidBridge.takeIncoming",
+      "expect": "^function function$"
     }
   ],
   "screens": [

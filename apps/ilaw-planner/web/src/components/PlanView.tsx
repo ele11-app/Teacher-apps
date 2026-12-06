@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import { BookOpen, Check, ChevronLeft, FileText, Presentation, RotateCcw, Save, ShieldCheck, Upload } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, FileText, Presentation, RotateCcw, Save, ShieldCheck, Upload, Users } from 'lucide-react';
 import type { BuildTask } from '../types';
 import { PAPERS } from '../lib/exportDoc';
 import { downloadDocx } from '../lib/docxExport';
@@ -14,6 +14,8 @@ import PicturesPanel from './PicturesPanel';
 import type { PictureSlot } from './PicturesPanel';
 import SlidesPanel from './SlidesPanel';
 import ChecksPanel from './ChecksPanel';
+import GamePanel from './GamePanel';
+import type { GameSlot } from './GamePanel';
 import type { CheckSlot } from './ChecksPanel';
 import type { SlideSlot } from './SlidesPanel';
 
@@ -43,6 +45,10 @@ interface Props {
     /** What the final check of each session corrected. */
     checkSlots: CheckSlot[];
     onCheckSession: (k: number) => void;
+    /** Each session's interactive group activity on phones (Classroom Quiz). */
+    gameSlots: GameSlot[];
+    onRemakeGame: (k: number) => void;
+    onGameResults: (text: string) => string;
 }
 
 /** The three files a teacher takes from a plan: big tiles, one row. */
@@ -52,7 +58,7 @@ const tileOn = ' !border-amber-500 !bg-amber-50 ring-1 ring-amber-400';
 const small =
     'inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 shadow-sm transition hover:border-amber-400 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50';
 
-type Panel = '' | 'slides' | 'ims' | 'pics' | 'checks';
+type Panel = '' | 'slides' | 'ims' | 'pics' | 'checks' | 'games';
 
 export default function PlanView(props: Props) {
     const { docRef, html } = props;
@@ -112,7 +118,7 @@ export default function PlanView(props: Props) {
         }
     };
 
-    const tiles = 1 + (props.slideSlots.length ? 1 : 0) + (ims.length ? 1 : 0);
+    const tiles = 1 + (props.slideSlots.length ? 1 : 0) + (ims.length ? 1 : 0) + (props.gameSlots.length ? 1 : 0);
 
     return (
         <div className="space-y-4">
@@ -149,6 +155,13 @@ export default function PlanView(props: Props) {
                             <BookOpen className="h-5 w-5 text-navy" />
                             <span className="text-sm font-semibold leading-tight text-stone-800">IMs</span>
                             <span className="text-[11px] leading-tight text-stone-500">For learners</span>
+                        </button>
+                    )}
+                    {props.gameSlots.length > 0 && (
+                        <button type="button" className={tile + (panel === 'games' ? tileOn : '')} onClick={() => toggle('games')} aria-pressed={panel === 'games'}>
+                            <Users className="h-5 w-5 text-navy" />
+                            <span className="text-sm font-semibold leading-tight text-stone-800">Group play</span>
+                            <span className="text-[11px] leading-tight text-stone-500">Classroom Quiz</span>
                         </button>
                     )}
                 </div>
@@ -203,6 +216,19 @@ export default function PlanView(props: Props) {
                 {panel === 'slides' && <SlidesPanel slots={props.slideSlots} disabled={props.building} onDownload={props.onDownloadSlides} onMake={props.onMakeSlides} />}
 
                 {panel === 'ims' && <ImsPanel items={ims} disabled={props.building} paperLabel={PAPERS[paper].label} onDownload={getIms} />}
+
+                {panel === 'games' && (
+                    <div className="mt-3">
+                        <GamePanel
+                            slots={props.gameSlots}
+                            lessonTitle={props.title}
+                            building={props.building}
+                            onRemake={props.onRemakeGame}
+                            onResults={props.onGameResults}
+                            notify={props.notify}
+                        />
+                    </div>
+                )}
 
                 {panel === 'checks' && !props.building && <ChecksPanel slots={props.checkSlots} disabled={props.building} onCheck={props.onCheckSession} />}
 

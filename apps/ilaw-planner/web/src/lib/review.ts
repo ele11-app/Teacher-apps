@@ -3,7 +3,9 @@
 // the AI checks them against each other and the picture, and returns corrected texts for the ids that are wrong.
 // The app only replaces texts that exist (or fills answers that are missing), so the AI can never break the structure.
 
-import type { DiffSheets, SessionMaterials, SessionPlan } from '../types';
+import type { DiffSheets, GroupActivity, SessionMaterials, SessionPlan } from '../types';
+import { AK } from './activityKit';
+import type { ActivityItem } from './activityKit';
 import type { SlideDeck } from './slides';
 import { visualAidPictureText } from './normalize';
 
@@ -12,6 +14,8 @@ export interface ReviewParts {
     mats: SessionMaterials | null;
     deck: SlideDeck | null;
     diff: DiffSheets | null;
+    /** The interactive group activity on phones (Classroom Quiz), when the session has one. */
+    game?: GroupActivity | null;
 }
 
 /** One text the AI may correct. */
@@ -224,7 +228,108 @@ function collect(parts: ReviewParts, pictureText: string): { groups: Group[]; fi
             ],
         });
     }
+    if (parts.game) groups.push(gameGroup(parts.game));
     return { groups: groups.filter((g) => g.fields.length), findings };
+}
+
+// ---- The group activity on phones ----
+type Rec = Record<string, unknown>;
+const recs = (v: unknown): Rec[] => (Array.isArray(v) ? (v as Rec[]) : []);
+const named = (list: Rec[], name: string): Rec | undefined => list.find((x) => String(x.name || '').trim().toLowerCase() === name.trim().toLowerCase());
+
+/** Every text of the group activity's tasks, including the answers, written so a corrected text can be read back. */
+function gameGroup(g: GroupActivity): Group {
+    const fields: Field[] = [];
+    const info: string[] = ['Played in 4-6 groups on Classroom Quiz (' + (g.use === 'main' ? 'the main activity' : 'the formative check') + '), ' + g.minutes + ' minutes. Answers marked "=>" give where each card belongs; keep the names of groups, boxes and outputs exactly.'];
+    const itemOf = (d: ReviewParts, n: number): ActivityItem | null => (d.game && d.game.items[n] ? d.game.items[n] : null);
+    g.items.forEach((it, i) => {
+        const n = i + 1;
+        const at = 'Group activity, task ' + n;
+        const tname = (AK.TYPES[it.type] || { name: it.type }).name;
+        const f = (id: string, text: string, note: string, set: (x: ActivityItem, v: string) => void) =>
+            fields.push({ id: 'GA' + n + '.' + id, text, note: 'task ' + n + ' (' + tname + '): ' + note, where: at, set: (d, v) => { const x = itemOf(d, i); if (x) set(x, v); } });
+        f('q', it.text, 'task given to the groups', (x, v) => (x.text = v));
+        if (it.explain) f('ex', it.explain, 'explanation of the answer (feedback)', (x, v) => (x.explain = v));
+        if (it.hint) f('h', it.hint, 'hint (must not give the answer away)', (x, v) => (x.hint = v));
+        if (it.type === 'mc') {
+            const choices = it.choices as string[];
+            choices.forEach((c, j) => f('c' + (j + 1), c, 'choice ' + String.fromCharCode(65 + j), (x, v) => ((x.choices as string[])[j] = v)));
+            f('a', String(it.answer), 'letter of the correct choice', (x, v) => { const m = v.trim().toUpperCase().match(/^[A-H]/); if (m && m[0].charCodeAt(0) - 65 < (x.choices as string[]).length) x.answer = m[0]; });
+            ((it.choiceWhy as string[]) || []).forEach((w, j) => w && f('w' + (j + 1), w, 'why choice ' + String.fromCharCode(65 + j) + ' is right or wrong', (x, v) => ((x.choiceWhy as string[])[j] = v)));
+        }
+        if (it.type === 'tf') f('a', String(it.answer), 'True or False', (x, v) => { if (/^(true|false)$/i.test(v.trim())) x.answer = /^t/i.test(v.trim()) ? 'True' : 'False'; });
+        if (it.type === 'short') f('a', String(it.answer), 'accepted answers separated by |', (x, v) => (x.answer = v));
+        if (it.type === 'order') recs(it.items).forEach((st, j) => {
+            f('s' + (j + 1), String(st.text), 'step that comes in position ' + (j + 1), (x, v) => (recs(x.items)[j].text = v));
+            if (st.why) f('sw' + (j + 1), String(st.why), 'why step ' + (j + 1) + ' comes there', (x, v) => (recs(x.items)[j].why = v));
+        });
+        if (it.type === 'sort') {
+            const groups = recs(it.groups);
+            info.push('Task ' + n + ' groups: ' + groups.map((x) => x.name).join(', '));
+            recs(it.cards).forEach((c, j) => {
+                const gname = String((groups.find((x) => x.id === c.group) || {}).name || '');
+                f('k' + (j + 1), c.text + ' => ' + gname, 'card => its correct group', (x, v) => {
+                    const m = v.split('=>');
+                    const grp = m.length === 2 ? named(recs(x.groups), m[1]) : undefined;
+                    if (grp && m[0].trim()) { recs(x.cards)[j].text = m[0].trim(); recs(x.cards)[j].group = grp.id; }
+                });
+                if (c.why) f('kw' + (j + 1), String(c.why), 'why "' + c.text + '" belongs there', (x, v) => (recs(x.cards)[j].why = v));
+            });
+        }
+        if (it.type === 'match') recs(it.pairs).forEach((pr, j) => {
+            f('p' + (j + 1), pr.left + ' = ' + pr.right, 'a matching pair (left = right)', (x, v) => {
+                const k = v.indexOf('=');
+                if (k > 0 && v.slice(k + 1).trim()) { recs(x.pairs)[j].left = v.slice(0, k).trim(); recs(x.pairs)[j].right = v.slice(k + 1).trim(); }
+            });
+            if (pr.why) f('pw' + (j + 1), String(pr.why), 'why they match', (x, v) => (recs(x.pairs)[j].why = v));
+        });
+        if (it.type === 'place') {
+            const zones = recs(it.zones);
+            info.push('Task ' + n + ' boxes: ' + zones.map((z, j) => 'Box ' + (j + 1) + ' "' + z.name + '"').join(', '));
+            recs(it.tokens).forEach((t, j) => {
+                const where = ((t.zones as string[]) || []).map((zid) => String((zones.find((z) => z.id === zid) || {}).name || '')).filter(Boolean);
+                f('t' + (j + 1), t.text + ' => ' + (where.join(' or ') || '(no box: a wrong extra card)'), 'card => box name(s) where it is correct', (x, v) => {
+                    const m = v.split('=>');
+                    if (m.length !== 2 || !m[0].trim()) return;
+                    const ids = m[1].split(/\s+or\s+|,/).map((nm) => named(recs(x.zones), nm)).filter(Boolean).map((z) => (z as Rec).id as string);
+                    recs(x.tokens)[j].text = m[0].trim();
+                    if (ids.length || /no box/i.test(m[1])) recs(x.tokens)[j].zones = ids;
+                });
+                if (t.why) f('tw' + (j + 1), String(t.why), 'why "' + t.text + '" goes there', (x, v) => (recs(x.tokens)[j].why = v));
+            });
+        }
+        if (it.type === 'tap' && it.why) f('why', String(it.why), 'why the tapped spot is correct', (x, v) => (x.why = v));
+        if (it.type === 'slider') {
+            info.push('Task ' + n + ' sliders: ' + recs(it.vars).map((v) => v.name + ' (' + v.id + ', ' + v.min + '-' + v.max + ' ' + (v.unit || '') + ', step ' + v.step + ')').join('; '));
+            recs(it.outputs).forEach((o, j) => f('f' + (j + 1), o.name + ' = ' + o.formula, 'result formula (names in brackets above)', (x, v) => {
+                const k = v.indexOf('=');
+                const fm = k >= 0 ? v.slice(k + 1).trim() : '';
+                try { if (fm) { AK.formula(fm); recs(x.outputs)[j].formula = fm; } } catch { /* keep the old formula */ }
+            }));
+            const goal = it.goal as Rec | undefined;
+            if (goal) {
+                f('gt', String(goal.target), 'goal target value', (x, v) => { const t = Number(v.replace(/[^0-9.eE+-]/g, '')); if (Number.isFinite(t) && x.goal) (x.goal as Rec).target = t; });
+                f('gx', String(goal.text), 'goal (challenge text)', (x, v) => x.goal && ((x.goal as Rec).text = v));
+            }
+        }
+        if (it.type === 'build') {
+            recs(it.parts).forEach((pt, j) => f('b' + (j + 1), pt.name + ': ' + pt.target, 'correct number of this part', (x, v) => {
+                const m = v.match(/(\d+)\s*$/);
+                if (m) recs(x.parts)[j].target = Number(m[1]);
+            }));
+            if (it.why) f('why', String(it.why), 'why these counts are correct', (x, v) => (x.why = v));
+        }
+        if (it.type === 'plot') {
+            const ax = it.x as Rec;
+            info.push('Task ' + n + ' graph: x ' + ax.min + '-' + ax.max + (it.y ? ', y ' + (it.y as Rec).min + '-' + (it.y as Rec).max : ' (number line)'));
+            f('m', recs(it.marks).map((m) => '(' + m.x + (it.y ? ', ' + m.y : '') + ')').join('; '), 'the correct points', (x, v) => {
+                const pts = Array.from(v.matchAll(/\(\s*(-?[\d.]+)\s*(?:,\s*(-?[\d.]+))?\s*\)/g)).map((m) => ({ x: Number(m[1]), y: m[2] !== undefined ? Number(m[2]) : 0 }));
+                if (pts.length) x.marks = pts;
+            });
+            if (it.why) f('why', String(it.why), 'why these points are correct', (x, v) => (x.why = v));
+        }
+    });
+    return { title: 'GROUP ACTIVITY ON PHONES "' + g.title + '" (Classroom Quiz)', info, fields };
 }
 
 /** What is sent to the AI for the final check of a session. */
@@ -276,6 +381,16 @@ export function applyReview(parts: ReviewParts, fixes: ReviewFix[]): ReviewResul
             ph.questions = ph.questions.filter(Boolean);
         });
         if (draft.deck) draft.deck.slides.forEach((s) => (s.bullets = s.bullets.filter(Boolean)));
+    }
+    if (draft.game && parts.game) {
+        const before = parts.game.items;
+        draft.game.items = draft.game.items.map((it, i) => {
+            if (JSON.stringify(it) === JSON.stringify(before[i])) return before[i];
+            const fixed = AK.normalize(clone(it));
+            if (!fixed) return before[i];
+            fixed.id = before[i].id;
+            return fixed;
+        });
     }
     return { parts: draft, applied };
 }

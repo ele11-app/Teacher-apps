@@ -18,6 +18,7 @@ import {
     STANDARDS_SCHEMA,
     TEST_PART_SCHEMA,
     REVIEW_SCHEMA,
+    GAME_SCHEMA,
 } from './schemas';
 import {
     bowPrompt,
@@ -44,6 +45,9 @@ import {
     testPartPrompt,
     readReviewSource,
     reviewPrompt,
+    gamePrompt,
+    readGameSummary,
+    readGameSource,
 } from './prompts';
 import type { PlanInput } from './prompts';
 
@@ -160,8 +164,8 @@ export async function handleSession(ctx: RouterContext): Promise<RouterResponse>
         const session = await generateJson({
             system: systemPrompt(input.language),
             prompt: support
-                ? sessionSupportPrompt(input, frame, k, readFlowSummary(body.flow), readMaterialsSummary(body.materials))
-                : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body)),
+                ? sessionSupportPrompt(input, frame, k, readFlowSummary(body.flow), readMaterialsSummary(body.materials), readGameSummary(body.game))
+                : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body), readGameSummary(body.game)),
             schema: support ? SESSION_SUPPORT_SCHEMA : SESSION_FLOW_SCHEMA,
             maxTokens: support ? 2500 : 4000,
             temperature: 0.6,
@@ -543,5 +547,28 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
         return json({ review });
     } catch (e) {
         return failure(e, 'review ' + src.session);
+    }
+}
+
+/** The interactive group activity on phones of one session (Classroom Quiz). */
+export async function handleGame(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const src = readGameSource(body.source);
+    if (!src.focus && !src.keyConcepts.length) return error('Session ' + src.session + ' has nothing to build a group activity from.', 400);
+    try {
+        const game = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: gamePrompt(input, src),
+            schema: GAME_SCHEMA,
+            maxTokens: 9000,
+            temperature: 0.5,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ game });
+    } catch (e) {
+        return failure(e, 'group activity ' + src.session);
     }
 }

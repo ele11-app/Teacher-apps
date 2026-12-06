@@ -2,8 +2,9 @@
 // The deck follows the lesson flow phase by phase; the check, exit ticket, test, performance task and answer key
 // slides are taken straight from the plan (no AI), so they always match it. The "(Slide n)" labels in the
 // lesson flow come from composeDeck, so they always point to the right slide.
-import type { PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+import type { GroupActivity, PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
 import { visualAidPictureText } from './normalize';
+import { AK } from './activityKit';
 
 export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
 export const SLIDE_LAYOUTS: SlideLayout[] = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
@@ -716,6 +717,21 @@ function lines(text: string): string[] {
  * The whole PowerPoint of session k, in flow order: title, objectives, the AI slides of each phase with the plan's
  * own check / exit ticket / performance task / test slides in the phase where they are given, then the answer key.
  */
+/** The lesson flow phase where the group activity is played (named there, else the main activity's or the check's phase). */
+function findGamePhase(sp: SessionPlan, g: GroupActivity): number {
+    const words = (ph: SessionPlan['flow'][number]) => (ph.phase + ' ' + ph.teacher.join(' ') + ' ' + ph.students.join(' ')).toLowerCase();
+    const title = g.title.toLowerCase();
+    let i = sp.flow.findIndex((ph) => words(ph).includes(title) || /classroom quiz/.test(words(ph)));
+    if (i >= 0) return i;
+    if (g.use === 'main') {
+        const ma = sp.mainActivity.title.toLowerCase();
+        i = ma ? sp.flow.findIndex((ph) => words(ph).includes(ma)) : -1;
+        if (i >= 0) return i;
+        return Math.min(sp.flow.length - 1, 2);
+    }
+    return Math.max(0, sp.flow.length - 2);
+}
+
 export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     const deck = d.decks ? d.decks[k - 1] : null;
     const sp = d.sessions[k - 1];
@@ -728,6 +744,8 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     const ins = insertPhases(sp, withTest, pts.length > 0);
     const fs = d.frame.sessions[k - 1];
     const visual = mats && mats.picture ? mats.picture : null;
+    const game = d.games ? d.games[k - 1] || null : null;
+    const gamePhase = game ? findGamePhase(sp, game) : -1;
     const out: ComposedSlide[] = [];
     const firstPicture = visual || deck.slides.map((s) => s.picture).find((p) => !!p) || null;
     out.push({
@@ -850,9 +868,42 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     : { kind: 'lesson', phase: p, layout: 'bullets', tag: ph.phase, title: ph.phase, bullets: ph.students.slice(0, 4), question: '', notes: ph.teacher.join(' ') },
             );
         }
+        // The group activity on phones: how to start it, on the phase where the lesson flow plays it.
+        if (game && p === gamePhase) {
+            const fil = d.form.language === 'Filipino';
+            out.push({
+                kind: 'lesson',
+                phase: p,
+                layout: 'steps',
+                tag: ph.phase,
+                title: '👥 ' + game.title,
+                bullets: fil
+                    ? ['Pumunta sa inyong grupo (tingnan ang TV).', 'Phone handler: i-scan ang QR code ng grupo.', 'Basahin ang inyong mga tungkulin sa telepono.', game.items.length + ' gawain · ' + game.minutes + ' minuto. Magkasundo bago pumindot!', 'Reporter: ipaliliwanag ang sagot ng grupo.']
+                    : ['Go to your group (see the TV).', "Phone handler: scan your group's QR code.", 'Read your roles on the phone.', game.items.length + ' tasks · ' + game.minutes + ' minutes. Agree before you tap!', "Reporter: get ready to explain your group's answers."],
+                question: '',
+                notes: (game.intro ? game.intro + ' ' : '') + 'Open Classroom Quiz > Groups > Make groups, then show the TV screen. Tap Start when every group has scanned its code.',
+                numbered: true,
+            });
+        }
     }
     // Answer key: last, behind a divider.
     const key: ComposedSlide[] = [];
+    if (game) {
+        const per = 6;
+        for (let i = 0; i < game.items.length; i += per) {
+            key.push({
+                kind: 'key',
+                phase: -1,
+                layout: 'table',
+                tag: L.keyTitle,
+                title: '👥 ' + game.title + (i ? ' ' + L.continued : ''),
+                bullets: [],
+                question: '',
+                notes: game.items.slice(i, i + per).map((it, j) => i + j + 1 + '. ' + (it.explain || '')).join('\n'),
+                table: { headers: ['#', L.answer], rows: game.items.slice(i, i + per).map((it, j) => [String(i + j + 1), AK.answerText(it).slice(0, 260)]), widths: [0.08, 0.92] },
+            });
+        }
+    }
     if (mats && mats.activitySheet.answerKey.length) {
         const ak = mats.activitySheet.answerKey;
         const per = Math.ceil(ak.length / Math.ceil(ak.length / 8));

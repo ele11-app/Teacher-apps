@@ -62,6 +62,8 @@ export interface PlanInput {
     includeMaterials: boolean;
     /** Each visual aid gets a picture: the top free-to-use photo found online, or an AI illustration. */
     includePictures: boolean;
+    /** Interactive group activities on phones (Classroom Quiz) are planned. */
+    includeGames: boolean;
     bow: {
         selected: BowEntryIn[];
         previous: BowEntryIn[];
@@ -94,7 +96,7 @@ export interface FrameIn {
     scopeIn: string[];
     scopeOut: string[];
     /** objectives[i] belongs to domains[i]: K = knowledge, S = skills, A = affective (absent in older plans). */
-    sessions: { session: number; focus: string; objectives: string[]; domains: string[]; bowActivity: string }[];
+    sessions: { session: number; focus: string; objectives: string[]; domains: string[]; bowActivity: string; groupGame?: string }[];
 }
 
 // ---------- sanitizing helpers ----------
@@ -220,6 +222,7 @@ export function readInput(raw: unknown): PlanInput {
         references: s(p.references, 1500),
         includeMaterials: p.includeMaterials === true,
         includePictures: p.includePictures === true && p.includeMaterials === true,
+        includeGames: p.includeGames !== false,
         bow: {
             selected: readEntries(b.selected, 6),
             previous: readEntries(b.previous, 3),
@@ -245,7 +248,8 @@ export function readFrame(raw: unknown): FrameIn {
             // Keep empty objectives in place so the labels (S1.3 = affective) stay aligned with the domains.
             const objectives = Array.isArray(o.objectives) ? o.objectives.slice(0, 5).map((x) => s(x, 400)) : [];
             const domains = Array.isArray(o.domains) ? o.domains.slice(0, 5).map((x) => s(x, 2).toUpperCase()) : [];
-            return { session: i + 1, focus: s(o.focus, 300), objectives, domains, bowActivity: s(o.bowActivity, 600) };
+            const gg = s(o.groupGame, 12);
+            return { session: i + 1, focus: s(o.focus, 300), objectives, domains, bowActivity: s(o.bowActivity, 600), groupGame: gg === 'main' || gg === 'assessment' ? gg : '' };
         })
         : [];
     return {
@@ -514,6 +518,9 @@ export function frameCorePrompt(p: PlanInput, refs = ''): string {
         '- ' + pacingNote(p),
         '- ' + testLine(p),
         manual ? '- The session focuses must fit the teacher\'s activity design.' : null,
+        p.includeGames
+            ? '- groupGame: for each session, "main", "assessment" or "none". The class has few smartphones, so some sessions get an INTERACTIVE GROUP ACTIVITY on phones (the app Classroom Quiz): 4-6 groups share one phone each and solve tasks such as simulations with sliders, labeling a picture or diagram, moving objects into place, sorting, ordering, matching, plotting points, and building with parts. Use "main" when the session\'s main activity can be done well as such tasks (exploring a simulation, classifying, sequencing, labeling, analyzing data); use "assessment" when a team game is the best formative check of what was taught. Every competency taught in these sessions MUST get at least one (main or assessment). Give one to every session that would otherwise be mostly reading, listening or note-taking, so learners stay active. Use "none" when a hands-on activity with real materials, an experiment, a performance or a discussion clearly teaches better.'
+            : '- groupGame: "none" for every session.',
     ].filter((x): x is string => x !== null).join('\n');
 }
 
@@ -693,7 +700,7 @@ function materialsBlock(m: MaterialsSummary, k: number): string {
     ].filter((x): x is string => x !== null).join('\n');
 }
 
-export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: MaterialsSummary | null = null, refs = ''): string {
+export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: MaterialsSummary | null = null, refs = '', game: GameSummary | null = null): string {
     const total = Math.max(f.sessions.length, 1);
     const isLast = k === total;
     const manual = manualBlock(p, k);
@@ -709,12 +716,15 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
     const design = mats
         ? [
             materialsBlock(mats, k),
-            'The main activity is Activity Sheet ' + k + 'C: set mainActivity.title to its title and follow its steps. Teacher instructions must say exactly when to use each material (e.g., "Post Visual Aid ' + k + 'D", "Learners read Reading ' + k + 'B", "Distribute or copy Activity Sheet ' + k + 'C"). Explicit teaching uses the key concepts and worked examples of the Teacher\'s Notes.' +
+            (game && game.use === 'main'
+                ? 'The main activity is the group activity on phones below, built from Activity Sheet ' + k + 'C (the recorder fills in the sheet while the group plays).'
+                : 'The main activity is Activity Sheet ' + k + 'C: set mainActivity.title to its title and follow its steps.') + ' Teacher instructions must say exactly when to use each material (e.g., "Post Visual Aid ' + k + 'D", "Learners read Reading ' + k + 'B", "Distribute or copy Activity Sheet ' + k + 'C"). Explicit teaching uses the key concepts and worked examples of the Teacher\'s Notes.' +
                 (refs
                     ? ' The teacher\'s own references for this session (pages the teacher uploaded): ' + refs + '. Learners who have a copy may be told to open these pages: always name the reference title and the printed page (e.g., "Open Science 8 LM to page 115"); when no printed page is known, write "the page of <title> shown in your uploaded photo N". Never write just "Photo 1". Do not send anyone to any other source.'
                     : ' Do not tell anyone to consult a textbook or other source.'),
         ]
-        : ['ACTIVITY DESIGN', activity, refBlock(refs, 'flow')].filter((x): x is string => x !== null);
+        : ['ACTIVITY DESIGN', game && game.use === 'main' ? 'The main activity is the group activity on phones below.' : activity, refBlock(refs, 'flow')].filter((x): x is string => x !== null);
+    if (game) design.push('', gameBlock(game, mats ? k : 0));
     return [
         'TASK: Draft the LESSON FLOW of one session of an ILAW lesson plan.',
         '',
@@ -739,6 +749,33 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
     ].filter((x): x is string => x !== null).join('\n');
 }
 
+/** The session's group activity on phones, for the lesson flow and the formative assessment. */
+export interface GameSummary {
+    title: string;
+    use: 'main' | 'assessment';
+    minutes: number;
+    tasks: string[];
+}
+
+export function readGameSummary(raw: unknown): GameSummary | null {
+    const o = obj(raw);
+    const title = s(o.title, 200);
+    if (!title) return null;
+    return { title, use: o.use === 'assessment' ? 'assessment' : 'main', minutes: n(o.minutes, 3, 40, 10), tasks: sa(o.tasks, 10, 240) };
+}
+
+function gameBlock(g: GameSummary, k: number): string {
+    return [
+        'GROUP ACTIVITY ON PHONES (already made, in the app Classroom Quiz): "' + g.title + '" - ' + g.tasks.length + ' tasks, about ' + g.minutes + ' minutes on the phone:',
+        ...g.tasks.map((t, i) => '  ' + (i + 1) + '. ' + t),
+        'How it runs: the class works in 4-6 groups that share ONE smartphone each (the teacher\'s hotspot; no internet needed). The TV shows each group\'s members, roles and QR code; the phone handler scans it; the reader reads each task aloud, the checker makes sure all agree, the recorder writes the answers, and the reporter explains them later. The TV shows a timer and a live leaderboard. Afterwards the teacher shows each task\'s correct answer and explanation on the TV and the reporters explain their answers.',
+        g.use === 'main'
+            ? 'It is this session\'s MAIN ACTIVITY: set mainActivity.title to "' + g.title + '", grouping to "4-6 groups, one smartphone per group (roles: phone handler, reader, checker, recorder, reporter)", and write its procedure (show the groups on the TV, groups scan the QR code and read their roles, solve the tasks in ' + g.minutes + ' minutes' + (k ? ' while the recorder fills in Activity Sheet ' + k + 'C' : '') + ', report-out with the answers on the TV). Give its phase about ' + (g.minutes + 7) + ' minutes (setting up, playing, report-out), and process the answers with guiding questions.'
+            : 'It is this session\'s FORMATIVE CHECK as a team game near the end (before the synthesis): give it its own phase of about ' + (g.minutes + 5) + ' minutes (setting up, playing, going over the answers on the TV). The exit ticket stays individual.',
+        'Keep the group activity tasks as they are; do not invent other phone tasks.',
+    ].join('\n');
+}
+
 export interface FlowSummary {
     mainActivity: string;
     procedure: string[];
@@ -756,7 +793,7 @@ export function readFlowSummary(raw: unknown): FlowSummary {
     };
 }
 
-export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: FlowSummary, mats: MaterialsSummary | null = null): string {
+export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: FlowSummary, mats: MaterialsSummary | null = null, game: GameSummary | null = null): string {
     return [
         'TASK: Draft differentiation, synthesis, formative assessment, and ways forward for one session of an ILAW lesson plan.',
         '',
@@ -769,8 +806,15 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
         flow.materials.length ? '- Materials: ' + flow.materials.join('; ') : null,
         mats ? '- Key concepts taught (Teacher\'s Notes ' + k + 'A): ' + mats.keyConcepts.join(' / ') : null,
         mats ? '- Key terms (Reading ' + k + 'B): ' + mats.keyTerms.join(', ') : null,
+        game ? '- Group activity on phones (Classroom Quiz, 4-6 groups with one phone each): "' + game.title + '" (' + (game.use === 'main' ? 'the main activity' : 'the formative check') + '): ' + game.tasks.join(' / ') : null,
         '',
         'RULES',
+        game && game.use === 'assessment'
+            ? '- formative: it IS the group activity "' + game.title + '": description = what it checks; tasks = 2-5 of its tasks with their answers; administration = in groups on Classroom Quiz, then the teacher shows the answers on the TV; scoring = the group score Classroom Quiz gives (each member gets it) and the individual exit ticket; use of results = from the Classroom Quiz results per task. Keep the other formative fields as described below.'
+            : null,
+        game && game.use === 'main'
+            ? '- The groups\' scores in the group activity show how each group did; the formative check below is a separate quick individual check.'
+            : null,
         mats ? '- Check only the content above. Formative tasks must differ from the Activity Sheet tasks. Remediation and enrichment may reuse Reading ' + k + 'B and Activity Sheet ' + k + 'C. Do not refer to any textbook or other source.' : null,
         '- differentiation: specific support for struggling learners (smaller steps, worked examples, peer buddy, oral answers), an on-level task, and an advanced extension - all tied to the main activity.',
         '- synthesis: a closing discussion question, an exit ticket with its expected answer, and a real-life connection.',
@@ -1314,7 +1358,7 @@ export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
         '',
         'CHECK EVERYTHING, IN THIS ORDER:',
         '1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo\'s subject.',
-        '2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide. Solve each one yourself. Fill every empty answer.',
+        '2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide, and every task of the GROUP ACTIVITY ON PHONES (its "=>" lines, choice letters, accepted answers, step order, formulas, goal targets, part counts and points). Solve each one yourself. Fill every empty answer. Correct a group activity line in the same form it is written (e.g. "Granite => Igneous"), using only the group, box and output names listed.',
         '3. SAME FACTS EVERYWHERE: numbers, units, definitions, names, categories, steps and examples must be the same in the teacher\'s notes, reading, lesson flow, slides and sheets. When they differ, use the correct one everywhere.',
         '4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).',
         '5. SCOPE AND ALIGNMENT: everything must serve this session\'s objectives. Remove or rewrite content that belongs to later lessons.',
@@ -1328,4 +1372,96 @@ export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
         '- summary: one sentence for the teacher on what you checked and fixed.',
     );
     return L.filter((l, i) => l !== '' || (i > 0 && L[i - 1] !== '')).join('\n');
+}
+
+// ---------- Interactive group activity on phones (Classroom Quiz) ----------
+
+export interface GameSource {
+    session: number;
+    use: 'main' | 'assessment';
+    focus: string;
+    objectives: string[];
+    keyConcepts: string[];
+    workedExamples: string[];
+    keyTerms: string[];
+    reading: string;
+    activityTitle: string;
+    activitySteps: string[];
+    activityTasks: string[];
+    activityTable: string[];
+    answerKey: string[];
+    visual: string;
+    /** Stage names of the visual aid's cycle or flow diagram (a "diagram" task can label them). */
+    diagramStages: string[];
+}
+
+export function readGameSource(raw: unknown): GameSource {
+    const o = obj(raw);
+    return {
+        session: n(o.session, 1, 10, 1),
+        use: o.use === 'assessment' ? 'assessment' : 'main',
+        focus: s(o.focus, 300),
+        objectives: sa(o.objectives, 3, 400),
+        keyConcepts: sa(o.keyConcepts, 8, 400),
+        workedExamples: sa(o.workedExamples, 3, 500),
+        keyTerms: sa(o.keyTerms, 10, 200),
+        reading: s(o.reading, 2500),
+        activityTitle: s(o.activityTitle, 200),
+        activitySteps: sa(o.activitySteps, 10, 300),
+        activityTasks: sa(o.activityTasks, 8, 300),
+        activityTable: sa(o.activityTable, 12, 300),
+        answerKey: sa(o.answerKey, 12, 300),
+        visual: s(o.visual, 700),
+        diagramStages: sa(o.diagramStages, 8, 80),
+    };
+}
+
+export function gamePrompt(p: PlanInput, x: GameSource): string {
+    const k = x.session;
+    const main = x.use === 'main';
+    const groups = Math.max(4, Math.min(6, Math.round((p.classSize || 30) / 7)));
+    return [
+        'TASK: Design the INTERACTIVE GROUP ACTIVITY ON PHONES of Session ' + k + ' of an ILAW lesson plan.',
+        '',
+        contextBlock(p),
+        '',
+        'SESSION ' + k + ': ' + x.focus,
+        'Objectives: ' + x.objectives.filter(Boolean).join(' / '),
+        '',
+        'HOW IT IS PLAYED',
+        '- The class works in ' + groups + ' groups (4-6 groups) because there are few smartphones: each group shares ONE phone running Classroom Quiz, offline through the teacher\'s hotspot. Roles: phone handler (taps), reader (reads each task aloud), checker (makes sure all agree), recorder (writes the answers on paper), reporter (explains the group\'s answers at the end).',
+        '- The TV shows the timer and a live leaderboard; afterwards the teacher shows each task\'s correct answer and explanation on the TV, and the reporters explain.',
+        main
+            ? '- USE: this is the session\'s MAIN LEARNING ACTIVITY, built from Activity Sheet ' + k + 'C below: the groups discover and practice the concept through the tasks (the recorder can fill in Activity Sheet ' + k + 'C at the same time). Start with exploring (a slider lab, building, or moving things into place), then make the groups use what they found.'
+            : '- USE: the session\'s FORMATIVE ASSESSMENT as a team game: it checks every objective of this session, from easy to harder.',
+        '',
+        'SESSION CONTENT (stay strictly inside it; do not teach anything beyond it)',
+        '- Key concepts: ' + x.keyConcepts.join(' / '),
+        x.workedExamples.length ? '- Worked examples: ' + x.workedExamples.join(' / ') : null,
+        x.keyTerms.length ? '- Key terms: ' + x.keyTerms.join('; ') : null,
+        x.reading ? '- Learner reading (excerpt): ' + x.reading : null,
+        x.activityTitle ? '- Activity Sheet ' + k + 'C "' + x.activityTitle + '": steps: ' + x.activitySteps.join(' / ') + (x.activityTasks.length ? ' | tasks: ' + x.activityTasks.join(' / ') : '') : null,
+        x.activityTable.length ? '- Its data table: ' + x.activityTable.join(' / ') : null,
+        x.answerKey.length ? '- Its answer key: ' + x.answerKey.join(' / ') : null,
+        x.visual ? '- Visual Aid ' + k + 'D: ' + x.visual : null,
+        x.diagramStages.length ? '- The visual aid is a diagram the app draws with these stages: ' + x.diagramStages.join(' -> ') + '. A task of type "diagram" lets the groups drag these names back onto it (the app makes it; give only prompt, points, hint and explain).' : null,
+        '',
+        'DESIGN',
+        '- title: a catchy mission name (e.g., "Mission: Spring Tide!"). intro: what the teacher says to start (2-3 sentences that set the mission). goal: for the teacher. reportOut: 2-3 questions for the reporters.',
+        '- minutes: ' + (main ? '10-18' : '6-12') + ' minutes of work on the phone.',
+        '- items: ' + (main ? '5-8' : '5-7') + ' tasks, easy to harder. At least 3 are interactive (slider, build, place, tap, diagram, sort, order, match, plot); at most 3 are mc, tf or short. Use different types. When it fits, the last task applies the idea to a real situation in the Philippines.',
+        '- Choose types that fit THIS content (any subject):',
+        '  * slider (Slider lab): a result depends on quantities through a formula (speed = distance / time, density, pressure, Ohm\'s law, area, perimeter, percent, simple interest, population growth, ...). vars: name, symbol (short, e.g. d), unit, min, max, step, value. outputs: name, symbol, unit, formula using the symbols (+ - * / ^ ( ), sqrt, abs, round, min, max, sin/cos/tan in degrees), decimals. goal: an output name, a target the sliders CAN reach exactly with their steps, a small tolerance, and the challenge text. view (optional): an emoji that moves faster ("move"), grows ("grow") or fills ("fill") as an output grows. Only use real formulas from the lesson.',
+        '  * build (Build it): making something from counted parts (an atom from protons, neutrons and electrons: role "core" for nucleus parts and "orbit" for electrons makes the app draw an atom; a compound from atoms; a fraction from pieces; coins). parts: name, symbol, emoji or color, role, target = the correct count. readouts: live results as formulas of the part symbols (e.g. mass number = p + n, charge = p - e), with labels for named values (e.g. 6 = Carbon).',
+        '  * place (Label it / Move it): the app draws a SQUARE scene from shapes on a 100 x 100 grid (x to the right, y down): circle and ring (center x, y, radius r), rect (center x, y, w, h), line and arrow (x, y to x2, y2), emoji (x, y, size), text (x, y, size, color). zones are boxes (center x, y, w, h; w about 22-30, h about 9-12 for a label) where the cards go; each token lists the zone names where it is correct; tokens with no zone are wrong extras. Keep shapes and boxes inside 3-97, boxes apart from each other, and each label box beside the part it names, joined by a line. Never write the answer in the scene. multi = true when a box holds several cards (e.g. sorting objects into regions).',
+        '  * tap (Tap it): the group taps the correct spot of a scene (e.g. the epicenter where three circles meet, the part that does a job). targets: the correct spot(s) with radius r (5-10).',
+        x.diagramStages.length ? '  * diagram: label the visual aid\'s diagram (see above).' : null,
+        '  * sort: 2-4 groups and 4-10 cards. order: 3-7 steps in the correct order. match: 3-6 pairs. plot: points on a graph (xAxis, yAxis with min, max, step; marks exactly on the grid; table with the data when the group must plot from data) or on a number line (numberLine true, no yAxis).',
+        '  * mc / tf / short: quick reasoning checks, a picture is not available. For mc, choiceWhy says why each choice is right or wrong.',
+        '- Every task: prompt (a direct instruction to the group, at most 30 words), points (1 per part; 2-4 for a slider goal or a build), hint (a clue that helps without giving the answer), explain (why the answer is correct, 1-2 sentences). Every card, token, step and pair has a "why" (1 sentence) that the app shows when a group gets it wrong.',
+        '- Accuracy first: every answer must be correct and agree with the session content; classifications, sequences, values, formulas, targets and points must be exact. Use simple numbers learners can work with.',
+        '- Write for ' + p.gradeLevel + ' learners in ' + p.language + '.',
+        '',
+        'BEFORE RETURNING, CHECK: each answer is correct; every group, zone and output named by a card, token, goal or view exists with exactly that name; each slider goal can be reached with the given min, max and step; marks are inside the axes and on the grid; scene shapes do not cover the boxes; nothing needs a photo, video, sound or internet.',
+    ].filter((x): x is string => x !== null).join('\n');
 }

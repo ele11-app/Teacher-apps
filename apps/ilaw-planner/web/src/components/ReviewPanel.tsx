@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, RotateCcw, Sparkles } from 'lucide-react';
-import type { Frame } from '../types';
+import type { Frame, GameUse } from '../types';
 import { Card, Field, inputCls, Notice } from './ui';
 
 interface Props {
@@ -33,6 +33,9 @@ export default function ReviewPanel(props: Props) {
     // The BoW suggested activity each session is built on (editable).
     const [bowAct, setBowAct] = useState<string[]>(props.frame.sessions.map((s) => s.bowActivity || ''));
     const showBowAct = props.frame.sessions.some((s) => s.bowActivity);
+    // Which sessions get an interactive group activity on phones (Classroom Quiz).
+    const [games, setGames] = useState<GameUse[]>(props.frame.sessions.map((s) => s.groupGame || ''));
+    const showGames = props.frame.sessions.some((s) => s.groupGame);
     const missing = f.sessions.filter((s, i) => s.domains && ksa[i].some((x) => !x.trim())).map((s) => s.session);
     const [scopeIn, setScopeIn] = useState(toLines(props.frame.scopeIn));
     const [scopeOut, setScopeOut] = useState(toLines(props.frame.scopeOut));
@@ -52,6 +55,7 @@ export default function ReviewPanel(props: Props) {
                     ? { ...s, objectives: ksa[i].map((x) => x.replace(/\s+/g, ' ').trim()) }
                     : { ...s, objectives: fromLines(objText[i] || '') }),
                 bowActivity: (bowAct[i] || '').trim(),
+                groupGame: games[i] || '',
             })),
         });
     };
@@ -114,6 +118,20 @@ export default function ReviewPanel(props: Props) {
                                     value={bowAct[i] || ''}
                                     onChange={(e) => setBowAct((arr) => arr.map((t, j) => (j === i ? e.target.value : t)))}
                                 />
+                            </Field>
+                        )}
+                        {showGames && (
+                            <Field label="Group activity on phones (Classroom Quiz)" className="mt-3" hint="4-6 groups share one phone each. Every competency should have at least one.">
+                                <select
+                                    aria-label={'Session ' + s.session + ' group activity'}
+                                    className={inputCls}
+                                    value={games[i] || ''}
+                                    onChange={(e) => setGames((arr) => arr.map((t, j) => (j === i ? (e.target.value as GameUse) : t)))}
+                                >
+                                    <option value="main">As the main activity</option>
+                                    <option value="assessment">As the formative check (team game)</option>
+                                    <option value="">None in this session</option>
+                                </select>
                             </Field>
                         )}
                         {s.domains ? (

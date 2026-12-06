@@ -100,6 +100,13 @@
     if (!c || /^[0-9]/.test(c)) c = fallback;
     return c;
   }
+  /** The id an entry already has (an item checked before keeps its ids), or a new one. */
+  function keepId(o, seen, n) {
+    var id = o && typeof o === 'object' ? str(o.id, 24) : '';
+    if (!id || seen[id]) id = uid(n || 6);
+    seen[id] = 1;
+    return id;
+  }
   K.esc = esc;
   K.norm = norm;
   K.uid = uid;
@@ -406,18 +413,20 @@
       return true;
     },
     order: function (raw, it, problems) {
+      var seen = {};
       it.items = arr(raw.items || raw.steps).map(function (x) {
         var o = typeof x === 'object' && x ? x : { text: x };
         var t = str(o.text || o.name, 140);
-        return t ? { id: uid(6), text: t, why: str(o.why, 300) } : null;
+        return t ? { id: keepId(o, seen), text: t, why: str(o.why, 300) } : null;
       }).filter(Boolean).slice(0, 10);
       if (it.items.length < 3) { problems.push('order needs 3 steps'); return false; }
       return true;
     },
     sort: function (raw, it, problems) {
+      var seen = {};
       it.groups = arr(raw.groups || raw.categories).map(function (g) {
         var n = str(typeof g === 'object' && g ? g.name || g.text : g, 60);
-        return n ? { id: uid(5), name: n } : null;
+        return n ? { id: keepId(g, seen, 5), name: n } : null;
       }).filter(Boolean).slice(0, 5);
       if (it.groups.length < 2) { problems.push('sort needs 2 groups'); return false; }
       it.cards = arr(raw.cards).map(function (c) {
@@ -426,30 +435,34 @@
         var g = nameOf(it.groups, c.group);
         if (!t) return null;
         if (!g) { problems.push('card "' + t + '" has no group'); return null; }
-        return { id: uid(6), text: t, emoji: str(c.emoji, 8) || undefined, group: g.id, why: str(c.why, 300) };
+        return { id: keepId(c, seen), text: t, emoji: str(c.emoji, 8) || undefined, group: g.id, why: str(c.why, 300) };
       }).filter(Boolean).slice(0, 16);
       if (it.cards.length < 3) { problems.push('sort needs 3 cards'); return false; }
       return true;
     },
     match: function (raw, it, problems) {
+      var seen = {};
       it.pairs = arr(raw.pairs).map(function (p) {
         if (!p || typeof p !== 'object') return null;
         var l = str(p.left, 120), r = str(p.right, 120);
-        return l && r ? { id: uid(6), rid: uid(6), left: l, right: r, why: str(p.why, 300) } : null;
+        return l && r ? { id: keepId(p, seen), rid: keepId({ id: p.rid }, seen), left: l, right: r, why: str(p.why, 300) } : null;
       }).filter(Boolean).slice(0, 8);
       if (it.pairs.length < 2) { problems.push('match needs 2 pairs'); return false; }
-      it.extras = arr(raw.extras || raw.extraRights).map(function (x) { return str(x, 120); }).filter(Boolean).slice(0, 3)
-        .map(function (t) { return { id: uid(6), text: t }; });
+      it.extras = arr(raw.extras || raw.extraRights).map(function (x) {
+        var t = str(x && typeof x === 'object' ? x.text : x, 120);
+        return t ? { id: keepId(x, seen), text: t } : null;
+      }).filter(Boolean).slice(0, 3);
       return true;
     },
     place: function (raw, it, problems) {
       it.scene = readScene(raw.scene);
       if (raw.scene && raw.scene.image) it.scene.image = str(raw.scene.image, 4000000);
       it.multi = !!raw.multi;
+      var seen = {};
       it.zones = arr(raw.zones).map(function (z, i) {
         if (!z || typeof z !== 'object') return null;
         return {
-          id: uid(5),
+          id: keepId(z, seen, 5),
           name: str(z.name || z.label, 60) || 'Box ' + (i + 1),
           x: clamp(num(z.x, 50), 0, 100),
           y: clamp(num(z.y, 50), 0, 100),
@@ -465,7 +478,7 @@
         if (!label && !emoji) return null;
         var zs = (Array.isArray(o.zones) ? o.zones : o.zone == null || o.zone === '' ? [] : [o.zone])
           .map(function (z) { return nameOf(it.zones, z); }).filter(Boolean).map(function (z) { return z.id; });
-        return { id: uid(6), text: label, emoji: emoji || undefined, zones: zs, why: str(o.why, 300) };
+        return { id: keepId(o, seen), text: label, emoji: emoji || undefined, zones: zs, why: str(o.why, 300) };
       }).filter(Boolean).slice(0, 14);
       var scored = it.tokens.filter(function (t) { return t.zones.length; });
       if (!scored.length) { problems.push('place needs a card with a box'); return false; }

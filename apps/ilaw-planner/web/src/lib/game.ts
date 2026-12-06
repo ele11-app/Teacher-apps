@@ -1,0 +1,288 @@
+// The interactive group activity of a session: read what the AI wrote, check every task with the
+// activity kit (the same code Classroom Quiz runs), and package it for Classroom Quiz.
+import { AK } from './activityKit';
+import type { ActivityItem } from './activityKit';
+import { diagramLabelBoxes, diagramPng } from './diagram';
+import type { DiagramSpec } from './diagram';
+import type { GameResults, GroupActivity, SessionMaterials } from '../types';
+import { loadPlans, newId, savePlan } from './storage';
+
+const o = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
+const str = (v: unknown, max = 600): string => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+const strs = (v: unknown, max = 600): string[] => (Array.isArray(v) ? v.map((x) => str(x, max)).filter(Boolean) : []);
+
+/** What a session's materials give the AI to build the activity from. */
+export function gameSource(k: number, use: 'main' | 'assessment', focus: string, objectives: string[], mats: SessionMaterials | null) {
+    const dg = mats && mats.visualAid.diagram;
+    const stages = dg && (dg.kind === 'cycle' || dg.kind === 'flow') ? dg.items.map((x) => x.label).filter(Boolean) : [];
+    return {
+        session: k,
+        use,
+        focus,
+        objectives,
+        keyConcepts: mats ? mats.teacherNotes.keyConcepts : [],
+        workedExamples: mats ? mats.teacherNotes.workedExamples : [],
+        keyTerms: mats ? mats.reading.keyTerms.map((t) => t.term + ': ' + t.meaning) : [],
+        reading: mats ? mats.reading.text.slice(0, 2500) : '',
+        activityTitle: mats ? mats.activitySheet.title : '',
+        activitySteps: mats ? mats.activitySheet.instructions : [],
+        activityTasks: mats ? mats.activitySheet.tasks : [],
+        activityTable: mats ? [mats.activitySheet.tableHeaders.join(' | '), ...mats.activitySheet.tableRows.map((r) => r.cells.join(' | '))].filter((x) => x.trim()) : [],
+        answerKey: mats ? mats.activitySheet.answerKey : [],
+        visual: mats ? [mats.visualAid.title, mats.visualAid.picture && mats.visualAid.picture.caption ? 'picture: ' + mats.visualAid.picture.caption : ''].filter(Boolean).join(' - ') : '',
+        diagramStages: stages.length >= 3 ? stages : [],
+    };
+}
+
+/** "Label the diagram": the visual aid's diagram drawn without its stage names, which the groups drag back. */
+async function diagramItem(raw: Record<string, unknown>, dg: DiagramSpec): Promise<Record<string, unknown> | null> {
+    const boxes = diagramLabelBoxes(dg);
+    if (boxes.length < 3) return null;
+    const blank = { ...dg, items: dg.items.map((it) => ({ label: ' ', detail: it.detail })) };
+    const img = await diagramPng(blank);
+    return {
+        type: 'place',
+        text: str(raw.prompt, 600) || 'Drag each name to its place in the diagram.',
+        points: boxes.length,
+        hint: str(raw.hint, 400),
+        explain: str(raw.explain, 900),
+        scene: { image: img.dataUrl, ratio: img.width / img.height },
+        zones: boxes.map((b) => ({ name: b.label, x: b.x, y: b.y, w: b.w, h: b.h })),
+        tokens: boxes.map((b) => ({ text: b.label, zones: [b.label], why: b.detail ? b.label + ': ' + b.detail : '' })),
+    };
+}
+
+/** The AI's task in the activity kit's words. */
+function toKit(r: Record<string, unknown>): Record<string, unknown> {
+    const t = str(r.type, 12);
+    const x: Record<string, unknown> = {
+        type: t,
+        text: str(r.prompt, 1200),
+        points: r.points,
+        hint: r.hint,
+        explain: r.explain,
+    };
+    if (r.table) x.table = r.table;
+    if (t === 'mc' || t === 'tf' || t === 'short') Object.assign(x, { choices: r.choices, answer: r.answer, choiceWhy: r.choiceWhy });
+    if (t === 'order') x.items = r.steps;
+    if (t === 'sort') Object.assign(x, { groups: r.groups, cards: r.cards });
+    if (t === 'match') Object.assign(x, { pairs: r.pairs, extras: r.extras });
+    if (t === 'place' || t === 'tap') {
+        // the AI draws on a square 100 x 100 grid
+        x.scene = { ...o(r.scene), ratio: 1, image: undefined };
+        Object.assign(x, { zones: r.zones, tokens: r.tokens, multi: r.multi, targets: r.targets, why: r.why });
+    }
+    if (t === 'slider') Object.assign(x, { vars: r.vars, outputs: r.outputs, goal: r.goal, view: r.view });
+    if (t === 'build') Object.assign(x, { parts: r.parts, readouts: r.readouts, max: r.max, why: r.why });
+    if (t === 'plot') Object.assign(x, { x: r.xAxis, y: r.numberLine ? null : r.yAxis, numberLine: r.numberLine, marks: r.marks, line: r.line, why: r.why });
+    return x;
+}
+
+/** A checked group activity, or an error saying what was wrong. Tasks the kit cannot use are left out. */
+export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'assessment', mats: SessionMaterials | null): Promise<GroupActivity> {
+    const r = o(raw);
+    const problems: string[] = [];
+    const items: ActivityItem[] = [];
+    const dg = mats && mats.visualAid.diagram ? mats.visualAid.diagram : null;
+    for (const it of Array.isArray(r.items) ? r.items.slice(0, 10) : []) {
+        const ri = o(it);
+        let x: Record<string, unknown> | null = toKit(ri);
+        if (ri.type === 'diagram') {
+            try {
+                x = dg ? await diagramItem(ri, dg) : null;
+            } catch {
+                x = null;
+            }
+            if (!x) continue;
+        }
+        const p: string[] = [];
+        const item = AK.normalize(x, p);
+        if (item) items.push(item);
+        else problems.push((str(ri.prompt, 50) || String(ri.type)) + ': ' + p.join(', '));
+    }
+    if (items.length < 3) throw new Error('The group activity came back with too few usable tasks' + (problems.length ? ' (' + problems.slice(0, 3).join('; ') + ')' : '') + '. Please retry.');
+    const minutes = Math.round(Number(r.minutes));
+    return {
+        id: newId(),
+        session: k,
+        title: str(r.title, 120) || 'Group Challenge',
+        use,
+        minutes: Number.isFinite(minutes) ? Math.max(3, Math.min(40, minutes)) : 10,
+        goal: str(r.goal, 600),
+        intro: str(r.intro, 800),
+        items,
+        reportOut: strs(r.reportOut, 300).slice(0, 4),
+        made: Date.now(),
+    };
+}
+
+/** What the lesson flow and the formative check need to know about the activity. */
+export function gameSummary(g: GroupActivity) {
+    return {
+        title: g.title,
+        use: g.use,
+        minutes: g.minutes,
+        tasks: g.items.map((it) => '[' + ((AK.TYPES[it.type] || { name: it.type }).name) + '] ' + it.text.slice(0, 180)),
+    };
+}
+
+/** The file Classroom Quiz imports (sent straight to it on Android, or saved and imported there). */
+export function quizPackage(g: GroupActivity, lessonTitle: string): string {
+    return JSON.stringify({
+        kind: 'classroom-quiz-activity',
+        app: 'ilaw',
+        version: 1,
+        activities: [
+            {
+                title: (lessonTitle ? lessonTitle + ' · S' + g.session + ': ' : '') + g.title,
+                instructions: g.intro,
+                minutes: g.minutes,
+                source: { app: 'ilaw', gameId: g.id, session: g.session, lesson: lessonTitle },
+                questions: g.items,
+            },
+        ],
+    });
+}
+
+export const QUIZ_APP = 'app.teacherapps.classroomquiz';
+
+/** Sends the activity to Classroom Quiz on this phone; false when it must be imported from a file instead. */
+export function sendToQuiz(g: GroupActivity, lessonTitle: string): boolean {
+    const bridge = (window as unknown as { AndroidBridge?: { sendToApp?: (a: string, b: string, c: string, d: string) => string } }).AndroidBridge;
+    const name = 'ILAW group activity - ' + g.title.replace(/[^\w\s.-]/g, '').slice(0, 50) + '.json';
+    if (bridge && bridge.sendToApp) {
+        try {
+            if (bridge.sendToApp(QUIZ_APP, name, 'application/json', quizPackage(g, lessonTitle)) === 'ok') return true;
+        } catch {
+            // fall back to the file
+        }
+    }
+    const blob = new Blob([quizPackage(g, lessonTitle)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return false;
+}
+
+/** Classroom Quiz's results file, or null when the text is something else. */
+export function readResults(text: string): { gameId: string; results: GameResults } | null {
+    let d: Record<string, unknown>;
+    try {
+        d = o(JSON.parse(text));
+    } catch {
+        return null;
+    }
+    if (d.kind !== 'classroom-quiz-results') return null;
+    const act = o(d.activity);
+    const src = o(act.source);
+    const gameId = str(src.gameId, 60);
+    if (!gameId) return null;
+    const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+    return {
+        gameId,
+        results: {
+            at: Date.now(),
+            className: str(d.className, 120),
+            groups: (Array.isArray(d.groups) ? d.groups : []).map((g) => {
+                const x = o(g);
+                return { name: str(x.name, 60), members: strs(x.members, 80), score: num(x.score) || 0, max: num(x.max) || 0 };
+            }),
+            items: (Array.isArray(d.items) ? d.items : []).map((i) => {
+                const x = o(i);
+                return { id: str(x.id, 40), text: str(x.text, 300), type: str(x.type, 12), points: num(x.points) || 0, percentCorrect: num(x.percentCorrect), average: num(x.average) };
+            }),
+            students: Array.isArray(d.students) ? d.students.length : 0,
+        },
+    };
+}
+
+/** One line for the Reflections part of the plan, e.g. "Eagles 18/20 · Owls 15/20 ... Least correct: task 3 (25%)". */
+export function resultsLine(r: GameResults): string {
+    const groups = r.groups
+        .slice()
+        .sort((a, b) => b.score - a.score)
+        .map((g) => g.name + ' ' + g.score + '/' + g.max)
+        .join(' · ');
+    const weak = r.items
+        .map((it, i) => ({ n: i + 1, p: it.percentCorrect }))
+        .filter((x) => x.p !== null && (x.p as number) < 50)
+        .map((x) => 'task ' + x.n + ' (' + x.p + '% correct)');
+    return (groups || 'No group submitted') + (weak.length ? '. Reteach: ' + weak.join(', ') + '.' : '.');
+}
+
+const ROLE_CARDS = [
+    ['📱', 'Phone handler', 'Holds the phone and taps the answers the group agrees on.'],
+    ['📖', 'Reader', 'Reads each task aloud to the group.'],
+    ['✅', 'Checker', 'Makes sure everyone agrees before the group moves on.'],
+    ['✍️', 'Recorder', "Writes the group's answers on paper."],
+    ['🎤', 'Reporter', "Explains the group's answers to the class at the end."],
+];
+
+/** The paper version (for when a phone or the hotspot fails), the role cards and the answer key, ready to print. */
+export function paperHtml(g: GroupActivity, lessonTitle: string, groups = 6): string {
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+    const head =
+        '<div class="gp-head"><div class="gp-kicker">' + esc(lessonTitle) + ' · Session ' + g.session + '</div><h1>👥 ' + esc(g.title) + '</h1>' +
+        '<p>Group: ________________ &nbsp; Members: __________________________________________</p>' +
+        (g.intro ? '<p class="gp-intro">' + esc(g.intro) + '</p>' : '') + '</div>';
+    const tasks = g.items.map((it, i) => '<div class="gp-task">' + AK.printHtml(it, { number: i + 1 }) + '</div>').join('');
+    const report = g.reportOut.length ? '<h3>Report-out</h3><ol>' + g.reportOut.map((q) => '<li>' + esc(q) + '<div class="ak-line"></div></li>').join('') + '</ol>' : '';
+    const cards =
+        '<div class="gp-page"><h2>Role cards</h2><p class="gp-note">Cut out one set for each group. Roles change every session.</p><div class="gp-cards">' +
+        Array.from({ length: groups }, () => ROLE_CARDS.map((r) => '<div class="gp-card"><div class="gp-ico">' + r[0] + '</div><b>' + r[1] + '</b><div>' + esc(r[2]) + '</div></div>').join('')).join('') +
+        '</div></div>';
+    const key =
+        '<div class="gp-page"><h2>Answer key · ' + esc(g.title) + '</h2><ol class="gp-key">' +
+        g.items.map((it) => '<li><b>' + esc(it.text) + '</b><br>' + esc(AK.answerText(it)) + (it.explain ? '<div class="gp-why">' + esc(it.explain) + '</div>' : '') + '</li>').join('') +
+        '</ol></div>';
+    return '<div class="gp-paper">' + head + tasks + report + '</div>' + cards + key;
+}
+
+export const PAPER_CSS = [
+    '.gp-print{font-family:Arial,Helvetica,sans-serif;color:#111;background:#fff}',
+    '.gp-print h1{font-size:22px;margin:4px 0 8px}.gp-print h2{font-size:19px;margin:0 0 8px}.gp-print h3{font-size:16px}',
+    '.gp-kicker{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.04em}',
+    '.gp-intro{background:#f6f4ef;border-radius:10px;padding:8px 10px}',
+    '.gp-task{border-top:1px solid #ccc;padding:10px 0;break-inside:avoid}',
+    '.gp-page{break-before:page;page-break-before:always;padding-top:6px}',
+    '.gp-note{font-size:13px;color:#555}',
+    '.gp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}',
+    '.gp-card{border:1.5px dashed #888;border-radius:10px;padding:8px;text-align:center;font-size:12.5px;break-inside:avoid}',
+    '.gp-card b{display:block;font-size:15px;margin:2px 0}.gp-ico{font-size:26px}',
+    '.gp-key li{margin:8px 0;break-inside:avoid}.gp-why{font-size:13px;color:#444;margin-top:2px}',
+    '.gp-print .ak-scene{max-width:420px;margin-left:auto;margin-right:auto}',
+    '.gp-print .ak-plot{max-width:420px}',
+].join('\n');
+
+/** Puts Classroom Quiz results into the saved plan that has the group activity; returns its title, or '' when none has it. */
+export function saveResultsToPlans(gameId: string, results: GameResults): string {
+    for (const p of loadPlans()) {
+        const d = p.data;
+        if (!d || !d.games || !d.games.some((g) => g && g.id === gameId)) continue;
+        savePlan({ ...p, data: { ...d, gameResults: { ...(d.gameResults || {}), [gameId]: results } } });
+        return p.title;
+    }
+    return '';
+}
+
+export const RESULTS_EVENT = 'ilaw-game-results';
+
+/**
+ * A results file from Classroom Quiz (sent on the phone, or chosen by the teacher): saved into its plan,
+ * and announced to the open plan. Returns a message for the teacher.
+ */
+export function receiveResults(text: string): string {
+    const r = readResults(text);
+    if (!r) return 'This is not a results file from Classroom Quiz.';
+    const title = saveResultsToPlans(r.gameId, r.results);
+    const ev = new CustomEvent(RESULTS_EVENT, { detail: { ...r, savedIn: title } });
+    window.dispatchEvent(ev);
+    const handled = (ev as CustomEvent & { handled?: boolean }).handled;
+    if (title || handled) return 'Classroom Quiz results saved' + (title ? ' in "' + title + '"' : '') + '. They are in the Reflections part of the plan.';
+    return 'The plan with this group activity is not on this device.';
+}

@@ -494,6 +494,20 @@ export default function FormView(props: Props) {
                         topic, free photos, the check, exit ticket, test and answer key, and speaker notes. The lesson flow shows which slide to use, e.g. "(Slide 3)".
                     </span>
                 </label>
+                <label className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800">
+                    <input
+                        type="checkbox"
+                        className="mt-0.5 h-4 w-4 accent-amber-600"
+                        checked={form.includeGames !== false}
+                        onChange={(e) => set('includeGames', e.target.checked)}
+                    />
+                    <span>
+                        <b>Plan interactive group activities on phones</b> for <b>Classroom Quiz</b>: 4-6 groups share one phone each and solve tasks like slider
+                        labs, labeling, moving objects into place, sorting, ordering, matching, building and plotting, with a timer and a live leaderboard on the TV.
+                        Every competency gets at least one, as the main activity or as the check. You send each one to Classroom Quiz with one tap, and its scores come
+                        back to the plan's reflections.
+                    </span>
+                </label>
                 <Segmented
                     label="Activity design"
                     value={form.activityMode}

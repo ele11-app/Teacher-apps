@@ -1,5 +1,7 @@
 import type { Assessment, DiffSheets, PlanData, PictureRef, SessionMaterials, SessionPlan, TaskStatus, TestItem, TestSection } from './types';
 import { flowSlideLabels } from './lib/slides';
+import { AK } from './lib/activityKit';
+import { resultsLine } from './lib/game';
 
 export const DOC_CSS = `
 .ilaw-doc { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; color: #111111; line-height: 1.35; }
@@ -168,6 +170,15 @@ const EN: Labels = {
     family: 'Family Engagement',
     reflections: 'Reflections (accomplish after each session)',
     after: 'After Session',
+    game: 'Group activity on phones (Classroom Quiz)',
+    gameMain: 'main activity',
+    gameCheck: 'formative check',
+    gameTasks: 'tasks',
+    gameGroups: '4-6 groups, one phone each',
+    gameAnswer: 'Answer',
+    gameReport: 'Report-out',
+    gameNote: 'Send it to Classroom Quiz and print its paper version and role cards from the Group activity panel.',
+    gameResults: 'Group activity results',
     reflectPrompt: 'Learners who reached the objectives: ____ / ____. What worked? What will I adjust? Who needs remediation?',
     notes: 'Notes to Share with Co-teachers, Parents, or School Leaders',
     coach: 'Instructional Coach Support Request',
@@ -343,6 +354,15 @@ const FIL: Labels = {
     family: 'Pakikilahok ng Pamilya',
     reflections: 'Pagninilay ng Guro (sagutan pagkatapos ng bawat sesyon)',
     after: 'Pagkatapos ng Sesyon',
+    game: 'Pangkatang gawain sa telepono (Classroom Quiz)',
+    gameMain: 'pangunahing gawain',
+    gameCheck: 'formative na pagtataya',
+    gameTasks: 'gawain',
+    gameGroups: '4-6 na pangkat, isang telepono bawat pangkat',
+    gameAnswer: 'Sagot',
+    gameReport: 'Pag-uulat',
+    gameNote: 'Ipadala ito sa Classroom Quiz at i-print ang papel na bersiyon at role cards mula sa Group activity panel.',
+    gameResults: 'Resulta ng pangkatang gawain',
     reflectPrompt: 'Bilang ng nakaabot sa layunin: ____ / ____. Ano ang naging epektibo? Ano ang aayusin ko? Sino ang kailangan ng remediation?',
     notes: 'Tala para sa Kapwa Guro, Magulang, o Pinuno ng Paaralan',
     coach: 'Kahilingan ng Suporta mula sa Instructional Coach',
@@ -588,10 +608,19 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         ) +
         '</p>'
         : '';
+    const g = d.games ? d.games[k - 1] : null;
+    const game = g
+        ? '<div class="activity"><p><span class="lbl">👥 ' + L.game + ': ' + esc(g.title) + '</span> <span class="muted">(' +
+        (g.use === 'main' ? L.gameMain : L.gameCheck) + ' · ' + g.items.length + ' ' + L.gameTasks + ' · ' + g.minutes + ' ' + L.minutes + ' · ' + L.gameGroups + ')</span></p>' +
+        (g.goal ? '<p>' + esc(g.goal) + '</p>' : '') +
+        '<ol>' + g.items.map((it) => '<li>[' + esc((AK.TYPES[it.type] || { name: it.type }).name) + '] ' + esc(it.text) + '<br><span class="muted">' + L.gameAnswer + ': ' + esc(AK.answerText(it)) + '</span></li>').join('') + '</ol>' +
+        (g.reportOut.length ? '<p><span class="lbl">' + L.gameReport + ':</span></p>' + list(g.reportOut) : '') +
+        '<p class="note">' + L.gameNote + '</p></div>'
+        : '';
     return (
         '<div class="session">' + head + pacing + objectives + matRef +
         '<p><span class="lbl">' + L.materials + ':</span> ' + (sp.materials.length ? esc(sp.materials.join('; ')) : dash) + '</p>' +
-        activity + flowTable + extra +
+        activity + game + flowTable + extra +
         '</div>'
     );
 }
@@ -797,7 +826,12 @@ function waysForward(d: PlanData, L: Labels): string {
         })
         .join('');
     const reflections = d.frame.sessions
-        .map((s) => '<tr><th class="rowh">' + L.after + ' ' + s.session + '</th><td><p class="note">' + L.reflectPrompt + '</p><div class="line"></div><div class="line"></div></td></tr>')
+        .map((s) => {
+            const g = d.games ? d.games[s.session - 1] : null;
+            const r = g && d.gameResults ? d.gameResults[g.id] : null;
+            const res = r ? '<p><span class="lbl">' + L.gameResults + ' (' + esc(g ? g.title : '') + '):</span> ' + esc(resultsLine(r)) + '</p>' : '';
+            return '<tr><th class="rowh">' + L.after + ' ' + s.session + '</th><td>' + res + '<p class="note">' + L.reflectPrompt + '</p><div class="line"></div><div class="line"></div></td></tr>';
+        })
         .join('');
     return (
         '<h2><span class="ltr">W</span>' + L.partW + '</h2>' +

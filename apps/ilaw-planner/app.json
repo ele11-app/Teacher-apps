@@ -35,6 +35,11 @@
       "label": "Creator page opens",
       "expr": "(async () => { location.hash = '#/creator'; await new Promise(r => setTimeout(r, 1200)); const h = document.querySelector('main h2'); const t = h ? h.textContent : 'none'; location.hash = ''; await new Promise(r => setTimeout(r, 600)); return t; })()",
       "expect": "^Kim A\\. Amor$"
+    },
+    {
+      "label": "Group activity kit is inside the app",
+      "expr": "(() => { const it = ActivityKit.normalize({ type: 'slider', text: 'Speed', vars: [{ name: 'Distance', symbol: 'd', min: 0, max: 100, step: 10, value: 50 }, { name: 'Time', symbol: 't', min: 1, max: 10, step: 1, value: 5 }], outputs: [{ name: 'Speed', symbol: 'v', formula: 'd / t' }], goal: { output: 'Speed', target: 20, tolerance: 0.1 } }); return 'goal ' + ActivityKit.grade(it, { goal: { d: 100, t: 5 } }).correct + ' bridge ' + typeof AndroidBridge.sendToApp; })()",
+      "expect": "^goal true bridge function$"
     }
   ],
   "screens": [

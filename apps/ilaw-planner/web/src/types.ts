@@ -1,6 +1,8 @@
 import type { SlideDeck } from './lib/slides';
 import type { DiagramSpec } from './lib/diagram';
 
+import type { ActivityItem } from './lib/activityKit';
+
 export type Lang = 'English' | 'Filipino';
 export type PlanMode = 'daily' | 'weekly' | 'custom';
 export type ActivityMode = 'auto' | 'manual';
@@ -49,6 +51,8 @@ export interface FormState {
     includePictures?: boolean;
     /** Make a PowerPoint for each session (absent = on). */
     includeSlides?: boolean;
+    /** Plan interactive group activities on phones for Classroom Quiz (absent = on). */
+    includeGames?: boolean;
     aiDeclaration: string;
     reviewFirst: boolean;
     /** competency = pick a term, then one competency (its days set the sessions); week = type the term and week. */
@@ -193,6 +197,37 @@ export interface FrameSession {
     domains?: ObjDomain[];
     /** The BoW suggested activity this session's main activity is built on. */
     bowActivity?: string;
+    /** An interactive group activity on phones (Classroom Quiz): as the main activity, as the assessment, or none. */
+    groupGame?: GameUse;
+}
+
+export type GameUse = '' | 'main' | 'assessment';
+
+/** An interactive group activity for 4-6 groups that share one phone each, played on Classroom Quiz. */
+export interface GroupActivity {
+    /** Unique; Classroom Quiz's results name it, so they come back to this plan. */
+    id: string;
+    session: number;
+    title: string;
+    use: Exclude<GameUse, ''>;
+    minutes: number;
+    /** What learners do and why, in one or two sentences (for the teacher). */
+    goal: string;
+    /** What the teacher says to start it (the mission). */
+    intro: string;
+    items: ActivityItem[];
+    /** Questions for the reporters after the activity. */
+    reportOut: string[];
+    made: number;
+}
+
+/** Scores that came back from Classroom Quiz for one group activity. */
+export interface GameResults {
+    at: number;
+    className: string;
+    groups: { name: string; members: string[]; score: number; max: number }[];
+    items: { id: string; text: string; type: string; points: number; percentCorrect: number | null; average: number | null }[];
+    students: number;
 }
 
 export interface Frame {
@@ -378,6 +413,10 @@ export interface PlanData extends Snapshot {
     decks?: (SlideDeck | null)[];
     /** Each session's support sheet and extension task (null = could not be made; missing = not made). */
     diffs?: (DiffSheets | null)[];
+    /** Each session's interactive group activity (null = none or could not be made). */
+    games?: (GroupActivity | null)[];
+    /** Classroom Quiz results of the group activities, by activity id. */
+    gameResults?: Record<string, GameResults>;
 }
 
 export interface SavedPlan {

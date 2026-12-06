@@ -50,6 +50,7 @@ export const FRAME_CORE_SCHEMA: Schema = obj({
                 'Affective objective: the attitude or value learners will show, tied to the session content. One sentence starting with an affective verb, e.g. appreciate, value, show concern for, practice.',
             ),
             bowActivity: str('The BoW suggested activity (or part of it) this session uses as its main activity, copied briefly; empty if none'),
+            groupGame: { type: 'string', enum: ['main', 'assessment', 'none'], description: 'Interactive group activity on phones (Classroom Quiz) in this session: as the main activity, as the formative assessment, or none' },
         }),
     },
 });
@@ -325,4 +326,84 @@ export const REVIEW_SCHEMA: Schema = obj({
         }),
     },
     summary: str('One sentence for the teacher on what was checked and fixed'),
+});
+
+// ---------- Interactive group activity (Classroom Quiz) ----------
+// Only "type", "prompt", "points" and "explain" are required: each type fills in its own fields.
+
+function some(properties: Record<string, Schema>, required: string[], description?: string): Schema {
+    const base: Schema = { type: 'object', properties, required };
+    if (description) base.description = description;
+    return base;
+}
+function arr(items: Schema, description?: string): Schema {
+    return description ? { type: 'array', items, description } : { type: 'array', items };
+}
+function bool(description?: string): Schema {
+    return description ? { type: 'boolean', description } : { type: 'boolean' };
+}
+
+const AXIS = some({ label: str(), unit: str(), min: num(), max: num(), step: num() }, ['label', 'min', 'max', 'step']);
+
+const GAME_ITEM: Schema = some(
+    {
+        type: { type: 'string', enum: ['slider', 'build', 'place', 'tap', 'diagram', 'sort', 'order', 'match', 'plot', 'mc', 'tf', 'short'] },
+        prompt: str('The task, as a direct instruction to the group (at most 30 words)'),
+        points: num('Points: 1 per part (card, step, label, pair, point); 2-4 for a slider goal or a build'),
+        hint: str('A clue that helps without giving the answer'),
+        explain: str('Why the answer is correct (1-2 sentences), shown as feedback'),
+        choices: strArr('mc: 3-4 choices'),
+        answer: str('mc: the letter of the correct choice; tf: True or False; short: accepted answers separated by |'),
+        choiceWhy: strArr('mc: for each choice, why it is right or wrong (same order as the choices)'),
+        steps: arr(some({ text: str(), why: str() }, ['text', 'why']), 'order: 3-7 steps in the CORRECT order (the app shuffles them)'),
+        groups: strArr('sort: 2-4 group names'),
+        cards: arr(some({ text: str(), group: str('exact group name'), emoji: str(), why: str() }, ['text', 'group', 'why']), 'sort: 4-10 cards'),
+        pairs: arr(some({ left: str(), right: str(), why: str() }, ['left', 'right', 'why']), 'match: 3-6 pairs'),
+        extras: strArr('match: 0-2 extra wrong right-hand cards'),
+        scene: some(
+            {
+                bg: str('Background color, e.g. #f4f7fb or #0b1d3a for space'),
+                objects: arr(
+                    some(
+                        {
+                            kind: { type: 'string', enum: ['emoji', 'text', 'circle', 'ring', 'rect', 'line', 'arrow'] },
+                            x: num(), y: num(), size: num('emoji/text size'), r: num('circle/ring radius'), w: num(), h: num(), x2: num(), y2: num(),
+                            text: str(), emoji: str(), color: str(), label: str('a caption shown under the shape (never the answer)'),
+                        },
+                        ['kind', 'x', 'y'],
+                    ),
+                ),
+            },
+            ['objects'],
+            'place/tap: a square picture drawn on a 100 x 100 grid (x right, y down)',
+        ),
+        zones: arr(some({ name: str('unique name'), x: num(), y: num(), w: num(), h: num() }, ['name', 'x', 'y']), 'place: 2-8 boxes where the cards go (center x, y; size w, h)'),
+        tokens: arr(some({ text: str(), emoji: str(), zones: strArr('names of the boxes where this card is correct (none for an extra wrong card)'), why: str() }, ['text', 'zones', 'why']), 'place: the cards to drag'),
+        multi: bool('place: true when a box may hold several cards'),
+        targets: arr(some({ x: num(), y: num(), r: num() }, ['x', 'y', 'r']), 'tap: the correct spot(s) and how near counts'),
+        why: str('tap/build/plot: why the answer is correct'),
+        vars: arr(some({ name: str(), symbol: str('short name used in formulas, e.g. d'), unit: str(), min: num(), max: num(), step: num(), value: num('start value') }, ['name', 'symbol', 'min', 'max', 'step', 'value']), 'slider: 1-3 quantities the group changes'),
+        outputs: arr(some({ name: str(), symbol: str(), unit: str(), formula: str('using the symbols, e.g. d / t'), decimals: int() }, ['name', 'symbol', 'formula']), 'slider: 1-3 results the app computes'),
+        goal: some({ output: str('name of an output'), target: num(), tolerance: num(), text: str('the challenge, e.g. Make the speed 20 m/s') }, ['output', 'target', 'text'], 'slider: a target the group must reach'),
+        view: some({ emoji: str(), output: str('name of an output'), mode: { type: 'string', enum: ['move', 'grow', 'fill'] } }, ['emoji', 'output', 'mode'], 'slider: an emoji that moves faster, grows or fills as the output grows'),
+        parts: arr(some({ name: str(), symbol: str(), emoji: str(), color: str(), role: { type: 'string', enum: ['core', 'orbit', 'pile'] }, target: int('correct count') }, ['name', 'symbol', 'role', 'target']), 'build: 1-4 kinds of parts'),
+        readouts: arr(some({ name: str(), formula: str('using the part symbols'), labels: arr(some({ value: num(), text: str() }, ['value', 'text']), 'optional names for values, e.g. 6 = Carbon') }, ['name', 'formula']), 'build: live results the app shows'),
+        max: int('build: most of one part'),
+        xAxis: AXIS,
+        yAxis: AXIS,
+        numberLine: bool('plot: true for a number line (no y axis)'),
+        marks: arr(some({ x: num(), y: num(), label: str() }, ['x', 'y']), 'plot: the correct points'),
+        line: bool('plot: join the points with a line'),
+        table: some({ headers: strArr(), rows: arr(some({ cells: strArr() }, ['cells'])) }, ['headers', 'rows'], 'a data table shown with the task'),
+    },
+    ['type', 'prompt', 'points', 'explain'],
+);
+
+export const GAME_SCHEMA: Schema = obj({
+    title: str('A catchy mission name'),
+    goal: str('For the teacher: what the groups learn or show (1-2 sentences)'),
+    intro: str('What the teacher says to start the activity (2-3 sentences)'),
+    minutes: int('Minutes the groups work on the phone'),
+    items: arr(GAME_ITEM, '5-8 tasks'),
+    reportOut: strArr('2-3 questions the reporters answer after the activity'),
 });

@@ -395,6 +395,56 @@ function timeline(spec: DiagramSpec): string {
     return frame(spec.title, body);
 }
 
+/**
+ * Where the stage names are in a cycle or flow diagram (in % of the picture), for a
+ * "label the diagram" activity: the picture is drawn without the names and learners drag them back.
+ */
+export function diagramLabelBoxes(spec: DiagramSpec): { label: string; detail: string; x: number; y: number; w: number; h: number }[] {
+    const n = spec.items.length;
+    let centers: { x: number; y: number }[] = [];
+    let bw = 0;
+    if (spec.kind === 'cycle') {
+        const cx = W / 2;
+        const cy = H / 2 + 40;
+        const rx = n <= 4 ? 360 : 400;
+        const ry = n <= 4 ? 230 : 250;
+        bw = n <= 4 ? 300 : n <= 6 ? 250 : 210;
+        centers = spec.items.map((_, i) => {
+            const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+            return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
+        });
+    } else if (spec.kind === 'flow') {
+        const rows = n <= 4 ? 1 : 2;
+        const perRow = Math.ceil(n / rows);
+        const gap = 60;
+        bw = Math.min(280, (W - 80 - gap * (perRow - 1)) / perRow);
+        const rowY = rows === 1 ? [H / 2 + 30] : [300, 590];
+        centers = spec.items.map((_, i) => {
+            const r = Math.floor(i / perRow);
+            let c = i % perRow;
+            if (r === 1) c = perRow - 1 - c;
+            const totalW = perRow * bw + (perRow - 1) * gap;
+            const x0 = (W - totalW) / 2 + bw / 2;
+            return { x: x0 + c * (bw + gap), y: rowY[r] };
+        });
+    } else return [];
+    return spec.items.map((it, i) => {
+        // the name's line is at the top of the text block (one blank line, then the detail)
+        const detail = it.detail ? wrap(it.detail, bw - 24, 18, 3) : [];
+        const total = 29 + (detail.length ? 8 + detail.length * 22 : 0);
+        const top = centers[i].y - total / 2;
+        const zh = 46;
+        return {
+            label: it.label,
+            detail: it.detail,
+            x: Math.round((centers[i].x / W) * 1000) / 10,
+            y: Math.round(((top + 14) / H) * 1000) / 10,
+            w: Math.round(((bw - 16) / W) * 1000) / 10,
+            h: Math.round((zh / H) * 1000) / 10,
+        };
+    });
+}
+
 /** The diagram as an SVG document (1200 × 800). */
 export function diagramSvg(spec: DiagramSpec): string {
     switch (spec.kind) {
