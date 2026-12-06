@@ -843,13 +843,20 @@
     var h = '<div class="ak-scene' + (scene.image ? ' photo' : '') + '" style="padding-top:' + round(100 / (scene.ratio || 1.6), 3) + '%">' + sceneSvg(scene);
     (slots || []).forEach(function (z, i) {
       var inside = (contents && contents[z.id]) || '';
-      // a box too small to read a card in is made bigger around its center
-      var box = z.multi ? z : { x: z.x, y: z.y, w: Math.max(z.w, 17), h: Math.max(z.h, 11) };
+      // small boxes are made bigger around their center, so they are easy to hit with a finger
+      var box = z.multi ? z : { x: z.x, y: z.y, w: Math.max(z.w, 24), h: Math.max(z.h, 15) };
       box = { x: clamp(box.x, box.w / 2, 100 - box.w / 2), y: clamp(box.y, box.h / 2, 100 - box.h / 2), w: box.w, h: box.h };
-      h += '<div class="ak-zone' + (z.multi ? ' multi' : '') + (inside ? ' filled' : '') + '" data-slot="' + esc(z.id) + '" style="' + boxStyle(box) + '"><span class="ak-zone-n">' + esc(z.text || String(i + 1)) + '</span>' +
-        (inside || (z.hint ? '<span class="ak-zone-hint">' + esc(z.hint) + '</span>' : '')) + '</div>';
+      h += '<div class="ak-zone' + (z.multi ? ' multi' : '') + (inside ? ' filled' : '') + '" data-slot="' + esc(z.id) + '" style="' + boxStyle(box) + '"><span class="ak-zone-n">' + esc(z.text || String(i + 1)) + '</span>' + inside + '</div>';
     });
-    return h + (extra || '') + '</div>' + (scene.credit ? '<div class="ak-cap">' + esc(scene.credit) + '</div>' : '');
+    h += (extra || '') + '</div>' + (scene.credit ? '<div class="ak-cap">' + esc(scene.credit) + '</div>' : '');
+    // the clues of the boxes, large enough to read, in a numbered list under the picture
+    var clues = (slots || []).filter(function (z) { return z.hint; });
+    if (clues.length) {
+      h += '<div class="ak-clues"><b>Clues</b>' + (slots || []).map(function (z, i) {
+        return z.hint ? '<div class="ak-clue"><span class="ak-clue-n">' + esc(z.text || String(i + 1)) + '</span><span>' + esc(z.hint) + '</span></div>' : '';
+      }).join('') + '</div>';
+    }
+    return h;
   }
   K.sceneSvg = sceneSvg;
 
@@ -862,13 +869,13 @@
     '.ak-media{margin:8px 0}.ak-media img,.ak-media video{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:12px;background:#000}.ak-media img{background:#fff}',
     '.ak-cap{font-size:13px;color:#6b6f76;text-align:center;margin-top:4px}',
     '.ak-table{border-collapse:collapse;margin:8px 0;font-size:14px;width:auto;max-width:100%}.ak-table th,.ak-table td{border:1px solid #cfcac0;padding:5px 9px;text-align:center}.ak-table th{background:#faf8f4}',
-    '.ak-help{font-size:13px;color:#6b6f76;margin:6px 0}',
+    '.ak-help{font-size:14px;color:#5b6068;margin:6px 0}',
     '.ak-choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--ak-line);border-radius:12px;margin:8px 0;cursor:pointer;background:#fff}',
     '.ak-choice input{width:auto;margin-top:3px}.ak-choice.sel{border-color:var(--ak-brand);background:var(--ak-soft)}',
     '.ak-input{width:100%;font:inherit;padding:10px 12px;border:1px solid #cfcac0;border-radius:10px;background:#fff;box-sizing:border-box}textarea.ak-input{min-height:90px}',
     '.ak-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:2px dashed #cfcac0;border-radius:14px;background:#fbfaf7;margin:8px 0}',
     '.ak-bank:empty::before{content:"All cards are placed.";color:#9a9a9a;font-size:13px;align-self:center}',
-    '.ak-chip{font:600 15px/1.25 system-ui,sans-serif;border:2px solid #b9c7d8;background:#fff;color:#1f2a37;border-radius:12px;padding:9px 12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 0 rgba(0,0,0,.08);max-width:100%;text-align:left}',
+    '.ak-chip{font:600 16px/1.25 system-ui,sans-serif;border:2px solid #b9c7d8;background:#fff;color:#1f2a37;border-radius:12px;padding:9px 12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 0 rgba(0,0,0,.08);max-width:100%;text-align:left}',
     '.ak-chip.sel{border-color:var(--ak-brand);background:#fff6d6;box-shadow:0 0 0 3px #f3c623}',
     '.ak-chip.ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;transform:scale(1.06);box-shadow:0 8px 24px rgba(0,0,0,.25)}',
     '.ak-chip.lifted{opacity:.3}',
@@ -890,12 +897,19 @@
     '.ak-svg{position:absolute;left:0;top:0;width:100%;height:100%}',
     '.ak-zone{position:absolute;border:2.5px dashed #2e86ab;border-radius:10px;background:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:3px;box-sizing:border-box}',
     '.ak-zone.filled{border-style:solid;border-color:#1f6f9f;background:rgba(255,255,255,.9)}',
-    '.ak-zone-hint{display:block;width:100%;text-align:center;font:500 11px/1.15 system-ui,sans-serif;color:#4a5563;overflow:hidden;pointer-events:none}',
+    '.ak-zone:not(.multi){flex-wrap:nowrap}',
+    '.ak-clues{margin:8px 0;padding:8px 10px;background:#f4f8fc;border:1px solid #d5e1ee;border-radius:12px;font-size:16px;line-height:1.35}',
+    '.ak-clues b{display:block;font-size:13px;color:#24456e;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}',
+    '.ak-clue{display:flex;gap:8px;align-items:flex-start;margin:5px 0}',
+    '.ak-clue-n{flex:0 0 auto;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:#2e86ab;color:#fff;font:800 13px system-ui,sans-serif}',
+    '.ak-scene.photo .ak-clue-n,.ak-clues .ak-clue-n{background:#2e86ab}',
     '.ak-zone.multi{background:rgba(255,255,255,.45)}',
     '.ak-scene.photo .ak-zone{background:rgba(255,255,255,.35);border-color:#ffd43b;border-style:solid;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}',
     '.ak-scene.photo .ak-zone-n{color:#000;background:#ffd43b;border-radius:4px;padding:0 3px}',
-    '.ak-zone-n{position:absolute;left:-7px;top:-9px;min-width:16px;height:16px;line-height:16px;text-align:center;font:800 11px system-ui,sans-serif;color:#fff;background:#2e86ab;border-radius:8px;padding:0 3px;z-index:2;pointer-events:none}',
-    '.ak-zone:not(.multi) .ak-chip:not(.emo){width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.08;padding:1px 3px;border-radius:7px;border-width:1.5px;box-shadow:none;overflow:hidden;word-break:break-word;background:#fff8d6;border-color:#e0b100;color:#1f2328}',
+    '.ak-zone-n{position:absolute;left:-7px;top:-9px;min-width:16px;height:16px;line-height:16px;text-align:center;font:800 11px system-ui,sans-serif;color:#fff;background:#2e86ab;border-radius:8px;padding:0 3px;z-index:4;pointer-events:none;box-shadow:0 0 0 1.5px #fff}',
+    '.ak-zone:not(.multi) .ak-chip:not(.emo){position:relative;z-index:3;flex:0 0 auto;width:max-content;max-width:180px;text-align:center;font:800 15px/1.15 system-ui,sans-serif;padding:4px 8px;border-radius:8px;border:2px solid #d9a400;background:#fff6c8;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.28)}',
+    '.ak-zone:not(.multi) .ak-chip.sel{background:#ffe066;box-shadow:0 0 0 3px #f3c623}',
+    '.ak-zone:not(.multi) .ak-chip.good{background:#d3f9d8;border-color:#2b8a3e}.ak-zone:not(.multi) .ak-chip.bad{background:#ffe3e3;border-color:#c92a2a}',
     '.ak-zone.multi .ak-chip{font-size:12px;line-height:1.1;padding:2px 6px;border-radius:7px;box-shadow:none}',
     '.ak-zone .ak-chip.emo{font-size:22px;padding:0 2px;border:0;background:transparent}',
     '.ak-tap{position:absolute;inset:0;cursor:crosshair}',
@@ -1278,18 +1292,24 @@
    */
   K.fit = function (root) {
     if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll('.ak-zone').forEach(function (z) {
-      var items = z.querySelectorAll('.ak-chip:not(.emo), .ak-zone-hint');
-      if (!items.length) return;
-      var W = z.clientWidth - 6, H = z.clientHeight - 6;
-      if (W <= 0 || H <= 0) return;
-      items.forEach(function (c) {
-        var size = 17;
-        c.style.fontSize = size + 'px';
-        while (size > 8 && (c.scrollWidth > W + 1 || c.scrollHeight > H / items.length + 1)) {
-          size -= 0.5;
-          c.style.fontSize = size + 'px';
-        }
+    root.querySelectorAll('.ak-scene').forEach(function (sc) {
+      var w = sc.clientWidth;
+      if (!w) return;
+      var font = w < 300 ? 14 : w < 420 ? 15 : 17;
+      var sr = sc.getBoundingClientRect();
+      sc.querySelectorAll('.ak-zone:not(.multi) .ak-chip:not(.emo)').forEach(function (c) {
+        c.style.fontSize = font + 'px';
+        c.style.maxWidth = Math.round(Math.max(110, w * 0.46)) + 'px';
+        // a label near the edge of the picture is moved in, so none of it is cut off
+        c.style.left = '0px';
+        c.style.top = '0px';
+        var r = c.getBoundingClientRect(), dx = 0, dy = 0;
+        if (r.left < sr.left + 3) dx = sr.left + 3 - r.left;
+        else if (r.right > sr.right - 3) dx = sr.right - 3 - r.right;
+        if (r.top < sr.top + 3) dy = sr.top + 3 - r.top;
+        else if (r.bottom > sr.bottom - 3) dy = sr.bottom - 3 - r.bottom;
+        c.style.left = Math.round(dx) + 'px';
+        c.style.top = Math.round(dy) + 'px';
       });
     });
   };
