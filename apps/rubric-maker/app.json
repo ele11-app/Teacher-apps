@@ -1,0 +1,35 @@
+{
+  "appId": "app.teacherapps.rubricmaker",
+  "appName": "Rubric Maker",
+  "themeColor": "#1e3a8a",
+  "backgroundColor": "#f1f5f9",
+  "orientation": "unspecified",
+  "systemFonts": true,
+  "checkFiles": [
+    "./icon.svg",
+    "./manifest.json",
+    "./android-bridge.js"
+  ],
+  "extraChecks": [
+    {
+      "label": "Google Gemini can be reached from the app",
+      "expr": "fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': 'not-a-real-key' } }).then(r => r.text().then(t => r.status + ' ' + t.slice(0, 160))).catch(e => 'blocked ' + e.name + ': ' + e.message)",
+      "expect": "^(400|403) "
+    },
+    {
+      "label": "Gemini key panel shows when no key is saved",
+      "expr": "new Promise(r => setTimeout(() => r(document.body.innerText.includes('AI service: Google Gemini') && !!document.querySelector('input[aria-label=\"Your Gemini API key\"]') ? 'shown' : 'missing'), 1500))",
+      "expect": "^shown$"
+    },
+    {
+      "label": "The app can read web pages for fact checks (Wikipedia)",
+      "expr": "new Promise(r => { const id = 'check-http'; const prev = window.__androidHttp; window.__androidHttp = (i, rep) => { if (i === id) { window.__androidHttp = prev; r((rep.status || 'error') + ' ' + (rep.error || rep.type || '')); } else if (prev) prev(i, rep); }; window.AndroidBridge.httpGet('https://en.wikipedia.org/w/index.php?search=Mayon+Volcano&fulltext=1&ns0=1', '{}', id); setTimeout(() => r('timeout'), 25000); })",
+      "expect": "^200 text/html"
+    },
+    {
+      "label": "Making a rubric asks for the key first (no key saved)",
+      "expr": "(async () => { const t = document.querySelector('#task'); if (!t) return 'no form'; const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(t, 'Create a poster showing ways to conserve water'); t.dispatchEvent(new Event('input', { bubbles: true })); await new Promise(r => setTimeout(r, 300)); const b = Array.from(document.querySelectorAll('button')).find(x => /Generate Rubric/.test(x.textContent)); if (!b) return 'no button'; b.click(); await new Promise(r => setTimeout(r, 1200)); return document.body.innerText.includes('Gemini key first') ? 'asks for key' : 'no message'; })()",
+      "expect": "^asks for key$"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+[
+  {
+    "name": "Generate a rubric and find it in My Rubrics",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "rubric generation",
+      "POST /api/rubric",
+      "grade level selection",
+      "auto-save to My Rubrics library",
+      "fresh start after reload",
+      "library download and grade actions"
+    ],
+    "description": "Verifies a generated rubric is saved to the on-device library and the app reopens on a clean Create page.",
+    "steps": [
+      "Type 'Create a poster showing ways to conserve water at home and in school' in the Performance task field",
+      "Select 'Grade 5' as the grade level",
+      "Type 'Science' in the Learning area field",
+      "Click 'Generate Rubric'",
+      "Refresh the page",
+      "Open the 'My Rubrics' tab"
+    ],
+    "expected": "Before the refresh a rubric table with level columns Excellent, Very Satisfactory, Satisfactory and Needs Improvement and a TOTAL SCORE row showing '/ 20' is shown. After the refresh the Create page shows no rubric table, and My Rubrics lists the Grade 5 Science rubric with 'Grade outputs', 'Download PDF' and 'Open & edit' buttons."
+  },
+  {
+    "name": "Align a rubric to a pasted Budget of Work",
+    "viewport": "desktop",
+    "covers": [
+      "POST /api/bow",
+      "BOW competency extraction",
+      "competency selection",
+      "BOW-aligned rubric generation",
+      "BOW empty-input guardrail",
+      "term and week competency finder"
+    ],
+    "description": "Verifies a teacher can load a Budget of Work, pick a competency and get a rubric aligned to it.",
+    "steps": [
+      "Open the 'Budget of Work (optional)' section",
+      "Click 'Paste BOW text'",
+      "Click 'Read competencies' with the box empty and note the message",
+      "Paste this text into the Budget of Work text box: 'BUDGET OF WORK - SCIENCE 7 - TERM 1. Content Standard: The learners demonstrate understanding of scientific ways of acquiring knowledge and solving problems. Performance Standard: The learners shall be able to perform in groups guided investigations involving community-based problems using locally available materials. Week 1 - S7MT-Ia-1 - Describe the components of a scientific investigation. Week 2 - S7MT-Ib-2 - Distinguish mixtures from substances based on a set of properties. Week 3 - S7MT-Ic-3 - Investigate properties of unsaturated or saturated solutions.'",
+      "Click 'Read competencies'",
+      "Select 'Term 1' in the Term dropdown",
+      "Select 'Week 2' in the Week dropdown",
+      "Click 'Find competency'",
+      "Type 'Group experiment classifying kitchen materials as mixtures or substances, with a written report' in the Performance task field",
+      "Click 'Generate Rubric'"
+    ],
+    "expected": "After the empty click a message asks to paste more of the Budget of Work. After reading, 3 learning competencies are listed and the summary mentions Science and Grade 7. Find competency ticks only the S7MT-Ib-2 competency with a message mentioning Term 1, Week 2, and the generated rubric's Learning Competency line includes 'S7MT-Ib-2'."
+  },
+  {
+    "name": "Show an error when generation fails",
+    "viewport": "desktop",
+    "covers": [
+      "backend error handling",
+      "user-visible error state"
+    ],
+    "description": "Verifies a server failure shows a visible error and no rubric.",
+    "qa_faults": [
+      {
+        "method": "POST",
+        "path": "/api/rubric",
+        "status": 500,
+        "body_json": {
+          "error": "The rubric could not be generated right now. Please try again."
+        }
+      }
+    ],
+    "steps": [
+      "Type 'Write a short story about friendship' in the Performance task field",
+      "Click 'Generate Rubric'"
+    ],
+    "expected": "A visible error message saying the rubric could not be generated is shown and no rubric table appears."
+  },
+  {
+    "name": "Grade a group's written work against the rubric",
+    "viewport": "desktop",
+    "covers": [
+      "POST /api/grade",
+      "grading validation guardrail",
+      "per-criterion AI scores",
+      "score override",
+      "graded PDF download",
+      "class list",
+      "group output mode"
+    ],
+    "description": "Verifies the teacher can grade pasted group work with the generated rubric and save each member to the class list.",
+    "steps": [
+      "Type 'Write a paragraph describing your favorite Filipino food' in the Performance task field",
+      "Select 'Grade 6' as the grade level",
+      "Click 'Generate Rubric'",
+      "Click 'Grade outputs'",
+      "Click 'Check & Grade' without adding photos or text and note the message",
+      "Choose 'Group' in the Individual / Group switch",
+      "Type 'Group 1' in the Group name field",
+      "Type 'Ana Cruz, Ben Santos' in the Group members field",
+      "Type 'My favorite Filipino food is adobo. It is made of chicken or pork cooked in vinegar, soy sauce, garlic and bay leaves. My lola cooks it every Sunday and the whole family eats together. Adobo is salty, sour and very delicious with rice.' in the Written work field",
+      "Click 'Check & Grade'",
+      "Click 'Download graded PDF'",
+      "Click 'Save to class list'"
+    ],
+    "expected": "After the first click a message asks to add a photo or written work. After grading, a total score like 'N / 20' is shown with a level and score for every criterion and a reason, no error appears after downloading, and the class list shows both 'Ana Cruz' and 'Ben Santos' with the same score out of 20 and the group 'Group 1'."
+  },
+  {
+    "name": "Kindergarten rubric in Filipino on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "Kindergarten contextualization",
+      "Filipino language option",
+      "mobile layout"
+    ],
+    "description": "Verifies Kindergarten uses 3 developmental levels and Filipino labels.",
+    "steps": [
+      "Type 'Iguhit ang aking pamilya at ikuwento ito sa klase' in the Performance task field",
+      "Select 'Kindergarten' as the grade level",
+      "Select 'Filipino' as the Language",
+      "Tap 'Generate Rubric'"
+    ],
+    "expected": "A rubric table appears with three level columns labeled Palagian, Umuunlad and Nagsisimula."
+  },
+  {
+    "name": "Fact-check a math solution with a computation error",
+    "viewport": "desktop",
+    "covers": [
+      "fact-check audit across subjects",
+      "math computation verification",
+      "Deductions found list"
+    ],
+    "description": "Verifies the grader recomputes math and lists a planted computation error.",
+    "steps": [
+      "Type 'Solve word problems involving percent increase and discount' in the Performance task field",
+      "Select 'Grade 7' as the grade level",
+      "Type 'Mathematics' in the Learning area field",
+      "Click 'Generate Rubric'",
+      "Click 'Grade outputs'",
+      "Type 'Problem 1: A bag costs 500 pesos and is on 20% discount. Discount = 0.20 x 500 = 100 pesos. Sale price = 500 - 100 = 400 pesos. Problem 2: A 1,200 peso phone bill increased by 15%. Increase = 0.15 x 1,200 = 160 pesos. New bill = 1,200 + 160 = 1,360 pesos.' in the Written work field",
+      "Click 'Check & Grade'"
+    ],
+    "expected": "A total score is shown and the 'Deductions found' box lists, tagged 'Wrong fact', the Problem 2 computation as incorrect (0.15 x 1,200 is 180, so the new bill should be 1,380 pesos). Problem 1 is not listed as an error."
+  },
+  {
+    "name": "Fact-check a history paragraph with a wrong date",
+    "viewport": "desktop",
+    "covers": [
+      "fact-check audit across subjects",
+      "history date verification",
+      "false-positive filtering"
+    ],
+    "description": "Verifies the grader catches a wrong historical date without flagging the correct facts.",
+    "steps": [
+      "Type 'Write a paragraph about events of the Philippine Revolution' in the Performance task field",
+      "Select 'Grade 6' as the grade level",
+      "Type 'Araling Panlipunan' in the Learning area field",
+      "Click 'Generate Rubric'",
+      "Click 'Grade outputs'",
+      "Type 'The Katipunan was founded by Andres Bonifacio in 1892. The Cry of Pugad Lawin happened in 1898, when the Katipuneros tore their cedulas. Emilio Aguinaldo declared Philippine independence on June 12, 1898 in Kawit, Cavite.' in the Written work field",
+      "Click 'Check & Grade'"
+    ],
+    "expected": "A total score is shown and the 'Deductions found' box lists, tagged 'Wrong fact', the Cry of Pugad Lawin date as incorrect (it happened in 1896). The 1892 Katipunan founding and the June 12, 1898 independence declaration are not listed as errors."
+  }
+]
