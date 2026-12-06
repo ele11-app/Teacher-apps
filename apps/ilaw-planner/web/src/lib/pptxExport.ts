@@ -9,6 +9,25 @@ const W = 13.333;
 /** Shape names the animation step looks for: text that appears line by line, or a whole shape that fades in. */
 const ANIM_LINES = 'ilawAnimP';
 const ANIM_SHAPE = 'ilawAnimS';
+/**
+ * Names that PowerPoint's Morph transition matches from slide to slide ("!!" = always the same object), so the title,
+ * the question box and the pictures glide to their new place instead of jumping.
+ */
+const M = {
+    strip: '!!strip',
+    tag: '!!tag',
+    title: '!!title',
+    rule: '!!rule',
+    footer: '!!footer',
+    subtitle: '!!subtitle',
+    panel: '!!panel',
+    badge: '!!badge',
+    q: '!!q',
+    pic: '!!pic',
+    picFrame: '!!picframe',
+    picPanel: '!!picpanel',
+    credit: '!!credit',
+} as const;
 const PPTX_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const H = 7.5;
 const FONT = 'Calibri';
@@ -61,23 +80,23 @@ function credit(pic: PictureRef, language: string): string {
 function addPicture(slide: Slide, pic: PictureRef, data: string, x: number, y: number, w: number, h: number, theme: SlideTheme, language: string) {
     const c = credit(pic, language);
     const box = contain(pic, x, y, w, h - (c ? 0.3 : 0));
-    slide.addShape('rect', { x: box.x - 0.06, y: box.y - 0.06, w: box.w + 0.12, h: box.h + 0.12, fill: { color: 'FFFFFF' }, line: { color: theme.soft, width: 1 } });
-    slide.addImage({ data, x: box.x, y: box.y, w: box.w, h: box.h, objectName: ANIM_SHAPE });
-    if (c) slide.addText(c, { x, y: box.y + box.h + 0.08, w, h: 0.3, fontFace: FONT, fontSize: 9, color: GRAY, align: 'center', valign: 'top', margin: 0 });
+    slide.addShape('rect', { x: box.x - 0.06, y: box.y - 0.06, w: box.w + 0.12, h: box.h + 0.12, fill: { color: 'FFFFFF' }, line: { color: theme.soft, width: 1 }, objectName: M.picFrame });
+    slide.addImage({ data, x: box.x, y: box.y, w: box.w, h: box.h, objectName: M.pic });
+    if (c) slide.addText(c, { x, y: box.y + box.h + 0.08, w, h: 0.3, fontFace: FONT, fontSize: 9, color: GRAY, align: 'center', valign: 'top', margin: 0, objectName: M.credit });
 }
 
 /** Light content slide: accent strip, phase tag, title, footer with the lesson and slide number. */
 function frame(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide, footer: string): Slide {
     const slide = pptx.addSlide();
     slide.background = { color: theme.bg };
-    slide.addShape('rect', { x: 0, y: 0, w: 0.18, h: H, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
+    slide.addShape('rect', { x: 0, y: 0, w: 0.18, h: H, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: M.strip });
     if (s.tag) {
-        slide.addText(s.tag.toUpperCase(), { x: 0.6, y: 0.3, w: 10.5, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: theme.accent, charSpacing: 1, margin: 0, valign: 'middle' });
+        slide.addText(s.tag.toUpperCase(), { x: 0.6, y: 0.3, w: 10.5, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: theme.accent, charSpacing: 1, margin: 0, valign: 'middle', objectName: M.tag });
     }
     const tSize = s.title.length > 60 ? 28 : s.title.length > 38 ? 32 : 38;
-    slide.addText(s.title, { x: 0.6, y: 0.7, w: W - 1.2, h: 1.1, fontFace: FONT, fontSize: tSize, bold: true, color: theme.dark, margin: 0, valign: 'middle', fit: 'shrink' });
-    slide.addShape('rect', { x: 0.6, y: 1.86, w: 1.4, h: 0.06, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
-    slide.addText(footer, { x: 0.6, y: H - 0.45, w: 10, h: 0.3, fontFace: FONT, fontSize: 10, color: GRAY, margin: 0 });
+    slide.addText(s.title, { x: 0.6, y: 0.7, w: W - 1.2, h: 1.1, fontFace: FONT, fontSize: tSize, bold: true, color: theme.dark, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.title });
+    slide.addShape('rect', { x: 0.6, y: 1.86, w: 1.4, h: 0.06, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: M.rule });
+    slide.addText(footer, { x: 0.6, y: H - 0.45, w: 10, h: 0.3, fontFace: FONT, fontSize: 10, color: GRAY, margin: 0, objectName: M.footer });
     slide.slideNumber = { x: W - 1.1, y: H - 0.48, w: 0.7, h: 0.3, fontFace: FONT, fontSize: 12, color: theme.accent, bold: true, align: 'right' };
     if (s.notes) slide.addNotes(s.notes);
     return slide;
@@ -129,9 +148,9 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
     let y = top;
     if (s.prompt) {
         const ph = Math.min(1.5, Math.max(0.7, (fitSize([s.prompt], textW - 0.6, 1.5, 22, 14, 0) < 18 ? 1.5 : 1.0)));
-        slide.addShape('roundRect', { x: 0.6, y, w: textW, h: ph, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.1 });
+        slide.addShape('roundRect', { x: 0.6, y, w: textW, h: ph, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.1, objectName: M.panel });
         const pf = fitSize([s.prompt], textW - 0.6, ph - 0.1, 22, 14, 0);
-        slide.addText(s.prompt, { x: 0.8, y: y + 0.05, w: textW - 0.4, h: ph - 0.1, fontFace: FONT, fontSize: pf, italic: true, color: theme.text, valign: 'middle', margin: 2 });
+        slide.addText(s.prompt, { x: 0.8, y: y + 0.05, w: textW - 0.4, h: ph - 0.1, fontFace: FONT, fontSize: pf, italic: true, color: theme.text, valign: 'middle', margin: 2, objectName: M.q });
         y += ph + 0.25;
     }
     const h = top + bodyH - y;
@@ -159,7 +178,7 @@ function lessonSlide(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide, foote
         const hasText = s.bullets.length > 0 || !!s.question;
         addPicture(slide, pic, data, 0.6, top - 0.05, hasText ? 7.6 : W - 1.2, bodyH, theme, language);
         if (hasText) {
-            if (s.question) slide.addText(s.question, { x: 8.5, y: top, w: 4.25, h: 1.4, fontFace: FONT, fontSize: 22, bold: true, color: theme.dark, valign: 'top', margin: 4, fit: 'shrink' });
+            if (s.question) slide.addText(s.question, { x: 8.5, y: top, w: 4.25, h: 1.4, fontFace: FONT, fontSize: 22, bold: true, color: theme.dark, valign: 'top', margin: 4, fit: 'shrink', objectName: M.q });
             addList(slide, s.bullets, 8.5, top + (s.question ? 1.5 : 0), 4.25, bodyH - (s.question ? 1.5 : 0), theme, false, 22);
         }
         return;
@@ -168,28 +187,28 @@ function lessonSlide(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide, foote
         const q = s.question || s.bullets[0] || '';
         const rest = s.question ? s.bullets : s.bullets.slice(1);
         const panelH = rest.length ? 2.9 : bodyH - 0.2;
-        slide.addShape('roundRect', { x: 0.6, y: top, w: textW, h: panelH, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.12 });
+        slide.addShape('roundRect', { x: 0.6, y: top, w: textW, h: panelH, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.12, objectName: M.panel });
         let qy = top + 0.15;
         if (layout === 'truefalse') {
             const tf = language === 'Filipino' ? 'TAMA o MALI?' : 'TRUE or FALSE?';
-            slide.addText(tf, { x: 0.9, y: top + 0.2, w: 3.2, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0 });
+            slide.addText(tf, { x: 0.9, y: top + 0.2, w: 3.2, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0, objectName: M.badge });
             qy = top + 0.75;
         }
         const qh = panelH - (qy - top) - 0.15;
         const qs = fitSize([q], textW - 0.8, qh, 40, 22, 0);
-        slide.addText(q, { x: 0.9, y: qy, w: textW - 0.6, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: theme.dark, align: 'center', valign: 'middle', margin: 4, objectName: ANIM_SHAPE });
+        slide.addText(q, { x: 0.9, y: qy, w: textW - 0.6, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: theme.dark, align: 'center', valign: 'middle', margin: 4, objectName: M.q });
         if (rest.length) addList(slide, rest, 0.6, top + panelH + 0.2, textW, bodyH - panelH - 0.2, theme, false, 24);
         return;
     }
     if (layout === 'problem') {
         // A worked example's problem (the solution is on the next slide).
         const panelH = bodyH - 0.2;
-        slide.addShape('roundRect', { x: 0.6, y: top, w: textW, h: panelH, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.12 });
+        slide.addShape('roundRect', { x: 0.6, y: top, w: textW, h: panelH, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.12, objectName: M.panel });
         const tag = language === 'Filipino' ? 'HALIMBAWA' : 'EXAMPLE';
-        slide.addText(tag, { x: 0.9, y: top + 0.2, w: 2.6, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0 });
+        slide.addText(tag, { x: 0.9, y: top + 0.2, w: 2.6, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0, objectName: M.badge });
         const qh = panelH - 0.95;
         const qs = fitSize([s.question], textW - 0.8, qh, 36, 20, 0);
-        slide.addText(s.question, { x: 0.9, y: top + 0.8, w: textW - 0.6, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: theme.dark, align: 'left', valign: 'middle', margin: 4, objectName: ANIM_SHAPE });
+        slide.addText(s.question, { x: 0.9, y: top + 0.8, w: textW - 0.6, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: theme.dark, align: 'left', valign: 'middle', margin: 4, objectName: M.q });
         return;
     }
     if (layout === 'answer') {
@@ -235,12 +254,12 @@ function lessonSlide(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide, foote
     let y = top;
     let items = s.bullets;
     if (s.question && numbered) {
-        slide.addText(s.question, { x: 0.6, y, w: textW, h: 0.55, fontFace: FONT, fontSize: 22, italic: true, color: theme.accent, valign: 'top', margin: 4, fit: 'shrink' });
+        slide.addText(s.question, { x: 0.6, y, w: textW, h: 0.55, fontFace: FONT, fontSize: 22, italic: true, color: theme.accent, valign: 'top', margin: 4, fit: 'shrink', objectName: M.q });
         y += 0.65;
     } else if (s.question) items = [s.question, ...s.bullets];
     const h = H - 0.7 - y;
     if (layout === 'example') {
-        slide.addShape('roundRect', { x: 0.6, y: y - 0.05, w: textW, h: h + 0.1, fill: { color: 'FFFFFF' }, line: { color: theme.soft, width: 2 }, rectRadius: 0.08 });
+        slide.addShape('roundRect', { x: 0.6, y: y - 0.05, w: textW, h: h + 0.1, fill: { color: 'FFFFFF' }, line: { color: theme.soft, width: 2 }, rectRadius: 0.08, objectName: M.panel });
         addList(slide, items, 0.75, y + 0.05, textW - 0.3, h - 0.1, theme, true, 30);
         return;
     }
@@ -253,24 +272,24 @@ function titleSlide(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide, pics: 
     const pic = s.picture && pics[s.picture.id] ? s.picture : null;
     const textW = pic ? 6.6 : W - 1.6;
     if (pic) {
-        slide.addShape('rect', { x: 7.2, y: 0, w: W - 7.2, h: H, fill: { color: theme.dark }, line: { color: theme.dark, width: 0 } });
+        slide.addShape('rect', { x: 7.2, y: 0, w: W - 7.2, h: H, fill: { color: theme.dark }, line: { color: theme.dark, width: 0 }, objectName: M.picPanel });
         const box = contain(pic, 7.5, 0.6, W - 7.8, H - 1.5);
-        slide.addImage({ data: pics[pic.id], x: box.x, y: box.y, w: box.w, h: box.h, objectName: ANIM_SHAPE });
+        slide.addImage({ data: pics[pic.id], x: box.x, y: box.y, w: box.w, h: box.h, objectName: M.pic });
         const c = credit(pic, language);
-        if (c) slide.addText(c, { x: 7.5, y: box.y + box.h + 0.1, w: W - 7.8, h: 0.3, fontFace: FONT, fontSize: 9, color: 'E2E8F0', align: 'center', margin: 0 });
+        if (c) slide.addText(c, { x: 7.5, y: box.y + box.h + 0.1, w: W - 7.8, h: 0.3, fontFace: FONT, fontSize: 9, color: 'E2E8F0', align: 'center', margin: 0, objectName: M.credit });
     }
-    slide.addShape('rect', { x: 0.8, y: 1.55, w: 1.2, h: 0.08, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 } });
-    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.8, y: 1.0, w: textW, h: 0.45, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', charSpacing: 1, margin: 0 });
+    slide.addShape('rect', { x: 0.8, y: 1.55, w: 1.2, h: 0.08, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, objectName: M.rule });
+    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.8, y: 1.0, w: textW, h: 0.45, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', charSpacing: 1, margin: 0, objectName: M.tag });
     const ts = fitSize([s.title], textW, 2.6, 46, 28, 0);
-    slide.addText(s.title, { x: 0.8, y: 1.85, w: textW, h: 2.7, fontFace: FONT, fontSize: ts, bold: true, color: 'FFFFFF', valign: 'top', margin: 0 });
-    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 4.7, w: textW, h: 1.4, fontFace: FONT, fontSize: 24, color: 'FFFFFF', valign: 'top', margin: 0, fit: 'shrink' });
+    slide.addText(s.title, { x: 0.8, y: 1.85, w: textW, h: 2.7, fontFace: FONT, fontSize: ts, bold: true, color: 'FFFFFF', valign: 'top', margin: 0, objectName: M.title });
+    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 4.7, w: textW, h: 1.4, fontFace: FONT, fontSize: 24, color: 'FFFFFF', valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
 }
 
 function dividerSlide(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide) {
     const slide = pptx.addSlide();
     slide.background = { color: theme.dark };
-    slide.addText(s.title, { x: 0.8, y: 2.4, w: W - 1.6, h: 1.4, fontFace: FONT, fontSize: 48, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
-    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 3.9, w: W - 1.6, h: 0.8, fontFace: FONT, fontSize: 24, color: 'FDE68A', align: 'center', valign: 'top', margin: 0 });
+    slide.addText(s.title, { x: 0.8, y: 2.4, w: W - 1.6, h: 1.4, fontFace: FONT, fontSize: 48, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: M.title });
+    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 3.9, w: W - 1.6, h: 0.8, fontFace: FONT, fontSize: 24, color: 'FDE68A', align: 'center', valign: 'top', margin: 0, objectName: M.subtitle });
 }
 
 function tableSlide(pptx: PptxGenJS, theme: SlideTheme, s: ComposedSlide, footer: string) {
@@ -388,16 +407,31 @@ export function deckFileName(d: PlanData, k: number): string {
 
 // ---------- Animations ----------
 
-/** One entrance effect (fade) on a whole shape, or on one paragraph of a text shape. */
+/** One entrance effect on a whole shape, or on one paragraph of a text shape: fade in, or fade in while rising a little. */
 interface Effect {
     spid: string;
     para: number | null;
     ms: number;
+    rise: boolean;
 }
 
 /**
- * Slide transitions (fade) and entrance animations: pictures and text fade in one after another, lists line by line,
- * starting by themselves after the slide appears (no extra clicks). Teachers can change them in PowerPoint.
+ * Morph between slides: objects with the same "!!" name on two slides (title, question box, pictures) glide and resize
+ * into place. PowerPoint 2019, Microsoft 365, PowerPoint for the web, Android and iPhone play it; older versions and
+ * other apps play the Fade written as the fallback.
+ */
+const MORPH =
+    '<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">' +
+    '<mc:Choice xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159">' +
+    '<p:transition spd="slow" p14:dur="1000"><p159:morph option="byObject"/></p:transition>' +
+    '</mc:Choice>' +
+    '<mc:Fallback><p:transition spd="med"><p:fade/></p:transition></mc:Fallback>' +
+    '</mc:AlternateContent>';
+
+/**
+ * Slide transitions (Morph) and entrance animations: new text and pictures come in one after another, lists line by
+ * line rising gently into place, starting by themselves after the slide appears (no extra clicks). Objects that Morph
+ * carries over from the slide before are not animated again. Teachers can change all of it in PowerPoint.
  */
 export function animateSlideXml(xml: string): string {
     if (xml.indexOf('<p:transition') >= 0 || xml.indexOf('<p:timing') >= 0) return xml;
@@ -411,10 +445,10 @@ export function animateSlideXml(xml: string): string {
         const [, spid, name] = nv;
         if (name === ANIM_LINES && m[1] === 'sp') {
             const paras = (m[2].match(/<a:p[\s>/]/g) || []).length;
-            for (let i = 0; i < paras; i++) effects.push({ spid, para: i, ms: 350 });
+            for (let i = 0; i < paras; i++) effects.push({ spid, para: i, ms: 400, rise: true });
             if (paras) builds.push('<p:bldP spid="' + spid + '" grpId="0" build="p"/>');
         } else if (name === ANIM_SHAPE) {
-            effects.push({ spid, para: null, ms: 450 });
+            effects.push({ spid, para: null, ms: 500, rise: m[1] === 'sp' });
             if (m[1] === 'sp') builds.push('<p:bldP spid="' + spid + '" grpId="0"/>');
         }
     }
@@ -424,21 +458,30 @@ export function animateSlideXml(xml: string): string {
         let start = 0;
         const target = (e: Effect) =>
             '<p:tgtEl><p:spTgt spid="' + e.spid + '">' + (e.para === null ? '' : '<p:txEl><p:pRg st="' + e.para + '" end="' + e.para + '"/></p:txEl>') + '</p:spTgt></p:tgtEl>';
+        /** Moves the shape from (from) to (to) along one axis while it fades in, as PowerPoint's "Float In" does. */
+        const move = (e: Effect, attr: 'ppt_x' | 'ppt_y', from: string, to: string) =>
+            '<p:anim calcmode="lin" valueType="num"><p:cBhvr additive="base"><p:cTn id="' + ++id + '" dur="' + e.ms + '" fill="hold"/>' + target(e) +
+            '<p:attrNameLst><p:attrName>' + attr + '</p:attrName></p:attrNameLst></p:cBhvr><p:tavLst>' +
+            '<p:tav tm="0"><p:val><p:strVal val="' + from + '"/></p:val></p:tav><p:tav tm="100000"><p:val><p:strVal val="' + to + '"/></p:val></p:tav>' +
+            '</p:tavLst></p:anim>';
         const pars = effects
             .map((e) => {
                 const outer = ++id;
                 const eff = ++id;
                 const set = ++id;
                 const fade = ++id;
+                const preset = e.rise ? '42' : '10';
                 const xmlPar =
                     '<p:par><p:cTn id="' + outer + '" fill="hold"><p:stCondLst><p:cond delay="' + start + '"/></p:stCondLst><p:childTnLst>' +
-                    '<p:par><p:cTn id="' + eff + '" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="afterEffect">' +
+                    '<p:par><p:cTn id="' + eff + '" presetID="' + preset + '" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="afterEffect">' +
                     '<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>' +
                     '<p:set><p:cBhvr><p:cTn id="' + set + '" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>' + target(e) +
                     '<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>' +
                     '<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="' + fade + '" dur="' + e.ms + '"/>' + target(e) + '</p:cBhvr></p:animEffect>' +
+                    (e.rise ? move(e, 'ppt_x', '#ppt_x', '#ppt_x') + move(e, 'ppt_y', '#ppt_y+.04', '#ppt_y') : '') +
                     '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>';
-                start += e.ms;
+                // The next line starts when this one is half in, so the list flows.
+                start += Math.round(e.ms * 0.6);
                 return xmlPar;
             })
             .join('');
@@ -454,7 +497,7 @@ export function animateSlideXml(xml: string): string {
             (builds.length ? '<p:bldLst>' + builds.join('') + '</p:bldLst>' : '') +
             '</p:timing>';
     }
-    const add = '<p:transition spd="med"><p:fade/></p:transition>' + timing;
+    const add = MORPH + timing;
     const at = xml.indexOf('</p:clrMapOvr>');
     if (at >= 0) return xml.slice(0, at + 14) + add + xml.slice(at + 14);
     return xml.replace('</p:sld>', add + '</p:sld>');
