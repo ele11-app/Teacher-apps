@@ -1,0 +1,53 @@
+{
+  "appId": "app.teacherapps.classroomquiz",
+  "appName": "Classroom Quiz",
+  "themeColor": "#2f6f4f",
+  "backgroundColor": "#f6f4ef",
+  "orientation": "unspecified",
+  "localServer": true,
+  "pageUrlIncludes": "127.0.0.1:8000",
+  "systemFonts": true,
+  "checkPrint": true,
+  "checkFiles": [
+    "./jsQR.js",
+    "./qrcode.js",
+    "./style.css",
+    "./android-bridge.js",
+    "./icon.svg"
+  ],
+  "extraChecks": [
+    {
+      "label": "Class server answers inside the app",
+      "expr": "fetch('/api/info').then(r => r.json()).then(j => j.server + ' teacher=' + j.teacher + ' port=' + j.port)",
+      "expect": "^android teacher=true port=8000$"
+    },
+    {
+      "label": "Students' page is served",
+      "expr": "fetch('/').then(r => r.text()).then(t => t.includes('Student ID') ? 'student page' : 'missing: ' + t.slice(0, 80))",
+      "expect": "^student page$"
+    },
+    {
+      "label": "A student can submit and the score is saved",
+      "expr": "(async () => { const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json()); await post('/api/teacher/students', { students: [{ name: 'Emulator Learner' }] }); const a = await post('/api/teacher/activity', { activity: { title: 'Emulator check', open: true, questions: [{ id: 'q1', type: 'tf', text: 'The sky is blue.', answer: 'True', points: 1 }] } }); const st = await fetch('/api/teacher/state').then(r => r.json()); const sid = st.students[st.students.length - 1].id; const r = await post('/api/submit', { activityId: a.id, studentId: sid, answers: { q1: 'True' } }); const after = await fetch('/api/teacher/state').then(r => r.json()); return 'score ' + r.score + '/' + r.max + ' saved=' + after.submissions.some(s => s.studentId === sid); })()",
+      "expect": "^score 1/1 saved=true$"
+    },
+    {
+      "label": "QR reader is inside the app",
+      "expr": "typeof jsQR + ' / camera button ' + (document.querySelector('#btnCam') ? 'present' : 'missing')",
+      "expect": "^function / camera button present$"
+    },
+    {
+      "label": "Hotspot address list answers",
+      "expr": "fetch('/api/info').then(r => r.json()).then(j => 'ips ' + JSON.stringify(j.ips))",
+      "expect": "^ips \\["
+    }
+  ],
+  "screens": [
+    {
+      "click": "Scan & Scores"
+    },
+    {
+      "click": "Settings"
+    }
+  ]
+}

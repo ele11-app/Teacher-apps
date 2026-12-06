@@ -71,6 +71,9 @@ public class MainActivity extends Activity {
     private static final int REQUEST_FILE = 1001;
     private static final int REQUEST_CAMERA = 1002;
     private static final int REQUEST_STORAGE = 1003;
+    private static final int REQUEST_NOTIFICATIONS = 1004;
+    /** Apps with a class server ("localServer" in app.json) show the page the server sends. */
+    private static final String LOCAL_URL = "http://127.0.0.1:" + QuizService.PORT + "/teacher";
 
     private WebView webView;
     private WebViewAssetLoader assetLoader;
@@ -79,12 +82,14 @@ public class MainActivity extends Activity {
     private byte[] pendingBytes;
     private String pendingName;
     private String pendingMime;
+    private boolean localServer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // Only test builds allow the automatic checks to look inside the page.
         if (getResources().getBoolean(R.bool.web_debug)) WebView.setWebContentsDebuggingEnabled(true);
+        localServer = getResources().getBoolean(R.bool.local_server);
         drawBehindSystemBars();
 
         assetLoader = new WebViewAssetLoader.Builder()
@@ -122,11 +127,41 @@ public class MainActivity extends Activity {
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrLeave);
         }
 
-        if (savedInstanceState != null) {
+        if (localServer) {
+            startClassServer(savedInstanceState);
+        } else if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(START_URL);
         }
+    }
+
+    // ---------- Class server (Classroom Quiz) ----------
+
+    /** Starts the server that students reach over the hotspot, then shows the teacher page. */
+    private void startClassServer(Bundle savedInstanceState) {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
+        }
+        QuizService.start(this);
+        new Thread(() -> {
+            boolean ready = QuizService.waitUntilReady(8000);
+            runOnUiThread(() -> {
+                if (webView == null) return;
+                if (!ready && QuizService.getStartError() != null) {
+                    Toast.makeText(this, QuizService.getStartError(), Toast.LENGTH_LONG).show();
+                }
+                if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+                    webView.loadUrl(LOCAL_URL);
+                }
+            });
+        }, "wait-for-class").start();
+    }
+
+    private boolean isLocalPage(Uri uri) {
+        String host = uri.getHost();
+        return localServer && ("127.0.0.1".equals(host) || "localhost".equals(host));
     }
 
     // ---------- Screen layout ----------
@@ -184,7 +219,7 @@ public class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
-            if (HOST.equals(uri.getHost())) return false;
+            if (HOST.equals(uri.getHost()) || isLocalPage(uri)) return false;
             openOutside(uri);
             return true;
         }
@@ -593,6 +628,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (webView != null) webView.onResume();
+        // If the class was stopped from the notification, opening the app starts it again.
+        if (localServer && !QuizService.isRunning()) QuizService.start(this);
     }
 
     @Override

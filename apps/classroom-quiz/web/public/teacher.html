@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher · Classroom Quiz</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/android-bridge.js"></script>
+<script src="/qrcode.js"></script>
+<script src="/jsQR.js"></script>
+</head>
+<body>
+<header class="top"><h1 id="cls">Teacher</h1><button class="secondary noprint hide" id="btnLogout" style="padding:6px 12px">Log out</button></header>
+
+<!-- LOGIN -->
+<main id="vLogin" class="hide">
+  <div class="card">
+    <h2>Teacher login</h2>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" placeholder="Default is 1234">
+    <div id="pinMsg"></div>
+    <p><button class="big" id="btnPin">Log in</button></p>
+  </div>
+</main>
+
+<div id="app" class="hide">
+<nav class="tabs noprint">
+  <button data-t="home" class="on">Home</button>
+  <button data-t="acts">Activities</button>
+  <button data-t="scores">Scan &amp; Scores</button>
+  <button data-t="students">Students</button>
+  <button data-t="settings">Settings</button>
+</nav>
+<main>
+
+<!-- HOME -->
+<section id="t-home">
+  <div class="card" style="text-align:center">
+    <h2>Students join here</h2>
+    <p class="muted small">Students connect to your hotspot, then scan this code with their camera or type the address in their browser.</p>
+    <div class="qr-big" id="joinQR"></div>
+    <div class="addr" id="joinAddr"></div>
+    <div id="ipPick" class="small muted" style="margin-top:8px"></div>
+    <p id="appNote" class="small muted hide" style="margin:10px 0 0">The class keeps running in the background while the <b>Classroom Quiz</b> notification shows, even if you switch apps. To end it, tap <b>Stop</b> in the notification.</p>
+  </div>
+  <div class="card">
+    <div class="row"><h2 class="grow" style="margin:0">Latest submissions</h2><span class="small muted">updates every 5 s</span></div>
+    <div id="recent"></div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="t-acts" class="hide">
+  <div id="actListView">
+    <div class="card">
+      <div class="row"><h2 class="grow" style="margin:0">Activities</h2><button class="secondary" id="btnImport">⬆ Import</button><button id="btnNewAct">+ New activity</button></div>
+      <p class="small muted">Students only see activities that are <b>Open</b>.</p>
+      <div id="actList"></div>
+    </div>
+  </div>
+  <div id="importView" class="hide">
+    <div class="card">
+      <button class="ghost" id="btnImpBack">&larr; Back</button>
+      <h2 style="margin-top:12px">Import activities</h2>
+      <p class="small muted">Paste activity text below, or choose a <b>.txt</b> or <b>.json</b> file. You can import several activities at once. Each one starts with a <b>Title:</b> line.</p>
+      <label>Upload a file</label>
+      <input type="file" id="impFile" accept=".txt,.json,text/plain,application/json">
+      <label>…or paste text</label>
+      <textarea id="impText" style="min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px" placeholder="Title: Parts of a Plant&#10;&#10;1. Which part makes food?&#10;A. Root&#10;*B. Leaf&#10;C. Stem"></textarea>
+      <details style="margin-top:10px"><summary class="small"><b>How to write the text (tap to see)</b></summary>
+<pre class="small" style="white-space:pre-wrap;background:#faf8f4;padding:10px;border-radius:10px;line-height:1.5">Title: Parts of a Plant
+Instructions: Read each question carefully.
+
+1. Which part of the plant makes food?
+A. Root
+*B. Leaf          &lt;- put * before the correct choice
+C. Stem
+D. Flower
+
+2. Roots absorb water from the soil.
+Answer: True      &lt;- True/False (Tama/Mali also works)
+
+3. What process do plants use to make food?
+Answer: photosynthesis | photo synthesis
+                  &lt;- short answer; | separates accepted answers
+
+4. ESSAY: Why are plants important to people? (5 points)
+                  &lt;- ESSAY: = you score it by hand
+                  &lt;- (2 points) at the end sets points (default 1)</pre></details>
+      <div id="impMsg"></div>
+      <div class="row" style="margin-top:12px"><button class="secondary" id="btnImpCheck">Check</button><button id="btnImpSave" disabled>Import</button></div>
+      <div id="impPreview"></div>
+    </div>
+  </div>
+  <div id="actEditView" class="hide">
+    <div class="card">
+      <button class="ghost" id="btnEdBack">&larr; Back</button>
+      <label>Title</label><input id="edTitle" placeholder="e.g. Science Quiz 1: Plant Parts">
+      <label>Instructions (optional)</label><textarea id="edInstr" placeholder="e.g. Read each question carefully."></textarea>
+    </div>
+    <div class="card">
+      <h2>Questions</h2>
+      <div id="edQs"></div>
+      <div class="row">
+        <button class="secondary" data-add="mc">+ Multiple choice</button>
+        <button class="secondary" data-add="tf">+ True / False</button>
+        <button class="secondary" data-add="short">+ Short answer</button>
+        <button class="secondary" data-add="essay">+ Essay</button>
+      </div>
+      <p class="small muted">Short answer: separate accepted answers with <b>|</b> (e.g. <i>photosynthesis | photo synthesis</i>). Capitals and extra spaces are ignored. Essays are scored by you in Scan &amp; Scores.</p>
+    </div>
+    <div class="card">
+      <div id="edMsg"></div>
+      <button class="big" id="btnSaveAct">Save activity</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCORES -->
+<section id="t-scores" class="hide">
+  <div class="card" id="scanCard">
+    <h2>Scan a student's QR card</h2>
+    <div class="row">
+      <input id="scanIn" class="grow" placeholder="Scan or type Student ID, then Enter" autocomplete="off" style="min-width:180px">
+      <button id="btnFind">Find</button>
+      <button class="secondary hide" id="btnCam">📷 Camera</button>
+    </div>
+    <div class="row small" style="margin-top:10px">
+      <b>Show score for:</b>
+      <select id="arAct" class="grow" style="width:auto;padding:6px 8px"></select>
+    </div>
+    <div id="camBox" class="hide" style="margin-top:10px">
+      <div class="row small" style="margin-bottom:8px">
+        <label style="display:inline;margin:0;font-weight:400"><input type="checkbox" id="arMode" checked style="width:auto"> AR labels</label>
+      </div>
+      <div id="arWrap" style="position:relative;line-height:0">
+        <video id="vid" playsinline muted style="display:block;width:100%;max-height:70vh;object-fit:contain;background:#000;border-radius:12px"></video>
+        <canvas id="arCv" style="position:absolute;left:0;top:0;width:100%;height:100%;cursor:pointer"></canvas>
+      </div>
+      <p class="small muted" id="arTip">Point the camera at one or more cards. Tap a label to see that student's answers.</p>
+      <button class="ghost" id="btnCamStop">Stop camera</button>
+    </div>
+    <p class="small muted" id="scanHint"></p>
+  </div>
+  <div id="stuDetail"></div>
+  <div class="card">
+    <div class="row"><h2 class="grow" style="margin:0">Gradebook</h2><button class="secondary" id="btnCsv">Download CSV</button></div>
+    <p class="small muted">Tap a student's name to see their answers and score essays.</p>
+    <div class="tablewrap" id="gradebook"></div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section id="t-students" class="hide">
+  <div class="card noprint">
+    <h2>Add students</h2>
+    <p class="small muted">One student per line. Optional section after a comma, e.g. <i>Juan Dela Cruz, Grade 5-A</i>. IDs (S001, S002…) are given automatically.</p>
+    <textarea id="bulk" placeholder="Juan Dela Cruz, Grade 5-A&#10;Maria Santos, Grade 5-A"></textarea>
+    <div id="stuMsg"></div>
+    <p><button id="btnAddStu">Add students</button></p>
+  </div>
+  <div class="card noprint">
+    <div class="row"><h2 class="grow" style="margin:0">Class list (<span id="stuCount">0</span>)</h2><button class="secondary" id="btnPrint">🖨 Print QR cards</button></div>
+    <div id="stuList"></div>
+  </div>
+  <div class="card hide" id="printArea">
+    <p class="noprint row"><button class="ghost" id="btnPrintClose">&larr; Close</button><button id="btnPrintGo">Print</button><span class="small muted grow">Tip: print, cut along the dashed lines, and keep the cards in class.</span></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="t-settings" class="hide">
+  <div class="card">
+    <h2>Settings</h2>
+    <label>Class name</label><input id="sClass">
+    <label>Address printed on QR cards</label><input id="sBase" placeholder="e.g. http://192.168.43.1:8000">
+    <p class="small muted">Leave blank to use the address detected automatically. If your hotspot address changes, the cards' QR still work with the in-app scanner and with typed IDs.</p>
+    <label>New teacher PIN</label><input id="sPin" type="password" inputmode="numeric" placeholder="Leave blank to keep current PIN">
+    <p class="small muted">The PIN is only asked when you open the teacher page on another device.</p>
+    <div id="setMsg"></div>
+    <p><button id="btnSaveSet">Save settings</button></p>
+  </div>
+  <div class="card">
+    <h2>Backup &amp; restore</h2>
+    <p class="small muted">A backup file keeps your students, activities and scores. Save one now and then. You can also restore a backup from the Termux version (its <b>data.json</b> file).</p>
+    <p><button class="secondary" id="btnBackup">Download backup</button></p>
+    <label>Restore from a backup file</label>
+    <input type="file" id="restoreFile" accept=".json,application/json">
+    <div id="restoreMsg"></div>
+    <p><button class="danger hide" id="btnRestore">Restore (replaces everything now in the app)</button></p>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=null, INFO=null, TAB='home', EDIT=null, CUR_STU=null;
+async function api(url,body){
+  const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  const j=await r.json().catch(()=>({error:'No response from server'}));
+  if(r.status===401){showLogin();throw new Error(j.error)}
+  if(!r.ok) throw new Error(j.error||'Error');
+  return j;
+}
+const msg=(el,t,k)=>{$(el).innerHTML=t?'<div class="msg '+(k||'ok')+'">'+esc(t)+'</div>':''};
+function showLogin(){$('#vLogin').classList.remove('hide');$('#app').classList.add('hide');$('#btnLogout').classList.add('hide')}
+async function load(){S=await api('/api/teacher/state');$('#cls').textContent=S.settings.className+' · Teacher'}
+function baseUrl(){
+  if(S&&S.settings.baseUrl) return S.settings.baseUrl;
+  const h=location.hostname;
+  if(h!=='localhost'&&h!=='127.0.0.1') return location.origin;
+  return INFO&&INFO.ips.length?'http://'+INFO.ips[0]+':'+INFO.port:location.origin;
+}
+const studentName=id=>(S.students.find(s=>s.id===id)||{name:id}).name;
+const actTitle=id=>(S.activities.find(a=>a.id===id)||{title:'(deleted)'}).title;
+
+// ---------- tabs ----------
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){if(t!=='scores'&&typeof stopCam==='function'&&stream)stopCam();TAB=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ['home','acts','scores','students','settings'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));render();
+  if(t==='scores'&&!CUR_STU) setTimeout(()=>$('#scanIn').focus(),50);}
+function render(){
+  if(TAB==='home') renderHome(); if(TAB==='acts') renderActs(); if(TAB==='scores') renderScores();
+  if(TAB==='students') renderStudents(); if(TAB==='settings') renderSettings();
+}
+
+// ---------- home ----------
+let joinPick=null;
+function renderHome(){
+  const opts=[...new Set([baseUrl(),...(INFO?INFO.ips.map(i=>'http://'+i+':'+INFO.port):[])])];
+  const u=joinPick&&opts.includes(joinPick)?joinPick:opts[0];
+  $('#joinQR').innerHTML=qrSVG(u,220);$('#joinAddr').textContent=u.replace(/^http:\/\//,'');
+  $('#ipPick').innerHTML=opts.length>1?'Wrong address? Try: '+opts.filter(o=>o!==u).map(o=>'<a href="#" data-u="'+esc(o)+'">'+esc(o.replace('http://',''))+'</a>').join(' · '):'';
+  if(/localhost|127\.0\.0\.1/.test(u)) $('#ipPick').innerHTML='<div class="msg err" style="text-align:left">Could not find your hotspot address. Make sure the hotspot is ON, then restart the app. Still not working? On a student phone connected to your hotspot, open its Wi-Fi details and look for <b>Gateway</b> or <b>Router</b> (e.g. 192.168.x.x). In Settings, type <b>http://THAT-NUMBER:8000</b> as the address.</div>';
+  $('#ipPick').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();joinPick=a.dataset.u;renderHome()});
+  const rec=[...S.submissions].sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt)).slice(0,12);
+  $('#recent').innerHTML=rec.length?rec.map(s=>'<div class="list-item"><div class="grow"><b>'+esc(studentName(s.studentId))+'</b> <span class="small muted">'+esc(s.studentId)+'</span><div class="small muted">'+esc(actTitle(s.activityId))+' · '+esc(s.submittedAt.slice(11,16))+'</div></div><span class="pill open">'+s.score+' / '+s.max+'</span>'+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+'</div>').join(''):'<p class="muted">No submissions yet.</p>';
+}
+
+// ---------- activities ----------
+function renderActs(){
+  if(EDIT||IMPORTING) return;
+  $('#actListView').classList.remove('hide');$('#actEditView').classList.add('hide');$('#importView').classList.add('hide');
+  $('#actList').innerHTML=S.activities.length?S.activities.map(a=>{
+    const n=S.submissions.filter(s=>s.activityId===a.id).length;
+    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span><div class="small muted">'+a.questions.length+' questions · '+n+' submitted</div>'+
+      '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label></div></div>'+
+      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="ghost" data-ed="'+a.id+'">Edit</button><button class="danger" data-del="'+a.id+'">Delete</button></div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”.</p>';
+  $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:!a.open});await load();renderActs()});
+  $('#actList').querySelectorAll('[data-tg]').forEach(c=>c.onchange=async()=>{await api('/api/teacher/activity/toggle',{id:c.dataset.id,[c.dataset.tg]:c.checked});await load()});
+  $('#actList').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editAct(S.activities.find(x=>x.id===b.dataset.ed)));
+  $('#actList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again: delete with all scores';return}
+    await api('/api/teacher/activity/delete',{id:b.dataset.del});await load();renderActs()});
+}
+const uid=()=>Math.random().toString(36).slice(2,10);
+function editAct(a){
+  EDIT=a?JSON.parse(JSON.stringify(a)):{title:'',instructions:'',questions:[],open:false,showScore:true};
+  $('#edTitle').value=EDIT.title;$('#edInstr').value=EDIT.instructions||'';msg('#edMsg','');
+  $('#actListView').classList.add('hide');$('#actEditView').classList.remove('hide');drawQs();window.scrollTo(0,0);
+}
+function drawQs(){
+  const L=i=>String.fromCharCode(65+i);
+  $('#edQs').innerHTML=EDIT.questions.map((q,i)=>{
+    let h='<div class="qedit" data-i="'+i+'"><div class="row"><b class="grow">'+(i+1)+'. '+({mc:'Multiple choice',tf:'True / False',short:'Short answer',essay:'Essay'}[q.type])+'</b>'+
+      '<span class="small">Points</span><input type="number" min="0" step="0.5" value="'+(q.points??1)+'" data-f="points" style="width:80px">'+
+      '<button class="ghost" data-mv="-1" title="Move up">↑</button><button class="ghost" data-mv="1" title="Move down">↓</button><button class="danger" data-rm>✕</button></div>'+
+      '<label>Question</label><textarea data-f="text" style="min-height:60px">'+esc(q.text)+'</textarea>';
+    if(q.type==='mc'){
+      h+='<label>Choices (one per line)</label><textarea data-f="choices">'+esc((q.choices||[]).join('\n'))+'</textarea>'+
+        '<label>Correct answer</label><select data-f="answer">'+(q.choices||[]).map((c,j)=>'<option value="'+L(j)+'"'+(q.answer===L(j)?' selected':'')+'>'+L(j)+'. '+esc(c)+'</option>').join('')+'</select>';
+    } else if(q.type==='tf'){
+      h+='<label>Correct answer</label><select data-f="answer"><option'+(q.answer==='True'?' selected':'')+'>True</option><option'+(q.answer==='False'?' selected':'')+'>False</option></select>';
+    } else if(q.type==='short'){
+      h+='<label>Accepted answer(s)</label><input data-f="answer" value="'+esc(q.answer||'')+'" placeholder="e.g. mitochondria | the mitochondria">';
+    } else h+='<p class="small muted">You will score this by hand.</p>';
+    return h+'</div>';
+  }).join('')||'<p class="muted">No questions yet. Add one below.</p>';
+  $('#edQs').querySelectorAll('.qedit').forEach(box=>{
+    const q=EDIT.questions[box.dataset.i];
+    box.querySelectorAll('[data-f]').forEach(el=>{
+      const f=el.dataset.f;
+      el.oninput=el.onchange=()=>{
+        if(f==='points') q.points=parseFloat(el.value)||0;
+        else if(f==='choices'){q.choices=el.value.split('\n').map(s=>s.trim()).filter(Boolean);
+          const sel=box.querySelector('select[data-f=answer]');const cur=q.answer||'A';
+          sel.innerHTML=q.choices.map((c,j)=>'<option value="'+L(j)+'"'+(cur===L(j)?' selected':'')+'>'+L(j)+'. '+esc(c)+'</option>').join('');q.answer=sel.value;}
+        else q[f]=el.value;
+      };
+    });
+    box.querySelector('[data-rm]').onclick=()=>{EDIT.questions.splice(box.dataset.i,1);drawQs()};
+    box.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+box.dataset.i,j=i+ +b.dataset.mv;if(j<0||j>=EDIT.questions.length)return;
+      [EDIT.questions[i],EDIT.questions[j]]=[EDIT.questions[j],EDIT.questions[i]];drawQs()});
+  });
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.add;
+  EDIT.questions.push({id:uid(),type:t,text:'',points:1,choices:t==='mc'?['','','','']:undefined,answer:t==='tf'?'True':t==='mc'?'A':''});
+  drawQs();const all=document.querySelectorAll('.qedit');all[all.length-1].scrollIntoView({behavior:'smooth'});
+});
+$('#btnNewAct').onclick=()=>editAct(null);
+
+// ---------- import ----------
+let IMPORTING=false, IMP=[];
+$('#btnImport').onclick=()=>{IMPORTING=true;IMP=[];$('#impText').value='';$('#impFile').value='';msg('#impMsg','');$('#impPreview').innerHTML='';$('#btnImpSave').disabled=true;
+  $('#actListView').classList.add('hide');$('#importView').classList.remove('hide');window.scrollTo(0,0)};
+$('#btnImpBack').onclick=()=>{IMPORTING=false;renderActs()};
+$('#impFile').onchange=()=>{const f=$('#impFile').files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{$('#impText').value=String(r.result).replace(/^﻿/,'');checkImport()};r.readAsText(f)};
+$('#impText').oninput=()=>{$('#btnImpSave').disabled=true};
+$('#btnImpCheck').onclick=checkImport;
+function parseImport(txt){
+  txt=txt.replace(/\r/g,'').trim();
+  if(/^[\[{]/.test(txt)){ // JSON
+    let d=JSON.parse(txt);if(!Array.isArray(d))d=d.activities||[d];
+    return d.map(a=>({title:String(a.title||'Untitled'),instructions:a.instructions||'',questions:(a.questions||[]).map(q=>({id:uid(),type:q.type||'mc',text:String(q.text||''),points:+q.points||1,choices:q.choices,answer:q.answer==null?'':String(q.answer)}))}));
+  }
+  const acts=[];let A=null,Q=null;const warn=[];
+  const finishQ=()=>{if(!Q)return;
+    const L=i=>String.fromCharCode(65+i);
+    if(Q.essay){Q.type='essay';}
+    else if(Q.choices.length>=2){Q.type='mc';
+      let ai=Q.choices.findIndex(c=>c.star);
+      if(ai<0&&Q.ans){const m=Q.ans.trim().match(/^([A-Za-z])\b/);if(m)ai=m[1].toUpperCase().charCodeAt(0)-65;else ai=Q.choices.findIndex(c=>c.t.toLowerCase()===Q.ans.trim().toLowerCase())}
+      if(ai<0||ai>=Q.choices.length){warn.push('“'+Q.text.slice(0,40)+'” has no correct choice marked; A was used.');ai=0}
+      Q.answer=L(ai);Q.choices=Q.choices.map(c=>c.t);}
+    else if(Q.ans!=null&&/^(true|false|t|f|tama|mali)$/i.test(Q.ans.trim())){Q.type='tf';Q.answer=/^(true|t|tama)$/i.test(Q.ans.trim())?'True':'False';delete Q.choices}
+    else if(Q.ans!=null&&Q.ans.trim()){Q.type='short';Q.answer=Q.ans.trim();delete Q.choices}
+    else {Q.type='essay';delete Q.choices}
+    delete Q.ans;delete Q.essay;A.questions.push(Q);Q=null};
+  for(let raw of txt.split('\n')){
+    const line=raw.trim();if(!line)continue;let m;
+    if(m=line.match(/^title\s*:\s*(.+)$/i)){finishQ();A={title:m[1].trim(),instructions:'',questions:[]};acts.push(A);continue}
+    if(!A){A={title:'Imported activity',instructions:'',questions:[]};acts.push(A)}
+    if(!Q&&(m=line.match(/^instructions?\s*:\s*(.+)$/i))){A.instructions=m[1].trim();continue}
+    if(m=line.match(/^(?:q\s*)?(\d+)\s*[.)]\s*(.+)$/i)){finishQ();let t=m[2].trim(),pts=1,essay=false;
+      const pm=t.match(/\(\s*(\d+(?:\.\d+)?)\s*(?:points?|pts?|puntos)\s*\)\s*$/i);if(pm){pts=+pm[1];t=t.slice(0,pm.index).trim()}
+      if(/^essay\s*:/i.test(t)){essay=true;t=t.replace(/^essay\s*:\s*/i,'')}
+      t=t.replace(/^(true or false|tama o mali)\s*:\s*/i,'');
+      Q={id:uid(),text:t,points:pts,choices:[],ans:null,essay};continue}
+    if(Q&&(m=line.match(/^(\*?)\s*([A-Ha-h])\s*[.)]\s*(.+?)(\s*\*)?$/))&&Q.ans==null){Q.choices.push({t:m[3].trim(),star:!!(m[1]||m[4])});continue}
+    if(Q&&(m=line.match(/^(?:answer|ans|sagot|correct)\s*:\s*(.*)$/i))){Q.ans=m[1];continue}
+    if(Q&&Q.choices.length===0&&Q.ans==null){Q.text+='\n'+line;continue}
+    warn.push('Skipped line: “'+line.slice(0,50)+'”');
+  }
+  finishQ();
+  return {acts:acts.filter(a=>a.questions.length),warn};
+}
+function checkImport(){
+  $('#impPreview').innerHTML='';$('#btnImpSave').disabled=true;IMP=[];
+  let r;try{r=parseImport($('#impText').value);if(Array.isArray(r))r={acts:r,warn:[]}}catch(e){return msg('#impMsg','Could not read this: '+e.message,'err')}
+  if(!r.acts.length) return msg('#impMsg','No questions found. Check the format example.','err');
+  IMP=r.acts;msg('#impMsg','');
+  const nm={mc:'Multiple choice',tf:'True/False',short:'Short answer',essay:'Essay'};
+  $('#impPreview').innerHTML=(r.warn.length?'<div class="msg info">'+r.warn.map(esc).join('<br>')+'</div>':'')+
+    IMP.map(a=>'<div class="qedit"><b>'+esc(a.title)+'</b> <span class="small muted">'+a.questions.length+' questions · '+a.questions.reduce((s,q)=>s+q.points,0)+' points</span>'+
+      '<ol class="small" style="margin:8px 0 0;padding-left:20px">'+a.questions.map(q=>'<li>'+esc(q.text.split('\n')[0])+' <span class="chip">'+nm[q.type]+(q.type==='essay'?'':' · '+esc(q.type==='mc'?q.answer+'. '+q.choices[q.answer.charCodeAt(0)-65]:q.answer))+'</span></li>').join('')+'</ol></div>').join('');
+  $('#btnImpSave').disabled=false;$('#btnImpSave').textContent='Import '+IMP.length+' activit'+(IMP.length==1?'y':'ies');
+}
+$('#btnImpSave').onclick=async()=>{
+  $('#btnImpSave').disabled=true;
+  try{for(const a of IMP) await api('/api/teacher/activity',{activity:{...a,open:false,showScore:true}});
+    await load();IMPORTING=false;renderActs();
+    $('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">Imported '+IMP.length+' activit'+(IMP.length==1?'y':'ies')+'. Tap Open when you are ready.</div>');
+  }catch(e){msg('#impMsg',e.message,'err');$('#btnImpSave').disabled=false}
+};
+$('#btnEdBack').onclick=()=>{EDIT=null;renderActs()};
+$('#btnSaveAct').onclick=async()=>{
+  EDIT.title=$('#edTitle').value.trim();EDIT.instructions=$('#edInstr').value.trim();
+  if(!EDIT.title) return msg('#edMsg','Please add a title.','err');
+  if(!EDIT.questions.length) return msg('#edMsg','Please add at least one question.','err');
+  for(const [i,q] of EDIT.questions.entries()){
+    if(!q.text.trim()) return msg('#edMsg','Question '+(i+1)+' has no text.','err');
+    if(q.type==='mc'){q.choices=(q.choices||[]).filter(c=>c.trim());if(q.choices.length<2) return msg('#edMsg','Question '+(i+1)+' needs at least 2 choices.','err');
+      if(!q.answer||q.answer.charCodeAt(0)-65>=q.choices.length) q.answer='A';}
+    if(q.type==='short'&&!String(q.answer||'').trim()) return msg('#edMsg','Question '+(i+1)+' needs an accepted answer.','err');
+  }
+  try{await api('/api/teacher/activity',{activity:EDIT});EDIT=null;await load();renderActs();}
+  catch(e){msg('#edMsg',e.message,'err')}
+};
+
+// ---------- scan & scores ----------
+function parseScan(t){t=String(t||'').trim();const m=t.match(/\/card\/([^\/?#\s]+)/);return decodeURIComponent(m?m[1]:t)}
+function findStudent(raw){
+  const id=parseScan(raw);const st=S.students.find(s=>s.id.toLowerCase()===id.toLowerCase());
+  if(!st){$('#stuDetail').innerHTML='<div class="msg err">No student with ID “'+esc(id)+'”.</div>';return}
+  CUR_STU=st.id;renderDetail();$('#stuDetail').scrollIntoView({behavior:'smooth'});
+}
+$('#scanIn').onkeydown=e=>{if(e.key==='Enter'){findStudent($('#scanIn').value);$('#scanIn').value=''}};
+$('#btnFind').onclick=()=>{findStudent($('#scanIn').value);$('#scanIn').value=''};
+function renderScores(){
+  const camOK=(('BarcodeDetector' in window)||!!window.jsQR)&&window.isSecureContext&&!!navigator.mediaDevices;
+  $('#btnCam').classList.toggle('hide',!camOK||!!stream);fillArAct();
+  $('#scanHint').innerHTML=camOK?'Tap 📷 Camera and point it at students\' cards. Their names and scores appear on top of each card (AR). A USB/Bluetooth QR scanner also works in the box above.':
+    'Easiest: open your phone\'s normal <b>camera app</b> and point it at a card — it opens that student\'s scores (log in once on that phone). A USB/Bluetooth QR scanner also works in the box above.'+
+    (location.hostname==='localhost'?'':' The 📷 button appears when this page is opened as <b>localhost</b> on the device running the server.');
+  renderDetail();
+  const acts=S.activities;
+  if(!S.students.length){$('#gradebook').innerHTML='<p class="muted" style="padding:10px">Add students first.</p>';return}
+  let h='<table><tr><th>Student</th>'+acts.map(a=>'<th>'+esc(a.title)+'</th>').join('')+'<th class="right">Total</th></tr>';
+  for(const st of S.students){
+    let tot=0,mx=0;
+    h+='<tr><td><a href="#" data-s="'+esc(st.id)+'">'+esc(st.name)+'</a><div class="small muted">'+esc(st.id)+'</div></td>';
+    for(const a of acts){const s=S.submissions.find(x=>x.studentId===st.id&&x.activityId===a.id);
+      if(s){tot+=s.score;mx+=s.max;h+='<td>'+s.score+'/'+s.max+(s.pending?' <span class="pill warn">!</span>':'')+'</td>'} else h+='<td class="muted">—</td>'}
+    h+='<td class="right"><b>'+tot+'</b>'+(mx?'<span class="small muted">/'+mx+'</span>':'')+'</td></tr>';
+  }
+  $('#gradebook').innerHTML=h+'</table>';
+  $('#gradebook').querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();CUR_STU=a.dataset.s;renderDetail();window.scrollTo({top:0,behavior:'smooth'})});
+}
+function renderDetail(){
+  const box=$('#stuDetail');
+  const st=S.students.find(s=>s.id===CUR_STU);if(!st){box.innerHTML='';return}
+  const aid=pickedAct();
+  const subs=S.submissions.filter(s=>s.studentId===st.id)
+    .sort((x,y)=>(y.activityId===aid)-(x.activityId===aid)||y.submittedAt.localeCompare(x.submittedAt));
+  let big,label;
+  if(aid){const s=subs.find(x=>x.activityId===aid);const a=S.activities.find(x=>x.id===aid);
+    label=a?a.title:'';big=s?s.score+'<span class="small muted">/'+s.max+'</span>':'<span class="small muted">Not submitted</span>';}
+  else {const tot=subs.reduce((a,s)=>a+s.score,0),mx=subs.reduce((a,s)=>a+s.max,0);label='All activities';big=tot+'<span class="small muted">/'+mx+'</span>';}
+  let h='<div class="card" style="border:2px solid var(--brand)"><div class="row"><div class="grow"><h2 style="margin:0">'+esc(st.name)+'</h2><div class="small muted">'+esc(st.id)+(st.section?' · '+esc(st.section):'')+'</div></div><div style="text-align:right"><div class="score" style="font-size:32px;margin:0">'+big+'</div><div class="small muted">'+esc(label)+'</div></div><button class="ghost" id="btnCloseDet">✕</button></div>';
+  if(!subs.length) h+='<p class="muted">No submissions yet.</p>';
+  for(const s of subs){
+    const a=S.activities.find(x=>x.id===s.activityId);if(!a) continue;
+    h+='<details style="margin-top:12px" '+(subs.length===1||s.activityId===aid||s.pending?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
+    a.questions.forEach((q,i)=>{
+      const ans=s.answers[q.id]||'';const d=(s.detail||{})[q.id]||{};let shown=ans;
+      if(q.type==='mc'&&ans){const j=ans.charCodeAt(0)-65;shown=ans+'. '+((q.choices||[])[j]||'')}
+      const mark=d.correct===true?'✅':d.correct===false?'❌':'📝';
+      const correct=q.type==='mc'?q.answer+'. '+((q.choices||[])[q.answer.charCodeAt(0)-65]||''):q.answer;
+      h+='<div class="q"><div>'+mark+' <b>'+(i+1)+'.</b> '+esc(q.text)+'</div><div style="margin:4px 0 4px 26px">'+(ans?esc(shown).replace(/\n/g,'<br>'):'<i class="muted">(blank)</i>')+'</div>'+
+        (q.type!=='essay'&&d.correct===false?'<div class="small muted" style="margin-left:26px">Correct: '+esc(correct)+'</div>':'')+
+        '<div class="row small" style="margin-left:26px">Points: <input type="number" step="0.5" min="0" max="'+(q.points||1)+'" value="'+(s.manual&&q.id in s.manual?s.manual[q.id]:(q.type==='essay'?'':d.earned))+'" placeholder="?" data-sub="'+s.id+'" data-q="'+q.id+'" style="width:80px;padding:6px"> / '+(q.points||1)+'</div></div>';
+    });
+    h+='<p class="right"><button class="danger" data-delsub="'+s.id+'">Delete this submission</button></p></details>';
+  }
+  box.innerHTML=h+'</div>';
+  $('#btnCloseDet').onclick=()=>{CUR_STU=null;box.innerHTML='';history.replaceState(null,'',location.pathname)};
+  box.querySelectorAll('input[data-sub]').forEach(inp=>inp.onchange=async()=>{
+    await api('/api/teacher/grade',{submissionId:inp.dataset.sub,questionId:inp.dataset.q,points:inp.value});await load();renderScores()});
+  box.querySelectorAll('[data-delsub]').forEach(b=>b.onclick=async()=>{
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete (student can retake)';return}
+    await api('/api/teacher/submission/delete',{id:b.dataset.delsub});await load();renderScores()});
+}
+// camera scanning (works on localhost / https in browsers with BarcodeDetector, e.g. Chrome on Android)
+// ----- AR scanner: floats each student's name + score over their card in the live camera view -----
+let stream=null,arRAF=0,arDet=null,arBusy=false,arLastDetect=0;
+// QR reading: the phone's built-in reader when the browser has one (Chrome),
+// otherwise jsQR (inside the Android app). jsQR reads one code per picture and gets
+// confused when several codes are in view, so the picture is also searched in
+// overlapping sections. Each code found is painted over so it is not read twice.
+function makeDetector(){
+  if('BarcodeDetector' in window){const d=new BarcodeDetector({formats:['qr_code']});return {gap:120,hold:700,detect:v=>d.detect(v)};}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  let buf=null,wins=[],winKey='',next=0;
+  const det={gap:200,hold:900,detect:async v=>{
+    const t0=performance.now();
+    const vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return [];
+    const sc=Math.min(1,720/Math.max(vw,vh)),w=Math.round(vw*sc),h=Math.round(vh*sc);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    cx.drawImage(v,0,0,w,h);const px=cx.getImageData(0,0,w,h).data,out=[];
+    if(winKey!==w+'x'+h){ // overlapping square sections, about two cards wide
+      winKey=w+'x'+h;wins=[];next=0;
+      for(const f of [0.62,0.36]){ // big sections for near cards, small ones for far cards
+        const sz=Math.round(Math.min(w,h)*f),st=Math.round(sz/2);
+        for(let y=0;y<h;y+=st){for(let x=0;x<w;x+=st){wins.push([Math.min(x,w-sz),Math.min(y,h-sz),sz]);if(x+sz>=w)break}
+          if(y+sz>=h)break}
+      }
+      wins=wins.filter((r,i)=>wins.findIndex(q=>q[0]===r[0]&&q[1]===r[1]&&q[2]===r[2])===i);
+    }
+    const found=(c,ox,oy)=>{
+      if(!c||!c.data||out.some(o=>o.rawValue===c.data))return false;
+      const L=c.location,P=[L.topLeftCorner,L.topRightCorner,L.bottomRightCorner,L.bottomLeftCorner].map(p=>({x:p.x+ox,y:p.y+oy}));
+      out.push({rawValue:c.data,cornerPoints:P.map(p=>({x:p.x/sc,y:p.y/sc}))});
+      const xs=P.map(p=>p.x),ys=P.map(p=>p.y),pad=(Math.max(...xs)-Math.min(...xs))*0.15;
+      const x0=Math.max(0,Math.floor(Math.min(...xs)-pad)),x1=Math.min(w,Math.ceil(Math.max(...xs)+pad));
+      const y0=Math.max(0,Math.floor(Math.min(...ys)-pad)),y1=Math.min(h,Math.ceil(Math.max(...ys)+pad));
+      for(let y=y0;y<y1;y++){let i=(y*w+x0)*4;for(let x=x0;x<x1;x++,i+=4){px[i]=px[i+1]=px[i+2]=255}}
+      return true;
+    };
+    const opt={inversionAttempts:'dontInvert'};
+    for(let k=0;k<3&&found(jsQR(px,w,h,opt),0,0);k++);
+    // sections: search as many as fit in the time budget, carrying on next time
+    const budget=Math.max(60,det.gap*0.8);
+    for(let n=0;n<wins.length&&performance.now()-t0<budget;n++){
+      const [x,y,sz]=wins[next];next=(next+1)%wins.length;
+      if(!buf||buf.length!==sz*sz*4)buf=new Uint8ClampedArray(sz*sz*4);
+      for(let r=0;r<sz;r++)buf.set(px.subarray(((y+r)*w+x)*4,((y+r)*w+x+sz)*4),r*sz*4);
+      found(jsQR(buf,sz,sz,opt),x,y);
+    }
+    const took=performance.now()-t0;
+    det.gap=Math.min(600,Math.max(150,took*1.4));det.hold=Math.max(900,det.gap*wins.length/2);
+    return out;
+  }};
+  return det;
+}
+
+const arSeen=new Map();   // raw QR text -> {pts:[{x,y}], t:lastSeen, first:firstSeen}
+let arHits=[];            // clickable label rectangles (CSS px)
+let AR_PICK=null; // null = follow the current activity automatically
+function currentActId(){
+  const open=S.activities.filter(a=>a.open);
+  const pool=open.length?open:S.activities;
+  return pool.length?pool[pool.length-1].id:'';
+}
+function fillArAct(){
+  const sel=$('#arAct');
+  const cur=currentActId();
+  sel.innerHTML=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+(a.id===cur?'  (current)':'')+(a.open?'':'  · closed')+'</option>').join('')+'<option value="*">All activities (total)</option>';
+  const want=AR_PICK!=null&&[...sel.options].some(o=>o.value===AR_PICK)?AR_PICK:cur;
+  sel.value=want;
+}
+$('#arAct').onchange=()=>{AR_PICK=$('#arAct').value;renderDetail()};
+const pickedAct=()=>{const v=$('#arAct').value;return v==='*'?'':v};
+function arInfo(raw){
+  const id=parseScan(raw);const st=S.students.find(s=>s.id.toLowerCase()===id.toLowerCase());
+  if(!st) return {l1:'Unknown card',l2:id.slice(0,24),col:'#6b6f76'};
+  const aid=pickedAct();
+  const subs=S.submissions.filter(s=>s.studentId===st.id&&(!aid||s.activityId===aid));
+  if(!subs.length) return {st,l1:st.name,l2:aid?'Not submitted':'No submissions',col:'#6b6f76'};
+  const sc=subs.reduce((a,s)=>a+s.score,0),mx=subs.reduce((a,s)=>a+s.max,0),pend=subs.reduce((a,s)=>a+s.pending,0);
+  const pct=mx?Math.round(sc/mx*100):0;
+  return {st,l1:st.name,l2:sc+' / '+mx+'  ('+pct+'%)'+(pend?'  • '+pend+' to check':''),col:pct>=75?'#1d7a46':pct>=50?'#b54708':'#b42318'};
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function arDraw(){
+  const v=$('#vid'),cv=$('#arCv'),dpr=window.devicePixelRatio||1;
+  const cw=cv.clientWidth,ch=cv.clientHeight;
+  if(cv.width!==Math.round(cw*dpr)||cv.height!==Math.round(ch*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr)}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,cw,ch);arHits=[];
+  if(!v.videoWidth||!$('#arMode').checked) return;
+  // map video pixels -> on-screen pixels (object-fit: contain)
+  const sc=Math.min(cw/v.videoWidth,ch/v.videoHeight),ox=(cw-v.videoWidth*sc)/2,oy=(ch-v.videoHeight*sc)/2;
+  const now=performance.now();
+  for(const [raw,o] of arSeen){
+    if(now-o.t>((arDet&&arDet.hold)||700)){arSeen.delete(raw);continue}
+    const P=o.pts.map(p=>({x:ox+p.x*sc,y:oy+p.y*sc}));
+    const inf=arInfo(raw);
+    // outline the card's QR
+    c.lineWidth=4;c.strokeStyle=inf.col;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.stroke();
+    // label bubble above the code
+    const cx=P.reduce((a,p)=>a+p.x,0)/P.length,top=Math.min(...P.map(p=>p.y)),qs=Math.max(...P.map(p=>p.x))-Math.min(...P.map(p=>p.x));
+    const f=Math.max(13,Math.min(22,qs*0.16));
+    c.font='700 '+f+'px system-ui,sans-serif';const w1=c.measureText(inf.l1).width;
+    c.font='600 '+(f*0.85)+'px system-ui,sans-serif';const w2=c.measureText(inf.l2).width;
+    const pad=f*0.5,w=Math.max(w1,w2)+pad*2,h=f*2.3+pad;
+    let x=Math.max(4,Math.min(cw-w-4,cx-w/2)),y=top-h-10;if(y<4)y=Math.max(...P.map(p=>p.y))+10;
+    const pop=Math.min(1,(now-o.first)/200); c.globalAlpha=0.35+0.6*pop;
+    c.fillStyle=inf.col;rrect(c,x,y,w,h,f*0.5);c.fill();c.globalAlpha=1;
+    c.fillStyle='#fff';c.textBaseline='top';
+    c.font='700 '+f+'px system-ui,sans-serif';c.fillText(inf.l1,x+pad,y+pad*0.8);
+    c.font='600 '+(f*0.85)+'px system-ui,sans-serif';c.fillText(inf.l2,x+pad,y+pad*0.8+f*1.2);
+    arHits.push({x,y,w,h:h+(Math.max(...P.map(p=>p.y))-y),raw});
+  }
+}
+async function arLoop(){
+  if(!stream) return;
+  const v=$('#vid'),now=performance.now();
+  if(!arBusy&&now-arLastDetect>(arDet.gap||120)&&v.readyState>=2){
+    arBusy=true;arLastDetect=now;
+    try{
+      const r=await arDet.detect(v);
+      for(const b of r){
+        const pts=b.cornerPoints&&b.cornerPoints.length===4?b.cornerPoints:
+          [{x:b.boundingBox.x,y:b.boundingBox.y},{x:b.boundingBox.right,y:b.boundingBox.y},{x:b.boundingBox.right,y:b.boundingBox.bottom},{x:b.boundingBox.x,y:b.boundingBox.bottom}];
+        const old=arSeen.get(b.rawValue);
+        if(!old||now-old.t>2000){ if(navigator.vibrate)navigator.vibrate(60);
+          if(!$('#arMode').checked) findStudent(b.rawValue); }   // classic mode: open details
+        arSeen.set(b.rawValue,{pts,t:now,first:old&&now-old.t<=700?old.first:now});
+      }
+    }catch(e){}
+    arBusy=false;
+  }
+  arDraw();
+  arRAF=requestAnimationFrame(arLoop);
+}
+$('#arCv').addEventListener('click',e=>{
+  const r=$('#arCv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const h=arHits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);
+  if(h) findStudent(h.raw);
+});
+$('#arMode').onchange=()=>{$('#arTip').textContent=$('#arMode').checked?
+  'Point the camera at one or more cards. Tap a label to see that student\'s answers.':'Scan one card at a time. Its details open below.'};
+$('#btnCam').onclick=async()=>{
+  try{
+    arDet=makeDetector();
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}});
+    const v=$('#vid');v.srcObject=stream;await v.play();
+    fillArAct();$('#camBox').classList.remove('hide');$('#btnCam').classList.add('hide');
+    cancelAnimationFrame(arRAF);arLoop();
+  }catch(e){stream=null;$('#scanHint').innerHTML='<span style="color:var(--bad)">Camera not available: '+esc(e.message)+'</span>'}
+};
+function stopCam(){cancelAnimationFrame(arRAF);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;arSeen.clear();
+  $('#camBox').classList.add('hide');$('#btnCam').classList.remove('hide')}
+$('#btnCamStop').onclick=stopCam;
+
+// ---------- students ----------
+function renderStudents(){
+  $('#stuCount').textContent=S.students.length;
+  $('#stuList').innerHTML=S.students.length?S.students.map(s=>'<div class="list-item"><span class="chip">'+esc(s.id)+'</span><div class="grow"><b>'+esc(s.name)+'</b>'+(s.section?' <span class="small muted">'+esc(s.section)+'</span>':'')+'</div><button class="ghost" data-ren="'+esc(s.id)+'">Edit</button><button class="danger" data-rm="'+esc(s.id)+'">✕</button></div>').join(''):'<p class="muted">No students yet.</p>';
+  $('#stuList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}
+    await api('/api/teacher/student/delete',{id:b.dataset.rm});await load();renderStudents()});
+  $('#stuList').querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{
+    const st=S.students.find(x=>x.id===b.dataset.ren);const row=b.closest('.list-item');
+    row.innerHTML='<span class="chip">'+esc(st.id)+'</span><input class="grow" value="'+esc(st.name)+'" data-n><input value="'+esc(st.section||'')+'" placeholder="Section" data-sec style="width:120px"><button data-ok>Save</button>';
+    row.querySelector('[data-ok]').onclick=async()=>{await api('/api/teacher/student/update',{id:st.id,name:row.querySelector('[data-n]').value,section:row.querySelector('[data-sec]').value});await load();renderStudents()};
+  });
+}
+$('#btnAddStu').onclick=async()=>{
+  const list=$('#bulk').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [name,...rest]=l.split(',');return {name:name.trim(),section:rest.join(',').trim()}});
+  if(!list.length) return msg('#stuMsg','Type at least one name.','err');
+  try{const r=await api('/api/teacher/students',{students:list});$('#bulk').value='';msg('#stuMsg','Added '+r.added+' student(s).');await load();renderStudents()}catch(e){msg('#stuMsg',e.message,'err')}
+};
+$('#btnPrint').onclick=()=>{
+  const b=baseUrl();
+  $('#cards').innerHTML=S.students.map(s=>'<div class="idcard">'+qrSVG(b+'/card/'+encodeURIComponent(s.id),150)+'<div class="nm">'+esc(s.name)+'</div><div class="id">'+esc(s.id)+'</div>'+(s.section?'<div class="small">'+esc(s.section)+'</div>':'')+'</div>').join('');
+  document.querySelectorAll('#t-students > .card').forEach(c=>c.classList.add('hide'));$('#printArea').classList.remove('hide');window.scrollTo(0,0);
+};
+$('#btnPrintGo').onclick=()=>window.print();
+$('#btnPrintClose').onclick=()=>{document.querySelectorAll('#t-students > .card').forEach(c=>c.classList.remove('hide'));$('#printArea').classList.add('hide')};
+
+// ---------- settings ----------
+function renderSettings(){$('#sClass').value=S.settings.className;$('#sBase').value=S.settings.baseUrl||'';$('#sBase').placeholder='Auto: '+baseUrl();$('#sPin').value=''}
+$('#btnSaveSet').onclick=async()=>{
+  try{const r=await api('/api/teacher/settings',{className:$('#sClass').value,baseUrl:$('#sBase').value,teacherPin:$('#sPin').value});
+    if(r.relogin){showLogin();msg('#pinMsg','PIN changed. Log in with your new PIN.');return}
+    await load();msg('#setMsg','Saved.');}catch(e){msg('#setMsg',e.message,'err')}
+};
+
+// ---------- login / boot ----------
+async function doLogin(){try{await api('/api/login',{pin:$('#pin').value});$('#pin').value='';boot()}catch(e){msg('#pinMsg',e.message,'err')}}
+$('#btnPin').onclick=doLogin;$('#pin').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+$('#btnLogout').onclick=async()=>{await api('/api/logout',{});showLogin()};
+
+// ---------- downloads (work in browsers and inside the Android app) ----------
+async function downloadFrom(url,name){
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok) throw new Error('Download failed ('+r.status+')');
+  const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+$('#btnCsv').onclick=()=>downloadFrom('/api/teacher/export.csv','scores-'+new Date().toISOString().slice(0,10)+'.csv').catch(e=>alert(e.message));
+$('#btnBackup').onclick=()=>downloadFrom('/api/teacher/backup','classroom-quiz-backup-'+new Date().toISOString().slice(0,10)+'.json').catch(e=>msg('#restoreMsg',e.message,'err'));
+let RESTORE=null;
+$('#restoreFile').onchange=()=>{
+  RESTORE=null;$('#btnRestore').classList.add('hide');msg('#restoreMsg','');
+  const f=$('#restoreFile').files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(String(rd.result).replace(/^\uFEFF/,''));
+      if(!Array.isArray(d.students)||!Array.isArray(d.activities)||!Array.isArray(d.submissions)) throw new Error('This is not a Classroom Quiz backup file.');
+      RESTORE=d;
+      msg('#restoreMsg','Found '+d.students.length+' students, '+d.activities.length+' activities and '+d.submissions.length+' submissions. Tap Restore to replace what is in the app now.','info');
+      $('#btnRestore').classList.remove('hide');
+    }catch(e){msg('#restoreMsg',e.message,'err')}
+  };
+  rd.readAsText(f);
+};
+$('#btnRestore').onclick=async()=>{
+  if(!RESTORE)return;
+  try{
+    const r=await api('/api/teacher/restore',{data:RESTORE});
+    RESTORE=null;$('#btnRestore').classList.add('hide');$('#restoreFile').value='';
+    await load();render();
+    msg('#restoreMsg','Restored '+r.students+' students, '+r.activities+' activities and '+r.submissions+' submissions.');
+  }catch(e){msg('#restoreMsg',e.message,'err')}
+};
+async function boot(){
+  try{INFO=await api('/api/info')}catch(e){}
+  if(!INFO||!INFO.teacher){showLogin();return}
+  await load();
+  $('#vLogin').classList.add('hide');$('#app').classList.remove('hide');$('#btnLogout').classList.toggle('hide',!!INFO.loopback);
+  if(/TeacherAppsAndroid/.test(navigator.userAgent)) $('#appNote').classList.remove('hide');
+  const m=location.hash.match(/student=([^&]+)/);
+  if(m){CUR_STU=decodeURIComponent(m[1]);tab('scores');window.scrollTo(0,0)} else tab(TAB);
+}
+setInterval(async()=>{
+  if($('#app').classList.contains('hide')||EDIT||document.activeElement&&document.activeElement.matches('input:not(#scanIn),textarea,select')) return;
+  if(TAB==='home'||TAB==='scores'){try{await load();render()}catch(e){}}
+},5000);
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/student=([^&]+)/);if(m&&S){CUR_STU=decodeURIComponent(m[1]);tab('scores')}});
+boot();
+</script>
+</body>
+</html>

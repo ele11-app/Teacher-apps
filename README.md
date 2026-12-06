@@ -13,6 +13,17 @@ installing apps from your browser or Files app.
 Install new versions over the old one. **Do not uninstall first**, because
 uninstalling deletes the app's saved data (learners, attendance and so on).
 
+## Classroom Quiz
+
+`apps/classroom-quiz` is different from the other apps: it runs a small class
+server on the teacher's phone (`android/.../QuizService.java` and
+`android/.../quiz/QuizServer.java`, switched on by `"localServer": true` in its
+`app.json`). Students connect to the teacher's hotspot and open the address shown
+in the app in their own browser, so they do not install anything. While a class
+runs, Android shows a "Classroom Quiz is running" notification; tap **Stop** there
+to end it. Data from the older Termux version can be brought over in
+**Settings > Backup & restore**.
+
 ## How it is built
 
 Every push to `main` runs `.github/workflows/build-apks.yml`, which:

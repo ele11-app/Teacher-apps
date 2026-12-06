@@ -1,0 +1,12 @@
+{
+  "name": "classroom-quiz",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline classroom quiz: students answer on their own devices through the teacher's hotspot.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0"
+  }
+}

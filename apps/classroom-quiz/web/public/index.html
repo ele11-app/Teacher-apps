@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classroom Quiz</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/android-bridge.js"></script>
+</head>
+<body>
+<header class="top"><h1 id="cls">Classroom Quiz</h1><span class="who" id="who"></span></header>
+<main>
+  <!-- Login -->
+  <section id="vLogin" class="card hide">
+    <h2>Welcome!</h2>
+    <p class="muted">Type the Student ID printed on your QR card, or scan your card with your phone's camera.</p>
+    <label for="sid">Student ID</label>
+    <input id="sid" placeholder="e.g. S001" autocapitalize="characters" autocomplete="off">
+    <div id="loginMsg"></div>
+    <p><button class="big" id="btnLogin">Continue</button></p>
+  </section>
+
+  <!-- Activity list -->
+  <section id="vList" class="hide">
+    <div class="card">
+      <div class="row"><h2 class="grow" style="margin:0">Your activities</h2><button class="secondary" id="btnRefresh">Refresh</button></div>
+      <div id="actList"></div>
+    </div>
+    <p class="small muted" style="text-align:center">Not you? <a href="#" id="lnkSwitch">Switch student</a></p>
+  </section>
+
+  <!-- Take activity -->
+  <section id="vTake" class="hide">
+    <div class="card">
+      <button class="ghost" id="btnBack">&larr; Back</button>
+      <h2 id="tTitle" style="margin-top:12px"></h2>
+      <p id="tInstr" class="muted"></p>
+    </div>
+    <div class="card" id="tQs"></div>
+    <div class="card">
+      <div id="takeMsg"></div>
+      <button class="big" id="btnSubmit">Submit my answers</button>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="vDone" class="card hide" style="text-align:center">
+    <h2>Submitted! 🎉</h2>
+    <div id="doneBody"></div>
+    <p><button class="big" id="btnDoneBack">Back to activities</button></p>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let ME=null, ACT=null, answers={};
+function show(v){['vLogin','vList','vTake','vDone'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+async function api(url,body){
+  const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const j=await r.json().catch(()=>({error:'No response from server'}));
+  if(!r.ok) throw new Error(j.error||'Error');
+  return j;
+}
+async function login(id){
+  $('#loginMsg').innerHTML='';
+  try{
+    const d=await api('/api/student?id='+encodeURIComponent(id.trim()));
+    ME=d.student; store.set('cq_sid',ME.id);
+    $('#who').textContent=ME.name+' · '+ME.id;
+    renderList(d);
+  }catch(e){store.del('cq_sid');$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';show('vLogin')}
+}
+function renderList(d){
+  const box=$('#actList');
+  if(!d.activities.length){box.innerHTML='<p class="muted">No open activities right now. Wait for your teacher, then tap Refresh.</p>'}
+  else box.innerHTML=d.activities.map(a=>{
+    const done=d.done[a.id];
+    let right;
+    if(done){
+      right=done.score==null?'<span class="pill open">Submitted</span>':
+        '<span class="pill open">'+done.score+' / '+done.max+'</span>'+(done.pending?' <span class="pill warn">checking</span>':'');
+    } else right='<button data-a="'+esc(a.id)+'">Start</button>';
+    return '<div class="list-item"><div class="grow"><b>'+esc(a.title)+'</b><div class="small muted">'+a.count+' question'+(a.count==1?'':'s')+'</div></div>'+right+'</div>';
+  }).join('');
+  box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>openAct(b.dataset.a));
+  show('vList');
+}
+async function refresh(){if(ME) login(ME.id)}
+async function openAct(id){
+  try{ACT=await api('/api/activity?id='+encodeURIComponent(id))}catch(e){alertMsg(e.message);return}
+  const key='cq_draft_'+ME.id+'_'+ACT.id;
+  try{answers=JSON.parse(store.get(key)||'{}')}catch(e){answers={}}
+  $('#tTitle').textContent=ACT.title;
+  $('#tInstr').textContent=ACT.instructions||'';
+  $('#tQs').innerHTML=ACT.questions.map((q,i)=>{
+    let h='<div class="q"><div><span class="qn">'+(i+1)+'.</span> '+esc(q.text).replace(/\n/g,'<br>')+' <span class="chip">'+(q.points||1)+' pt'+((q.points||1)==1?'':'s')+'</span></div>';
+    const v=answers[q.id]||'';
+    if(q.type==='mc'||q.type==='tf'){
+      const ch=q.type==='tf'?['True','False']:(q.choices||[]);
+      h+=ch.map((c,j)=>{const val=q.type==='tf'?c:String.fromCharCode(65+j);
+        return '<label class="choice'+(v===val?' sel':'')+'"><input type="radio" name="'+q.id+'" value="'+esc(val)+'"'+(v===val?' checked':'')+'><span>'+(q.type==='mc'?'<b>'+val+'.</b> ':'')+esc(c)+'</span></label>'}).join('');
+    } else if(q.type==='short'){
+      h+='<input data-q="'+q.id+'" value="'+esc(v)+'" placeholder="Your answer">';
+    } else {
+      h+='<textarea data-q="'+q.id+'" placeholder="Write your answer">'+esc(v)+'</textarea>';
+    }
+    return h+'</div>';
+  }).join('');
+  $('#tQs').querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{
+    answers[r.name]=r.value;store.set(key,JSON.stringify(answers));
+    r.closest('.q').querySelectorAll('.choice').forEach(c=>c.classList.toggle('sel',c.contains(r)));
+  });
+  $('#tQs').querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>{answers[el.dataset.q]=el.value;store.set(key,JSON.stringify(answers))});
+  $('#takeMsg').innerHTML='';$('#btnSubmit').textContent='Submit my answers';$('#btnSubmit').dataset.confirm='';
+  show('vTake');
+}
+function alertMsg(m){$('#actList').insertAdjacentHTML('afterbegin','<div class="msg err">'+esc(m)+'</div>')}
+$('#btnSubmit').onclick=async()=>{
+  const b=$('#btnSubmit');
+  const blank=ACT.questions.filter(q=>!String(answers[q.id]||'').trim()).length;
+  if(!b.dataset.confirm){
+    b.dataset.confirm='1';
+    b.textContent='Tap again to confirm submit';
+    $('#takeMsg').innerHTML=blank?'<div class="msg info">You left '+blank+' question'+(blank==1?'':'s')+' blank. You can only submit once.</div>':'<div class="msg info">Ready? You can only submit once.</div>';
+    return;
+  }
+  b.disabled=true;
+  try{
+    const r=await api('/api/submit',{activityId:ACT.id,studentId:ME.id,answers});
+    store.del('cq_draft_'+ME.id+'_'+ACT.id);
+    $('#doneBody').innerHTML=r.score!=null?
+      '<p class="muted">Your score</p><div class="score">'+r.score+' / '+r.max+'</div>'+(r.pending?'<p class="muted">Some answers will be checked by your teacher.</p>':''):
+      '<p class="muted">Your teacher will share your score later.</p>';
+    show('vDone');
+  }catch(e){$('#takeMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';b.dataset.confirm='';b.textContent='Submit my answers'}
+  b.disabled=false;
+};
+$('#btnLogin').onclick=()=>login($('#sid').value);
+$('#sid').onkeydown=e=>{if(e.key==='Enter')login($('#sid').value)};
+$('#btnRefresh').onclick=refresh;
+$('#btnBack').onclick=refresh;
+$('#btnDoneBack').onclick=refresh;
+$('#lnkSwitch').onclick=e=>{e.preventDefault();ME=null;store.del('cq_sid');$('#who').textContent='';$('#sid').value='';show('vLogin')};
+(async()=>{
+  try{const i=await api('/api/info');$('#cls').textContent=i.className;document.title=i.className}catch(e){}
+  const q=new URLSearchParams(location.search).get('id');
+  if(q){history.replaceState(null,'','/');login(q)}
+  else if(store.get('cq_sid')) login(store.get('cq_sid'));
+  else show('vLogin');
+})();
+</script>
+</body>
+</html>

@@ -21,6 +21,8 @@ android {
         resValue 'color', 'brand', opt('themeColor', '#4a5fe0')
         resValue 'color', 'page_background', opt('backgroundColor', '#ffffff')
         resValue 'bool', 'web_debug', opt('webDebug', 'false')
+        // "localServer": true in app.json runs the class server (QuizService) and opens its page.
+        resValue 'bool', 'local_server', (opt('localServer', 'false') == 'true' ? 'true' : 'false')
         manifestPlaceholders = [screenOrientation: opt('orientation', 'unspecified')]
     }
 

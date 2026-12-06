@@ -54,7 +54,7 @@ async function openApp() {
       const reply = await fetch('http://127.0.0.1:9222/json', { signal: AbortSignal.timeout(4000) });
       const pages = await reply.json();
       seen = JSON.stringify(pages.map(p => p.type + ' ' + p.url));
-      const page = pages.find(p => p.type === 'page' && p.url.includes('appassets'));
+      const page = pages.find(p => p.type === 'page' && p.url.includes(appConfig.pageUrlIncludes || 'appassets'));
       if (page) return connect(page.webSocketDebuggerUrl);
     } catch (error) { seen = String(error.message || error); }
     await sleep(1000);

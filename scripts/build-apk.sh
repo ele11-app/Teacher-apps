@@ -34,6 +34,7 @@ gradle --no-daemon --console=plain $TASKS \
   -PversionCode="$BUILD_NUMBER" \
   -PversionName="1.0.$BUILD_NUMBER" \
   -PwebDebug="$WEB_DEBUG" \
+  -PlocalServer="$(get localServer)" \
   -PwebAssets="$ASSETS" \
   -PappRes="$ROOT/apps/$APP/android-res"
 
