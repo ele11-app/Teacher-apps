@@ -17,6 +17,8 @@ import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.provider.MediaStore;
+import android.provider.OpenableColumns;
+import android.database.Cursor;
 import android.text.InputType;
 import android.util.Base64;
 import android.util.Log;
@@ -51,6 +53,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -83,6 +86,8 @@ public class MainActivity extends Activity {
     private String pendingName;
     private String pendingMime;
     private boolean localServer;
+    /** A file another teacher app sent (e.g. a group activity from ILAW Planner), until the page takes it. */
+    private volatile String incoming;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -126,6 +131,8 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrLeave);
         }
+
+        receiveFile(getIntent());
 
         if (localServer) {
             startClassServer(savedInstanceState);
@@ -476,6 +483,47 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /**
+         * Hands a file straight to another teacher app on this phone (ILAW Planner to Classroom Quiz and back).
+         * Returns "ok", or "not-installed" when that app is not on the phone.
+         */
+        @JavascriptInterface
+        public String sendToApp(String packageName, String fileName, String mimeType, String text) {
+            try {
+                File dir = SharedFilesProvider.folder(MainActivity.this);
+                if (!dir.exists() && !dir.mkdirs()) return "error: no folder";
+                File[] old = dir.listFiles();
+                if (old != null) for (File f : old) if (System.currentTimeMillis() - f.lastModified() > 3600_000L) f.delete();
+                String name = cleanFileName(fileName).replace("/", "-");
+                File file = new File(dir, name);
+                try (FileOutputStream out = new FileOutputStream(file)) {
+                    out.write(text.getBytes(StandardCharsets.UTF_8));
+                }
+                Uri uri = Uri.parse("content://" + getPackageName() + ".files/" + Uri.encode(name));
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setClassName(packageName, "app.teacherapps.shell.MainActivity");
+                send.setType(mimeType == null || mimeType.isEmpty() ? "application/json" : mimeType);
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.putExtra(Intent.EXTRA_TITLE, name);
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(send);
+                return "ok";
+            } catch (ActivityNotFoundException e) {
+                return "not-installed";
+            } catch (Exception e) {
+                Log.e(TAG, "Sending to another app failed", e);
+                return "error: " + e.getMessage();
+            }
+        }
+
+        /** The file another app sent ({"name","text"} as JSON), once; "" when there is none. */
+        @JavascriptInterface
+        public String takeIncoming() {
+            String x = incoming;
+            incoming = null;
+            return x == null ? "" : x;
+        }
+
         @JavascriptInterface
         public void saveFile(String base64, String fileName, String mimeType) {
             final byte[] bytes = decode(base64);
@@ -610,6 +658,59 @@ public class MainActivity extends Activity {
         } else {
             moveTaskToBack(true);
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        receiveFile(intent);
+    }
+
+    /** Reads a file sent by another teacher app and gives it to the page (now, or when it asks). */
+    private void receiveFile(Intent intent) {
+        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        final Uri uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (uri == null) return;
+        final String title = intent.getStringExtra(Intent.EXTRA_TITLE);
+        intent.setAction(Intent.ACTION_MAIN); // read it only once, even after the screen turns
+        new Thread(() -> {
+            try {
+                String name = title;
+                if (name == null) {
+                    try (Cursor c = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                        if (c != null && c.moveToFirst()) name = c.getString(0);
+                    } catch (RuntimeException ignored) {
+                        // the name is only shown to the teacher
+                    }
+                }
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                try (InputStream in = getContentResolver().openInputStream(uri)) {
+                    if (in == null) throw new IllegalStateException("Could not open the file");
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                        if (out.size() > 40 * 1024 * 1024) throw new IllegalStateException("The file is too large");
+                    }
+                }
+                JSONObject o = new JSONObject();
+                o.put("name", name == null ? "file.json" : name);
+                o.put("text", new String(out.toByteArray(), StandardCharsets.UTF_8));
+                incoming = o.toString();
+                runOnUiThread(this::offerIncoming);
+            } catch (Exception e) {
+                Log.e(TAG, "Receiving a file failed", e);
+                runOnUiThread(() -> Toast.makeText(this, "Could not open the file that was sent: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+        }, "receive-file").start();
+    }
+
+    /** If the page is already open, gives it the file now; otherwise the page takes it when it starts. */
+    private void offerIncoming() {
+        if (webView == null || incoming == null) return;
+        webView.evaluateJavascript("(function(){if(!window.__androidIncoming||!window.AndroidBridge)return false;"
+                + "var x=window.AndroidBridge.takeIncoming();if(!x)return true;var o=JSON.parse(x);"
+                + "window.__androidIncoming(o.name,o.text);return true})()", null);
     }
 
     @Override

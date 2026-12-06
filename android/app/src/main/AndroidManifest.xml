@@ -16,6 +16,12 @@
         android:name="android.hardware.camera"
         android:required="false" />
 
+    <!-- The teacher apps that hand files to each other (Android 11+ only lets apps see the ones listed). -->
+    <queries>
+        <package android:name="app.teacherapps.ilaw" />
+        <package android:name="app.teacherapps.classroomquiz" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"
@@ -38,6 +44,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Files handed to another teacher app (ILAW Planner <-> Classroom Quiz). -->
+        <provider
+            android:name=".SharedFilesProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <service
             android:name=".QuizService"

@@ -7,6 +7,19 @@
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/style.css">
 <script src="/android-bridge.js"></script>
+<script src="/activity-kit.js"></script>
+<style>
+.timer{position:sticky;top:52px;z-index:4;background:#1f2a37;color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 12px;display:flex;align-items:center;gap:10px;font-weight:700}
+.timer .bar{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}.timer .bar i{display:block;height:100%;background:#f3c623}
+.timer.late{background:#b42318}
+.team{border-radius:14px;color:#fff;padding:14px 16px;margin-bottom:14px}
+.team h2{margin:0;font-size:22px}
+.roles{display:grid;gap:6px;margin-top:10px}
+.role{background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px;font-size:14px}
+.role b{font-size:15px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.wait{font-size:42px;text-align:center;margin:6px 0}
+</style>
 </head>
 <body>
 <header class="top"><h1 id="cls">Classroom Quiz</h1><span class="who" id="who"></span></header>
@@ -14,9 +27,9 @@
   <!-- Login -->
   <section id="vLogin" class="card hide">
     <h2>Welcome!</h2>
-    <p class="muted">Type the Student ID printed on your QR card, or scan your card with your phone's camera.</p>
-    <label for="sid">Student ID</label>
-    <input id="sid" placeholder="e.g. S001" autocapitalize="characters" autocomplete="off">
+    <p class="muted">Type the Student ID printed on your QR card, or your group's code (like <b>TEAM-7K2Q</b>). You can also scan the code with your phone's camera.</p>
+    <label for="sid">Student ID or group code</label>
+    <input id="sid" placeholder="e.g. S001 or TEAM-7K2Q" autocapitalize="characters" autocomplete="off">
     <div id="loginMsg"></div>
     <p><button class="big" id="btnLogin">Continue</button></p>
   </section>
@@ -30,14 +43,22 @@
     <p class="small muted" style="text-align:center">Not you? <a href="#" id="lnkSwitch">Switch student</a></p>
   </section>
 
+  <!-- Group: team card and waiting room -->
+  <section id="vTeam" class="hide">
+    <div class="team" id="teamCard"></div>
+    <div class="card" id="teamWait"></div>
+    <p class="small muted" style="text-align:center">Wrong group? <a href="#" id="lnkLeave">Leave this group</a></p>
+  </section>
+
   <!-- Take activity -->
   <section id="vTake" class="hide">
+    <div id="timer" class="timer hide"><span id="timerTxt"></span><div class="bar"><i id="timerBar"></i></div></div>
     <div class="card">
       <button class="ghost" id="btnBack">&larr; Back</button>
       <h2 id="tTitle" style="margin-top:12px"></h2>
       <p id="tInstr" class="muted"></p>
     </div>
-    <div class="card" id="tQs"></div>
+    <div id="tQs"></div>
     <div class="card">
       <div id="takeMsg"></div>
       <button class="big" id="btnSubmit">Submit my answers</button>
@@ -45,29 +66,48 @@
   </section>
 
   <!-- Result -->
-  <section id="vDone" class="card hide" style="text-align:center">
-    <h2>Submitted! 🎉</h2>
-    <div id="doneBody"></div>
-    <p><button class="big" id="btnDoneBack">Back to activities</button></p>
+  <section id="vDone" class="hide">
+    <div class="card" style="text-align:center">
+      <h2>Submitted! 🎉</h2>
+      <div id="doneBody"></div>
+      <p id="doneFb" class="hide"><button class="secondary big" id="btnFeedback">See the answers and feedback</button></p>
+      <p><button class="big" id="btnDoneBack">Back</button></p>
+    </div>
+    <div id="fbBox"></div>
   </section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let ME=null, ACT=null, answers={};
-function show(v){['vLogin','vList','vTake','vDone'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+const K=window.ActivityKit;
+const ROLE_INFO={'Phone handler':['📱','Holds the phone and taps the answers the group agrees on.'],'Reader':['📖','Reads each task aloud to the group.'],
+  'Reporter':['🎤','Shares the group\'s answers with the class at the end.'],'Checker':['✅','Makes sure everyone agrees before the group moves on.'],
+  'Recorder':['✍️','Writes the group\'s answers on paper.'],'Member':['🙋','Gives ideas and helps solve each task.']};
+let ME=null, TEAM=null, ACT=null, answers={}, hints=[], CTRL=[], draftKey='', poller=0, timerTick=0, SESSION=null;
+function show(v){['vLogin','vList','vTeam','vTake','vDone'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
 async function api(url,body){
-  const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
   const j=await r.json().catch(()=>({error:'No response from server'}));
   if(!r.ok) throw new Error(j.error||'Error');
   return j;
 }
+const isTeamCode=s=>/^team-?[a-z0-9]{4}$/i.test(String(s).trim());
+const teamCode=s=>{s=String(s).trim().toUpperCase();return s.startsWith('TEAM-')?s:'TEAM-'+s.slice(4)};
+function stopTimers(){clearInterval(poller);clearInterval(timerTick);poller=0;timerTick=0}
+async function enter(code){
+  code=String(code||'').trim();
+  if(!code) return;
+  if(isTeamCode(code)) return joinTeam(teamCode(code));
+  return login(code);
+}
+
+// ---------- one student ----------
 async function login(id){
-  $('#loginMsg').innerHTML='';
+  $('#loginMsg').innerHTML='';stopTimers();
   try{
     const d=await api('/api/student?id='+encodeURIComponent(id.trim()));
-    ME=d.student; store.set('cq_sid',ME.id);
+    ME=d.student;TEAM=null;store.set('cq_sid',ME.id);store.del('cq_team');
     $('#who').textContent=ME.name+' · '+ME.id;
     renderList(d);
   }catch(e){store.del('cq_sid');$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';show('vLogin')}
@@ -87,66 +127,160 @@ function renderList(d){
   box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>openAct(b.dataset.a));
   show('vList');
 }
-async function refresh(){if(ME) login(ME.id)}
 async function openAct(id){
-  try{ACT=await api('/api/activity?id='+encodeURIComponent(id))}catch(e){alertMsg(e.message);return}
-  const key='cq_draft_'+ME.id+'_'+ACT.id;
-  try{answers=JSON.parse(store.get(key)||'{}')}catch(e){answers={}}
-  $('#tTitle').textContent=ACT.title;
-  $('#tInstr').textContent=ACT.instructions||'';
-  $('#tQs').innerHTML=ACT.questions.map((q,i)=>{
-    let h='<div class="q"><div><span class="qn">'+(i+1)+'.</span> '+esc(q.text).replace(/\n/g,'<br>')+' <span class="chip">'+(q.points||1)+' pt'+((q.points||1)==1?'':'s')+'</span></div>';
-    const v=answers[q.id]||'';
-    if(q.type==='mc'||q.type==='tf'){
-      const ch=q.type==='tf'?['True','False']:(q.choices||[]);
-      h+=ch.map((c,j)=>{const val=q.type==='tf'?c:String.fromCharCode(65+j);
-        return '<label class="choice'+(v===val?' sel':'')+'"><input type="radio" name="'+q.id+'" value="'+esc(val)+'"'+(v===val?' checked':'')+'><span>'+(q.type==='mc'?'<b>'+val+'.</b> ':'')+esc(c)+'</span></label>'}).join('');
-    } else if(q.type==='short'){
-      h+='<input data-q="'+q.id+'" value="'+esc(v)+'" placeholder="Your answer">';
-    } else {
-      h+='<textarea data-q="'+q.id+'" placeholder="Write your answer">'+esc(v)+'</textarea>';
-    }
-    return h+'</div>';
-  }).join('');
-  $('#tQs').querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{
-    answers[r.name]=r.value;store.set(key,JSON.stringify(answers));
-    r.closest('.q').querySelectorAll('.choice').forEach(c=>c.classList.toggle('sel',c.contains(r)));
-  });
-  $('#tQs').querySelectorAll('[data-q]').forEach(el=>el.oninput=()=>{answers[el.dataset.q]=el.value;store.set(key,JSON.stringify(answers))});
-  $('#takeMsg').innerHTML='';$('#btnSubmit').textContent='Submit my answers';$('#btnSubmit').dataset.confirm='';
-  show('vTake');
+  let a;try{a=await api('/api/activity?id='+encodeURIComponent(id))}catch(e){alertMsg(e.message);return}
+  take(a,'cq_draft_'+ME.id+'_'+a.id);
 }
 function alertMsg(m){$('#actList').insertAdjacentHTML('afterbegin','<div class="msg err">'+esc(m)+'</div>')}
+
+// ---------- answering (one student or a group) ----------
+function take(a,key){
+  ACT=a;draftKey=key;
+  let saved={};try{saved=JSON.parse(store.get(key)||'{}')}catch(e){}
+  answers=saved.answers||saved;hints=saved.hints||[];
+  if(typeof answers!=='object'||!answers) answers={};
+  $('#tTitle').textContent=ACT.title;
+  $('#tInstr').textContent=ACT.instructions||'';
+  CTRL.forEach(c=>c&&c.destroy&&c.destroy());CTRL=[];
+  const box=$('#tQs');box.innerHTML='';
+  ACT.questions.forEach((q,i)=>{
+    const card=document.createElement('div');card.className='qcard';card.dataset.q=q.id;box.appendChild(card);
+    CTRL[i]=K.render(card,q,{number:i+1,value:answers[q.id],hintUsed:hints.includes(q.id),
+      onChange:v=>{answers[q.id]=v;saveDraft();sendProgress()},
+      onHint:id=>{if(!hints.includes(id))hints.push(id);saveDraft()}});
+  });
+  $('#takeMsg').innerHTML='';$('#btnSubmit').textContent=TEAM?'Submit our group\'s answers':'Submit my answers';$('#btnSubmit').dataset.confirm='';
+  $('#btnBack').classList.toggle('hide',!!TEAM);
+  show('vTake');
+}
+function saveDraft(){store.set(draftKey,JSON.stringify({answers,hints}))}
+const answeredCount=()=>CTRL.filter(c=>c&&c.answered()).length;
+let progTimer=0;
+function sendProgress(){
+  if(!TEAM) return;
+  clearTimeout(progTimer);
+  progTimer=setTimeout(()=>api('/api/group/progress',{token:TEAM.token,answered:answeredCount(),total:CTRL.length}).catch(()=>{}),800);
+}
+function packed(){
+  const out={};
+  ACT.questions.forEach((q,i)=>{const v=CTRL[i]?CTRL[i].value():answers[q.id];
+    if(v==null||v==='') return;
+    out[q.id]=typeof v==='object'?(Object.keys(v).length?JSON.stringify(v):''):String(v);
+    if(out[q.id]==='') delete out[q.id];});
+  if(hints.length) out._hints=hints.join(',');
+  return out;
+}
 $('#btnSubmit').onclick=async()=>{
   const b=$('#btnSubmit');
-  const blank=ACT.questions.filter(q=>!String(answers[q.id]||'').trim()).length;
+  const blank=CTRL.length-answeredCount();
   if(!b.dataset.confirm){
     b.dataset.confirm='1';
     b.textContent='Tap again to confirm submit';
-    $('#takeMsg').innerHTML=blank?'<div class="msg info">You left '+blank+' question'+(blank==1?'':'s')+' blank. You can only submit once.</div>':'<div class="msg info">Ready? You can only submit once.</div>';
+    const who=TEAM?'Your group':'You';
+    $('#takeMsg').innerHTML=blank?'<div class="msg info">'+who+' left '+blank+' question'+(blank==1?'':'s')+' blank. You can only submit once.</div>':'<div class="msg info">Ready? You can only submit once.'+(TEAM?' Make sure everyone in the group agrees.':'')+'</div>';
     return;
   }
   b.disabled=true;
   try{
-    const r=await api('/api/submit',{activityId:ACT.id,studentId:ME.id,answers});
-    store.del('cq_draft_'+ME.id+'_'+ACT.id);
-    $('#doneBody').innerHTML=r.score!=null?
-      '<p class="muted">Your score</p><div class="score">'+r.score+' / '+r.max+'</div>'+(r.pending?'<p class="muted">Some answers will be checked by your teacher.</p>':''):
-      '<p class="muted">Your teacher will share your score later.</p>';
-    show('vDone');
-  }catch(e){$('#takeMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';b.dataset.confirm='';b.textContent='Submit my answers'}
+    const r=TEAM?await api('/api/group/submit',{token:TEAM.token,answers:packed()}):await api('/api/submit',{activityId:ACT.id,studentId:ME.id,answers:packed()});
+    store.del(draftKey);
+    showDone(r,ACT.showFeedback);
+  }catch(e){$('#takeMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';b.dataset.confirm='';b.textContent='Submit'}
   b.disabled=false;
 };
-$('#btnLogin').onclick=()=>login($('#sid').value);
-$('#sid').onkeydown=e=>{if(e.key==='Enter')login($('#sid').value)};
-$('#btnRefresh').onclick=refresh;
-$('#btnBack').onclick=refresh;
-$('#btnDoneBack').onclick=refresh;
-$('#lnkSwitch').onclick=e=>{e.preventDefault();ME=null;store.del('cq_sid');$('#who').textContent='';$('#sid').value='';show('vLogin')};
+function showDone(r,fb){
+  $('#doneBody').innerHTML=r&&r.score!=null?
+    '<p class="muted">'+(TEAM?'Your group\'s score':'Your score')+'</p><div class="score">'+r.score+' / '+r.max+'</div>'+(r.pending?'<p class="muted">Some answers will be checked by your teacher.</p>':''):
+    '<p class="muted">Your teacher will share the score later.</p>';
+  $('#doneFb').classList.toggle('hide',!fb);
+  $('#fbBox').innerHTML='';
+  $('#btnDoneBack').textContent=TEAM?'Back to our group':'Back to activities';
+  stopTimers();
+  if(TEAM) poller=setInterval(()=>teamPoll(true),4000);
+  show('vDone');
+}
+$('#btnFeedback').onclick=async()=>{
+  try{
+    const d=TEAM?await api('/api/review?token='+encodeURIComponent(TEAM.token)):await api('/api/review?activity='+encodeURIComponent(ACT.id)+'&student='+encodeURIComponent(ME.id));
+    const used=String(d.submission.answers._hints||'').split(',');
+    $('#fbBox').innerHTML=d.activity.questions.map((q,i)=>'<div class="qcard">'+K.reviewHtml(q,d.submission.answers[q.id],(d.submission.detail||{})[q.id],{number:i+1,hintUsed:used.includes(q.id)})+'</div>').join('');
+    K.injectCss();
+    $('#doneFb').classList.add('hide');
+  }catch(e){$('#fbBox').innerHTML='<div class="msg info">'+esc(e.message)+'</div>'}
+};
+
+// ---------- a group with one phone ----------
+async function joinTeam(code){
+  $('#loginMsg').innerHTML='';
+  try{
+    const d=await api('/api/group?token='+encodeURIComponent(code));
+    TEAM=d.group;ME=null;store.set('cq_team',TEAM.token);store.del('cq_sid');
+    $('#who').textContent=TEAM.emoji+' '+TEAM.name;
+    drawTeam(d);
+    stopTimers();
+    poller=setInterval(()=>teamPoll(false),2500);
+    route(d);
+  }catch(e){store.del('cq_team');$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';show('vLogin')}
+}
+function drawTeam(d){
+  const g=d.group;
+  $('#teamCard').style.background=g.color||'#2f6f4f';
+  $('#teamCard').innerHTML='<div class="small" style="opacity:.85">Your group · code '+esc(g.token)+'</div><h2>'+esc(g.emoji+' '+g.name)+'</h2>'+
+    '<div class="roles">'+g.members.map(m=>{const r=ROLE_INFO[m.role]||ROLE_INFO.Member;return '<div class="role">'+r[0]+' <b>'+esc(m.name)+'</b> — '+esc(m.role)+'<div style="opacity:.9">'+esc(r[1])+'</div></div>'}).join('')+'</div>';
+}
+function route(d){
+  SESSION=d.session;SESSION.skew=Date.now()-d.session.now;
+  if(d.submitted){showDone(d.result,d.showFeedback);return}
+  if(d.session.phase==='join'){
+    $('#teamWait').innerHTML='<div class="wait">⏳</div><h2 style="text-align:center">Get ready, '+esc(d.group.name)+'!</h2><p class="muted" style="text-align:center">Sit together and read your roles above. The activity <b>'+esc(d.activity.title)+'</b> starts when your teacher taps Start.</p>';
+    show('vTeam');return;
+  }
+  if(!ACT||ACT.id!==d.activity.id||$('#vTake').classList.contains('hide')){
+    take(d.activity,'cq_draft_team_'+TEAM.token);
+    $('#tInstr').innerHTML=esc(d.activity.instructions||'')+'<br><span class="small">'+esc(TEAM.emoji+' '+TEAM.name)+' · Phone handler taps, everyone decides.</span>';
+    sendProgress();
+  }
+  startClock();
+}
+async function teamPoll(afterSubmit){
+  if(!TEAM) return;
+  try{
+    const d=await api('/api/group?token='+encodeURIComponent(TEAM.token));
+    if(afterSubmit){if(!d.submitted)route(d);return}
+    if(d.submitted){route(d);return}
+    if(d.session.phase!=='join'&&!$('#vTake').classList.contains('hide')){SESSION=d.session;SESSION.skew=Date.now()-d.session.now;return}
+    route(d);
+  }catch(e){if(/ended|not found|deleted/i.test(e.message)){stopTimers();$('#teamWait').innerHTML='<div class="msg info">'+esc(e.message)+'</div>';show('vTeam')}}
+}
+function startClock(){
+  clearInterval(timerTick);
+  const el=$('#timer');
+  if(!SESSION||!SESSION.endsAt){el.classList.add('hide');return}
+  el.classList.remove('hide');
+  const total=(SESSION.minutes||10)*60000;
+  const tick=()=>{
+    const left=SESSION.endsAt-(Date.now()-SESSION.skew);
+    const s=Math.max(0,Math.round(left/1000));
+    $('#timerTxt').textContent=left>0?'⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'⏰ Time\'s up! Submit now.';
+    $('#timerBar').style.width=Math.max(0,Math.min(100,left/total*100))+'%';
+    el.classList.toggle('late',left<=60000);
+  };
+  tick();timerTick=setInterval(tick,1000);
+}
+
+$('#btnLogin').onclick=()=>enter($('#sid').value);
+$('#sid').onkeydown=e=>{if(e.key==='Enter')enter($('#sid').value)};
+$('#btnRefresh').onclick=()=>ME&&login(ME.id);
+$('#btnBack').onclick=()=>ME&&login(ME.id);
+$('#btnDoneBack').onclick=()=>{if(TEAM)joinTeam(TEAM.token);else if(ME)login(ME.id)};
+const leave=e=>{e.preventDefault();stopTimers();ME=null;TEAM=null;store.del('cq_sid');store.del('cq_team');$('#who').textContent='';$('#sid').value='';show('vLogin')};
+$('#lnkSwitch').onclick=leave;$('#lnkLeave').onclick=leave;
 (async()=>{
   try{const i=await api('/api/info');$('#cls').textContent=i.className;document.title=i.className}catch(e){}
-  const q=new URLSearchParams(location.search).get('id');
-  if(q){history.replaceState(null,'','/');login(q)}
+  const q=new URLSearchParams(location.search);
+  if(q.get('g')){history.replaceState(null,'','/');joinTeam(teamCode(q.get('g')))}
+  else if(q.get('id')){history.replaceState(null,'','/');login(q.get('id'))}
+  else if(store.get('cq_team')) joinTeam(store.get('cq_team'));
   else if(store.get('cq_sid')) login(store.get('cq_sid'));
   else show('vLogin');
 })();

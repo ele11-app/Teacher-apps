@@ -9,6 +9,16 @@
 <script src="/android-bridge.js"></script>
 <script src="/qrcode.js"></script>
 <script src="/jsQR.js"></script>
+<script src="/activity-kit.js"></script>
+<style>
+.gcard{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.gbar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:6px 0}.gbar i{display:block;height:100%}
+.bigtime{font:800 34px ui-monospace,Menlo,Consolas,monospace;text-align:center}
+.pv{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.thumb{max-width:120px;max-height:80px;border-radius:8px;vertical-align:middle;margin-right:8px}
+.revq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+</style>
 </head>
 <body>
 <header class="top"><h1 id="cls">Teacher</h1><button class="secondary noprint hide" id="btnLogout" style="padding:6px 12px">Log out</button></header>
@@ -29,6 +39,7 @@
 <nav class="tabs noprint">
   <button data-t="home" class="on">Home</button>
   <button data-t="acts">Activities</button>
+  <button data-t="groups">Groups</button>
   <button data-t="scores">Scan &amp; Scores</button>
   <button data-t="students">Students</button>
   <button data-t="settings">Settings</button>
@@ -99,6 +110,7 @@ Answer: photosynthesis | photo synthesis
       <button class="ghost" id="btnEdBack">&larr; Back</button>
       <label>Title</label><input id="edTitle" placeholder="e.g. Science Quiz 1: Plant Parts">
       <label>Instructions (optional)</label><textarea id="edInstr" placeholder="e.g. Read each question carefully."></textarea>
+      <label>Minutes for group play (optional)</label><input id="edMin" type="number" min="1" max="120" placeholder="10" style="max-width:140px">
     </div>
     <div class="card">
       <h2>Questions</h2>
@@ -108,7 +120,11 @@ Answer: photosynthesis | photo synthesis
         <button class="secondary" data-add="tf">+ True / False</button>
         <button class="secondary" data-add="short">+ Short answer</button>
         <button class="secondary" data-add="essay">+ Essay</button>
+        <button class="secondary" data-add="order">+ Put in order</button>
+        <button class="secondary" data-add="sort">+ Sort into groups</button>
+        <button class="secondary" data-add="match">+ Match pairs</button>
       </div>
+      <p class="small muted">Labeling, tap-the-picture, slider labs, build-it and plotting activities are made by <b>ILAW Planner</b> and sent here. You can still change their text, points, hint and explanation.</p>
       <p class="small muted">Short answer: separate accepted answers with <b>|</b> (e.g. <i>photosynthesis | photo synthesis</i>). Capitals and extra spaces are ignored. Essays are scored by you in Scan &amp; Scores.</p>
     </div>
     <div class="card">
@@ -116,6 +132,27 @@ Answer: photosynthesis | photo synthesis
       <button class="big" id="btnSaveAct">Save activity</button>
     </div>
   </div>
+</section>
+
+<!-- GROUPS -->
+<section id="t-groups" class="hide">
+  <div id="grLive"></div>
+  <div id="grWork"></div>
+  <div id="grSetup" class="card">
+    <h2>👥 Group activity</h2>
+    <p class="small muted">The class works in 4 to 6 groups with one phone each. Members and roles change every time you make groups, and each role goes to the learner who has had it the least.</p>
+    <label>Activity</label><select id="grAct"></select>
+    <div class="row">
+      <div class="grow"><label>Number of groups</label><select id="grCount"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div class="grow"><label>Minutes</label><input id="grMin" type="number" min="1" max="120" value="10"></div>
+    </div>
+    <label>Who is present today? <span class="small muted" style="font-weight:400">(untick absent learners)</span></label>
+    <div class="row small" style="margin-bottom:6px"><a href="#" id="grAll">Tick all</a></div>
+    <div id="grPresent" class="small" style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px"></div>
+    <div id="grMsg"></div>
+    <p><button class="big" id="btnMakeGroups">Make groups</button></p>
+  </div>
+  <div class="card"><h2>Past group activities</h2><div id="grPast"></div></div>
 </section>
 
 <!-- SCORES -->
@@ -199,7 +236,16 @@ Answer: photosynthesis | photo synthesis
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=null, INFO=null, TAB='home', EDIT=null, CUR_STU=null;
+let S=null, INFO=null, TAB='home', EDIT=null, CUR_STU=null, LIVE=null, WORK=null;
+const K=window.ActivityKit;
+K.injectCss();
+const TYPE_NAMES={mc:'Multiple choice',tf:'True / False',short:'Short answer',essay:'Essay'};
+const typeName=t=>TYPE_NAMES[t]||(K.TYPES[t]?K.TYPES[t].icon+' '+K.TYPES[t].name:t);
+const ROLE_ICON={'Phone handler':'📱','Reader':'📖','Reporter':'🎤','Checker':'✅','Recorder':'✍️','Member':'🙋'};
+/** The question as the activity kit reads it (old questions have no points). */
+const full=q=>Object.assign({},q,{points:q.points==null?1:+q.points});
+/** Adds the students' version and the answer key of an interactive item. */
+function withKey(q){const c=Object.assign({},q);delete c.pub;delete c.key;if(K.isInteractive(c.type)){const pk=K.prepare(full(c));c.pub=pk.pub;c.key=pk.key}return c}
 async function api(url,body){
   const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
   const j=await r.json().catch(()=>({error:'No response from server'}));
@@ -222,10 +268,10 @@ const actTitle=id=>(S.activities.find(a=>a.id===id)||{title:'(deleted)'}).title;
 // ---------- tabs ----------
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 function tab(t){if(t!=='scores'&&typeof stopCam==='function'&&stream)stopCam();TAB=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  ['home','acts','scores','students','settings'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));render();
+  ['home','acts','groups','scores','students','settings'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));render();
   if(t==='scores'&&!CUR_STU) setTimeout(()=>$('#scanIn').focus(),50);}
 function render(){
-  if(TAB==='home') renderHome(); if(TAB==='acts') renderActs(); if(TAB==='scores') renderScores();
+  if(TAB==='home') renderHome(); if(TAB==='acts') renderActs(); if(TAB==='scores') renderScores(); if(TAB==='groups') renderGroups();
   if(TAB==='students') renderStudents(); if(TAB==='settings') renderSettings();
 }
 
@@ -248,9 +294,12 @@ function renderActs(){
   $('#actListView').classList.remove('hide');$('#actEditView').classList.add('hide');$('#importView').classList.add('hide');
   $('#actList').innerHTML=S.activities.length?S.activities.map(a=>{
     const n=S.submissions.filter(s=>s.activityId===a.id).length;
-    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span><div class="small muted">'+a.questions.length+' questions · '+n+' submitted</div>'+
-      '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label></div></div>'+
-      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="ghost" data-ed="'+a.id+'">Edit</button><button class="danger" data-del="'+a.id+'">Delete</button></div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”.</p>';
+    const ix=a.questions.filter(q=>K.isInteractive(q.type)).length;
+    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+' · '+n+' submitted</div>'+
+      '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> Show answers &amp; feedback after submitting</label></div></div>'+
+      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'">Delete</button></div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
+  $('#actList').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{GR_PICK=b.dataset.grp;tab('groups')});
+  $('#actList').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>sendResults(S.activities.find(x=>x.id===b.dataset.res),b));
   $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:!a.open});await load();renderActs()});
   $('#actList').querySelectorAll('[data-tg]').forEach(c=>c.onchange=async()=>{await api('/api/teacher/activity/toggle',{id:c.dataset.id,[c.dataset.tg]:c.checked});await load()});
   $('#actList').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editAct(S.activities.find(x=>x.id===b.dataset.ed)));
@@ -261,13 +310,34 @@ function renderActs(){
 const uid=()=>Math.random().toString(36).slice(2,10);
 function editAct(a){
   EDIT=a?JSON.parse(JSON.stringify(a)):{title:'',instructions:'',questions:[],open:false,showScore:true};
-  $('#edTitle').value=EDIT.title;$('#edInstr').value=EDIT.instructions||'';msg('#edMsg','');
+  $('#edTitle').value=EDIT.title;$('#edInstr').value=EDIT.instructions||'';$('#edMin').value=EDIT.minutes||'';msg('#edMsg','');
   $('#actListView').classList.add('hide');$('#actEditView').classList.remove('hide');drawQs();window.scrollTo(0,0);
+}
+// text forms of the simple interactive items (ids are kept for lines that did not change, so scores stay)
+const orderText=q=>(q.items||[]).map(x=>x.text).join('\n');
+const sortText=q=>(q.groups||[]).map(g=>g.name+': '+(q.cards||[]).filter(c=>c.group===g.id).map(c=>c.text).join(', ')).join('\n');
+const matchText=q=>(q.pairs||[]).map(p=>p.left+' = '+p.right).join('\n')+((q.extras||[]).length?'\n= '+q.extras.map(x=>x.text).join('\n= '):'');
+function keepId(list,key,val,f){const o=(list||[]).find(x=>x[key]===val);return o?o[f||'id']:K.uid(6)}
+function readOrder(q,t){q.items=t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>({id:keepId(q.items,'text',l),text:l,why:((q.items||[]).find(x=>x.text===l)||{}).why||''}))}
+function readSort(q,t){const groups=[],cards=[];
+  t.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const i=l.indexOf(':');if(i<1)return;const name=l.slice(0,i).trim();
+    const g={id:keepId(q.groups,'name',name),name};groups.push(g);
+    l.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{const old=(q.cards||[]).find(c=>c.text===x)||{};cards.push({id:old.id||K.uid(6),text:x,emoji:old.emoji,group:g.id,why:old.why||''})})});
+  q.groups=groups;q.cards=cards}
+function readMatch(q,t){const pairs=[],extras=[];
+  t.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const i=l.indexOf('=');if(i<0)return;const left=l.slice(0,i).trim(),right=l.slice(i+1).trim();if(!right)return;
+    if(!left){extras.push({id:keepId(q.extras,'text',right),text:right});return}
+    const old=(q.pairs||[]).find(p=>p.left===left)||{};pairs.push({id:old.id||K.uid(6),rid:old.right===right&&old.rid?old.rid:K.uid(6),left,right,why:old.why||''})});
+  q.pairs=pairs;q.extras=extras}
+function mediaRow(q){
+  return '<div class="row small" style="margin-top:8px">'+(q.media?(q.media.kind==='video'?'🎬 <span class="grow">Video added</span>':'<img class="thumb" src="'+esc(q.media.src)+'"><span class="grow"></span>')+'<button class="ghost" data-nomedia>Remove</button>':
+    '<label class="secondary btn" style="margin:0;font-weight:600">🖼 Add picture or video<input type="file" accept="image/*,video/*" data-media style="display:none"></label><span class="grow muted">Shown above the question</span>')+'<span data-upl></span></div>';
 }
 function drawQs(){
   const L=i=>String.fromCharCode(65+i);
   $('#edQs').innerHTML=EDIT.questions.map((q,i)=>{
-    let h='<div class="qedit" data-i="'+i+'"><div class="row"><b class="grow">'+(i+1)+'. '+({mc:'Multiple choice',tf:'True / False',short:'Short answer',essay:'Essay'}[q.type])+'</b>'+
+    const ix=K.isInteractive(q.type);
+    let h='<div class="qedit" data-i="'+i+'"><div class="row"><b class="grow">'+(i+1)+'. '+esc(typeName(q.type))+'</b>'+
       '<span class="small">Points</span><input type="number" min="0" step="0.5" value="'+(q.points??1)+'" data-f="points" style="width:80px">'+
       '<button class="ghost" data-mv="-1" title="Move up">↑</button><button class="ghost" data-mv="1" title="Move down">↓</button><button class="danger" data-rm>✕</button></div>'+
       '<label>Question</label><textarea data-f="text" style="min-height:60px">'+esc(q.text)+'</textarea>';
@@ -278,7 +348,15 @@ function drawQs(){
       h+='<label>Correct answer</label><select data-f="answer"><option'+(q.answer==='True'?' selected':'')+'>True</option><option'+(q.answer==='False'?' selected':'')+'>False</option></select>';
     } else if(q.type==='short'){
       h+='<label>Accepted answer(s)</label><input data-f="answer" value="'+esc(q.answer||'')+'" placeholder="e.g. mitochondria | the mitochondria">';
-    } else h+='<p class="small muted">You will score this by hand.</p>';
+    } else if(q.type==='essay') h+='<p class="small muted">You will score this by hand.</p>';
+    else if(q.type==='order') h+='<label>Steps in the correct order (one per line)</label><textarea data-f="orderText" placeholder="First step&#10;Second step&#10;Third step">'+esc(orderText(q))+'</textarea><p class="small muted">Students see them shuffled.</p>';
+    else if(q.type==='sort') h+='<label>One group per line — Group name: item, item, item</label><textarea data-f="sortText" placeholder="Metals: iron, copper&#10;Nonmetals: sulfur, oxygen">'+esc(sortText(q))+'</textarea>';
+    else if(q.type==='match') h+='<label>One pair per line — left = right (a line starting with = is an extra wrong card)</label><textarea data-f="matchText" placeholder="Proton = positive&#10;Electron = negative&#10;= no charge">'+esc(matchText(q))+'</textarea>';
+    else h+='<p class="small muted">Made in ILAW Planner. Tap Preview to see it the way students do, and the answer.</p>';
+    h+=mediaRow(q);
+    h+='<label>Hint (optional; using it costs half a point)</label><input data-f="hint" value="'+esc(q.hint||'')+'" placeholder="A clue that helps without giving the answer">';
+    h+='<label>Explanation for the feedback (optional)</label><textarea data-f="explain" style="min-height:50px" placeholder="Why the answer is correct">'+esc(q.explain||'')+'</textarea>';
+    h+='<p class="row" style="margin:8px 0 0"><button class="ghost" data-pv>👁 Preview</button></p><div class="pv hide"></div>';
     return h+'</div>';
   }).join('')||'<p class="muted">No questions yet. Add one below.</p>';
   $('#edQs').querySelectorAll('.qedit').forEach(box=>{
@@ -290,23 +368,69 @@ function drawQs(){
         else if(f==='choices'){q.choices=el.value.split('\n').map(s=>s.trim()).filter(Boolean);
           const sel=box.querySelector('select[data-f=answer]');const cur=q.answer||'A';
           sel.innerHTML=q.choices.map((c,j)=>'<option value="'+L(j)+'"'+(cur===L(j)?' selected':'')+'>'+L(j)+'. '+esc(c)+'</option>').join('');q.answer=sel.value;}
+        else if(f==='orderText') readOrder(q,el.value);
+        else if(f==='sortText') readSort(q,el.value);
+        else if(f==='matchText') readMatch(q,el.value);
+        else if(f==='hint'){q.hint=el.value.trim();if(q.hint&&q.hintCost==null)q.hintCost=0.5;if(!q.hint)delete q.hint}
         else q[f]=el.value;
       };
     });
     box.querySelector('[data-rm]').onclick=()=>{EDIT.questions.splice(box.dataset.i,1);drawQs()};
     box.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=+box.dataset.i,j=i+ +b.dataset.mv;if(j<0||j>=EDIT.questions.length)return;
       [EDIT.questions[i],EDIT.questions[j]]=[EDIT.questions[j],EDIT.questions[i]];drawQs()});
+    const nm=box.querySelector('[data-nomedia]');if(nm)nm.onclick=()=>{delete q.media;drawQs()};
+    const fm=box.querySelector('[data-media]');if(fm)fm.onchange=()=>uploadMedia(fm.files[0],box.querySelector('[data-upl]')).then(m=>{if(m){q.media=m;drawQs()}});
+    box.querySelector('[data-pv]').onclick=()=>{
+      const pv=box.querySelector('.pv');
+      if(!pv.classList.contains('hide')){pv.classList.add('hide');pv.innerHTML='';return}
+      const probs=[];const it=K.normalize(JSON.parse(JSON.stringify(full(q))),probs);
+      pv.classList.remove('hide');
+      if(!it){pv.innerHTML='<div class="msg err">Not ready yet: '+esc(probs.join('; '))+'</div>';return}
+      pv.innerHTML='<b class="small">Students see:</b><div data-try></div><b class="small">Answer:</b>'+K.answerHtml(full(q),{noPoints:true});
+      K.render(pv.querySelector('[data-try]'),full(q),{});
+    };
   });
+}
+/** Uploads a picture (made smaller first) or a video to the class server. */
+async function uploadMedia(file,status){
+  if(!file) return null;
+  const video=/^video\//.test(file.type);
+  let body=file,ext=(file.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||(video?'mp4':'jpg');
+  try{
+    if(!video&&!/svg|gif/.test(file.type)){
+      const img=await new Promise((ok,bad)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=bad;i.src=URL.createObjectURL(file)});
+      const sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
+      const cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      body=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',0.85));ext='jpg';
+    }
+    const url=await new Promise((ok,bad)=>{
+      const x=new XMLHttpRequest();x.open('POST','/api/teacher/media?ext='+ext);
+      x.upload.onprogress=e=>{if(status&&e.lengthComputable)status.textContent=' Uploading '+Math.round(e.loaded/e.total*100)+'%'};
+      x.onload=()=>{try{const j=JSON.parse(x.responseText);x.status<300?ok(j.url):bad(new Error(j.error||'Upload failed'))}catch(e){bad(new Error('Upload failed'))}};
+      x.onerror=()=>bad(new Error('Upload failed'));x.send(body);
+    });
+    return {kind:video?'video':'image',src:url};
+  }catch(e){if(status)status.innerHTML=' <span style="color:var(--bad)">'+esc(e.message)+'</span>';return null}
 }
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
   const t=b.dataset.add;
-  EDIT.questions.push({id:uid(),type:t,text:'',points:1,choices:t==='mc'?['','','','']:undefined,answer:t==='tf'?'True':t==='mc'?'A':''});
+  const q={id:uid(),type:t,text:'',points:K.isInteractive(t)?0:1};
+  if(t==='mc'){q.choices=['','','',''];q.answer='A'} else if(t==='tf') q.answer='True'; else if(t==='short') q.answer='';
+  if(t==='order') q.items=[]; if(t==='sort'){q.groups=[];q.cards=[]} if(t==='match'){q.pairs=[];q.extras=[]}
+  EDIT.questions.push(q);
   drawQs();const all=document.querySelectorAll('.qedit');all[all.length-1].scrollIntoView({behavior:'smooth'});
 });
 $('#btnNewAct').onclick=()=>editAct(null);
 
 // ---------- import ----------
 let IMPORTING=false, IMP=[];
+function openImport(text){
+  tab('acts');EDIT=null;$('#btnImport').onclick();$('#impText').value=text||'';
+  if(text) checkImport();
+}
+// ILAW Planner sends its group activity straight to this app (Android), or the teacher opens the file
+window.__androidIncoming=(name,text)=>{if(!S){window.__pendingIncoming=text;return}openImport(text)};
 $('#btnImport').onclick=()=>{IMPORTING=true;IMP=[];$('#impText').value='';$('#impFile').value='';msg('#impMsg','');$('#impPreview').innerHTML='';$('#btnImpSave').disabled=true;
   $('#actListView').classList.add('hide');$('#importView').classList.remove('hide');window.scrollTo(0,0)};
 $('#btnImpBack').onclick=()=>{IMPORTING=false;renderActs()};
@@ -316,9 +440,17 @@ $('#impText').oninput=()=>{$('#btnImpSave').disabled=true};
 $('#btnImpCheck').onclick=checkImport;
 function parseImport(txt){
   txt=txt.replace(/\r/g,'').trim();
-  if(/^[\[{]/.test(txt)){ // JSON
-    let d=JSON.parse(txt);if(!Array.isArray(d))d=d.activities||[d];
-    return d.map(a=>({title:String(a.title||'Untitled'),instructions:a.instructions||'',questions:(a.questions||[]).map(q=>({id:uid(),type:q.type||'mc',text:String(q.text||''),points:+q.points||1,choices:q.choices,answer:q.answer==null?'':String(q.answer)}))}));
+  if(/^[\[{]/.test(txt)){ // JSON: a file from ILAW Planner, a backup-style list, or one activity
+    let d=JSON.parse(txt);
+    if(d&&d.kind==='classroom-quiz-results') throw new Error('This is a results file. Open it in ILAW Planner.');
+    if(d&&Array.isArray(d.students)&&Array.isArray(d.submissions)) throw new Error('This is a backup file. Restore it in Settings.');
+    if(!Array.isArray(d))d=d.activities||[d];
+    const warn=[];
+    const acts=d.map(a=>({title:String(a.title||'Untitled').slice(0,200),instructions:String(a.instructions||''),minutes:+a.minutes||undefined,source:a.source&&typeof a.source==='object'?a.source:undefined,
+      questions:(a.questions||[]).map(q=>{const probs=[];const it=K.normalize(Object.assign({type:'mc'},q),probs);
+        if(!it) warn.push('Skipped “'+String(q.text||q.prompt||'').slice(0,40)+'”: '+probs.join(', '));
+        return it;}).filter(Boolean)})).filter(a=>a.questions.length);
+    return {acts,warn};
   }
   const acts=[];let A=null,Q=null;const warn=[];
   const finishQ=()=>{if(!Q)return;
@@ -356,22 +488,22 @@ function checkImport(){
   let r;try{r=parseImport($('#impText').value);if(Array.isArray(r))r={acts:r,warn:[]}}catch(e){return msg('#impMsg','Could not read this: '+e.message,'err')}
   if(!r.acts.length) return msg('#impMsg','No questions found. Check the format example.','err');
   IMP=r.acts;msg('#impMsg','');
-  const nm={mc:'Multiple choice',tf:'True/False',short:'Short answer',essay:'Essay'};
+  const ans=q=>K.isInteractive(q.type)?K.answerText(q):q.type==='mc'?q.answer+'. '+q.choices[q.answer.charCodeAt(0)-65]:q.answer;
   $('#impPreview').innerHTML=(r.warn.length?'<div class="msg info">'+r.warn.map(esc).join('<br>')+'</div>':'')+
     IMP.map(a=>'<div class="qedit"><b>'+esc(a.title)+'</b> <span class="small muted">'+a.questions.length+' questions · '+a.questions.reduce((s,q)=>s+q.points,0)+' points</span>'+
-      '<ol class="small" style="margin:8px 0 0;padding-left:20px">'+a.questions.map(q=>'<li>'+esc(q.text.split('\n')[0])+' <span class="chip">'+nm[q.type]+(q.type==='essay'?'':' · '+esc(q.type==='mc'?q.answer+'. '+q.choices[q.answer.charCodeAt(0)-65]:q.answer))+'</span></li>').join('')+'</ol></div>').join('');
+      (a.minutes?' <span class="small muted">· '+a.minutes+' min</span>':'')+'<ol class="small" style="margin:8px 0 0;padding-left:20px">'+a.questions.map(q=>'<li>'+esc(q.text.split('\n')[0])+' <span class="chip">'+esc(typeName(q.type))+(q.type==='essay'?'':' · '+esc(String(ans(q)).slice(0,160)))+'</span>'+(q.media?' 🖼':'')+'</li>').join('')+'</ol></div>').join('');
   $('#btnImpSave').disabled=false;$('#btnImpSave').textContent='Import '+IMP.length+' activit'+(IMP.length==1?'y':'ies');
 }
 $('#btnImpSave').onclick=async()=>{
   $('#btnImpSave').disabled=true;
-  try{for(const a of IMP) await api('/api/teacher/activity',{activity:{...a,open:false,showScore:true}});
+  try{for(const a of IMP) await api('/api/teacher/activity',{activity:{...a,questions:a.questions.map(withKey),open:false,showScore:true}});
     await load();IMPORTING=false;renderActs();
     $('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">Imported '+IMP.length+' activit'+(IMP.length==1?'y':'ies')+'. Tap Open when you are ready.</div>');
   }catch(e){msg('#impMsg',e.message,'err');$('#btnImpSave').disabled=false}
 };
 $('#btnEdBack').onclick=()=>{EDIT=null;renderActs()};
 $('#btnSaveAct').onclick=async()=>{
-  EDIT.title=$('#edTitle').value.trim();EDIT.instructions=$('#edInstr').value.trim();
+  EDIT.title=$('#edTitle').value.trim();EDIT.instructions=$('#edInstr').value.trim();EDIT.minutes=parseFloat($('#edMin').value)||undefined;
   if(!EDIT.title) return msg('#edMsg','Please add a title.','err');
   if(!EDIT.questions.length) return msg('#edMsg','Please add at least one question.','err');
   for(const [i,q] of EDIT.questions.entries()){
@@ -379,7 +511,12 @@ $('#btnSaveAct').onclick=async()=>{
     if(q.type==='mc'){q.choices=(q.choices||[]).filter(c=>c.trim());if(q.choices.length<2) return msg('#edMsg','Question '+(i+1)+' needs at least 2 choices.','err');
       if(!q.answer||q.answer.charCodeAt(0)-65>=q.choices.length) q.answer='A';}
     if(q.type==='short'&&!String(q.answer||'').trim()) return msg('#edMsg','Question '+(i+1)+' needs an accepted answer.','err');
+    if(K.isInteractive(q.type)){
+      const probs=[];if(!K.normalize(JSON.parse(JSON.stringify(full(q))),probs)) return msg('#edMsg','Question '+(i+1)+': '+probs.join('; '),'err');
+      if(!q.points) q.points=q.type==='slider'&&!q.goal?0:Math.max(1,K.slotCount(full(q)));
+    }
   }
+  EDIT.questions=EDIT.questions.map(withKey);
   try{await api('/api/teacher/activity',{activity:EDIT});EDIT=null;await load();renderActs();}
   catch(e){msg('#edMsg',e.message,'err')}
 };
@@ -429,26 +566,178 @@ function renderDetail(){
   for(const s of subs){
     const a=S.activities.find(x=>x.id===s.activityId);if(!a) continue;
     const k=a.id+'|'+st.id,open=k in wasOpen?wasOpen[k]:(subs.length===1||s.activityId===aid||s.pending);
-    h+='<details data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" style="margin-top:12px" '+(open?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
-    a.questions.forEach((q,i)=>{
-      const ans=s.answers[q.id]||'';const d=(s.detail||{})[q.id]||{};let shown=ans;
-      if(q.type==='mc'&&ans){const j=ans.charCodeAt(0)-65;shown=ans+'. '+((q.choices||[])[j]||'')}
-      const mark=d.correct===true?'✅':d.correct===false?'❌':'📝';
-      const correct=q.type==='mc'?q.answer+'. '+((q.choices||[])[q.answer.charCodeAt(0)-65]||''):q.answer;
-      h+='<div class="q"><div>'+mark+' <b>'+(i+1)+'.</b> '+esc(q.text)+'</div><div style="margin:4px 0 4px 26px">'+(ans?esc(shown).replace(/\n/g,'<br>'):'<i class="muted">(blank)</i>')+'</div>'+
-        (q.type!=='essay'&&d.correct===false?'<div class="small muted" style="margin-left:26px">Correct: '+esc(correct)+'</div>':'')+
-        '<div class="row small" style="margin-left:26px">Points: <input type="number" step="0.5" min="0" max="'+(q.points||1)+'" value="'+(s.manual&&q.id in s.manual?s.manual[q.id]:(q.type==='essay'?'':d.earned))+'" placeholder="?" data-sub="'+s.id+'" data-q="'+q.id+'" style="width:80px;padding:6px"> / '+(q.points||1)+'</div></div>';
-    });
+    h+='<details data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" style="margin-top:12px" '+(open?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+(s.groupName?' <span class="pill">group: '+esc(s.groupName)+'</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
+    h+=workHtml(a,s);
     h+='<p class="right"><button class="danger" data-delsub="'+s.id+'">Delete this submission</button></p></details>';
   }
   box.innerHTML=h+'</div>';
   $('#btnCloseDet').onclick=()=>{CUR_STU=null;box.innerHTML='';history.replaceState(null,'',location.pathname)};
-  box.querySelectorAll('input[data-sub]').forEach(inp=>inp.onchange=async()=>{
-    await api('/api/teacher/grade',{submissionId:inp.dataset.sub,questionId:inp.dataset.q,points:inp.value});await load();renderScores()});
+  bindPoints(box,renderScores);
   box.querySelectorAll('[data-delsub]').forEach(b=>b.onclick=async()=>{
     if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete (student can retake)';return}
     await api('/api/teacher/submission/delete',{id:b.dataset.delsub});await load();renderScores()});
 }
+/** A submission's answers with feedback (right, wrong, the correct answer and why), and the teacher's points. */
+function workHtml(a,s){
+  const used=String((s.answers||{})._hints||'').split(',');
+  return a.questions.map((q,i)=>{
+    const d=(s.detail||{})[q.id]||{};let rv;
+    try{rv=K.reviewHtml(full(q),(s.answers||{})[q.id]||'',d,{number:i+1,hintUsed:used.includes(q.id),showType:true})}
+    catch(e){rv='<div><b>'+(i+1)+'.</b> '+esc(q.text)+'</div><div class="small muted">'+esc(String((s.answers||{})[q.id]||''))+'</div>'}
+    const pts=q.points==null?1:q.points;
+    return '<div class="revq">'+rv+'<div class="row small" style="margin-top:6px">Points: <input type="number" step="0.5" min="0" max="'+pts+'" value="'+(s.manual&&q.id in s.manual?s.manual[q.id]:(q.type==='essay'&&d.earned==null?'':(d.earned??'')))+'" placeholder="?" data-sub="'+s.id+'" data-q="'+q.id+'" style="width:80px;padding:6px"> / '+pts+(s.groupKey?' <span class="muted">(for the whole group)</span>':'')+'</div></div>';
+  }).join('');
+}
+function bindPoints(box,after){
+  box.querySelectorAll('input[data-sub]').forEach(inp=>inp.onchange=async()=>{
+    await api('/api/teacher/grade',{submissionId:inp.dataset.sub,questionId:inp.dataset.q,points:inp.value});await load();after()});
+}
+
+// ---------- groups ----------
+let GR_PICK=null;
+const liveSess=()=>(S.groupSessions||[]).slice().reverse().find(x=>x.phase!=='done')||null;
+function renderGroups(){
+  const live=LIVE&&LIVE.session;
+  $('#grSetup').classList.toggle('hide',!!live);
+  if(!live){
+    const sel=$('#grAct');
+    const opts=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+'</option>').join('');
+    if(sel.dataset.html!==opts){sel.innerHTML=opts||'<option value="">(make an activity first)</option>';sel.dataset.html=opts;
+      const first=S.activities.find(x=>x.id===sel.value);if(first&&first.minutes)$('#grMin').value=first.minutes}
+    if(GR_PICK&&S.activities.some(a=>a.id===GR_PICK)){sel.value=GR_PICK;const a=S.activities.find(x=>x.id===GR_PICK);if(a.minutes)$('#grMin').value=a.minutes;GR_PICK=null}
+    const box=$('#grPresent');
+    const ids=S.students.map(s=>s.id).join(',');
+    if(box.dataset.ids!==ids){
+      box.dataset.ids=ids;
+      box.innerHTML=S.students.length?S.students.map(st=>'<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0"><input type="checkbox" style="width:auto" checked value="'+esc(st.id)+'"> '+esc(st.name)+' <span class="muted">'+esc(st.id)+'</span></label>').join(''):'<p class="muted">Add your learners in the Students tab first.</p>';
+    }
+  }
+  drawLive();
+  drawPast();
+}
+$('#grAll').onclick=e=>{e.preventDefault();$('#grPresent').querySelectorAll('input').forEach(c=>c.checked=true)};
+$('#grAct').onchange=()=>{const a=S.activities.find(x=>x.id===$('#grAct').value);if(a&&a.minutes)$('#grMin').value=a.minutes};
+$('#btnMakeGroups').onclick=async()=>{
+  const present=[...$('#grPresent').querySelectorAll('input:checked')].map(c=>c.value);
+  try{
+    await api('/api/teacher/groups/make',{activityId:$('#grAct').value,count:+$('#grCount').value,minutes:+$('#grMin').value||10,present});
+    msg('#grMsg','');await load();await loadLive();WORK=null;renderGroups();window.scrollTo(0,0);
+  }catch(e){msg('#grMsg',e.message,'err')}
+};
+async function loadLive(){try{LIVE=await api('/api/teacher/live');LIVE.skew=Date.now()-LIVE.now}catch(e){}}
+async function phase(body){try{await api('/api/teacher/groups/phase',Object.assign({sessionId:LIVE.session.id},body));await load();await loadLive();renderGroups()}catch(e){alert(e.message)}}
+function clock(){
+  const s=LIVE&&LIVE.session;if(!s||!s.endsAt) return '';
+  const left=s.endsAt-(Date.now()-(LIVE.skew||0)),t=Math.max(0,Math.round(left/1000));
+  return left>0?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'Time\'s up';
+}
+setInterval(()=>{const c=document.getElementById('grClock');if(c)c.textContent=clock()},1000);
+function rankGroups(gs){return gs.slice().sort((a,b)=>((b.result?b.result.score:-1)-(a.result?a.result.score:-1)))}
+function drawLive(){
+  const box=$('#grLive');
+  const s=LIVE&&LIVE.session;
+  if(!s){box.innerHTML='';return}
+  const a=LIVE.activity||{title:'(deleted activity)',questions:[]};
+  const gs=LIVE.groups||[];
+  const done=gs.filter(g=>g.result).length;
+  let h='<div class="card" style="border:2px solid var(--brand)"><div class="row"><h2 class="grow" style="margin:0">🎮 '+esc(a.title)+'</h2><span class="pill open">'+({join:'Groups ready',work:'Working',results:'Results',answers:'Going over answers'}[s.phase]||s.phase)+'</span></div>';
+  if(s.phase==='join'){
+    h+='<p class="small muted">Show the TV screen. Each group\'s phone handler scans the group\'s QR code (or types the code at the class address). Tap Start when everyone is in place.</p>';
+    h+='<div class="row"><button id="lvStart">▶ Start ('+s.minutes+' min)</button><button class="secondary" id="lvTv">📺 TV screen</button><button class="ghost" id="lvShuffle">🔀 Make new groups</button><button class="danger" id="lvCancel">Cancel</button></div>';
+  } else if(s.phase==='work'){
+    h+='<div class="bigtime" id="grClock">'+clock()+'</div><p class="small muted" style="text-align:center">'+done+' of '+gs.length+' groups submitted</p>';
+    h+='<div class="row"><button class="secondary" id="lvMore">+1 min</button><button class="secondary" id="lvTv">📺 TV screen</button><button id="lvStop">⏹ Stop and show results</button></div>';
+  } else if(s.phase==='results'){
+    h+='<div class="row"><button id="lvAnswers">💬 Go over the answers</button><button class="secondary" id="lvTv">📺 TV screen</button><button class="ghost" id="lvBack">Back to work</button><button class="danger" id="lvEnd">✔ End</button></div>';
+  } else if(s.phase==='answers'){
+    const k=Math.min(s.showItem||0,a.questions.length-1),q=a.questions[k];
+    h+='<div class="row"><button class="secondary" id="lvPrev"'+(k<=0?' disabled':'')+'>◀</button><b class="grow" style="text-align:center">Question '+(k+1)+' of '+a.questions.length+'</b><button class="secondary" id="lvNext"'+(k>=a.questions.length-1?' disabled':'')+'>▶</button></div>';
+    if(q) h+='<div style="margin-top:10px">'+K.answerHtml(full(q),{number:k+1})+'</div><div class="row small" style="margin-top:8px">'+gs.map(g=>{const d=g.result&&g.result.detail?g.result.detail[q.id]:null;
+      return '<span class="pill" style="background:#fff;border:1.5px solid '+esc(g.color)+'">'+esc(g.emoji+' '+g.name)+': '+(d?(d.correct===true?'✅':d.earned>0?'◐':d.correct===false?'❌':'📝')+' '+d.earned:'—')+'</span>'}).join('')+'</div>';
+    h+='<div class="row" style="margin-top:10px"><button class="secondary" id="lvTv">📺 TV screen</button><button class="ghost" id="lvResults">🏁 Results</button><button class="danger" id="lvEnd">✔ End</button></div>';
+  }
+  h+='<div class="ggrid">'+(s.phase==='results'?rankGroups(gs):gs).map((g,i)=>{
+    const pr=g.progress||{},tot=pr.total||a.questions.length||1,ans=g.result?tot:(pr.answered||0);
+    let body='';
+    if(s.phase==='join') body='<div style="text-align:center">'+qrSVG(joinBase()+'/?g='+encodeURIComponent(g.token),120)+'<div class="small"><b>'+esc(g.token)+'</b></div></div>';
+    else body='<div class="gbar"><i style="width:'+Math.round(ans/tot*100)+'%;background:'+esc(g.color)+'"></i></div><div class="small">'+(g.result?'✅ Submitted · <b>'+g.result.score+' / '+g.result.max+'</b>':'Answered '+ans+' of '+tot)+'</div>';
+    return '<div class="gcard" style="border-color:'+esc(g.color)+'"><div class="row"><b class="grow" style="font-size:17px">'+(s.phase==='results'&&g.result?['🥇','🥈','🥉'][i]||'':'')+' '+esc(g.emoji+' '+g.name)+'</b>'+(g.result?'<button class="ghost" data-work="'+esc(g.id)+'" style="padding:4px 10px">View work</button>':'')+'</div>'+body+
+      '<div class="small" style="margin-top:6px">'+(g.people||[]).map(m=>(ROLE_ICON[m.role]||'🙋')+' '+esc(m.name)+(m.role!=='Member'?' <span class="muted">('+esc(m.role)+')</span>':'')).join('<br>')+'</div></div>';
+  }).join('')+'</div></div>';
+  box.innerHTML=h;
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f};
+  on('lvStart',()=>phase({phase:'work'}));
+  on('lvMore',()=>phase({addMinutes:1}));
+  on('lvStop',()=>phase({phase:'results'}));
+  on('lvBack',()=>phase({phase:'work'}));
+  on('lvAnswers',()=>phase({phase:'answers',showItem:0}));
+  on('lvResults',()=>phase({phase:'results'}));
+  on('lvPrev',()=>phase({showItem:Math.max(0,(s.showItem||0)-1)}));
+  on('lvNext',()=>phase({showItem:(s.showItem||0)+1}));
+  on('lvEnd',()=>phase({phase:'done'}));
+  on('lvCancel',()=>phase({phase:'done'}));
+  on('lvShuffle',async()=>{GR_PICK=s.activityId;await phase({phase:'done'});$('#grMin').value=s.minutes;window.scrollTo(0,document.getElementById('grSetup').offsetTop)});
+  on('lvTv',()=>{const w=window.open('/tv','_blank');if(!w)location.href='/tv'});
+  box.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{WORK={session:s.id,group:b.dataset.work};drawWork();document.getElementById('grWork').scrollIntoView({behavior:'smooth'})});
+}
+function joinBase(){return baseUrl()}
+function drawPast(){
+  const past=(S.groupSessions||[]).filter(x=>x.phase==='done').slice().reverse().slice(0,15);
+  $('#grPast').innerHTML=past.length?past.map(x=>{
+    const a=S.activities.find(y=>y.id===x.activityId);
+    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow"><b>'+esc(a?a.title:'(deleted activity)')+'</b><div class="small muted">'+esc(x.created)+'</div></div><div class="row small">'+(x.groups||[]).map(g=>{
+      const sub=S.submissions.find(z=>z.groupKey===x.id+'/'+g.id);
+      return '<button class="ghost" style="padding:4px 8px" data-pw="'+esc(x.id+'|'+g.id)+'">'+esc(g.emoji+' '+g.name)+(sub?' '+sub.score+'/'+sub.max:' —')+'</button>'}).join('')+'</div></div>'}).join(''):'<p class="muted">None yet.</p>';
+  $('#grPast').querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const [ss,g]=b.dataset.pw.split('|');WORK={session:ss,group:g};drawWork();document.getElementById('grWork').scrollIntoView({behavior:'smooth'})});
+  drawWork();
+}
+/** A group's work with feedback: what each answer was, right or wrong, the correct answer and why. */
+function drawWork(){
+  const box=$('#grWork');
+  if(!WORK){box.innerHTML='';return}
+  const sess=(S.groupSessions||[]).find(x=>x.id===WORK.session);
+  const g=sess&&(sess.groups||[]).find(x=>x.id===WORK.group);
+  const sub=S.submissions.find(z=>z.groupKey===WORK.session+'/'+WORK.group);
+  const a=sess&&S.activities.find(y=>y.id===sess.activityId);
+  if(!g||!sub||!a){box.innerHTML='';return}
+  const wasOpen=box.querySelector('input:focus');if(wasOpen) return;
+  box.innerHTML='<div class="card" style="border:2px solid '+esc(g.color)+'"><div class="row"><div class="grow"><h2 style="margin:0">'+esc(g.emoji+' '+g.name)+' — '+sub.score+' / '+sub.max+'</h2><div class="small muted">'+esc(a.title)+' · '+esc(sub.submittedAt)+'</div>'+
+    '<div class="small">'+(g.members||[]).map(id=>esc((S.students.find(x=>x.id===id)||{name:id}).name)+' ('+esc((g.roles||{})[id]||'Member')+')').join(', ')+'</div></div><button class="ghost" id="wkX">✕</button></div>'+workHtml(a,sub)+'</div>';
+  $('#wkX').onclick=()=>{WORK=null;box.innerHTML=''};
+  bindPoints(box,()=>{loadLive().then(renderGroups)});
+}
+
+// ---------- results for ILAW Planner ----------
+function resultsPackage(a){
+  const subs=S.submissions.filter(x=>x.activityId===a.id);
+  const groups={};
+  subs.filter(x=>x.groupKey).forEach(x=>{
+    if(groups[x.groupKey]) {groups[x.groupKey].members.push(studentName(x.studentId));return}
+    groups[x.groupKey]={name:x.groupName||'Group',members:[studentName(x.studentId)],score:x.score,max:x.max,submittedAt:x.submittedAt,
+      items:Object.fromEntries(Object.entries(x.detail||{}).map(([k,d])=>[k,{earned:d.earned,correct:d.correct}]))};
+  });
+  const items=a.questions.map(q=>{
+    const ds=Object.values(groups).length?Object.values(groups).map(g=>g.items[q.id]):subs.map(x=>(x.detail||{})[q.id]);
+    const got=ds.filter(Boolean);const pts=q.points==null?1:q.points;
+    return {id:q.id,type:q.type,text:q.text,points:pts,average:got.length?Math.round(got.reduce((t,d)=>t+(d.earned||0),0)/got.length*100)/100:null,
+      percentCorrect:got.length?Math.round(got.filter(d=>d.correct===true).length/got.length*100):null};
+  });
+  return {kind:'classroom-quiz-results',version:1,exportedAt:new Date().toISOString(),className:S.settings.className,
+    activity:{id:a.id,title:a.title,source:a.source||null},items,groups:Object.values(groups),
+    students:subs.map(x=>({id:x.studentId,name:studentName(x.studentId),group:x.groupName||'',score:x.score,max:x.max,submittedAt:x.submittedAt}))};
+}
+function sendResults(a,btn){
+  const text=JSON.stringify(resultsPackage(a));
+  const name='Results - '+a.title.replace(/[^\w\s.-]/g,'').slice(0,60)+'.json';
+  if(window.AndroidBridge&&AndroidBridge.sendToApp&&a.source&&a.source.app==='ilaw'){
+    const r=AndroidBridge.sendToApp('app.teacherapps.ilaw',name,'application/json',text);
+    if(r==='ok'){btn.textContent='✔ Sent to ILAW';return}
+  }
+  const blob=new Blob([text],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');
+  l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
+  btn.textContent='✔ Saved — open it in ILAW';
+}
+
 // camera scanning (works on localhost / https in browsers with BarcodeDetector, e.g. Chrome on Android)
 // ----- AR scanner: floats each student's name + score over their card in the live camera view -----
 let stream=null,arRAF=0,arDet=null,arBusy=false,arLastDetect=0;
@@ -679,11 +968,13 @@ $('#btnRestore').onclick=async()=>{
 async function boot(){
   try{INFO=await api('/api/info')}catch(e){}
   if(!INFO||!INFO.teacher){showLogin();return}
-  await load();rememberSubs();
+  await load();rememberSubs();await loadLive();
   $('#vLogin').classList.add('hide');$('#app').classList.remove('hide');$('#btnLogout').classList.toggle('hide',!!INFO.loopback);
   if(/TeacherAppsAndroid/.test(navigator.userAgent)) $('#appNote').classList.remove('hide');
   const m=location.hash.match(/student=([^&]+)/);
   if(m){CUR_STU=decodeURIComponent(m[1]);tab('scores');window.scrollTo(0,0)} else tab(TAB);
+  if(window.__pendingIncoming){openImport(window.__pendingIncoming);window.__pendingIncoming=null}
+  try{if(window.AndroidBridge&&AndroidBridge.takeIncoming){const x=AndroidBridge.takeIncoming();if(x){const o=JSON.parse(x);openImport(o.text)}}}catch(e){}
 }
 // ---------- live updates: refresh every few seconds and announce new submissions ----------
 let KNOWN=null,POLLING=false;
@@ -694,12 +985,13 @@ async function poll(){
   POLLING=true;
   try{
     await load();
+    if(liveSess()||(LIVE&&LIVE.session)) await loadLive();
     if(KNOWN){const fresh=S.submissions.filter(x=>!KNOWN.has(subKey(x)));if(fresh.length)announce(fresh)}
     rememberSubs();
     // redraw the open tab, but never while the teacher is typing or editing
     const a=document.activeElement;
     const typing=a&&a.id!=='scanIn'&&a.matches('textarea,input:not([type]),input[type=text],input[type=number],input[type=password],input[type=search]');
-    if(!typing&&!EDIT&&!IMPORTING&&(TAB==='home'||TAB==='acts'||TAB==='scores'))render();
+    if(!typing&&!EDIT&&!IMPORTING&&(TAB==='home'||TAB==='acts'||TAB==='scores'||TAB==='groups'))render();
   }catch(e){}
   POLLING=false;
 }
@@ -707,7 +999,10 @@ setInterval(poll,3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 let alertList=[],alertTimer=0;
 function announce(fresh){
+  const seen=new Set();
   for(const x of fresh){
+    if(x.groupKey){if(seen.has(x.groupKey))continue;seen.add(x.groupKey);
+      alertList.unshift({sid:x.studentId,text:(x.groupName||'A group')+' (group) submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max});continue}
     alertList.unshift({sid:x.studentId,text:studentName(x.studentId)+' submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max+(x.pending?' ('+x.pending+' to check)':'')});
   }
   alertList=alertList.slice(0,4);

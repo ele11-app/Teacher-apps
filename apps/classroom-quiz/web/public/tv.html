@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV · Classroom Quiz</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/android-bridge.js"></script>
+<script src="/qrcode.js"></script>
+<script src="/activity-kit.js"></script>
+<style>
+html,body{background:#0f1b2d;color:#fff}
+.wrap{max-width:none;padding:2vw 3vw}
+h1.big{font-size:clamp(24px,3vw,50px);margin:0 0 .6vw;text-align:center}
+.sub{text-align:center;opacity:.85;font-size:clamp(14px,1.4vw,24px);margin:0 0 1.4vw}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw}
+.grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.n1,.grid.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.team{background:#fff;color:#1f2a37;border-radius:18px;padding:1vw 1.2vw;border-left:14px solid #ccc;display:flex;gap:1.2vw;align-items:center}
+.team h2{margin:0 0 .3vw;font-size:clamp(18px,2vw,34px)}
+.team .code{font:800 clamp(15px,1.5vw,26px) ui-monospace,Menlo,monospace;letter-spacing:1px;margin-bottom:.4vw}
+.team .qr svg{display:block;width:min(24vh,13vw);height:min(24vh,13vw)}
+.team .ppl{font-size:clamp(12px,1.05vw,18px);line-height:1.4}
+.clock{font:800 clamp(60px,10vw,170px) ui-monospace,Menlo,monospace;text-align:center;line-height:1}
+.clock.late{color:#ff8a7a}
+.lane{display:flex;align-items:center;gap:1vw;margin:1.2vw 0;font-size:clamp(18px,2vw,32px);font-weight:700}
+.lane .nm{width:26%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .track{flex:1;height:clamp(18px,2.2vw,36px);background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.lane .track i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.lane .sc{width:16%;text-align:right}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:2vw;margin:2vw 0}
+.pod div{background:#fff;color:#1f2a37;border-radius:18px 18px 0 0;padding:1vw 1.5vw;text-align:center;min-width:16vw;font-weight:800;font-size:clamp(16px,1.8vw,30px)}
+.pod .p1{min-height:20vw}.pod .p2{min-height:15vw}.pod .p3{min-height:11vw}
+.pod .medal{font-size:clamp(34px,4vw,70px)}
+.ans{background:#fff;color:#1f2a37;border-radius:18px;padding:1.6vw;max-width:1100px;margin:0 auto;font-size:clamp(16px,1.4vw,24px)}
+.ans .ak-item{font-size:inherit}.ans .ak-q{font-size:1.25em}
+.marks{display:flex;flex-wrap:wrap;gap:1vw;justify-content:center;margin-top:1.4vw}
+.marks span{background:#fff;color:#1f2a37;border-radius:99px;padding:.5vw 1.2vw;font-weight:700;font-size:clamp(15px,1.4vw,24px);border:4px solid #ccc}
+.card{color:#1f2a37}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="vLogin" class="card hide" style="max-width:420px;margin:10vh auto">
+    <h2>Teacher login</h2>
+    <p class="small muted">The TV screen shows the groups' QR codes, the timer and the scores.</p>
+    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric">
+    <div id="pinMsg"></div>
+    <p><button class="big" id="btnPin">Show the TV screen</button></p>
+  </section>
+  <section id="vTv" class="hide"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=window.ActivityKit;K.injectCss();
+const ROLE_ICON={'Phone handler':'📱','Reader':'📖','Reporter':'🎤','Checker':'✅','Recorder':'✍️','Member':'🙋'};
+let L=null,INFO=null,BASE='',drawn='';
+async function api(url,body){
+  const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  const j=await r.json().catch(()=>({error:'No response'}));
+  if(r.status===401){$('#vLogin').classList.remove('hide');$('#vTv').classList.add('hide');throw new Error('login')}
+  if(!r.ok) throw new Error(j.error||'Error');
+  return j;
+}
+function base(){
+  const h=location.hostname;
+  if(h!=='localhost'&&h!=='127.0.0.1') return location.origin;
+  return INFO&&INFO.ips&&INFO.ips.length?'http://'+INFO.ips[0]+':'+INFO.port:location.origin;
+}
+function clock(){
+  const s=L.session;if(!s.endsAt)return {t:'',late:false};
+  const left=s.endsAt-(Date.now()-L.skew),t=Math.max(0,Math.round(left/1000));
+  return {t:left>0?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'Time\'s up!',late:left<=60000};
+}
+const full=q=>Object.assign({},q,{points:q.points==null?1:+q.points});
+function draw(){
+  const v=$('#vTv');
+  if(!L||!L.session){
+    const key='none';if(drawn===key)return;drawn=key;
+    v.innerHTML='<h1 class="big" style="margin-top:20vh">Classroom Quiz</h1><p class="sub">No group activity is running. On your phone, open <b>Groups</b> and tap <b>Make groups</b>.</p>';return;
+  }
+  const s=L.session,a=L.activity||{title:'',questions:[]},gs=L.groups||[];
+  if(s.phase==='join'){
+    const key='join'+s.id;if(drawn===key)return;drawn=key;
+    v.innerHTML='<h1 class="big">👥 '+esc(a.title)+'</h1><p class="sub">Phone handlers: connect to the hotspot and scan your group\'s code. Or open <b>'+esc(BASE.replace(/^http:\/\//,''))+'</b> and type the code.</p>'+
+      '<div class="grid n'+gs.length+'">'+gs.map(g=>'<div class="team" style="border-left-color:'+esc(g.color)+'"><div class="qr">'+qrSVG(BASE+'/?g='+encodeURIComponent(g.token),190)+'</div><div><h2>'+esc(g.emoji+' '+g.name)+'</h2><div class="code">'+esc(g.token)+'</div>'+
+        '<div class="ppl">'+(g.people||[]).map(m=>(ROLE_ICON[m.role]||'🙋')+' '+esc(m.name)+(m.role!=='Member'?' — <b>'+esc(m.role)+'</b>':'')).join('<br>')+'</div></div></div>').join('')+'</div>';
+    return;
+  }
+  if(s.phase==='work'){
+    if(drawn!=='work'+s.id){drawn='work'+s.id;
+      v.innerHTML='<h1 class="big">'+esc(a.title)+'</h1><div class="clock" id="clock"></div><div id="lanes" style="max-width:1200px;margin:2vw auto 0"></div>';}
+    const tot=a.questions.length||1;
+    $('#lanes').innerHTML=gs.map(g=>{const pr=g.progress||{},n=g.result?tot:Math.min(tot,pr.answered||0);
+      return '<div class="lane"><div class="nm">'+esc(g.emoji+' '+g.name)+'</div><div class="track"><i style="width:'+Math.round(n/tot*100)+'%;background:'+esc(g.color)+'"></i></div><div class="sc">'+(g.result?'✅ '+g.result.score:n+'/'+tot)+'</div></div>'}).join('');
+    tickClock();return;
+  }
+  if(s.phase==='results'){
+    const ranked=gs.slice().sort((x,y)=>((y.result?y.result.score:-1)-(x.result?x.result.score:-1)));
+    const key='res'+s.id+JSON.stringify(ranked.map(g=>[g.id,g.result&&g.result.score]));if(drawn===key)return;drawn=key;
+    const top=ranked.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean);
+    v.innerHTML='<h1 class="big">🏆 Results</h1><div class="pod">'+order.map(g=>{const r=ranked.indexOf(g);return '<div class="p'+(r+1)+'" style="border-top:10px solid '+esc(g.color)+'"><div class="medal">'+['🥇','🥈','🥉'][r]+'</div>'+esc(g.emoji+' '+g.name)+'<div>'+(g.result?g.result.score+' / '+g.result.max:'—')+'</div></div>'}).join('')+'</div>'+
+      '<div style="max-width:1100px;margin:0 auto">'+ranked.slice(3).map((g,i)=>'<div class="lane"><div class="nm">'+(i+4)+'. '+esc(g.emoji+' '+g.name)+'</div><div class="track"><i style="width:'+(g.result&&g.result.max?Math.round(g.result.score/g.result.max*100):0)+'%;background:'+esc(g.color)+'"></i></div><div class="sc">'+(g.result?g.result.score+'/'+g.result.max:'—')+'</div></div>').join('')+'</div>';
+    return;
+  }
+  if(s.phase==='answers'){
+    const k=Math.min(s.showItem||0,a.questions.length-1),q=a.questions[k];
+    const key='ans'+s.id+'/'+k;if(drawn===key)return;drawn=key;
+    if(!q){v.innerHTML='';return}
+    v.innerHTML='<p class="sub">Question '+(k+1)+' of '+a.questions.length+'</p><div class="ans">'+K.answerHtml(full(q),{number:k+1})+'</div><div class="marks">'+gs.map(g=>{const d=g.result&&g.result.detail?g.result.detail[q.id]:null;
+      return '<span style="border-color:'+esc(g.color)+'">'+esc(g.emoji+' '+g.name)+' '+(d?(d.correct===true?'✅':d.earned>0?'◐':d.correct===false?'❌':'📝'):'—')+'</span>'}).join('')+'</div>';
+  }
+}
+function tickClock(){const c=$('#clock');if(!c||!L||!L.session)return;const k=clock();c.textContent=k.t;c.classList.toggle('late',k.late)}
+async function poll(){
+  try{L=await api('/api/teacher/live');L.skew=Date.now()-L.now;$('#vLogin').classList.add('hide');$('#vTv').classList.remove('hide');draw()}catch(e){}
+}
+async function doLogin(){try{await api('/api/login',{pin:$('#pin').value});$('#pin').value='';poll()}catch(e){if(e.message!=='login')$('#pinMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>'}}
+$('#btnPin').onclick=doLogin;$('#pin').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+(async()=>{try{INFO=await api('/api/info')}catch(e){}BASE=base();poll();setInterval(poll,1500);setInterval(tickClock,500)})();
+</script>
+</body>
+</html>

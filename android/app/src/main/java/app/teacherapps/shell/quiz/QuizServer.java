@@ -20,6 +20,8 @@ import java.net.SocketException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.Charset;
+import java.io.RandomAccessFile;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -62,7 +64,10 @@ public final class QuizServer {
 
     private final int port;
     private final File dataFile;
+    private final File mediaDir;
     private final Files files;
+    /** How far each group has got (kept in memory only): "session/group" -> {answered, total, at}. */
+    private final Map<String, Object> progress = new LinkedHashMap<>();
     private final Object lock = new Object();
     private final SecureRandom random = new SecureRandom();
     private Map<String, Object> db;
@@ -76,6 +81,7 @@ public final class QuizServer {
     public QuizServer(int port, File dataFile, Files files) {
         this.port = port;
         this.dataFile = dataFile;
+        this.mediaDir = new File(dataFile.getAbsoluteFile().getParentFile(), "classroom-quiz-media");
         this.files = files;
     }
 
@@ -157,9 +163,10 @@ public final class QuizServer {
         if (!settings.containsKey("className")) settings.put("className", "My Class");
         if (!settings.containsKey("teacherPin")) settings.put("teacherPin", "1234");
         if (!settings.containsKey("baseUrl")) settings.put("baseUrl", "");
-        for (String k : new String[]{"students", "activities", "submissions", "tokens"}) {
+        for (String k : new String[]{"students", "activities", "submissions", "tokens", "groupSessions"}) {
             if (!(d.get(k) instanceof List)) d.put(k, new ArrayList<Object>());
         }
+        if (!(d.get("roleCounts") instanceof Map)) d.put("roleCounts", new LinkedHashMap<String, Object>());
         return d;
     }
 
@@ -286,10 +293,28 @@ public final class QuizServer {
 
     // ---------- grading ----------
 
+    /** An interactive item's answer: the JSON object the phone sent ({part: value}). */
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> answerObject(Object a) {
+        if (a instanceof Map) return (Map<String, Object>) a;
+        String t = str(a).trim();
+        if (t.startsWith("{")) {
+            try {
+                Object o = Json.parse(t);
+                if (o instanceof Map) return (Map<String, Object>) o;
+            } catch (RuntimeException ignored) {
+                // a broken answer counts as blank
+            }
+        }
+        return new LinkedHashMap<>();
+    }
+
     private static Map<String, Object> grade(Map<String, Object> activity, Map<String, Object> answers,
                                              Map<String, Object> manual) {
         if (manual == null) manual = new LinkedHashMap<>();
         if (answers == null) answers = new LinkedHashMap<>();
+        Set<String> hints = new HashSet<>();
+        for (String h : str(answers.get("_hints")).split(",")) if (!h.trim().isEmpty()) hints.add(h.trim());
         double total = 0, maxs = 0;
         int pending = 0;
         Map<String, Object> detail = new LinkedHashMap<>();
@@ -297,19 +322,40 @@ public final class QuizServer {
             Map<String, Object> q = map(qo);
             if (q == null) continue;
             String qid = str(q.get("id"));
-            double pts = truthy(q.get("points")) ? num(q.get("points"), 1) : 1;
+            Map<String, Object> key = map(q.get("key"));
+            double pts = key != null ? num(q.get("points"), 0) : truthy(q.get("points")) ? num(q.get("points"), 1) : 1;
             maxs += pts;
             Object a = answers.containsKey(qid) ? answers.get(qid) : "";
             String t = str(q.get("type"));
             double got;
-            if (t.equals("essay")) {
-                if (manual.containsKey(qid)) {
-                    got = num(manual.get(qid), 0);
-                } else {
-                    got = 0;
-                    pending++;
+            Boolean correct;
+            Map<String, Object> parts = null;
+            if (key != null) {
+                // interactive item: each part (card, count, tap, goal, point) is graded on its own
+                Map<String, Object> v = answerObject(a);
+                parts = new LinkedHashMap<>();
+                double sum = 0;
+                int n = 0;
+                for (Object so : list(key.get("slots"))) {
+                    Map<String, Object> slot = map(so);
+                    if (slot == null) continue;
+                    double sc = Slots.score(slot, v.get(str(slot.get("id"))));
+                    parts.put(str(slot.get("id")), round2(sc));
+                    sum += sc;
+                    n++;
                 }
-                detail.put(qid, obj("earned", got, "correct", null));
+                if (n == 0) {
+                    got = 0;
+                    correct = null;
+                } else {
+                    double frac = sum / n;
+                    got = round2(pts * frac);
+                    correct = frac >= 1 - 1e-9;
+                }
+            } else if (t.equals("essay")) {
+                got = 0;
+                correct = null;
+                if (!manual.containsKey(qid)) pending++;
             } else {
                 boolean ok;
                 if (t.equals("short")) {
@@ -323,9 +369,15 @@ public final class QuizServer {
                     ok = norm(a).equals(norm(q.get("answer")));
                 }
                 got = ok ? pts : 0;
-                if (manual.containsKey(qid)) got = num(manual.get(qid), 0);
-                detail.put(qid, obj("earned", got, "correct", ok));
+                correct = ok;
             }
+            boolean usedHint = hints.contains(qid) && truthy(q.get("hint"));
+            if (usedHint) got = Math.max(0, round2(got - (q.containsKey("hintCost") ? num(q.get("hintCost"), 0.5) : 0.5)));
+            if (manual.containsKey(qid)) got = num(manual.get(qid), 0);
+            Map<String, Object> d = obj("earned", got, "correct", correct);
+            if (parts != null) d.put("parts", parts);
+            if (usedHint) d.put("hint", true);
+            detail.put(qid, d);
             total += got;
         }
         return obj("score", round2(total), "max", round2(maxs), "pending", pending, "detail", detail);
@@ -341,18 +393,32 @@ public final class QuizServer {
         }
     }
 
+    /** What the students' phones receive: the questions without their answers. */
     private static Map<String, Object> publicActivity(Map<String, Object> a) {
         List<Object> qs = new ArrayList<>();
         for (Object qo : list(a.get("questions"))) {
             Map<String, Object> q = map(qo);
             if (q == null) continue;
-            Map<String, Object> pq = new LinkedHashMap<>();
-            for (String k : new String[]{"id", "type", "text", "choices", "points"}) pq.put(k, q.get(k));
+            Map<String, Object> pq;
+            if (map(q.get("pub")) != null) {
+                // interactive item: its student version was made by the activity kit when the teacher saved it
+                pq = new LinkedHashMap<>(map(q.get("pub")));
+                pq.put("id", q.get("id"));
+                pq.put("type", q.get("type"));
+                if (q.containsKey("text")) pq.put("text", q.get("text"));
+                pq.put("points", q.get("points"));
+            } else {
+                pq = new LinkedHashMap<>();
+                for (String k : new String[]{"id", "type", "text", "choices", "points", "media", "table", "hint", "hintCost"}) {
+                    if (q.containsKey(k)) pq.put(k, q.get(k));
+                }
+            }
             qs.add(pq);
         }
         return obj("id", a.get("id"), "title", a.get("title"),
                 "instructions", a.containsKey("instructions") ? a.get("instructions") : "",
-                "questions", qs, "showScore", bool(a.get("showScore"), true));
+                "questions", qs, "showScore", bool(a.get("showScore"), true),
+                "showFeedback", bool(a.get("showFeedback"), false), "minutes", a.get("minutes"));
     }
 
     // ---------- network addresses ----------
@@ -434,6 +500,8 @@ public final class QuizServer {
         Map<String, String> headers = new LinkedHashMap<>();
         byte[] body = new byte[0];
         boolean loopback;
+        long length;
+        InputStream in;
     }
 
     private static final class Response {
@@ -441,6 +509,10 @@ public final class QuizServer {
         String type = "application/json; charset=utf-8";
         byte[] body = new byte[0];
         Map<String, String> headers = new LinkedHashMap<>();
+        /** A file sent from the disk (pictures and videos), from byte fileStart, fileLength bytes. */
+        File file;
+        long fileStart;
+        long fileLength;
     }
 
     private void handle(Socket s) {
@@ -452,7 +524,14 @@ public final class QuizServer {
             req.loopback = s.getInetAddress() != null && s.getInetAddress().isLoopbackAddress();
             Response res;
             try {
-                res = route(req);
+                if (req.method.equals("POST") && req.path.equals("/api/teacher/media")) {
+                    res = isTeacher(req) ? uploadMedia(req) : error("Please log in as teacher.", 401);
+                } else if (req.length > 25_000_000) {
+                    res = error("This is too large to send.", 400);
+                } else {
+                    readBody(req);
+                    res = route(req);
+                }
             } catch (Exception e) {
                 res = error("Server error: " + e.getMessage(), 500);
             }
@@ -502,29 +581,32 @@ public final class QuizServer {
             int c = h.indexOf(':');
             if (c > 0) r.headers.put(h.substring(0, c).trim().toLowerCase(Locale.ROOT), h.substring(c + 1).trim());
         }
-        int len = 0;
         try {
-            len = Integer.parseInt(r.headers.containsKey("content-length") ? r.headers.get("content-length") : "0");
+            r.length = Long.parseLong(r.headers.containsKey("content-length") ? r.headers.get("content-length") : "0");
         } catch (NumberFormatException ignored) {
-            len = 0;
+            r.length = 0;
         }
-        if (len > 5_000_000) throw new IOException("Body too large");
-        if (len > 0) {
-            byte[] body = new byte[len];
-            int off = 0;
-            while (off < len) {
-                int n = in.read(body, off, len - off);
-                if (n < 0) break;
-                off += n;
-            }
-            r.body = body;
-        }
+        r.in = in;
         return r;
+    }
+
+    private static void readBody(Request r) throws IOException {
+        int len = (int) Math.max(0, r.length);
+        if (len <= 0) return;
+        byte[] body = new byte[len];
+        int off = 0;
+        while (off < len) {
+            int n = r.in.read(body, off, len - off);
+            if (n < 0) break;
+            off += n;
+        }
+        r.body = body;
     }
 
     private static String reason(int code) {
         switch (code) {
             case 200: return "OK";
+            case 206: return "Partial Content";
             case 302: return "Found";
             case 400: return "Bad Request";
             case 401: return "Unauthorized";
@@ -539,7 +621,7 @@ public final class QuizServer {
         h.append("HTTP/1.1 ").append(res.status).append(' ').append(reason(res.status)).append("\r\n");
         h.append("Server: ClassroomQuiz/1.0\r\n");
         h.append("Content-Type: ").append(res.type).append("\r\n");
-        h.append("Content-Length: ").append(res.body.length).append("\r\n");
+        h.append("Content-Length: ").append(res.file != null ? res.fileLength : res.body.length).append("\r\n");
         h.append("Connection: close\r\n");
         if (!res.headers.containsKey("Cache-Control")) h.append("Cache-Control: no-cache\r\n");
         for (Map.Entry<String, String> e : res.headers.entrySet()) {
@@ -547,7 +629,21 @@ public final class QuizServer {
         }
         h.append("\r\n");
         out.write(h.toString().getBytes(UTF8));
-        if (!head) out.write(res.body);
+        if (!head && res.file != null) {
+            try (RandomAccessFile f = new RandomAccessFile(res.file, "r")) {
+                f.seek(res.fileStart);
+                byte[] buf = new byte[65536];
+                long left = res.fileLength;
+                while (left > 0) {
+                    int n = f.read(buf, 0, (int) Math.min(buf.length, left));
+                    if (n < 0) break;
+                    out.write(buf, 0, n);
+                    left -= n;
+                }
+            }
+        } else if (!head) {
+            out.write(res.body);
+        }
         out.flush();
     }
 
@@ -624,11 +720,22 @@ public final class QuizServer {
         MIME.put(".webmanifest", "application/manifest+json");
         MIME.put(".woff2", "font/woff2");
         MIME.put(".txt", "text/plain; charset=utf-8");
+        MIME.put(".jpeg", "image/jpeg");
+        MIME.put(".gif", "image/gif");
+        MIME.put(".webp", "image/webp");
+        MIME.put(".mp4", "video/mp4");
+        MIME.put(".m4v", "video/mp4");
+        MIME.put(".webm", "video/webm");
+        MIME.put(".3gp", "video/3gpp");
+        MIME.put(".mov", "video/quicktime");
+        MIME.put(".mp3", "audio/mpeg");
+        MIME.put(".m4a", "audio/mp4");
     }
 
     private Response staticFile(String path) throws IOException {
         if (path.isEmpty() || path.equals("/")) path = "/index.html";
         if (path.equals("/teacher")) path = "/teacher.html";
+        if (path.equals("/tv")) path = "/tv.html";
         String clean = decode(path);
         if (clean.contains("..") || clean.contains("\\")) return notFound();
         byte[] data = files.read(clean.substring(1));
@@ -703,6 +810,17 @@ public final class QuizServer {
                 return json(obj("student", st, "activities", acts, "done", done));
             }
         }
+        if (p.startsWith("/media/")) return mediaFile(p.substring(7), req.headers.get("range"));
+        if (p.equals("/api/group")) {
+            synchronized (lock) {
+                return groupInfo(param(req.query, "token"));
+            }
+        }
+        if (p.equals("/api/review")) {
+            synchronized (lock) {
+                return studentReview(param(req.query, "activity"), param(req.query, "student"), param(req.query, "token"));
+            }
+        }
         if (p.equals("/api/activity")) {
             synchronized (lock) {
                 Map<String, Object> a = find(col("activities"), param(req.query, "id"));
@@ -718,13 +836,15 @@ public final class QuizServer {
                     Map<String, Object> st = new LinkedHashMap<>(settings());
                     st.remove("teacherPin");
                     d.put("settings", st);
-                    for (String k : new String[]{"students", "activities", "submissions"}) d.put(k, db.get(k));
+                    for (String k : new String[]{"students", "activities", "submissions", "groupSessions"}) d.put(k, db.get(k));
                     return json(d);
                 }
+                if (p.equals("/api/teacher/live")) return json(liveState());
                 if (p.equals("/api/teacher/export.csv")) return exportCsv(param(req.query, "activity"));
                 if (p.equals("/api/teacher/backup")) {
                     Map<String, Object> d = new LinkedHashMap<>(db);
                     d.remove("tokens");
+                    d.put("media", mediaForBackup());
                     Response r = json(d);
                     r.headers.put("Content-Disposition", "attachment; filename=\"classroom-quiz-backup.json\"");
                     return r;
@@ -846,7 +966,7 @@ public final class QuizServer {
             Map<String, Object> raw = map(b.get("answers"));
             if (raw != null) {
                 for (Map.Entry<String, Object> e : raw.entrySet()) {
-                    String v = str(e.getValue());
+                    String v = e.getValue() instanceof Map || e.getValue() instanceof List ? Json.write(e.getValue()) : str(e.getValue());
                     answers.put(e.getKey(), v.length() > 5000 ? v.substring(0, 5000) : v);
                 }
             }
@@ -876,8 +996,22 @@ public final class QuizServer {
             return json(res);
         }
 
+        if (p.equals("/api/group/progress")) {
+            Object[] sg = findGroup(str(b.get("token")));
+            if (sg != null) {
+                Map<String, Object> session = map(sg[0]), group = map(sg[1]);
+                progress.put(str(session.get("id")) + "/" + str(group.get("id")),
+                        obj("answered", num(b.get("answered"), 0), "total", num(b.get("total"), 0), "at", (double) System.currentTimeMillis()));
+            }
+            return json(obj("ok", true));
+        }
+        if (p.equals("/api/group/submit")) return groupSubmit(str(b.get("token")), map(b.get("answers")));
+
         if (!p.startsWith("/api/teacher/")) return error("Unknown", 404);
         if (!isTeacher(req)) return error("Please log in as teacher.", 401);
+
+        if (p.equals("/api/teacher/groups/make")) return makeGroups(b);
+        if (p.equals("/api/teacher/groups/phase")) return groupPhase(b);
 
         if (p.equals("/api/teacher/activity")) {
             Map<String, Object> a = map(b.get("activity"));
@@ -888,6 +1022,8 @@ public final class QuizServer {
                 if (q != null && !truthy(q.get("id"))) q.put("id", hex(8));
             }
             if (!a.containsKey("questions")) a.put("questions", new ArrayList<Object>());
+            // pictures sent inside the activity (from ILAW) are kept as files, not in the data file
+            extractDataUrls(a);
             if (!truthy(a.get("id"))) {
                 a.put("id", hex(8));
                 a.put("created", new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date()));
@@ -910,12 +1046,13 @@ public final class QuizServer {
             removeWhere(col("activities"), "id", id);
             removeWhere(col("submissions"), "activityId", id);
             save();
+            cleanMedia();
             return json(obj("ok", true));
         }
         if (p.equals("/api/teacher/activity/toggle")) {
             Map<String, Object> a = find(col("activities"), b.get("id"));
             if (a != null) {
-                for (String k : new String[]{"open", "showScore", "allowRetake"}) {
+                for (String k : new String[]{"open", "showScore", "allowRetake", "showFeedback"}) {
                     if (b.containsKey(k)) a.put(k, truthy(b.get(k)));
                 }
                 save();
@@ -990,6 +1127,16 @@ public final class QuizServer {
                 manual.put(qid, Math.max(0, Math.min(mx, num(pts, 0))));
             }
             if (a != null) s.putAll(grade(a, map(s.get("answers")), manual));
+            // a group's work: the same score for every member of the group
+            String gk = str(s.get("groupKey"));
+            if (!gk.isEmpty()) {
+                for (Object oo : col("submissions")) {
+                    Map<String, Object> o = map(oo);
+                    if (o == null || o == s || !gk.equals(str(o.get("groupKey")))) continue;
+                    o.put("manual", new LinkedHashMap<>(manual));
+                    if (a != null) o.putAll(grade(a, map(o.get("answers")), map(o.get("manual"))));
+                }
+            }
             save();
             return json(obj("ok", true, "submission", s));
         }
@@ -1032,12 +1179,494 @@ public final class QuizServer {
             st.put("baseUrl", ""); // the phone finds its own hotspot address
             d.put("settings", st);
             d.put("tokens", col("tokens"));
+            Map<String, Object> media = map(d.remove("media"));
+            if (media != null) {
+                for (Map.Entry<String, Object> e : media.entrySet()) {
+                    if (!MEDIA_NAME.matcher(e.getKey()).matches()) continue;
+                    try {
+                        mediaDir.mkdirs();
+                        try (FileOutputStream out = new FileOutputStream(new File(mediaDir, e.getKey()))) {
+                            out.write(B64.decode(str(e.getValue())));
+                        }
+                    } catch (IOException | IllegalArgumentException ignored) {
+                        // a picture that cannot be restored is left out
+                    }
+                }
+            }
+            if (!(d.get("groupSessions") instanceof List)) d.put("groupSessions", new ArrayList<Object>());
+            if (!(d.get("roleCounts") instanceof Map)) d.put("roleCounts", new LinkedHashMap<String, Object>());
             db = d;
             save();
             return json(obj("ok", true, "students", list(d.get("students")).size(),
                     "activities", list(d.get("activities")).size(), "submissions", list(d.get("submissions")).size()));
         }
         return error("Unknown", 404);
+    }
+
+
+    // ---------- pictures and videos ----------
+
+    private static final Pattern MEDIA_NAME = Pattern.compile("^[a-f0-9]{40}\\.[a-z0-9]{2,5}$");
+    private static final Pattern DATA_URL = Pattern.compile("^data:([a-z]+/[a-z0-9.+-]+);base64,", Pattern.CASE_INSENSITIVE);
+
+    private static String extFor(String mime) {
+        switch (mime.toLowerCase(Locale.ROOT)) {
+            case "image/jpeg": return "jpg";
+            case "image/png": return "png";
+            case "image/gif": return "gif";
+            case "image/webp": return "webp";
+            case "image/svg+xml": return "svg";
+            case "video/mp4": return "mp4";
+            case "video/webm": return "webm";
+            case "video/3gpp": return "3gp";
+            case "video/quicktime": return "mov";
+            case "audio/mpeg": return "mp3";
+            default: return "bin";
+        }
+    }
+
+    private static String hexOf(byte[] d) {
+        StringBuilder b = new StringBuilder();
+        for (byte x : d) b.append(String.format("%02x", x & 0xff));
+        return b.toString();
+    }
+
+    /** Keeps bytes as a media file named by their content, so the same picture is stored once. */
+    private String saveMedia(byte[] bytes, String ext) throws IOException {
+        try {
+            String name = hexOf(MessageDigest.getInstance("SHA-1").digest(bytes)) + "." + ext;
+            mediaDir.mkdirs();
+            File f = new File(mediaDir, name);
+            if (!f.exists()) {
+                try (FileOutputStream out = new FileOutputStream(f)) {
+                    out.write(bytes);
+                }
+            }
+            return "/media/" + name;
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IOException(e);
+        }
+    }
+
+    /** Replaces every "data:...;base64," text inside the activity by a media file address. */
+    @SuppressWarnings("unchecked")
+    private void extractDataUrls(Object node) {
+        if (node instanceof Map) {
+            for (Map.Entry<String, Object> e : ((Map<String, Object>) node).entrySet()) {
+                Object v = e.getValue();
+                String saved = dataUrlToMedia(v);
+                if (saved != null) e.setValue(saved);
+                else extractDataUrls(v);
+            }
+        } else if (node instanceof List) {
+            List<Object> l = (List<Object>) node;
+            for (int i = 0; i < l.size(); i++) {
+                String saved = dataUrlToMedia(l.get(i));
+                if (saved != null) l.set(i, saved);
+                else extractDataUrls(l.get(i));
+            }
+        }
+    }
+
+    private String dataUrlToMedia(Object v) {
+        if (!(v instanceof String)) return null;
+        String t = (String) v;
+        if (!t.startsWith("data:")) return null;
+        Matcher m = DATA_URL.matcher(t);
+        if (!m.find()) return null;
+        try {
+            byte[] bytes = B64.decode(t.substring(m.end()));
+            return saveMedia(bytes, extFor(m.group(1)));
+        } catch (IOException | IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** POST /api/teacher/media?ext=mp4 with the file's bytes as the body (videos can be large). */
+    private Response uploadMedia(Request req) throws IOException {
+        String ext = param(req.query, "ext").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+        if (ext.isEmpty() || ext.length() > 5) ext = "bin";
+        if (req.length <= 0) return error("The file is empty.", 400);
+        if (req.length > 300_000_000L) return error("The file is too large (over 300 MB).", 400);
+        mediaDir.mkdirs();
+        File tmp = new File(mediaDir, "upload-" + hex(8) + ".tmp");
+        MessageDigest sha;
+        try {
+            sha = MessageDigest.getInstance("SHA-1");
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IOException(e);
+        }
+        long left = req.length;
+        try (FileOutputStream out = new FileOutputStream(tmp)) {
+            byte[] buf = new byte[65536];
+            while (left > 0) {
+                int n = req.in.read(buf, 0, (int) Math.min(buf.length, left));
+                if (n < 0) break;
+                out.write(buf, 0, n);
+                sha.update(buf, 0, n);
+                left -= n;
+            }
+        }
+        if (left > 0) {
+            tmp.delete();
+            return error("The upload was not complete. Please try again.", 400);
+        }
+        String name = hexOf(sha.digest()) + "." + ext;
+        File f = new File(mediaDir, name);
+        if (f.exists()) tmp.delete();
+        else if (!tmp.renameTo(f)) {
+            tmp.delete();
+            return error("Could not keep the file.", 500);
+        }
+        return json(obj("ok", true, "url", "/media/" + name));
+    }
+
+    /** Serves a picture or video, also in parts (video players ask for the part they play). */
+    private Response mediaFile(String name, String range) {
+        if (!MEDIA_NAME.matcher(name).matches()) return notFound();
+        File f = new File(mediaDir, name);
+        if (!f.isFile()) return notFound();
+        Response r = new Response();
+        String ext = name.substring(name.lastIndexOf('.'));
+        r.type = MIME.containsKey(ext) ? MIME.get(ext) : "application/octet-stream";
+        r.file = f;
+        long total = f.length();
+        r.fileStart = 0;
+        r.fileLength = total;
+        r.headers.put("Accept-Ranges", "bytes");
+        r.headers.put("Cache-Control", "max-age=31536000, immutable");
+        if (range != null) {
+            Matcher m = Pattern.compile("bytes=(\\d*)-(\\d*)").matcher(range.trim());
+            if (m.matches() && !(m.group(1).isEmpty() && m.group(2).isEmpty())) {
+                long a, z;
+                if (m.group(1).isEmpty()) {
+                    a = Math.max(0, total - Long.parseLong(m.group(2)));
+                    z = total - 1;
+                } else {
+                    a = Long.parseLong(m.group(1));
+                    z = m.group(2).isEmpty() ? total - 1 : Math.min(total - 1, Long.parseLong(m.group(2)));
+                }
+                if (a < total && a <= z) {
+                    r.status = 206;
+                    r.fileStart = a;
+                    r.fileLength = z - a + 1;
+                    r.headers.put("Content-Range", "bytes " + a + "-" + z + "/" + total);
+                }
+            }
+        }
+        return r;
+    }
+
+    /** Removes media files that no activity uses any more (after a few hours, so new uploads are safe). */
+    private void cleanMedia() {
+        File[] all = mediaDir.listFiles();
+        if (all == null) return;
+        String used = Json.write(col("activities"));
+        long old = System.currentTimeMillis() - 6L * 3600 * 1000;
+        for (File f : all) {
+            if (f.getName().endsWith(".tmp") ? f.lastModified() < old : !used.contains(f.getName()) && f.lastModified() < old) f.delete();
+        }
+    }
+
+    /** Pictures (up to 5 MB each) go into backups; videos stay on the phone. */
+    private Map<String, Object> mediaForBackup() {
+        Map<String, Object> out = new LinkedHashMap<>();
+        File[] all = mediaDir.listFiles();
+        if (all == null) return out;
+        String used = Json.write(col("activities"));
+        for (File f : all) {
+            if (!MEDIA_NAME.matcher(f.getName()).matches() || f.length() > 5_000_000L || !used.contains(f.getName())) continue;
+            try {
+                out.put(f.getName(), B64.encode(readAll(new FileInputStream(f))));
+            } catch (IOException ignored) {
+                // left out of the backup
+            }
+        }
+        return out;
+    }
+
+    // ---------- group activities ----------
+
+    private static final String[] ROLES = {"Phone handler", "Reader", "Reporter", "Checker", "Recorder"};
+    private static final String[][] TEAMS = {
+            {"Eagles", "🦅", "#e4572e"}, {"Dolphins", "🐬", "#2e86ab"}, {"Turtles", "🐢", "#2f9e44"},
+            {"Bees", "🐝", "#e8a400"}, {"Owls", "🦉", "#7b4fb8"}, {"Tigers", "🐯", "#d9480f"},
+            {"Parrots", "🦜", "#0b7285"}, {"Whales", "🐳", "#364fc7"}};
+
+    private Map<String, Object> liveSession() {
+        List<Object> all = col("groupSessions");
+        for (int i = all.size() - 1; i >= 0; i--) {
+            Map<String, Object> s = map(all.get(i));
+            if (s != null && !"done".equals(str(s.get("phase")))) return s;
+        }
+        return null;
+    }
+
+    /** {session, group} for a group code, or null. */
+    private Object[] findGroup(String token) {
+        String t = token.trim();
+        if (t.isEmpty()) return null;
+        List<Object> all = col("groupSessions");
+        for (int i = all.size() - 1; i >= 0; i--) {
+            Map<String, Object> s = map(all.get(i));
+            if (s == null) continue;
+            for (Object go : list(s.get("groups"))) {
+                Map<String, Object> g = map(go);
+                if (g != null && str(g.get("token")).equalsIgnoreCase(t)) return new Object[]{s, g};
+            }
+        }
+        return null;
+    }
+
+    private String newGroupCode() {
+        String chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+        while (true) {
+            StringBuilder b = new StringBuilder("TEAM-");
+            for (int i = 0; i < 4; i++) b.append(chars.charAt(random.nextInt(chars.length())));
+            if (findGroup(b.toString()) == null) return b.toString();
+        }
+    }
+
+    private List<Object> membersOf(Map<String, Object> g) {
+        List<Object> out = new ArrayList<>();
+        Map<String, Object> roles = map(g.get("roles"));
+        for (Object id : list(g.get("members"))) {
+            Map<String, Object> st = find(col("students"), id);
+            out.add(obj("id", id, "name", st != null ? st.get("name") : str(id),
+                    "role", roles != null && roles.containsKey(str(id)) ? roles.get(str(id)) : "Member"));
+        }
+        return out;
+    }
+
+    private Map<String, Object> groupSubmission(String groupKey) {
+        for (Object so : col("submissions")) {
+            Map<String, Object> s = map(so);
+            if (s != null && groupKey.equals(str(s.get("groupKey")))) return s;
+        }
+        return null;
+    }
+
+    /** POST /api/teacher/groups/make {activityId, count, present: [ids], minutes}: new random groups with roles. */
+    private Response makeGroups(Map<String, Object> b) {
+        Map<String, Object> a = find(col("activities"), b.get("activityId"));
+        if (a == null) return error("Choose an activity first.", 400);
+        List<String> present = new ArrayList<>();
+        Set<String> want = new HashSet<>();
+        for (Object o : list(b.get("present"))) want.add(str(o));
+        for (Object so : col("students")) {
+            Map<String, Object> st = map(so);
+            if (st != null && (want.isEmpty() || want.contains(str(st.get("id"))))) present.add(str(st.get("id")));
+        }
+        if (present.size() < 2) return error("Add at least 2 students to the class list first.", 400);
+        int count = (int) Math.max(2, Math.min(8, Math.min(present.size(), num(b.get("count"), 5))));
+        Collections.shuffle(present, random);
+        List<List<String>> teams = new ArrayList<>();
+        for (int i = 0; i < count; i++) teams.add(new ArrayList<String>());
+        for (int i = 0; i < present.size(); i++) teams.get(i % count).add(present.get(i));
+        Map<String, Object> counts = map(db.get("roleCounts"));
+        List<Object> groups = new ArrayList<>();
+        int offset = random.nextInt(TEAMS.length);
+        for (int i = 0; i < count; i++) {
+            List<String> members = teams.get(i);
+            Map<String, Object> roles = new LinkedHashMap<>();
+            Set<String> taken = new HashSet<>();
+            // each role goes to the member who has had it the fewest times, so roles rotate across sessions
+            for (String role : ROLES) {
+                String best = null;
+                double bestCount = Double.MAX_VALUE;
+                for (String sid : members) {
+                    if (taken.contains(sid)) continue;
+                    Map<String, Object> mine = counts != null ? map(counts.get(sid)) : null;
+                    double c = mine != null ? num(mine.get(role), 0) : 0;
+                    if (c < bestCount) {
+                        best = sid;
+                        bestCount = c;
+                    }
+                }
+                if (best == null) break;
+                taken.add(best);
+                roles.put(best, role);
+            }
+            for (String sid : members) if (!roles.containsKey(sid)) roles.put(sid, "Member");
+            String[] team = TEAMS[(offset + i) % TEAMS.length];
+            groups.add(obj("id", "g" + (i + 1), "token", newGroupCode(), "name", team[0], "emoji", team[1], "color", team[2],
+                    "members", new ArrayList<Object>(members), "roles", roles));
+        }
+        Map<String, Object> live = liveSession();
+        if (live != null) live.put("phase", "done");
+        double minutes = Math.max(1, Math.min(120, num(b.get("minutes"), num(a.get("minutes"), 10))));
+        Map<String, Object> session = obj("id", hex(8), "activityId", a.get("id"), "created", now(), "phase", "join",
+                "minutes", minutes, "startedAt", 0.0, "endsAt", 0.0, "showItem", 0.0, "groups", groups);
+        List<Object> all = col("groupSessions");
+        all.add(session);
+        while (all.size() > 60) all.remove(0);
+        save();
+        return json(obj("ok", true, "session", session));
+    }
+
+    /** POST /api/teacher/groups/phase {sessionId, phase, addMinutes, showItem}: the teacher's controls. */
+    private Response groupPhase(Map<String, Object> b) {
+        Map<String, Object> s = find(col("groupSessions"), b.get("sessionId"));
+        if (s == null) return error("This group session is no longer there.", 400);
+        long nowMs = System.currentTimeMillis();
+        String phase = str(b.get("phase"));
+        if (phase.equals("work") && num(s.get("startedAt"), 0) == 0) {
+            s.put("startedAt", (double) nowMs);
+            s.put("endsAt", (double) (nowMs + (long) (num(s.get("minutes"), 10) * 60000)));
+            Map<String, Object> counts = map(db.get("roleCounts"));
+            for (Object go : list(s.get("groups"))) {
+                Map<String, Object> roles = map(map(go).get("roles"));
+                if (roles == null) continue;
+                for (Map.Entry<String, Object> e : roles.entrySet()) {
+                    Map<String, Object> mine = map(counts.get(e.getKey()));
+                    if (mine == null) {
+                        mine = new LinkedHashMap<>();
+                        counts.put(e.getKey(), mine);
+                    }
+                    String role = str(e.getValue());
+                    mine.put(role, num(mine.get(role), 0) + 1);
+                }
+            }
+            Map<String, Object> a = find(col("activities"), s.get("activityId"));
+            if (a != null) a.put("open", true);
+        }
+        if (java.util.Arrays.asList("join", "work", "results", "answers", "done").contains(phase)) s.put("phase", phase);
+        if (b.containsKey("addMinutes")) {
+            double base = Math.max(num(s.get("endsAt"), 0), nowMs);
+            s.put("endsAt", base + num(b.get("addMinutes"), 1) * 60000);
+        }
+        if (b.containsKey("showItem")) s.put("showItem", Math.max(0, num(b.get("showItem"), 0)));
+        save();
+        return json(obj("ok", true, "session", s));
+    }
+
+    /** GET /api/teacher/live: the group session now running, for the teacher's controls and the TV. */
+    private Map<String, Object> liveState() {
+        Map<String, Object> s = liveSession();
+        Map<String, Object> out = obj("now", (double) System.currentTimeMillis(), "session", s);
+        if (s == null) return out;
+        Map<String, Object> a = find(col("activities"), s.get("activityId"));
+        out.put("activity", a);
+        List<Object> groups = new ArrayList<>();
+        for (Object go : list(s.get("groups"))) {
+            Map<String, Object> g = new LinkedHashMap<>(map(go));
+            String gk = str(s.get("id")) + "/" + str(g.get("id"));
+            g.put("people", membersOf(map(go)));
+            g.put("progress", progress.get(gk));
+            Map<String, Object> sub = groupSubmission(gk);
+            if (sub != null) {
+                g.put("result", obj("score", sub.get("score"), "max", sub.get("max"), "pending", sub.get("pending"),
+                        "submittedAt", sub.get("submittedAt"), "detail", sub.get("detail"), "answers", sub.get("answers"),
+                        "submissionId", sub.get("id")));
+            }
+            groups.add(g);
+        }
+        out.put("groups", groups);
+        return out;
+    }
+
+    /** GET /api/group?token=TEAM-XXXX: what a group's phone shows. */
+    private Response groupInfo(String token) {
+        Object[] sg = findGroup(token);
+        if (sg == null) return error("Group code not found. Check the code on the TV or ask your teacher.", 404);
+        Map<String, Object> s = map(sg[0]), g = map(sg[1]);
+        if ("done".equals(str(s.get("phase")))) return error("This group activity has ended.", 400);
+        Map<String, Object> a = find(col("activities"), s.get("activityId"));
+        if (a == null) return error("The activity was deleted.", 400);
+        String gk = str(s.get("id")) + "/" + str(g.get("id"));
+        Map<String, Object> sub = groupSubmission(gk);
+        boolean show = bool(a.get("showScore"), true);
+        Map<String, Object> out = obj(
+                "group", obj("id", g.get("id"), "token", g.get("token"), "name", g.get("name"), "emoji", g.get("emoji"), "color", g.get("color"), "members", membersOf(g)),
+                "session", obj("id", s.get("id"), "phase", s.get("phase"), "endsAt", s.get("endsAt"), "now", (double) System.currentTimeMillis(), "minutes", s.get("minutes")),
+                "activity", "join".equals(str(s.get("phase"))) ? obj("id", a.get("id"), "title", a.get("title")) : publicActivity(a),
+                "submitted", sub != null,
+                "showFeedback", bool(a.get("showFeedback"), false));
+        if (sub != null && show) out.put("result", obj("score", sub.get("score"), "max", sub.get("max"), "pending", sub.get("pending")));
+        return json(out);
+    }
+
+    /** POST /api/group/submit {token, answers}: one grading for the group, saved for every member. */
+    private Response groupSubmit(String token, Map<String, Object> raw) {
+        Object[] sg = findGroup(token);
+        if (sg == null) return error("Group code not found.", 400);
+        Map<String, Object> s = map(sg[0]), g = map(sg[1]);
+        if ("done".equals(str(s.get("phase")))) return error("This group activity has ended.", 400);
+        Map<String, Object> a = find(col("activities"), s.get("activityId"));
+        if (a == null) return error("The activity was deleted.", 400);
+        String gk = str(s.get("id")) + "/" + str(g.get("id"));
+        if (groupSubmission(gk) != null && !bool(a.get("allowRetake"), false)) return error("Your group already submitted.", 400);
+        Map<String, Object> answers = new LinkedHashMap<>();
+        if (raw != null) {
+            for (Map.Entry<String, Object> e : raw.entrySet()) {
+                String v = e.getValue() instanceof Map || e.getValue() instanceof List ? Json.write(e.getValue()) : str(e.getValue());
+                answers.put(e.getKey(), v.length() > 5000 ? v.substring(0, 5000) : v);
+            }
+        }
+        Map<String, Object> graded = grade(a, answers, null);
+        String when = now();
+        removeWhere(col("submissions"), "groupKey", gk);
+        for (Object id : list(g.get("members"))) {
+            // the group's score replaces any earlier score of the member in this activity
+            for (int i = col("submissions").size() - 1; i >= 0; i--) {
+                Map<String, Object> o = map(col("submissions").get(i));
+                if (o != null && str(o.get("studentId")).equals(str(id)) && str(o.get("activityId")).equals(str(a.get("id")))) {
+                    col("submissions").remove(i);
+                }
+            }
+            Map<String, Object> sub = obj("id", hex(10), "activityId", a.get("id"), "studentId", id,
+                    "answers", new LinkedHashMap<>(answers), "manual", new LinkedHashMap<String, Object>(), "submittedAt", when,
+                    "groupKey", gk, "groupName", g.get("name"), "sessionId", s.get("id"));
+            sub.putAll(graded);
+            col("submissions").add(sub);
+        }
+        Map<String, Object> pr = map(progress.get(gk));
+        double all = pr != null ? num(pr.get("total"), 0) : 0;
+        progress.put(gk, obj("answered", all, "total", all, "at", (double) System.currentTimeMillis()));
+        save();
+        SubmitListener listener = submitListener;
+        if (listener != null) {
+            String result = fmt(graded.get("score")) + "/" + fmt(graded.get("max"));
+            try {
+                listener.onSubmit(str(g.get("emoji")) + " " + str(g.get("name")) + " (group)", str(a.get("title")), result);
+            } catch (RuntimeException ignored) {
+                // a notification problem must never lose a submission
+            }
+        }
+        Map<String, Object> res = obj("ok", true);
+        if (bool(a.get("showScore"), true)) {
+            res.put("score", graded.get("score"));
+            res.put("max", graded.get("max"));
+            res.put("pending", graded.get("pending"));
+        }
+        return json(res);
+    }
+
+    /** GET /api/review: after submitting, the answers with feedback (only when the teacher allows it). */
+    private Response studentReview(String activityId, String studentId, String token) {
+        Map<String, Object> sub = null;
+        Map<String, Object> a = null;
+        if (!token.isEmpty()) {
+            Object[] sg = findGroup(token);
+            if (sg == null) return error("Group code not found.", 404);
+            Map<String, Object> s = map(sg[0]);
+            a = find(col("activities"), s.get("activityId"));
+            sub = groupSubmission(str(s.get("id")) + "/" + str(map(sg[1]).get("id")));
+        } else {
+            a = find(col("activities"), activityId);
+            Map<String, Object> st = findStudentIgnoreCase(studentId);
+            if (st != null) {
+                for (Object so : col("submissions")) {
+                    Map<String, Object> x = map(so);
+                    if (x != null && str(x.get("studentId")).equals(str(st.get("id"))) && a != null
+                            && str(x.get("activityId")).equals(str(a.get("id")))) sub = x;
+                }
+            }
+        }
+        if (a == null || sub == null) return error("Submit your answers first.", 400);
+        if (!bool(a.get("showFeedback"), false)) return error("Your teacher will go over the answers with the class.", 403);
+        return json(obj("activity", a, "submission", obj("answers", sub.get("answers"), "detail", sub.get("detail"),
+                "score", sub.get("score"), "max", sub.get("max"), "pending", sub.get("pending"))));
     }
 
     private static void removeWhere(List<Object> lst, String key, String value) {

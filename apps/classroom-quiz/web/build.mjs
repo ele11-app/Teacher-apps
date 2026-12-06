@@ -13,4 +13,6 @@ copyFileSync(require.resolve('jsqr/dist/jsQR.js'), 'dist/jsQR.js');
 if (existsSync('../../../shared/android-bridge.js')) {
   copyFileSync('../../../shared/android-bridge.js', 'dist/android-bridge.js');
 }
+// The interactive activity types, shared with ILAW Planner.
+copyFileSync('../../../shared/activity-kit.js', 'dist/activity-kit.js');
 console.log('Built dist/');
