@@ -238,6 +238,14 @@ export interface SessionPlan {
         accommodations: string;
     };
     waysForward: { homework: string; enrichment: string; remediation: string; family: string };
+    /** The final check of the finished session (lesson flow, materials, slides, sheets), when it ran. */
+    review?: SessionReview;
+}
+
+export interface SessionReview {
+    at: number;
+    summary: string;
+    fixes: { where: string; problem: string }[];
 }
 
 export interface SessionMaterials {

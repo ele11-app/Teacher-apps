@@ -17,6 +17,7 @@ import {
     DIFF_SCHEMA,
     STANDARDS_SCHEMA,
     TEST_PART_SCHEMA,
+    REVIEW_SCHEMA,
 } from './schemas';
 import {
     bowPrompt,
@@ -41,6 +42,8 @@ import {
     standardsPrompt,
     systemPrompt,
     testPartPrompt,
+    readReviewSource,
+    reviewPrompt,
 } from './prompts';
 import type { PlanInput } from './prompts';
 
@@ -518,4 +521,27 @@ export async function handleOcr(ctx: RouterContext): Promise<RouterResponse> {
 export async function handleAiStatus(ctx: RouterContext): Promise<RouterResponse> {
     const body = bodyOf(ctx);
     return json(await aiStatus(keyOf(body)));
+}
+
+/** The final check of one finished session: the AI returns corrected texts for the parts that are wrong or do not agree. */
+export async function handleReview(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const input = inputOr400(body);
+    if (isResponse(input)) return input;
+    const src = readReviewSource(body.source);
+    if (!src.groups.length) return error('Session ' + src.session + ' has nothing to check yet.', 400);
+    try {
+        const review = await generateJson({
+            system: systemPrompt(input.language),
+            prompt: reviewPrompt(input, src),
+            schema: REVIEW_SCHEMA,
+            maxTokens: 6000,
+            temperature: 0.2,
+            fresh: body.fresh === true,
+            key: keyOf(body),
+        });
+        return json({ review });
+    } catch (e) {
+        return failure(e, 'review ' + src.session);
+    }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import { BookOpen, Check, ChevronLeft, FileText, Presentation, RotateCcw, Save, Upload } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, FileText, Presentation, RotateCcw, Save, ShieldCheck, Upload } from 'lucide-react';
 import type { BuildTask } from '../types';
 import { PAPERS } from '../lib/exportDoc';
 import { downloadDocx } from '../lib/docxExport';
@@ -13,6 +13,8 @@ import ImsPanel from './ImsPanel';
 import PicturesPanel from './PicturesPanel';
 import type { PictureSlot } from './PicturesPanel';
 import SlidesPanel from './SlidesPanel';
+import ChecksPanel from './ChecksPanel';
+import type { CheckSlot } from './ChecksPanel';
 import type { SlideSlot } from './SlidesPanel';
 
 interface Props {
@@ -38,6 +40,9 @@ interface Props {
     slideSlots: SlideSlot[];
     onDownloadSlides: (k: number) => Promise<void>;
     onMakeSlides: (k: number) => void;
+    /** What the final check of each session corrected. */
+    checkSlots: CheckSlot[];
+    onCheckSession: (k: number) => void;
 }
 
 /** The three files a teacher takes from a plan: big tiles, one row. */
@@ -47,7 +52,7 @@ const tileOn = ' !border-amber-500 !bg-amber-50 ring-1 ring-amber-400';
 const small =
     'inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 shadow-sm transition hover:border-amber-400 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50';
 
-type Panel = '' | 'slides' | 'ims' | 'pics';
+type Panel = '' | 'slides' | 'ims' | 'pics' | 'checks';
 
 export default function PlanView(props: Props) {
     const { docRef, html } = props;
@@ -160,10 +165,21 @@ export default function PlanView(props: Props) {
                             <Upload className="h-4 w-4" /> Pictures
                         </button>
                     )}
+                    {props.checkSlots.length > 0 && (
+                        <button
+                            type="button"
+                            className={small + ' justify-center' + (panel === 'checks' ? ' !border-amber-500 !bg-amber-100' : '')}
+                            disabled={props.building}
+                            onClick={() => toggle('checks')}
+                            aria-pressed={panel === 'checks'}
+                        >
+                            <ShieldCheck className="h-4 w-4" /> Final check
+                        </button>
+                    )}
                     <label
                         className={
                             'flex min-w-0 items-center rounded-lg border border-stone-300 bg-white text-sm shadow-sm focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-200' +
-                            (props.pictureSlots.length ? '' : ' col-span-2 sm:col-span-1')
+                            ((props.pictureSlots.length ? 1 : 0) + (props.checkSlots.length ? 1 : 0) === 1 ? '' : ' col-span-2')
                         }
                     >
                         <span className="shrink-0 pl-3 text-stone-500">Paper</span>
@@ -187,6 +203,8 @@ export default function PlanView(props: Props) {
                 {panel === 'slides' && <SlidesPanel slots={props.slideSlots} disabled={props.building} onDownload={props.onDownloadSlides} onMake={props.onMakeSlides} />}
 
                 {panel === 'ims' && <ImsPanel items={ims} disabled={props.building} paperLabel={PAPERS[paper].label} onDownload={getIms} />}
+
+                {panel === 'checks' && !props.building && <ChecksPanel slots={props.checkSlots} disabled={props.building} onCheck={props.onCheckSession} />}
 
                 {props.canRegenerate && !props.building && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-3 text-sm">

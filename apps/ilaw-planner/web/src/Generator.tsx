@@ -48,8 +48,11 @@ import { diagramPng } from './lib/diagram';
 import type { RecheckNeed } from './lib/choosePictures';
 import { composeDeck, deckParts, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
+import { applyReview, reviewSource } from './lib/review';
+import type { ReviewFix, ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
 import type { SlideSlot } from './components/SlidesPanel';
+import type { CheckSlot } from './components/ChecksPanel';
 import { entryWhens, findWeek, termOf, termWordOf, weekLabel } from './lib/bowWeek';
 import {
     blocksOf,
@@ -228,7 +231,9 @@ const taskLabel = (key: string) =>
             ? 'PowerPoint ' + key.slice(1)
             : /^d\d+$/.test(key)
               ? 'Differentiation ' + key.slice(1)
-              : 'Session ' + key.slice(1);
+              : /^r\d+$/.test(key)
+                ? 'Final check ' + key.slice(1)
+                : 'Session ' + key.slice(1);
 
 /** Session of this plan whose end introduces a BoW performance task (null when it was given in an earlier part). */
 const ptGivenSession = (bow: BowContext, e: BowEntry): number | null => {
@@ -948,6 +953,8 @@ export default function Generator({
             ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
             ...(slidesOn ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
             ...(matsOn ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
+            // The final check of each finished session, like a master teacher reviewing it before class.
+            ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
             ...(ptRows.length ? ['pt'] : []),
             ...(snap.form.includeTest ? ['test'] : []),
         ];
@@ -966,6 +973,8 @@ export default function Generator({
         const usePics = useMats && snap.form.includePictures !== false;
         const prevMats = only ? materials : [];
         const prevSessions = only ? sessions : [];
+        const prevDecks = only ? decks : [];
+        const prevDiffs = only ? diffs : [];
         if (!only) {
             setMaterials(Array.from({ length: n }, () => null));
             setSessions(Array.from({ length: n }, () => null));
@@ -1119,12 +1128,12 @@ export default function Generator({
             });
 
         /** Session i's support sheet and extension task, made from its activity sheet and the plan's differentiation. */
-        const makeDiff = async (i: number, sp: SessionPlan, mats: SessionMaterials | null) => {
+        const makeDiff = async (i: number, sp: SessionPlan, mats: SessionMaterials | null): Promise<DiffSheets | null> => {
             const key = 'd' + i;
             if (!mats) {
                 setDiff(i, null);
                 updateTask(key, { status: 'error', error: 'The support and extension sheets of Session ' + i + ' need its learning materials.' });
-                return;
+                return null;
             }
             updateTask(key, { status: 'running', error: undefined });
             try {
@@ -1140,14 +1149,16 @@ export default function Generator({
                 if (!d) throw new Error('The sheets came back empty. Please retry.');
                 setDiff(i, d);
                 updateTask(key, { status: 'done' });
+                return d;
             } catch (e) {
                 setDiff(i, null);
                 updateTask(key, { status: 'error', error: 'Support and extension sheets for Session ' + i + ': ' + (e as Error).message });
+                return null;
             }
         };
 
         /** Session i's PowerPoint: the AI writes the slides of its lesson flow (in 1-2 parts); the app checks and keeps them. */
-        const makeDeck = async (i: number, sp: SessionPlan, mats: SessionMaterials | null) => {
+        const makeDeck = async (i: number, sp: SessionPlan, mats: SessionMaterials | null): Promise<SlideDeck | null> => {
             const key = 'p' + i;
             updateTask(key, { status: 'running', error: undefined });
             try {
@@ -1171,9 +1182,52 @@ export default function Generator({
                 if (usePics) dk = await addDeckPictures(dk);
                 setDeck(i, dk);
                 updateTask(key, { status: 'done' });
+                return dk;
             } catch (e) {
                 setDeck(i, null);
                 updateTask(key, { status: 'error', error: 'PowerPoint for Session ' + i + ': ' + (e as Error).message });
+                return null;
+            }
+        };
+
+        /**
+         * The final check of finished session i: the AI compares its lesson flow, materials, picture, slides and sheets,
+         * and the app puts its corrections in place. Never fails the session: without the check the parts stay as written.
+         */
+        const reviewSession = async (i: number, parts: ReviewParts) => {
+            const key = 'r' + i;
+            updateTask(key, { status: 'running', error: undefined });
+            try {
+                const fs = fr.sessions[i - 1];
+                const source = reviewSource(parts, fs ? fs.focus : '', fs ? fs.objectives : []);
+                const r = await withRetry(() => post<{ review: unknown }>('/api/plan/review', { input, source, fresh }));
+                const rv = r.review && typeof r.review === 'object' ? (r.review as Record<string, unknown>) : {};
+                const fixes: ReviewFix[] = (Array.isArray(rv.fixes) ? rv.fixes : [])
+                    .map((x) => (x && typeof x === 'object' ? (x as Record<string, unknown>) : {}))
+                    .map((x) => ({ id: String(x.id || '').trim(), problem: String(x.problem || ''), text: typeof x.text === 'string' ? x.text : '' }))
+                    .filter((x) => x.id);
+                const res = applyReview(parts, fixes);
+                const summary = typeof rv.summary === 'string' ? rv.summary.trim().slice(0, 400) : '';
+                const sp = { ...res.parts.sp, review: { at: Date.now(), summary, fixes: res.applied.map((a) => ({ where: a.where, problem: a.problem })) } };
+                setSessions((prev) => {
+                    const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
+                    copy[i - 1] = sp;
+                    return copy;
+                });
+                if (res.applied.length) {
+                    const m = res.parts.mats;
+                    if (m)
+                        setMaterials((prev) => {
+                            const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
+                            copy[i - 1] = m;
+                            return copy;
+                        });
+                    if (res.parts.deck) setDeck(i, res.parts.deck);
+                    if (res.parts.diff) setDiff(i, res.parts.diff);
+                }
+                updateTask(key, { status: 'done' });
+            } catch (e) {
+                updateTask(key, { status: 'error', error: 'Final check of Session ' + i + ': ' + (e as Error).message + ' The session itself is complete; retry to check it.' });
             }
         };
 
@@ -1240,7 +1294,12 @@ export default function Generator({
                     });
                     updateTask(k, { status: 'done' });
                     // The PowerPoint follows the finished lesson flow; the support and extension sheets follow its differentiation.
-                    await Promise.all([run.includes('p' + i) ? makeDeck(i, sp, mats) : null, run.includes('d' + i) ? makeDiff(i, sp, mats) : null]);
+                    const [dk, df] = await Promise.all([
+                        run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
+                        run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
+                    ]);
+                    // Last, the final check of the whole session, so all its parts agree.
+                    if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null });
                 } catch (e) {
                     updateTask(k, { status: 'error', error: (e as Error).message });
                     if (run.includes('p' + i)) {
@@ -1251,21 +1310,30 @@ export default function Generator({
                         setDiff(i, null);
                         updateTask('d' + i, { status: 'error', error: 'The support and extension sheets wait for Session ' + i + '. Use "Retry failed parts".' });
                     }
+                    if (run.includes('r' + i)) updateTask('r' + i, { status: 'error', error: 'The final check waits for Session ' + i + '. Use "Retry failed parts".' });
                 }
             });
 
-        // PowerPoints made again for sessions that are kept.
-        const deckJobs = run
-            .filter((k) => /^p\d+$/.test(k) && !run.includes('s' + k.slice(1)))
-            .map((k) => async () => {
-                const i = Number(k.slice(1));
+        // Sessions that are kept: their PowerPoint, support sheets and final check made again (the check comes last).
+        const keptJobs = Array.from({ length: n }, (_, j) => j + 1)
+            .filter((i) => !run.includes('s' + i) && (run.includes('p' + i) || run.includes('d' + i) || run.includes('r' + i)))
+            .map((i) => async () => {
                 const sp = prevSessions[i - 1];
                 if (!sp) {
-                    setDeck(i, null);
-                    updateTask(k, { status: 'error', error: 'Session ' + i + ' must be made first.' });
+                    ['p', 'd', 'r'].forEach((x) => {
+                        if (!run.includes(x + i)) return;
+                        if (x === 'p') setDeck(i, null);
+                        if (x === 'd') setDiff(i, null);
+                        updateTask(x + i, { status: 'error', error: 'Session ' + i + ' must be made first.' });
+                    });
                     return;
                 }
-                await makeDeck(i, sp, (useMats ? prevMats[i - 1] : null) || null);
+                const mats = (useMats ? prevMats[i - 1] : null) || null;
+                const [dk, df] = await Promise.all([
+                    run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
+                    run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
+                ]);
+                if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null });
             });
 
         const testJob = async () => {
@@ -1325,21 +1393,7 @@ export default function Generator({
             }
         };
 
-        // Support and extension sheets made again for sessions that are kept.
-        const diffJobs = run
-            .filter((k) => /^d\d+$/.test(k) && !run.includes('s' + k.slice(1)))
-            .map((k) => async () => {
-                const i = Number(k.slice(1));
-                const sp = prevSessions[i - 1];
-                if (!sp) {
-                    setDiff(i, null);
-                    updateTask(k, { status: 'error', error: 'Session ' + i + ' must be made first.' });
-                    return;
-                }
-                await makeDiff(i, sp, (useMats ? prevMats[i - 1] : null) || null);
-            });
-
-        await Promise.all([runPool([...sessionJobs, ...deckJobs, ...diffJobs], 3), testJob(), ptJob()]);
+        await Promise.all([runPool([...sessionJobs, ...keptJobs], 3), testJob(), ptJob()]);
         setStage('done');
     };
 
@@ -1655,6 +1709,8 @@ export default function Generator({
         const parts = [key];
         if (/^s\d+$/.test(key) && snapshot.form.includeSlides !== false) parts.push('p' + k);
         if (/^s\d+$/.test(key) && snapshot.form.includeMaterials !== false) parts.push('d' + k);
+        // Anything made again is checked again with the rest of its session.
+        if (/^[spd]\d+$/.test(key)) parts.push('r' + k);
         buildPlan(frame, snapshot, true, parts);
     };
 
@@ -1672,6 +1728,17 @@ export default function Generator({
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [frame, snapshot, decks, tasks, sessions, materials, assessment, ptasks]);
+
+    /** What the final check of each session found and corrected (sessions checked so far). */
+    const checkSlots: CheckSlot[] = useMemo(() => {
+        if (!frame) return [];
+        return frame.sessions
+            .map((fs) => {
+                const sp = sessions[fs.session - 1];
+                return sp && sp.review ? { k: fs.session, focus: fs.focus, ...sp.review } : null;
+            })
+            .filter((x): x is CheckSlot => x !== null);
+    }, [frame, sessions]);
 
     /** Builds session k's PowerPoint (.pptx) on this device and downloads it. */
     const downloadSlides = async (k: number) => {
@@ -1708,6 +1775,8 @@ export default function Generator({
                 ...(p.data.decks ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
                 // Plans saved before the sheets existed can make them (Differentiation n in "Not satisfied with a part?").
                 ...(p.data.form.includeMaterials !== false ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
+                // Plans saved before the final check existed can run it (Final check n in "Not satisfied with a part?").
+                ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
                 ...(hasPt ? ['pt'] : []),
                 ...(p.data.form.includeTest ? ['test'] : []),
             ];
@@ -1874,6 +1943,8 @@ export default function Generator({
                         slideSlots={slideSlots}
                         onDownloadSlides={downloadSlides}
                         onMakeSlides={(k) => regeneratePart('p' + k)}
+                        checkSlots={checkSlots}
+                        onCheckSession={(k) => regeneratePart('r' + k)}
                     />
                 )}
             </main>

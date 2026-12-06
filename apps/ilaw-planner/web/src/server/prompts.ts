@@ -281,6 +281,9 @@ export function systemPrompt(language: string): string {
         '5. INCLUSION: Plan support for learners who struggle (including struggling readers) and extension for advanced learners. Use examples from Filipino daily life and the local community (home, barangay, farm, sea, market, sari-sari store, fiesta).',
         '6. ACCURACY AND HONESTY: Content must be factually correct. Do not invent competency codes, page numbers, URLs, or book titles. If a detail is unknown, write a placeholder such as "(code per BoW/CG)" or "(verify with the curriculum guide)".',
         '7. LANGUAGE: Write every value in ' + lang + '. Use short, classroom-ready sentences. Keep each bullet under 30 words.',
+        '8. ONE CONSISTENT SET: the lesson plan, learning materials, pictures, slides, sheets and test are one set. Use the same facts, numbers, units, terms, names, categories and examples everywhere, and refer to a material or picture only for what it really contains. Every answer key must match its own question and be correct.',
+        '9. TEACHING QUALITY: write like a careful, well-trained teacher. Teach explicitly (explain, model with a worked example, then guided practice, then independent practice); ask questions that move from recall to reasoning; check understanding before moving on and give the expected answers; use realistic timing; and connect the lesson to the learners\' lives. When you list categories, stages or levels that an official body defines (e.g., PAGASA tropical cyclone categories, PHIVOLCS alert levels), use their exact names and values and do not leave any out unless you say that only some are shown.',
+        '10. CHECK BEFORE YOU ANSWER: reread your draft against these rules and the task, solve every question you wrote, and fix anything wrong, missing or inconsistent before returning it.',
         'Return only JSON that matches the schema. Never leave a required field empty; write "None" if truly not applicable.',
     ].join('\n');
 }
@@ -634,7 +637,8 @@ export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = ''):
             ' visualAid.diagram: when the best visual for this session is a map grid with coordinates, a bar or line graph, a cycle, a step-by-step process, or a timeline, give it as data and the app draws it exactly' +
             ' (kind; title; for coordinates/bar/line the axis titles, ranges, grid steps and units, and the points with their exact values; for a boundary or path on a coordinate grid, shape = the point labels in order; for cycle/flow/timeline, 3-8 items in order).' +
             ' Use only correct, standard values from the competency or the references (never made-up data; for practice data, say "sample data" in the title).' +
-            ' A diagram replaces the photo, so then leave visualAid.picture empty. Otherwise kind "none".',
+            ' A diagram replaces the photo, so then leave visualAid.picture empty, and make the visual aid title and board parts describe that same diagram. Otherwise kind "none".' +
+            ' The visual aid shows ONE thing: its title, board parts, caption and picture (or diagram) must all be about the same content.',
         printing
             ? '- Printing is available, but keep each sheet to one page.'
             : '- Printing is NOT available: keep the reading and the activity sheet short enough for the teacher to write on the board or manila paper and for learners to copy in their notebooks.',
@@ -642,6 +646,7 @@ export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = ''):
         '- Stay strictly within this session\'s objectives and the scope. Do not teach the next session\'s content.',
         '- ACCURACY: use only well-established facts that are taught in DepEd materials. Never invent names, places, dates, numbers, quotations, or organizations. Prefer fewer, well-known examples over many uncertain ones. Use the classification terms of DepEd and of official Philippine agencies (e.g., PHIVOLCS for volcanoes, PAGASA for weather). For facts that change over time (latest events, current figures), say "as of" a year you are sure of.',
         '- factCheck: list every specific date, number, statistic, and proper name you used, so the teacher can verify them quickly.',
+        '- BEFORE RETURNING, CHECK: (a) every activity task has its correct answer in answerKey, in the same order; (b) the reading, teacher\'s notes, activity data and visual aid use the same facts, numbers and terms; (c) the activity sheet contains every piece of data learners need; (d) the worked examples are solved correctly step by step; (e) the reading and tasks suit ' + p.gradeLevel + ' learners; (f) nothing teaches the next session\'s content.',
     ].filter((x): x is string => x !== null).join('\n');
 }
 
@@ -729,6 +734,7 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         ptaskLine(p, k),
         '- mainActivity: the central activity with 3-7 procedure steps.',
         '- materials: only available or free local materials.',
+        '- BEFORE RETURNING, CHECK: the minutes add up to exactly ' + p.minutes + '; every material is used at the right moment and only for what it contains; each guiding question has its expected answer in the learner actions; there is modeling before practice and a check for understanding before independent work; the exit ticket measures the knowledge or skills objective.',
         '- PICTURES: the only picture this app gives is the one in Visual Aid ' + k + 'D, when the materials above list one (call it "the picture in Visual Aid ' + k + 'D"; the teacher prints it' + (p.materialsAvailable.some((m) => /tv|projector/i.test(m)) ? ' or shows it on the TV/projector' : '') + ', or draws it). Otherwise, when learners must see something, the teacher draws or posts the Visual Aid (e.g., "Post Visual Aid ' + k + 'D" or "Draw ... on the board"), or shows a picture from the teacher\'s own reference named by its title and page. Never ask the teacher to show any other photo, picture, video, or slide.',
     ].filter((x): x is string => x !== null).join('\n');
 }
@@ -770,6 +776,7 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
         '- synthesis: a closing discussion question, an exit ticket with its expected answer, and a real-life connection.',
         '- formative: a quick check with 2-5 sample tasks (each with its answer), how it is given, how results are used (e.g., "If fewer than 75% answer 2 of 3 correctly, reteach ... at the start of the next session"), a simple scoring guide, and accommodations. Add one simple observation indicator for the affective objective (e.g., a checklist item the teacher ticks while learners work).' + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).assessment ? ' Align it with the BoW assessment for this competency: ' + (entryFor(p, k) as BowEntryIn).assessment + '.' : '') + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).performanceTask ? ' The BoW performance task is separate (done outside class): do not use it as the formative check.' : ''),
         '- waysForward: homework that needs no internet or special materials (or "None" if not appropriate for the grade), enrichment, remediation, and a simple family engagement idea.',
+        '- Every quick check task and the exit ticket must include its correct answer, and use the same facts and terms as the lesson flow and materials.',
         '- Keep each value to 1-3 short sentences.',
     ].filter((x): x is string => x !== null).join('\n');
 }
@@ -848,6 +855,7 @@ export function testPartPrompt(p: PlanInput, f: FrameIn, part: TestPart, taught 
             '- Stay strictly within the competency scope and grade level, and keep the reading load suitable. Write original items; do not copy released PISA items.',
             '- The unit must be doable with the available materials (if printing is not available, keep the stimulus short enough to write on the board or manila paper).',
             '- title: a short unit title. directions: one short sentence.',
+        '- BEFORE RETURNING, answer every item yourself from the stimulus: the key is correct, each item can be answered from the stimulus and what was taught, and the scoring guide matches the key.',
         ].join('\n');
     }
     return [
@@ -862,6 +870,7 @@ export function testPartPrompt(p: PlanInput, f: FrameIn, part: TestPart, taught 
         '- Use local Filipino contexts in item situations. Keep the reading load suitable for the grade.',
         '- objective: the label of the objective measured, exactly as listed above (e.g. "S1.2"). scoring: a brief rationale or rubric.',
         '- directions: short directions for this part.',
+        '- BEFORE RETURNING, answer every item yourself: exactly one correct answer (none for opinion), the key is right, the stem gives no clue to the answer, every item measures its objective with the facts and terms of the materials, and no two items test the same thing.',
     ].join('\n');
 }
 
@@ -1168,6 +1177,7 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
                 ? 'pictureSearch: for 3 to 5 other slides where a real photo helps learners understand (the hook, key concepts, real examples: a real object, place, organism, process, or event of the lesson), give 2-5 English search words, e.g., "Taal Volcano crater"; otherwise an empty string. Never for question, truefalse or example slides, abstract ideas, or people\'s faces.'
                 : 'pictureSearch is always an empty string.'),
         '9. NOTES: at most 60 words per slide: what the teacher says and does on this slide (from the teacher instructions of the phase) and the expected answers.',
+        '14. BEFORE RETURNING, CHECK: every slide follows its phase of the flow; facts, numbers and terms are exactly those of the materials; a slide showing a picture talks only about what that picture shows; every answer is correct and matches its question; no question slide shows its own answer.',
         '10. LANGUAGE: write the slide text, answers and notes in ' + p.language + '. Write an empty string, not "None", for an unused question, answer or pictureSearch.',
         checkHere ? '12. checkAnswers: the correct answer of each QUICK CHECK ITEM above, in the same order, short (shown on the slide after the check).' : '12. checkAnswers: an empty array.',
         exitHere ? '13. exitAnswer: a short model answer to the EXIT TICKET (shown on the slide after it).' : '13. exitAnswer: an empty string.',
@@ -1244,7 +1254,78 @@ export function diffPrompt(p: PlanInput, x: DiffSource): string {
         '2. extension = Extension Task ' + k + 'F for advanced learners: exactly what "Advanced" describes, deeper than the main activity (analyze, compare, evaluate, or create), finished within the same activity time. Use a local, real-life Filipino context when it fits.',
         '3. answerGuide is for the teacher only: the answers for the empty cells and the tasks of the support sheet, then what a good extension answer includes. Learner sheets never show answers.',
         '4. Write for ' + p.gradeLevel + ' learners: short sentences, words they know. Write everything in ' + p.language + '. Only facts that are correct for the lesson; no names of real private people.',
+        '5. BEFORE RETURNING, CHECK: the support sheet is the same activity made easier (same facts and terms as the main activity), the extension really goes deeper, and the answer guide answers every empty cell and task correctly.',
     ]
         .filter((line) => line !== '')
         .join('\n');
+}
+
+// ---------- Final check of a finished session (master teacher review) ----------
+
+export interface ReviewSourceIn {
+    session: number;
+    focus: string;
+    objectives: string[];
+    appFindings: string[];
+    groups: { title: string; info: string[]; fields: { id: string; text: string; note: string; removable: boolean }[] }[];
+}
+
+export function readReviewSource(raw: unknown): ReviewSourceIn {
+    const o = obj(raw);
+    const groups = (Array.isArray(o.groups) ? o.groups : []).slice(0, 20).map((g) => {
+        const go = obj(g);
+        const fields = (Array.isArray(go.fields) ? go.fields : []).slice(0, 220).map((f) => {
+            const fo = obj(f);
+            return { id: s(fo.id, 24), text: s(fo.text, fo.id === 'RD.text' ? 4000 : 1500), note: s(fo.note, 160), removable: fo.removable === true };
+        });
+        return { title: s(go.title, 240), info: sa(go.info, 40, 400), fields: fields.filter((f) => f.id) };
+    });
+    return {
+        session: n(o.session, 1, 10, 1),
+        focus: s(o.focus, 300),
+        objectives: sa(o.objectives, 5, 400),
+        appFindings: sa(o.appFindings, 10, 300),
+        groups: groups.filter((g) => g.fields.length),
+    };
+}
+
+export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
+    const L: string[] = [
+        'TASK: You are the master teacher doing the FINAL CHECK of Session ' + x.session + ' of a colleague\'s ILAW lesson plan before it is used in class.',
+        'The lesson flow, learning materials, PowerPoint slides and support/extension sheets below were written separately. Find every place where they are wrong or do not agree, and correct it.',
+        '',
+        'CLASS: ' + p.gradeLevel + ' ' + p.learningArea + ' | Language: ' + p.language + ' | ' + p.minutes + ' minutes',
+        'COMPETENCY: ' + p.competency + (p.competencyCode ? ' (' + p.competencyCode + ')' : ''),
+        'SESSION FOCUS: ' + x.focus,
+        x.objectives.length ? 'OBJECTIVES: ' + x.objectives.join(' / ') : '',
+        '',
+        'THE SESSION (each text has an id in brackets; "info" lines are facts you cannot change; texts marked * may be removed):',
+    ];
+    x.groups.forEach((g) => {
+        L.push('', '== ' + g.title + ' ==');
+        g.info.forEach((i) => L.push('info: ' + i));
+        g.fields.forEach((f) => L.push('[' + f.id + ']' + (f.removable ? '*' : '') + (f.note ? ' (' + f.note + ')' : '') + ': ' + (f.text || '(empty - missing)')));
+    });
+    if (x.appFindings.length) {
+        L.push('', 'PROBLEMS THE APP ALREADY FOUND (fix these):');
+        x.appFindings.forEach((f) => L.push('- ' + f));
+    }
+    L.push(
+        '',
+        'CHECK EVERYTHING, IN THIS ORDER:',
+        '1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo\'s subject.',
+        '2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide. Solve each one yourself. Fill every empty answer.',
+        '3. SAME FACTS EVERYWHERE: numbers, units, definitions, names, categories, steps and examples must be the same in the teacher\'s notes, reading, lesson flow, slides and sheets. When they differ, use the correct one everywhere.',
+        '4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).',
+        '5. SCOPE AND ALIGNMENT: everything must serve this session\'s objectives. Remove or rewrite content that belongs to later lessons.',
+        '6. CLASSROOM-READY: teacher lines must say exactly what to do or say; learner texts and slides must use words ' + p.gradeLevel + ' learners know. A slide that asks a question must not show its answer.',
+        '',
+        'RULES FOR YOUR ANSWER:',
+        '- fixes: one item per text to change: id = the id exactly as written in brackets; problem = what was wrong, in one short sentence for the teacher; text = the FULL corrected text that replaces the old one (same language as the plan: ' + p.language + '; about the same length; keep everything in it that was right).',
+        '- Change only what is wrong, does not agree, or would confuse learners. Do not rewrite texts that are correct just to improve style.',
+        '- To remove a text marked *, give text = "".',
+        '- Never invent facts, names, numbers, pages or sources. If nothing needs fixing, return an empty fixes list.',
+        '- summary: one sentence for the teacher on what you checked and fixed.',
+    );
+    return L.filter((l, i) => l !== '' || (i > 0 && L[i - 1] !== '')).join('\n');
 }

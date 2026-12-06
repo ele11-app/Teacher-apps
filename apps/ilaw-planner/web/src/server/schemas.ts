@@ -313,3 +313,16 @@ export const DIFF_SCHEMA: Schema = obj({
     }),
     answerGuide: strArr('For the teacher only: the answers for the empty cells and the tasks of the support sheet, then what a good extension answer includes (3-8 lines)'),
 });
+
+export const REVIEW_SCHEMA: Schema = obj({
+    fixes: {
+        type: 'array',
+        description: 'One item per text that must change (empty when everything is right)',
+        items: obj({
+            id: str('The id of the text, exactly as written in brackets'),
+            problem: str('What was wrong, in one short sentence for the teacher'),
+            text: str('The full corrected text that replaces the old one'),
+        }),
+    },
+    summary: str('One sentence for the teacher on what was checked and fixed'),
+});
