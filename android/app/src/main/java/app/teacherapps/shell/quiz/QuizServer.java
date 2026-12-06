@@ -53,7 +53,7 @@ public final class QuizServer {
 
     private static final Charset UTF8 = Charset.forName("UTF-8");
     private static final Charset LATIN1 = Charset.forName("ISO-8859-1");
-    private static final Pattern SPACES = Pattern.compile("(?U)\\s+");
+    private static final Pattern SPACES = Pattern.compile("[\\s\\u00a0\\u2007\\u202f\\u3000]+");
 
     private final int port;
     private final File dataFile;

@@ -115,7 +115,7 @@ public class QuizService extends Service {
             s.start();
             server = s;
             updateNotification();
-        } catch (Exception e) {
+        } catch (Throwable e) {
             Log.e(TAG, "Class server did not start", e);
             startError = "Could not start the class on port " + PORT
                     + ". Is another copy running (for example in Termux)? " + e.getMessage();
