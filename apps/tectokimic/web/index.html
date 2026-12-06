@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tectokimic</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <script src="./android-bridge.js"></script>
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#07101f" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="home" class="home-screen" aria-label="Welcome">
+        <div class="starfield" aria-hidden="true"></div>
+        <div class="home-copy">
+          <p class="eyebrow">An interactive Earth science journey</p>
+          <h1>TECTOKIMIC</h1>
+          <p class="home-subtitle">EARTH'S SURFACE &amp; CRUST</p>
+          <p class="home-creator">Created by <strong>KIM A. AMOR</strong></p>
+          <p class="home-description">Discover the world beneath your feet. Explore Earth's surface, journey through its inner layers, and learn how the moving crust shapes our planet.</p>
+          <p class="home-hint">CHOOSE A TOPIC TO BEGIN <span>→</span></p>
+        </div>
+        <div class="home-earth-wrap" aria-label="Slowly rotating planet Earth">
+          <div class="home-earth-glow"></div>
+          <div class="globe home-earth" id="homeGlobe"></div>
+        </div>
+        <nav class="home-menu" aria-label="Explore lessons">
+          <a href="#/surface"><span class="home-icon art-surface" aria-hidden="true"></span><span class="home-label">Surface</span></a>
+          <a href="#/layers"><span class="home-icon art-layers" aria-hidden="true"></span><span class="home-label">Layers</span></a>
+          <a href="#/crust"><span class="home-icon art-crust" aria-hidden="true"></span><span class="home-label">Crust</span></a>
+          <a href="#/plates"><span class="home-icon art-plates" aria-hidden="true"></span><span class="home-label">Plates</span></a>
+          <a href="#/activity"><span class="home-icon art-hotspots" aria-hidden="true"></span><span class="home-label">Hotspots</span></a>
+          <a href="#/safety"><span class="home-icon art-safety" aria-hidden="true"></span><span class="home-label">Safety</span></a>
+          <a href="#/quiz"><span class="home-icon art-quiz" aria-hidden="true"></span><span class="home-label">Quiz</span></a>
+        </nav>
+      </section>
+      <header class="hero">
+        <p class="eyebrow">Earth Science · Lessons 1 and 2</p>
+        <h1>TECTOKIMIC</h1>
+        <p class="lead">Explore the planet's surface, inner layers, and the moving crust.</p>
+      </header>
+      <main>
+        <a class="back-home" href="#/" aria-label="Back to home">← Back to Home</a>
+        <section id="surface" class="page">
+          <h2>Lesson 1 · Earth's Surface</h2>
+          <p>
+            From space, Earth looks mostly blue because oceans dominate. About
+            <b>71%</b> of the surface is covered by <b>water</b> (oceans, seas,
+            lakes, rivers) and only <b>29%</b> by <b>land</b> (continents and
+            islands). Drag the globe, switch map styles, and tap a place to fly
+            there.
+          </p>
+          <div class="card globe-card">
+            <div class="globe" id="globeA"><span class="badge">🌍 Earth</span></div>
+            <div class="tabs" id="mapTabs">
+              <button data-mode="satellite" class="on">Satellite</button
+              ><button data-mode="relief">Relief</button
+              ><button data-mode="night">Night lights</button
+              ><button data-mode="mask">Land vs water</button>
+            </div>
+            <label class="tog"><input type="checkbox" id="lblA" checked /> Show names on globe</label>
+            <p class="hint" id="mapNote">
+              Real satellite imagery wrapped on a 3D sphere. Drag to rotate.
+            </p>
+            <h4>Seven continents</h4>
+            <div class="chips" id="contChips"></div>
+            <h4>Five oceans</h4>
+            <div class="chips" id="oceanChips"></div>
+            <div class="info" id="surfaceInfo">
+              Tap a continent or ocean to rotate the globe to it.
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>Water vs land</h3>
+              <div class="donutwrap">
+                <div class="donut" id="donut">
+                  <span>71%<small>water</small></span>
+                </div>
+                <ul class="legend">
+                  <li><i style="background: #2b7fd4"></i>Water 71%</li>
+                  <li><i style="background: #5da35a"></i>Land 29%</li>
+                </ul>
+              </div>
+              <p class="hint" id="measured">Measuring the map image…</p>
+            </div>
+            <div class="card">
+              <h3>Make a guess</h3>
+              <p>What percent of Earth's surface do you think is water?</p>
+              <input type="range" id="guess" min="0" max="100" value="50" />
+              <div class="big"><span id="guessVal">50</span>%</div>
+              <button class="btn" id="reveal">Reveal answer</button>
+              <p class="info" id="guessOut" hidden></p>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>Why water matters</h3>
+              <p>
+                Oceans regulate climate, supply habitats for countless species,
+                and sustain all living things. The five oceans are the Pacific,
+                Atlantic, Indian, Southern, and Arctic.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Why land matters</h3>
+              <p>
+                Land is the foundation for homes, farms, and industries, and
+                gives space to plants, animals, and people. Seven continents:
+                Asia, Africa, North America, South America, Antarctica, Europe,
+                Australia.
+              </p>
+            </div>
+          </div>
+          <div class="card care">
+            <h3>Caring for land and water</h3>
+            <p>
+              Both resources are limited and connected. Save water, keep rivers
+              and seas free of trash, reduce plastic, plant trees to protect
+              soil, and use land responsibly so ecosystems and communities can
+              thrive.
+            </p>
+          </div>
+        </section>
+
+        <section id="layers" class="page">
+          <h2>Lesson 2 · Earth's Layers</h2>
+          <p>
+            Earth is built like layered shells. Tap a layer in the cutaway to
+            learn about it.
+          </p>
+          <div class="tabs" id="layerTabs"><button data-m="text" class="on">Textbook</button><button data-m="chem">Chemical</button><button data-m="mech">Mechanical</button></div>
+          <p class="hint" id="layerNote"></p>
+          <div class="card layerbox">
+            <svg
+              id="layerSvg"
+              viewBox="0 0 480 320"
+              role="img"
+              aria-label="Cutaway of Earth's layers"
+            ></svg>
+            <div>
+              <h3 id="layerTitle"></h3>
+              <p id="layerText"></p>
+              <div class="facts" id="layerFacts"></div>
+              <p class="hint">
+                Diagram is not to scale: the crust is far thinner than shown.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="crust" class="page">
+          <h2>The Upper Crust: Two Types</h2>
+          <p>
+            The <b>upper crust</b> is the thin, solid, outermost rock layer. It
+            is the only layer where life exists and where earthquakes, mountain
+            building, and eruptions happen. It comes in two types.
+          </p>
+          <div class="tabs" id="crustTabs">
+            <button data-c="cont" class="on">Continental</button
+            ><button data-c="ocean">Oceanic</button>
+          </div>
+          <div class="card grid2">
+            <div>
+              <svg
+                id="isoSvg"
+                viewBox="0 0 400 260"
+                role="img"
+                aria-label="Crust floating on mantle"
+              ></svg>
+              <label class="hint"
+                >Continental crust thickness: <b id="thickVal">35</b> km</label
+              >
+              <input type="range" id="thick" min="25" max="70" value="35" />
+              <p class="hint">
+                Thicker continental crust floats higher (mountains) and has a
+                deeper root. Simplified and exaggerated.
+              </p>
+            </div>
+            <div id="crustInfo"></div>
+          </div>
+          <div class="card tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Continental</th>
+                  <th>Oceanic</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Thickness</td>
+                  <td>about 30–70 km</td>
+                  <td>about 5–10 km</td>
+                </tr>
+                <tr>
+                  <td>Density</td>
+                  <td>lower (about 2.7 g/cm³)</td>
+                  <td>higher (about 3.0 g/cm³)</td>
+                </tr>
+                <tr>
+                  <td>Main rock</td>
+                  <td>Granite</td>
+                  <td>Basalt (dark, iron-rich)</td>
+                </tr>
+                <tr>
+                  <td>Forms</td>
+                  <td>Mountains, valleys, plains</td>
+                  <td>The seafloor</td>
+                </tr>
+                <tr>
+                  <td>Fate at collision</td>
+                  <td>Rides high</td>
+                  <td>Sinks (subducts)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Crust rocks and minerals form fertile soil and provide metals,
+            fossil fuels, and construction materials for industry, buildings,
+            and technology.
+          </p>
+        </section>
+
+        <section id="plates" class="page">
+          <h2>Moving Plates, Changing Surface</h2>
+          <p>
+            The crust and uppermost mantle form the rigid <b>lithosphere</b>,
+            broken into plates that slowly slide over the softer
+            <b>asthenosphere</b>. Where plates meet, the crust interacts with
+            the mantle below and shapes the world. Choose a boundary type:
+          </p>
+          <div class="tabs" id="bTabs">
+            <button data-b="sub" class="on">Subduction</button
+            ><button data-b="col">Collision</button
+            ><button data-b="div">Divergent</button
+            ><button data-b="tr">Transform</button>
+          </div>
+          <div class="card">
+            <div id="bSvg"></div>
+            <h3 id="bTitle"></h3>
+            <p id="bText"></p>
+          </div>
+          <div class="card globe-card plate-globe-card">
+            <h3>Global Tectonic Plate Boundaries</h3>
+            <p class="hint">Explore the major plate boundaries on a textured 3D Earth. Drag to rotate, pinch or use the zoom controls, and switch boundary types on or off.</p>
+            <div class="globe" id="plateGlobe" aria-label="Interactive 3D globe showing tectonic plate boundaries">
+              <span class="badge">🌍 Tectonic plates</span>
+            </div>
+            <div class="toggles" id="plateLayerToggles"></div>
+            <label class="tog"><input type="checkbox" id="plateLabels" checked /> Show plate names</label>
+            <div class="plate-boundary-legend">
+              <span><i style="background:#ff6b6b"></i>Convergent</span>
+              <span><i style="background:#4cf0ff"></i>Divergent</span>
+              <span><i style="background:#ffd166"></i>Transform</span>
+            </div>
+            <p class="hint">Boundary traces are simplified educational approximations of major global plate edges, not a survey-grade map.</p>
+          </div>
+        </section>
+
+        <section id="activity" class="page">
+          <h2>Where the Action Is</h2>
+          <p>
+            Active volcanoes, earthquake epicenters, and major mountain belts
+            cluster along plate boundaries. The Pacific
+            <b>Ring of Fire</b> rings the Pacific Ocean with volcanoes and
+            earthquakes. Toggle layers on the textured globe.
+          </p>
+          <div class="card globe-card">
+            <div class="globe" id="globeB"><span class="badge">🌍 Earth: plates, volcanoes, quakes</span></div>
+            <div class="toggles" id="layerToggles"></div>
+            <div class="toggles"><label><input type="checkbox" id="lblB" checked /> Plate &amp; feature names</label><label><input type="checkbox" id="lblS" /> Site names</label></div>
+            <div class="info" id="siteInfo">
+              Tap a site below to fly there. Positions are approximate.
+            </div>
+            <div class="sites" id="siteList"></div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>Volcanoes and earthquakes</h3>
+              <p>
+                When plates collide or grind past each other, stress builds
+                until rock breaks and fault lines slip, releasing energy that
+                shakes the ground. Plate motion also forces magma upward to form
+                volcanoes that spew lava, ash, and gas.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Mountain belts</h3>
+              <p>
+                Compression and uplift build ranges such as the Andes and the
+                Himalayas. Their locations trace past collisions between oceanic
+                and continental plates, or between two continental plates.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="safety" class="page">
+          <h2>Preparedness Saves Lives</h2>
+          <p>
+            Scientists use knowledge of the crust to predict natural events,
+            reduce risks, and prepare communities.
+          </p>
+          <div class="grid3">
+            <div class="card">
+              <h3>Before</h3>
+              <ul>
+                <li>Learn if you live near a fault or volcano</li>
+                <li>
+                  Prepare a go-bag: water, food, flashlight, first aid,
+                  documents
+                </li>
+                <li>Plan a family meeting place</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>During</h3>
+              <ul>
+                <li>Earthquake: Drop, Cover, Hold On</li>
+                <li>Stay away from windows and heavy objects</li>
+                <li>
+                  Near the coast, move to high ground after strong shaking
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>After</h3>
+              <ul>
+                <li>Expect aftershocks</li>
+                <li>Check for injuries and hazards</li>
+                <li>Follow official advisories and help neighbors</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="quiz" class="page">
+          <h2>Check Your Understanding</h2>
+          <div class="card" id="quizBox"></div>
+        </section>
+      </main>
+      <footer>
+        <p id="offlineStatus" class="hint">Preparing offline mode...</p>
+        Textures: Blue Marble imagery via the three-globe package. Diagrams are
+        simplified. Content based on the lesson on Earth's Surface and Earth's
+        Crust.
+      </footer>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

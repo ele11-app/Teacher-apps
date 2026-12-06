@@ -1,0 +1,2 @@
+Earth textures from the three-globe package (MIT License, (c) 2019 Vasco Asturiano),
+https://github.com/vasturiano/three-globe - example/img. Blue Marble and night images are based on NASA imagery.

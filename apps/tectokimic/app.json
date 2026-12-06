@@ -1,0 +1,32 @@
+{
+  "appId": "app.teacherapps.tectokimic",
+  "appName": "Tectokimic",
+  "themeColor": "#07101f",
+  "backgroundColor": "#07101f",
+  "orientation": "unspecified",
+  "systemFonts": true,
+  "checkFiles": [
+    "./icon.svg",
+    "./manifest.json",
+    "./android-bridge.js",
+    "./textures/earth-blue-marble.jpg",
+    "./textures/earth-water.png"
+  ],
+  "extraChecks": [
+    {
+      "label": "Earth pictures for the globes are inside the app",
+      "expr": "Promise.all(['earth-blue-marble.jpg', 'earth-topology.png', 'earth-night.jpg', 'earth-water.png'].map(n => fetch('./textures/' + n).then(r => r.blob().then(b => n + ' ' + r.status + ' ' + b.size)).catch(e => n + ' error'))).then(a => a.join(' | '))",
+      "expect": "^earth-blue-marble\\.jpg 200 [0-9]{6,}.*earth-topology\\.png 200 [0-9]{5,}.*earth-night\\.jpg 200 [0-9]{5,}.*earth-water\\.png 200 [0-9]{5,}$"
+    },
+    {
+      "label": "3D globe draws on the home screen",
+      "expr": "new Promise(r => setTimeout(() => { const c = Array.from(document.querySelectorAll('canvas')).find(x => x.width > 0); if (!c) return r('no canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); r(gl ? 'webgl ' + c.width + 'x' + c.height + ' lost=' + gl.isContextLost() : 'no webgl'); }, 3000))",
+      "expect": "^webgl [1-9][0-9]*x[1-9][0-9]* lost=false$"
+    },
+    {
+      "label": "Lessons open (Earth's Layers)",
+      "expr": "new Promise(r => { location.hash = '#layers'; setTimeout(() => { const pg = document.querySelector('.page.active'); const t = pg ? (pg.querySelector('h2') || {}).textContent || '' : 'none'; location.hash = '#home'; r(t); }, 2500); })",
+      "expect": "Earth's Layers"
+    }
+  ]
+}
