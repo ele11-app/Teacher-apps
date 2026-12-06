@@ -24,6 +24,7 @@
   </div>
 </main>
 
+<div id="subAlert" class="hide noprint" style="position:fixed;left:10px;right:10px;top:62px;z-index:20;background:#1d7a46;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:840px;margin:0 auto"></div>
 <div id="app" class="hide">
 <nav class="tabs noprint">
   <button data-t="home" class="on">Home</button>
@@ -414,6 +415,7 @@ function renderScores(){
 }
 function renderDetail(){
   const box=$('#stuDetail');
+  const wasOpen={};box.querySelectorAll('details[data-a]').forEach(d=>wasOpen[d.dataset.a+'|'+d.dataset.s]=d.open);
   const st=S.students.find(s=>s.id===CUR_STU);if(!st){box.innerHTML='';return}
   const aid=pickedAct();
   const subs=S.submissions.filter(s=>s.studentId===st.id)
@@ -426,7 +428,8 @@ function renderDetail(){
   if(!subs.length) h+='<p class="muted">No submissions yet.</p>';
   for(const s of subs){
     const a=S.activities.find(x=>x.id===s.activityId);if(!a) continue;
-    h+='<details style="margin-top:12px" '+(subs.length===1||s.activityId===aid||s.pending?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
+    const k=a.id+'|'+st.id,open=k in wasOpen?wasOpen[k]:(subs.length===1||s.activityId===aid||s.pending);
+    h+='<details data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" style="margin-top:12px" '+(open?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
     a.questions.forEach((q,i)=>{
       const ans=s.answers[q.id]||'';const d=(s.detail||{})[q.id]||{};let shown=ans;
       if(q.type==='mc'&&ans){const j=ans.charCodeAt(0)-65;shown=ans+'. '+((q.choices||[])[j]||'')}
@@ -510,7 +513,8 @@ function currentActId(){
 function fillArAct(){
   const sel=$('#arAct');
   const cur=currentActId();
-  sel.innerHTML=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+(a.id===cur?'  (current)':'')+(a.open?'':'  · closed')+'</option>').join('')+'<option value="*">All activities (total)</option>';
+  const html=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+(a.id===cur?'  (current)':'')+(a.open?'':'  · closed')+'</option>').join('')+'<option value="*">All activities (total)</option>';
+  if(sel.dataset.html!==html){sel.innerHTML=html;sel.dataset.html=html} // leave an open list alone
   const want=AR_PICK!=null&&[...sel.options].some(o=>o.value===AR_PICK)?AR_PICK:cur;
   sel.value=want;
 }
@@ -675,16 +679,63 @@ $('#btnRestore').onclick=async()=>{
 async function boot(){
   try{INFO=await api('/api/info')}catch(e){}
   if(!INFO||!INFO.teacher){showLogin();return}
-  await load();
+  await load();rememberSubs();
   $('#vLogin').classList.add('hide');$('#app').classList.remove('hide');$('#btnLogout').classList.toggle('hide',!!INFO.loopback);
   if(/TeacherAppsAndroid/.test(navigator.userAgent)) $('#appNote').classList.remove('hide');
   const m=location.hash.match(/student=([^&]+)/);
   if(m){CUR_STU=decodeURIComponent(m[1]);tab('scores');window.scrollTo(0,0)} else tab(TAB);
 }
-setInterval(async()=>{
-  if($('#app').classList.contains('hide')||EDIT||document.activeElement&&document.activeElement.matches('input:not(#scanIn),textarea,select')) return;
-  if(TAB==='home'||TAB==='scores'){try{await load();render()}catch(e){}}
-},5000);
+// ---------- live updates: refresh every few seconds and announce new submissions ----------
+let KNOWN=null,POLLING=false;
+const subKey=s=>s.id+'|'+s.submittedAt;
+function rememberSubs(){KNOWN=new Set(S.submissions.map(subKey))}
+async function poll(){
+  if(POLLING||$('#app').classList.contains('hide'))return;
+  POLLING=true;
+  try{
+    await load();
+    if(KNOWN){const fresh=S.submissions.filter(x=>!KNOWN.has(subKey(x)));if(fresh.length)announce(fresh)}
+    rememberSubs();
+    // redraw the open tab, but never while the teacher is typing or editing
+    const a=document.activeElement;
+    const typing=a&&a.id!=='scanIn'&&a.matches('textarea,input:not([type]),input[type=text],input[type=number],input[type=password],input[type=search]');
+    if(!typing&&!EDIT&&!IMPORTING&&(TAB==='home'||TAB==='acts'||TAB==='scores'))render();
+  }catch(e){}
+  POLLING=false;
+}
+setInterval(poll,3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+let alertList=[],alertTimer=0;
+function announce(fresh){
+  for(const x of fresh){
+    alertList.unshift({sid:x.studentId,text:studentName(x.studentId)+' submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max+(x.pending?' ('+x.pending+' to check)':'')});
+  }
+  alertList=alertList.slice(0,4);
+  const box=$('#subAlert');
+  box.innerHTML='<div class="row" style="align-items:flex-start"><div class="grow"><b>🔔 New submission'+(fresh.length>1?'s':'')+'</b>'+
+    alertList.map((x,i)=>'<div class="small" style="margin-top:3px'+(i?';opacity:.75':'')+'"><a href="#" data-sid="'+esc(x.sid)+'" style="color:inherit">'+esc(x.text)+'</a></div>').join('')+
+    '</div><button class="ghost" id="subAlertX" style="padding:4px 10px;background:#fff">✕</button></div>';
+  box.classList.remove('hide');
+  box.querySelectorAll('[data-sid]').forEach(l=>l.onclick=e=>{e.preventDefault();CUR_STU=l.dataset.sid;closeAlert();tab('scores');window.scrollTo(0,0)});
+  $('#subAlertX').onclick=closeAlert;
+  clearTimeout(alertTimer);alertTimer=setTimeout(closeAlert,20000);
+  ding();
+}
+function closeAlert(){alertList=[];$('#subAlert').classList.add('hide')}
+let audioCtx=null;
+function ding(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const t=audioCtx.currentTime;
+    [880,1320].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+i*0.16);g.gain.exponentialRampToValueAtTime(0.25,t+i*0.16+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.16+0.3);
+      o.connect(g).connect(audioCtx.destination);o.start(t+i*0.16);o.stop(t+i*0.16+0.32)});
+  }catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([120,80,120])}catch(e){}
+}
+// browsers only allow sound after the first tap
+document.addEventListener('pointerdown',()=>{try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}},{once:true});
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/student=([^&]+)/);if(m&&S){CUR_STU=decodeURIComponent(m[1]);tab('scores')}});
 boot();
 </script>

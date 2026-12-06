@@ -620,6 +620,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (localServer) QuizService.appHidden();
         if (webView != null) webView.onPause();
         super.onPause();
     }
@@ -630,6 +631,7 @@ public class MainActivity extends Activity {
         if (webView != null) webView.onResume();
         // If the class was stopped from the notification, opening the app starts it again.
         if (localServer && !QuizService.isRunning()) QuizService.start(this);
+        if (localServer) QuizService.appShown(this);
     }
 
     @Override

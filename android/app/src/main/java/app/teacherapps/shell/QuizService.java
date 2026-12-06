@@ -32,12 +32,34 @@ public class QuizService extends Service {
     private static final String TAG = "TeacherApp";
     public static final int PORT = 8000;
     private static final String CHANNEL = "class_server";
+    private static final String CHANNEL_SUBMISSIONS = "submissions";
     private static final int NOTIFICATION_ID = 8000;
+    private static final int SUBMISSIONS_ID = 8001;
     private static final String ACTION_STOP = "app.teacherapps.shell.STOP_CLASS";
 
     private static volatile QuizServer server;
     private static volatile String startError;
     private PowerManager.WakeLock wakeLock;
+
+    // New submissions that arrived while the app was not on screen.
+    private static volatile boolean appVisible;
+    private static final java.util.ArrayList<String> unseen = new java.util.ArrayList<>();
+    private static int unseenCount;
+
+    /** The teacher is looking at the app: the page shows new submissions itself. */
+    public static void appShown(Context context) {
+        appVisible = true;
+        synchronized (unseen) {
+            unseen.clear();
+            unseenCount = 0;
+        }
+        NotificationManager nm = (NotificationManager) context.getSystemService(NOTIFICATION_SERVICE);
+        if (nm != null) nm.cancel(SUBMISSIONS_ID);
+    }
+
+    public static void appHidden() {
+        appVisible = false;
+    }
 
     public static void start(Context context) {
         Intent intent = new Intent(context, QuizService.class);
@@ -111,6 +133,7 @@ public class QuizService extends Service {
                 return null;
             }
         });
+        s.setSubmitListener(this::notifySubmission);
         try {
             s.start();
             server = s;
@@ -167,6 +190,49 @@ public class QuizService extends Service {
         channel.setDescription("Shows while students can join your class");
         channel.setShowBadge(false);
         nm.createNotificationChannel(channel);
+        NotificationChannel subs = new NotificationChannel(CHANNEL_SUBMISSIONS, "New submissions",
+                NotificationManager.IMPORTANCE_HIGH);
+        subs.setDescription("Tells you when a student submits an activity");
+        subs.enableVibration(true);
+        nm.createNotificationChannel(subs);
+    }
+
+    /** Called by the server for every submission; shows one notification that lists the newest ones. */
+    private void notifySubmission(String student, String activity, String result) {
+        if (appVisible) return;
+        String line = student + " submitted " + activity + " · " + result;
+        int count;
+        java.util.ArrayList<String> lines;
+        synchronized (unseen) {
+            unseen.add(0, line);
+            while (unseen.size() > 6) unseen.remove(unseen.size() - 1);
+            unseenCount++;
+            count = unseenCount;
+            lines = new java.util.ArrayList<>(unseen);
+        }
+        Intent open = new Intent(this, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent openPending = PendingIntent.getActivity(this, 2, open,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification.InboxStyle style = new Notification.InboxStyle();
+        for (String l : lines) style.addLine(l);
+        if (count > lines.size()) style.setSummaryText("+" + (count - lines.size()) + " more");
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(this, CHANNEL_SUBMISSIONS)
+                : new Notification.Builder(this);
+        b.setSmallIcon(android.R.drawable.stat_notify_chat)
+                .setContentTitle(count == 1 ? "New submission" : count + " new submissions")
+                .setContentText(line)
+                .setStyle(style)
+                .setNumber(count)
+                .setAutoCancel(true)
+                .setCategory(Notification.CATEGORY_MESSAGE)
+                .setContentIntent(openPending);
+        if (Build.VERSION.SDK_INT < 26) {
+            b.setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
+        }
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm != null) nm.notify(SUBMISSIONS_ID, b.build());
     }
 
     private String addressText() {

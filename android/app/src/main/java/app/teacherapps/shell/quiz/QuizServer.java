@@ -45,6 +45,11 @@ import java.util.regex.Pattern;
  */
 public final class QuizServer {
 
+    /** Told about each new submission, so the phone can notify the teacher. */
+    public interface SubmitListener {
+        void onSubmit(String studentName, String activityTitle, String result);
+    }
+
     /** Where the web pages come from (the APK's assets on a phone, a folder on a computer). */
     public interface Files {
         /** Returns the file's bytes, or null if there is no such file. */
@@ -64,6 +69,7 @@ public final class QuizServer {
     private ServerSocket serverSocket;
     private ExecutorService pool;
     private volatile boolean running;
+    private volatile SubmitListener submitListener;
     private List<String> ipCache = new ArrayList<>();
     private long ipCacheTime;
 
@@ -71,6 +77,10 @@ public final class QuizServer {
         this.port = port;
         this.dataFile = dataFile;
         this.files = files;
+    }
+
+    public void setSubmitListener(SubmitListener listener) {
+        submitListener = listener;
     }
 
     public int getPort() {
@@ -846,6 +856,17 @@ public final class QuizServer {
             if (prev != null) col("submissions").remove(prev);
             col("submissions").add(sub);
             save();
+            SubmitListener listener = submitListener;
+            if (listener != null) {
+                String result = fmt(sub.get("score")) + "/" + fmt(sub.get("max"));
+                int pending = (int) num(sub.get("pending"), 0);
+                if (pending > 0) result += " (" + pending + " to check)";
+                try {
+                    listener.onSubmit(str(st.get("name")), str(a.get("title")), result);
+                } catch (RuntimeException ignored) {
+                    // a notification problem must never lose a submission
+                }
+            }
             Map<String, Object> res = obj("ok", true);
             if (bool(a.get("showScore"), true)) {
                 res.put("score", sub.get("score"));
