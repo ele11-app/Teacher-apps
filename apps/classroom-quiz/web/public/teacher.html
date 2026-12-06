@@ -11,6 +11,8 @@
 <script src="/jsQR.js"></script>
 <script src="/activity-kit.js"></script>
 <style>
+button.armed{background:#b42318;color:#fff;animation:armPulse 1s ease-in-out infinite alternate}
+@keyframes armPulse{from{box-shadow:0 0 0 0 rgba(180,35,24,.45)}to{box-shadow:0 0 0 6px rgba(180,35,24,0)}}
 .gcard{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
 .gbar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:6px 0}.gbar i{display:block;height:100%}
@@ -256,6 +258,23 @@ async function api(url,body){
 const msg=(el,t,k)=>{$(el).innerHTML=t?'<div class="msg '+(k||'ok')+'">'+esc(t)+'</div>':''};
 function showLogin(){$('#vLogin').classList.remove('hide');$('#app').classList.add('hide');$('#btnLogout').classList.add('hide')}
 async function load(){S=await api('/api/teacher/state');$('#cls').textContent=S.settings.className+' · Teacher'}
+// "Tap again" buttons: once tapped, a button stays armed for 8 seconds, even when the screen refreshes
+let ARMED=null,armTimer=0;
+const armedNow=()=>!!(ARMED&&Date.now()<ARMED.until);
+function sure(b,text){
+  const key=b.dataset.arm;
+  if(armedNow()&&ARMED.key===key){ARMED=null;clearTimeout(armTimer);return true}
+  disarm();
+  ARMED={key,text,until:Date.now()+8000};rearm();
+  armTimer=setTimeout(()=>{ARMED=null;disarm()},8000);
+  return false;
+}
+function rearm(){
+  if(!armedNow())return;
+  document.querySelectorAll('[data-arm]').forEach(b=>{if(b.dataset.arm!==ARMED.key)return;
+    if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=ARMED.text;b.classList.add('armed')});
+}
+function disarm(){document.querySelectorAll('button.armed').forEach(b=>{b.textContent=b.dataset.label||b.textContent;b.classList.remove('armed');delete b.dataset.label})}
 function baseUrl(){
   if(S&&S.settings.baseUrl) return S.settings.baseUrl;
   const h=location.hostname;
@@ -297,15 +316,16 @@ function renderActs(){
     const ix=a.questions.filter(q=>K.isInteractive(q.type)).length;
     return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+' · '+n+' submitted</div>'+
       '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> Show answers &amp; feedback after submitting</label></div></div>'+
-      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'">Delete</button></div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
+      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button></div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
   $('#actList').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{GR_PICK=b.dataset.grp;tab('groups')});
   $('#actList').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>sendResults(S.activities.find(x=>x.id===b.dataset.res),b));
   $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:!a.open});await load();renderActs()});
   $('#actList').querySelectorAll('[data-tg]').forEach(c=>c.onchange=async()=>{await api('/api/teacher/activity/toggle',{id:c.dataset.id,[c.dataset.tg]:c.checked});await load()});
   $('#actList').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editAct(S.activities.find(x=>x.id===b.dataset.ed)));
   $('#actList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again: delete with all scores';return}
+    if(!sure(b,'Tap again: delete with all scores'))return;
     await api('/api/teacher/activity/delete',{id:b.dataset.del});await load();renderActs()});
+  rearm();
 }
 const uid=()=>Math.random().toString(36).slice(2,10);
 function editAct(a){
@@ -588,14 +608,15 @@ function renderDetail(){
     const k=a.id+'|'+st.id,open=k in wasOpen?wasOpen[k]:(subs.length===1||s.activityId===aid||s.pending);
     h+='<details data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" style="margin-top:12px" '+(open?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+(s.groupName?' <span class="pill">group: '+esc(s.groupName)+'</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
     h+=workHtml(a,s);
-    h+='<p class="right"><button class="danger" data-delsub="'+s.id+'">Delete this submission</button></p></details>';
+    h+='<p class="right"><button class="danger" data-delsub="'+s.id+'" data-arm="sub:'+s.id+'">Delete this submission</button></p></details>';
   }
   box.innerHTML=h+'</div>';
   $('#btnCloseDet').onclick=()=>{CUR_STU=null;box.innerHTML='';history.replaceState(null,'',location.pathname)};
   bindPoints(box,renderScores);
   box.querySelectorAll('[data-delsub]').forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete (student can retake)';return}
+    if(!sure(b,'Tap again to delete (student can retake)'))return;
     await api('/api/teacher/submission/delete',{id:b.dataset.delsub});await load();renderScores()});
+  rearm();
 }
 /** A submission's answers with feedback (right, wrong, the correct answer and why), and the teacher's points. */
 function workHtml(a,s){
@@ -914,10 +935,11 @@ $('#btnCamStop').onclick=stopCam;
 // ---------- students ----------
 function renderStudents(){
   $('#stuCount').textContent=S.students.length;
-  $('#stuList').innerHTML=S.students.length?S.students.map(s=>'<div class="list-item"><span class="chip">'+esc(s.id)+'</span><div class="grow"><b>'+esc(s.name)+'</b>'+(s.section?' <span class="small muted">'+esc(s.section)+'</span>':'')+'</div><button class="ghost" data-ren="'+esc(s.id)+'">Edit</button><button class="danger" data-rm="'+esc(s.id)+'">✕</button></div>').join(''):'<p class="muted">No students yet.</p>';
+  $('#stuList').innerHTML=S.students.length?S.students.map(s=>'<div class="list-item"><span class="chip">'+esc(s.id)+'</span><div class="grow"><b>'+esc(s.name)+'</b>'+(s.section?' <span class="small muted">'+esc(s.section)+'</span>':'')+'</div><button class="ghost" data-ren="'+esc(s.id)+'">Edit</button><button class="danger" data-rm="'+esc(s.id)+'" data-arm="stu:'+esc(s.id)+'">✕</button></div>').join(''):'<p class="muted">No students yet.</p>';
   $('#stuList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';return}
+    if(!sure(b,'Tap again to remove'))return;
     await api('/api/teacher/student/delete',{id:b.dataset.rm});await load();renderStudents()});
+  rearm();
   $('#stuList').querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{
     const st=S.students.find(x=>x.id===b.dataset.ren);const row=b.closest('.list-item');
     row.innerHTML='<span class="chip">'+esc(st.id)+'</span><input class="grow" value="'+esc(st.name)+'" data-n><input value="'+esc(st.section||'')+'" placeholder="Section" data-sec style="width:120px"><button data-ok>Save</button>';
@@ -1011,7 +1033,7 @@ async function poll(){
     // redraw the open tab, but never while the teacher is typing or editing
     const a=document.activeElement;
     const typing=a&&a.id!=='scanIn'&&a.matches('textarea,input:not([type]),input[type=text],input[type=number],input[type=password],input[type=search]');
-    if(!typing&&!EDIT&&!IMPORTING&&(TAB==='home'||TAB==='acts'||TAB==='scores'||TAB==='groups'))render();
+    if(!typing&&!EDIT&&!IMPORTING&&!armedNow()&&(TAB==='home'||TAB==='acts'||TAB==='scores'||TAB==='groups'))render();
   }catch(e){}
   POLLING=false;
 }
