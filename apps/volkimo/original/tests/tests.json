@@ -1,0 +1,85 @@
+[
+  {
+    "name": "Open eruption types and switch to a phreatic eruption",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "homepage feature list",
+      "eruption types by cause (phreatic, phreatomagmatic, magmatic)",
+      "cause and example details"
+    ],
+    "description": "Verifies the eruption types page opens on magmatic Hawaiian eruptions and that choosing the Phreatic cause updates the details and hides the magmatic sub-types.",
+    "steps": [
+      "Click the 'Eruption types' card on the homepage",
+      "Confirm the card heading reads 'Magmatic eruptions' and the details show 'Hawaiian' with 'Kīlauea Volcano in Hawaii'",
+      "Click the 'Phreatic' tab"
+    ],
+    "expected": "The details show 'Phreatic', 'VEI 0–2' and 'Taal Volcano, 2020 eruption', and the 'Strombolian' button is no longer visible."
+  },
+  {
+    "name": "Explore volcano activity types and real examples",
+    "viewport": "desktop",
+    "covers": [
+      "volcano activity feature navigation",
+      "category selection (active, potentially active, inactive)",
+      "example volcano selection and details"
+    ],
+    "description": "Verifies the volcano activity page shows the categories and that choosing a category and example updates the description and details.",
+    "steps": [
+      "Click the 'Volcano activity' card on the homepage",
+      "Confirm the 'Active volcanoes' description and the 'Mayon Volcano' details are shown",
+      "Click the 'Potentially active' tab",
+      "Click the 'Fuji' example"
+    ],
+    "expected": "The category description reads 'Potentially active volcanoes', and the details panel shows 'Mount Fuji' with 'Honshu, Japan' and '3,776 m'."
+  },
+  {
+    "name": "Compare effusive and explosive eruption styles",
+    "viewport": "desktop",
+    "covers": [
+      "eruption style feature navigation",
+      "effusive and explosive category selection",
+      "example selection with eruption and today views"
+    ],
+    "description": "Verifies the eruption style page shows effusive details first, and that switching to explosive, choosing Vesuvius and the Today view updates the panels.",
+    "steps": [
+      "Click the 'Eruption style' card on the homepage",
+      "Confirm the description heading reads 'Effusive eruptions'",
+      "Click the 'Explosive' tab",
+      "Click the 'Vesuvius' example",
+      "Click the 'Today' button"
+    ],
+    "expected": "The heading reads 'Explosive eruptions', the details panel shows 'Mount Vesuvius' with 'Campania, Italy' and '1,281 m', and the 'Today' button is highlighted."
+  },
+  {
+    "name": "Choose a magmatic sub-type and scroll with the side bar on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "magmatic sub-type selection",
+      "custom page scroll bar beside the 3D view",
+      "mobile layout"
+    ],
+    "description": "Verifies a magmatic sub-type can be chosen and that the thin side scroll bar scrolls the page down to its details without covering the 3D view.",
+    "steps": [
+      "Open the 'Eruption types' card from the homepage",
+      "Tap the 'Vulcanian' button",
+      "Drag the thin scroll bar handle at the right edge down to the bottom of its track"
+    ],
+    "expected": "The page scrolls down so the details panel showing 'Vulcanian' and 'Sakurajima Volcano in Japan' is visible, and the scroll bar does not cover the 3D view area."
+  },
+  {
+    "name": "Return home and ignore the coming-soon card on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "back navigation to homepage",
+      "coming soon placeholder is not a link"
+    ],
+    "description": "Verifies the back button on the eruption style page returns to the homepage and the coming-soon card does not navigate anywhere.",
+    "steps": [
+      "Open the 'Eruption style' card from the homepage",
+      "Tap the 'Home' back button",
+      "Tap the 'More coming soon' card"
+    ],
+    "expected": "The homepage is still shown with the 'Volcano activity', 'Eruption style', 'Eruption types' and 'More coming soon' cards visible."
+  }
+]

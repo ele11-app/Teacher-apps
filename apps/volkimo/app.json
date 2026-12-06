@@ -1,0 +1,30 @@
+{
+  "appId": "app.teacherapps.volkimo",
+  "appName": "Volkimo",
+  "themeColor": "#2c2c2e",
+  "backgroundColor": "#2c2c2e",
+  "orientation": "unspecified",
+  "systemFonts": true,
+  "checkFiles": [
+    "./icon.svg",
+    "./manifest.json",
+    "./android-bridge.js"
+  ],
+  "extraChecks": [
+    {
+      "label": "3D volcano draws on the home screen",
+      "expr": "new Promise(r => setTimeout(() => { const c = document.querySelector('canvas'); if (!c) return r('no canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); r(gl ? 'webgl ' + c.width + 'x' + c.height + ' lost=' + gl.isContextLost() : 'no webgl'); }, 3000))",
+      "expect": "^webgl [1-9][0-9]*x[1-9][0-9]* lost=false$"
+    },
+    {
+      "label": "Lessons open (Words to know)",
+      "expr": "new Promise(r => { location.hash = '#/terms'; setTimeout(() => { const t = document.body.innerText; const ok = t.includes('Words to know') && t.includes('Magma'); location.hash = '#/'; r(ok ? 'opened' : 'missing: ' + t.slice(0, 80)); }, 2500); })",
+      "expect": "^opened$"
+    },
+    {
+      "label": "World map data is inside the app",
+      "expr": "new Promise(r => { location.hash = '#/location'; setTimeout(() => { const c = document.querySelector('canvas'); const t = document.body.innerText.includes('Location of volcanoes'); location.hash = '#/'; r('page=' + t + ' canvas=' + !!c); }, 6000); })",
+      "expect": "^page=true canvas=true$"
+    }
+  ]
+}
