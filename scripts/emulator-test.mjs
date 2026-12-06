@@ -90,10 +90,10 @@ async function connect(url) {
     waiting.set(id, resolve);
     ws.send(JSON.stringify({ id, method, params }));
   });
-  const run = async (expression, limitMs = 30000) => {
+  const run = async (expression, limitMs = 30000, extra = {}) => {
     let timer;
     const reply = await Promise.race([
-      send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }),
+      send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, ...extra }),
       new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('the page did not answer in time')), limitMs); }),
     ]).finally(() => clearTimeout(timer));
     const result = reply.result || {};
@@ -192,13 +192,19 @@ await safely('Pop-up messages show', async () => {
 // The phone's Back button goes back inside the app (Android 13+ sends it through the new
 // back system, which the app turns on), and leaves the app open.
 await safely('Back button goes back inside the app', async () => {
-  const before = await page.run(`(() => { history.pushState({ backCheck: 1 }, '', location.pathname + location.search + '#back-check'); return location.hash; })()`);
+  // As if tapped: Chrome skips history entries that a page adds without a tap.
+  const before = await page.run(`(() => { history.pushState({ backCheck: 1 }, '', location.pathname + location.search + '#back-check'); return location.hash; })()`, 30000, { userGesture: true });
   await sleep(800);
   adb('shell input keyevent KEYCODE_BACK');
   await sleep(2500);
   const after = await page.run('location.hash');
   check(before === '#back-check' && after !== '#back-check' && inFront(), 'Back button goes back inside the app',
     'before ' + before + ', after ' + (after || '(none)') + ', app open ' + inFront());
+  // Bring the app back for the next checks if Back closed it.
+  if (!inFront()) {
+    adb(`shell am start -n ${pkg}/app.teacherapps.shell.MainActivity`);
+    await sleep(3000);
+  }
 });
 
 // Checks that only some apps need (listed in apps/<app>/app.json).
