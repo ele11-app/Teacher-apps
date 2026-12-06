@@ -189,6 +189,18 @@ await safely('Pop-up messages show', async () => {
   await sleep(1000);
 });
 
+// The phone's Back button goes back inside the app (Android 13+ sends it through the new
+// back system, which the app turns on), and leaves the app open.
+await safely('Back button goes back inside the app', async () => {
+  const before = await page.run(`(() => { history.pushState({ backCheck: 1 }, '', location.pathname + location.search + '#back-check'); return location.hash; })()`);
+  await sleep(800);
+  adb('shell input keyevent KEYCODE_BACK');
+  await sleep(2500);
+  const after = await page.run('location.hash');
+  check(before === '#back-check' && after !== '#back-check' && inFront(), 'Back button goes back inside the app',
+    'before ' + before + ', after ' + (after || '(none)') + ', app open ' + inFront());
+});
+
 // Checks that only some apps need (listed in apps/<app>/app.json).
 for (const extra of appConfig.extraChecks || []) {
   await safely(extra.label, async () => {

@@ -37,6 +37,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.window.OnBackInvokedDispatcher;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -113,6 +114,13 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
         webView.setWebViewClient(new AppWebViewClient());
         webView.setWebChromeClient(new AppChromeClient());
+
+        // Android 13 and newer (and every phone on Android 16) send the Back button here,
+        // not to onBackPressed(): go back inside the app, else leave it like other apps do.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrLeave);
+        }
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
@@ -553,10 +561,19 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        // Android 12 and older.
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         } else {
             super.onBackPressed();
+        }
+    }
+
+    private void goBackOrLeave() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            moveTaskToBack(true);
         }
     }
 

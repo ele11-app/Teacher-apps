@@ -103,7 +103,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: apk-${{ matrix.app }}
-          path: out/*.apk
+          path: |
+            out/*.apk
+            out/*.aab
           if-no-files-found: error
 
   test:
@@ -163,7 +165,7 @@ jobs:
         with:
           name: apk-${{ matrix.app }}
           path: out
-      - name: Put the APK on the Releases page
+      - name: Put the APK and AAB on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -176,15 +178,15 @@ jobs:
           fi
           gh release view "$TAG" > /dev/null 2>&1 || \
             gh release create "$TAG" --target "${{ github.sha }}" --title "${{ matrix.app }} (latest)" \
-              --notes "Download the .apk file below on your Android phone and open it to install."
+              --notes "Download the .apk file below on your Android phone and open it to install. The .aab file is for uploading to Google Play."
           for old in $(gh release view "$TAG" --json assets --jq '.assets[].name'); do
             gh release delete-asset "$TAG" "$old" --yes
           done
-          gh release upload "$TAG" out/*.apk --clobber
+          gh release upload "$TAG" out/*.apk out/*.aab --clobber
       - uses: actions/checkout@v4
         with:
           path: repo
-      - name: Save the APK on the apk/<app> branch
+      - name: Save the APK and AAB on the apk/<app> branch
         run: |
           if ls out/*.apk > /dev/null 2>&1; then
             cd repo && bash scripts/publish-branch.sh "apk/${{ matrix.app }}" ../out

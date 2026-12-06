@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds one classroom app into an APK.
+# Builds one classroom app into an APK, and for release builds also an AAB
+# (Android App Bundle) for uploading to Google Play.
 # Usage: scripts/build-apk.sh <app-folder> <build-number> [test]
 set -euo pipefail
 APP="$1"
@@ -20,10 +21,11 @@ fi
 
 WEB_DEBUG=false
 SUFFIX=""
-if [ "$VARIANT" = "test" ]; then WEB_DEBUG=true; SUFFIX="-test"; fi
+TASKS="assembleRelease bundleRelease"
+if [ "$VARIANT" = "test" ]; then WEB_DEBUG=true; SUFFIX="-test"; TASKS="assembleRelease"; fi
 
 cd "$ROOT/android"
-gradle --no-daemon --console=plain assembleRelease \
+gradle --no-daemon --console=plain $TASKS \
   -PappId="$(get appId)" \
   -PappName="$(get appName)" \
   -PthemeColor="$(get themeColor)" \
@@ -38,4 +40,7 @@ gradle --no-daemon --console=plain assembleRelease \
 mkdir -p "$ROOT/out"
 NAME="$(get appName | tr -c 'A-Za-z0-9\n' '-')"
 cp app/build/outputs/apk/release/app-release.apk "$ROOT/out/$NAME-1.0.$BUILD_NUMBER$SUFFIX.apk"
+if [ "$VARIANT" != "test" ]; then
+  cp app/build/outputs/bundle/release/app-release.aab "$ROOT/out/$NAME-1.0.$BUILD_NUMBER.aab"
+fi
 ls -la "$ROOT/out"

@@ -9,12 +9,12 @@ def keystorePath = System.getenv('KEYSTORE_PATH')
 
 android {
     namespace 'app.teacherapps.shell'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId opt('appId', 'app.teacherapps.demo')
         minSdk 24
-        targetSdk 35
+        targetSdk 36
         versionCode Integer.parseInt(opt('versionCode', '1'))
         versionName opt('versionName', '1.0')
         resValue 'string', 'app_name', opt('appName', 'Teacher App')
