@@ -1,4 +1,5 @@
 import { route } from '../server/router';
+import { aiKey, countUse } from './account';
 
 export function errorMessage(err: unknown): string {
     const e = err as {
@@ -64,9 +65,20 @@ export async function post<T>(url: string, body: unknown): Promise<T> {
         offline.setup = true;
         throw offline;
     }
+    // With ILAW accounts, the admin decides: AI on or paused, and the key (the one they gave, or the teacher's own).
+    let key = own;
+    try {
+        key = await aiKey(own);
+    } catch (e) {
+        const blocked = new Error((e as Error).message) as ApiError;
+        blocked.setup = true;
+        throw blocked;
+    }
+    const ai = url !== '/api/ai/status';
+    if (ai) countUse('request');
     const payload =
         body && typeof body === 'object' && !Array.isArray(body)
-            ? { ...(body as Record<string, unknown>), ...(own ? { aiKey: own } : {}) }
+            ? { ...(body as Record<string, unknown>), ...(key ? { aiKey: key } : {}) }
             : body;
     let res: { status: number; data: unknown };
     try {
@@ -75,7 +87,12 @@ export async function post<T>(url: string, body: unknown): Promise<T> {
     } catch (err) {
         throw new Error(errorMessage(err)) as ApiError;
     }
-    if (res.status >= 200 && res.status < 300) return res.data as T;
+    if (res.status >= 200 && res.status < 300) {
+        // what was made, for the admin's counts
+        if (url === '/api/plan/session' && (body as { step?: string } | null)?.step === 'flow') countUse('session');
+        if (url === '/api/plan/game') countUse('activity');
+        return res.data as T;
+    }
     const data = res.data && typeof res.data === 'object' ? (res.data as Record<string, unknown>) : {};
     const e = new Error(errorMessage({ response: { status: res.status, data: res.data } })) as ApiError;
     e.status = res.status;

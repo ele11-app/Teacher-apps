@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Account</title>
+  <defs>
+    <linearGradient id="ac-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffcf6e"/>
+      <stop offset="0.55" stop-color="#f59e3b"/>
+      <stop offset="1" stop-color="#d9731c"/>
+    </linearGradient>
+    <radialGradient id="ac-glow" cx="120" cy="70" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8e6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ac-round"><circle cx="256" cy="240" r="150"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#ac-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#ac-glow)"/>
+  <!-- the teacher -->
+  <circle cx="256" cy="240" r="150" fill="#fffdf8"/>
+  <g clip-path="url(#ac-round)">
+    <circle cx="256" cy="200" r="62" fill="#1d3557"/>
+    <path d="M136 400 C140 318 190 284 256 284 C322 284 372 318 376 400 Z" fill="#1d3557"/>
+  </g>
+  <!-- verified -->
+  <circle cx="366" cy="352" r="50" fill="#2e9e6a" stroke="#fffdf8" stroke-width="14"/>
+  <path d="M342 352 L360 370 L392 336" fill="none" stroke="#fffdf8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -26,6 +26,7 @@ import type {
 import { DEFAULT_FORM, MATERIALS, sessionCountOf, testMinutesOf } from './options';
 import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems } from './lib/game';
+import { startPlan } from './lib/account';
 import { addGameMedia } from './lib/gameMedia';
 import type { GameSlot } from './components/GamePanel';
 import { deleteBowById, deletePlan, loadBowById, loadBowLibrary, loadForm, loadPlans, newId, saveBowById, saveForm, savePlan, setActiveBow } from './lib/storage';
@@ -1512,6 +1513,8 @@ export default function Generator({
                 };
                 setSnapshot(snap);
             }
+            // With ILAW accounts: counted as one lesson plan, or stopped (AI paused, today's limit reached).
+            await startPlan();
             const input = buildInput(snap.form, snap.bow, snap.refTitles);
             const lessonRefs = refExcerpt(snap, lessonQuery(snap), 5000, snap.form.contentStandard);
             const [core, extras] = await Promise.all([

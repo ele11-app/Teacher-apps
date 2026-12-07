@@ -6,8 +6,13 @@ import Plans from './Plans';
 import Creator from './Creator';
 import { DOC_CSS } from './renderPlan';
 import { receiveResults } from './lib/game';
+import { AccountGate, AccountPage } from './Account';
+import AdminPage from './Admin';
+import { type Account, accountsOn, cachedAccount, myAccount, signedIn } from './lib/account';
+import { loadForm, saveForm } from './lib/storage';
+import { DEFAULT_FORM } from './options';
 
-type View = 'home' | 'mugnai' | 'plans' | 'creator';
+type View = 'home' | 'mugnai' | 'plans' | 'creator' | 'account' | 'admin';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -39,10 +44,34 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'mugnai') return { view: 'mugnai', path: [] };
     if (parts[0] === 'plans') return { view: 'plans', path: parts.slice(1, 3) };
     if (parts[0] === 'creator') return { view: 'creator', path: [] };
+    if (parts[0] === 'account') return { view: 'account', path: [] };
+    if (parts[0] === 'admin') return { view: 'admin', path: [] };
     return { view: 'home', path: [] };
 }
 
+/** The account's name and school go into step 1 of the plan form when it is still empty. */
+function fillForm(a: Account) {
+    const f = loadForm();
+    if (f && (f.teacher || f.school)) return;
+    saveForm({ ...DEFAULT_FORM, ...(f || {}), teacher: a.full_name, school: a.school });
+}
+
 function App() {
+    // ILAW accounts (when this copy uses them): the app opens only for a signed-in teacher with details.
+    const [account, setAccount] = useState<Account | null>(() => (accountsOn() ? cachedAccount() : null));
+    const [gate, setGate] = useState<'' | 'signin' | 'details'>(() => (accountsOn() && !signedIn() ? 'signin' : ''));
+    useEffect(() => {
+        if (!accountsOn() || !signedIn()) return;
+        myAccount()
+            .then((a) => {
+                setAccount(a);
+                if (!a.exists) setGate('details');
+            })
+            .catch((e) => {
+                // signed out elsewhere or removed: sign in again (no internet: carry on with what was kept)
+                if ((e as { status?: number }).status === 401) setGate('signin');
+            });
+    }, []);
     const [route, setRoute] = useState<Route>(() => routeOf(window.location.hash) || { view: 'home', path: [] });
     const view = route.view;
     // MugnAi stays open in the background once started, so a plan being made keeps going on the other screens.
@@ -144,6 +173,10 @@ function App() {
             go('#/plans');
         } else if (id === 'creator') {
             go('#/creator');
+        } else if (id === 'account') {
+            go('#/account');
+        } else if (id === 'admin') {
+            go('#/admin');
         }
     };
 
@@ -162,11 +195,24 @@ function App() {
     const mugnaiBack = useCallback(() => up(trail.current.length > 1 ? trail.current[trail.current.length - 2] : ''), [up]);
     const status: AppStatus = stage === 'framing' || stage === 'building' ? 'busy' : ready || 'idle';
 
+    if (gate)
+        return (
+            <AccountGate
+                needDetails={gate === 'details'}
+                onDone={(a) => {
+                    setAccount(a);
+                    fillForm(a);
+                    setGate('');
+                }}
+            />
+        );
+
     return (
         <>
             <style>{DOC_CSS}</style>
             {view === 'home' && (
                 <Home
+                    name={account && account.full_name ? account.full_name : undefined}
                     apps={[
                         {
                             id: 'mugnai',
@@ -189,6 +235,12 @@ function App() {
                             about: 'About the teacher who made this app',
                             status: 'idle',
                         },
+                        ...(accountsOn()
+                            ? [{ id: 'account', name: 'Account', icon: './icons/account.svg', about: 'Your ILAW account: your details, today’s lesson plans, sign out', status: 'idle' as AppStatus }]
+                            : []),
+                        ...(account && account.is_admin
+                            ? [{ id: 'admin', name: 'Admin', icon: './icons/admin.svg', about: 'ILAW teachers, how much they generate, and their AI keys', status: 'idle' as AppStatus }]
+                            : []),
                     ]}
                     onOpen={open}
                 />
@@ -206,6 +258,19 @@ function App() {
                 />
             )}
             {view === 'creator' && <Creator onBack={() => up('')} backLabel="Home" />}
+            {view === 'account' && accountsOn() && (
+                <AccountPage
+                    onBack={() => up('')}
+                    onAdmin={() => go('#/admin')}
+                    onSignedOut={() => {
+                        setAccount(null);
+                        setGate('signin');
+                        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+                        setRoute({ view: 'home', path: [] });
+                    }}
+                />
+            )}
+            {view === 'admin' && accountsOn() && account && account.is_admin && <AdminPage onBack={() => up('')} />}
             {started && (
                 <div
                     hidden={view !== 'mugnai'}

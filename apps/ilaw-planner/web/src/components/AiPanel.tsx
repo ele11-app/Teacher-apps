@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadOwnKey, post, saveOwnKey } from '../lib/api';
 import { Spinner, inputCls } from './ui';
+import { accountsOn, cachedAccount } from '../lib/account';
 
 interface Status {
     provider: string;
@@ -33,10 +34,14 @@ export default function AiPanel() {
         check();
     }, []);
 
+    // With ILAW accounts the admin may give a key, or allow only theirs.
+    const acct = accountsOn() ? cachedAccount() : null;
+    const given = !!(acct && acct.assigned_key);
+    const ownOff = !!(acct && !acct.own_key_allowed && !acct.assigned_key);
     const label = !status
         ? ''
         : status.provider === 'gemini'
-          ? 'Google Gemini, free tier (your own key)' + (status.model ? ' · ' + status.model : '')
+          ? 'Google Gemini' + (given ? ' (the key your ILAW admin gave you)' : ', free tier (your own key)') + (status.model ? ' · ' + status.model : '')
           : status.message;
 
     return (
@@ -52,7 +57,11 @@ export default function AiPanel() {
                     about 20-30 requests.
                 </p>
             )}
-            {!editing ? (
+            {given || ownOff ? (
+                <p className="text-xs text-stone-600">
+                    {given ? 'Your ILAW admin gave you an AI key, so there is nothing to add here.' : 'Your ILAW admin has not given you an AI key yet, and using your own key is turned off. Please contact your admin.'}
+                </p>
+            ) : !editing ? (
                 <p className="text-xs text-stone-600">
                     {own ? 'Your own free Gemini key is saved on this phone. ' : 'This app needs your own free Gemini key to write plans. '}
                     <button type="button" className="font-semibold text-navy underline underline-offset-2" onClick={() => setEditing(true)}>

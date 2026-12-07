@@ -41,13 +41,13 @@ export function callName(full: string): string {
     return name;
 }
 
-export default function Home({ apps, onOpen }: { apps: HomeApp[]; onOpen: (id: string, from: DOMRect) => void }) {
+export default function Home({ apps, onOpen, name: accountName }: { apps: HomeApp[]; onOpen: (id: string, from: DOMRect) => void; name?: string }) {
     const [now, setNow] = useState(() => new Date());
     useEffect(() => {
         const t = window.setInterval(() => setNow(new Date()), 30000);
         return () => window.clearInterval(t);
     }, []);
-    const name = callName(loadForm()?.teacher || '');
+    const name = callName(accountName || loadForm()?.teacher || '');
 
     return (
         <div className="home">

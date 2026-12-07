@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Admin</title>
+  <defs>
+    <linearGradient id="ad-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a6fa5"/>
+      <stop offset="0.55" stop-color="#2c4a7c"/>
+      <stop offset="1" stop-color="#1d3557"/>
+    </linearGradient>
+    <radialGradient id="ad-glow" cx="120" cy="70" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8f0ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e8f0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#ad-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#ad-glow)"/>
+  <!-- shield -->
+  <path d="M256 92 L392 140 V250 C392 334 334 392 256 424 C178 392 120 334 120 250 V140 Z" fill="#fffdf8"/>
+  <path d="M256 124 L362 162 V250 C362 318 316 364 256 392 Z" fill="#f2ecdf"/>
+  <!-- bars: how much is made -->
+  <rect x="186" y="262" width="34" height="74" rx="8" fill="#f59e3b"/>
+  <rect x="239" y="222" width="34" height="114" rx="8" fill="#1d3557"/>
+  <rect x="292" y="190" width="34" height="146" rx="8" fill="#f59e3b"/>
+</svg>
