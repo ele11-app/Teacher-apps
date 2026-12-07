@@ -3,6 +3,7 @@
 // the AI checks them against each other and the picture, and returns corrected texts for the ids that are wrong.
 // The app only replaces texts that exist (or fills answers that are missing), so the AI can never break the structure.
 
+import type { StrategyId } from '../types';
 import type { DiffSheets, GroupActivity, SessionMaterials, SessionPlan } from '../types';
 import { AK } from './activityKit';
 import type { ActivityItem } from './activityKit';
@@ -44,6 +45,8 @@ export interface ReviewSource {
     focus: string;
     /** Problems the app itself found (no AI), for the AI to fix. */
     appFindings: string[];
+    /** The teacher's strategies this session must carry out. */
+    strategies?: StrategyId[];
     groups: { title: string; info: string[]; fields: { id: string; text: string; note?: string; removable?: boolean }[] }[];
 }
 
@@ -333,14 +336,17 @@ function gameGroup(g: GroupActivity): Group {
 }
 
 /** What is sent to the AI for the final check of a session. */
-export function reviewSource(parts: ReviewParts, focus: string, objectives: string[]): ReviewSource {
+export function reviewSource(parts: ReviewParts, focus: string, objectives: string[], strategies: StrategyId[] = []): ReviewSource {
     const pictureText = parts.mats ? visualAidPictureText(parts.mats) : '';
     const { groups, findings } = collect(parts, pictureText);
+    // What the app still found missing for the teacher's strategies after asking the AI again.
+    const gaps = (parts.sp.strategyGaps || []).slice(0, 4);
     return {
         session: parts.sp.session,
         focus,
         objectives,
-        appFindings: findings,
+        strategies,
+        appFindings: [...findings, ...gaps].slice(0, 10),
         groups: groups.map((g) => ({
             title: g.title,
             info: g.info,

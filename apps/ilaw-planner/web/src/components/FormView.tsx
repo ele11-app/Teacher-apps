@@ -10,8 +10,10 @@ import {
     LEARNER_PROFILES,
     LEARNING_AREAS,
     MATERIALS,
+    STRATEGIES,
     TERMS,
 } from '../options';
+import type { StrategyId } from '../types';
 import type { BowSaveResult } from '../lib/storage';
 import { weekLabel } from '../lib/bowWeek';
 import type { WeekMatch } from '../lib/bowWeek';
@@ -173,6 +175,20 @@ function WeekNote(props: { match: WeekMatch | null; term: string; selectedIds: s
 export default function FormView(props: Props) {
     const { form, setForm, sessionCount } = props;
     const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
+    // Teaching strategies (step 5): the inductive and deductive approaches exclude each other.
+    const strategies: StrategyId[] = form.strategies || [];
+    const toggleStrategy = (id: StrategyId, on: boolean) =>
+        setForm((f) => {
+            const cur = (f.strategies || []).filter((x) => x !== id && !(on && ((id === 'inductive' && x === 'deductive') || (id === 'deductive' && x === 'inductive'))));
+            const next = on ? [...cur, id] : cur;
+            return { ...f, strategies: STRATEGIES.map((x) => x.id).filter((x) => next.includes(x)) };
+        });
+    const strategyNote =
+        strategies.includes('inductive') && /explicit/i.test(form.approach)
+            ? 'Explicit Instruction usually starts with the rule. ILAW will follow the inductive approach: learners find the rule first, then you model it and they practice.'
+            : strategies.includes('deductive') && /5Es|4As|inquiry|experiential|problem-based/i.test(form.approach)
+              ? 'This approach usually lets learners discover the idea first. ILAW will follow the deductive approach: you state the rule first, then learners explore and apply it.'
+              : '';
     // The saved section (from earlier plans) is offered too, even before any new one is typed.
     const [sections, setSections] = useState(() => {
         const list = loadSections();
@@ -524,6 +540,48 @@ export default function FormView(props: Props) {
                         ))}
                     </select>
                 </Field>
+                <Field
+                    label="Teaching strategies the plan must use"
+                    hint="Pick any. The experiment and the learning stations go in the session(s) where they fit best (at least once in the plan); the others are used in every session. Inductive and deductive: pick one."
+                >
+                    <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Teaching strategies">
+                        {STRATEGIES.map((st) => {
+                            const on = strategies.includes(st.id);
+                            return (
+                                <label
+                                    key={st.id}
+                                    className={
+                                        'flex items-start gap-3 rounded-xl border px-3 py-2.5 text-sm transition ' +
+                                        (on ? 'border-navy bg-sky-50 text-stone-900' : 'border-stone-200 bg-white text-stone-800')
+                                    }
+                                >
+                                    <input
+                                        type="checkbox"
+                                        className="mt-0.5 h-4 w-4 shrink-0 accent-amber-600"
+                                        checked={on}
+                                        onChange={(e) => toggleStrategy(st.id, e.target.checked)}
+                                    />
+                                    <span>
+                                        <b>{st.label}</b>
+                                        <span className="mt-0.5 block text-xs leading-snug text-stone-600">{st.hint}</span>
+                                    </span>
+                                </label>
+                            );
+                        })}
+                    </div>
+                </Field>
+                {strategyNote && <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-900">{strategyNote}</p>}
+                {strategies.includes('localized') && (
+                    <Field label="Your learners' community (for the local materials)" htmlFor="local-context" hint="Where they live and what families do there. ILAW picks materials and examples from it.">
+                        <input
+                            id="local-context"
+                            className={inputCls}
+                            value={form.localContext || ''}
+                            onChange={(e) => set('localContext', e.target.value)}
+                            placeholder="e.g., farming and fishing barangay; coconut, sugarcane, tilapia ponds, a public market"
+                        />
+                    </Field>
+                )}
                 {form.activityMode === 'auto' ? (
                     <Field label="Preferred activity styles (optional)">
                         <Chips label="Activity styles" options={ACTIVITY_STYLES} value={form.activityStyles} onChange={(v) => set('activityStyles', v)} />

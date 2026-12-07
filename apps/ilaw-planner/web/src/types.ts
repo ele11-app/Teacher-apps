@@ -2,6 +2,9 @@ import type { SlideDeck } from './lib/slides';
 import type { DiagramSpec } from './lib/diagram';
 
 import type { ActivityItem } from './lib/activityKit';
+import type { StrategyId } from './server/strategies';
+
+export type { StrategyId };
 
 export type Lang = 'English' | 'Filipino';
 export type PlanMode = 'daily' | 'weekly' | 'custom';
@@ -36,6 +39,10 @@ export interface FormState {
     materials: string[];
     otherMaterials: string;
     approach: string;
+    /** Strategies the plan must use: experiment, localized materials, deductive or inductive approach, learning stations (absent = none). */
+    strategies?: StrategyId[];
+    /** The learners' community, for localized materials (e.g., "coastal barangay; families fish and farm sugarcane"). */
+    localContext?: string;
     activityMode: ActivityMode;
     activityStyles: string[];
     manualGeneral: string;
@@ -199,6 +206,8 @@ export interface FrameSession {
     bowActivity?: string;
     /** An interactive group activity on phones (Classroom Quiz): as the main activity, as the assessment, or none. */
     groupGame?: GameUse;
+    /** The teacher's strategies this session uses (absent in plans made before strategies could be chosen). */
+    strategies?: StrategyId[];
 }
 
 export type GameUse = '' | 'main' | 'assessment';
@@ -286,8 +295,36 @@ export interface SessionPlan {
         accommodations: string;
     };
     waysForward: { homework: string; enrichment: string; remediation: string; family: string };
+    /** How each of the teacher's strategies is used in this session. */
+    strategyUse?: { strategy: StrategyId; phases: number[]; how: string }[];
+    /** Inductive or deductive: the phase where examples are first used and the phase where the rule is first stated. */
+    conceptOrder?: { examplesPhase: number; rulePhase: number } | null;
+    /** What the app still found missing after asking the AI again (shown to the teacher). */
+    strategyGaps?: string[];
     /** The final check of the finished session (lesson flow, materials, slides, sheets), when it ran. */
     review?: SessionReview;
+}
+
+/** One learning station of an activity sheet. */
+export interface Station {
+    name: string;
+    task: string;
+    materials: string[];
+    instructions: string[];
+    output: string;
+    minutes: number;
+}
+
+/** The experiment learners do, on the activity sheet. */
+export interface Experiment {
+    question: string;
+    prediction: string;
+    materials: string[];
+    safety: string[];
+    procedure: string[];
+    observe: string;
+    guideQuestions: string[];
+    conclusion: string;
 }
 
 export interface SessionReview {
@@ -309,7 +346,16 @@ export interface SessionMaterials {
         tableRows: { cells: string[] }[];
         tasks: string[];
         answerKey: string[];
+        /** Inductive approach: what learners should conclude (for the teacher). */
+        generalization?: string;
+        /** Deductive approach: the rule the teacher states first. */
+        rule?: string;
+        experiment?: Experiment | null;
+        stations?: Station[];
+        rotation?: string;
     };
+    /** Localized materials: what, from where, and how this session uses it. */
+    localMaterials?: { material: string; source: string; use: string }[];
     visualAid: {
         title: string;
         layout: string[];

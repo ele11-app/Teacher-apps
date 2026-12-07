@@ -208,7 +208,12 @@ export function slideSource(
                   activityTitle: mats.activitySheet.title,
                   grouping: mats.activitySheet.grouping,
                   materialsNeeded: mats.activitySheet.materialsNeeded.slice(0, 8),
-                  instructions: mats.activitySheet.instructions.slice(0, 10),
+                  // The stations and the experiment, so the slides show them too.
+                  instructions: [
+                      ...(mats.activitySheet.experiment && mats.activitySheet.experiment.question ? ['Experiment: ' + mats.activitySheet.experiment.question] : []),
+                      ...mats.activitySheet.instructions.slice(0, (mats.activitySheet.stations || []).length ? 5 : 10),
+                      ...(mats.activitySheet.stations || []).map((x) => x.name + (x.task ? ': ' + x.task : '')),
+                  ].slice(0, 10),
                   tasks: mats.activitySheet.tasks.slice(0, 8),
                   visualTitle: mats.visualAid.title,
                   wordCards: mats.visualAid.wordCards.slice(0, 10),

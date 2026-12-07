@@ -1,5 +1,16 @@
 // Input sanitizing and prompt builders for the ILAW generator.
 
+import {
+    STRATEGY_NAME,
+    flowStrategyRules,
+    frameStrategyRule,
+    materialsStrategyRules,
+    readStrategies,
+    strategiesOfSession,
+    supportStrategyLine,
+} from './strategies';
+import type { PlaceInfo, StrategyId } from './strategies';
+
 export interface BowEntryIn {
     period: string;
     topic: string;
@@ -48,6 +59,11 @@ export interface PlanInput {
     materialsNotAvailable: string[];
     otherMaterials: string;
     approach: string;
+    /** The teacher's required strategies (experiment, localized materials, deductive or inductive approach, learning stations). */
+    strategies: StrategyId[];
+    /** Where the learners live (for localized materials), and the school. */
+    localContext: string;
+    school: string;
     activityMode: string;
     activityStyles: string[];
     manualGeneral: string;
@@ -96,7 +112,7 @@ export interface FrameIn {
     scopeIn: string[];
     scopeOut: string[];
     /** objectives[i] belongs to domains[i]: K = knowledge, S = skills, A = affective (absent in older plans). */
-    sessions: { session: number; focus: string; objectives: string[]; domains: string[]; bowActivity: string; groupGame?: string }[];
+    sessions: { session: number; focus: string; objectives: string[]; domains: string[]; bowActivity: string; groupGame?: string; strategies?: StrategyId[] }[];
 }
 
 // ---------- sanitizing helpers ----------
@@ -207,6 +223,9 @@ export function readInput(raw: unknown): PlanInput {
         materialsNotAvailable: sa(p.materialsNotAvailable, 30, 120),
         otherMaterials: s(p.otherMaterials, 500),
         approach: s(p.approach, 160),
+        strategies: readStrategies(p.strategies),
+        localContext: s(p.localContext, 500),
+        school: s(p.school, 200),
         activityMode: s(p.activityMode, 10) === 'manual' ? 'manual' : 'auto',
         activityStyles: sa(p.activityStyles, 15, 120),
         manualGeneral: s(p.manualGeneral, 2500),
@@ -249,7 +268,16 @@ export function readFrame(raw: unknown): FrameIn {
             const objectives = Array.isArray(o.objectives) ? o.objectives.slice(0, 5).map((x) => s(x, 400)) : [];
             const domains = Array.isArray(o.domains) ? o.domains.slice(0, 5).map((x) => s(x, 2).toUpperCase()) : [];
             const gg = s(o.groupGame, 12);
-            return { session: i + 1, focus: s(o.focus, 300), objectives, domains, bowActivity: s(o.bowActivity, 600), groupGame: gg === 'main' || gg === 'assessment' ? gg : '' };
+            return {
+                session: i + 1,
+                focus: s(o.focus, 300),
+                objectives,
+                domains,
+                bowActivity: s(o.bowActivity, 600),
+                groupGame: gg === 'main' || gg === 'assessment' ? gg : '',
+                // Absent in plans made before the teacher could choose strategies.
+                strategies: Array.isArray(o.strategies) ? readStrategies(o.strategies) : undefined,
+            };
         })
         : [];
     return {
@@ -322,6 +350,17 @@ export function contextBlock(p: PlanInput): string {
         L.push('- NOT AVAILABLE (never require these): ' + p.materialsNotAvailable.join('; '));
     }
     if (p.approach && !/decide/i.test(p.approach)) L.push('- Preferred instructional approach: ' + p.approach);
+    if (p.strategies.length) {
+        L.push('- TEACHER\'S REQUIRED STRATEGIES (must appear in the plan): ' + p.strategies.map((id) => STRATEGY_NAME[id]).join('; '));
+        const order = p.strategies.includes('inductive') ? 'inductive' : p.strategies.includes('deductive') ? 'deductive' : '';
+        if (order && p.approach && !/decide/i.test(p.approach)) {
+            L.push('  The ' + order + ' approach decides the ORDER in which the concept is developed; the instructional approach above gives the structure. Where they disagree, follow the ' + order + ' approach.');
+        }
+    }
+    if (p.strategies.includes('localized')) {
+        if (p.school) L.push('- School: ' + p.school);
+        if (p.localContext) L.push('- The learners\' community (for local materials and examples): ' + p.localContext);
+    }
     L.push('');
     L.push('LEARNING COMPETENCY (given by the teacher / Budget of Work)');
     if (p.topic) L.push('- Topic / content: ' + p.topic);
@@ -521,6 +560,7 @@ export function frameCorePrompt(p: PlanInput, refs = ''): string {
         p.includeGames
             ? '- groupGame: for each session, "main", "assessment" or "none". The class has few smartphones, so some sessions get an INTERACTIVE GROUP ACTIVITY on phones (the app Classroom Quiz): 4-6 groups share one phone each and solve tasks such as simulations with sliders, labeling a picture or diagram, moving objects into place, sorting, ordering, matching, plotting points, and building with parts. Use "main" when the session\'s main activity can be done well as such tasks (exploring a simulation, classifying, sequencing, labeling, analyzing data); use "assessment" when a team game is the best formative check of what was taught. Every competency taught in these sessions MUST get at least one (main or assessment). Give one to every session that would otherwise be mostly reading, listening or note-taking, so learners stay active. Use "none" when a hands-on activity with real materials, an experiment, a performance or a discussion clearly teaches better.'
             : '- groupGame: "none" for every session.',
+        frameStrategyRule(p.strategies, p.sessions) || null,
     ].filter((x): x is string => x !== null).join('\n');
 }
 
@@ -622,7 +662,23 @@ function sourceRule(p: PlanInput, refs = ''): string {
         : '- The teacher has NO textbook or other source. Never tell the teacher or learners to look information up in a textbook, module, the internet, or any other source. Everything needed must be inside these materials.';
 }
 
-export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = ''): string {
+/** Where the learners live, for localized materials. */
+function placeOf(p: PlanInput): PlaceInfo {
+    return { school: p.school, localContext: p.localContext, classNotes: p.classNotes };
+}
+
+/** The teacher's strategies that session k uses (see strategiesOfSession). */
+export function sessionStrategies(p: PlanInput, f: FrameIn, k: number): StrategyId[] {
+    return strategiesOfSession(f.sessions, p.strategies, k);
+}
+
+/** What the app found missing in the last draft, for a second try. */
+function fixBlock(fix: string[]): string | null {
+    if (!fix.length) return null;
+    return '\nYOUR LAST DRAFT OF THIS SESSION DID NOT FOLLOW THE TEACHER\'S REQUIRED STRATEGIES. Write it again and fix ALL of these:\n' + fix.map((x) => '- ' + x).join('\n');
+}
+
+export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = '', fix: string[] = []): string {
     const printing = p.materialsAvailable.some((m) => /print|photocop/i.test(m));
     return [
         'TASK: Write the learning and instructional materials for one session of an ILAW lesson plan. These materials are the teacher\'s and learners\' source: everything the teacher explains and everything learners need must be inside them. The lesson flow will be written from them afterwards.',
@@ -631,6 +687,8 @@ export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = ''):
         '',
         'ACTIVITY DESIGN (the Activity Sheet is this activity)',
         activityDesign(p, f, k),
+        materialsStrategyRules(sessionStrategies(p, f, k), p.minutes, p.classSize, placeOf(p)) || null,
+        fixBlock(fix),
         refBlock(refs, 'materials'),
         '',
         'RULES',
@@ -669,6 +727,13 @@ export interface MaterialsSummary {
     visualTitle: string;
     /** The picture in Visual Aid kD (what it shows), or empty. */
     pictureCaption: string;
+    /** The teacher's strategies as built into the materials (empty when not chosen). */
+    stations: string[];
+    rotation: string;
+    experiment: string;
+    localMaterials: string[];
+    rule: string;
+    generalization: string;
 }
 
 export function readMaterialsSummary(raw: unknown): MaterialsSummary | null {
@@ -684,6 +749,12 @@ export function readMaterialsSummary(raw: unknown): MaterialsSummary | null {
         tasks: sa(o.tasks, 8, 300),
         visualTitle: s(o.visualTitle, 200),
         pictureCaption: s(o.pictureCaption, 700),
+        stations: sa(o.stations, 6, 400),
+        rotation: s(o.rotation, 400),
+        experiment: s(o.experiment, 900),
+        localMaterials: sa(o.localMaterials, 6, 240),
+        rule: s(o.rule, 500),
+        generalization: s(o.generalization, 500),
     };
     return m.activityTitle || m.keyConcepts.length ? m : null;
 }
@@ -697,11 +768,18 @@ function materialsBlock(m: MaterialsSummary, k: number): string {
         '- Material ' + k + 'C Activity Sheet: "' + m.activityTitle + '"' + (m.grouping ? ' (' + m.grouping + ')' : '') + ' - steps: ' + m.steps.join(' / '),
         m.tasks.length ? '  Activity tasks: ' + m.tasks.join(' / ') : null,
         '- Material ' + k + 'D Visual Aid: "' + m.visualTitle + '"' + (m.pictureCaption ? ' - it includes a picture (Figure ' + k + 'D): ' + m.pictureCaption + '. When the flow uses this picture, refer only to what it shows.' : ''),
+        m.experiment ? '- The experiment on Activity Sheet ' + k + 'C: ' + m.experiment : null,
+        m.stations.length ? '- The learning stations on Activity Sheet ' + k + 'C: ' + m.stations.join(' / ') + (m.rotation ? ' | Rotation: ' + m.rotation : '') : null,
+        m.localMaterials.length ? '- Local materials for this session: ' + m.localMaterials.join(' / ') : null,
+        m.rule ? '- The rule the teacher states first (deductive): ' + m.rule : null,
+        m.generalization ? '- The generalization learners should arrive at (inductive; the teacher does not say it before learners do): ' + m.generalization : null,
     ].filter((x): x is string => x !== null).join('\n');
 }
 
-export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: MaterialsSummary | null = null, refs = '', game: GameSummary | null = null): string {
+export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: MaterialsSummary | null = null, refs = '', game: GameSummary | null = null, fix: string[] = []): string {
     const total = Math.max(f.sessions.length, 1);
+    const ids = sessionStrategies(p, f, k);
+    const order = ids.includes('inductive') ? 'inductive' : ids.includes('deductive') ? 'deductive' : '';
     const isLast = k === total;
     const manual = manualBlock(p, k);
     const activity = p.activityMode === 'manual' && manual
@@ -725,6 +803,9 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         ]
         : ['ACTIVITY DESIGN', game && game.use === 'main' ? 'The main activity is the group activity on phones below.' : activity, refBlock(refs, 'flow')].filter((x): x is string => x !== null);
     if (game) design.push('', gameBlock(game, mats ? k : 0));
+    if (ids.length) design.push('', flowStrategyRules(ids, k, !!mats, placeOf(p)));
+    const fixed = fixBlock(fix);
+    if (fixed) design.push(fixed);
     return [
         'TASK: Draft the LESSON FLOW of one session of an ILAW lesson plan.',
         '',
@@ -735,8 +816,12 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         '',
         'RULES',
         '- flow: 4-6 phases. The minutes MUST add up to exactly ' + p.minutes + '.',
-        '- Apply the learning design principles: clear goals (tell learners the objective), scaffolding (I do - we do - you do), active learning, checks for understanding during the flow, and connection to real life.',
-        '- Typical phases: Review / activating prior knowledge -> Lesson purpose and hook -> Developing understanding (main activity and processing) -> Guided practice -> Independent practice / application -> Synthesis and reflection (ends with an exit ticket). Adapt to this session\'s purpose.',
+        order === 'inductive'
+            ? '- Apply the learning design principles: clear goals (tell learners what they will find out, not the answer), learners discover before the teacher explains, active learning, checks for understanding during the flow, and connection to real life.'
+            : '- Apply the learning design principles: clear goals (tell learners the objective), scaffolding (I do - we do - you do), active learning, checks for understanding during the flow, and connection to real life.',
+        order
+            ? '- Phases: follow the order of the ' + order + ' approach above; synthesis and reflection come last (ends with an exit ticket).'
+            : '- Typical phases: Review / activating prior knowledge -> Lesson purpose and hook -> Developing understanding (main activity and processing) -> Guided practice -> Independent practice / application -> Synthesis and reflection (ends with an exit ticket). Adapt to this session\'s purpose.',
         testPhase,
         '- Each phase: 2-4 concrete teacher instructions (what to say, write, show, and how to group), 2-4 student actions with expected responses (include the correct answers), and up to 3 guiding questions. Keep each bullet under 25 words.',
         '- Include the actual content the teacher will use: definitions, worked examples or sample problems with answers, sample sentences, steps - not just "discuss the concept". Stay strictly within this session\'s objectives and the scope.',
@@ -744,7 +829,8 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         ptaskLine(p, k),
         '- mainActivity: the central activity with 3-7 procedure steps.',
         '- materials: only available or free local materials.',
-        '- BEFORE RETURNING, CHECK: the minutes add up to exactly ' + p.minutes + '; every material is used at the right moment and only for what it contains; each guiding question has its expected answer in the learner actions; there is modeling before practice and a check for understanding before independent work; the exit ticket measures the knowledge or skills objective.',
+        '- BEFORE RETURNING, CHECK: the minutes add up to exactly ' + p.minutes + '; every material is used at the right moment and only for what it contains; each guiding question has its expected answer in the learner actions; there is modeling before practice and a check for understanding before independent work; the exit ticket measures the knowledge or skills objective' +
+            (ids.length ? '; and every one of the teacher\'s required strategies (' + ids.map((id) => STRATEGY_NAME[id]).join(', ') + ') is carried out as described, in strategyUse' + (order ? ', in the ' + order + ' order of conceptOrder' : '') : '') + '.',
         '- PICTURES: the only picture this app gives is the one in Visual Aid ' + k + 'D, when the materials above list one (call it "the picture in Visual Aid ' + k + 'D"; the teacher prints it' + (p.materialsAvailable.some((m) => /tv|projector/i.test(m)) ? ' or shows it on the TV/projector' : '') + ', or draws it). Otherwise, when learners must see something, the teacher draws or posts the Visual Aid (e.g., "Post Visual Aid ' + k + 'D" or "Draw ... on the board"), or shows a picture from the teacher\'s own reference named by its title and page. Never ask the teacher to show any other photo, picture, video, or slide.',
     ].filter((x): x is string => x !== null).join('\n');
 }
@@ -816,6 +902,7 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
             ? '- The groups\' scores in the group activity show how each group did; the formative check below is a separate quick individual check.'
             : null,
         mats ? '- Check only the content above. Formative tasks must differ from the Activity Sheet tasks. Remediation and enrichment may reuse Reading ' + k + 'B and Activity Sheet ' + k + 'C. Do not refer to any textbook or other source.' : null,
+        supportStrategyLine(sessionStrategies(p, f, k)) || null,
         '- differentiation: specific support for struggling learners (smaller steps, worked examples, peer buddy, oral answers), an on-level task, and an advanced extension - all tied to the main activity.',
         '- synthesis: a closing discussion question, an exit ticket with its expected answer, and a real-life connection.',
         '- formative: a quick check with 2-5 sample tasks (each with its answer), how it is given, how results are used (e.g., "If fewer than 75% answer 2 of 3 correctly, reteach ... at the start of the next session"), a simple scoring guide, and accommodations. Add one simple observation indicator for the affective objective (e.g., a checklist item the teacher ticks while learners work).' + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).assessment ? ' Align it with the BoW assessment for this competency: ' + (entryFor(p, k) as BowEntryIn).assessment + '.' : '') + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).performanceTask ? ' The BoW performance task is separate (done outside class): do not use it as the formative check.' : ''),
@@ -1311,6 +1398,8 @@ export interface ReviewSourceIn {
     focus: string;
     objectives: string[];
     appFindings: string[];
+    /** The teacher's strategies this session must carry out. */
+    strategies: StrategyId[];
     groups: { title: string; info: string[]; fields: { id: string; text: string; note: string; removable: boolean }[] }[];
 }
 
@@ -1329,6 +1418,7 @@ export function readReviewSource(raw: unknown): ReviewSourceIn {
         focus: s(o.focus, 300),
         objectives: sa(o.objectives, 5, 400),
         appFindings: sa(o.appFindings, 10, 300),
+        strategies: readStrategies(o.strategies),
         groups: groups.filter((g) => g.fields.length),
     };
 }
@@ -1363,6 +1453,15 @@ export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
         '4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).',
         '5. SCOPE AND ALIGNMENT: everything must serve this session\'s objectives. Remove or rewrite content that belongs to later lessons.',
         '6. CLASSROOM-READY: teacher lines must say exactly what to do or say; learner texts and slides must use words ' + p.gradeLevel + ' learners know. A slide that asks a question must not show its answer.',
+        x.strategies.length
+            ? '7. THE TEACHER\'S STRATEGIES: this session must carry out ' + x.strategies.map((id) => STRATEGY_NAME[id]).join(', ') + '.' +
+                  (x.strategies.includes('inductive') ? ' Inductive: learners work with the examples and state the generalization BEFORE the teacher states or writes the rule; rewrite any earlier line that gives the rule away.' : '') +
+                  (x.strategies.includes('deductive') ? ' Deductive: the teacher states and explains the rule FIRST, then the examples and practice apply it.' : '') +
+                  (x.strategies.includes('stations') ? ' Learning stations: every group visits every station, each station has a different task, and the lines name the stations.' : '') +
+                  (x.strategies.includes('experiment') ? ' Experiment: learners do it themselves (prediction, procedure, observations, conclusion).' : '') +
+                  (x.strategies.includes('localized') ? ' Localized materials: the local materials are named where they are used.' : '') +
+                  ' Fix any text that breaks them.'
+            : '',
         '',
         'RULES FOR YOUR ANSWER:',
         '- fixes: one item per text to change: id = the id exactly as written in brackets; problem = what was wrong, in one short sentence for the teacher; text = the FULL corrected text that replaces the old one (same language as the plan: ' + p.language + '; about the same length; keep everything in it that was right).',

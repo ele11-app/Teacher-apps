@@ -1,7 +1,8 @@
-import type { Assessment, DiffSheets, PlanData, PictureRef, SessionMaterials, SessionPlan, TaskStatus, TestItem, TestSection } from './types';
+import type { Assessment, DiffSheets, Experiment, PlanData, PictureRef, SessionMaterials, SessionPlan, Station, StrategyId, TaskStatus, TestItem, TestSection } from './types';
 import { flowSlideLabels } from './lib/slides';
 import { AK } from './lib/activityKit';
 import { resultsLine } from './lib/game';
+import { STRATEGY_NAME, STRATEGY_NAME_FIL } from './server/strategies';
 
 export const DOC_CSS = `
 .ilaw-doc { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; color: #111111; line-height: 1.35; }
@@ -78,6 +79,27 @@ const EN: Labels = {
     bowPacing: 'BoW pacing',
     dayOf: 'Day {a} of {n}',
     bowActivity: 'BoW suggested activity',
+    strategies: 'Teaching strategies',
+    phaseWord: 'phase',
+    phasesWord: 'phases',
+    localMaterials: 'Local materials',
+    localFrom: 'from',
+    experiment: 'Experiment',
+    expQuestion: 'Question',
+    expPrediction: 'My prediction',
+    expMaterials: 'Materials (per group)',
+    expSafety: 'Safety reminders',
+    expProcedure: 'Procedure',
+    expObserve: 'Observe and record',
+    expGuide: 'Guide questions',
+    expConclusion: 'Experiment: expected results and conclusion',
+    stationsTitle: 'Learning Stations',
+    rotation: 'How the groups rotate',
+    stationCol: 'Station',
+    stationTask: 'Task and instructions',
+    stationOutput: 'Output',
+    generalization: 'Expected generalization (learners state it before the teacher confirms it)',
+    ruleFirst: 'Rule the teacher states first',
     ptTitle: 'Performance Task (beyond the sessions)',
     ptNote: 'Done outside class time, at home or in free time. It does not use any of the sessions above.',
     ptCompetency: 'Competency',
@@ -262,6 +284,27 @@ const FIL: Labels = {
     bowPacing: 'Pacing ayon sa BoW',
     dayOf: 'Araw {a} sa {n}',
     bowActivity: 'Mungkahing gawain mula sa BoW',
+    strategies: 'Mga estratehiya sa pagtuturo',
+    phaseWord: 'bahagi',
+    phasesWord: 'bahagi',
+    localMaterials: 'Mga lokal na kagamitan',
+    localFrom: 'mula sa',
+    experiment: 'Eksperimento',
+    expQuestion: 'Tanong',
+    expPrediction: 'Aking hula',
+    expMaterials: 'Kagamitan (bawat pangkat)',
+    expSafety: 'Paalala sa kaligtasan',
+    expProcedure: 'Pamamaraan',
+    expObserve: 'Obserbahan at itala',
+    expGuide: 'Gabay na tanong',
+    expConclusion: 'Eksperimento: inaasahang resulta at konklusyon',
+    stationsTitle: 'Learning Stations',
+    rotation: 'Paano lilipat ang mga pangkat',
+    stationCol: 'Istasyon',
+    stationTask: 'Gawain at panuto',
+    stationOutput: 'Awtput',
+    generalization: 'Inaasahang paglalahat (mga mag-aaral ang bubuo bago ito kumpirmahin ng guro)',
+    ruleFirst: 'Tuntuning unang ilalahad ng guro',
     ptTitle: 'Gawaing Pagganap (labas sa mga sesyon)',
     ptNote: 'Gagawin sa labas ng oras ng klase, sa bahay o sa bakanteng oras. Hindi nito ginagamit ang alinmang sesyon sa itaas.',
     ptCompetency: 'Kasanayang Pampagkatuto',
@@ -557,6 +600,7 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         return '<div class="session">' + head + pacing + '<div class="' + cls + '">' + esc(msg) + '</div></div>';
     }
     const objectives = fs && fs.objectives.some((o) => o && o.trim()) ? '<p><span class="lbl">' + L.objShort + ':</span></p>' + objList(fs, L) : '';
+    const strategies = strategiesBlock(d, fs ? fs.strategies || [] : [], sp, L);
     const ma = sp.mainActivity;
     const activity = ma.title || ma.procedure.length
         ? '<div class="activity"><p><span class="lbl">' + L.mainActivity + ': ' + esc(ma.title) + '</span>' +
@@ -618,10 +662,40 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         '<p class="note">' + L.gameNote + '</p></div>'
         : '';
     return (
-        '<div class="session">' + head + pacing + objectives + matRef +
+        '<div class="session">' + head + pacing + objectives + strategies + matRef +
         '<p><span class="lbl">' + L.materials + ':</span> ' + (sp.materials.length ? esc(sp.materials.join('; ')) : dash) + '</p>' +
+        localMaterialsLine(mats, L) +
         activity + game + flowTable + extra +
         '</div>'
+    );
+}
+
+/** The teacher's strategies in this session and how each is used (with its phases). */
+function strategiesBlock(d: PlanData, ids: StrategyId[], sp: SessionPlan, L: Labels): string {
+    if (!ids.length) return '';
+    const names = d.form.language === 'Filipino' ? STRATEGY_NAME_FIL : STRATEGY_NAME;
+    const use = sp.strategyUse || [];
+    const how = ids
+        .map((id) => {
+            const u = use.find((x) => x.strategy === id);
+            if (!u || !u.how) return '';
+            const where = u.phases.length ? ' <span class="muted">(' + (u.phases.length > 1 ? L.phasesWord : L.phaseWord) + ' ' + u.phases.join(', ') + ')</span>' : '';
+            return '<li><b>' + esc(names[id]) + ':</b> ' + txt(u.how) + where + '</li>';
+        })
+        .filter(Boolean);
+    return (
+        '<p><span class="lbl">' + L.strategies + ':</span> ' + esc(ids.map((id) => names[id]).join('; ')) + '</p>' +
+        (how.length ? '<ul>' + how.join('') + '</ul>' : '')
+    );
+}
+
+function localMaterialsLine(m: SessionMaterials | null | undefined, L: Labels): string {
+    const lm = m && m.localMaterials ? m.localMaterials : [];
+    if (!lm.length) return '';
+    return (
+        '<p><span class="lbl">' + L.localMaterials + ':</span></p><ul>' +
+        lm.map((x) => '<li><b>' + esc(x.material) + '</b>' + (x.source ? ' (' + L.localFrom + ' ' + esc(x.source) + ')' : '') + (x.use ? ': ' + txt(x.use) : '') + '</li>').join('') +
+        '</ul>'
     );
 }
 
@@ -941,7 +1015,9 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             '<h3>' + L.material + ' ' + k + 'C: ' + L.matActivity + ' &ndash; ' + esc(as.title) + '</h3>' +
             (as.grouping ? '<p><span class="lbl">' + L.grouping + ':</span> ' + esc(as.grouping) + '</p>' : '') +
             (as.materialsNeeded.length ? '<p><span class="lbl">' + L.materials + ':</span> ' + esc(as.materialsNeeded.join('; ')) + '</p>' : '') +
+            experimentSheet(as.experiment, L) +
             '<p class="lbl">' + L.instructions + '</p>' + list_(as.instructions, true) +
+            stationsSheet(as.stations, as.rotation, L) +
             dataTable(as.tableHeaders, as.tableRows) +
             (as.tasks.length
                 ? '<p class="lbl">' + L.tasksL + '</p>' + as.tasks.map((t, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(t) + '</p><div class="line"></div></div>').join('')
@@ -951,6 +1027,9 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         html +=
             '<div class="mat-teacher">' +
             '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'C</h3>' + list_(as.answerKey, true) +
+            (as.rule ? '<p><span class="lbl">' + L.ruleFirst + ':</span> ' + txt(as.rule) + '</p>' : '') +
+            (as.generalization ? '<p><span class="lbl">' + L.generalization + ':</span> ' + txt(as.generalization) + '</p>' : '') +
+            (as.experiment && as.experiment.conclusion ? '<p><span class="lbl">' + L.expConclusion + ':</span> ' + txt(as.experiment.conclusion) + '</p>' : '') +
             '<h3 data-vis="' + k + '">' + L.material + ' ' + k + 'D: ' + L.matVisual + ' &ndash; ' + esc(va.title) + '</h3>' +
             pictureBlock(m, k, L, pics, status['s' + k] === 'running') +
             list_(va.layout) +
@@ -962,6 +1041,42 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         else if (status['d' + k] === 'running' || status['d' + k] === 'pending') html += '<div class="pending">' + esc(L.generating + ' ' + L.material + ' ' + k + 'E / ' + k + 'F...') + '</div>';
     });
     return html;
+}
+
+/** The experiment on a learner's activity sheet (the expected conclusion is in the teacher's part). */
+function experimentSheet(e: Experiment | null | undefined, L: Labels): string {
+    if (!e || !e.question) return '';
+    const lines = (items: string[]) => items.map((t, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(t) + '</p><div class="line"></div></div>').join('');
+    return (
+        '<h4>' + L.experiment + '</h4>' +
+        '<p><span class="lbl">' + L.expQuestion + ':</span> ' + txt(e.question) + '</p>' +
+        (e.prediction ? '<div class="item"><p><span class="lbl">' + L.expPrediction + ':</span> ' + txt(e.prediction) + '</p><div class="line"></div></div>' : '') +
+        (e.materials.length ? '<p><span class="lbl">' + L.expMaterials + ':</span> ' + esc(e.materials.join('; ')) + '</p>' : '') +
+        (e.safety.length ? '<p class="lbl">' + L.expSafety + '</p>' + list_(e.safety) : '') +
+        (e.procedure.length ? '<p class="lbl">' + L.expProcedure + '</p>' + list_(e.procedure, true) : '') +
+        (e.observe ? '<p><span class="lbl">' + L.expObserve + ':</span> ' + txt(e.observe) + '</p>' : '') +
+        (e.guideQuestions.length ? '<p class="lbl">' + L.expGuide + '</p>' + lines(e.guideQuestions) : '')
+    );
+}
+
+/** The station cards of a learning-stations activity, and how the groups rotate. */
+function stationsSheet(st: Station[] | undefined, rotation: string | undefined, L: Labels): string {
+    if (!st || !st.length) return '';
+    return (
+        '<h4>' + L.stationsTitle + '</h4>' +
+        (rotation ? '<p><span class="lbl">' + L.rotation + ':</span> ' + txt(rotation) + '</p>' : '') +
+        '<table><thead><tr><th style="width:24%">' + L.stationCol + '</th><th>' + L.stationTask + '</th><th style="width:20%">' + L.materials + '</th><th style="width:18%">' + L.stationOutput + '</th></tr></thead><tbody>' +
+        st
+            .map(
+                (x) =>
+                    '<tr><td><b>' + esc(x.name) + '</b>' + (x.minutes ? '<br>' + x.minutes + ' ' + L.minutes : '') + '</td>' +
+                    '<td>' + (x.task ? '<p>' + txt(x.task) + '</p>' : '') + list_(x.instructions, true) + '</td>' +
+                    '<td>' + (x.materials.length ? list_(x.materials) : '') + '</td>' +
+                    '<td>' + txt(x.output) + '</td></tr>',
+            )
+            .join('') +
+        '</tbody></table>'
+    );
 }
 
 /** The organizer of a support sheet: model cells as written, blank cells with room to write. */

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, RotateCcw, Sparkles } from 'lucide-react';
-import type { Frame, GameUse } from '../types';
+import type { Frame, GameUse, StrategyId } from '../types';
+import { EVERY_SESSION, PLACED, STRATEGY_IDS, STRATEGY_NAME } from '../server/strategies';
 import { Card, Field, inputCls, Notice } from './ui';
 
 interface Props {
@@ -36,7 +37,17 @@ export default function ReviewPanel(props: Props) {
     // Which sessions get an interactive group activity on phones (Classroom Quiz).
     const [games, setGames] = useState<GameUse[]>(props.frame.sessions.map((s) => s.groupGame || ''));
     const showGames = props.frame.sessions.some((s) => s.groupGame);
+    // The teacher's strategies per session: the experiment and the stations can be moved; the others are in every session.
+    const [strat, setStrat] = useState<StrategyId[][]>(props.frame.sessions.map((s) => s.strategies || []));
+    const placedChosen = PLACED.filter((id) => props.frame.sessions.some((s) => (s.strategies || []).includes(id)));
+    const everyChosen = EVERY_SESSION.filter((id) => props.frame.sessions.some((s) => (s.strategies || []).includes(id)));
+    const toggleStrat = (i: number, id: StrategyId, on: boolean) => {
+        setStrat((all) => all.map((l, j) => (j === i ? (on ? [...l.filter((x) => x !== id), id] : l.filter((x) => x !== id)) : l)));
+        // An experiment or learning stations is the main activity, so a phone game there becomes the check.
+        if (on && games[i] === 'main') setGames((arr) => arr.map((t, j) => (j === i ? 'assessment' : t)));
+    };
     const missing = f.sessions.filter((s, i) => s.domains && ksa[i].some((x) => !x.trim())).map((s) => s.session);
+    const unplaced = placedChosen.filter((id) => !strat.some((l) => l.includes(id)));
     const [scopeIn, setScopeIn] = useState(toLines(props.frame.scopeIn));
     const [scopeOut, setScopeOut] = useState(toLines(props.frame.scopeOut));
 
@@ -56,6 +67,7 @@ export default function ReviewPanel(props: Props) {
                     : { ...s, objectives: fromLines(objText[i] || '') }),
                 bowActivity: (bowAct[i] || '').trim(),
                 groupGame: games[i] || '',
+                ...(s.strategies ? { strategies: STRATEGY_IDS.filter((id) => everyChosen.includes(id) || (placedChosen.includes(id) && (strat[i] || []).includes(id))) } : {}),
             })),
         });
     };
@@ -105,6 +117,11 @@ export default function ReviewPanel(props: Props) {
                     (f.sessions.some((s) => s.domains) ? 'Three objectives each: knowledge, skills, and affective.' : 'One objective per line.')
                 }
             >
+                {unplaced.length > 0 && (
+                    <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                        {unplaced.map((id) => STRATEGY_NAME[id]).join(' and ')} {unplaced.length > 1 ? 'are' : 'is'} not in any session, so the plan will not have {unplaced.length > 1 ? 'them' : 'it'}. Tick it in a session below to keep it.
+                    </p>
+                )}
                 {f.sessions.map((s, i) => (
                     <div key={s.session} className="rounded-xl border border-stone-200 p-3">
                         <Field label={'Session ' + s.session + ' focus'}>
@@ -118,6 +135,28 @@ export default function ReviewPanel(props: Props) {
                                     value={bowAct[i] || ''}
                                     onChange={(e) => setBowAct((arr) => arr.map((t, j) => (j === i ? e.target.value : t)))}
                                 />
+                            </Field>
+                        )}
+                        {placedChosen.length > 0 && (
+                            <Field
+                                label="Your chosen activities in this session"
+                                className="mt-3"
+                                hint={everyChosen.length ? 'Every session also uses: ' + everyChosen.map((id) => STRATEGY_NAME[id]).join(', ') + '.' : undefined}
+                            >
+                                <div className="flex flex-wrap gap-3">
+                                    {placedChosen.map((id) => (
+                                        <label key={id} className="flex items-center gap-2 text-sm text-stone-800">
+                                            <input
+                                                type="checkbox"
+                                                className="h-4 w-4 accent-amber-600"
+                                                aria-label={'Session ' + s.session + ' ' + STRATEGY_NAME[id]}
+                                                checked={(strat[i] || []).includes(id)}
+                                                onChange={(e) => toggleStrat(i, id, e.target.checked)}
+                                            />
+                                            {STRATEGY_NAME[id]}
+                                        </label>
+                                    ))}
+                                </div>
                             </Field>
                         )}
                         {showGames && (

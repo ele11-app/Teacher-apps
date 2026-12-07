@@ -42,6 +42,11 @@
       "expect": "^14 choices: Principal I, Principal II, Principal III"
     },
     {
+      "label": "Step 5 has the five teaching strategies",
+      "expr": "(async () => { if (!document.querySelector('[aria-label=\"Teaching strategies\"]')) { const b = Array.from(document.querySelectorAll('button')).find((x) => /MugnAi/.test(x.textContent || '')); if (b) b.click(); await new Promise((r) => setTimeout(r, 1500)); } const g = document.querySelector('[aria-label=\"Teaching strategies\"]'); return g ? Array.from(g.querySelectorAll('label')).map((l) => (l.querySelector('b') || l).textContent.trim()).join(' | ') : 'none'; })()",
+      "expect": "^Experiment \\| Use of localized materials \\| Deductive approach \\| Inductive approach \\| Group activity in learning stations$"
+    },
+    {
       "label": "The app's own downloader reaches Pixabay",
       "expr": "new Promise(r => { const id = 'check-http'; const prev = window.__androidHttp; window.__androidHttp = (i, rep) => { if (i === id) { window.__androidHttp = prev; r((rep.status || 'error') + ' ' + (rep.error || rep.type || '')); } else if (prev) prev(i, rep); }; window.AndroidBridge.httpGet('https://pixabay.com/api/?key=not-a-real-key&q=volcano', '{}', id); setTimeout(() => r('timeout'), 25000); })",
       "expect": "^(400|401|403) "

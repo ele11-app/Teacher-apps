@@ -6,13 +6,13 @@ import type { JsonOpts } from './llm';
 import type { RouterContext, RouterResponse } from './sdk';
 import {
     BOW_SCHEMA,
-    FRAME_CORE_SCHEMA,
     FRAME_EXTRAS_SCHEMA,
-    MATERIALS_SCHEMA,
     PACE_SCHEMA,
     PTASK_SCHEMA,
-    SESSION_FLOW_SCHEMA,
     SESSION_SUPPORT_SCHEMA,
+    frameCoreSchema,
+    materialsSchema,
+    sessionFlowSchema,
     SLIDES_SCHEMA,
     DIFF_SCHEMA,
     STANDARDS_SCHEMA,
@@ -39,6 +39,7 @@ import {
     readTestPart,
     s,
     sessionFlowPrompt,
+    sessionStrategies,
     sessionSupportPrompt,
     slidesPrompt,
     standardsPrompt,
@@ -50,7 +51,9 @@ import {
     locatePrompt,
     readGameSummary,
     readGameSource,
+    sa,
 } from './prompts';
+import { PLACED } from './strategies';
 import type { PlanInput } from './prompts';
 
 function failure(err: unknown, label: string): RouterResponse {
@@ -108,6 +111,11 @@ function refsOf(body: Record<string, unknown>): string {
     return s(body.refs, 9000);
 }
 
+/** What the app found missing in the last draft (the teacher's strategies), for a second try. */
+function fixOf(body: Record<string, unknown>): string[] {
+    return sa(body.fix, 10, 300);
+}
+
 function isResponse(x: unknown): x is RouterResponse {
     return !!x && typeof x === 'object' && 'statusCode' in (x as Record<string, unknown>);
 }
@@ -120,7 +128,7 @@ export async function handleFrame(ctx: RouterContext): Promise<RouterResponse> {
         const frame = await generateJson({
             system: systemPrompt(input.language),
             prompt: frameCorePrompt(input, refsOf(body)),
-            schema: FRAME_CORE_SCHEMA,
+            schema: frameCoreSchema(input.strategies.filter((id) => PLACED.includes(id))),
             maxTokens: 3500,
             temperature: 0.4,
             fresh: body.fresh === true,
@@ -167,9 +175,9 @@ export async function handleSession(ctx: RouterContext): Promise<RouterResponse>
             system: systemPrompt(input.language),
             prompt: support
                 ? sessionSupportPrompt(input, frame, k, readFlowSummary(body.flow), readMaterialsSummary(body.materials), readGameSummary(body.game))
-                : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body), readGameSummary(body.game)),
-            schema: support ? SESSION_SUPPORT_SCHEMA : SESSION_FLOW_SCHEMA,
-            maxTokens: support ? 2500 : 4000,
+                : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body), readGameSummary(body.game), fixOf(body)),
+            schema: support ? SESSION_SUPPORT_SCHEMA : sessionFlowSchema(sessionStrategies(input, frame, k)),
+            maxTokens: support ? 2500 : sessionStrategies(input, frame, k).length ? 4800 : 4000,
             temperature: 0.6,
             fresh: body.fresh === true,
             key: keyOf(body),
@@ -241,9 +249,9 @@ export async function handleMaterials(ctx: RouterContext): Promise<RouterRespons
     try {
         const materials = await generateJson({
             system: systemPrompt(input.language),
-            prompt: materialsPrompt(input, frame, k, refsOf(body)),
-            schema: MATERIALS_SCHEMA,
-            maxTokens: 4500,
+            prompt: materialsPrompt(input, frame, k, refsOf(body), fixOf(body)),
+            schema: materialsSchema(sessionStrategies(input, frame, k)),
+            maxTokens: sessionStrategies(input, frame, k).some((id) => id === 'stations' || id === 'experiment') ? 6500 : 4500,
             temperature: 0.4,
             fresh: body.fresh === true,
             key: keyOf(body),

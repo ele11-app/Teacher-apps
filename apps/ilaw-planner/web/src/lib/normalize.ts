@@ -1,5 +1,6 @@
-import type { GameUse, Assessment, BowEntry, DiffSheets, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
+import type { GameUse, Assessment, BowEntry, DiffSheets, Experiment, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, Station, StrategyId, TestItem, TestSection } from '../types';
 import { diagramSummary, readDiagram } from './diagram';
+import { EVERY_SESSION, PLACED, readStrategies } from '../server/strategies';
 
 export const KSA: ObjDomain[] = ['K', 'S', 'A'];
 
@@ -44,10 +45,12 @@ export function normalizeFrame(raw: unknown, count: number, form: FormState): Fr
             domains: KSA.slice(),
             bowActivity: str(s.bowActivity),
             groupGame: (form.includeGames === false ? '' : s.groupGame === 'main' || s.groupGame === 'assessment' ? s.groupGame : '') as GameUse,
+            placed: readStrategies(s.placedStrategies),
         };
     });
+    const withStrategies = placeStrategies(sessions, readStrategies(form.strategies));
     // Every plan (one competency or one part of it) has at least one group activity: the last session's check.
-    if (form.includeGames !== false && sessions.length && !sessions.some((x) => x.groupGame)) sessions[sessions.length - 1].groupGame = 'assessment';
+    if (form.includeGames !== false && withStrategies.length && !withStrategies.some((x) => x.groupGame)) withStrategies[withStrategies.length - 1].groupGame = 'assessment';
     return {
         lessonTitle: form.lessonTitle.trim() || str(r.lessonTitle) || form.topic || 'Lesson Plan',
         intention: str(r.intention),
@@ -58,7 +61,7 @@ export function normalizeFrame(raw: unknown, count: number, form: FormState): Fr
         performanceStandard: form.performanceStandard.trim() || str(r.performanceStandard),
         scopeIn: strs(r.scopeIn),
         scopeOut: strs(r.scopeOut),
-        sessions,
+        sessions: withStrategies,
         learnerContext: {
             strengths: str(lc.strengths),
             interests: str(lc.interests),
@@ -76,6 +79,33 @@ export function normalizeFrame(raw: unknown, count: number, form: FormState): Fr
         },
         references: strs(r.references),
     };
+}
+
+/**
+ * The teacher's strategies per session: the approaches and local materials in every session; the experiment and the
+ * stations where the AI placed them, and at least once each (a middle session when the AI left one out). A session
+ * with an experiment or stations keeps its group activity on phones only as the check, not as the main activity.
+ */
+export function placeStrategies<T extends { groupGame?: GameUse; placed: StrategyId[] }>(sessions: T[], chosen: StrategyId[]): (Omit<T, 'placed'> & { strategies?: StrategyId[] })[] {
+    if (!chosen.length) return sessions.map(({ placed: _p, ...rest }) => rest);
+    const n = sessions.length;
+    const lists = sessions.map((x) => chosen.filter((id) => EVERY_SESSION.includes(id) || (PLACED.includes(id) && x.placed.includes(id))));
+    chosen
+        .filter((id) => PLACED.includes(id))
+        .forEach((id) => {
+            if (!n || lists.some((l) => l.includes(id))) return;
+            // Prefer a session without a phone game as its main activity, near the middle, and apart from the other placed one.
+            const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2));
+            const free = order.filter((i) => sessions[i].groupGame !== 'main');
+            const apart = free.filter((i) => !lists[i].some((x) => PLACED.includes(x)));
+            const at = (apart.length ? apart : free.length ? free : order)[0];
+            lists[at] = chosen.filter((x) => lists[at].includes(x) || x === id);
+        });
+    return sessions.map(({ placed: _p, ...rest }, i) => {
+        const st = lists[i];
+        const gg = rest.groupGame === 'main' && st.some((x) => PLACED.includes(x)) ? ('assessment' as GameUse) : rest.groupGame;
+        return { ...rest, groupGame: gg, strategies: st };
+    });
 }
 
 /** Scale phase minutes so they add up to the session length exactly. */
@@ -161,7 +191,27 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
             remediation: str(wf.remediation),
             family: str(wf.family),
         },
+        ...strategyParts(r, flow.length),
     };
+}
+
+/** How the session uses the teacher's strategies (only present when strategies were chosen). */
+function strategyParts(r: Raw, phases: number): Pick<SessionPlan, 'strategyUse' | 'conceptOrder'> {
+    const out: Pick<SessionPlan, 'strategyUse' | 'conceptOrder'> = {};
+    if (Array.isArray(r.strategyUse)) {
+        const seen = new Set<string>();
+        out.strategyUse = r.strategyUse
+            .map((x) => {
+                const u = o(x);
+                const id = readStrategies([u.strategy])[0];
+                const nums = (Array.isArray(u.phases) ? u.phases : []).map((v) => Math.round(num(v))).filter((v) => v >= 1 && v <= phases);
+                return id ? { strategy: id, phases: Array.from(new Set(nums)).sort((a, b) => a - b), how: str(u.how) } : null;
+            })
+            .filter((x): x is NonNullable<typeof x> => !!x && !seen.has(x.strategy) && !!seen.add(x.strategy));
+    }
+    const co = o(r.conceptOrder);
+    if (r.conceptOrder && typeof r.conceptOrder === 'object') out.conceptOrder = { examplesPhase: Math.round(num(co.examplesPhase)), rulePhase: Math.round(num(co.rulePhase)) };
+    return out;
 }
 
 export function normalizeAssessment(raw: unknown): Assessment {
@@ -345,7 +395,15 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
             tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map(str) : [] })),
             tasks: strs(as.tasks).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
             answerKey: strs(as.answerKey),
+            ...sheetStrategyParts(as),
         },
+        ...(Array.isArray(r.localMaterials)
+            ? {
+                  localMaterials: r.localMaterials
+                      .map((x) => ({ material: str(o(x).material), source: str(o(x).source), use: str(o(x).use) }))
+                      .filter((x) => x.material),
+              }
+            : {}),
         visualAid: {
             title: str(va.title),
             layout: strs(va.layout),
@@ -355,6 +413,47 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
         },
         factCheck: strs(r.factCheck),
     };
+}
+
+const stepText = (v: unknown) => strs(v).map((x) => x.replace(/^\s*\d+[.)]\s+/, ''));
+
+/** The experiment, stations, rule or generalization of an activity sheet (only those the AI was asked for). */
+function sheetStrategyParts(as: Raw): Partial<SessionMaterials['activitySheet']> {
+    const out: Partial<SessionMaterials['activitySheet']> = {};
+    if (typeof as.generalization === 'string') out.generalization = str(as.generalization);
+    if (typeof as.rule === 'string') out.rule = str(as.rule);
+    if (as.experiment && typeof as.experiment === 'object') {
+        const e = o(as.experiment);
+        const ex: Experiment = {
+            question: str(e.question),
+            prediction: str(e.prediction),
+            materials: strs(e.materials),
+            safety: strs(e.safety),
+            procedure: stepText(e.procedure),
+            observe: str(e.observe),
+            guideQuestions: stepText(e.guideQuestions),
+            conclusion: str(e.conclusion),
+        };
+        out.experiment = ex;
+    }
+    if (Array.isArray(as.stations)) {
+        out.stations = as.stations
+            .map((x): Station => {
+                const t = o(x);
+                return {
+                    name: str(t.name),
+                    task: str(t.task),
+                    materials: strs(t.materials),
+                    instructions: stepText(t.instructions),
+                    output: str(t.output),
+                    minutes: Math.max(0, Math.round(num(t.minutes))),
+                };
+            })
+            .filter((t) => t.name || t.task)
+            .slice(0, 6);
+        out.rotation = str(as.rotation);
+    }
+    return out;
 }
 
 /** Compact summary of a session's materials, sent with the lesson-flow and checks requests so they use the same content. */
@@ -372,6 +471,21 @@ export function materialsSummary(m: SessionMaterials | null | undefined) {
         visualTitle: m.visualAid.title,
         // Only when a picture was actually added, so the lesson flow never refers to a missing one.
         pictureCaption: visualAidPictureText(m),
+        // The teacher's strategies as built into the materials.
+        stations: (m.activitySheet.stations || []).map((t) => t.name + (t.task ? ' - ' + t.task : '') + (t.output ? ' (output: ' + t.output + ')' : '') + (t.minutes ? ' [' + t.minutes + ' min]' : '')),
+        rotation: m.activitySheet.rotation || '',
+        experiment: m.activitySheet.experiment
+            ? [
+                  'Question: ' + m.activitySheet.experiment.question,
+                  m.activitySheet.experiment.procedure.length ? 'Procedure: ' + m.activitySheet.experiment.procedure.join('; ') : '',
+                  m.activitySheet.experiment.conclusion ? 'Expected conclusion: ' + m.activitySheet.experiment.conclusion : '',
+              ]
+                  .filter(Boolean)
+                  .join(' | ')
+            : '',
+        localMaterials: (m.localMaterials || []).map((x) => x.material + (x.source ? ' (from ' + x.source + ')' : '') + (x.use ? ': ' + x.use : '')),
+        rule: m.activitySheet.rule || '',
+        generalization: m.activitySheet.generalization || '',
     };
 }
 

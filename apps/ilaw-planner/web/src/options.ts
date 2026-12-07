@@ -1,4 +1,4 @@
-import type { FormState } from './types';
+import type { FormState, StrategyId } from './types';
 
 export const GRADE_LEVELS = [
   'Kindergarten',
@@ -94,8 +94,20 @@ export const ACTIVITY_STYLES = [
   'Real-life problem solving',
   'Storytelling',
   'Songs, chants, and movement',
-  'Learning stations',
-  'Simple experiment / inquiry',
+];
+
+/** Strategies the plan must use (step 5). Old activity-style names that became strategies, for saved forms. */
+export const STRATEGY_FROM_STYLE: Record<string, StrategyId> = {
+  'Learning stations': 'stations',
+  'Simple experiment / inquiry': 'experiment',
+};
+
+export const STRATEGIES: { id: StrategyId; label: string; hint: string }[] = [
+  { id: 'experiment', label: 'Experiment', hint: 'Learners do a simple, safe experiment themselves: question, prediction, procedure, observations, conclusion.' },
+  { id: 'localized', label: 'Use of localized materials', hint: 'Materials and examples from your learners\' own community: things they can bring from home, the farm, the sea or the market.' },
+  { id: 'deductive', label: 'Deductive approach', hint: 'You state and explain the rule first, then examples, then learners apply it.' },
+  { id: 'inductive', label: 'Inductive approach', hint: 'Learners work with examples first and state the rule themselves before you confirm it.' },
+  { id: 'stations', label: 'Group activity in learning stations', hint: 'Groups rotate through 3-5 stations, each with a different task, until every group has done every station.' },
 ];
 
 export const APPROACHES = [
@@ -150,6 +162,8 @@ export const DEFAULT_FORM: FormState = {
   materials: DEFAULT_MATERIALS,
   otherMaterials: '',
   approach: 'Let the generator decide',
+  strategies: [],
+  localContext: '',
   activityMode: 'auto',
   activityStyles: [],
   manualGeneral: '',

@@ -1,5 +1,7 @@
 // JSON schemas for structured AI output. Each call is kept small so it finishes well within the 30-second limit.
 
+import type { StrategyId } from './strategies';
+
 type Schema = Record<string, unknown>;
 
 function str(description?: string): Schema {
@@ -55,6 +57,20 @@ export const FRAME_CORE_SCHEMA: Schema = obj({
     },
 });
 
+/** The frame schema; with the teacher's experiment or learning stations, each session also says which of them it uses. */
+export function frameCoreSchema(placed: StrategyId[]): Schema {
+    if (!placed.length) return FRAME_CORE_SCHEMA;
+    const base = JSON.parse(JSON.stringify(FRAME_CORE_SCHEMA)) as { properties: { sessions: { items: Schema & { properties: Record<string, Schema> } } } };
+    const item = base.properties.sessions.items;
+    item.properties.placedStrategies = {
+        type: 'array',
+        items: { type: 'string', enum: placed },
+        description: "Which of the teacher's required activities this session uses (may be empty)",
+    };
+    item.required = Object.keys(item.properties);
+    return base as unknown as Schema;
+}
+
 export const FRAME_EXTRAS_SCHEMA: Schema = obj({
     learnerContext: obj({
         strengths: str('Strengths and prior knowledge'),
@@ -74,16 +90,28 @@ export const FRAME_EXTRAS_SCHEMA: Schema = obj({
     references: strArr('References; never invent titles or page numbers'),
 });
 
-export const SESSION_FLOW_SCHEMA: Schema = obj({
-    session: int('Session number'),
-    materials: strArr('Materials needed in this session, only from the available list or free local materials'),
-    mainActivity: obj({
-        title: str('Activity title'),
-        grouping: str('Grouping and number of learners per group'),
-        procedure: strArr('Numbered steps of the activity'),
-        expectedOutput: str('What learners produce'),
-    }),
-    flow: {
+/** The lesson flow of one session; with the teacher's strategies, the order of the concept and how each strategy is used. */
+export function sessionFlowSchema(ids: StrategyId[] = []): Schema {
+    const props: Record<string, Schema> = {
+        session: int('Session number'),
+        materials: strArr('Materials needed in this session, only from the available list or free local materials'),
+        mainActivity: obj({
+            title: str('Activity title'),
+            grouping: str('Grouping and number of learners per group'),
+            procedure: strArr('Numbered steps of the activity'),
+            expectedOutput: str('What learners produce'),
+        }),
+    };
+    if (ids.includes('inductive') || ids.includes('deductive')) {
+        props.conceptOrder = obj(
+            {
+                examplesPhase: int('Number of the phase (1 = first) where learners first work with the examples, observations or data, or apply the rule'),
+                rulePhase: int('Number of the phase (1 = first) where the rule, generalization or definition is first stated'),
+            },
+            "Decide this before writing the phases, and follow it: the teacher's inductive or deductive approach",
+        );
+    }
+    props.flow = {
         type: 'array',
         description: 'Lesson phases in order; minutes must add up to the session length',
         items: obj({
@@ -93,9 +121,23 @@ export const SESSION_FLOW_SCHEMA: Schema = obj({
             students: strArr('Student actions and expected responses, with likely correct answers'),
             questions: strArr('Guiding questions for this phase (may be empty)'),
         }),
-    },
-    examples: strArr('2-4 contextualized examples from local Filipino life'),
-});
+    };
+    props.examples = strArr('2-4 contextualized examples from local Filipino life');
+    if (ids.length) {
+        props.strategyUse = {
+            type: 'array',
+            description: "One entry for each of the teacher's required strategies",
+            items: obj({
+                strategy: { type: 'string', enum: ids },
+                phases: { type: 'array', items: { type: 'integer' }, description: 'Numbers of the phases (1 = first) where it is used' },
+                how: str('How it is used, in one or two sentences'),
+            }),
+        };
+    }
+    return obj(props);
+}
+
+export const SESSION_FLOW_SCHEMA: Schema = sessionFlowSchema();
 
 export const SESSION_SUPPORT_SCHEMA: Schema = obj({
     differentiation: obj({
@@ -200,7 +242,74 @@ export const PACE_SCHEMA: Schema = obj({
     reasons: strArr('One short reason per competency, in order'),
 });
 
-export const MATERIALS_SCHEMA: Schema = obj({
+/** Activity sheet of one session; the teacher's strategies add the experiment, the stations, and the rule or generalization. */
+function activitySheetSchema(ids: StrategyId[]): Schema {
+    const props: Record<string, Schema> = {
+        title: str('Activity sheet title'),
+        grouping: str('Grouping'),
+    };
+    if (ids.includes('inductive')) props.generalization = str('The generalization (pattern, rule or definition) learners should state at the end, for the teacher');
+    if (ids.includes('deductive')) props.rule = str('The rule, principle or definition the teacher states and explains first');
+    props.materialsNeeded = strArr('Physical materials needed (available or free local materials only)');
+    if (ids.includes('experiment')) {
+        props.experiment = obj(
+            {
+                question: str('The testable question'),
+                prediction: str('The prediction prompt learners answer before testing (asks for their prediction; does not give it)'),
+                materials: strArr('Materials per group (available or free local materials only)'),
+                safety: strArr('Safety reminders'),
+                procedure: strArr('4-8 procedure steps learners follow'),
+                observe: str('What learners observe or measure and record in the table'),
+                guideQuestions: strArr('2-4 guide questions that lead to the conclusion'),
+                conclusion: str('Expected results and conclusion, for the teacher'),
+            },
+            'The experiment learners do themselves',
+        );
+    }
+    if (ids.includes('stations')) {
+        props.stations = {
+            type: 'array',
+            description: '3-5 learning stations, each with a different task',
+            items: obj({
+                name: str('Station name, e.g. "Station 1: Float or Sink?"'),
+                task: str('What the group does here, in one sentence'),
+                materials: strArr('Materials placed at this station'),
+                instructions: strArr('2-5 instructions on the station card'),
+                output: str('What the group records or leaves'),
+                minutes: int('Minutes at this station (the same for every station)'),
+            }),
+        };
+        props.rotation = str('How the groups rotate: starting stations, minutes per station, the signal, until every group has done every station');
+    }
+    props.instructions = strArr('Numbered learner instructions');
+    props.tableHeaders = strArr('Column headers of the data or answer table, or empty');
+    props.tableRows = { type: 'array', items: obj({ cells: strArr() }) };
+    props.tasks = strArr('Questions or tasks learners answer');
+    props.answerKey = strArr('Answers to the tasks and expected table entries');
+    return obj(props);
+}
+
+/** The learning materials of one session, shaped by the teacher's strategies. */
+export function materialsSchema(ids: StrategyId[] = []): Schema {
+    const props: Record<string, Schema> = {};
+    if (ids.includes('localized')) {
+        props.localMaterials = {
+            type: 'array',
+            description: '2-6 materials from the learners\' own community used in this session',
+            items: obj({
+                material: str('A specific local material'),
+                source: str('Where learners or the teacher get it locally'),
+                use: str('How this session uses it'),
+            }),
+        };
+    }
+    Object.assign(props, MATERIALS_BASE);
+    props.activitySheet = activitySheetSchema(ids);
+    Object.assign(props, MATERIALS_TAIL);
+    return obj(props);
+}
+
+const MATERIALS_BASE: Record<string, Schema> = {
     teacherNotes: obj({
         keyConcepts: strArr('4-8 accurate key points the teacher explains, in teaching order'),
         workedExamples: strArr('1-3 worked examples or model answers, each complete'),
@@ -212,16 +321,9 @@ export const MATERIALS_SCHEMA: Schema = obj({
         keyTerms: { type: 'array', items: obj({ term: str('Term'), meaning: str('Simple meaning') }) },
         checkQuestions: strArr('2-4 comprehension questions'),
     }),
-    activitySheet: obj({
-        title: str('Activity sheet title'),
-        grouping: str('Grouping'),
-        materialsNeeded: strArr('Physical materials needed (available or free local materials only)'),
-        instructions: strArr('Numbered learner instructions'),
-        tableHeaders: strArr('Column headers of the data or answer table, or empty'),
-        tableRows: { type: 'array', items: obj({ cells: strArr() }) },
-        tasks: strArr('Questions or tasks learners answer'),
-        answerKey: strArr('Answers to the tasks and expected table entries'),
-    }),
+};
+
+const MATERIALS_TAIL: Record<string, Schema> = {
     visualAid: obj({
         title: str('Title of the board / manila paper visual'),
         layout: strArr('What to write or draw, part by part'),
@@ -260,7 +362,9 @@ export const MATERIALS_SCHEMA: Schema = obj({
         }),
     }),
     factCheck: strArr('Specific facts (names, dates, numbers) the teacher should verify before class'),
-});
+};
+
+export const MATERIALS_SCHEMA: Schema = materialsSchema();
 
 /** Slide themes (same ids as src/lib/slides.ts THEMES). */
 export const SLIDE_THEME_IDS = ['earth', 'water', 'nature', 'space', 'health', 'math', 'history', 'language', 'tech', 'arts', 'values', 'classic'];

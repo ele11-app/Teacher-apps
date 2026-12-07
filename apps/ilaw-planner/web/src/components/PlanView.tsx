@@ -26,6 +26,8 @@ interface Props {
     title: string;
     building: boolean;
     tasks: BuildTask[];
+    /** Sessions where some of the teacher's chosen strategies are still not fully built (after asking the AI again). */
+    strategyNotes?: { session: number; names: string[] }[];
     canRegenerate: boolean;
     onBack: () => void;
     onSave: () => void;
@@ -232,6 +234,13 @@ export default function PlanView(props: Props) {
 
                 {panel === 'checks' && !props.building && <ChecksPanel slots={props.checkSlots} disabled={props.building} onCheck={props.onCheckSession} />}
 
+                {!props.building && props.strategyNotes && props.strategyNotes.length > 0 && (
+                    <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
+                        <b>Check your chosen strategies.</b>{' '}
+                        {props.strategyNotes.map((x) => 'Session ' + x.session + ': ' + x.names.join(', ')).join('; ')}
+                        {props.strategyNotes.reduce((a, x) => a + x.names.length, 0) > 1 ? ' are' : ' is'} not fully built yet. Regenerate {props.strategyNotes.length > 1 ? 'those sessions' : 'that session'} below, or edit the plan after downloading.
+                    </div>
+                )}
                 {props.canRegenerate && !props.building && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-3 text-sm">
                         <span className="text-stone-600">Not satisfied with a part?</span>
