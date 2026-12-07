@@ -34,11 +34,21 @@
 .rv-legend{font-size:14px;color:var(--muted);margin-top:8px}
 .rv-new{animation:rvPulse 1.2s ease-in-out 3}
 @keyframes rvPulse{50%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(29,122,70,.2)}}
+/* preview: the teacher shows the class what the activity looks like; nothing is saved */
+.pv-bar{background:#fff4d6;border:2px solid #f0c94d;color:#5c4400;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14.5px;line-height:1.35}
+body:not(.preview) .pv-bar{display:none}
+@media (orientation:landscape) and (min-width:600px){
+  body.preview header.top{display:none}
+  body.preview main{max-width:1100px}
+  body.preview .qcard{margin-left:auto;margin-right:auto}
+  body.preview .timer{top:0}
+}
 </style>
 </head>
 <body>
 <header class="top"><h1 id="cls">Classroom Quiz</h1><span class="who" id="who"></span></header>
 <main>
+  <div class="pv-bar" id="pvBar">👀 <b>Preview:</b> this is exactly what learners see on their phones. Try the activity here to show them how. Nothing is saved.</div>
   <!-- Login -->
   <section id="vLogin" class="card hide">
     <h2>Welcome!</h2>
@@ -220,7 +230,7 @@ function take(a,key){
   $('#btnBack').classList.toggle('hide',!!TEAM);
   show('vTake');
 }
-function saveDraft(){store.set(draftKey,JSON.stringify({answers,hints}))}
+function saveDraft(){if(draftKey)store.set(draftKey,JSON.stringify({answers,hints}))}
 const answeredCount=()=>CTRL.filter(c=>c&&c.answered()).length;
 let progTimer=0;
 function sendProgress(){
@@ -248,6 +258,12 @@ $('#btnSubmit').onclick=async()=>{
     return;
   }
   b.disabled=true;
+  if(PREVIEW){
+    // practice: graded like the real thing, never saved
+    try{PV_RESULT=await api('/api/teacher/preview/check',{activityId:ACT.id,answers:packed()});showDone(PV_RESULT.submission,true)}
+    catch(e){$('#takeMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';b.dataset.confirm='';b.textContent='Submit my answers'}
+    b.disabled=false;return;
+  }
   try{
     const r=TEAM?await api('/api/group/submit',{token:TEAM.token,answers:packed()}):await api('/api/submit',{activityId:ACT.id,studentId:ME.id,answers:packed()});
     store.del(draftKey);
@@ -261,12 +277,13 @@ function showDone(r,fb){
     '<p class="muted">Your teacher will share the score later.</p>';
   $('#doneFb').classList.toggle('hide',!fb);$('#btnFeedback').classList.remove('rv-new');
   $('#doneNote').innerHTML=fb?'':'<p class="small muted">When your teacher opens the review, a button to see your answers with corrections appears here and in your list of activities.</p>';
-  $('#btnDoneBack').textContent=TEAM?'Back to our group':'Back to activities';
+  $('#btnDoneBack').textContent=PREVIEW?'↺ Try again':TEAM?'Back to our group':'Back to activities';
   stopTimers();
+  if(PREVIEW){$('#doneNote').innerHTML='<p class="small muted">Learners see this screen after they submit. The button below appears for them only when you let them review their answers.</p>';show('vDone');return}
   poller=TEAM?setInterval(()=>teamPoll(true),4000):setInterval(refreshList,5000);
   show('vDone');
 }
-$('#btnFeedback').onclick=()=>openReview(TEAM?null:ACT.id);
+$('#btnFeedback').onclick=()=>PREVIEW?openReview(null,PV_RESULT):openReview(TEAM?null:ACT.id);
 
 // ---------- review: own answers with corrections and feedback ----------
 let RV_FROM='vList',RV_FILTER='all';
@@ -279,9 +296,9 @@ function markOf(q,sub){
   return {cls:'todo',icon:'📝',text:'Your teacher will check this'};
 }
 /** aid: the activity of a learner; none for a group's phone. */
-async function openReview(aid){
-  let d;
-  try{d=!aid&&TEAM?await api('/api/review?token='+encodeURIComponent(TEAM.token)):await api('/api/review?activity='+encodeURIComponent(aid)+'&student='+encodeURIComponent(ME.id))}
+async function openReview(aid,given){
+  let d=given;
+  if(!d)try{d=!aid&&TEAM?await api('/api/review?token='+encodeURIComponent(TEAM.token)):await api('/api/review?activity='+encodeURIComponent(aid)+'&student='+encodeURIComponent(ME.id))}
   catch(e){const v=shown(),box=v==='vDone'?$('#doneNote'):v==='vTeam'?$('#teamWait'):$('#actList');box.insertAdjacentHTML('afterbegin','<div class="msg info">'+esc(e.message)+'</div>');return}
   RV_FROM=shown()==='vReview'?RV_FROM:shown();
   const a=d.activity,sub=d.submission,used=String((sub.answers||{})._hints||'').split(',');
@@ -300,8 +317,8 @@ async function openReview(aid){
   K.injectCss();
   $('#rvStrip').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const c=$('#rvq'+b.dataset.k);if(c.classList.contains('hide'))setFilter('all');$('#rvq'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})});
   setFilter('all');
-  show('vReview');
-  try{history.pushState({rv:1},'')}catch(e){}
+  show('vReview');fitPreview();
+  if(!PREVIEW)try{history.pushState({rv:1},'')}catch(e){}
 }
 function setFilter(f){
   RV_FILTER=f;
@@ -387,12 +404,41 @@ $('#btnLogin').onclick=()=>enter($('#sid').value);
 $('#sid').onkeydown=e=>{if(e.key==='Enter')enter($('#sid').value)};
 $('#btnRefresh').onclick=()=>ME&&login(ME.id);
 $('#btnBack').onclick=()=>ME&&login(ME.id);
-$('#btnDoneBack').onclick=()=>{if(TEAM)joinTeam(TEAM.token);else if(ME)login(ME.id)};
+$('#btnDoneBack').onclick=()=>{if(PREVIEW)startPreview(PREVIEW);else if(TEAM)joinTeam(TEAM.token);else if(ME)login(ME.id)};
 const leave=e=>{e.preventDefault();stopTimers();ME=null;TEAM=null;store.del('cq_sid');store.del('cq_team');$('#who').textContent='';$('#sid').value='';show('vLogin')};
 $('#lnkSwitch').onclick=leave;$('#lnkLeave').onclick=leave;
+// ---------- preview, opened from the teacher's app ----------
+const PREVIEW=new URLSearchParams(location.search).get('preview');
+let PV_RESULT=null;
+async function startPreview(id){
+  document.body.classList.add('preview');
+  $('#who').textContent='👀 Preview';
+  let a;
+  try{a=await api('/api/teacher/preview?id='+encodeURIComponent(id))}
+  catch(e){$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';show('vLogin');return}
+  PV_RESULT=null;
+  take(a,'');
+  $('#btnBack').classList.add('hide');
+  fitPreview();
+}
+// the teacher's Back button closes the answers screen first
+window.__previewBack=()=>{if(shown()==='vReview'){closeReview();return true}return false};
+/** Projected in landscape: each question with a picture is made narrow enough for the whole picture to fit the screen. */
+function fitPreview(){
+  if(!PREVIEW)return;
+  const land=matchMedia('(orientation:landscape) and (min-width:600px)').matches;
+  document.querySelectorAll('#tQs .qcard,#rvBox .qcard').forEach(c=>{
+    const sc=c.querySelector('.ak-scene');
+    if(!land||!sc){c.style.maxWidth='';return}
+    const r=100/parseFloat(sc.style.paddingTop||'62.5');
+    c.style.maxWidth=Math.max(420,Math.round((innerHeight-70)*r)+40)+'px';
+  });
+}
+window.addEventListener('resize',()=>setTimeout(fitPreview,100));
 (async()=>{
   try{const i=await api('/api/info');$('#cls').textContent=i.className;document.title=i.className}catch(e){}
   const q=new URLSearchParams(location.search);
+  if(PREVIEW){startPreview(PREVIEW);return}
   if(q.get('g')){history.replaceState(null,'','/');joinTeam(teamCode(q.get('g')))}
   else if(q.get('id')){history.replaceState(null,'','/');login(q.get('id'))}
   else if(store.get('cq_team')) joinTeam(store.get('cq_team'));

@@ -62,6 +62,11 @@
       "label": "Nothing is wider than the screen",
       "expr": "(async () => { const out = []; for (const t of ['home', 'acts', 'groups', 'results', 'students', 'settings']) { tab(t); await new Promise(r => setTimeout(r, 300)); out.push(document.documentElement.scrollWidth - innerWidth); } tab('home'); return 'overflow ' + Math.max(...out); })()",
       "expect": "^overflow 0$"
+    },
+    {
+      "label": "Preview shows an activity as learners see it",
+      "expr": "(async () => { await load(); let a = S.activities[0]; if (!a) { await api('/api/teacher/activity', { activity: { title: 'Preview check', questions: [{ type: 'mc', text: 'Two plus two?', choices: ['3', '4'], answer: 'B', points: 1 }] } }); await load(); a = S.activities[0]; } openPreview(a.id); for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 500)); const d = document.querySelector('#pvFrame') && document.querySelector('#pvFrame').contentDocument; if (d && d.querySelector('#vTake') && !d.querySelector('#vTake').classList.contains('hide') && d.querySelector('.qcard')) { window.__appBack(); return 'preview ok'; } } window.__appBack(); return 'preview not shown'; })()",
+      "expect": "^preview ok$"
     }
   ],
   "screens": [

@@ -843,6 +843,12 @@ public final class QuizServer {
                     for (String k : new String[]{"students", "activities", "submissions", "groupSessions"}) d.put(k, db.get(k));
                     return json(d);
                 }
+                // preview: the activity exactly as the learners' phones get it, open or closed
+                if (p.equals("/api/teacher/preview")) {
+                    Map<String, Object> a = find(col("activities"), param(req.query, "id"));
+                    if (a == null) return error("This activity was deleted.", 404);
+                    return json(publicActivity(a));
+                }
                 if (p.equals("/api/teacher/live")) return json(liveState());
                 if (p.equals("/api/teacher/export.csv")) return exportCsv(param(req.query, "activity"));
                 if (p.equals("/api/teacher/backup")) {
@@ -1052,6 +1058,22 @@ public final class QuizServer {
             save();
             cleanMedia();
             return json(obj("ok", true));
+        }
+        if (p.equals("/api/teacher/preview/check")) {
+            // practice answers from the preview are graded like real ones, and never saved
+            Map<String, Object> a = find(col("activities"), b.get("activityId"));
+            if (a == null) return error("This activity was deleted.", 400);
+            Map<String, Object> answers = new LinkedHashMap<>();
+            Map<String, Object> raw = map(b.get("answers"));
+            if (raw != null) {
+                for (Map.Entry<String, Object> e : raw.entrySet()) {
+                    String v = e.getValue() instanceof Map || e.getValue() instanceof List ? Json.write(e.getValue()) : str(e.getValue());
+                    answers.put(e.getKey(), v.length() > 5000 ? v.substring(0, 5000) : v);
+                }
+            }
+            Map<String, Object> g = grade(a, answers, null);
+            return json(obj("activity", a, "submission", obj("answers", answers, "detail", g.get("detail"),
+                    "score", g.get("score"), "max", g.get("max"), "pending", g.get("pending"))));
         }
         if (p.equals("/api/teacher/activity/toggle")) {
             Map<String, Object> a = find(col("activities"), b.get("id"));

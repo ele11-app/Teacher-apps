@@ -1294,19 +1294,19 @@
   K.fit = function (root) {
     if (!root || !root.querySelectorAll) return;
     root.querySelectorAll('.ak-scene').forEach(function (sc) {
-      var w = sc.clientWidth;
-      if (!w) return;
-      var font = w < 300 ? 14 : w < 420 ? 15 : 17;
-      var sr = sc.getBoundingClientRect();
+      var W = sc.clientWidth, H = sc.clientHeight;
+      if (!W) return;
+      var font = W < 300 ? 14 : W < 420 ? 15 : 17;
+      // layout positions (not screen positions), so a label still flying into its box is measured where it lands
       var zones = [].slice.call(sc.querySelectorAll('.ak-zone')).map(function (z) {
-        var r = z.getBoundingClientRect();
-        return { el: z, cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height, filled: !z.classList.contains('multi') && !!z.querySelector('.ak-chip:not(.emo)') };
+        return { el: z, x: z.offsetLeft, y: z.offsetTop, cx: z.offsetLeft + z.offsetWidth / 2, cy: z.offsetTop + z.offsetHeight / 2, w: z.offsetWidth, h: z.offsetHeight,
+          filled: !z.classList.contains('multi') && !!z.querySelector('.ak-chip:not(.emo)') };
       });
       zones.forEach(function (Z) {
         if (!Z.filled) return;
         var c = Z.el.querySelector('.ak-chip:not(.emo)');
         // as wide as the space up to the boxes beside it allows, so labels never cover each other
-        var half = Math.min(w * 0.46, 230) / 2;
+        var half = Math.min(W * 0.46, 230) / 2;
         zones.forEach(function (O) {
           if (O === Z) return;
           var dy = Math.abs(O.cy - Z.cy), dx = Math.abs(O.cx - Z.cx);
@@ -1321,19 +1321,16 @@
         // a label near the edge of the picture is moved in, so none of it is cut off
         c.style.left = '0px';
         c.style.top = '0px';
-        var r = c.getBoundingClientRect(), dx = 0, dy = 0;
-        if (r.left < sr.left + 3) dx = sr.left + 3 - r.left;
-        else if (r.right > sr.right - 3) dx = sr.right - 3 - r.right;
-        if (r.top < sr.top + 3) dy = sr.top + 3 - r.top;
-        else if (r.bottom > sr.bottom - 3) dy = sr.bottom - 3 - r.bottom;
+        var l = Z.x + c.offsetLeft, t = Z.y + c.offsetTop, dx = 0, dy = 0;
+        if (l < 3) dx = 3 - l; else if (l + c.offsetWidth > W - 3) dx = W - 3 - l - c.offsetWidth;
+        if (t < 3) dy = 3 - t; else if (t + c.offsetHeight > H - 3) dy = H - 3 - t - c.offsetHeight;
         c.style.left = Math.round(dx) + 'px';
         c.style.top = Math.round(dy) + 'px';
         // the box's number sits on the label's corner
         var n = Z.el.querySelector('.ak-zone-n');
         if (n) {
-          var zr = Z.el.getBoundingClientRect(), cr = c.getBoundingClientRect();
-          n.style.left = Math.round(cr.left - zr.left - 8) + 'px';
-          n.style.top = Math.round(cr.top - zr.top - 11) + 'px';
+          n.style.left = Math.round(c.offsetLeft - 8) + 'px';
+          n.style.top = Math.round(c.offsetTop - 11) + 'px';
         }
       });
     });

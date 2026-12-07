@@ -53,6 +53,7 @@ img,video,svg,table{max-width:100%}
 .res-none{background:#faf8f4;border-radius:12px;padding:8px 12px;margin-top:6px}
 /* a learner's or group's work: its own screen, like a page of an app */
 #app.viewing .tabs,#app.viewing main{display:none}
+#t-view{margin:0;padding:0;border:0}
 body.viewing header.top,body.viewing #subAlert{display:none}
 .wk-top{position:sticky;top:0;z-index:6;background:var(--brand);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:54px}
 .wk-top .back{background:rgba(255,255,255,.2);color:#fff;padding:8px 14px;font-size:16px;flex:0 0 auto}
@@ -78,6 +79,9 @@ body.viewing header.top,body.viewing #subAlert{display:none}
 .wk-sum tr[data-go]:active{background:#f1eeea}
 .wk-hint{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 0}
 .stu-cards .wcard{border-left-color:var(--brand)}
+#t-view.pv:not(.hide){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+#t-view.pv .wk-top{position:static}
+#t-view.pv iframe{flex:1 1 auto;width:100%;min-height:0;border:0;background:var(--bg);display:block}
 .wk-res{white-space:nowrap;font-weight:650}.wk-res.good{color:#1d7a46}.wk-res.bad{color:#b42318}.wk-res.part{color:#b54708}.wk-res.todo{color:#24456e}
 @media (orientation:landscape) and (min-width:600px){
   header.top{display:none}
@@ -103,6 +107,7 @@ body.viewing header.top,body.viewing #subAlert{display:none}
   /* the work: one screen per question, made to fit the TV */
   #t-view.work:not(.hide){display:flex;flex-direction:column;height:100vh;overflow:hidden}
   #t-view.work .wk-top{position:static;min-height:48px;padding:5px 10px}
+  #t-view.pv .wk-top{min-height:44px;padding:4px 10px}
   #t-view.work .wk-strip{position:static;padding:5px 8px}
   .wk-strip .nav{display:inline-block}
   #t-view.work .wk-items{flex:1 1 auto;min-height:0;max-width:none;width:100%;padding:8px 10px}
@@ -394,7 +399,7 @@ const actTitle=id=>(S.activities.find(a=>a.id===id)||{title:'(deleted)'}).title;
 // NAV is the way back: Home, then a tab, then the screens opened from it (a learner's work, ...).
 // The phone's Back button goes back one screen (the app asks window.__appBack); on Home it leaves the app.
 const TABS=['home','acts','groups','results','students','settings'];
-const VIEWS=['work','student','gradebook'];
+const VIEWS=['work','student','gradebook','preview'];
 const IN_APP=/TeacherAppsAndroid/.test(navigator.userAgent);
 let NAV=[{v:'home'}];
 const topScreen=()=>NAV[NAV.length-1];
@@ -410,6 +415,8 @@ function push(scr){NAV.push(scr);if(!IN_APP)try{history.pushState({n:NAV.length}
 function openScreen(scr){push(scr);show();window.scrollTo(0,0)}
 function back(){
   if(NAV.length<=1) return false;
+  // in the preview, Back first closes the answers screen inside it
+  if(topScreen().v==='preview')try{const w=$('#pvFrame')&&$('#pvFrame').contentWindow;if(w&&w.__previewBack&&w.__previewBack())return true}catch(e){}
   const was=NAV.pop();
   if(was.v==='edit')EDIT=null;
   if(was.v==='import')IMPORTING=false;
@@ -441,6 +448,7 @@ function renderView(){
   if(c.v==='work') drawWorkScreen(c);
   if(c.v==='student') drawStudentScreen(c);
   if(c.v==='gradebook') drawGradebook();
+  if(c.v==='preview') drawPreview(c);
 }
 /** Opens a learner's or group's work ('sub:<submission id>' or 'gk:<group key>'). */
 function openWork(key){
@@ -516,12 +524,13 @@ function renderActs(){
     const ix=a.questions.filter(q=>K.isInteractive(q.type)).length;
     return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+' · '+n+' submitted</div>'+
       '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> 📖 Learners can review their answers with corrections</label></div></div>'+
-      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button>'+(n?'<button class="secondary" data-see="'+a.id+'">✅ See work ('+countWork(a.id)+')</button>':'')+'</div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
+      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-pv="'+a.id+'">👀 Preview</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button>'+(n?'<button class="secondary" data-see="'+a.id+'">✅ See work ('+countWork(a.id)+')</button>':'')+'</div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
   $('#actList').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{GR_PICK=b.dataset.grp;tab('groups')});
+  $('#actList').querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>openPreview(b.dataset.pv));
   $('#actList').querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{RES_NEXT=b.dataset.see;tab('results')});
   if(ACT_NOTE){$('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">'+esc(ACT_NOTE)+'</div>');ACT_NOTE=''}
   $('#actList').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>sendResults(S.activities.find(x=>x.id===b.dataset.res),b));
-  $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:!a.open});await load();renderActs()});
+  $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:b.textContent.trim()==='Open'});await load();renderActs()});
   $('#actList').querySelectorAll('[data-tg]').forEach(c=>c.onchange=async()=>{await api('/api/teacher/activity/toggle',{id:c.dataset.id,[c.dataset.tg]:c.checked});await load()});
   $('#actList').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editAct(S.activities.find(x=>x.id===b.dataset.ed)));
   $('#actList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
@@ -975,6 +984,16 @@ function fitSlide(item){
       const chip=document.querySelector('.wk-strip [data-i="'+k+'"]'),strip=document.querySelector('.wk-strip');if(chip&&strip)strip.scrollLeft=chip.offsetLeft-strip.clientWidth/2+chip.offsetWidth/2}},80)},{passive:true});
 })();
 
+// ---------- preview: the activity as learners see it, to show the class how to do it ----------
+function openPreview(id){NAV.length&&(NAV[NAV.length-1].y=window.scrollY);openScreen({v:'preview',id})}
+function drawPreview(c){
+  const box=$('#t-view');box.className='pv';
+  const a=S.activities.find(x=>x.id===c.id);
+  box.innerHTML=topBar('👀 '+(a?a.title:'Preview'),'What learners see · try it here, nothing is saved','')+
+    '<iframe id="pvFrame" title="Preview" src="/?preview='+encodeURIComponent(c.id)+'"></iframe>';
+  $('#wkBack').onclick=goBack;
+}
+
 // ---------- a learner's work in every activity ----------
 function drawStudentScreen(c){
   const box=$('#t-view');box.className='';
@@ -1075,7 +1094,7 @@ function drawLive(){
   let h='<div class="card" style="border:2px solid var(--brand)"><div class="row"><h2 class="grow" style="margin:0">🎮 '+esc(a.title)+'</h2><span class="pill open">'+({join:'Groups ready',work:'Working',results:'Results',answers:'Going over answers'}[s.phase]||s.phase)+'</span></div>';
   if(s.phase==='join'){
     h+='<p class="small muted">Show the TV screen. Each group\'s phone handler scans the group\'s QR code (or types the code at the class address). Tap Start when everyone is in place.</p>';
-    h+='<div class="row"><button id="lvStart">▶ Start ('+s.minutes+' min)</button><button class="secondary" id="lvTv">📺 TV screen</button><button class="ghost" id="lvShuffle">🔀 Make new groups</button><button class="danger" id="lvCancel">Cancel</button></div>';
+    h+='<div class="row"><button id="lvStart">▶ Start ('+s.minutes+' min)</button><button class="secondary" id="lvPv">👀 Show how it looks</button><button class="secondary" id="lvTv">📺 TV screen</button><button class="ghost" id="lvShuffle">🔀 Make new groups</button><button class="danger" id="lvCancel">Cancel</button></div>';
   } else if(s.phase==='work'){
     h+='<div class="bigtime" id="grClock">'+clock()+'</div><p class="small muted" style="text-align:center">'+done+' of '+gs.length+' groups submitted</p>';
     h+='<div class="row"><button class="secondary" id="lvMore">+1 min</button><button class="secondary" id="lvTv">📺 TV screen</button><button id="lvStop">⏹ Stop and show results</button></div>';
@@ -1111,6 +1130,7 @@ function drawLive(){
   on('lvCancel',()=>phase({phase:'done'}));
   on('lvShuffle',async()=>{GR_PICK=s.activityId;await phase({phase:'done'});$('#grMin').value=s.minutes;window.scrollTo(0,document.getElementById('grSetup').offsetTop)});
   on('lvTv',()=>{const w=window.open('/tv','_blank');if(!w)location.href='/tv'});
+  on('lvPv',()=>openPreview(s.activityId));
   box.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>openWork('gk:'+s.id+'/'+b.dataset.work));
   bindReviewSwitch(box,drawLive);
 }
