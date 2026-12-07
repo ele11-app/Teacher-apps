@@ -1,7 +1,10 @@
 // The Creator screen: who made the app, and why.
+import { useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 
 export default function Creator({ onBack, backLabel }: { onBack: () => void; backLabel: string }) {
+    // Kim's photo is inside the app; the initials show if it ever fails to load.
+    const [photo, setPhoto] = useState(true);
     return (
         <div className="min-h-screen bg-paper">
             <header className="border-b border-stone-200 bg-navy text-white">
@@ -27,13 +30,24 @@ export default function Creator({ onBack, backLabel }: { onBack: () => void; bac
             <main className="mx-auto max-w-xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
                 <section className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-stone-200" aria-label="Creator">
                     <div className="creator-band h-24" />
-                    <div className="-mt-12 px-6 pb-7 text-center">
-                        <div
-                            className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-navy text-3xl font-bold tracking-wide text-amber-300 shadow-md ring-4 ring-white"
-                            aria-hidden="true"
-                        >
-                            KA
-                        </div>
+                    <div className="-mt-16 px-6 pb-7 text-center">
+                        {photo ? (
+                            <img
+                                src="./creator/kim-amor.jpg"
+                                alt="Kim A. Amor"
+                                width={128}
+                                height={128}
+                                onError={() => setPhoto(false)}
+                                className="mx-auto h-32 w-32 rounded-full bg-stone-200 object-cover shadow-md ring-4 ring-white"
+                            />
+                        ) : (
+                            <div
+                                className="mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-navy text-4xl font-bold tracking-wide text-amber-300 shadow-md ring-4 ring-white"
+                                aria-hidden="true"
+                            >
+                                KA
+                            </div>
+                        )}
                         <h2 className="mt-4 text-2xl font-bold leading-tight text-navy">Kim A. Amor</h2>
                         <p className="mt-1 text-sm text-stone-600">Teacher, Bal-os National High School</p>
                     </div>

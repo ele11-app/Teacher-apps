@@ -52,9 +52,9 @@
       "expect": "^png [0-9]{4,}"
     },
     {
-      "label": "Creator page opens",
-      "expr": "(async () => { location.hash = '#/creator'; await new Promise(r => setTimeout(r, 1200)); const h = document.querySelector('main h2'); const t = h ? h.textContent : 'none'; location.hash = ''; await new Promise(r => setTimeout(r, 600)); return t; })()",
-      "expect": "^Kim A\\. Amor$"
+      "label": "Creator page opens with Kim's photo",
+      "expr": "(async () => { location.hash = '#/creator'; await new Promise(r => setTimeout(r, 1500)); const h = document.querySelector('main h2'); const img = document.querySelector('main img[alt=\"Kim A. Amor\"]'); const t = (h ? h.textContent : 'none') + ' photo ' + (img ? img.naturalWidth : 'none'); location.hash = ''; await new Promise(r => setTimeout(r, 600)); return t; })()",
+      "expect": "^Kim A\\. Amor photo 480$"
     },
     {
       "label": "Group activity kit is inside the app",
