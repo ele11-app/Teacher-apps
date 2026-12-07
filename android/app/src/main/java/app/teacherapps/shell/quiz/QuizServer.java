@@ -794,10 +794,14 @@ public final class QuizServer {
                     Map<String, Object> s = map(so);
                     if (s == null || !str(s.get("studentId")).equals(str(st.get("id")))) continue;
                     Map<String, Object> a = find(col("activities"), s.get("activityId"));
-                    boolean show = a != null && bool(a.get("showScore"), true);
+                    if (a == null) continue;
+                    boolean show = bool(a.get("showScore"), true);
+                    // review: the teacher lets learners see their answers with corrections and feedback
                     done.put(str(s.get("activityId")), obj("score", show ? s.get("score") : null,
                             "max", show ? s.get("max") : null, "pending", s.get("pending"),
-                            "submittedAt", s.get("submittedAt")));
+                            "submittedAt", s.get("submittedAt"), "title", a.get("title"),
+                            "review", bool(a.get("showFeedback"), false),
+                            "group", s.containsKey("groupName") ? s.get("groupName") : null));
                 }
                 List<Object> acts = new ArrayList<>();
                 for (Object ao : col("activities")) {

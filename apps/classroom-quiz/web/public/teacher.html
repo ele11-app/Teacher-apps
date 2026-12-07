@@ -43,6 +43,12 @@ img,video,svg,table{max-width:100%}
 .wcard.hi{border-left-color:#1d7a46}.wcard.hi .sc{color:#1d7a46}
 .wcard.mid{border-left-color:#d08700}.wcard.mid .sc{color:#b54708}
 .wcard.lo{border-left-color:#c92a2a}.wcard.lo .sc{color:#b42318}
+.rv-sw{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#faf8f4}
+.rv-sw.on{border-color:#1d7a46;background:#eaf7ef}
+.rv-sw .t{flex:1 1 220px;min-width:0}
+.rv-sw .t b{display:block;font-size:15.5px}
+.rv-sw .t span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.rv-sw button{flex:0 0 auto}
 .res-h{font-size:15px;font-weight:750;margin:12px 0 2px;color:#24456e}
 .res-none{background:#faf8f4;border-radius:12px;padding:8px 12px;margin-top:6px}
 /* a learner's or group's work: its own screen, like a page of an app */
@@ -259,6 +265,7 @@ Answer: photosynthesis | photo synthesis
     <h2>✅ Who submitted</h2>
     <label for="resAct" style="margin-top:0">Activity</label>
     <select id="resAct"></select>
+    <div id="resRev"></div>
     <div id="resSum" class="small" style="margin:8px 0"></div>
     <div id="resList"></div>
     <div class="row" style="margin-top:6px"><button class="secondary" id="btnGrade">📊 All scores (gradebook)</button></div>
@@ -344,8 +351,11 @@ const ROLE_ICON={'Phone handler':'📱','Reader':'📖','Reporter':'🎤','Check
 const full=q=>Object.assign({},q,{points:q.points==null?1:+q.points});
 /** Adds the students' version and the answer key of an interactive item. */
 function withKey(q){const c=Object.assign({},q);delete c.pub;delete c.key;if(K.isInteractive(c.type)){const pk=K.prepare(full(c));c.pub=pk.pub;c.key=pk.key}return c}
+// a refresh that started before a change was saved brings old data: it is thrown away
+let LOAD_N=0,STALE_BEFORE=0;
 async function api(url,body){
   const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  if(body)STALE_BEFORE=LOAD_N+1;
   const j=await r.json().catch(()=>({error:'No response from server'}));
   if(r.status===401){showLogin();throw new Error(j.error)}
   if(!r.ok) throw new Error(j.error||'Error');
@@ -353,7 +363,7 @@ async function api(url,body){
 }
 const msg=(el,t,k)=>{$(el).innerHTML=t?'<div class="msg '+(k||'ok')+'">'+esc(t)+'</div>':''};
 function showLogin(){$('#vLogin').classList.remove('hide');$('#app').classList.add('hide');$('#btnLogout').classList.add('hide')}
-async function load(){S=await api('/api/teacher/state');$('#cls').textContent=S.settings.className+' · Teacher';$('#railCls').textContent=S.settings.className}
+async function load(){const n=++LOAD_N,st=await api('/api/teacher/state');if(n<STALE_BEFORE&&S)return;S=st;$('#cls').textContent=S.settings.className+' · Teacher';$('#railCls').textContent=S.settings.className}
 // "Tap again" buttons: once tapped, a button stays armed for 8 seconds, even when the screen refreshes
 let ARMED=null,armTimer=0;
 const armedNow=()=>!!(ARMED&&Date.now()<ARMED.until);
@@ -391,6 +401,7 @@ const topScreen=()=>NAV[NAV.length-1];
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 function tab(t){
   EDIT=null;IMPORTING=false;
+  if(t==='results'){RES_ACT=RES_NEXT;RES_NEXT=null}
   NAV=t==='home'?[{v:'home'}]:[{v:'home'},{v:t}];
   show();window.scrollTo(0,0);
 }
@@ -488,8 +499,8 @@ function renderHome(){
   if(/localhost|127\.0\.0\.1/.test(u)) $('#ipPick').innerHTML='<div class="msg err" style="text-align:left">Could not find your hotspot address. Make sure the hotspot is ON, then restart the app. Still not working? On a student phone connected to your hotspot, open its Wi-Fi details and look for <b>Gateway</b> or <b>Router</b> (e.g. 192.168.x.x). In Settings, type <b>http://THAT-NUMBER:8000</b> as the address.</div>';
   $('#ipPick').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();joinPick=a.dataset.u;renderHome()});
   const rec=latestWork(12);
-  $('#recent').innerHTML=rec.length?'<div class="wgrid">'+rec.map(s=>workCard(s).replace('</button>','<span class="mem">'+esc(actTitle(s.activityId))+(s.groupKey?' · '+when(s.submittedAt):'')+'</span></button>')).join('')+'</div>':'<p class="muted">No submissions yet.</p>';
-  bindCards($('#recent'));
+  const recHtml=rec.length?'<div class="wgrid">'+rec.map(s=>workCard(s).replace('</button>','<span class="mem">'+esc(actTitle(s.activityId))+(s.groupKey?' · '+when(s.submittedAt):'')+'</span></button>')).join('')+'</div>':'<p class="muted">No submissions yet.</p>';
+  if(setHtml($('#recent'),recHtml))bindCards($('#recent'));
 }
 $('#btnAllRes').onclick=()=>tab('results');
 
@@ -504,10 +515,10 @@ function renderActs(){
     const n=S.submissions.filter(s=>s.activityId===a.id).length;
     const ix=a.questions.filter(q=>K.isInteractive(q.type)).length;
     return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+' · '+n+' submitted</div>'+
-      '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> Show answers &amp; feedback after submitting</label></div></div>'+
+      '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> 📖 Learners can review their answers with corrections</label></div></div>'+
       '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button>'+(n?'<button class="secondary" data-see="'+a.id+'">✅ See work ('+countWork(a.id)+')</button>':'')+'</div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
   $('#actList').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{GR_PICK=b.dataset.grp;tab('groups')});
-  $('#actList').querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{RES_ACT=b.dataset.see;tab('results')});
+  $('#actList').querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{RES_NEXT=b.dataset.see;tab('results')});
   if(ACT_NOTE){$('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">'+esc(ACT_NOTE)+'</div>');ACT_NOTE=''}
   $('#actList').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>sendResults(S.activities.find(x=>x.id===b.dataset.res),b));
   $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:!a.open});await load();renderActs()});
@@ -753,7 +764,9 @@ $('#btnSaveAct').onclick=async()=>{
 };
 
 // ---------- results: who submitted ----------
-let RES_ACT=null; // the activity shown in Results (none chosen: the newest one with work)
+// the activity shown in Results: chosen when the tab opens (the newest one with work, unless one was asked for),
+// then it stays put while new work comes in, so nothing moves under the teacher's finger
+let RES_ACT=null,RES_NEXT=null;
 function resActId(){
   if(RES_ACT&&S.activities.some(a=>a.id===RES_ACT)) return RES_ACT;
   const withWork=[...S.activities].reverse().find(a=>S.submissions.some(s=>s.activityId===a.id));
@@ -772,12 +785,13 @@ function renderResults(){
   $('#scanHint').innerHTML=camOK?'Tap 📷 Camera and point it at learners\' cards. Their names and scores for the activity above appear on each card. A USB/Bluetooth QR scanner also works in the box above.':
     'Easiest: open your phone\'s normal <b>camera app</b> and point it at a card — it opens that learner\'s work (log in once on that phone). A USB/Bluetooth QR scanner also works in the box above.'+
     (location.hostname==='localhost'?'':' The 📷 button appears when this page is opened as <b>localhost</b> on the device running the server.');
-  const sel=$('#resAct'),aid=resActId();
+  const sel=$('#resAct'),aid=resActId();RES_ACT=aid||null;
   const opts=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+' — '+countWork(a.id)+' submitted</option>').join('');
   if(sel.dataset.html!==opts){sel.innerHTML=opts||'<option value="">(no activities yet)</option>';sel.dataset.html=opts}
   if(document.activeElement!==sel) sel.value=aid;
   const a=S.activities.find(x=>x.id===aid);
-  if(!a){$('#resSum').innerHTML='';$('#resList').innerHTML='<p class="muted">No activities yet.</p>';return}
+  if(!a){setHtml($('#resSum'),'');setHtml($('#resRev'),'');setHtml($('#resList'),'<p class="muted">No activities yet.</p>');return}
+  if(setHtml($('#resRev'),reviewSwitch(a)))bindReviewSwitch($('#resRev'),renderResults);
   const subs=S.submissions.filter(s=>s.activityId===aid);
   const groups={};subs.filter(s=>s.groupKey).forEach(s=>{if(!groups[s.groupKey])groups[s.groupKey]=s});
   const solo=subs.filter(s=>!s.groupKey).sort((x,y)=>studentName(x.studentId).localeCompare(studentName(y.studentId)));
@@ -785,10 +799,10 @@ function renderResults(){
   const works=solo.concat(Object.values(groups));
   const avg=works.length?Math.round(works.reduce((t,x)=>t+(x.max?x.score/x.max:0),0)/works.length*100):0;
   const pend=works.reduce((t,x)=>t+(x.pending||0),0);
-  $('#resSum').innerHTML=works.length?'<b>'+Object.keys(groups).length+'</b> group'+(Object.keys(groups).length===1?'':'s')+' and <b>'+solo.length+'</b> learner'+(solo.length===1?'':'s')+' submitted · average <b>'+avg+'%</b>'+
+  const sumHtml=works.length?'<b>'+Object.keys(groups).length+'</b> group'+(Object.keys(groups).length===1?'':'s')+' and <b>'+solo.length+'</b> learner'+(solo.length===1?'':'s')+' submitted · average <b>'+avg+'%</b>'+
     (pend?' · <span class="pill warn">'+pend+' answer'+(pend===1?'':'s')+' to check</span>':'')+
     ' <button class="ghost" id="resSend" style="padding:4px 10px;margin-left:4px">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'';
-  if($('#resSend'))$('#resSend').onclick=()=>sendResults(a,$('#resSend'));
+  if(setHtml($('#resSum'),sumHtml)&&$('#resSend'))$('#resSend').onclick=()=>sendResults(a,$('#resSend'));
   const wasOpen=!!($('#resList details')&&$('#resList details').open);
   let h='';
   Object.keys(bySess).sort((x,y)=>{const a1=(S.groupSessions||[]).find(z=>z.id===x),b1=(S.groupSessions||[]).find(z=>z.id===y);return String(b1&&b1.created).localeCompare(String(a1&&a1.created))}).forEach(sid=>{
@@ -800,8 +814,27 @@ function renderResults(){
   else h+='<p class="small muted" style="margin:0 0 6px">Tap a card to see the answers, what was wrong, the correct answers and the score.</p>';
   const done=new Set(subs.map(x=>x.studentId)),not=S.students.filter(st=>!done.has(st.id));
   if(works.length&&not.length) h+='<details class="res-none"'+(wasOpen?' open':'')+'><summary><b>Not yet submitted ('+not.length+')</b></summary><div class="small" style="margin-top:6px">'+not.map(st=>esc(st.name)).join(', ')+'</div></details>';
-  $('#resList').innerHTML=h;
-  bindCards($('#resList'));
+  if(setHtml($('#resList'),h))bindCards($('#resList'));
+}
+
+/** The switch that lets learners see their own answers with corrections and feedback on their phones. */
+function reviewSwitch(a){
+  if(!a) return '';
+  const on=!!a.showFeedback,subs=S.submissions.filter(x=>x.activityId===a.id);
+  const done=new Set(subs.map(x=>x.studentId)),waiting=a.open?S.students.filter(st=>!done.has(st.id)).length:0;
+  return '<div class="rv-sw'+(on?' on':'')+'"><div class="t"><b>'+(on?'📖 Learners can review their answers now':'📖 Let learners review their answers')+'</b><span>'+
+    (on?'On their phones they see what they answered, what was wrong, the correct answer and why. They can open it from their list of activities.':
+      'They will see their answers with corrections and feedback on their phones.'+(waiting&&subs.length?' Tip: turn this on when everyone has submitted, so the answers are not passed around early.':''))+
+    '</span></div><button class="'+(on?'ghost':'')+'" data-rv="'+esc(a.id)+'" data-on="'+(on?1:0)+'">'+(on?'Turn off':'Turn on')+'</button></div>';
+}
+function bindReviewSwitch(box,after){
+  box.querySelectorAll('[data-rv]').forEach(b=>b.onclick=async()=>{
+    const a=S.activities.find(x=>x.id===b.dataset.rv);if(!a)return;
+    b.disabled=true;
+    // the button does what it says, even if the data on screen is a few seconds old
+    try{await api('/api/teacher/activity/toggle',{id:a.id,showFeedback:b.dataset.on!=='1'});await load()}catch(e){alert(e.message)}
+    after();
+  });
 }
 
 // ---------- a learner's or group's work, on its own screen ----------
@@ -1055,6 +1088,7 @@ function drawLive(){
       return '<span class="pill" style="background:#fff;border:1.5px solid '+esc(g.color)+'">'+esc(g.emoji+' '+g.name)+': '+(d?(d.correct===true?'✅':d.earned>0?'◐':d.correct===false?'❌':'📝')+' '+d.earned:'—')+'</span>'}).join('')+'</div>';
     h+='<div class="row" style="margin-top:10px"><button class="secondary" id="lvTv">📺 TV screen</button><button class="ghost" id="lvResults">🏁 Results</button><button class="danger" id="lvEnd">✔ End</button></div>';
   }
+  if(s.phase!=='join') h+=reviewSwitch(S.activities.find(x=>x.id===s.activityId));
   h+='<div class="ggrid">'+(s.phase==='results'?rankGroups(gs):gs).map((g,i)=>{
     const pr=g.progress||{},tot=pr.total||a.questions.length||1,ans=g.result?tot:(pr.answered||0);
     let body='';
@@ -1078,6 +1112,7 @@ function drawLive(){
   on('lvShuffle',async()=>{GR_PICK=s.activityId;await phase({phase:'done'});$('#grMin').value=s.minutes;window.scrollTo(0,document.getElementById('grSetup').offsetTop)});
   on('lvTv',()=>{const w=window.open('/tv','_blank');if(!w)location.href='/tv'});
   box.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>openWork('gk:'+s.id+'/'+b.dataset.work));
+  bindReviewSwitch(box,drawLive);
 }
 function joinBase(){return baseUrl()}
 function drawPast(){
@@ -1346,6 +1381,11 @@ async function boot(){
 let KNOWN=null,POLLING=false;
 const subKey=s=>s.id+'|'+s.submittedAt;
 function rememberSubs(){KNOWN=new Set(S.submissions.map(subKey))}
+// a screen is not redrawn while a finger is on it, so no tap is lost
+let TOUCHED=0;
+['pointerdown','pointerup','touchstart','touchend'].forEach(e=>document.addEventListener(e,()=>{TOUCHED=Date.now()},{capture:true,passive:true}));
+/** Puts new HTML in only when it changed; true when it did (then the buttons inside need binding). */
+function setHtml(el,html){if(el.__h===html)return false;el.__h=html;el.innerHTML=html;return true}
 async function poll(){
   if(POLLING||$('#app').classList.contains('hide'))return;
   POLLING=true;
@@ -1357,7 +1397,7 @@ async function poll(){
     // redraw the open tab, but never while the teacher is typing or editing
     const a=document.activeElement;
     const typing=a&&a.id!=='scanIn'&&a.matches('textarea,input:not([type]),input[type=text],input[type=number],input[type=password],input[type=search]');
-    if(!typing&&!EDIT&&!IMPORTING&&!armedNow()){
+    if(!typing&&!EDIT&&!IMPORTING&&!armedNow()&&Date.now()-TOUCHED>1500){
       const v=topScreen().v;
       if(v==='home'||v==='acts'||v==='results'||v==='groups')render();
       else if(v==='student'||v==='gradebook'){const y=window.scrollY;renderView();window.scrollTo(0,y)}

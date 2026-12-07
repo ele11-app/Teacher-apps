@@ -1316,6 +1316,8 @@
         });
         c.style.fontSize = font + 'px';
         c.style.maxWidth = Math.round(Math.max(Z.w - 4, 2 * half, 64)) + 'px';
+        // a long word that does not fit gets a little smaller, never below 13 px
+        for (var f = font; f > 13 && c.scrollWidth > c.clientWidth + 1; f -= 0.5) c.style.fontSize = (f - 0.5) + 'px';
         // a label near the edge of the picture is moved in, so none of it is cut off
         c.style.left = '0px';
         c.style.top = '0px';

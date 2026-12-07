@@ -19,6 +19,21 @@
 .role b{font-size:15px}
 .qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
 .wait{font-size:42px;text-align:center;margin:6px 0}
+/* review: a learner's own answers with corrections and feedback */
+.rv-strip{position:sticky;top:52px;z-index:4;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:6px 0 8px;margin:0 0 6px;scrollbar-width:none}
+.rv-strip button{flex:0 0 auto;min-width:46px;padding:8px 10px;border-radius:12px;font-size:16px;background:#f1eeea;color:var(--ink)}
+.rv-strip button.good,.rv-mark.good{background:#dcf2e4;color:#1d7a46}.rv-strip button.bad,.rv-mark.bad{background:#fde8e6;color:#b42318}
+.rv-strip button.part,.rv-mark.part{background:#fff1e0;color:#b54708}.rv-strip button.todo,.rv-mark.todo{background:#eef3fb;color:#24456e}
+.rv-filter{display:flex;gap:8px;margin-top:12px}
+.rv-filter button{flex:1;padding:10px;font-size:15px;background:#f1eeea;color:var(--ink)}
+.rv-filter button.on{background:var(--brand);color:#fff}
+.rvq{border-left:6px solid var(--line);scroll-margin-top:118px}
+.rvq.good{border-left-color:#2b8a3e}.rvq.bad{border-left-color:#c92a2a}.rvq.part{border-left-color:#e8590c}.rvq.todo{border-left-color:#4a6fa5}
+.rvq .ak-item{font-size:17px;line-height:1.45}
+.rv-mark{display:inline-block;border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;margin-bottom:8px}
+.rv-legend{font-size:14px;color:var(--muted);margin-top:8px}
+.rv-new{animation:rvPulse 1.2s ease-in-out 3}
+@keyframes rvPulse{50%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(29,122,70,.2)}}
 </style>
 </head>
 <body>
@@ -39,6 +54,11 @@
     <div class="card">
       <div class="row"><h2 class="grow" style="margin:0">Your activities</h2><button class="secondary" id="btnRefresh">Refresh</button></div>
       <div id="actList"></div>
+    </div>
+    <div class="card hide" id="revCard">
+      <h2 style="margin-top:0">📖 Check your answers</h2>
+      <p class="small muted" style="margin-top:0">Your teacher opened these so you can see what you got right, what was wrong, and the correct answers.</p>
+      <div id="revList"></div>
     </div>
     <p class="small muted" style="text-align:center">Not you? <a href="#" id="lnkSwitch">Switch student</a></p>
   </section>
@@ -70,10 +90,25 @@
     <div class="card" style="text-align:center">
       <h2>Submitted! 🎉</h2>
       <div id="doneBody"></div>
-      <p id="doneFb" class="hide"><button class="secondary big" id="btnFeedback">See the answers and feedback</button></p>
+      <div id="doneNote"></div>
+      <p id="doneFb" class="hide"><button class="secondary big" id="btnFeedback">📖 See my answers and corrections</button></p>
       <p><button class="big" id="btnDoneBack">Back</button></p>
     </div>
-    <div id="fbBox"></div>
+  </section>
+
+  <!-- Review: own answers with corrections and feedback -->
+  <section id="vReview" class="hide">
+    <div class="card">
+      <button class="ghost" id="rvBack">&larr; Back</button>
+      <h2 id="rvTitle" style="margin:12px 0 4px"></h2>
+      <div id="rvScore"></div>
+      <div class="rv-filter"><button class="on" data-f="all">All answers</button><button data-f="wrong" id="rvWrongBtn">Only my mistakes</button></div>
+      <div class="rv-legend">✓ correct · ✗ wrong · ½ partly correct · 📝 your teacher will check. Tap a number to go to that question.</div>
+    </div>
+    <div class="rv-strip" id="rvStrip"></div>
+    <div id="rvBox"></div>
+    <div class="card hide" id="rvNone" style="text-align:center"><div class="wait">🎉</div><b>No mistakes!</b><p class="muted" style="margin-bottom:0">Every answer you checked is correct. Tap “All answers” to look at them again.</p></div>
+    <p style="text-align:center"><button class="big" id="rvBack2">Back</button></p>
   </section>
 </main>
 <script>
@@ -85,7 +120,9 @@ const ROLE_INFO={'Phone handler':['📱','Holds the phone and taps the answers t
   'Reporter':['🎤','Shares the group\'s answers with the class at the end.'],'Checker':['✅','Makes sure everyone agrees before the group moves on.'],
   'Recorder':['✍️','Writes the group\'s answers on paper.'],'Member':['🙋','Gives ideas and helps solve each task.']};
 let ME=null, TEAM=null, ACT=null, answers={}, hints=[], CTRL=[], draftKey='', poller=0, timerTick=0, SESSION=null;
-function show(v){['vLogin','vList','vTeam','vTake','vDone'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+const VIEWS=['vLogin','vList','vTeam','vTake','vDone','vReview'];
+function show(v){VIEWS.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+const shown=()=>VIEWS.find(x=>!$('#'+x).classList.contains('hide'));
 async function api(url,body){
   const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
   const j=await r.json().catch(()=>({error:'No response from server'}));
@@ -109,29 +146,59 @@ async function login(id){
     const d=await api('/api/student?id='+encodeURIComponent(id.trim()));
     ME=d.student;TEAM=null;store.set('cq_sid',ME.id);store.del('cq_team');
     $('#who').textContent=ME.name+' · '+ME.id;
-    renderList(d);
+    LIST_KEY='';PREV_DONE=null;renderList(d);
+    poller=setInterval(refreshList,6000);
   }catch(e){store.del('cq_sid');$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';show('vLogin')}
 }
-function renderList(d){
+let LIST_KEY='',PREV_DONE=null;
+/** Every few seconds: new activities, and corrections the teacher has just opened, show up by themselves. */
+async function refreshList(){
+  if(!ME||TEAM)return;
+  let d;try{d=await api('/api/student?id='+encodeURIComponent(ME.id))}catch(e){return}
+  const v=shown();
+  if(v==='vList') renderList(d,true);
+  else if(v==='vDone'&&ACT){const x=d.done[ACT.id];if(x&&x.review&&$('#doneFb').classList.contains('hide'))reviewOpened()}
+}
+function reviewOpened(){
+  $('#doneFb').classList.remove('hide');$('#btnFeedback').classList.add('rv-new');
+  $('#doneNote').innerHTML='<div class="msg ok">📖 Your teacher opened the review. You can now see your answers with corrections.</div>';
+}
+function renderList(d,quiet){
+  const key=JSON.stringify([d.activities,d.done]);
+  if(quiet&&key===LIST_KEY)return;
+  const newly=[];
+  if(PREV_DONE)for(const id in d.done)if(d.done[id].review&&!(PREV_DONE[id]&&PREV_DONE[id].review))newly.push(id);
+  LIST_KEY=key;PREV_DONE=d.done;
   const box=$('#actList');
   if(!d.activities.length){box.innerHTML='<p class="muted">No open activities right now. Wait for your teacher, then tap Refresh.</p>'}
   else box.innerHTML=d.activities.map(a=>{
     const done=d.done[a.id];
     let right;
     if(done){
-      right=done.score==null?'<span class="pill open">Submitted</span>':
-        '<span class="pill open">'+done.score+' / '+done.max+'</span>'+(done.pending?' <span class="pill warn">checking</span>':'');
+      right=(done.score==null?'<span class="pill open">Submitted</span>':
+        '<span class="pill open">'+done.score+' / '+done.max+'</span>'+(done.pending?' <span class="pill warn">checking</span>':''))+
+        (done.review?' <button class="secondary'+(newly.includes(a.id)?' rv-new':'')+'" data-rv="'+esc(a.id)+'">📖 Corrections</button>':'');
     } else right='<button data-a="'+esc(a.id)+'">Start</button>';
-    return '<div class="list-item"><div class="grow"><b>'+esc(a.title)+'</b><div class="small muted">'+a.count+' question'+(a.count==1?'':'s')+'</div></div>'+right+'</div>';
+    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow"><b>'+esc(a.title)+'</b><div class="small muted">'+a.count+' question'+(a.count==1?'':'s')+'</div></div>'+right+'</div>';
   }).join('');
+  // closed activities whose corrections the teacher opened
+  const openIds=new Set(d.activities.map(a=>a.id));
+  const rev=Object.keys(d.done).filter(id=>d.done[id].review&&!openIds.has(id)).sort((x,y)=>String(d.done[y].submittedAt).localeCompare(String(d.done[x].submittedAt)));
+  $('#revCard').classList.toggle('hide',!rev.length);
+  $('#revList').innerHTML=rev.map(id=>{const x=d.done[id];
+    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow"><b>'+esc(x.title)+'</b><div class="small muted">'+(x.group?'Group work · '+esc(x.group)+' · ':'')+(x.score!=null?x.score+' / '+x.max:'Submitted')+'</div></div><button class="'+(newly.includes(id)?'rv-new':'')+'" data-rv="'+esc(id)+'">📖 See corrections</button></div>'}).join('');
+  const names=newly.map(id=>d.done[id].title);
+  if(names.length) box.insertAdjacentHTML('afterbegin','<div class="msg ok">📖 Your teacher opened the review for <b>'+esc(names.join(', '))+'</b>. Tap “Corrections” to see your answers.</div>');
   box.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>openAct(b.dataset.a));
-  show('vList');
+  document.querySelectorAll('#vList [data-rv]').forEach(b=>b.onclick=()=>openReview(b.dataset.rv));
+  if(!quiet)show('vList');
 }
 async function openAct(id){
+  stopTimers();
   let a;try{a=await api('/api/activity?id='+encodeURIComponent(id))}catch(e){alertMsg(e.message);return}
   take(a,'cq_draft_'+ME.id+'_'+a.id);
 }
-function alertMsg(m){$('#actList').insertAdjacentHTML('afterbegin','<div class="msg err">'+esc(m)+'</div>')}
+function alertMsg(m){if(ME&&!poller)poller=setInterval(refreshList,6000);$('#actList').insertAdjacentHTML('afterbegin','<div class="msg err">'+esc(m)+'</div>')}
 
 // ---------- answering (one student or a group) ----------
 function take(a,key){
@@ -192,22 +259,63 @@ function showDone(r,fb){
   $('#doneBody').innerHTML=r&&r.score!=null?
     '<p class="muted">'+(TEAM?'Your group\'s score':'Your score')+'</p><div class="score">'+r.score+' / '+r.max+'</div>'+(r.pending?'<p class="muted">Some answers will be checked by your teacher.</p>':''):
     '<p class="muted">Your teacher will share the score later.</p>';
-  $('#doneFb').classList.toggle('hide',!fb);
-  $('#fbBox').innerHTML='';
+  $('#doneFb').classList.toggle('hide',!fb);$('#btnFeedback').classList.remove('rv-new');
+  $('#doneNote').innerHTML=fb?'':'<p class="small muted">When your teacher opens the review, a button to see your answers with corrections appears here and in your list of activities.</p>';
   $('#btnDoneBack').textContent=TEAM?'Back to our group':'Back to activities';
   stopTimers();
-  if(TEAM) poller=setInterval(()=>teamPoll(true),4000);
+  poller=TEAM?setInterval(()=>teamPoll(true),4000):setInterval(refreshList,5000);
   show('vDone');
 }
-$('#btnFeedback').onclick=async()=>{
-  try{
-    const d=TEAM?await api('/api/review?token='+encodeURIComponent(TEAM.token)):await api('/api/review?activity='+encodeURIComponent(ACT.id)+'&student='+encodeURIComponent(ME.id));
-    const used=String(d.submission.answers._hints||'').split(',');
-    $('#fbBox').innerHTML=d.activity.questions.map((q,i)=>'<div class="qcard">'+K.reviewHtml(q,d.submission.answers[q.id],(d.submission.detail||{})[q.id],{number:i+1,hintUsed:used.includes(q.id)})+'</div>').join('');
-    K.injectCss();
-    $('#doneFb').classList.add('hide');
-  }catch(e){$('#fbBox').innerHTML='<div class="msg info">'+esc(e.message)+'</div>'}
-};
+$('#btnFeedback').onclick=()=>openReview(TEAM?null:ACT.id);
+
+// ---------- review: own answers with corrections and feedback ----------
+let RV_FROM='vList',RV_FILTER='all';
+function markOf(q,sub){
+  const d=(sub.detail||{})[q.id];
+  if(!d||d.earned==null) return {cls:'todo',icon:'📝',text:'Your teacher will check this'};
+  if(d.correct===true) return {cls:'good',icon:'✓',text:'Correct'};
+  if(d.earned>0) return {cls:'part',icon:'½',text:'Partly correct'};
+  if(d.correct===false) return {cls:'bad',icon:'✗',text:'Not correct'};
+  return {cls:'todo',icon:'📝',text:'Your teacher will check this'};
+}
+/** aid: the activity of a learner; none for a group's phone. */
+async function openReview(aid){
+  let d;
+  try{d=!aid&&TEAM?await api('/api/review?token='+encodeURIComponent(TEAM.token)):await api('/api/review?activity='+encodeURIComponent(aid)+'&student='+encodeURIComponent(ME.id))}
+  catch(e){const v=shown(),box=v==='vDone'?$('#doneNote'):v==='vTeam'?$('#teamWait'):$('#actList');box.insertAdjacentHTML('afterbegin','<div class="msg info">'+esc(e.message)+'</div>');return}
+  RV_FROM=shown()==='vReview'?RV_FROM:shown();
+  const a=d.activity,sub=d.submission,used=String((sub.answers||{})._hints||'').split(',');
+  const marks=a.questions.map(q=>markOf(q,sub));
+  const wrong=marks.filter(m=>m.cls==='bad'||m.cls==='part').length;
+  $('#rvTitle').textContent=a.title;
+  $('#rvScore').innerHTML=(TEAM&&!aid?'<div class="small muted">'+esc(TEAM.emoji+' '+TEAM.name)+'</div>':'')+
+    (sub.score!=null?'<div class="score" style="text-align:left">'+sub.score+' / '+sub.max+'</div>':'')+
+    '<div class="small">'+marks.filter(m=>m.cls==='good').length+' correct · '+wrong+' to learn from'+(sub.pending?' · '+sub.pending+' for your teacher to check':'')+'</div>';
+  $('#rvWrongBtn').textContent='Only my mistakes ('+wrong+')';
+  $('#rvStrip').innerHTML=marks.map((m,i)=>'<button class="'+m.cls+'" data-k="'+i+'">'+(i+1)+' '+m.icon+'</button>').join('');
+  $('#rvBox').innerHTML=a.questions.map((q,i)=>{let h;
+    try{h=K.reviewHtml(q,(sub.answers||{})[q.id],(sub.detail||{})[q.id],{number:i+1,hintUsed:used.includes(q.id)})}
+    catch(e){h='<div class="ak-item"><div class="ak-q">'+(i+1)+'. '+esc(q.text)+'</div></div>'}
+    return '<div class="qcard rvq '+marks[i].cls+'" id="rvq'+i+'"><span class="rv-mark '+marks[i].cls+'">'+marks[i].icon+' '+marks[i].text+'</span>'+h+'</div>'}).join('');
+  K.injectCss();
+  $('#rvStrip').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const c=$('#rvq'+b.dataset.k);if(c.classList.contains('hide'))setFilter('all');$('#rvq'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})});
+  setFilter('all');
+  show('vReview');
+  try{history.pushState({rv:1},'')}catch(e){}
+}
+function setFilter(f){
+  RV_FILTER=f;
+  document.querySelectorAll('.rv-filter button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  document.querySelectorAll('#rvBox .rvq').forEach(c=>c.classList.toggle('hide',f==='wrong'&&!(c.classList.contains('bad')||c.classList.contains('part'))));
+  document.querySelectorAll('#rvStrip button').forEach(b=>b.classList.toggle('hide',f==='wrong'&&!(b.classList.contains('bad')||b.classList.contains('part'))));
+  $('#rvNone').classList.toggle('hide',!(f==='wrong'&&!document.querySelector('#rvBox .rvq:not(.hide)')));
+}
+document.querySelectorAll('.rv-filter button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+function closeReview(){show(RV_FROM||'vList');if(RV_FROM==='vList'&&ME)refreshList()}
+// the phone's Back button closes the review
+window.addEventListener('popstate',()=>{if(shown()==='vReview')closeReview()});
+const rvBack=()=>{if(history.state&&history.state.rv)history.back();else closeReview()};
+$('#rvBack').onclick=rvBack;$('#rvBack2').onclick=rvBack;
 
 // ---------- a group with one phone ----------
 async function joinTeam(code){
@@ -220,7 +328,7 @@ async function joinTeam(code){
     stopTimers();
     poller=setInterval(()=>teamPoll(false),2500);
     route(d);
-  }catch(e){store.del('cq_team');$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';show('vLogin')}
+  }catch(e){store.del('cq_team');$('#loginMsg').innerHTML='<div class="msg err">'+esc(e.message)+(/ended/i.test(e.message)?' To see your answers, type your own Student ID.':'')+'</div>';show('vLogin')}
 }
 function drawTeam(d){
   const g=d.group;
@@ -246,11 +354,18 @@ async function teamPoll(afterSubmit){
   if(!TEAM) return;
   try{
     const d=await api('/api/group?token='+encodeURIComponent(TEAM.token));
-    if(afterSubmit){if(!d.submitted)route(d);return}
+    if(afterSubmit){if(!d.submitted)route(d);else if(d.showFeedback&&shown()==='vDone'&&$('#doneFb').classList.contains('hide'))reviewOpened();return}
     if(d.submitted){route(d);return}
     if(d.session.phase!=='join'&&!$('#vTake').classList.contains('hide')){SESSION=d.session;SESSION.skew=Date.now()-d.session.now;return}
     route(d);
-  }catch(e){if(/ended|not found|deleted/i.test(e.message)){stopTimers();$('#teamWait').innerHTML='<div class="msg info">'+esc(e.message)+'</div>';show('vTeam')}}
+  }catch(e){if(/ended|not found|deleted/i.test(e.message)){
+    if(shown()==='vReview')return;
+    stopTimers();$('#teamWait').innerHTML='<div class="msg info">'+esc(e.message)+'</div><p id="endRv"></p>';show('vTeam');
+    // once the teacher opens the review, the group can still see its answers
+    const tryReview=()=>api('/api/review?token='+encodeURIComponent(TEAM.token)).then(()=>{stopTimers();
+      $('#endRv').innerHTML='<button class="big rv-new" id="btnEndRv">📖 See our answers and corrections</button>';$('#btnEndRv').onclick=()=>openReview(null)}).catch(()=>{});
+    tryReview();poller=setInterval(tryReview,6000);
+  }}
 }
 function startClock(){
   clearInterval(timerTick);
