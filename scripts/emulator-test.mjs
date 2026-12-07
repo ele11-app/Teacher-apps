@@ -191,7 +191,24 @@ await safely('Pop-up messages show', async () => {
 
 // The phone's Back button goes back inside the app (Android 13+ sends it through the new
 // back system, which the app turns on), and leaves the app open.
-await safely('Back button goes back inside the app', async () => {
+// An app that keeps its own screens (window.__appBack) says in app.json which screen each
+// press should show, and "left" when it should leave the app (on its first screen).
+if (appConfig.backCheck) await safely('Back button goes back one screen at a time', async () => {
+  const start = await page.run(appConfig.backCheck.setup);
+  const seen = [];
+  for (const want of appConfig.backCheck.steps) {
+    adb('shell input keyevent KEYCODE_BACK');
+    await sleep(2500);
+    seen.push(want === 'left' ? (inFront() ? 'still open' : 'left') : (inFront() ? String(await page.run('topScreen().v')) : 'left'));
+  }
+  check(seen.join(' ') === appConfig.backCheck.steps.join(' '), 'Back button goes back one screen at a time',
+    'from ' + start + ': ' + seen.join(' → '));
+  if (!inFront()) {
+    adb(`shell am start -n ${pkg}/app.teacherapps.shell.MainActivity`);
+    await sleep(3000);
+  }
+});
+if (!appConfig.backCheck) await safely('Back button goes back inside the app', async () => {
   // As if tapped: Chrome skips history entries that a page adds without a tap.
   const before = await page.run(`(() => { history.pushState({ backCheck: 1 }, '', location.pathname + location.search + '#back-check'); return location.hash; })()`, 30000, { userGesture: true });
   await sleep(800);

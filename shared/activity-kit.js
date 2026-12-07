@@ -898,6 +898,7 @@
     '.ak-zone{position:absolute;border:2.5px dashed #2e86ab;border-radius:10px;background:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:3px;box-sizing:border-box}',
     '.ak-zone.filled{border-style:solid;border-color:#1f6f9f;background:rgba(255,255,255,.9)}',
     '.ak-zone:not(.multi){flex-wrap:nowrap}',
+    '.ak-scene .ak-zone.filled:not(.multi):not(.hot){border-color:transparent;background:transparent;box-shadow:none}',
     '.ak-clues{margin:8px 0;padding:8px 10px;background:#f4f8fc;border:1px solid #d5e1ee;border-radius:12px;font-size:16px;line-height:1.35}',
     '.ak-clues b{display:block;font-size:13px;color:#24456e;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}',
     '.ak-clue{display:flex;gap:8px;align-items:flex-start;margin:5px 0}',
@@ -907,7 +908,7 @@
     '.ak-scene.photo .ak-zone{background:rgba(255,255,255,.35);border-color:#ffd43b;border-style:solid;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}',
     '.ak-scene.photo .ak-zone-n{color:#000;background:#ffd43b;border-radius:4px;padding:0 3px}',
     '.ak-zone-n{position:absolute;left:-7px;top:-9px;min-width:16px;height:16px;line-height:16px;text-align:center;font:800 11px system-ui,sans-serif;color:#fff;background:#2e86ab;border-radius:8px;padding:0 3px;z-index:4;pointer-events:none;box-shadow:0 0 0 1.5px #fff}',
-    '.ak-zone:not(.multi) .ak-chip:not(.emo){position:relative;z-index:3;flex:0 0 auto;width:max-content;max-width:180px;text-align:center;font:800 15px/1.15 system-ui,sans-serif;padding:4px 8px;border-radius:8px;border:2px solid #d9a400;background:#fff6c8;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.28)}',
+    '.ak-zone:not(.multi) .ak-chip:not(.emo){position:relative;z-index:3;flex:0 0 auto;box-sizing:border-box;width:max-content;max-width:180px;text-align:center;font:800 15px/1.15 system-ui,sans-serif;padding:4px 8px;border-radius:8px;border:2px solid #d9a400;background:#fff6c8;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.28)}',
     '.ak-zone:not(.multi) .ak-chip.sel{background:#ffe066;box-shadow:0 0 0 3px #f3c623}',
     '.ak-zone:not(.multi) .ak-chip.good{background:#d3f9d8;border-color:#2b8a3e}.ak-zone:not(.multi) .ak-chip.bad{background:#ffe3e3;border-color:#c92a2a}',
     '.ak-zone.multi .ak-chip{font-size:12px;line-height:1.1;padding:2px 6px;border-radius:7px;box-shadow:none}',
@@ -1297,9 +1298,24 @@
       if (!w) return;
       var font = w < 300 ? 14 : w < 420 ? 15 : 17;
       var sr = sc.getBoundingClientRect();
-      sc.querySelectorAll('.ak-zone:not(.multi) .ak-chip:not(.emo)').forEach(function (c) {
+      var zones = [].slice.call(sc.querySelectorAll('.ak-zone')).map(function (z) {
+        var r = z.getBoundingClientRect();
+        return { el: z, cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height, filled: !z.classList.contains('multi') && !!z.querySelector('.ak-chip:not(.emo)') };
+      });
+      zones.forEach(function (Z) {
+        if (!Z.filled) return;
+        var c = Z.el.querySelector('.ak-chip:not(.emo)');
+        // as wide as the space up to the boxes beside it allows, so labels never cover each other
+        var half = Math.min(w * 0.46, 230) / 2;
+        zones.forEach(function (O) {
+          if (O === Z) return;
+          var dy = Math.abs(O.cy - Z.cy), dx = Math.abs(O.cx - Z.cx);
+          // boxes side by side, or near each other on a slant: their labels must not meet
+          if (dy > (Z.h + O.h) / 2 + 24 || dx < 1) return;
+          half = Math.min(half, O.filled ? dx / 2 - 3 : dx - O.w / 2 - 4);
+        });
         c.style.fontSize = font + 'px';
-        c.style.maxWidth = Math.round(Math.max(110, w * 0.46)) + 'px';
+        c.style.maxWidth = Math.round(Math.max(Z.w - 4, 2 * half, 64)) + 'px';
         // a label near the edge of the picture is moved in, so none of it is cut off
         c.style.left = '0px';
         c.style.top = '0px';
@@ -1310,6 +1326,13 @@
         else if (r.bottom > sr.bottom - 3) dy = sr.bottom - 3 - r.bottom;
         c.style.left = Math.round(dx) + 'px';
         c.style.top = Math.round(dy) + 'px';
+        // the box's number sits on the label's corner
+        var n = Z.el.querySelector('.ak-zone-n');
+        if (n) {
+          var zr = Z.el.getBoundingClientRect(), cr = c.getBoundingClientRect();
+          n.style.left = Math.round(cr.left - zr.left - 8) + 'px';
+          n.style.top = Math.round(cr.top - zr.top - 11) + 'px';
+        }
       });
     });
   };

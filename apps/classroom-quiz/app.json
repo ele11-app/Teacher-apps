@@ -57,14 +57,27 @@
       "label": "Can hand files to ILAW Planner",
       "expr": "typeof AndroidBridge.sendToApp + ' ' + typeof AndroidBridge.takeIncoming",
       "expect": "^function function$"
+    },
+    {
+      "label": "Nothing is wider than the screen",
+      "expr": "(async () => { const out = []; for (const t of ['home', 'acts', 'groups', 'results', 'students', 'settings']) { tab(t); await new Promise(r => setTimeout(r, 300)); out.push(document.documentElement.scrollWidth - innerWidth); } tab('home'); return 'overflow ' + Math.max(...out); })()",
+      "expect": "^overflow 0$"
     }
   ],
   "screens": [
     {
-      "click": "Scan & Scores"
+      "click": "Results"
     },
     {
       "click": "Settings"
     }
-  ]
+  ],
+  "backCheck": {
+    "setup": "(() => { tab('results'); openScreen({ v: 'gradebook' }); return topScreen().v; })()",
+    "steps": [
+      "results",
+      "home",
+      "left"
+    ]
+  }
 }

@@ -119,6 +119,10 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
         settings.setSupportMultipleWindows(false);
+        // the pages are made for the phone's width: no pinch or double-tap zoom
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
         settings.setUserAgentString(settings.getUserAgentString() + " TeacherAppsAndroid/1");
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
@@ -645,19 +649,26 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         // Android 12 and older.
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        goBackOrLeave();
     }
 
+    /**
+     * Back button: a page that keeps its own screens (window.__appBack) goes back one screen
+     * and answers true, or answers false on its first screen, and then the app is left.
+     * Other pages go back in their history.
+     */
     private void goBackOrLeave() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (webView == null) {
             moveTaskToBack(true);
+            return;
         }
+        webView.evaluateJavascript(
+                "(function(){try{if(typeof window.__appBack!=='function')return 'none';return window.__appBack()?'in':'out'}catch(e){return 'none'}})()",
+                v -> {
+                    if ("\"in\"".equals(v)) return;
+                    if (!"\"out\"".equals(v) && webView.canGoBack()) webView.goBack();
+                    else moveTaskToBack(true);
+                });
     }
 
     @Override

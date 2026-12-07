@@ -1141,7 +1141,10 @@ public final class QuizServer {
             return json(obj("ok", true, "submission", s));
         }
         if (p.equals("/api/teacher/submission/delete")) {
-            removeWhere(col("submissions"), "id", str(b.get("id")));
+            // a group's work is kept once per member: all of it goes together
+            String gk = str(b.get("groupKey"));
+            if (!gk.isEmpty()) removeWhere(col("submissions"), "groupKey", gk);
+            else removeWhere(col("submissions"), "id", str(b.get("id")));
             save();
             return json(obj("ok", true));
         }

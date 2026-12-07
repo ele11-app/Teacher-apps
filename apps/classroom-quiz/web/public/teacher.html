@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Teacher · Classroom Quiz</title>
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/style.css">
@@ -20,6 +20,101 @@ button.armed{background:#b42318;color:#fff;animation:armPulse 1s ease-in-out inf
 .pv{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .thumb{max-width:120px;max-height:80px;border-radius:8px;vertical-align:middle;margin-right:8px}
 .revq{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+/* nothing is wider than the screen, so the page never zooms out */
+html{overflow-x:hidden}
+main,section,.card,.row>input,.row>select{min-width:0}
+select{max-width:100%;text-overflow:ellipsis}
+img,video,svg,table{max-width:100%}
+.card{overflow-wrap:break-word}
+/* tabs: one row of big buttons (portrait), a rail on the left (landscape) */
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px 8px 0;overflow:visible}
+.tabs .rail-head{display:none}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;font-size:12.5px;line-height:1.1;white-space:normal;min-width:0}
+.tabs button i{font-style:normal;font-size:21px;line-height:1}
+.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* results: one card per group or learner */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:6px 0 14px}
+.wcard{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-left-width:7px;border-radius:14px;padding:9px 11px;font-weight:400;cursor:pointer}
+.wcard:active{transform:scale(.98)}
+.wcard .nm{display:block;font-weight:750;font-size:16px;line-height:1.25}
+.wcard .sc{display:block;font:800 23px/1.2 system-ui,sans-serif;margin-top:4px}
+.wcard .sc small{font-size:14px;font-weight:600;color:var(--muted)}
+.wcard .mem{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.35}
+.wcard.hi{border-left-color:#1d7a46}.wcard.hi .sc{color:#1d7a46}
+.wcard.mid{border-left-color:#d08700}.wcard.mid .sc{color:#b54708}
+.wcard.lo{border-left-color:#c92a2a}.wcard.lo .sc{color:#b42318}
+.res-h{font-size:15px;font-weight:750;margin:12px 0 2px;color:#24456e}
+.res-none{background:#faf8f4;border-radius:12px;padding:8px 12px;margin-top:6px}
+/* a learner's or group's work: its own screen, like a page of an app */
+#app.viewing .tabs,#app.viewing main{display:none}
+body.viewing header.top,body.viewing #subAlert{display:none}
+.wk-top{position:sticky;top:0;z-index:6;background:var(--brand);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:54px}
+.wk-top .back{background:rgba(255,255,255,.2);color:#fff;padding:8px 14px;font-size:16px;flex:0 0 auto}
+.wk-top .tt{flex:1;min-width:0}
+.wk-top .tt b{display:block;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-top .tt span{display:block;font-size:12.5px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-top .big{font:800 24px system-ui,sans-serif;white-space:nowrap}
+.wk-top .big small{font-size:14px;opacity:.85}
+.wk-strip{position:sticky;top:54px;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:6px 8px;overflow-x:auto;scrollbar-width:none}
+.wk-strip button{flex:0 0 auto;min-width:42px;padding:7px 9px;border-radius:10px;background:#f1eeea;color:var(--ink);font-size:14px;line-height:1.1}
+.wk-strip button.good{background:#dcf2e4;color:#1d7a46}.wk-strip button.bad{background:#fde8e6;color:#b42318}
+.wk-strip button.part{background:#fff1e0;color:#b54708}.wk-strip button.todo{background:#eef3fb;color:#24456e}
+.wk-strip button.cur{box-shadow:inset 0 0 0 3px var(--brand)}
+.wk-strip .nav{display:none;background:var(--brand);color:#fff;min-width:48px}
+.wk-items{padding:10px;max-width:900px;margin:0 auto}
+.wk-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;scroll-margin-top:118px}
+.wk-pts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:15px;background:#faf8f4;border-radius:10px;padding:8px 10px}
+.wk-pts input{width:90px;padding:8px}
+.wk-sum .sbig{font:800 46px/1 system-ui,sans-serif;color:var(--brand);margin:6px 0}
+.wk-sum .sbig small{font-size:20px;color:var(--muted)}
+.wk-sum table td,.wk-sum table th{padding:7px 8px}
+.wk-sum tr[data-go]{cursor:pointer}
+.wk-sum tr[data-go]:active{background:#f1eeea}
+.wk-hint{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 0}
+.stu-cards .wcard{border-left-color:var(--brand)}
+.wk-res{white-space:nowrap;font-weight:650}.wk-res.good{color:#1d7a46}.wk-res.bad{color:#b42318}.wk-res.part{color:#b54708}.wk-res.todo{color:#24456e}
+@media (orientation:landscape) and (min-width:600px){
+  header.top{display:none}
+  #subAlert{top:10px;left:150px}
+  #app:not(.hide){display:grid;grid-template-columns:138px minmax(0,1fr);min-height:100vh}
+  #app.viewing:not(.hide){display:block}
+  .tabs{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:3px;padding:8px 7px;margin:0;max-width:none;background:var(--brand);overflow-y:auto}
+  .tabs .rail-head{display:block;color:#fff;font-size:12.5px;font-weight:700;padding:2px 6px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs button{flex:1 1 0;max-height:64px;flex-direction:row;justify-content:flex-start;gap:8px;font-size:14.5px;color:#fff;background:transparent;border-radius:10px;padding:4px 8px}
+  .tabs button.on{background:#fff;color:var(--brand);border:0}
+  main{max-width:none;margin:0;padding:10px 14px}
+  .card{margin-bottom:12px}
+  #t-home:not(.hide){display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:12px;align-items:start}
+  #t-home .qr-big svg{width:min(200px,calc(100vh - 190px));height:min(200px,calc(100vh - 190px))}
+  #t-home .card:last-child{max-height:calc(100vh - 20px);overflow:auto}
+  #t-results:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:12px;align-items:start}
+  #t-students:not(.hide),#t-settings:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+  #t-students #printArea{grid-column:1/-1}
+  #actList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}
+  #actList>.msg{grid-column:1/-1}
+  #grSetup:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+  #grSetup>h2,#grSetup>p,#grSetup>#grMsg{grid-column:1/-1}
+  /* the work: one screen per question, made to fit the TV */
+  #t-view.work:not(.hide){display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  #t-view.work .wk-top{position:static;min-height:48px;padding:5px 10px}
+  #t-view.work .wk-strip{position:static;padding:5px 8px}
+  .wk-strip .nav{display:inline-block}
+  #t-view.work .wk-items{flex:1 1 auto;min-height:0;max-width:none;width:100%;padding:8px 10px}
+  #t-view.work .wk-item{display:none;height:100%;margin:0;overflow:hidden}
+  #t-view.work .wk-item.cur{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"pic head" "pic rest";gap:4px 16px}
+  #t-view.work .wk-item .wk-l{grid-area:pic}
+  #t-view.work .wk-item .wk-head{grid-area:head;max-height:40vh;overflow:auto}
+  #t-view.work .wk-item .wk-r{grid-area:rest}
+  #t-view.work .wk-l,#t-view.work .wk-r{overflow:auto;min-height:0}
+  #t-view.work .wk-item.text.cur{grid-template-rows:minmax(0,1fr);grid-template-areas:"head rest"}
+  #t-view.work .wk-item.text .wk-head{max-height:none}
+  #t-view.work .wk-item.text .ak-q{font-size:21px}
+  #t-view.work .wk-item .ak-q{font-size:18.5px;margin-bottom:4px}
+  #t-view.work .wk-r{font-size:16.5px}
+  #t-view.work .wk-r .ak-fb{font-size:16px}
+  #t-view.work .wk-sum.cur{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"pic rest"}
+  .wk-hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -39,12 +134,13 @@ button.armed{background:#b42318;color:#fff;animation:armPulse 1s ease-in-out inf
 <div id="subAlert" class="hide noprint" style="position:fixed;left:10px;right:10px;top:62px;z-index:20;background:#1d7a46;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:840px;margin:0 auto"></div>
 <div id="app" class="hide">
 <nav class="tabs noprint">
-  <button data-t="home" class="on">Home</button>
-  <button data-t="acts">Activities</button>
-  <button data-t="groups">Groups</button>
-  <button data-t="scores">Scan &amp; Scores</button>
-  <button data-t="students">Students</button>
-  <button data-t="settings">Settings</button>
+  <div class="rail-head" id="railCls"></div>
+  <button data-t="home" class="on"><i>🏠</i><span>Home</span></button>
+  <button data-t="acts"><i>📝</i><span>Activities</span></button>
+  <button data-t="groups"><i>👥</i><span>Groups</span></button>
+  <button data-t="results"><i>✅</i><span>Results</span></button>
+  <button data-t="students"><i>🧑‍🎓</i><span>Students</span></button>
+  <button data-t="settings"><i>⚙️</i><span>Settings</span></button>
 </nav>
 <main>
 
@@ -59,7 +155,8 @@ button.armed{background:#b42318;color:#fff;animation:armPulse 1s ease-in-out inf
     <p id="appNote" class="small muted hide" style="margin:10px 0 0">The class keeps running in the background while the <b>Classroom Quiz</b> notification shows, even if you switch apps. To end it, tap <b>Stop</b> in the notification.</p>
   </div>
   <div class="card">
-    <div class="row"><h2 class="grow" style="margin:0">Latest submissions</h2><span class="small muted">updates every 5 s</span></div>
+    <div class="row"><h2 class="grow" style="margin:0">Latest submissions</h2><button class="secondary" id="btnAllRes">✅ See all results</button></div>
+    <p class="small muted" style="margin:4px 0 8px">Tap a learner or group to see their work.</p>
     <div id="recent"></div>
   </div>
 </section>
@@ -139,7 +236,6 @@ Answer: photosynthesis | photo synthesis
 <!-- GROUPS -->
 <section id="t-groups" class="hide">
   <div id="grLive"></div>
-  <div id="grWork"></div>
   <div id="grSetup" class="card">
     <h2>👥 Group activity</h2>
     <p class="small muted">The class works in 4 to 6 groups with one phone each. Members and roles change every time you make groups, and each role goes to the learner who has had it the least.</p>
@@ -157,18 +253,22 @@ Answer: photosynthesis | photo synthesis
   <div class="card"><h2>Past group activities</h2><div id="grPast"></div></div>
 </section>
 
-<!-- SCORES -->
-<section id="t-scores" class="hide">
+<!-- RESULTS -->
+<section id="t-results" class="hide">
+  <div class="card" id="resCard">
+    <h2>✅ Who submitted</h2>
+    <label for="resAct" style="margin-top:0">Activity</label>
+    <select id="resAct"></select>
+    <div id="resSum" class="small" style="margin:8px 0"></div>
+    <div id="resList"></div>
+    <div class="row" style="margin-top:6px"><button class="secondary" id="btnGrade">📊 All scores (gradebook)</button></div>
+  </div>
   <div class="card" id="scanCard">
-    <h2>Scan a student's QR card</h2>
+    <h2>📷 Scan a learner's QR card</h2>
     <div class="row">
-      <input id="scanIn" class="grow" placeholder="Scan or type Student ID, then Enter" autocomplete="off" style="min-width:180px">
+      <input id="scanIn" class="grow" placeholder="Scan or type Student ID, then Enter" autocomplete="off" style="min-width:160px">
       <button id="btnFind">Find</button>
       <button class="secondary hide" id="btnCam">📷 Camera</button>
-    </div>
-    <div class="row small" style="margin-top:10px">
-      <b>Show score for:</b>
-      <select id="arAct" class="grow" style="width:auto;padding:6px 8px"></select>
     </div>
     <div id="camBox" class="hide" style="margin-top:10px">
       <div class="row small" style="margin-bottom:8px">
@@ -178,16 +278,11 @@ Answer: photosynthesis | photo synthesis
         <video id="vid" playsinline muted style="display:block;width:100%;max-height:70vh;object-fit:contain;background:#000;border-radius:12px"></video>
         <canvas id="arCv" style="position:absolute;left:0;top:0;width:100%;height:100%;cursor:pointer"></canvas>
       </div>
-      <p class="small muted" id="arTip">Point the camera at one or more cards. Tap a label to see that student's answers.</p>
+      <p class="small muted" id="arTip">Point the camera at one or more cards. Tap a label to see that learner's work.</p>
       <button class="ghost" id="btnCamStop">Stop camera</button>
     </div>
+    <div id="scanMsg"></div>
     <p class="small muted" id="scanHint"></p>
-  </div>
-  <div id="stuDetail"></div>
-  <div class="card">
-    <div class="row"><h2 class="grow" style="margin:0">Gradebook</h2><button class="secondary" id="btnCsv">Download CSV</button></div>
-    <p class="small muted">Tap a student's name to see their answers and score essays.</p>
-    <div class="tablewrap" id="gradebook"></div>
   </div>
 </section>
 
@@ -233,12 +328,13 @@ Answer: photosynthesis | photo synthesis
   </div>
 </section>
 </main>
+<section id="t-view" class="hide"></section>
 </div>
 
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=null, INFO=null, TAB='home', EDIT=null, CUR_STU=null, LIVE=null, WORK=null;
+let S=null, INFO=null, TAB='home', EDIT=null, LIVE=null;
 const K=window.ActivityKit;
 K.injectCss();
 const TYPE_NAMES={mc:'Multiple choice',tf:'True / False',short:'Short answer',essay:'Essay'};
@@ -257,7 +353,7 @@ async function api(url,body){
 }
 const msg=(el,t,k)=>{$(el).innerHTML=t?'<div class="msg '+(k||'ok')+'">'+esc(t)+'</div>':''};
 function showLogin(){$('#vLogin').classList.remove('hide');$('#app').classList.add('hide');$('#btnLogout').classList.add('hide')}
-async function load(){S=await api('/api/teacher/state');$('#cls').textContent=S.settings.className+' · Teacher'}
+async function load(){S=await api('/api/teacher/state');$('#cls').textContent=S.settings.className+' · Teacher';$('#railCls').textContent=S.settings.className}
 // "Tap again" buttons: once tapped, a button stays armed for 8 seconds, even when the screen refreshes
 let ARMED=null,armTimer=0;
 const armedNow=()=>!!(ARMED&&Date.now()<ARMED.until);
@@ -284,14 +380,102 @@ function baseUrl(){
 const studentName=id=>(S.students.find(s=>s.id===id)||{name:id}).name;
 const actTitle=id=>(S.activities.find(a=>a.id===id)||{title:'(deleted)'}).title;
 
-// ---------- tabs ----------
+// ---------- screens and the Back button ----------
+// NAV is the way back: Home, then a tab, then the screens opened from it (a learner's work, ...).
+// The phone's Back button goes back one screen (the app asks window.__appBack); on Home it leaves the app.
+const TABS=['home','acts','groups','results','students','settings'];
+const VIEWS=['work','student','gradebook'];
+const IN_APP=/TeacherAppsAndroid/.test(navigator.userAgent);
+let NAV=[{v:'home'}];
+const topScreen=()=>NAV[NAV.length-1];
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function tab(t){if(t!=='scores'&&typeof stopCam==='function'&&stream)stopCam();TAB=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  ['home','acts','groups','scores','students','settings'].forEach(x=>$('#t-'+x).classList.toggle('hide',x!==t));render();
-  if(t==='scores'&&!CUR_STU) setTimeout(()=>$('#scanIn').focus(),50);}
+function tab(t){
+  EDIT=null;IMPORTING=false;
+  NAV=t==='home'?[{v:'home'}]:[{v:'home'},{v:t}];
+  show();window.scrollTo(0,0);
+}
+/** Opens a screen on top of the one shown; Back closes it. */
+function push(scr){NAV.push(scr);if(!IN_APP)try{history.pushState({n:NAV.length},'')}catch(e){}}
+function openScreen(scr){push(scr);show();window.scrollTo(0,0)}
+function back(){
+  if(NAV.length<=1) return false;
+  const was=NAV.pop();
+  if(was.v==='edit')EDIT=null;
+  if(was.v==='import')IMPORTING=false;
+  if(was.v==='work')WK_I=0;
+  show();window.scrollTo(0,was.y||0);
+  return true;
+}
+/** The on-screen Back buttons do what the phone's Back button does. */
+function goBack(){if(!IN_APP&&NAV.length>1&&history.state&&history.state.n){history.back();return}back()}
+window.__appBack=back;
+window.addEventListener('popstate',()=>{if(!IN_APP&&NAV.length>1)back()});
+function show(){
+  const cur=topScreen();
+  TAB=NAV.length>1&&TABS.includes(NAV[1].v)?NAV[1].v:'home';
+  if(TAB!=='results'&&typeof stopCam==='function'&&stream)stopCam();
+  const view=VIEWS.includes(cur.v);
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  TABS.forEach(x=>$('#t-'+x).classList.toggle('hide',x!==TAB));
+  $('#app').classList.toggle('viewing',view);document.body.classList.toggle('viewing',view);
+  if(view){$('#t-view').classList.remove('hide');renderView()}
+  else{$('#t-view').className='hide';$('#t-view').innerHTML='';render()}
+}
 function render(){
-  if(TAB==='home') renderHome(); if(TAB==='acts') renderActs(); if(TAB==='scores') renderScores(); if(TAB==='groups') renderGroups();
+  if(TAB==='home') renderHome(); if(TAB==='acts') renderActs(); if(TAB==='results') renderResults(); if(TAB==='groups') renderGroups();
   if(TAB==='students') renderStudents(); if(TAB==='settings') renderSettings();
+}
+function renderView(){
+  const c=topScreen();
+  if(c.v==='work') drawWorkScreen(c);
+  if(c.v==='student') drawStudentScreen(c);
+  if(c.v==='gradebook') drawGradebook();
+}
+/** Opens a learner's or group's work ('sub:<submission id>' or 'gk:<group key>'). */
+function openWork(key){
+  NAV.length&&(NAV[NAV.length-1].y=window.scrollY);
+  WK_I=0;openScreen(key.startsWith('gk:')?{v:'work',gk:key.slice(3)}:{v:'work',sub:key.slice(4)});
+}
+function bindCards(box){box.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>openWork(b.dataset.wk))}
+
+// ---------- cards of submitted work ----------
+const fmtN=x=>String(Math.round((+x||0)*100)/100);
+function scoreCls(s){const p=s.max?s.score/s.max:0;return p>=.75?'hi':p>=.5?'mid':'lo'}
+/** "8:04 AM" today, else "Dec 7, 8:04 AM". */
+function when(t){
+  const m=String(t||'').match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/);if(!m)return esc(t||'');
+  const h=+m[4],hh=(h%12)||12,ap=h<12?'AM':'PM';
+  const today=new Date(),same=+m[1]===today.getFullYear()&&+m[2]===today.getMonth()+1&&+m[3]===today.getDate();
+  return (same?'':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+', ')+hh+':'+m[5]+' '+ap;
+}
+function groupOf(gk){
+  const i=String(gk).lastIndexOf('/'),sid=gk.slice(0,i),gid=gk.slice(i+1);
+  const sess=(S.groupSessions||[]).find(x=>x.id===sid);
+  return {sess,g:sess&&(sess.groups||[]).find(x=>x.id===gid)};
+}
+function groupMembers(gk){return S.submissions.filter(x=>x.groupKey===gk).map(x=>studentName(x.studentId))}
+/** One card for a group's or a learner's work; opts.act: show the activity's title (a learner's list). */
+function workCard(s,opts){
+  opts=opts||{};
+  const sc='<span class="sc">'+fmtN(s.score)+' <small>/ '+fmtN(s.max)+'</small></span>'+(s.pending?'<span class="pill warn">'+s.pending+' to check</span>':'');
+  if(s.groupKey){
+    const {g}=groupOf(s.groupKey),name=g?g.emoji+' '+g.name:(s.groupName||'Group');
+    return '<button class="wcard '+scoreCls(s)+'" data-wk="gk:'+esc(s.groupKey)+'"'+(g&&!opts.act?' style="border-color:'+esc(g.color)+'"':'')+'>'+
+      '<span class="nm">'+esc(opts.act?actTitle(s.activityId):name)+'</span>'+sc+
+      '<span class="mem">'+(opts.act?'Group: '+esc(name)+' · '+when(s.submittedAt):esc(groupMembers(s.groupKey).join(', ')))+'</span></button>';
+  }
+  return '<button class="wcard '+scoreCls(s)+'" data-wk="sub:'+esc(s.id)+'">'+
+    '<span class="nm">'+esc(opts.act?actTitle(s.activityId):studentName(s.studentId))+'</span>'+sc+
+    '<span class="mem">'+(opts.act?'':esc(s.studentId)+' · ')+when(s.submittedAt)+'</span></button>';
+}
+/** The newest submissions, a group's work once. */
+function latestWork(n){
+  const seen=new Set(),out=[];
+  for(const s of [...S.submissions].sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt))){
+    if(s.groupKey){if(seen.has(s.groupKey))continue;seen.add(s.groupKey)}
+    out.push(s);if(out.length>=n)break;
+  }
+  return out;
 }
 
 // ---------- home ----------
@@ -303,11 +487,16 @@ function renderHome(){
   $('#ipPick').innerHTML=opts.length>1?'Wrong address? Try: '+opts.filter(o=>o!==u).map(o=>'<a href="#" data-u="'+esc(o)+'">'+esc(o.replace('http://',''))+'</a>').join(' · '):'';
   if(/localhost|127\.0\.0\.1/.test(u)) $('#ipPick').innerHTML='<div class="msg err" style="text-align:left">Could not find your hotspot address. Make sure the hotspot is ON, then restart the app. Still not working? On a student phone connected to your hotspot, open its Wi-Fi details and look for <b>Gateway</b> or <b>Router</b> (e.g. 192.168.x.x). In Settings, type <b>http://THAT-NUMBER:8000</b> as the address.</div>';
   $('#ipPick').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();joinPick=a.dataset.u;renderHome()});
-  const rec=[...S.submissions].sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt)).slice(0,12);
-  $('#recent').innerHTML=rec.length?rec.map(s=>'<div class="list-item"><div class="grow"><b>'+esc(studentName(s.studentId))+'</b> <span class="small muted">'+esc(s.studentId)+'</span><div class="small muted">'+esc(actTitle(s.activityId))+' · '+esc(s.submittedAt.slice(11,16))+'</div></div><span class="pill open">'+s.score+' / '+s.max+'</span>'+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+'</div>').join(''):'<p class="muted">No submissions yet.</p>';
+  const rec=latestWork(12);
+  $('#recent').innerHTML=rec.length?'<div class="wgrid">'+rec.map(s=>workCard(s).replace('</button>','<span class="mem">'+esc(actTitle(s.activityId))+(s.groupKey?' · '+when(s.submittedAt):'')+'</span></button>')).join('')+'</div>':'<p class="muted">No submissions yet.</p>';
+  bindCards($('#recent'));
 }
+$('#btnAllRes').onclick=()=>tab('results');
 
 // ---------- activities ----------
+let ACT_NOTE='';
+/** Groups count once: the number of learners and groups who sent their work. */
+function countWork(aid){const subs=S.submissions.filter(s=>s.activityId===aid);return subs.filter(s=>!s.groupKey).length+new Set(subs.filter(s=>s.groupKey).map(s=>s.groupKey)).size}
 function renderActs(){
   if(EDIT||IMPORTING) return;
   $('#actListView').classList.remove('hide');$('#actEditView').classList.add('hide');$('#importView').classList.add('hide');
@@ -316,8 +505,10 @@ function renderActs(){
     const ix=a.questions.filter(q=>K.isInteractive(q.type)).length;
     return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+' · '+n+' submitted</div>'+
       '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> Show answers &amp; feedback after submitting</label></div></div>'+
-      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button></div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
+      '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button>'+(n?'<button class="secondary" data-see="'+a.id+'">✅ See work ('+countWork(a.id)+')</button>':'')+'</div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
   $('#actList').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{GR_PICK=b.dataset.grp;tab('groups')});
+  $('#actList').querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{RES_ACT=b.dataset.see;tab('results')});
+  if(ACT_NOTE){$('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">'+esc(ACT_NOTE)+'</div>');ACT_NOTE=''}
   $('#actList').querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>sendResults(S.activities.find(x=>x.id===b.dataset.res),b));
   $('#actList').querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{const a=S.activities.find(x=>x.id===b.dataset.open);await api('/api/teacher/activity/toggle',{id:a.id,open:!a.open});await load();renderActs()});
   $('#actList').querySelectorAll('[data-tg]').forEach(c=>c.onchange=async()=>{await api('/api/teacher/activity/toggle',{id:c.dataset.id,[c.dataset.tg]:c.checked});await load()});
@@ -329,6 +520,7 @@ function renderActs(){
 }
 const uid=()=>Math.random().toString(36).slice(2,10);
 function editAct(a){
+  if(topScreen().v!=='edit')push({v:'edit'});
   EDIT=a?JSON.parse(JSON.stringify(a)):{title:'',instructions:'',questions:[],open:false,showScore:true};
   $('#edTitle').value=EDIT.title;$('#edInstr').value=EDIT.instructions||'';$('#edMin').value=EDIT.minutes||'';msg('#edMsg','');
   $('#actListView').classList.add('hide');$('#actEditView').classList.remove('hide');drawQs();window.scrollTo(0,0);
@@ -470,9 +662,9 @@ function openImport(text){
 }
 // ILAW Planner sends its group activity straight to this app (Android), or the teacher opens the file
 window.__androidIncoming=(name,text)=>{if(!S){window.__pendingIncoming=text;return}openImport(text)};
-$('#btnImport').onclick=()=>{IMPORTING=true;IMP=[];$('#impText').value='';$('#impFile').value='';msg('#impMsg','');$('#impPreview').innerHTML='';$('#btnImpSave').disabled=true;
+$('#btnImport').onclick=()=>{if(topScreen().v!=='import')push({v:'import'});IMPORTING=true;IMP=[];$('#impText').value='';$('#impFile').value='';msg('#impMsg','');$('#impPreview').innerHTML='';$('#btnImpSave').disabled=true;
   $('#actListView').classList.add('hide');$('#importView').classList.remove('hide');window.scrollTo(0,0)};
-$('#btnImpBack').onclick=()=>{IMPORTING=false;renderActs()};
+$('#btnImpBack').onclick=()=>goBack();
 $('#impFile').onchange=()=>{const f=$('#impFile').files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{$('#impText').value=String(r.result).replace(/^﻿/,'');checkImport()};r.readAsText(f)};
 $('#impText').oninput=()=>{$('#btnImpSave').disabled=true};
@@ -537,11 +729,10 @@ $('#btnImpSave').onclick=async()=>{
   $('#btnImpSave').disabled=true;
   try{for(const a of IMP){const stored=await storeMedia(a.questions,t=>msg('#impMsg',t,'info'));
       await api('/api/teacher/activity',{activity:{...a,questions:stored.map(withKey),open:false,showScore:true}})}
-    await load();IMPORTING=false;renderActs();
-    $('#actList').insertAdjacentHTML('afterbegin','<div class="msg ok">Imported '+IMP.length+' activit'+(IMP.length==1?'y':'ies')+'. Tap Open when you are ready.</div>');
+    await load();ACT_NOTE='Imported '+IMP.length+' activit'+(IMP.length==1?'y':'ies')+'. Tap Open when you are ready.';goBack();
   }catch(e){msg('#impMsg',e.message,'err');$('#btnImpSave').disabled=false}
 };
-$('#btnEdBack').onclick=()=>{EDIT=null;renderActs()};
+$('#btnEdBack').onclick=()=>goBack();
 $('#btnSaveAct').onclick=async()=>{
   EDIT.title=$('#edTitle').value.trim();EDIT.instructions=$('#edInstr').value.trim();EDIT.minutes=parseFloat($('#edMin').value)||undefined;
   if(!EDIT.title) return msg('#edMsg','Please add a title.','err');
@@ -557,82 +748,249 @@ $('#btnSaveAct').onclick=async()=>{
     }
   }
   EDIT.questions=EDIT.questions.map(withKey);
-  try{await api('/api/teacher/activity',{activity:EDIT});EDIT=null;await load();renderActs();}
+  try{await api('/api/teacher/activity',{activity:EDIT});await load();goBack();}
   catch(e){msg('#edMsg',e.message,'err')}
 };
 
-// ---------- scan & scores ----------
+// ---------- results: who submitted ----------
+let RES_ACT=null; // the activity shown in Results (none chosen: the newest one with work)
+function resActId(){
+  if(RES_ACT&&S.activities.some(a=>a.id===RES_ACT)) return RES_ACT;
+  const withWork=[...S.activities].reverse().find(a=>S.submissions.some(s=>s.activityId===a.id));
+  return withWork?withWork.id:currentActId();
+}
+function currentActId(){
+  const open=S.activities.filter(a=>a.open);
+  const pool=open.length?open:S.activities;
+  return pool.length?pool[pool.length-1].id:'';
+}
+$('#resAct').onchange=()=>{RES_ACT=$('#resAct').value;renderResults()};
+$('#btnGrade').onclick=()=>openScreen({v:'gradebook'});
+function renderResults(){
+  const camOK=(('BarcodeDetector' in window)||!!window.jsQR)&&window.isSecureContext&&!!navigator.mediaDevices;
+  $('#btnCam').classList.toggle('hide',!camOK||!!stream);
+  $('#scanHint').innerHTML=camOK?'Tap 📷 Camera and point it at learners\' cards. Their names and scores for the activity above appear on each card. A USB/Bluetooth QR scanner also works in the box above.':
+    'Easiest: open your phone\'s normal <b>camera app</b> and point it at a card — it opens that learner\'s work (log in once on that phone). A USB/Bluetooth QR scanner also works in the box above.'+
+    (location.hostname==='localhost'?'':' The 📷 button appears when this page is opened as <b>localhost</b> on the device running the server.');
+  const sel=$('#resAct'),aid=resActId();
+  const opts=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+' — '+countWork(a.id)+' submitted</option>').join('');
+  if(sel.dataset.html!==opts){sel.innerHTML=opts||'<option value="">(no activities yet)</option>';sel.dataset.html=opts}
+  if(document.activeElement!==sel) sel.value=aid;
+  const a=S.activities.find(x=>x.id===aid);
+  if(!a){$('#resSum').innerHTML='';$('#resList').innerHTML='<p class="muted">No activities yet.</p>';return}
+  const subs=S.submissions.filter(s=>s.activityId===aid);
+  const groups={};subs.filter(s=>s.groupKey).forEach(s=>{if(!groups[s.groupKey])groups[s.groupKey]=s});
+  const solo=subs.filter(s=>!s.groupKey).sort((x,y)=>studentName(x.studentId).localeCompare(studentName(y.studentId)));
+  const bySess={};Object.keys(groups).forEach(k=>{const sid=k.slice(0,k.lastIndexOf('/'));(bySess[sid]=bySess[sid]||[]).push(groups[k])});
+  const works=solo.concat(Object.values(groups));
+  const avg=works.length?Math.round(works.reduce((t,x)=>t+(x.max?x.score/x.max:0),0)/works.length*100):0;
+  const pend=works.reduce((t,x)=>t+(x.pending||0),0);
+  $('#resSum').innerHTML=works.length?'<b>'+Object.keys(groups).length+'</b> group'+(Object.keys(groups).length===1?'':'s')+' and <b>'+solo.length+'</b> learner'+(solo.length===1?'':'s')+' submitted · average <b>'+avg+'%</b>'+
+    (pend?' · <span class="pill warn">'+pend+' answer'+(pend===1?'':'s')+' to check</span>':'')+
+    ' <button class="ghost" id="resSend" style="padding:4px 10px;margin-left:4px">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'';
+  if($('#resSend'))$('#resSend').onclick=()=>sendResults(a,$('#resSend'));
+  const wasOpen=!!($('#resList details')&&$('#resList details').open);
+  let h='';
+  Object.keys(bySess).sort((x,y)=>{const a1=(S.groupSessions||[]).find(z=>z.id===x),b1=(S.groupSessions||[]).find(z=>z.id===y);return String(b1&&b1.created).localeCompare(String(a1&&a1.created))}).forEach(sid=>{
+    const sess=(S.groupSessions||[]).find(x=>x.id===sid);
+    h+='<div class="res-h">👥 Group play'+(sess?' · '+when(sess.created):'')+'</div><div class="wgrid">'+bySess[sid].map(x=>workCard(x)).join('')+'</div>';
+  });
+  if(solo.length) h+='<div class="res-h">🧑‍🎓 Learners</div><div class="wgrid">'+solo.map(x=>workCard(x)).join('')+'</div>';
+  if(!works.length) h+='<p class="muted">No one has submitted this activity yet. Their cards appear here as soon as they do.</p>';
+  else h+='<p class="small muted" style="margin:0 0 6px">Tap a card to see the answers, what was wrong, the correct answers and the score.</p>';
+  const done=new Set(subs.map(x=>x.studentId)),not=S.students.filter(st=>!done.has(st.id));
+  if(works.length&&not.length) h+='<details class="res-none"'+(wasOpen?' open':'')+'><summary><b>Not yet submitted ('+not.length+')</b></summary><div class="small" style="margin-top:6px">'+not.map(st=>esc(st.name)).join(', ')+'</div></details>';
+  $('#resList').innerHTML=h;
+  bindCards($('#resList'));
+}
+
+// ---------- a learner's or group's work, on its own screen ----------
+let WK_I=0; // in landscape the work shows one screen at a time: 0 = summary, then each question
+const land=()=>matchMedia('(orientation:landscape) and (min-width:600px)').matches;
+function topBar(title,sub,big){
+  return '<div class="wk-top"><button class="back" id="wkBack">← Back</button><div class="tt"><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>'+(big?'<div class="big">'+big+'</div>':'')+'</div>';
+}
+function markOf(q,s){
+  const d=(s.detail||{})[q.id];
+  if(!d||d.earned==null) return {cls:'todo',icon:'📝',text:'To check'};
+  if(d.correct===true) return {cls:'good',icon:'✓',text:'Correct'};
+  if(d.earned>0) return {cls:'part',icon:'½',text:'Partly correct'};
+  if(d.correct===false) return {cls:'bad',icon:'✗',text:'Wrong'};
+  return {cls:'todo',icon:'📝',text:'To check'};
+}
+function drawWorkScreen(c){
+  const box=$('#t-view');
+  const subs=c.gk?S.submissions.filter(x=>x.groupKey===c.gk):S.submissions.filter(x=>x.id===c.sub),s=subs[0];
+  if(!s){box.className='';box.innerHTML=topBar('Not found','','')+'<div class="wk-items"><div class="card"><p>This work was deleted.</p></div></div>';$('#wkBack').onclick=goBack;return}
+  box.className='work';
+  const a=S.activities.find(x=>x.id===s.activityId)||{title:'(deleted activity)',questions:[]};
+  const grp=s.groupKey?groupOf(s.groupKey):null;
+  const title=grp?(grp.g?grp.g.emoji+' '+grp.g.name:(s.groupName||'Group')):studentName(s.studentId);
+  const marks=a.questions.map(q=>markOf(q,s));
+  if(WK_I>a.questions.length)WK_I=0;
+  let h=topBar(title,a.title,fmtN(s.score)+'<small> / '+fmtN(s.max)+'</small>');
+  h+='<div class="wk-strip"><button class="nav" id="wkPrev" aria-label="Previous">◀</button><button data-i="0">Summary</button>'+
+    marks.map((m,i)=>'<button class="'+m.cls+'" data-i="'+(i+1)+'">'+(i+1)+' '+m.icon+'</button>').join('')+'<button class="nav" id="wkNext" aria-label="Next">▶</button></div>';
+  h+='<div class="wk-items" id="wkItems">'+workSummary(a,s,subs,grp,marks)+a.questions.map((q,i)=>workItem(q,i,s)).join('')+'</div>';
+  box.innerHTML=h;
+  $('#wkBack').onclick=goBack;
+  $('#wkPrev').onclick=()=>goSlide(WK_I-1,true);
+  $('#wkNext').onclick=()=>goSlide(WK_I+1,true);
+  box.querySelectorAll('[data-i]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>goSlide(+b.dataset.i,true)});
+  box.querySelectorAll('tr[data-go]').forEach(r=>r.onclick=()=>goSlide(+r.dataset.go,true));
+  box.querySelectorAll('input[data-sub]').forEach(inp=>inp.onchange=async()=>{
+    const y=window.scrollY;
+    try{await api('/api/teacher/grade',{submissionId:inp.dataset.sub,questionId:inp.dataset.q,points:inp.value});await load()}catch(e){alert(e.message)}
+    if(topScreen()===c){drawWorkScreen(c);window.scrollTo(0,y)}
+  });
+  const del=$('#wkDel');
+  if(del)del.onclick=async()=>{
+    if(!sure(del,s.groupKey?'Tap again: delete the group\'s work':'Tap again: delete (learner can retake)'))return;
+    await api('/api/teacher/submission/delete',s.groupKey?{groupKey:s.groupKey}:{id:s.id});await load();goBack();
+  };
+  rearm();
+  box.querySelectorAll('#wkItems img,#wkItems video').forEach(m=>{const f=()=>{if(land())fitSlide(m.closest('.wk-item'))};m.addEventListener('load',f,{once:true});m.addEventListener('loadedmetadata',f,{once:true})});
+  goSlide(WK_I,false);
+}
+function workSummary(a,s,subs,grp,marks){
+  let l='<div class="sbig">'+fmtN(s.score)+'<small> / '+fmtN(s.max)+'</small></div><div><b>'+esc(a.title)+'</b></div><div class="small muted">Submitted '+when(s.submittedAt)+'</div>';
+  if(s.pending) l+='<div style="margin-top:6px"><span class="pill warn">'+s.pending+' answer'+(s.pending===1?'':'s')+' to check</span></div>';
+  if(grp){
+    const roles=grp.g&&grp.g.roles||{};
+    l+='<div style="margin-top:10px"><b>Members</b><div class="small" style="line-height:1.6">'+subs.map(x=>{const r=roles[x.studentId]||'Member';return (ROLE_ICON[r]||'🙋')+' '+esc(studentName(x.studentId))+(r!=='Member'?' <span class="muted">('+esc(r)+')</span>':'')}).join('<br>')+'</div></div>';
+  } else {
+    const st=S.students.find(x=>x.id===s.studentId);
+    l+='<div class="small muted" style="margin-top:4px">'+esc(s.studentId)+(st&&st.section?' · '+esc(st.section):'')+'</div>';
+  }
+  l+='<p class="small muted" style="margin:10px 0 4px">'+(land()?'Tap ▶ or a number above (or swipe) to go through each answer.':'Tap a number above to jump to that answer.')+'</p>';
+  l+='<p style="margin-top:10px"><button class="danger" id="wkDel" data-arm="wkdel:'+esc(s.groupKey||s.id)+'">'+(s.groupKey?'Delete the group\'s work':'Delete this work')+'</button></p>';
+  const r='<table><tr><th>#</th><th>Question</th><th>Result</th><th class="right">Points</th></tr>'+a.questions.map((q,i)=>{
+    const d=(s.detail||{})[q.id]||{},m=marks[i];
+    return '<tr data-go="'+(i+1)+'"><td><b>'+(i+1)+'</b></td><td>'+esc(String(q.text||'').slice(0,70))+(String(q.text||'').length>70?'…':'')+'</td><td class="wk-res '+m.cls+'">'+m.icon+' '+m.text+'</td><td class="right">'+(d.earned==null?'?':fmtN(d.earned))+' / '+fmtN(q.points==null?1:q.points)+'</td></tr>';
+  }).join('')+'</table>';
+  return '<div class="ak-item wk-item wk-sum" data-i="0"><div class="wk-l">'+l+'</div><div class="wk-r">'+r+'</div></div>';
+}
+/** One question of the work: the question (and its picture) on one side, the answer with feedback and points on the other. */
+function workItem(q,i,s){
+  const d=(s.detail||{})[q.id]||{},used=String((s.answers||{})._hints||'').split(',');
+  let rv;
+  try{rv=K.reviewHtml(full(q),(s.answers||{})[q.id]||'',d,{number:i+1,hintUsed:used.includes(q.id),showType:true})}
+  catch(e){rv='<div class="ak-item"><div class="ak-q"><span class="ak-n">'+(i+1)+'.</span> '+esc(q.text)+'</div><div>Answer given: <b>'+esc(String((s.answers||{})[q.id]||''))+'</b></div></div>'}
+  const t=document.createElement('div');t.innerHTML=rv;
+  const it=t.querySelector('.ak-item')||t;
+  const head=document.createElement('div'),L=document.createElement('div'),R=document.createElement('div');
+  head.className='wk-head';L.className='wk-l';R.className='wk-r';
+  let afterPic=false;
+  [...it.children].forEach(el=>{
+    if(el.matches('.ak-type,.ak-q')){head.appendChild(el);return}
+    const pic=el.matches('.ak-media,.ak-scene,.ak-plot,.ak-pile,.ak-atom,svg,table.ak-table');
+    if(pic||(afterPic&&el.matches('.ak-cap,.ak-help,.ak-reads'))){
+      if(el.matches('.ak-scene')){const w=document.createElement('div');w.className='wk-sc';w.appendChild(el);L.appendChild(w)}else L.appendChild(el);
+      afterPic=true;return;
+    }
+    afterPic=false;R.appendChild(el);
+  });
+  const pts=q.points==null?1:q.points;
+  const val=s.manual&&q.id in s.manual?s.manual[q.id]:(q.type==='essay'&&d.earned==null?'':(d.earned??''));
+  R.insertAdjacentHTML('beforeend','<div class="wk-pts">Points: <input type="number" step="0.5" min="0" max="'+pts+'" value="'+esc(val)+'" placeholder="?" data-sub="'+esc(s.id)+'" data-q="'+esc(q.id)+'"> / '+fmtN(pts)+(s.groupKey?' <span class="muted small">(for the whole group)</span>':'')+'</div>');
+  const text=!L.children.length;
+  return '<div class="ak-item wk-item'+(text?' text':'')+'" data-i="'+(i+1)+'">'+head.outerHTML+(text?'':L.outerHTML)+R.outerHTML+'</div>';
+}
+function goSlide(i,scroll){
+  const items=[...document.querySelectorAll('#wkItems .wk-item')];if(!items.length)return;
+  WK_I=Math.max(0,Math.min(items.length-1,i));
+  items.forEach((el,k)=>el.classList.toggle('cur',k===WK_I));
+  document.querySelectorAll('.wk-strip [data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===WK_I));
+  const chip=document.querySelector('.wk-strip [data-i="'+WK_I+'"]'),strip=document.querySelector('.wk-strip');
+  if(chip&&strip) strip.scrollLeft=chip.offsetLeft-strip.clientWidth/2+chip.offsetWidth/2;
+  if(land()){fitSlide(items[WK_I]);const p=$('#wkPrev'),n=$('#wkNext');if(p)p.disabled=WK_I===0;if(n)n.disabled=WK_I===items.length-1}
+  else if(scroll) items[WK_I].scrollIntoView({block:'start',behavior:'smooth'});
+}
+/** In landscape, the picture of a question is made as big as the screen allows without scrolling. */
+function fitSlide(item){
+  if(!item) return;
+  item.querySelectorAll('.wk-sc,.wk-l .ak-plot,.wk-l .ak-atom').forEach(e=>{e.style.width='';e.style.margin=''});
+  item.querySelectorAll('.wk-l .ak-media img,.wk-l .ak-media video').forEach(e=>e.style.maxHeight='');
+  const L=item.querySelector('.wk-l');
+  if(L&&land()&&L.clientHeight){
+    const pics=[...L.children].filter(c=>c.matches('.wk-sc,.ak-media,.ak-plot,.ak-atom'));
+    let fixed=0;[...L.children].forEach(c=>{if(!pics.includes(c))fixed+=c.offsetHeight+8});
+    const each=Math.max(110,(L.clientHeight-fixed-14)/Math.max(1,pics.length)),W=L.clientWidth-4;
+    pics.forEach(v=>{
+      if(v.matches('.ak-media')){const cap=v.querySelector('.ak-cap');v.querySelectorAll('img,video').forEach(m=>m.style.maxHeight=Math.max(90,each-(cap?cap.offsetHeight+6:0)-16)+'px');return}
+      let r=0;
+      if(v.matches('.wk-sc')){const sc=v.querySelector('.ak-scene');r=sc?100/parseFloat(sc.style.paddingTop||'62.5'):0}
+      else{const vb=v.viewBox&&v.viewBox.baseVal;r=vb&&vb.height?vb.width/vb.height:0}
+      if(r>0){v.style.width=Math.round(Math.min(W,(each-12)*r))+'px';v.style.margin='0 auto'}
+    });
+  }
+  K.fit(item);
+}
+// swipe or arrow keys go through the answers in landscape
+(function(){
+  let x0=null,y0=0;
+  document.addEventListener('touchstart',e=>{if(!e.target.closest('#wkItems')||!land()){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<60)goSlide(WK_I+(dx<0?1:-1),true)},{passive:true});
+  document.addEventListener('keydown',e=>{if(topScreen().v!=='work'||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+    if(e.key==='ArrowRight'){goSlide(WK_I+1,true);e.preventDefault()}if(e.key==='ArrowLeft'){goSlide(WK_I-1,true);e.preventDefault()}});
+  let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(topScreen().v==='work')goSlide(WK_I,!land())},120)});
+  // portrait: the number of the answer on screen is marked in the strip
+  let st=0;window.addEventListener('scroll',()=>{if(topScreen().v!=='work'||land())return;clearTimeout(st);st=setTimeout(()=>{
+    const items=[...document.querySelectorAll('#wkItems .wk-item')];let k=0;items.forEach((el,i)=>{if(el.getBoundingClientRect().top<140)k=i});
+    if(k!==WK_I){WK_I=k;document.querySelectorAll('.wk-strip [data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===k));
+      const chip=document.querySelector('.wk-strip [data-i="'+k+'"]'),strip=document.querySelector('.wk-strip');if(chip&&strip)strip.scrollLeft=chip.offsetLeft-strip.clientWidth/2+chip.offsetWidth/2}},80)},{passive:true});
+})();
+
+// ---------- a learner's work in every activity ----------
+function drawStudentScreen(c){
+  const box=$('#t-view');box.className='';
+  const st=S.students.find(x=>x.id===c.id);
+  const subs=S.submissions.filter(x=>x.studentId===c.id).sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt));
+  const tot=subs.reduce((t,x)=>t+x.score,0),mx=subs.reduce((t,x)=>t+x.max,0);
+  box.innerHTML=topBar(st?st.name:c.id,(st?st.id+(st.section?' · '+st.section:''):'Unknown ID')+' · '+subs.length+' submitted',subs.length?fmtN(tot)+'<small> / '+fmtN(mx)+'</small>':'')+
+    '<div class="wk-items"><div class="card"><h2>Submitted work</h2>'+(subs.length?'<div class="wgrid stu-cards">'+subs.map(x=>workCard(x,{act:true})).join('')+'</div><p class="small muted">Tap a card to see the answers with feedback.</p>':'<p class="muted">No submissions yet.</p>')+'</div></div>';
+  $('#wkBack').onclick=goBack;bindCards(box);
+}
+function openStudent(id){NAV.length&&(NAV[NAV.length-1].y=window.scrollY);openScreen({v:'student',id})}
+
+// ---------- gradebook: every learner and activity ----------
+function drawGradebook(){
+  const box=$('#t-view');box.className='';
+  const acts=S.activities;
+  let h='';
+  if(!S.students.length) h='<p class="muted" style="padding:10px">Add learners first.</p>';
+  else{
+    h='<table><tr><th>Learner</th>'+acts.map(a=>'<th>'+esc(a.title)+'</th>').join('')+'<th class="right">Total</th></tr>';
+    for(const st of S.students){
+      let tot=0,mx=0;
+      h+='<tr><td><a href="#" data-stu="'+esc(st.id)+'">'+esc(st.name)+'</a><div class="small muted">'+esc(st.id)+'</div></td>';
+      for(const a of acts){const x=S.submissions.find(y=>y.studentId===st.id&&y.activityId===a.id);
+        if(x){tot+=x.score;mx+=x.max;h+='<td><a href="#" data-wk="'+(x.groupKey?'gk:'+esc(x.groupKey):'sub:'+esc(x.id))+'">'+fmtN(x.score)+'/'+fmtN(x.max)+'</a>'+(x.pending?' <span class="pill warn">!</span>':'')+'</td>'} else h+='<td class="muted">—</td>'}
+      h+='<td class="right"><b>'+fmtN(tot)+'</b>'+(mx?'<span class="small muted">/'+fmtN(mx)+'</span>':'')+'</td></tr>';
+    }
+    h+='</table>';
+  }
+  box.innerHTML=topBar('📊 All scores',S.settings.className,'')+
+    '<div class="wk-items" style="max-width:none"><div class="card"><div class="row"><p class="small muted grow" style="margin:0">Tap a name to see all of a learner\'s work, or a score to see that work.</p><button class="secondary" id="btnCsv">⬇ Download CSV</button></div><div class="tablewrap" style="margin-top:10px">'+h+'</div></div></div>';
+  $('#wkBack').onclick=goBack;
+  box.querySelectorAll('[data-wk]').forEach(l=>l.onclick=e=>{e.preventDefault();openWork(l.dataset.wk)});
+  box.querySelectorAll('[data-stu]').forEach(l=>l.onclick=e=>{e.preventDefault();openStudent(l.dataset.stu)});
+  $('#btnCsv').onclick=()=>downloadFrom('/api/teacher/export.csv','scores-'+new Date().toISOString().slice(0,10)+'.csv').catch(e=>alert(e.message));
+}
+
+// ---------- scanning a learner's QR card ----------
 function parseScan(t){t=String(t||'').trim();const m=t.match(/\/card\/([^\/?#\s]+)/);return decodeURIComponent(m?m[1]:t)}
+/** A scanned card opens the learner's work in the activity shown in Results, or all their work. */
 function findStudent(raw){
   const id=parseScan(raw);const st=S.students.find(s=>s.id.toLowerCase()===id.toLowerCase());
-  if(!st){$('#stuDetail').innerHTML='<div class="msg err">No student with ID “'+esc(id)+'”.</div>';return}
-  CUR_STU=st.id;renderDetail();$('#stuDetail').scrollIntoView({behavior:'smooth'});
+  if(!st){$('#scanMsg').innerHTML='<div class="msg err">No learner with ID “'+esc(id)+'”.</div>';return}
+  $('#scanMsg').innerHTML='';
+  const x=S.submissions.find(y=>y.studentId===st.id&&y.activityId===resActId());
+  if(x) openWork(x.groupKey?'gk:'+x.groupKey:'sub:'+x.id); else openStudent(st.id);
 }
 $('#scanIn').onkeydown=e=>{if(e.key==='Enter'){findStudent($('#scanIn').value);$('#scanIn').value=''}};
 $('#btnFind').onclick=()=>{findStudent($('#scanIn').value);$('#scanIn').value=''};
-function renderScores(){
-  const camOK=(('BarcodeDetector' in window)||!!window.jsQR)&&window.isSecureContext&&!!navigator.mediaDevices;
-  $('#btnCam').classList.toggle('hide',!camOK||!!stream);fillArAct();
-  $('#scanHint').innerHTML=camOK?'Tap 📷 Camera and point it at students\' cards. Their names and scores appear on top of each card (AR). A USB/Bluetooth QR scanner also works in the box above.':
-    'Easiest: open your phone\'s normal <b>camera app</b> and point it at a card — it opens that student\'s scores (log in once on that phone). A USB/Bluetooth QR scanner also works in the box above.'+
-    (location.hostname==='localhost'?'':' The 📷 button appears when this page is opened as <b>localhost</b> on the device running the server.');
-  renderDetail();
-  const acts=S.activities;
-  if(!S.students.length){$('#gradebook').innerHTML='<p class="muted" style="padding:10px">Add students first.</p>';return}
-  let h='<table><tr><th>Student</th>'+acts.map(a=>'<th>'+esc(a.title)+'</th>').join('')+'<th class="right">Total</th></tr>';
-  for(const st of S.students){
-    let tot=0,mx=0;
-    h+='<tr><td><a href="#" data-s="'+esc(st.id)+'">'+esc(st.name)+'</a><div class="small muted">'+esc(st.id)+'</div></td>';
-    for(const a of acts){const s=S.submissions.find(x=>x.studentId===st.id&&x.activityId===a.id);
-      if(s){tot+=s.score;mx+=s.max;h+='<td>'+s.score+'/'+s.max+(s.pending?' <span class="pill warn">!</span>':'')+'</td>'} else h+='<td class="muted">—</td>'}
-    h+='<td class="right"><b>'+tot+'</b>'+(mx?'<span class="small muted">/'+mx+'</span>':'')+'</td></tr>';
-  }
-  $('#gradebook').innerHTML=h+'</table>';
-  $('#gradebook').querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();CUR_STU=a.dataset.s;renderDetail();window.scrollTo({top:0,behavior:'smooth'})});
-}
-function renderDetail(){
-  const box=$('#stuDetail');
-  const wasOpen={};box.querySelectorAll('details[data-a]').forEach(d=>wasOpen[d.dataset.a+'|'+d.dataset.s]=d.open);
-  const st=S.students.find(s=>s.id===CUR_STU);if(!st){box.innerHTML='';return}
-  const aid=pickedAct();
-  const subs=S.submissions.filter(s=>s.studentId===st.id)
-    .sort((x,y)=>(y.activityId===aid)-(x.activityId===aid)||y.submittedAt.localeCompare(x.submittedAt));
-  let big,label;
-  if(aid){const s=subs.find(x=>x.activityId===aid);const a=S.activities.find(x=>x.id===aid);
-    label=a?a.title:'';big=s?s.score+'<span class="small muted">/'+s.max+'</span>':'<span class="small muted">Not submitted</span>';}
-  else {const tot=subs.reduce((a,s)=>a+s.score,0),mx=subs.reduce((a,s)=>a+s.max,0);label='All activities';big=tot+'<span class="small muted">/'+mx+'</span>';}
-  let h='<div class="card" style="border:2px solid var(--brand)"><div class="row"><div class="grow"><h2 style="margin:0">'+esc(st.name)+'</h2><div class="small muted">'+esc(st.id)+(st.section?' · '+esc(st.section):'')+'</div></div><div style="text-align:right"><div class="score" style="font-size:32px;margin:0">'+big+'</div><div class="small muted">'+esc(label)+'</div></div><button class="ghost" id="btnCloseDet">✕</button></div>';
-  if(!subs.length) h+='<p class="muted">No submissions yet.</p>';
-  for(const s of subs){
-    const a=S.activities.find(x=>x.id===s.activityId);if(!a) continue;
-    const k=a.id+'|'+st.id,open=k in wasOpen?wasOpen[k]:(subs.length===1||s.activityId===aid||s.pending);
-    h+='<details data-a="'+esc(a.id)+'" data-s="'+esc(st.id)+'" style="margin-top:12px" '+(open?'open':'')+'><summary><b>'+esc(a.title)+'</b> — '+s.score+' / '+s.max+(s.pending?' <span class="pill warn">'+s.pending+' to check</span>':'')+(s.groupName?' <span class="pill">group: '+esc(s.groupName)+'</span>':'')+' <span class="small muted">'+esc(s.submittedAt)+'</span></summary>';
-    h+=workHtml(a,s);
-    h+='<p class="right"><button class="danger" data-delsub="'+s.id+'" data-arm="sub:'+s.id+'">Delete this submission</button></p></details>';
-  }
-  box.innerHTML=h+'</div>';
-  $('#btnCloseDet').onclick=()=>{CUR_STU=null;box.innerHTML='';history.replaceState(null,'',location.pathname)};
-  bindPoints(box,renderScores);
-  box.querySelectorAll('[data-delsub]').forEach(b=>b.onclick=async()=>{
-    if(!sure(b,'Tap again to delete (student can retake)'))return;
-    await api('/api/teacher/submission/delete',{id:b.dataset.delsub});await load();renderScores()});
-  rearm();
-}
-/** A submission's answers with feedback (right, wrong, the correct answer and why), and the teacher's points. */
-function workHtml(a,s){
-  const used=String((s.answers||{})._hints||'').split(',');
-  return a.questions.map((q,i)=>{
-    const d=(s.detail||{})[q.id]||{};let rv;
-    try{rv=K.reviewHtml(full(q),(s.answers||{})[q.id]||'',d,{number:i+1,hintUsed:used.includes(q.id),showType:true})}
-    catch(e){rv='<div><b>'+(i+1)+'.</b> '+esc(q.text)+'</div><div class="small muted">'+esc(String((s.answers||{})[q.id]||''))+'</div>'}
-    const pts=q.points==null?1:q.points;
-    return '<div class="revq">'+rv+'<div class="row small" style="margin-top:6px">Points: <input type="number" step="0.5" min="0" max="'+pts+'" value="'+(s.manual&&q.id in s.manual?s.manual[q.id]:(q.type==='essay'&&d.earned==null?'':(d.earned??'')))+'" placeholder="?" data-sub="'+s.id+'" data-q="'+q.id+'" style="width:80px;padding:6px"> / '+pts+(s.groupKey?' <span class="muted">(for the whole group)</span>':'')+'</div></div>';
-  }).join('');
-}
-function bindPoints(box,after){
-  box.querySelectorAll('input[data-sub]').forEach(inp=>inp.onchange=async()=>{
-    await api('/api/teacher/grade',{submissionId:inp.dataset.sub,questionId:inp.dataset.q,points:inp.value});await load();after()});
-}
 
 // ---------- groups ----------
 let GR_PICK=null;
@@ -662,7 +1020,7 @@ $('#btnMakeGroups').onclick=async()=>{
   const present=[...$('#grPresent').querySelectorAll('input:checked')].map(c=>c.value);
   try{
     await api('/api/teacher/groups/make',{activityId:$('#grAct').value,count:+$('#grCount').value,minutes:+$('#grMin').value||10,present});
-    msg('#grMsg','');await load();await loadLive();WORK=null;renderGroups();window.scrollTo(0,0);
+    msg('#grMsg','');await load();await loadLive();renderGroups();window.scrollTo(0,0);
   }catch(e){msg('#grMsg',e.message,'err')}
 };
 async function loadLive(){try{LIVE=await api('/api/teacher/live');LIVE.skew=Date.now()-LIVE.now}catch(e){}}
@@ -719,7 +1077,7 @@ function drawLive(){
   on('lvCancel',()=>phase({phase:'done'}));
   on('lvShuffle',async()=>{GR_PICK=s.activityId;await phase({phase:'done'});$('#grMin').value=s.minutes;window.scrollTo(0,document.getElementById('grSetup').offsetTop)});
   on('lvTv',()=>{const w=window.open('/tv','_blank');if(!w)location.href='/tv'});
-  box.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{WORK={session:s.id,group:b.dataset.work};drawWork();document.getElementById('grWork').scrollIntoView({behavior:'smooth'})});
+  box.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>openWork('gk:'+s.id+'/'+b.dataset.work));
 }
 function joinBase(){return baseUrl()}
 function drawPast(){
@@ -729,25 +1087,8 @@ function drawPast(){
     return '<div class="list-item" style="flex-wrap:wrap"><div class="grow"><b>'+esc(a?a.title:'(deleted activity)')+'</b><div class="small muted">'+esc(x.created)+'</div></div><div class="row small">'+(x.groups||[]).map(g=>{
       const sub=S.submissions.find(z=>z.groupKey===x.id+'/'+g.id);
       return '<button class="ghost" style="padding:4px 8px" data-pw="'+esc(x.id+'|'+g.id)+'">'+esc(g.emoji+' '+g.name)+(sub?' '+sub.score+'/'+sub.max:' —')+'</button>'}).join('')+'</div></div>'}).join(''):'<p class="muted">None yet.</p>';
-  $('#grPast').querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const [ss,g]=b.dataset.pw.split('|');WORK={session:ss,group:g};drawWork();document.getElementById('grWork').scrollIntoView({behavior:'smooth'})});
-  drawWork();
+  $('#grPast').querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const [ss,g]=b.dataset.pw.split('|');openWork('gk:'+ss+'/'+g)});
 }
-/** A group's work with feedback: what each answer was, right or wrong, the correct answer and why. */
-function drawWork(){
-  const box=$('#grWork');
-  if(!WORK){box.innerHTML='';return}
-  const sess=(S.groupSessions||[]).find(x=>x.id===WORK.session);
-  const g=sess&&(sess.groups||[]).find(x=>x.id===WORK.group);
-  const sub=S.submissions.find(z=>z.groupKey===WORK.session+'/'+WORK.group);
-  const a=sess&&S.activities.find(y=>y.id===sess.activityId);
-  if(!g||!sub||!a){box.innerHTML='';return}
-  const wasOpen=box.querySelector('input:focus');if(wasOpen) return;
-  box.innerHTML='<div class="card" style="border:2px solid '+esc(g.color)+'"><div class="row"><div class="grow"><h2 style="margin:0">'+esc(g.emoji+' '+g.name)+' — '+sub.score+' / '+sub.max+'</h2><div class="small muted">'+esc(a.title)+' · '+esc(sub.submittedAt)+'</div>'+
-    '<div class="small">'+(g.members||[]).map(id=>esc((S.students.find(x=>x.id===id)||{name:id}).name)+' ('+esc((g.roles||{})[id]||'Member')+')').join(', ')+'</div></div><button class="ghost" id="wkX">✕</button></div>'+workHtml(a,sub)+'</div>';
-  $('#wkX').onclick=()=>{WORK=null;box.innerHTML=''};
-  bindPoints(box,()=>{loadLive().then(renderGroups)});
-}
-
 // ---------- results for ILAW Planner ----------
 function resultsPackage(a){
   const subs=S.submissions.filter(x=>x.activityId===a.id);
@@ -834,26 +1175,10 @@ function makeDetector(){
 
 const arSeen=new Map();   // raw QR text -> {pts:[{x,y}], t:lastSeen, first:firstSeen}
 let arHits=[];            // clickable label rectangles (CSS px)
-let AR_PICK=null; // null = follow the current activity automatically
-function currentActId(){
-  const open=S.activities.filter(a=>a.open);
-  const pool=open.length?open:S.activities;
-  return pool.length?pool[pool.length-1].id:'';
-}
-function fillArAct(){
-  const sel=$('#arAct');
-  const cur=currentActId();
-  const html=[...S.activities].reverse().map(a=>'<option value="'+esc(a.id)+'">'+esc(a.title)+(a.id===cur?'  (current)':'')+(a.open?'':'  · closed')+'</option>').join('')+'<option value="*">All activities (total)</option>';
-  if(sel.dataset.html!==html){sel.innerHTML=html;sel.dataset.html=html} // leave an open list alone
-  const want=AR_PICK!=null&&[...sel.options].some(o=>o.value===AR_PICK)?AR_PICK:cur;
-  sel.value=want;
-}
-$('#arAct').onchange=()=>{AR_PICK=$('#arAct').value;renderDetail()};
-const pickedAct=()=>{const v=$('#arAct').value;return v==='*'?'':v};
 function arInfo(raw){
   const id=parseScan(raw);const st=S.students.find(s=>s.id.toLowerCase()===id.toLowerCase());
   if(!st) return {l1:'Unknown card',l2:id.slice(0,24),col:'#6b6f76'};
-  const aid=pickedAct();
+  const aid=resActId();
   const subs=S.submissions.filter(s=>s.studentId===st.id&&(!aid||s.activityId===aid));
   if(!subs.length) return {st,l1:st.name,l2:aid?'Not submitted':'No submissions',col:'#6b6f76'};
   const sc=subs.reduce((a,s)=>a+s.score,0),mx=subs.reduce((a,s)=>a+s.max,0),pend=subs.reduce((a,s)=>a+s.pending,0);
@@ -924,7 +1249,7 @@ $('#btnCam').onclick=async()=>{
     arDet=makeDetector();
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}});
     const v=$('#vid');v.srcObject=stream;await v.play();
-    fillArAct();$('#camBox').classList.remove('hide');$('#btnCam').classList.add('hide');
+    $('#camBox').classList.remove('hide');$('#btnCam').classList.add('hide');
     cancelAnimationFrame(arRAF);arLoop();
   }catch(e){stream=null;$('#scanHint').innerHTML='<span style="color:var(--bad)">Camera not available: '+esc(e.message)+'</span>'}
 };
@@ -980,7 +1305,6 @@ async function downloadFrom(url,name){
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(u),60000);
 }
-$('#btnCsv').onclick=()=>downloadFrom('/api/teacher/export.csv','scores-'+new Date().toISOString().slice(0,10)+'.csv').catch(e=>alert(e.message));
 $('#btnBackup').onclick=()=>downloadFrom('/api/teacher/backup','classroom-quiz-backup-'+new Date().toISOString().slice(0,10)+'.json').catch(e=>msg('#restoreMsg',e.message,'err'));
 let RESTORE=null;
 $('#restoreFile').onchange=()=>{
@@ -1014,7 +1338,7 @@ async function boot(){
   $('#vLogin').classList.add('hide');$('#app').classList.remove('hide');$('#btnLogout').classList.toggle('hide',!!INFO.loopback);
   if(/TeacherAppsAndroid/.test(navigator.userAgent)) $('#appNote').classList.remove('hide');
   const m=location.hash.match(/student=([^&]+)/);
-  if(m){CUR_STU=decodeURIComponent(m[1]);tab('scores');window.scrollTo(0,0)} else tab(TAB);
+  if(m){NAV=[{v:'home'},{v:'results'},{v:'student',id:decodeURIComponent(m[1])}];show()} else tab('home');
   if(window.__pendingIncoming){openImport(window.__pendingIncoming);window.__pendingIncoming=null}
   try{if(window.AndroidBridge&&AndroidBridge.takeIncoming){const x=AndroidBridge.takeIncoming();if(x){const o=JSON.parse(x);openImport(o.text)}}}catch(e){}
 }
@@ -1033,7 +1357,11 @@ async function poll(){
     // redraw the open tab, but never while the teacher is typing or editing
     const a=document.activeElement;
     const typing=a&&a.id!=='scanIn'&&a.matches('textarea,input:not([type]),input[type=text],input[type=number],input[type=password],input[type=search]');
-    if(!typing&&!EDIT&&!IMPORTING&&!armedNow()&&(TAB==='home'||TAB==='acts'||TAB==='scores'||TAB==='groups'))render();
+    if(!typing&&!EDIT&&!IMPORTING&&!armedNow()){
+      const v=topScreen().v;
+      if(v==='home'||v==='acts'||v==='results'||v==='groups')render();
+      else if(v==='student'||v==='gradebook'){const y=window.scrollY;renderView();window.scrollTo(0,y)}
+    }
   }catch(e){}
   POLLING=false;
 }
@@ -1044,16 +1372,18 @@ function announce(fresh){
   const seen=new Set();
   for(const x of fresh){
     if(x.groupKey){if(seen.has(x.groupKey))continue;seen.add(x.groupKey);
-      alertList.unshift({sid:x.studentId,text:(x.groupName||'A group')+' (group) submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max});continue}
-    alertList.unshift({sid:x.studentId,text:studentName(x.studentId)+' submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max+(x.pending?' ('+x.pending+' to check)':'')});
+      alertList.unshift({key:'gk:'+x.groupKey,act:x.activityId,text:(x.groupName||'A group')+' (group) submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max});continue}
+    alertList.unshift({key:'sub:'+x.id,act:x.activityId,text:studentName(x.studentId)+' submitted '+actTitle(x.activityId)+' · '+x.score+'/'+x.max+(x.pending?' ('+x.pending+' to check)':'')});
   }
   alertList=alertList.slice(0,4);
   const box=$('#subAlert');
   box.innerHTML='<div class="row" style="align-items:flex-start"><div class="grow"><b>🔔 New submission'+(fresh.length>1?'s':'')+'</b>'+
-    alertList.map((x,i)=>'<div class="small" style="margin-top:3px'+(i?';opacity:.75':'')+'"><a href="#" data-sid="'+esc(x.sid)+'" style="color:inherit">'+esc(x.text)+'</a></div>').join('')+
+    alertList.map((x,i)=>'<div class="small" style="margin-top:3px'+(i?';opacity:.75':'')+'"><a href="#" data-ak="'+i+'" style="color:inherit">'+esc(x.text)+'</a></div>').join('')+
     '</div><button class="ghost" id="subAlertX" style="padding:4px 10px;background:#fff">✕</button></div>';
   box.classList.remove('hide');
-  box.querySelectorAll('[data-sid]').forEach(l=>l.onclick=e=>{e.preventDefault();CUR_STU=l.dataset.sid;closeAlert();tab('scores');window.scrollTo(0,0)});
+  // the work opens over the list of who submitted, so Back goes to that list, then Home
+  box.querySelectorAll('[data-ak]').forEach(l=>l.onclick=e=>{e.preventDefault();const x=alertList[+l.dataset.ak];closeAlert();if(!x)return;
+    RES_ACT=x.act;EDIT=null;IMPORTING=false;NAV=[{v:'home'},{v:'results'}];openWork(x.key)});
   $('#subAlertX').onclick=closeAlert;
   clearTimeout(alertTimer);alertTimer=setTimeout(closeAlert,20000);
   ding();
@@ -1073,7 +1403,7 @@ function ding(){
 }
 // browsers only allow sound after the first tap
 document.addEventListener('pointerdown',()=>{try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}catch(e){}},{once:true});
-window.addEventListener('hashchange',()=>{const m=location.hash.match(/student=([^&]+)/);if(m&&S){CUR_STU=decodeURIComponent(m[1]);tab('scores')}});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/student=([^&]+)/);if(m&&S){NAV=[{v:'home'},{v:'results'},{v:'student',id:decodeURIComponent(m[1])}];show()}});
 boot();
 
 // cards placed on pictures are sized to be readable wherever the kit's views appear
