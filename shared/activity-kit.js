@@ -852,8 +852,13 @@
     // the clues of the boxes, large enough to read, in a numbered list under the picture
     var clues = (slots || []).filter(function (z) { return z.hint; });
     if (clues.length) {
-      h += '<div class="ak-clues"><b>Clues</b>' + (slots || []).map(function (z, i) {
-        return z.hint ? '<div class="ak-clue"><span class="ak-clue-n">' + esc(z.text || String(i + 1)) + '</span><span>' + esc(z.hint) + '</span></div>' : '';
+      h += '<div class="ak-clues' + (scene.image ? ' photo' : '') + '"><b>Clues · the number is the box</b>' + (slots || []).map(function (z, i) {
+        if (!z.hint) return '';
+        // the name already put in that box, so clue and answer are read together
+        var inside = contents && contents[z.id] ? String(contents[z.id]).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+        var mark = contents && contents[z.id] ? (/ak-chip[^"]*\bgood\b/.test(contents[z.id]) ? ' good' : /ak-chip[^"]*\bbad\b/.test(contents[z.id]) ? ' bad' : '') : '';
+        return '<div class="ak-clue' + (inside ? ' set' : '') + '"><span class="ak-clue-n">' + esc(z.text || String(i + 1)) + '</span><span class="ak-clue-t">' + esc(z.hint) +
+          (inside ? '<span class="ak-clue-a' + mark + '">→ ' + esc(inside) + '</span>' : '') + '</span></div>';
       }).join('') + '</div>';
     }
     return h;
@@ -902,8 +907,11 @@
     '.ak-clues{margin:8px 0;padding:8px 10px;background:#f4f8fc;border:1px solid #d5e1ee;border-radius:12px;font-size:16px;line-height:1.35}',
     '.ak-clues b{display:block;font-size:13px;color:#24456e;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}',
     '.ak-clue{display:flex;gap:8px;align-items:flex-start;margin:5px 0}',
+    '.ak-clue-t{flex:1;min-width:0}',
+    '.ak-clue-a{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:8px;background:#fff6c8;border:1.5px solid #d9a400;font-weight:800;font-size:15px;line-height:1.35}',
+    '.ak-clue-a.good{background:#d3f9d8;border-color:#2b8a3e}.ak-clue-a.bad{background:#ffe3e3;border-color:#c92a2a}',
     '.ak-clue-n{flex:0 0 auto;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:11px;background:#2e86ab;color:#fff;font:800 13px system-ui,sans-serif}',
-    '.ak-scene.photo .ak-clue-n,.ak-clues .ak-clue-n{background:#2e86ab}',
+    '.ak-clues.photo .ak-clue-n{color:#000;background:#ffd43b;border-radius:5px;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}',
     '.ak-zone.multi{background:rgba(255,255,255,.45)}',
     '.ak-scene.photo .ak-zone{background:rgba(255,255,255,.35);border-color:#ffd43b;border-style:solid;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}',
     '.ak-scene.photo .ak-zone-n{color:#000;background:#ffd43b;border-radius:4px;padding:0 3px}',

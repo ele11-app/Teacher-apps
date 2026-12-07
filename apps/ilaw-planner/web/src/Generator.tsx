@@ -25,7 +25,7 @@ import type {
 } from './types';
 import { DEFAULT_FORM, MATERIALS, sessionCountOf, testMinutesOf } from './options';
 import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
-import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults } from './lib/game';
+import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems } from './lib/game';
 import { addGameMedia } from './lib/gameMedia';
 import type { GameSlot } from './components/GamePanel';
 import { deleteBowById, deletePlan, loadBowById, loadBowLibrary, loadForm, loadPlans, newId, saveBowById, saveForm, savePlan, setActiveBow } from './lib/storage';
@@ -1845,7 +1845,7 @@ export default function Generator({
         saveAfterResults.current = false;
         persist(planHtml, true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [gameResults, planHtml]);
+    }, [gameResults, planHtml, games]);
 
     /** What the final check of each session found and corrected (sessions checked so far). */
     const checkSlots: CheckSlot[] = useMemo(() => {
@@ -1888,6 +1888,16 @@ export default function Generator({
             setDiffs(p.data.diffs || []);
             setGames(p.data.games || []);
             setGameResults(p.data.gameResults || {});
+            // labeling tasks from before 1.0.34 are redrawn with large clues under the picture
+            const oldGames = p.data.games || [];
+            const oldMats = p.data.materials || [];
+            void (async () => {
+                const up = await Promise.all(oldGames.map((g, i) => (g ? upgradeDiagramItems(g, oldMats[i] || null).catch(() => null) : Promise.resolve(null))));
+                if (!up.some(Boolean)) return;
+                setGames((prev) => prev.map((g, i) => (g && up[i] && up[i]!.id === g.id ? up[i]! : g)));
+                saveAfterResults.current = true;
+                setToast('The labeling task was redrawn: the clues are now large, under the picture. Send it to Classroom Quiz again to update it there.');
+            })();
             const n = p.data.frame.sessions.length;
             const hasPt = !!(p.data.ptasks && p.data.ptasks.length);
             const keys = [

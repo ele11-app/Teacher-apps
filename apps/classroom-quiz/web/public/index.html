@@ -34,6 +34,11 @@
 .rv-legend{font-size:14px;color:var(--muted);margin-top:8px}
 .rv-new{animation:rvPulse 1.2s ease-in-out 3}
 @keyframes rvPulse{50%{transform:scale(1.04);box-shadow:0 0 0 6px rgba(29,122,70,.2)}}
+/* Refresh at the top after submitting: shows at once whether the teacher opened the answers */
+.top-refresh{background:#fff;color:var(--brand);font-weight:800;font-size:15px;padding:8px 14px;border-radius:20px;flex:0 0 auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.top-refresh.busy{opacity:.6}
+header.top .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:20;background:#1f2a37;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 /* preview: the teacher shows the class what the activity looks like; nothing is saved */
 .pv-bar{background:#fff4d6;border:2px solid #f0c94d;color:#5c4400;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14.5px;line-height:1.35}
 body:not(.preview) .pv-bar{display:none}
@@ -46,7 +51,7 @@ body:not(.preview) .pv-bar{display:none}
 </style>
 </head>
 <body>
-<header class="top"><h1 id="cls">Classroom Quiz</h1><span class="who" id="who"></span></header>
+<header class="top"><h1 id="cls">Classroom Quiz</h1><span class="who" id="who"></span><button class="top-refresh hide" id="btnTopRefresh">🔄 Refresh</button></header>
 <main>
   <div class="pv-bar" id="pvBar">👀 <b>Preview:</b> this is exactly what learners see on their phones. Try the activity here to show them how. Nothing is saved.</div>
   <!-- Login -->
@@ -131,7 +136,15 @@ const ROLE_INFO={'Phone handler':['📱','Holds the phone and taps the answers t
   'Recorder':['✍️','Writes the group\'s answers on paper.'],'Member':['🙋','Gives ideas and helps solve each task.']};
 let ME=null, TEAM=null, ACT=null, answers={}, hints=[], CTRL=[], draftKey='', poller=0, timerTick=0, SESSION=null;
 const VIEWS=['vLogin','vList','vTeam','vTake','vDone','vReview'];
-function show(v){VIEWS.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+function show(v){VIEWS.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0);topRefreshShown()}
+/** The Refresh button at the top: after the learner (or group) has submitted. */
+function topRefreshShown(){
+  const v=VIEWS.find(x=>!$('#'+x).classList.contains('hide'));
+  const after=v==='vDone'||v==='vReview'||(v==='vList'&&PREV_DONE&&Object.keys(PREV_DONE).length>0)||(v==='vTeam'&&!!$('#endRv'));
+  $('#btnTopRefresh').classList.toggle('hide',!after||(typeof PREVIEW!=='undefined'&&!!PREVIEW));
+}
+function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}
+  el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),3500)}
 const shown=()=>VIEWS.find(x=>!$('#'+x).classList.contains('hide'));
 async function api(url,body){
   const r=await fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
@@ -162,13 +175,34 @@ async function login(id){
 }
 let LIST_KEY='',PREV_DONE=null;
 /** Every few seconds: new activities, and corrections the teacher has just opened, show up by themselves. */
-async function refreshList(){
+async function refreshList(fromButton){
   if(!ME||TEAM)return;
-  let d;try{d=await api('/api/student?id='+encodeURIComponent(ME.id))}catch(e){return}
+  let d;try{d=await api('/api/student?id='+encodeURIComponent(ME.id))}catch(e){if(fromButton)toast('Could not reach your teacher\'s phone. Check the Wi-Fi and try again.');return}
   const v=shown();
-  if(v==='vList') renderList(d,true);
-  else if(v==='vDone'&&ACT){const x=d.done[ACT.id];if(x&&x.review&&$('#doneFb').classList.contains('hide'))reviewOpened()}
+  if(v==='vList'){renderList(d,!fromButton);if(fromButton)toast('Updated ✓')}
+  else if(v==='vDone'&&ACT){const x=d.done[ACT.id];reviewState(!!(x&&x.review),fromButton)}
+  else if(v==='vReview'){const x=d.done[RV_AID];reviewState(!!(x&&x.review),fromButton)}
 }
+/** The teacher turned the answers on or off: the button to see them appears or goes, and an open answers screen closes. */
+function reviewState(on,fromButton){
+  const v=shown();
+  if(v==='vDone'){
+    if(on){if($('#doneFb').classList.contains('hide'))reviewOpened();else if(fromButton)toast('Your answers are open. Tap the button below to see them.')}
+    else{const was=!$('#doneFb').classList.contains('hide');$('#doneFb').classList.add('hide');
+      if(was||fromButton)$('#doneNote').innerHTML='<div class="msg info">Your teacher has not opened the answers yet. When your teacher says so, tap 🔄 Refresh at the top.</div>'}
+  }
+  if(v==='vReview'){
+    if(!on){closeReview();const closed='<div class="msg info">Your teacher closed the answers for now.</div>';
+      if(shown()==='vDone'){$('#doneFb').classList.add('hide');$('#doneNote').innerHTML=closed}
+      else (shown()==='vTeam'?$('#teamWait'):$('#actList')).insertAdjacentHTML('afterbegin',closed)}
+    else if(fromButton){openReview(RV_AID,null,true);toast('Updated ✓')}
+  }
+}
+$('#btnTopRefresh').onclick=async()=>{
+  const b=$('#btnTopRefresh');if(b.classList.contains('busy'))return;
+  b.classList.add('busy');
+  try{if(TEAM)await teamRefresh();else await refreshList(true)}finally{b.classList.remove('busy')}
+};
 function reviewOpened(){
   $('#doneFb').classList.remove('hide');$('#btnFeedback').classList.add('rv-new');
   $('#doneNote').innerHTML='<div class="msg ok">📖 Your teacher opened the review. You can now see your answers with corrections.</div>';
@@ -286,7 +320,7 @@ function showDone(r,fb){
 $('#btnFeedback').onclick=()=>PREVIEW?openReview(null,PV_RESULT):openReview(TEAM?null:ACT.id);
 
 // ---------- review: own answers with corrections and feedback ----------
-let RV_FROM='vList',RV_FILTER='all';
+let RV_FROM='vList',RV_FILTER='all',RV_AID=null;
 function markOf(q,sub){
   const d=(sub.detail||{})[q.id];
   if(!d||d.earned==null) return {cls:'todo',icon:'📝',text:'Your teacher will check this'};
@@ -296,7 +330,9 @@ function markOf(q,sub){
   return {cls:'todo',icon:'📝',text:'Your teacher will check this'};
 }
 /** aid: the activity of a learner; none for a group's phone. */
-async function openReview(aid,given){
+async function openReview(aid,given,keep){
+  RV_AID=aid;
+  const y=window.scrollY;
   let d=given;
   if(!d)try{d=!aid&&TEAM?await api('/api/review?token='+encodeURIComponent(TEAM.token)):await api('/api/review?activity='+encodeURIComponent(aid)+'&student='+encodeURIComponent(ME.id))}
   catch(e){const v=shown(),box=v==='vDone'?$('#doneNote'):v==='vTeam'?$('#teamWait'):$('#actList');box.insertAdjacentHTML('afterbegin','<div class="msg info">'+esc(e.message)+'</div>');return}
@@ -317,8 +353,9 @@ async function openReview(aid,given){
   K.injectCss();
   $('#rvStrip').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const c=$('#rvq'+b.dataset.k);if(c.classList.contains('hide'))setFilter('all');$('#rvq'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})});
   setFilter('all');
-  show('vReview');fitPreview();
-  if(!PREVIEW)try{history.pushState({rv:1},'')}catch(e){}
+  const again=keep&&shown()==='vReview';
+  if(!again){show('vReview');if(!PREVIEW)try{history.pushState({rv:1},'')}catch(e){}}else window.scrollTo(0,y);
+  fitPreview();
 }
 function setFilter(f){
   RV_FILTER=f;
@@ -333,6 +370,20 @@ function closeReview(){show(RV_FROM||'vList');if(RV_FROM==='vList'&&ME)refreshLi
 window.addEventListener('popstate',()=>{if(shown()==='vReview')closeReview()});
 const rvBack=()=>{if(history.state&&history.state.rv)history.back();else closeReview()};
 $('#rvBack').onclick=rvBack;$('#rvBack2').onclick=rvBack;
+
+/** Refresh on a group's phone. */
+async function teamRefresh(){
+  try{const d=await api('/api/group?token='+encodeURIComponent(TEAM.token));
+    if(d.submitted){reviewState(!!d.showFeedback,true);if(shown()!=='vDone'&&shown()!=='vReview')route(d)}else{route(d);toast('Updated ✓')}}
+  catch(e){
+    if(/ended/i.test(e.message)){
+      try{await api('/api/review?token='+encodeURIComponent(TEAM.token));
+        if(shown()==='vReview'){openReview(null,null,true);toast('Updated ✓')}
+        else if($('#endRv')){$('#endRv').innerHTML='<button class="big rv-new" id="btnEndRv">📖 See our answers and corrections</button>';$('#btnEndRv').onclick=()=>openReview(null);toast('Your answers are open.')}}
+      catch(e2){if(shown()==='vReview')reviewState(false,true);else{if($('#endRv'))$('#endRv').innerHTML='';toast('Your teacher has not opened the answers yet.')}}
+    } else toast(e.message);
+  }
+}
 
 // ---------- a group with one phone ----------
 async function joinTeam(code){
@@ -371,7 +422,7 @@ async function teamPoll(afterSubmit){
   if(!TEAM) return;
   try{
     const d=await api('/api/group?token='+encodeURIComponent(TEAM.token));
-    if(afterSubmit){if(!d.submitted)route(d);else if(d.showFeedback&&shown()==='vDone'&&$('#doneFb').classList.contains('hide'))reviewOpened();return}
+    if(afterSubmit){if(!d.submitted)route(d);else reviewState(!!d.showFeedback,false);return}
     if(d.submitted){route(d);return}
     if(d.session.phase!=='join'&&!$('#vTake').classList.contains('hide')){SESSION=d.session;SESSION.skew=Date.now()-d.session.now;return}
     route(d);

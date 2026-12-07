@@ -734,6 +734,8 @@ function parseImport(txt){
   finishQ();
   return {acts:acts.filter(a=>a.questions.length),warn};
 }
+/** An activity from ILAW that is already here (same group activity). */
+function sameIlaw(a){const g=a&&a.source&&a.source.app==='ilaw'&&a.source.gameId;return g?S.activities.find(x=>x.source&&x.source.app==='ilaw'&&x.source.gameId===g):null}
 function checkImport(){
   $('#impPreview').innerHTML='';$('#btnImpSave').disabled=true;IMP=[];
   let r;try{r=parseImport($('#impText').value);if(Array.isArray(r))r={acts:r,warn:[]}}catch(e){return msg('#impMsg','Could not read this: '+e.message,'err')}
@@ -741,15 +743,19 @@ function checkImport(){
   IMP=r.acts;msg('#impMsg','');
   const ans=q=>K.isInteractive(q.type)?K.answerText(q):q.type==='mc'?q.answer+'. '+q.choices[q.answer.charCodeAt(0)-65]:q.answer;
   $('#impPreview').innerHTML=(r.warn.length?'<div class="msg info">'+r.warn.map(esc).join('<br>')+'</div>':'')+
-    IMP.map(a=>'<div class="qedit"><b>'+esc(a.title)+'</b> <span class="small muted">'+a.questions.length+' questions · '+a.questions.reduce((s,q)=>s+q.points,0)+' points</span>'+
+    IMP.map(a=>'<div class="qedit"><b>'+esc(a.title)+'</b>'+(sameIlaw(a)?' <span class="pill open">updates the one you already have</span>':'')+' <span class="small muted">'+a.questions.length+' questions · '+a.questions.reduce((s,q)=>s+q.points,0)+' points</span>'+
       (a.minutes?' <span class="small muted">· '+a.minutes+' min</span>':'')+'<ol class="small" style="margin:8px 0 0;padding-left:20px">'+a.questions.map(q=>'<li>'+esc(q.text.split('\n')[0])+' <span class="chip">'+esc(typeName(q.type))+(q.type==='essay'?'':' · '+esc(String(ans(q)).slice(0,160)))+'</span>'+(q.media?' 🖼':'')+'</li>').join('')+'</ol></div>').join('');
   $('#btnImpSave').disabled=false;$('#btnImpSave').textContent='Import '+IMP.length+' activit'+(IMP.length==1?'y':'ies');
 }
 $('#btnImpSave').onclick=async()=>{
   $('#btnImpSave').disabled=true;
-  try{for(const a of IMP){const stored=await storeMedia(a.questions,t=>msg('#impMsg',t,'info'));
-      await api('/api/teacher/activity',{activity:{...a,questions:stored.map(withKey),open:false,showScore:true}})}
-    await load();ACT_NOTE='Imported '+IMP.length+' activit'+(IMP.length==1?'y':'ies')+'. Tap Open when you are ready.';goBack();
+  try{let added=0,updated=0;
+    for(const a of IMP){const stored=await storeMedia(a.questions,t=>msg('#impMsg',t,'info'));
+      // the same activity sent again from ILAW (its id is the same) updates the one already here, scores included
+      const same=sameIlaw(a);
+      if(same){await api('/api/teacher/activity',{activity:{...a,id:same.id,created:same.created,questions:stored.map(withKey),open:!!same.open,showScore:same.showScore!==false,allowRetake:!!same.allowRetake,showFeedback:!!same.showFeedback}});updated++}
+      else{await api('/api/teacher/activity',{activity:{...a,questions:stored.map(withKey),open:false,showScore:true}});added++}}
+    await load();ACT_NOTE=(added?'Imported '+added+' activit'+(added==1?'y':'ies')+'. Tap Open when you are ready.':'')+(updated?(added?' ':'')+'Updated '+updated+' activit'+(updated==1?'y':'ies')+' you already had; scores were kept.':'');goBack();
   }catch(e){msg('#impMsg',e.message,'err');$('#btnImpSave').disabled=false}
 };
 $('#btnEdBack').onclick=()=>goBack();

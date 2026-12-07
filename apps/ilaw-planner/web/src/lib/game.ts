@@ -57,6 +57,60 @@ async function diagramItem(raw: Record<string, unknown>, dg: DiagramSpec): Promi
     };
 }
 
+/**
+ * Group activities made before version 1.0.34 printed each stage's description small inside the diagram's
+ * boxes, where the dropped names covered it. Such tasks are drawn again the new way: empty boxes, and the
+ * descriptions as large numbered clues under the picture. Boxes and cards keep their ids, so answers
+ * already given still count. Null when nothing needed it.
+ */
+export async function upgradeDiagramItems(g: GroupActivity, mats: SessionMaterials | null): Promise<GroupActivity | null> {
+    const dg = mats && mats.visualAid.diagram ? mats.visualAid.diagram : null;
+    if (!dg) return null;
+    const labels = diagramLabelBoxes(dg).map((b) => b.label);
+    if (labels.length < 3) return null;
+    let changed = false;
+    const items: ActivityItem[] = [];
+    for (const it of g.items) {
+        const x = it as unknown as Record<string, unknown>;
+        const zones = (Array.isArray(x.zones) ? x.zones : []) as Record<string, unknown>[];
+        const tokens = (Array.isArray(x.tokens) ? x.tokens : []) as Record<string, unknown>[];
+        const scene = o(x.scene);
+        const old =
+            x.type === 'place' &&
+            typeof scene.image === 'string' &&
+            zones.length === labels.length &&
+            zones.every((z) => !z.hint && labels.includes(String(z.name)));
+        if (!old) {
+            items.push(it);
+            continue;
+        }
+        let fresh: Record<string, unknown> | null = null;
+        try {
+            fresh = await diagramItem({ prompt: x.text, hint: x.hint, explain: x.explain }, dg);
+        } catch {
+            fresh = null;
+        }
+        if (!fresh) {
+            items.push(it);
+            continue;
+        }
+        const zoneId = new Map(zones.map((z) => [String(z.name), z.id]));
+        const tokenId = new Map(tokens.map((t) => [String(t.text), t.id]));
+        fresh.id = x.id;
+        fresh.points = x.points;
+        fresh.zones = (fresh.zones as Record<string, unknown>[]).map((z) => ({ ...z, id: zoneId.get(String(z.name)) }));
+        fresh.tokens = (fresh.tokens as Record<string, unknown>[]).map((t) => ({ ...t, id: tokenId.get(String(t.text)) }));
+        const item = AK.normalize(fresh, []);
+        if (!item) {
+            items.push(it);
+            continue;
+        }
+        items.push(item);
+        changed = true;
+    }
+    return changed ? { ...g, items } : null;
+}
+
 /** The AI's task in the activity kit's words. */
 function toKit(r: Record<string, unknown>): Record<string, unknown> {
     const t = str(r.type, 12);
