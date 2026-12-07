@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { loadOwnKey, post, saveOwnKey } from '../lib/api';
+import { KEY_PARTS, loadOwnKey, loadPartKeys, post, saveOwnKey, savePartKey } from '../lib/api';
+import type { KeyPart } from '../lib/api';
 import { Spinner, inputCls } from './ui';
 import { accountsOn, cachedAccount } from '../lib/account';
 
@@ -100,6 +101,116 @@ export default function AiPanel() {
                             }}
                         >
                             {draft.trim() ? 'Save key' : own ? 'Remove my key' : 'Close'}
+                        </button>
+                        <button type="button" className="text-xs underline" onClick={() => setEditing(false)}>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            )}
+            {!given && !ownOff && <PartKeys />}
+        </div>
+    );
+}
+
+/**
+ * Optional separate keys for the big parts of a plan. Google counts the free limit per Cloud project, so each key
+ * should come from its own project; a part with no key of its own uses the main key.
+ */
+function PartKeys() {
+    const [keys, setKeys] = useState(loadPartKeys);
+    const [open, setOpen] = useState(() => Object.keys(loadPartKeys()).length > 0);
+    const count = Object.keys(keys).length;
+    return (
+        <div className="border-t border-stone-200 pt-2">
+            <button type="button" className="text-xs font-semibold text-navy underline underline-offset-2" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+                {open ? 'Hide separate keys' : 'Separate keys for PowerPoint, learning materials and group activities (optional)' + (count ? ' · ' + count + ' saved' : '')}
+            </button>
+            {open && (
+                <div className="mt-2 space-y-2">
+                    <p className="text-xs text-stone-600">
+                        Each part below can use its own key, so it gets its own free limit. Google counts the limit per <b>project</b>, so make each key in a{' '}
+                        <b>separate project</b>: at aistudio.google.com/apikey, tap <b>Create API key</b> and choose <b>Create a new project</b>. A part without its own
+                        key uses your main key. When a key's limit runs out, only its part waits; ILAW does not switch it to another key.
+                    </p>
+                    {KEY_PARTS.map((p) => (
+                        <PartKeyRow
+                            key={p.id}
+                            part={p.id}
+                            label={p.label}
+                            uses={p.uses}
+                            saved={keys[p.id] || ''}
+                            onSave={(v) => {
+                                savePartKey(p.id, v);
+                                setKeys(loadPartKeys());
+                            }}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
+function PartKeyRow(props: { part: KeyPart; label: string; uses: string; saved: string; onSave: (v: string) => void }) {
+    const [editing, setEditing] = useState(false);
+    const [draft, setDraft] = useState('');
+    const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+    const [checking, setChecking] = useState(false);
+    const test = async () => {
+        setChecking(true);
+        setResult(null);
+        try {
+            const st = await post<Status>('/api/ai/status', {}, props.part);
+            setResult({ ok: st.ok, text: st.ok ? 'Works' + (st.model ? ' · ' + st.model : '') : st.message });
+        } catch (e) {
+            setResult({ ok: false, text: (e as Error).message });
+        } finally {
+            setChecking(false);
+        }
+    };
+    return (
+        <div className="rounded-lg border border-stone-200 bg-white px-2.5 py-2">
+            <p className="text-xs">
+                <b className="text-stone-800">{props.label}</b> <span className="text-stone-500">({props.uses})</span>
+            </p>
+            {!editing ? (
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600">
+                    <span>{props.saved ? 'Own key saved (…' + props.saved.slice(-4) + ')' : 'Uses your main key'}</span>
+                    <button type="button" className="font-semibold text-navy underline underline-offset-2" onClick={() => setEditing(true)} aria-label={(props.saved ? 'Change ' : 'Add ') + props.label + ' key'}>
+                        {props.saved ? 'Change or remove' : 'Add a key'}
+                    </button>
+                    {props.saved && (
+                        <button type="button" className="font-semibold text-navy underline underline-offset-2" onClick={test} disabled={checking} aria-label={'Check ' + props.label + ' key'}>
+                            {checking ? 'Checking...' : 'Check'}
+                        </button>
+                    )}
+                    {result && <span className={result.ok ? 'text-emerald-700' : 'text-red-700'} role="status">{result.text}</span>}
+                </p>
+            ) : (
+                <div className="mt-1.5 space-y-1.5">
+                    <input
+                        type="password"
+                        autoComplete="off"
+                        className={inputCls}
+                        aria-label={props.label + ' Gemini API key'}
+                        placeholder={props.saved ? 'Paste a new key, or leave empty to remove it' : 'Paste a key from a separate project'}
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                    />
+                    <div className="flex gap-2">
+                        <button
+                            type="button"
+                            className="rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white"
+                            onClick={() => {
+                                props.onSave(draft);
+                                setDraft('');
+                                setEditing(false);
+                                setResult(null);
+                                if (draft.trim()) setTimeout(test, 0);
+                            }}
+                        >
+                            {draft.trim() ? 'Save key' : props.saved ? 'Remove key' : 'Close'}
                         </button>
                         <button type="button" className="text-xs underline" onClick={() => setEditing(false)}>
                             Cancel

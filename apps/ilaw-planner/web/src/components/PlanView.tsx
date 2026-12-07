@@ -325,7 +325,14 @@ export default function PlanView(props: Props) {
                     </ul>
                     {failed.length > 0 && !props.building && (
                         <div className="mt-3 space-y-2">
-                            <Notice tone="error">{failed[0].error || 'A part failed to generate.'}</Notice>
+                            {/* Each different reason, e.g. one key's daily limit and another part's problem. */}
+                            {Array.from(new Set(failed.map((t) => t.error || 'A part failed to generate.')))
+                                .slice(0, 4)
+                                .map((msg) => (
+                                    <Notice key={msg} tone="error">
+                                        {msg}
+                                    </Notice>
+                                ))}
                             <button type="button" className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white" onClick={props.onRetryFailed}>
                                 Retry failed parts
                             </button>

@@ -51,15 +51,63 @@ export function saveOwnKey(key: string): void {
     }
 }
 
+/** Parts of a plan that can use their own Gemini key (from a separate Google Cloud project, so they have their own free limit). */
+export type KeyPart = 'slides' | 'ims' | 'activity';
+
+export const KEY_PARTS: { id: KeyPart; label: string; uses: string }[] = [
+    { id: 'slides', label: 'PowerPoint', uses: 'the slides of each session' },
+    { id: 'ims', label: 'Learning materials (IMs)', uses: "teacher's notes, readings, activity sheets, visual aids and their pictures, support and extension sheets" },
+    { id: 'activity', label: 'Group activities on phones', uses: 'the Classroom Quiz activities and their photos' },
+];
+
+const PART_KEYS_STORE = 'ilaw.geminiKeys';
+
+/** Which part a request belongs to (other requests use the main key). */
+export function partOf(url: string): KeyPart | null {
+    if (url === '/api/plan/slides') return 'slides';
+    if (url === '/api/plan/materials' || url === '/api/plan/differentiate' || url === '/api/pictures/choose') return 'ims';
+    if (url === '/api/plan/game' || url === '/api/plan/locate') return 'activity';
+    return null;
+}
+
+/** The separate keys saved on this device (empty = that part uses the main key). */
+export function loadPartKeys(): Partial<Record<KeyPart, string>> {
+    try {
+        const v = JSON.parse(localStorage.getItem(PART_KEYS_STORE) || '{}') as Record<string, unknown>;
+        const out: Partial<Record<KeyPart, string>> = {};
+        KEY_PARTS.forEach((p) => {
+            if (typeof v[p.id] === 'string' && (v[p.id] as string).trim()) out[p.id] = (v[p.id] as string).trim();
+        });
+        return out;
+    } catch {
+        return {};
+    }
+}
+
+export function savePartKey(part: KeyPart, key: string): void {
+    try {
+        const all = loadPartKeys();
+        if (key.trim()) all[part] = key.trim();
+        else delete all[part];
+        if (Object.keys(all).length) localStorage.setItem(PART_KEYS_STORE, JSON.stringify(all));
+        else localStorage.removeItem(PART_KEYS_STORE);
+    } catch {
+        // storage blocked
+    }
+}
+
 /** Tells the app (e.g. with a short note) that a part is waiting to be tried again. */
 let retryListener: ((message: string) => void) | null = null;
 export function setRetryListener(fn: ((message: string) => void) | null): void {
     retryListener = fn;
 }
 
-export async function post<T>(url: string, body: unknown): Promise<T> {
+export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Promise<T> {
     // The teacher's own Gemini key goes with each request, so their own free limit is used.
-    const own = loadOwnKey();
+    // PowerPoint, learning materials and group activities use their own key when the teacher saved one for them.
+    const part = keyPart || partOf(url);
+    const partKey = part ? loadPartKeys()[part] || '' : '';
+    const own = partKey || loadOwnKey();
     if (url !== '/api/ai/status' && typeof navigator !== 'undefined' && navigator.onLine === false) {
         const offline = new Error('You are offline. Making a plan needs the internet (for the AI). Connect to Wi-Fi or mobile data and try again.') as ApiError;
         offline.setup = true;
@@ -94,7 +142,9 @@ export async function post<T>(url: string, body: unknown): Promise<T> {
         return res.data as T;
     }
     const data = res.data && typeof res.data === 'object' ? (res.data as Record<string, unknown>) : {};
-    const e = new Error(errorMessage({ response: { status: res.status, data: res.data } })) as ApiError;
+    // Say which key it was, so the teacher knows which project's limit or key to look at.
+    const whose = partKey && key === partKey ? (KEY_PARTS.find((x) => x.id === part) as { label: string }).label + ' key: ' : '';
+    const e = new Error(whose + errorMessage({ response: { status: res.status, data: res.data } })) as ApiError;
     e.status = res.status;
     if (typeof data.retryAfter === 'number') e.retryAfter = data.retryAfter;
     if (data.daily === true) e.daily = true;
