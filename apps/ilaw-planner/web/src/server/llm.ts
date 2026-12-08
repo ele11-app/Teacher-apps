@@ -1,8 +1,16 @@
 // The AI behind the app: Google Gemini (free tier), called straight from the phone
 // with the teacher's own free key (saved only on this phone).
 
-/** How long one AI request may take (phones on mobile data can be slow). */
+/** How long one AI request may take (phones on mobile data can be slow). Longer answers get more time (see timeLimit). */
 export const AI_TIME_LIMIT_MS = 45000;
+
+/**
+ * Time for one request, by how long its answer may be: a long answer (e.g. materials with learning stations and an
+ * experiment) that is cut off at 45 seconds is lost and must start over, which made such plans much slower.
+ */
+function timeLimit(maxTokens: number): number {
+    return Math.min(120000, AI_TIME_LIMIT_MS + Math.max(0, maxTokens - 4000) * 15);
+}
 
 /** Shown when no key is saved yet. */
 export const NO_KEY_MESSAGE =
@@ -178,7 +186,7 @@ interface GeminiReq {
 
 /** One generateContent call, trying the next model when one is gone, overloaded, or its free limit is used up. */
 async function gemini(key: string, req: GeminiReq): Promise<string> {
-    const deadline = Date.now() + AI_TIME_LIMIT_MS;
+    const deadline = Date.now() + timeLimit(req.maxTokens);
     const listed = await modelsFor(key, deadline);
     const all = req.prefer === 'lite' ? [...listed.filter((m) => /lite/.test(m)), ...listed.filter((m) => !/lite/.test(m))] : listed;
     const now = Date.now();

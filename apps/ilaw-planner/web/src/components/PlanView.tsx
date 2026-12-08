@@ -323,6 +323,17 @@ export default function PlanView(props: Props) {
                             </li>
                         ))}
                     </ul>
+                    {props.building && props.tasks.some((t) => t.status === 'running' && t.note) && (
+                        <ul className="mt-3 space-y-0.5 text-xs text-stone-600" aria-label="Now working on">
+                            {props.tasks
+                                .filter((t) => t.status === 'running' && t.note)
+                                .map((t) => (
+                                    <li key={t.key}>
+                                        <b className="text-stone-800">{t.label}:</b> {t.note}
+                                    </li>
+                                ))}
+                        </ul>
+                    )}
                     {failed.length > 0 && !props.building && (
                         <div className="mt-3 space-y-2">
                             {/* Each different reason, e.g. one key's daily limit and another part's problem. */}

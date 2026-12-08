@@ -25,7 +25,8 @@ import type {
 } from './types';
 import { DEFAULT_FORM, MATERIALS, STRATEGY_FROM_STYLE, sessionCountOf, testMinutesOf } from './options';
 import { readStrategies } from './server/strategies';
-import { flowGaps, gapNames, materialsGaps, strategiesFor } from './lib/strategies';
+import { flowGaps, gapNames, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
+import type { Gap } from './lib/strategies';
 import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems } from './lib/game';
 import { startPlan } from './lib/account';
@@ -1284,7 +1285,11 @@ export default function Generator({
                 const sp: SessionPlan = { ...res.parts.sp, review: { at: Date.now(), summary, fixes: res.applied.map((a) => ({ where: a.where, problem: a.problem })) } };
                 // The check may have fixed what the teacher's strategies still lacked: look again.
                 const ids = strategiesFor(fr, snap.form, i);
-                if (ids.length) sp.strategyGaps = [...materialsGaps(res.parts.mats, ids), ...flowGaps(sp, ids, res.parts.mats)];
+                if (ids.length) {
+                    const all = [...materialsGaps(res.parts.mats, ids), ...flowGaps(sp, ids, res.parts.mats)];
+                    sp.strategyGaps = majorOf(all);
+                    sp.strategyNotes = minorOf(all);
+                }
                 setSessions((prev) => {
                     const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
                     copy[i - 1] = sp;
@@ -1312,12 +1317,15 @@ export default function Generator({
             .filter((k) => /^s\d+$/.test(k))
             .map((k) => async () => {
                 const i = Number(k.slice(1));
-                updateTask(k, { status: 'running', error: undefined });
+                updateTask(k, { status: 'running', error: undefined, note: undefined });
                 // The parts of the uploaded references that match this session.
                 const sessionRefs = refExcerpt(snap, sessionQuery(fr, i), useMats ? 6000 : 4000, lessonQuery(snap));
                 // The teacher's strategies for this session; what is still missing after one more try is kept for the teacher.
                 const ids = strategiesFor(fr, snap.form, i);
-                const gaps: string[] = [];
+                const gaps: Gap[] = [];
+                // Asked again only when a chosen strategy itself is missing; keep the draft with fewer missing strategies (then fewer details).
+                const better = (a: Gap[], b: Gap[]) => majorOf(a).length < majorOf(b).length || (majorOf(a).length === majorOf(b).length && a.length < b.length);
+                const doing = (note: string) => updateTask(k, { note });
                 try {
                     let mats: SessionMaterials | null = null;
                     try {
@@ -1326,15 +1334,17 @@ export default function Generator({
                                 withRetry(() =>
                                     post<{ materials: unknown }>('/api/plan/materials', { input, frame: fr, session: i, refs: sessionRefs, fresh: fresh || fix.length > 0, fix }),
                                 );
+                            doing('writing the learning materials');
                             let draft = normalizeMaterials((await askMats()).materials, i);
                             let missing = materialsGaps(draft, ids);
-                            if (missing.length) {
+                            if (majorOf(missing).length) {
                                 // Ask once more, naming exactly what was missing; keep the draft that follows the teacher's choices better.
-                                const again = await askMats(missing).catch(() => null);
+                                doing('writing the learning materials again: ' + gapNames(majorOf(missing)).join(', ') + ' was missing');
+                                const again = await askMats(missing.map((x) => x.text)).catch(() => null);
                                 if (again) {
                                     const d2 = normalizeMaterials(again.materials, i);
                                     const m2 = materialsGaps(d2, ids);
-                                    if (m2.length < missing.length) {
+                                    if (better(m2, missing)) {
                                         draft = d2;
                                         missing = m2;
                                     }
@@ -1353,8 +1363,12 @@ export default function Generator({
                         matResolvers[i - 1](mats);
                     }
                     // The picture comes before the lesson flow, so the flow can refer to it.
-                    if (mats) mats = await addPicture(i, mats);
+                    if (mats) {
+                        doing('finding the picture for the visual aid');
+                        mats = await addPicture(i, mats);
+                    }
                     // The group activity comes next, so the lesson flow and the checks can use it.
+                    if (run.includes('g' + i)) doing('waiting for its group activity');
                     let game = run.includes('g' + i) ? await makeGame(i, mats) : prevGames[i - 1] || null;
                     const gameInfo = game ? gameSummary(game) : undefined;
                     // Its real photos and clip are found while the lesson flow is written.
@@ -1376,16 +1390,18 @@ export default function Generator({
                                 fix,
                             }),
                         );
+                    doing('writing the lesson flow');
                     let flowRes = await askFlow();
                     if (ids.length) {
                         const testMin = i === n && snap.form.includeTest ? input.testMinutes : 0;
                         const probe = (r: { session: unknown }) => normalizeSession(r.session, i, snap.form.minutes, testMin);
                         let missing = flowGaps(probe(flowRes), ids, mats);
-                        if (missing.length) {
-                            const again = await askFlow(missing).catch(() => null);
+                        if (majorOf(missing).length) {
+                            doing('writing the lesson flow again: ' + gapNames(majorOf(missing)).join(', ') + ' was not followed');
+                            const again = await askFlow(missing.map((x) => x.text)).catch(() => null);
                             if (again) {
                                 const m2 = flowGaps(probe(again), ids, mats);
-                                if (m2.length < missing.length) {
+                                if (better(m2, missing)) {
                                     flowRes = again;
                                     missing = m2;
                                 }
@@ -1393,6 +1409,7 @@ export default function Generator({
                         }
                         gaps.push(...missing);
                     }
+                    doing('writing the checks and ways forward');
                     const supportRes = await withRetry(() =>
                         post<{ session: unknown }>('/api/plan/session', {
                             input,
@@ -1408,14 +1425,14 @@ export default function Generator({
                     const flowObj = flowRes.session && typeof flowRes.session === 'object' ? (flowRes.session as Record<string, unknown>) : {};
                     const supportObj = supportRes.session && typeof supportRes.session === 'object' ? (supportRes.session as Record<string, unknown>) : {};
                     const made = normalizeSession({ ...supportObj, ...flowObj }, i, snap.form.minutes, i === n && snap.form.includeTest ? input.testMinutes : 0);
-                    const sp: SessionPlan = ids.length ? { ...made, strategyGaps: gaps } : made;
+                    const sp: SessionPlan = ids.length ? { ...made, strategyGaps: majorOf(gaps), strategyNotes: minorOf(gaps) } : made;
                     if (!sp.flow.length) throw new Error('Session ' + i + ' came back empty. Please retry.');
                     setSessions((prev) => {
                         const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
                         copy[i - 1] = sp;
                         return copy;
                     });
-                    updateTask(k, { status: 'done' });
+                    updateTask(k, { status: 'done', note: undefined });
                     // The PowerPoint follows the finished lesson flow; the support and extension sheets follow its differentiation.
                     const [dk, df] = await Promise.all([
                         run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),

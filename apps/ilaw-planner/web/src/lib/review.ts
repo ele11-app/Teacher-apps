@@ -340,7 +340,7 @@ export function reviewSource(parts: ReviewParts, focus: string, objectives: stri
     const pictureText = parts.mats ? visualAidPictureText(parts.mats) : '';
     const { groups, findings } = collect(parts, pictureText);
     // What the app still found missing for the teacher's strategies after asking the AI again.
-    const gaps = (parts.sp.strategyGaps || []).slice(0, 4);
+    const gaps = [...(parts.sp.strategyGaps || []), ...(parts.sp.strategyNotes || [])].slice(0, 5);
     return {
         session: parts.sp.session,
         focus,

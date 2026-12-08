@@ -299,8 +299,10 @@ export interface SessionPlan {
     strategyUse?: { strategy: StrategyId; phases: number[]; how: string }[];
     /** Inductive or deductive: the phase where examples are first used and the phase where the rule is first stated. */
     conceptOrder?: { examplesPhase: number; rulePhase: number } | null;
-    /** What the app still found missing after asking the AI again (shown to the teacher). */
+    /** A chosen strategy still missing after asking the AI again (shown to the teacher). */
     strategyGaps?: string[];
+    /** Smaller details of the strategies, left to the final check (not shown to the teacher). */
+    strategyNotes?: string[];
     /** The final check of the finished session (lesson flow, materials, slides, sheets), when it ran. */
     review?: SessionReview;
 }
@@ -496,4 +498,6 @@ export interface BuildTask {
     label: string;
     status: TaskStatus;
     error?: string;
+    /** What a running part is doing now (e.g. "writing the lesson flow"). */
+    note?: string;
 }
