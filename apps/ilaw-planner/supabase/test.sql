@@ -51,6 +51,16 @@ select pg_temp.as_user('11111111-1111-1111-1111-111111111111', 'ana.cruz@deped.g
 select pg_temp.check('second plan allowed and gets the key', (select (r ->> 'allowed')::boolean and r ->> 'assigned_key' = 'AIzaSyTESTKEY1234' from (select public.ilaw_start_plan() r) x));
 select pg_temp.check('third plan stopped by the limit', (select r ->> 'reason' = 'limit' from (select public.ilaw_start_plan() r) x));
 
+-- AI models the admin allows
+select pg_temp.as_user('22222222-2222-2222-2222-222222222222', 'kim.amor@deped.gov.ph');
+select pg_temp.check('admin sets the models a teacher may choose',
+    (public.ilaw_admin_update('11111111-1111-1111-1111-111111111111', '{"allowed_models":"gemini-3.8-flash,gemini-4-hydrogen"}') ->> 'allowed_models') = 'gemini-3.8-flash,gemini-4-hydrogen');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111', 'ana.cruz@deped.gov.ph');
+select pg_temp.check('teacher sees the allowed models', public.ilaw_my_account() ->> 'allowed_models' = 'gemini-3.8-flash,gemini-4-hydrogen');
+select pg_temp.as_user('22222222-2222-2222-2222-222222222222', 'kim.amor@deped.gov.ph');
+select pg_temp.check('empty allowed models = the app default',
+    (public.ilaw_admin_update('11111111-1111-1111-1111-111111111111', '{"allowed_models":""}') -> 'allowed_models') = 'null'::jsonb);
+
 -- paused
 select pg_temp.as_user('22222222-2222-2222-2222-222222222222', 'kim.amor@deped.gov.ph');
 select public.ilaw_admin_update('11111111-1111-1111-1111-111111111111', '{"ai_enabled":false,"daily_plan_limit":null,"assigned_key":""}');

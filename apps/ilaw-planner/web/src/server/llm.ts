@@ -69,7 +69,7 @@ const BASE = 'https://generativelanguage.googleapis.com/v1beta/';
 /** Preferred models (free-tier Flash models first). The list is checked against the models the key can use. */
 const PREFERRED = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
 
-const modelCache = new Map<string, { models: string[]; at: number }>();
+const modelCache = new Map<string, { models: string[]; names: string[]; at: number }>();
 
 /** Models that were overloaded or too slow recently: tried last for a while, so requests go to a model that answers. */
 const busyUntil = new Map<string, number>();
@@ -362,7 +362,7 @@ async function modelsFor(key: string, deadline: number): Promise<string[]> {
     const lite = names.filter((n) => /-flash-lite(-\d+)?$/.test(n)).sort((a, b) => versionOf(b) - versionOf(a));
     const ordered = Array.from(new Set([...PREFERRED.filter((p) => names.includes(p)), ...flash.slice(0, 3), ...lite.slice(0, 3)]));
     const models = ordered.length ? ordered : PREFERRED;
-    modelCache.set(tag, { models, at: Date.now() });
+    modelCache.set(tag, { models, names, at: Date.now() });
     return models;
 }
 
@@ -435,6 +435,8 @@ interface GeminiReq {
     schema?: Record<string, unknown>;
     /** 'lite': try the faster Flash-Lite models first (for quick checks such as choosing pictures). */
     prefer?: 'lite';
+    /** The model the teacher chose (and the admin allows), tried first for the main parts when this key can use it. */
+    model?: string;
 }
 
 /** One generateContent call, trying the next model when one is gone, overloaded, or its free limit is used up. */
@@ -454,10 +456,18 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     // A lighter model never moves ahead of a full Flash model for the main parts (or the other way round for quick checks).
     const tier = (m: string) => (/lite/.test(m) === (req.prefer === 'lite') ? 0 : 1);
     const rank = (m: string) => (isBusy(m) ? 4 : 0) + tier(m) * 2 + (shaky(m) ? 1 : 0);
-    const models = pool.map((m, i) => ({ m, i, r: rank(m) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.m);
+    let models = pool.map((m, i) => ({ m, i, r: rank(m) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.m);
+    // The teacher's chosen model goes first for the main parts (quick checks keep Flash-Lite), unless it is being
+    // skipped now; the usual models stay behind it as the backup. Stronger models (e.g. Gemini 4 Neon) are used only
+    // when chosen: they are never in the usual list.
+    const hit = modelCache.get(tag);
+    const chosen = req.model && req.prefer !== 'lite' && hit && hit.names.includes(req.model) && !isBusy(req.model) && !isGone(req.model) ? req.model : '';
+    if (chosen) models = [chosen, ...models.filter((m) => m !== chosen)];
     // A model that thinks a little (3.8 Flash) gets a little more time.
     const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
-    let deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
+    // The stronger Gemini 4 models think longer before they write.
+    const slowThinker = models.length > 0 && /^gemini-4-(neon|carbon|argon)/.test(models[0]);
+    let deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0) + (slowThinker ? 60000 : 0);
     let lastErr: Error | null = null;
     // The format being tried as text after it was too slow (if that is slow too, the model was the cause, not the format).
     let formatRetry = '';
@@ -929,6 +939,8 @@ export interface JsonOpts {
     prefer?: 'lite';
     /** The teacher's own Claude key, when they chose Claude (Gemini is then used only when Claude cannot answer). */
     claudeKey?: string;
+    /** The Gemini model the teacher chose. */
+    model?: string;
 }
 
 /** A structured (JSON) answer. */
@@ -945,6 +957,7 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
             maxTokens: o.maxTokens,
             schema: o.schema,
             prefer: o.prefer,
+            model: o.model,
         },
         readJson,
     );
@@ -960,22 +973,24 @@ export async function aiJsonParts(o: {
     key?: string;
     prefer?: 'lite';
     claudeKey?: string;
+    model?: string;
 }): Promise<unknown> {
     const key = await geminiKey(o.key || '');
     const ck = (o.claudeKey || '').trim();
     if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
-    const parsed = await askRead(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer }, readJson);
+    const parsed = await askRead(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer, model: o.model }, readJson);
     return cleanParsed(parsed, o.schema);
 }
 
 /** Text read from page images. */
-export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string; claudeKey?: string }): Promise<string> {
+export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string; claudeKey?: string; model?: string }): Promise<string> {
     const key = await geminiKey(o.key || '');
     const ck = (o.claudeKey || '').trim();
     if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
     return ask(key, ck, {
         parts: [{ text: o.prompt }, ...o.images.map((i) => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))],
         maxTokens: o.maxTokens,
+        model: o.model,
     });
 }
 

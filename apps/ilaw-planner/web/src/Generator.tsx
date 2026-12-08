@@ -983,13 +983,12 @@ export default function Generator({
         const n = fr.sessions.length;
         const ptRows = ptaskEntries(snap.bow);
         const slidesOn = snap.form.includeSlides !== false;
-        const matsOn = snap.form.includeMaterials !== false;
         const gameOn = (i: number) => snap.form.includeGames !== false && !!(fr.sessions[i] && fr.sessions[i].groupGame);
         const keys = [
             ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
             ...Array.from({ length: n }, (_, i) => (gameOn(i) ? 'g' + (i + 1) : '')).filter(Boolean),
             ...(slidesOn ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
-            ...(matsOn ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
+            // (The support and extension sheets, kE and kF, are no longer made: the main activity, kC, is what matters.)
             // The final check of each finished session, like a master teacher reviewing it before class.
             ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
             ...(ptRows.length ? ['pt'] : []),
@@ -1926,11 +1925,10 @@ export default function Generator({
 
     const regeneratePart = (key: string) => {
         if (!frame || !snapshot) return;
-        // A session made again gets a new PowerPoint and new support and extension sheets too, so they keep following it.
+        // A session made again gets a new PowerPoint too, so it keeps following it.
         const k = key.slice(1);
         const parts = [key];
         if (/^s\d+$/.test(key) && snapshot.form.includeSlides !== false) parts.push('p' + k);
-        if (/^s\d+$/.test(key) && snapshot.form.includeMaterials !== false) parts.push('d' + k);
         const fsk = frame.sessions[Number(k) - 1];
         if (/^s\d+$/.test(key) && snapshot.form.includeGames !== false && fsk && fsk.groupGame) parts.push('g' + k);
         // Anything made again is checked again with the rest of its session.
@@ -2045,8 +2043,6 @@ export default function Generator({
                 ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
                 ...Array.from({ length: n }, (_, i) => (p.data && p.data.frame.sessions[i] && p.data.frame.sessions[i].groupGame ? 'g' + (i + 1) : '')).filter(Boolean),
                 ...(p.data.decks ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
-                // Plans saved before the sheets existed can make them (Differentiation n in "Not satisfied with a part?").
-                ...(p.data.form.includeMaterials !== false ? Array.from({ length: n }, (_, i) => 'd' + (i + 1)) : []),
                 // Plans saved before the final check existed can run it (Final check n in "Not satisfied with a part?").
                 ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
                 ...(hasPt ? ['pt'] : []),

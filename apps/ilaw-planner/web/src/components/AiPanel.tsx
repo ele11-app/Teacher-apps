@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
     KEY_PARTS,
+    allowedModelsNow,
     geminiPaid,
     loadAiMode,
+    loadGeminiModel,
     loadClaudeKey,
     loadOwnKey,
     loadPartKeys,
     post,
     saveAiMode,
     saveClaudeKey,
+    saveGeminiModel,
     saveOwnKey,
     savePartKey,
     setGeminiPaid,
@@ -16,6 +19,7 @@ import {
 import type { AiMode, KeyPart } from '../lib/api';
 import { Spinner, inputCls } from './ui';
 import { accountsOn, cachedAccount } from '../lib/account';
+import { AI_MODELS, modelName } from '../lib/models';
 
 interface Status {
     provider: string;
@@ -39,8 +43,12 @@ export default function AiPanel() {
         setModeState(m);
     };
     // Which AI writes the plans now (Claude needs its key).
-    const usesClaude = !!claudeKey && mode !== 'gemini';
+    const usesClaude = !!claudeKey && mode !== 'gemini' && allowedModelsNow().includes('claude-haiku-5-5');
     const [paid, setPaidState] = useState(geminiPaid);
+    const [gModel, setGModel] = useState(loadGeminiModel);
+    // The models the ILAW admin allows this teacher.
+    const allowed = allowedModelsNow();
+    const geminiChoices = AI_MODELS.filter((m) => m.provider === 'gemini' && allowed.includes(m.id));
     const setPaid = (on: boolean) => {
         setGeminiPaid(on);
         setPaidState(on);
@@ -69,10 +77,10 @@ export default function AiPanel() {
     const label = !status
         ? ''
         : status.provider === 'gemini'
-          ? 'Google Gemini' + (given ? ' (the key your ILAW admin gave you' : ' (your own key') + (paid ? ', paid)' : ')') + (status.model ? ' · ' + status.model : '')
+          ? 'Google Gemini' + (given ? ' (the key your ILAW admin gave you' : ' (your own key') + (paid ? ', paid)' : ')') + ' · ' + modelName(gModel)
           : status.message;
 
-    const claudeAllowed = !ownOff && (!acct || acct.own_key_allowed);
+    const claudeAllowed = !ownOff && (!acct || acct.own_key_allowed) && allowed.includes('claude-haiku-5-5');
     return (
         <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm">
             <p className="font-semibold text-stone-800">AI service</p>
@@ -160,6 +168,29 @@ export default function AiPanel() {
                         </button>
                     </div>
                 </div>
+            )}
+            {!claudeOnlyNow && geminiChoices.length > 1 && (
+                <fieldset className="space-y-1 rounded-lg border border-stone-200 bg-white px-2.5 py-2" aria-label="Gemini model">
+                    <legend className="px-1 text-xs font-semibold text-stone-800">Gemini model</legend>
+                    {geminiChoices.map((m) => (
+                        <label key={m.id} className="flex items-start gap-2 text-xs text-stone-700">
+                            <input
+                                type="radio"
+                                name="gemini-model"
+                                className="mt-0.5"
+                                checked={gModel === m.id}
+                                onChange={() => {
+                                    saveGeminiModel(m.id);
+                                    setGModel(m.id);
+                                }}
+                            />
+                            <span>
+                                <b>{m.name}</b> <span className="text-stone-500">{m.note}</span>
+                            </span>
+                        </label>
+                    ))}
+                    <p className="px-1 text-[11px] text-stone-500">If the chosen model cannot answer, ILAW uses Gemini Flash instead.</p>
+                </fieldset>
             )}
             {!claudeOnlyNow && (given || own) && (
                 <label className="flex items-start gap-2 rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs text-stone-700">

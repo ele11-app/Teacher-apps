@@ -3,7 +3,8 @@
 --
 -- What it makes:
 --   teachers  one row per teacher: their details, and what the admin allows them (AI on/off,
---             lesson plans per day, a Gemini key the admin gives, whether they may use their own key)
+--             lesson plans per day, a Gemini key the admin gives, whether they may use their own key,
+--             which AI models they may choose)
 --   usage     counts per teacher per day (Philippine time): lesson plans, sessions, activities, AI requests
 --   admins    the emails that see the admin page
 -- Nobody reads these tables directly: the app only calls the functions below, and each function
@@ -29,6 +30,10 @@ create table if not exists public.teachers (
     assigned_key text,
     note text not null default ''
 );
+
+-- Which AI models the teacher may choose (comma-separated ids, e.g. 'gemini-3.8-flash,gemini-4-hydrogen');
+-- empty = the app's default. Added after the first version, so it is added here when missing.
+alter table public.teachers add column if not exists allowed_models text;
 
 create table if not exists public.usage (
     teacher_id uuid not null references public.teachers (id) on delete cascade,
@@ -130,7 +135,7 @@ begin
         'division', t.division, 'region', t.region, 'position', t.position,
         'grades', t.grades, 'subjects', t.subjects, 'consent', t.consent_at is not null,
         'ai_enabled', t.ai_enabled, 'daily_plan_limit', t.daily_plan_limit,
-        'own_key_allowed', t.own_key_allowed, 'assigned_key', t.assigned_key,
+        'own_key_allowed', t.own_key_allowed, 'assigned_key', t.assigned_key, 'allowed_models', t.allowed_models,
         'plans_today', coalesce(u.plans, 0), 'is_admin', public.ilaw_is_admin());
 end
 $$;
@@ -157,7 +162,7 @@ begin
     on conflict (teacher_id, day) do update set plans = public.usage.plans + 1;
     update public.teachers set last_seen = now() where id = uid;
     return jsonb_build_object('allowed', true, 'plans_today', done + 1, 'daily_plan_limit', t.daily_plan_limit,
-        'assigned_key', t.assigned_key, 'own_key_allowed', t.own_key_allowed);
+        'assigned_key', t.assigned_key, 'own_key_allowed', t.own_key_allowed, 'allowed_models', t.allowed_models);
 end
 $$;
 
@@ -224,7 +229,7 @@ begin
         select jsonb_agg(row_to_json(x)::jsonb order by x.last_seen desc nulls last, x.created_at desc)
         from (
             select t.id, t.email, t.full_name, t.school, t.division, t.region, t.position, t.grades, t.subjects,
-                t.created_at, t.last_seen, t.consent_at, t.ai_enabled, t.daily_plan_limit, t.own_key_allowed, t.note,
+                t.created_at, t.last_seen, t.consent_at, t.ai_enabled, t.daily_plan_limit, t.own_key_allowed, t.note, t.allowed_models,
                 case when t.assigned_key is null or t.assigned_key = '' then null else '…' || right(t.assigned_key, 4) end as key_hint,
                 coalesce(sum(u.plans), 0) as plans, coalesce(sum(u.sessions), 0) as sessions,
                 coalesce(sum(u.activities), 0) as activities, coalesce(sum(u.requests), 0) as requests,
@@ -238,7 +243,8 @@ end
 $$;
 
 -- Changes what a teacher is allowed. Only the fields given are changed:
--- ai_enabled, daily_plan_limit (null = no limit), own_key_allowed, assigned_key ('' removes it), note.
+-- ai_enabled, daily_plan_limit (null = no limit), own_key_allowed, assigned_key ('' removes it), note,
+-- allowed_models (comma-separated model ids; '' = the app's default).
 create or replace function public.ilaw_admin_update(teacher uuid, patch jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 begin
@@ -248,7 +254,8 @@ begin
         daily_plan_limit = case when patch ? 'daily_plan_limit' then nullif(patch ->> 'daily_plan_limit', '')::integer else daily_plan_limit end,
         own_key_allowed = case when patch ? 'own_key_allowed' then (patch ->> 'own_key_allowed')::boolean else own_key_allowed end,
         assigned_key = case when patch ? 'assigned_key' then nullif(trim(patch ->> 'assigned_key'), '') else assigned_key end,
-        note = case when patch ? 'note' then left(patch ->> 'note', 500) else note end
+        note = case when patch ? 'note' then left(patch ->> 'note', 500) else note end,
+        allowed_models = case when patch ? 'allowed_models' then nullif(left(trim(patch ->> 'allowed_models'), 300), '') else allowed_models end
     where id = teacher;
     if not found then raise exception 'That teacher was not found.' using errcode = 'P0002'; end if;
     return (select x from jsonb_array_elements(public.ilaw_admin_teachers()) x where x ->> 'id' = teacher::text);

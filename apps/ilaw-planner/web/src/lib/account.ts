@@ -33,6 +33,8 @@ export interface Account extends Profile {
     daily_plan_limit: number | null;
     own_key_allowed: boolean;
     assigned_key: string | null;
+    /** The AI models the admin allows ("id,id,…"; empty or missing = ILAW's default). */
+    allowed_models?: string | null;
     plans_today: number;
     is_admin: boolean;
 }
@@ -276,7 +278,14 @@ export async function startPlan(): Promise<void> {
     const prev = cachedAccount();
     if (prev)
         write(ACCOUNT_KEY_STORE, {
-            account: { ...prev, ai_enabled: true, assigned_key: (r.assigned_key as string) || null, own_key_allowed: r.own_key_allowed !== false, plans_today: Number(r.plans_today) || prev.plans_today },
+            account: {
+                ...prev,
+                ai_enabled: true,
+                assigned_key: (r.assigned_key as string) || null,
+                own_key_allowed: r.own_key_allowed !== false,
+                allowed_models: typeof r.allowed_models === 'string' ? r.allowed_models : null,
+                plans_today: Number(r.plans_today) || prev.plans_today,
+            },
             at: Date.now(),
         });
 }
@@ -369,6 +378,8 @@ export interface TeacherRow extends Profile {
     daily_plan_limit: number | null;
     own_key_allowed: boolean;
     note: string;
+    /** Missing until the updated setup.sql has been run in Supabase. */
+    allowed_models?: string | null;
     key_hint: string | null;
     plans: number;
     sessions: number;

@@ -627,7 +627,8 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
     const df = sp.differentiation;
     const sy = sp.synthesis;
     const mats = d.materials ? d.materials[k - 1] : null;
-    const dfs = d.diffs ? d.diffs[k - 1] : null;
+    // The support and extension sheets (kE, kF) are no longer part of the IMs, even in plans saved with them.
+    const dfs = null as DiffSheets | null;
     const extra =
         '<table>' +
         row(L.examples, list(sp.examples)) +
@@ -1036,7 +1037,8 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             (va.wordCards.length ? '<p><span class="lbl">' + L.wordCards + ':</span> ' + esc(va.wordCards.join(' | ')) + '</p>' : '') +
             (m.factCheck.length ? '<div class="verify"><p class="lbl">' + L.factCheck + '</p>' + list_(m.factCheck) + '</div>' : '') +
             '</div>';
-        const dfs = d.diffs ? d.diffs[k - 1] : null;
+        // The support and extension sheets (kE, kF) are no longer part of the IMs, even in plans saved with them.
+    const dfs = null as DiffSheets | null;
         if (dfs) html += diffSheets(d, L, k, dfs);
         else if (status['d' + k] === 'running' || status['d' + k] === 'pending') html += '<div class="pending">' + esc(L.generating + ' ' + L.material + ' ' + k + 'E / ' + k + 'F...') + '</div>';
     });

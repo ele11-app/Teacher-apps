@@ -1,5 +1,6 @@
 import { route } from '../server/router';
 import { accountsOn, aiKey, cachedAccount, countUse } from './account';
+import { AI_MODELS, DEFAULT_GEMINI, readAllowed } from './models';
 
 export function errorMessage(err: unknown): string {
     const e = err as {
@@ -73,6 +74,35 @@ export function saveClaudeKey(key: string): void {
 }
 
 const AI_MODE_STORE = 'ilaw.aiMode';
+const GEMINI_MODEL_STORE = 'ilaw.geminiModel';
+
+/** The AI models this teacher may choose (the ILAW admin decides; without accounts, all of them). */
+export function allowedModelsNow(): string[] {
+    if (!accountsOn()) return AI_MODELS.map((m) => m.id);
+    const a = cachedAccount();
+    return readAllowed(a ? a.allowed_models : null);
+}
+
+/** The Gemini model the teacher chose, if the admin still allows it; else the first allowed one. */
+export function loadGeminiModel(): string {
+    const allowed = allowedModelsNow().filter((m) => m.startsWith('gemini-'));
+    let m = '';
+    try {
+        m = localStorage.getItem(GEMINI_MODEL_STORE) || '';
+    } catch {
+        // storage blocked
+    }
+    if (m && allowed.includes(m)) return m;
+    return allowed.includes(DEFAULT_GEMINI) ? DEFAULT_GEMINI : allowed[0] || DEFAULT_GEMINI;
+}
+
+export function saveGeminiModel(m: string): void {
+    try {
+        localStorage.setItem(GEMINI_MODEL_STORE, m);
+    } catch {
+        // storage blocked
+    }
+}
 const GEMINI_PAID_STORE = 'ilaw.geminiPaid';
 
 /** The teacher's main Gemini key is on a paid plan (billing on, Tier 1): much higher limits. */
@@ -127,14 +157,14 @@ export function saveAiMode(m: AiMode): void {
     }
 }
 
-/** Claude writes the plans (the teacher chose it and has a Claude key). */
+/** Claude writes the plans (the teacher chose it, has a Claude key, and the admin allows Claude). */
 export function claudeOn(): boolean {
-    return loadAiMode() !== 'gemini' && !!loadClaudeKey();
+    return loadAiMode() !== 'gemini' && !!loadClaudeKey() && allowedModelsNow().includes('claude-haiku-5-5');
 }
 
 /** Claude only: no Gemini key is sent at all. */
 export function claudeOnly(): boolean {
-    return loadAiMode() === 'claude' && !!loadClaudeKey();
+    return loadAiMode() === 'claude' && claudeOn();
 }
 
 /** Parts of a plan that can use their own Gemini key (from a separate Google Cloud project, so they have their own free limit). */
@@ -143,7 +173,7 @@ export type KeyPart = 'intentions' | 'flow' | 'checks' | 'ims' | 'slides' | 'act
 /** In the order a plan is made. */
 export const KEY_PARTS: { id: KeyPart; label: string; uses: string }[] = [
     { id: 'intentions', label: 'Intentions', uses: 'objectives, scope, learner context, resources, references' },
-    { id: 'ims', label: 'Learning materials (IMs)', uses: "teacher's notes, readings, activity sheets, visual aids and their pictures, support and extension sheets" },
+    { id: 'ims', label: 'Learning materials (IMs)', uses: "teacher's notes, readings, activity sheets, visual aids and their pictures" },
     { id: 'activity', label: 'Group activities on phones', uses: 'the Classroom Quiz activities and their photos' },
     { id: 'flow', label: 'Lesson flow', uses: 'the phases, main activity and examples of each session' },
     { id: 'checks', label: 'Checks', uses: 'differentiation, synthesis, formative checks and ways forward of each session' },
@@ -235,7 +265,12 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
     if (ai) countUse('request');
     const payload =
         body && typeof body === 'object' && !Array.isArray(body)
-            ? { ...(body as Record<string, unknown>), ...(key ? { aiKey: key } : {}), ...(claude ? { aiClaudeKey: claude } : {}), ...(paid && key ? { aiPaid: true } : {}) }
+            ? {
+                  ...(body as Record<string, unknown>),
+                  ...(key ? { aiKey: key, aiModel: loadGeminiModel() } : {}),
+                  ...(claude ? { aiClaudeKey: claude } : {}),
+                  ...(paid && key ? { aiPaid: true } : {}),
+              }
             : body;
     let res: { status: number; data: unknown };
     try {
