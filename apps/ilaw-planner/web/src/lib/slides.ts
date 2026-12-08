@@ -39,6 +39,10 @@ export interface SlideDeck {
     checkAnswers?: string[];
     /** A model answer to the exit ticket (shown on the slide after it). */
     exitAnswer?: string;
+    /** Search words for the title slide's photo: a real photo that makes learners curious (never the Visual Aid). */
+    titlePictureSearch?: string;
+    /** The photo found for the title slide. */
+    titlePicture?: PictureRef | null;
     madeAt: number;
 }
 
@@ -309,6 +313,19 @@ export function normalizeDeck(
         if (!moved.length) return s;
         return { ...s, bullets: s.bullets.filter((b) => !leaks(b)), notes: (s.notes + ' Answers: ' + moved.join(' / ')).trim() };
     });
+    // The Visual Aid only from the phase where the lesson flow uses it ("Post Visual Aid 1D"): never earlier, so the
+    // slides follow the plan's order and do not show the lesson's answer before its time. A picture slide made for it
+    // moves to that phase; other slides keep their text without the picture.
+    const from = visualAidPhase(sp, mats);
+    if (from > 0) {
+        const early = (s: AiSlide) => s.useVisualAid && s.phase < from;
+        const moved = slides.filter((s) => early(s) && s.layout === 'picture').map((s) => ({ ...s, phase: from }));
+        slides = slides.filter((s) => !(early(s) && s.layout === 'picture')).map((s) => (early(s) ? { ...s, useVisualAid: false } : s));
+        if (moved.length) {
+            const at = slides.findIndex((s) => s.phase >= from);
+            slides.splice(at < 0 ? slides.length : at, 0, ...moved);
+        }
+    }
     // The Visual Aid picture on at most 2 slides; photo searches on at most 5.
     let vis = 0;
     let search = 0;
@@ -332,7 +349,22 @@ export function normalizeDeck(
     rawParts.forEach((raw) => {
         if (!exitAnswer) exitAnswer = none(str(obj(raw).exitAnswer, 500));
     });
-    return { theme, iCan, slides, checkAnswers, exitAnswer, madeAt: Date.now() };
+    const titlePictureSearch = none(str(first.titlePictureSearch, 60));
+    return { theme, iCan, slides, checkAnswers, exitAnswer, titlePictureSearch, madeAt: Date.now() };
+}
+
+/**
+ * The first phase (0-based) whose teacher or learner lines use the Visual Aid (e.g., "Post Visual Aid 1D", or its
+ * title), or -1 when the flow never names it.
+ */
+export function visualAidPhase(sp: SessionPlan, mats: SessionMaterials | null): number {
+    const title = mats ? (mats.visualAid.title || '').trim().toLowerCase() : '';
+    for (let i = 0; i < sp.flow.length; i++) {
+        const ph = sp.flow[i];
+        const t = [...(ph.teacher || []), ...(ph.students || []), ...(ph.questions || [])].join(' ').toLowerCase();
+        if (/\bvisual aid\b/.test(t) || (title.length >= 8 && t.includes(title))) return i;
+    }
+    return -1;
 }
 
 /** "Expected: ..." or "Answer: ..." in the notes (decks made before answers had their own field). */
@@ -752,7 +784,9 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     const game = d.games ? d.games[k - 1] || null : null;
     const gamePhase = game ? findGamePhase(sp, game) : -1;
     const out: ComposedSlide[] = [];
-    const firstPicture = visual || deck.slides.map((s) => s.picture).find((p) => !!p) || null;
+    // The title slide gets its own photo that makes learners curious, never the Visual Aid (which teaches the lesson's
+    // content at its own place in the flow). Decks made before that use the photo of the earliest slide that has one.
+    const firstPicture = deck.titlePicture || deck.slides.filter((s) => !s.useVisualAid).map((s) => s.picture).find((p) => !!p) || null;
     out.push({
         kind: 'title',
         phase: 0,

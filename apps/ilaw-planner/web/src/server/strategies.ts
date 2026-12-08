@@ -121,7 +121,7 @@ export function flowStrategyRules(ids: StrategyId[], k: number, hasMaterials: bo
         L.push(
             '- INDUCTIVE APPROACH (this replaces the usual explain-first order): phases in this order: review -> motivation -> exploration: learners work with the examples, observations or data (' + sheet + ') -> ' +
                 'learners state the pattern or rule in their own words, led by guiding questions (the learners\' generalization) -> the teacher confirms and completes it' + (hasMaterials ? ' with Teacher\'s Notes ' + k + 'A' : '') + ' and models a worked example -> practice and application -> synthesis. ' +
-                'Do NOT state, write or show the rule, definition or answer before learners have worked with the examples. conceptOrder.examplesPhase = the phase where learners first work with the examples; conceptOrder.rulePhase = the LATER phase where the generalization is first stated.',
+                'Do NOT state, write or show the rule, definition or answer before learners have worked with the examples. This includes the visual aid' + (hasMaterials ? ' (Visual Aid ' + k + 'D)' : '') + ': when it shows the rule, a labeled process or diagram, or a summary, post it only when the teacher confirms the generalization; when it shows examples or data to observe, use it in the exploration. conceptOrder.examplesPhase = the phase where learners first work with the examples; conceptOrder.rulePhase = the LATER phase where the generalization is first stated.',
         );
     }
     if (ids.includes('deductive')) {

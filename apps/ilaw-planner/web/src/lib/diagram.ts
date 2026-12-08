@@ -53,7 +53,20 @@ const FILLS = ['#2a9d8f', '#e76f51', '#457b9d', '#f4a261', '#6a4c93', '#8ab17d',
 // ---------- Reading what the AI sent ----------
 
 const num = (v: unknown): number => (typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN);
-const text = (v: unknown, max = 80): string => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+const text = (v: unknown, max = 80): string => {
+    if (typeof v !== 'string') return '';
+    const t = v.replace(/\s+/g, ' ').trim();
+    if (t.length <= max) return t;
+    // Cut at a word, never in the middle of one.
+    const cut = t.slice(0, max);
+    const sp = cut.lastIndexOf(' ');
+    return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:–-]+$/, '');
+};
+
+/** A stage name without the number the AI may have put in front ("1. Warm water", "Step 2: ..."): the app numbers stages itself. */
+export function plainLabel(label: string): string {
+    return label.replace(/^\s*(?:(?:step|hakbang|stage|yugto|phase|bahagi)\s*\d+\s*[.):\-–]?|\d+\s*[.):\-–])\s*/i, '').trim() || label.trim();
+}
 
 /** A clean diagram, or null when there is nothing usable to draw. */
 export function readDiagram(raw: unknown): DiagramSpec | null {
@@ -71,7 +84,7 @@ export function readDiagram(raw: unknown): DiagramSpec | null {
     const items = (Array.isArray(o.items) ? o.items : [])
         .map((p) => {
             const q = (p && typeof p === 'object' ? p : {}) as Record<string, unknown>;
-            return { label: text(q.label, 40), detail: text(q.detail, 90) };
+            return { label: plainLabel(text(q.label, 60)), detail: text(q.detail, 160) };
         })
         .filter((i) => i.label)
         .slice(0, 8);
@@ -106,9 +119,9 @@ function esc(s: string): string {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** Splits text into lines that fit `width` pixels at `size` px (approximate). */
-function wrap(s: string, width: number, size: number, maxLines = 3): string[] {
-    const perLine = Math.max(4, Math.floor(width / (size * 0.55)));
+/** Splits text into lines that fit `width` pixels at `size` px (approximate; bold letters are wider). */
+function wrap(s: string, width: number, size: number, maxLines = 3, bold = false): string[] {
+    const perLine = Math.max(4, Math.floor(width / (size * (bold ? 0.6 : 0.55))));
     const words = s.split(' ');
     const lines: string[] = [];
     let line = '';
@@ -294,29 +307,79 @@ function line(spec: DiagramSpec): string {
     return frame(spec.title, body);
 }
 
+/**
+ * The biggest text that shows a stage's whole name and description inside its box (so nothing is cut off and it can
+ * be read from the back of a classroom): name 34 px down to 18 px, description a little smaller.
+ */
+function fitBox(label: string, detail: string, w: number, h: number): { label: string[]; detail: string[]; ls: number; ds: number } {
+    const inner = w - 30;
+    for (let ls = 34; ls >= 18; ls -= 2) {
+        const ds = Math.max(15, Math.round(ls * 0.78));
+        const l = wrap(label, inner, ls, 99, true);
+        const d = detail ? wrap(detail, inner, ds, 99) : [];
+        const total = l.length * ls * 1.2 + (d.length ? 8 + d.length * ds * 1.2 : 0);
+        if (l.length <= 3 && total <= h - 26) return { label: l, detail: d, ls, ds };
+    }
+    // Very long text: the smallest size, as many lines as the box holds.
+    const ls = 18;
+    const ds = 15;
+    const l = wrap(label, inner, ls, 3, true);
+    const room = Math.max(1, Math.floor((h - 26 - l.length * ls * 1.2 - 8) / (ds * 1.2)));
+    return { label: l, detail: detail ? wrap(detail, inner, ds, room) : [], ls, ds };
+}
+
 function box(x: number, y: number, w: number, h: number, item: DiagramItem, color: string, number?: number): string {
     let s = '<rect x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="18" fill="#ffffff" stroke="' + color + '" stroke-width="5"/>';
-    const label = wrap((number ? number + '. ' : '') + item.label, w - 24, 24, 2);
-    const detail = item.detail ? wrap(item.detail, w - 24, 18, 3) : [];
-    const total = label.length * 29 + (detail.length ? 8 + detail.length * 22 : 0);
+    const f = fitBox((number ? number + '. ' : '') + plainLabel(item.label), item.detail || '', w, h);
+    const lh = f.ls * 1.2;
+    const dh = f.ds * 1.2;
+    const total = f.label.length * lh + (f.detail.length ? 8 + f.detail.length * dh : 0);
     const top = y - total / 2;
-    s += textBlock(label, x, top + (label.length * 29) / 2, 24, { weight: 'bold', fill: color });
-    if (detail.length) s += textBlock(detail, x, top + label.length * 29 + 8 + (detail.length * 22) / 2, 18, { fill: '#333333' });
+    s += textBlock(f.label, x, top + (f.label.length * lh) / 2, f.ls, { weight: 'bold', fill: color });
+    if (f.detail.length) s += textBlock(f.detail, x, top + f.label.length * lh + 8 + (f.detail.length * dh) / 2, f.ds, { fill: '#333333' });
     return s;
 }
 
-function cycle(spec: DiagramSpec): string {
-    const n = spec.items.length;
+/** Where the boxes of a cycle go (shared by the drawing and the "label the diagram" activity). */
+function cycleLayout(n: number): { centers: { x: number; y: number; a: number }[]; bw: number; bh: number; cx: number; cy: number; rx: number; ry: number } {
     const cx = W / 2;
     const cy = H / 2 + 40;
     const rx = n <= 4 ? 360 : 400;
     const ry = n <= 4 ? 230 : 250;
-    const bw = n <= 4 ? 300 : n <= 6 ? 250 : 210;
-    const bh = n <= 6 ? 130 : 115;
-    const pos = spec.items.map((_, i) => {
+    const bw = n <= 4 ? 330 : n <= 6 ? 270 : 220;
+    const bh = n <= 4 ? 170 : n <= 6 ? 150 : 130;
+    const centers = Array.from({ length: n }, (_, i) => {
         const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
         return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), a };
     });
+    return { centers, bw, bh, cx, cy, rx, ry };
+}
+
+/**
+ * Where the boxes of a flow go: up to 3 stages in one row; 4 in two rows of 2 (big boxes, big text); more in two rows
+ * that run like a snake (left to right, then right to left).
+ */
+function flowLayout(n: number): { centers: { x: number; y: number }[]; bw: number; bh: number } {
+    const rows = n <= 3 ? 1 : 2;
+    const perRow = Math.ceil(n / rows);
+    const gap = rows === 1 ? 70 : perRow === 2 ? 130 : 60;
+    const bw = Math.min(rows === 1 ? 340 : 440, (W - 80 - gap * (perRow - 1)) / perRow);
+    const bh = rows === 1 ? 300 : 255;
+    const rowY = rows === 1 ? [H / 2 + 30] : [130 + 20 + bh / 2, 130 + 20 + bh + 90 + bh / 2];
+    const totalW = perRow * bw + (perRow - 1) * gap;
+    const x0 = (W - totalW) / 2 + bw / 2;
+    const centers = Array.from({ length: n }, (_, i) => {
+        const r = Math.floor(i / perRow);
+        let c = i % perRow;
+        if (r === 1) c = perRow - 1 - c; // second row runs right to left, like a snake
+        return { x: x0 + c * (bw + gap), y: rowY[r] };
+    });
+    return { centers, bw, bh };
+}
+
+function cycle(spec: DiagramSpec): string {
+    const n = spec.items.length;
+    const { centers: pos, bw, bh, cx, cy, rx, ry } = cycleLayout(n);
     let body = arrowDefs(INK);
     // Arrows run around the circle between the boxes, clockwise.
     for (let i = 0; i < n; i++) {
@@ -336,22 +399,8 @@ function cycle(spec: DiagramSpec): string {
 
 function flow(spec: DiagramSpec): string {
     const n = spec.items.length;
-    const rows = n <= 4 ? 1 : 2;
-    const perRow = Math.ceil(n / rows);
-    const gap = 60;
-    const bw = Math.min(280, (W - 80 - gap * (perRow - 1)) / perRow);
-    const bh = rows === 1 ? 220 : 190;
-    const rowY = rows === 1 ? [H / 2 + 30] : [300, 590];
+    const { centers, bw, bh } = flowLayout(n);
     let body = arrowDefs(INK);
-    const centers: { x: number; y: number }[] = [];
-    spec.items.forEach((_, i) => {
-        const r = Math.floor(i / perRow);
-        let c = i % perRow;
-        if (r === 1) c = perRow - 1 - c; // second row runs right to left, like a snake
-        const totalW = perRow * bw + (perRow - 1) * gap;
-        const x0 = (W - totalW) / 2 + bw / 2;
-        centers.push({ x: x0 + c * (bw + gap), y: rowY[r] });
-    });
     for (let i = 0; i + 1 < n; i++) {
         const a = centers[i];
         const b = centers[i + 1];
@@ -382,8 +431,8 @@ function timeline(spec: DiagramSpec): string {
         const color = FILLS[i % FILLS.length];
         body += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + color + '" stroke="#ffffff" stroke-width="4"/>';
         body += '<line x1="' + x + '" y1="' + (up ? y - 16 : y + 16) + '" x2="' + x + '" y2="' + (up ? y - 70 : y + 70) + '" stroke="' + color + '" stroke-width="3"/>';
-        const label = wrap(it.label, colW, 24, 2);
-        const detail = it.detail ? wrap(it.detail, colW, 18, 4) : [];
+        const label = wrap(plainLabel(it.label), colW, 24, 3, true);
+        const detail = it.detail ? wrap(it.detail, colW, 18, 5) : [];
         if (up) {
             body += textBlock(detail, x, y - 90 - (detail.length * 22) / 2, 18, { fill: '#333333' });
             body += textBlock(label, x, y - 100 - detail.length * 22 - (label.length * 29) / 2, 24, { weight: 'bold', fill: color });
@@ -406,35 +455,19 @@ export function diagramLabelBoxes(spec: DiagramSpec): { label: string; detail: s
     let bw = 0;
     let bh = 0;
     if (spec.kind === 'cycle') {
-        const cx = W / 2;
-        const cy = H / 2 + 40;
-        const rx = n <= 4 ? 360 : 400;
-        const ry = n <= 4 ? 230 : 250;
-        bw = n <= 4 ? 300 : n <= 6 ? 250 : 210;
-        bh = n <= 6 ? 130 : 115;
-        centers = spec.items.map((_, i) => {
-            const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
-            return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
-        });
+        const l = cycleLayout(n);
+        centers = l.centers;
+        bw = l.bw;
+        bh = l.bh;
     } else if (spec.kind === 'flow') {
-        const rows = n <= 4 ? 1 : 2;
-        const perRow = Math.ceil(n / rows);
-        const gap = 60;
-        bw = Math.min(280, (W - 80 - gap * (perRow - 1)) / perRow);
-        bh = rows === 1 ? 220 : 190;
-        const rowY = rows === 1 ? [H / 2 + 30] : [300, 590];
-        centers = spec.items.map((_, i) => {
-            const r = Math.floor(i / perRow);
-            let c = i % perRow;
-            if (r === 1) c = perRow - 1 - c;
-            const totalW = perRow * bw + (perRow - 1) * gap;
-            const x0 = (W - totalW) / 2 + bw / 2;
-            return { x: x0 + c * (bw + gap), y: rowY[r] };
-        });
+        const l = flowLayout(n);
+        centers = l.centers;
+        bw = l.bw;
+        bh = l.bh;
     } else return [];
     const pct = (v: number, of: number) => Math.round((v / of) * 1000) / 10;
     return spec.items.map((it, i) => ({
-        label: it.label,
+        label: plainLabel(it.label),
         detail: it.detail,
         x: pct(centers[i].x, W),
         y: pct(centers[i].y, H),
@@ -506,7 +539,7 @@ export function diagramSummary(d: DiagramSpec): string {
     if (d.kind === 'none') return '';
     let body = '';
     if (d.kind === 'cycle' || d.kind === 'flow' || d.kind === 'timeline') {
-        body = d.items.map((it, i) => i + 1 + '. ' + it.label + (it.detail ? ' (' + it.detail + ')' : '')).join(' -> ');
+        body = d.items.map((it, i) => i + 1 + '. ' + plainLabel(it.label) + (it.detail ? ' (' + it.detail + ')' : '')).join(' -> ');
         if (d.kind === 'cycle' && d.items.length) body += ' -> back to 1';
     } else if (d.kind === 'coordinates') {
         body = d.points.map((p) => p.label + ' at ' + withUnit(p.x, d.xUnit) + ', ' + withUnit(p.y, d.yUnit)).join('; ');

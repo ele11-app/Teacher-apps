@@ -374,6 +374,7 @@ export const SLIDE_LAYOUT_IDS = ['bullets', 'question', 'steps', 'terms', 'truef
 export const SLIDES_SCHEMA: Schema = obj({
     theme: { type: 'string', enum: SLIDE_THEME_IDS, description: 'The color theme whose topic fits this lesson best' },
     iCan: strArr('Part 1: exactly 3 learner-friendly "I can ..." statements, one per objective (knowledge, skills, values). Part 2: an empty array.'),
+    titlePictureSearch: str('Part 1: 2-5 English words to find a real photo for the title slide that makes learners curious about the lesson; an empty string in other parts or when no photo fits'),
     slides: {
         type: 'array',
         description: 'The slides of this part, in lesson flow order',

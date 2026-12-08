@@ -1303,9 +1303,9 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
         inserted.length
             ? '7. THE APP ADDS THESE SLIDES ITSELF, right after your slides of that phase: ' + inserted.join('; ') + '. Do not write those questions, tasks or test items, and no lead-in slide for them: the app\'s slides have their own title and directions. A phase whose only content is one of these needs no slide from you.'
             : null,
-        '8. PICTURES: ' + (m && m.pictureCaption ? 'set useVisualAid to true on the slide where the flow shows or posts the Visual Aid ' + k + 'D picture (at most 2 slides). ' : 'useVisualAid is always false. ') +
+        '8. PICTURES FOLLOW THE FLOW: ' + (m && m.pictureCaption ? 'set useVisualAid to true only on a slide of the phase where the flow shows or posts the Visual Aid ' + k + 'D picture (at most 2 slides), never on a slide of an earlier phase. ' : 'useVisualAid is always false. ') +
             (x.pictures
-                ? 'pictureSearch: for 3 to 5 other slides where a real photo helps learners understand (the hook, key concepts, real examples: a real object, place, organism, process, or event of the lesson), give 2-5 English search words, e.g., "Taal Volcano crater"; otherwise an empty string. Never for question, truefalse or example slides, abstract ideas, or people\'s faces.'
+                ? 'pictureSearch: for 3 to 5 other slides where a real photo helps learners understand (the hook, key concepts, real examples: a real object, place, organism, process, or event of the lesson), give 2-5 English search words, e.g., "Taal Volcano crater"; otherwise an empty string. Each photo shows exactly what its own slide is about, at that point of the flow. Never for question, truefalse or example slides, abstract ideas, or people\'s faces.'
                 : 'pictureSearch is always an empty string.'),
         '9. NOTES: at most 60 words per slide: what the teacher says and does on this slide (from the teacher instructions of the phase) and the expected answers.',
         '14. BEFORE RETURNING, CHECK: every slide follows its phase of the flow; facts, numbers and terms are exactly those of the materials; a slide showing a picture talks only about what that picture shows; every answer is correct and matches its question; no question slide shows its own answer.',
@@ -1313,8 +1313,11 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
         checkHere ? '12. checkAnswers: the correct answer of each QUICK CHECK ITEM above, in the same order, short (shown on the slide after the check).' : '12. checkAnswers: an empty array.',
         exitHere ? '13. exitAnswer: a short model answer to the EXIT TICKET (shown on the slide after it).' : '13. exitAnswer: an empty string.',
         part.index === 1
-            ? '11. iCan: exactly 3 statements for learners, one for each objective (knowledge, skills, values), starting with "I can" (in Filipino: "Kaya kong"). theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '.'
-            : '11. iCan: an empty array. theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '.',
+            ? '11. iCan: exactly 3 statements for learners, one for each objective (knowledge, skills, values), starting with "I can" (in Filipino: "Kaya kong"). theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '. ' +
+                  (x.pictures
+                      ? 'titlePictureSearch: 2-5 English words for one real photo for the title slide that makes learners curious about the lesson (a real place, object, organism or event of the lesson, e.g., "typhoon satellite view"); never a diagram, chart, labels, text or the lesson\'s answer, and not the same photo as another slide.'
+                      : 'titlePictureSearch: an empty string.')
+            : '11. iCan: an empty array. theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '. titlePictureSearch: an empty string.',
     );
     return L.filter((y): y is string => y !== null).join('\n');
 }

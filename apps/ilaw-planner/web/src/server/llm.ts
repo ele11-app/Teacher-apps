@@ -74,14 +74,70 @@ const modelCache = new Map<string, { models: string[]; at: number }>();
 /** Models that were overloaded or too slow recently: tried last for a while, so requests go to a model that answers. */
 const busyUntil = new Map<string, number>();
 const BUSY_MS = 60 * 1000;
+/** A model that is busy again and again (e.g. the newest Flash on free keys) is skipped for 10 minutes. */
+const LONG_SKIP_MS = 10 * 60 * 1000;
 /** A model that was too slow to answer in time is skipped longer: waiting for it again costs the most. */
-const SLOW_MS = 5 * 60 * 1000;
+const SLOW_MS = 10 * 60 * 1000;
+
+/** When each model was busy or too slow in the last half hour (one mark per 5 seconds: requests sent together hear the same "busy"). */
+const trouble = new Map<string, number[]>();
+const TROUBLE_WINDOW_MS = 30 * 60 * 1000;
+const TROUBLE_STORE = 'ilaw.aiTrouble';
+
+// Remembered across restarts of the app, so the next plan does not start by asking a model that was just busy.
+try {
+    const saved = JSON.parse((typeof localStorage !== 'undefined' && localStorage.getItem(TROUBLE_STORE)) || '{}') as {
+        until?: Record<string, number>;
+        marks?: Record<string, number[]>;
+    };
+    const now = Date.now();
+    Object.entries(saved.until || {}).forEach(([m, t]) => {
+        if (typeof t === 'number' && t > now) busyUntil.set(m, Math.min(t, now + SLOW_MS));
+    });
+    Object.entries(saved.marks || {}).forEach(([m, list]) => {
+        const recent = (Array.isArray(list) ? list : []).filter((t) => typeof t === 'number' && now - t < TROUBLE_WINDOW_MS);
+        if (recent.length) trouble.set(m, recent);
+    });
+} catch {
+    // nothing saved, or storage not available
+}
+
+function saveTrouble(): void {
+    try {
+        if (typeof localStorage === 'undefined') return;
+        localStorage.setItem(TROUBLE_STORE, JSON.stringify({ until: Object.fromEntries(busyUntil), marks: Object.fromEntries(trouble) }));
+    } catch {
+        // storage full or not available: only this run remembers
+    }
+}
+
+/** A model was busy (or too slow): skip it for a minute, for 10 minutes when it keeps happening or when it was too slow. */
+function markTrouble(model: string, slow: boolean): void {
+    const now = Date.now();
+    const list = (trouble.get(model) || []).filter((t) => now - t < TROUBLE_WINDOW_MS);
+    if (!list.length || now - list[list.length - 1] > 5000) list.push(now);
+    trouble.set(model, list);
+    const skip = slow ? SLOW_MS : list.length >= 2 ? LONG_SKIP_MS : BUSY_MS;
+    busyUntil.set(model, Math.max(busyUntil.get(model) || 0, now + skip));
+    saveTrouble();
+}
+
+/** The model was busy or too slow in the last half hour. */
+function shaky(model: string): boolean {
+    const now = Date.now();
+    return (trouble.get(model) || []).some((t) => now - t < TROUBLE_WINDOW_MS);
+}
+
+/** The model answered: it is no longer counted as troubled. */
+function clearTrouble(model: string): void {
+    if (!trouble.has(model)) return;
+    trouble.delete(model);
+    saveTrouble();
+}
 
 /** Models whose free limit this key has used up (per key and model): skipped until the limit resets, so no request is wasted on them. */
 const limitUntil = new Map<string, number>();
 
-/** The model that answered this key last: tried first next time, so requests go where answers come. */
-const lastGood = new Map<string, string>();
 
 /** Models this key cannot use (not found or not offered to it): skipped for hours instead of failing every request. */
 const goneUntil = new Map<string, number>();
@@ -268,19 +324,24 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     const tag = keyTag(key);
     const isBusy = (m: string) => (busyUntil.get(m) || 0) > now || (limitUntil.get(tag + m) || 0) > now;
     const isGone = (m: string) => (goneUntil.get(tag + m) || 0) > now;
-    // The model that answered this key last goes first (unless it is busy now), then the usual order. Models this key
-    // cannot use are left out (unless no other model is left).
-    const good = lastGood.get(tag);
-    const ordered = good && all.includes(good) && req.prefer !== 'lite' ? [good, ...all.filter((m) => m !== good)] : all;
-    const usable = ordered.filter((m) => !isGone(m));
-    const pool = usable.length ? usable : ordered;
-    const models = [...pool.filter((m) => !isBusy(m)), ...pool.filter(isBusy)];
+    // Best model first, except: models that were busy or too slow in the last half hour come after the ones that have
+    // been answering (so a struggling model is tried again only every half hour, not on every request), models being
+    // skipped now (busy, or at a free limit) come last, and models this key cannot use are left out.
+    const usable = all.filter((m) => !isGone(m));
+    const pool = usable.length ? usable : all;
+    // A lighter model never moves ahead of a full Flash model for the main parts (or the other way round for quick checks).
+    const tier = (m: string) => (/lite/.test(m) === (req.prefer === 'lite') ? 0 : 1);
+    const rank = (m: string) => (isBusy(m) ? 4 : 0) + tier(m) * 2 + (shaky(m) ? 1 : 0);
+    const models = pool.map((m, i) => ({ m, i, r: rank(m) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.m);
     // A model that thinks a little (3.8 Flash) gets a little more time.
     const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
     const deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
     let lastErr: Error | null = null;
     for (let i = 0; i < models.length; i++) {
         if (deadline - Date.now() < 3000) break;
+        // The models that work for this key have reached their free limit, and the rest were just busy or too slow:
+        // say so now (the app waits for the limit, or tells the teacher) instead of waiting on a struggling model.
+        if (lastErr instanceof AiQuotaError && (isBusy(models[i]) || shaky(models[i]))) break;
         const think = thinkFor(models[i]);
         const useSchema = !!req.schema && !noSchema.has(models[i]);
         const parts = req.parts.slice();
@@ -299,16 +360,23 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         let res: Response;
         const t0 = Date.now();
         const done = (ok: boolean, why?: string, detail?: string) => logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why, detail });
+        // A model that was busy or too slow lately gets less time when another model can take over: a full answer of
+        // this length normally comes well within it, and waiting the whole minute for a struggling model costs the most.
+        const left = deadline - Date.now();
+        const budget = shaky(models[i]) && i + 1 < models.length ? Math.min(left, 20000 + req.maxTokens * 4) : left;
         try {
             res = await fetchTimeout(
                 BASE + 'models/' + models[i] + ':generateContent',
                 { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) },
-                deadline - Date.now(),
+                budget,
             );
         } catch (e) {
+            const timedOut = (e as Error).message === 'TIMEOUT';
             // Too slow (usually high demand): the next requests start with another model for a while.
-            if ((e as Error).message === 'TIMEOUT') busyUntil.set(models[i], Date.now() + SLOW_MS);
-            done(false, (e as Error).message === 'TIMEOUT' ? 'slow' : 'network', (e as Error).message === 'TIMEOUT' ? undefined : 'no connection');
+            if (timedOut) markTrouble(models[i], true);
+            done(false, timedOut ? 'slow' : 'network', timedOut ? undefined : 'no connection');
+            // Cut short on purpose: the next model takes over in the time that is left.
+            if (timedOut && budget < left - 1000 && deadline - Date.now() > 8000) continue;
             throw e;
         }
         if (res.ok) {
@@ -320,8 +388,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
                 throw new Error('Gemini stopped (' + c.finishReason + '). Please try again.');
             }
             done(true);
-            // Remember a full Flash model only, so the main parts never start with a lighter model.
-            if (!/lite/.test(models[i])) lastGood.set(tag, models[i]);
+            clearTrouble(models[i]);
             return text;
         }
         const err = (await geminiError(res)) as Error & { modelGone?: boolean; schemaProblem?: boolean; thinkingProblem?: boolean };
@@ -333,7 +400,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         }
         if (err instanceof AiBusyError) {
             done(false, 'busy');
-            busyUntil.set(models[i], Date.now() + BUSY_MS);
+            markTrouble(models[i], false);
             if (i + 1 < models.length) continue;
             throw err;
         }

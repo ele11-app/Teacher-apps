@@ -348,11 +348,12 @@ export default function Generator({
             ((p.data && p.data.materials) || []).forEach((m) => {
                 if (m && m.picture) keep.add(m.picture.id);
             });
-            ((p.data && p.data.decks) || []).forEach((dk) =>
+            ((p.data && p.data.decks) || []).forEach((dk) => {
+                if (dk && dk.titlePicture) keep.add(dk.titlePicture.id);
                 (dk ? dk.slides : []).forEach((x) => {
                     if (x.picture) keep.add(x.picture.id);
-                }),
-            );
+                });
+            });
             (p.html.match(/data-pic-id="[^"]+"/g) || []).forEach((a) => keep.add(a.slice(13, -1)));
             ((p.data && p.data.games) || []).forEach((g) => gameMediaIds(g).forEach((id) => keep.add(id)));
         });
@@ -1131,6 +1132,9 @@ export default function Generator({
             const needs = slides
                 .map((sl, j) => ({ id: 's' + j, subject: sl.pictureSearch + (sl.title ? ' (for the slide "' + sl.title + '")' : ''), search: sl.pictureSearch, context: 'slide "' + sl.title + '"' }))
                 .filter((_, j) => !!slides[j].pictureSearch);
+            // The title slide's own photo: real, and one that makes learners curious (checked like the others).
+            const tq = dk.titlePictureSearch || '';
+            if (tq) needs.unshift({ id: 'title', subject: tq + ' (title slide photo that makes learners curious about "' + lesson.topic + '"; no diagram, labels or text)', search: tq, context: 'title slide' });
             // At most about a minute for the slide photos; slides without one keep their text.
             const chosen = needs.length
                 ? await Promise.race([
@@ -1156,7 +1160,20 @@ export default function Generator({
                     // keep the slide without a photo
                 }
             }
-            return { ...dk, slides };
+            let titlePicture: PictureRef | null = null;
+            const tmade = tq ? chosen['title'] : undefined;
+            if (tmade) {
+                try {
+                    const id = newId();
+                    await savePicture(id, tmade.dataUrl);
+                    const dataUrl = tmade.dataUrl;
+                    setPicSrc((prev) => ({ ...prev, [id]: dataUrl }));
+                    titlePicture = { id, subject: tq, caption: '', source: tmade.source, creator: tmade.creator, license: tmade.license, link: tmade.link, width: tmade.width, height: tmade.height };
+                } catch {
+                    // the title slide keeps no photo
+                }
+            }
+            return { ...dk, slides, titlePicture };
         };
 
         const setDiff = (i: number, d: DiffSheets | null) =>
@@ -1695,6 +1712,7 @@ export default function Generator({
         });
         decks.forEach((dk) => {
             if (dk) dk.slides.forEach((sl) => sl.picture && sl.picture.source !== 'teacher' && sl.picture.source !== 'diagram' && ids.push(sl.picture.id));
+            if (dk && dk.titlePicture) ids.push(dk.titlePicture.id);
         });
         if (!ids.length) {
             setToast('This plan has no pictures from the internet to check.');
@@ -1723,6 +1741,20 @@ export default function Generator({
         for (let i = 0; i < decks.length; i++) {
             const dk = decks[i];
             if (!dk) continue;
+            const tp = dk.titlePicture;
+            if (tp && srcOf(tp.id)) {
+                try {
+                    needs.push({
+                        id: 'pt' + (i + 1),
+                        subject: (dk.titlePictureSearch || tp.subject) + ' (title slide photo that makes learners curious about "' + frame.lessonTitle + '")',
+                        search: dk.titlePictureSearch || tp.subject,
+                        context: 'title slide',
+                        current: await shrinkForCheck(srcOf(tp.id)),
+                    });
+                } catch {
+                    // picture cannot be read: leave it
+                }
+            }
             for (let j = 0; j < dk.slides.length; j++) {
                 const sl = dk.slides[j];
                 if (!sl.picture || sl.picture.source === 'teacher' || sl.picture.source === 'diagram' || !srcOf(sl.picture.id)) continue;
@@ -1784,6 +1816,20 @@ export default function Generator({
             if (!dk) continue;
             const slides = dk.slides.slice();
             let changed = false;
+            let titlePicture = dk.titlePicture || null;
+            const rt = results['pt' + (i + 1)];
+            if (titlePicture && rt) {
+                if (rt.action === 'keep') kept += 1;
+                else if (rt.action === 'replace') {
+                    titlePicture = await toRef(rt.picture, titlePicture.subject, '');
+                    replaced += 1;
+                    changed = true;
+                } else {
+                    titlePicture = null;
+                    removed += 1;
+                    changed = true;
+                }
+            }
             for (let j = 0; j < slides.length; j++) {
                 const sl = slides[j];
                 const r = results['p' + (i + 1) + '-' + j];
@@ -1800,7 +1846,7 @@ export default function Generator({
                     changed = true;
                 }
             }
-            if (changed) nextDecks[i] = { ...dk, slides };
+            if (changed) nextDecks[i] = { ...dk, slides, titlePicture };
         }
         setPicSrc((prev) => ({ ...prev, ...newSrc }));
         setMaterials(nextMats);
