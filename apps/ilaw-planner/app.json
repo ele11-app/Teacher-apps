@@ -32,6 +32,11 @@
       "expect": "^(400|403) "
     },
     {
+      "label": "Gemini's streamed answers can be reached from the app",
+      "expr": "fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:streamGenerateContent?alt=sse', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': 'not-a-real-key' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }] }) }).then(r => r.text().then(t => r.status + ' ' + t.slice(0, 160))).catch(e => 'blocked ' + e.name + ': ' + e.message)",
+      "expect": "^(400|403) "
+    },
+    {
       "label": "Claude can be reached from the app",
       "expr": "fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': 'not-a-real-key', 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 5, messages: [{ role: 'user', content: 'hi' }] }) }).then(r => r.text().then(t => r.status + ' ' + t.slice(0, 160))).catch(e => 'blocked ' + e.name + ': ' + e.message)",
       "expect": "^401 "

@@ -254,6 +254,8 @@ export async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
     const start = Date.now();
     let fails = 0;
     let fixed = 0;
+    // A part that timed out or came back unreadable: two more tries, then it is reported (not five minutes of tries).
+    let stuck = 0;
     for (;;) {
         try {
             return await fn();
@@ -271,6 +273,10 @@ export async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
             }
             // Nothing can answer until Gemini's daily reset.
             if (e.daily) throw e;
+            if (status === 502 || status === 504) {
+                stuck += 1;
+                if (stuck > 2) throw e;
+            }
             if (Date.now() - start > KEEP_TRYING_MS) throw e;
             let wait = Math.min(20, 2 * fails);
             if (status === 429 && !e.daily) wait = Math.min(45, Math.max(4, e.retryAfter || 15));

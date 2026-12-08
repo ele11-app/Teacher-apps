@@ -222,6 +222,75 @@ async function fetchTimeout(url: string, init: RequestInit, ms: number): Promise
     }
 }
 
+/** How long a streamed answer may pause between pieces before it counts as stalled. */
+const IDLE_MS = 30000;
+/** The longest one answer may take in all, even while it keeps coming. */
+const TOTAL_MS = 5 * 60 * 1000;
+
+function feedLines(text: string, onEvent: (d: unknown) => void): void {
+    text.split(/\r?\n/).forEach((line) => {
+        if (!line.startsWith('data:')) return;
+        const d = line.slice(5).trim();
+        if (d && d !== '[DONE]') onEvent(JSON.parse(d));
+    });
+}
+
+/**
+ * Sends a request whose answer is streamed in pieces. Waits up to `firstMs` for the first piece, then keeps reading
+ * as long as pieces keep coming: a long answer that is still being written is never cut off by a clock, and one that
+ * stalls (nothing for 30 seconds) is noticed at once. An answer sent whole (not streamed) is read too.
+ */
+async function postStream(url: string, init: RequestInit, firstMs: number, onEvent: (d: unknown) => void): Promise<Response> {
+    const ctl = new AbortController();
+    let timer = setTimeout(() => ctl.abort(), Math.max(1000, firstMs));
+    const total = setTimeout(() => ctl.abort(), TOTAL_MS);
+    const arm = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => ctl.abort(), IDLE_MS);
+    };
+    try {
+        const res = await fetch(url, { ...init, signal: ctl.signal });
+        if (!res.ok) return res;
+        const ct = res.headers.get('content-type') || '';
+        if (!res.body || !/event-stream/i.test(ct)) {
+            const t = await res.text();
+            if (/^\s*(data:|event:)/.test(t)) feedLines(t, onEvent);
+            else onEvent(JSON.parse(t));
+            return res;
+        }
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let nl = buf.indexOf('\n');
+            while (nl >= 0) {
+                const line = buf.slice(0, nl).replace(/\r$/, '');
+                buf = buf.slice(nl + 1);
+                if (line.startsWith('data:')) {
+                    const d = line.slice(5).trim();
+                    if (d && d !== '[DONE]') {
+                        onEvent(JSON.parse(d));
+                        arm();
+                    }
+                }
+                nl = buf.indexOf('\n');
+            }
+        }
+        buf += dec.decode();
+        if (buf.trim()) feedLines(buf, onEvent);
+        return res;
+    } catch (e) {
+        if (ctl.signal.aborted || (e as Error).name === 'AbortError') throw new Error('TIMEOUT');
+        throw e;
+    } finally {
+        clearTimeout(timer);
+        clearTimeout(total);
+    }
+}
+
 function keyTag(key: string): string {
     return key.slice(0, 6) + key.length + key.slice(-4);
 }
@@ -258,6 +327,10 @@ async function geminiError(res: Response): Promise<Error> {
     } catch {
         // no body
     }
+    return geminiErrorOf({ status: res.status }, body);
+}
+
+function geminiErrorOf(res: { status: number }, body: { error?: { message?: string; status?: string; details?: Record<string, unknown>[] } }): Error {
     const msg = (body.error && body.error.message) || '';
     const raw = JSON.stringify(body);
     if (res.status === 429) {
@@ -368,11 +441,30 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         // this length normally comes well within it, and waiting the whole minute for a struggling model costs the most.
         const left = deadline - Date.now();
         const budget = shaky(models[i]) && i + 1 < models.length ? Math.min(left, 20000 + req.maxTokens * 4) : left;
+        // The answer streams in pieces: it may take as long as it keeps coming (see postStream).
+        let streamed = '';
+        let finish = '';
+        let usage: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number } = {};
+        let streamErr: { code?: number; message?: string; status?: string } | null = null;
         try {
-            res = await fetchTimeout(
-                BASE + 'models/' + models[i] + ':generateContent',
+            res = await postStream(
+                BASE + 'models/' + models[i] + ':streamGenerateContent?alt=sse',
                 { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) },
                 budget,
+                (ev) => {
+                    const d = ev as {
+                        error?: { code?: number; message?: string; status?: string };
+                        candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
+                        usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+                    };
+                    if (d.error) streamErr = d.error;
+                    const c = (d.candidates || [])[0];
+                    if (c) {
+                        streamed += ((c.content && c.content.parts) || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+                        if (c.finishReason) finish = c.finishReason;
+                    }
+                    if (d.usageMetadata) usage = d.usageMetadata;
+                },
             );
         } catch (e) {
             const timedOut = (e as Error).message === 'TIMEOUT';
@@ -383,24 +475,24 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             if (timedOut && budget < left - 1000 && deadline - Date.now() > 8000) continue;
             throw e;
         }
-        if (res.ok) {
-            const data = (await res.json()) as {
-                candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
-                usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
-            };
-            const u = data.usageMetadata || {};
+        if (res.ok && !streamErr) {
+            const u = usage;
             const tok = { inTok: u.promptTokenCount || 0, outTok: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) };
-            const c = (data.candidates || [])[0];
-            const text = ((c && c.content && c.content.parts) || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
-            if (!text && c && c.finishReason && c.finishReason !== 'STOP') {
-                done(false, 'other', 'stopped (' + c.finishReason + ')');
-                throw new Error('Gemini stopped (' + c.finishReason + '). Please try again.');
+            const text = streamed;
+            if ((!text || finish === 'MAX_TOKENS') && finish && finish !== 'STOP') {
+                done(false, 'other', 'stopped (' + finish + ')');
+                throw new Error('Gemini stopped (' + finish + '). Please try again.');
             }
             done(true, undefined, undefined, tok);
             clearTrouble(models[i]);
             return text;
         }
-        const err = (await geminiError(res)) as Error & { modelGone?: boolean; schemaProblem?: boolean; thinkingProblem?: boolean };
+        const se = streamErr as { code?: number; message?: string; status?: string } | null;
+        const err = (se ? geminiErrorOf({ status: se.code || 500 }, { error: se }) : await geminiError(res)) as Error & {
+            modelGone?: boolean;
+            schemaProblem?: boolean;
+            thinkingProblem?: boolean;
+        };
         // A missing model says less than an earlier "busy" or "limit reached", so it does not replace that message.
         if (!(err.modelGone && lastErr)) lastErr = err;
         if (err instanceof AiSetupError) {
@@ -583,27 +675,58 @@ async function claude(key: string, req: GeminiReq, room?: number): Promise<strin
     };
     if (req.system) body.system = req.system;
     if (req.schema && useSchema) body.output_config = { format: { type: 'json_schema', schema: claudeSchema(req.schema) } };
+    // Streamed: a long answer may take as long as it keeps coming (see postStream).
+    body.stream = true;
     const t0 = Date.now();
     const done = (ok: boolean, why?: string, detail?: string, tok?: { inTok: number; outTok: number }) =>
         logCall({ at: t0, ms: Date.now() - t0, model: CLAUDE_MODEL, ok, why, detail, ...(tok || {}) });
     let res: Response;
+    let text = '';
+    let stop = '';
+    const usage: { input_tokens?: number; output_tokens?: number; cache_creation_input_tokens?: number; cache_read_input_tokens?: number } = {};
+    let streamErr: { type?: string; message?: string } | null = null;
     try {
-        // A new answer format is prepared by Claude the first time it is used, so the first request gets more time.
-        res = await fetchTimeout(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, timeLimit(req.maxTokens) + 30000);
+        // A new answer format is prepared by Claude before it starts writing, so the first piece may take a while.
+        res = await postStream(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, useSchema ? 90000 : 60000, (ev) => {
+            const d = ev as {
+                type?: string;
+                message?: { usage?: typeof usage };
+                delta?: { type?: string; text?: string; stop_reason?: string };
+                usage?: typeof usage;
+                error?: { type?: string; message?: string };
+                content?: { type?: string; text?: string }[];
+                stop_reason?: string;
+            };
+            if (d.type === 'message_start' && d.message && d.message.usage) Object.assign(usage, d.message.usage);
+            else if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'text_delta') text += d.delta.text || '';
+            else if (d.type === 'message_delta') {
+                if (d.delta && d.delta.stop_reason) stop = d.delta.stop_reason;
+                if (d.usage) Object.assign(usage, d.usage);
+            } else if (d.type === 'error') streamErr = d.error || { message: 'error' };
+            else if (d.type === 'message') {
+                // the whole answer at once (not streamed)
+                text = (d.content || []).filter((b) => b.type === 'text').map((b) => b.text || '').join('');
+                stop = d.stop_reason || '';
+                if (d.usage) Object.assign(usage, d.usage);
+            }
+        });
     } catch (e) {
         const timedOut = (e as Error).message === 'TIMEOUT';
         done(false, timedOut ? 'slow' : 'network', timedOut ? undefined : 'no connection');
         throw e;
     }
+    const se = streamErr as { type?: string; message?: string } | null;
+    if (se) {
+        // An error in the middle of the answer (usually "overloaded").
+        const busy = /overloaded|api_error/i.test(se.type || '');
+        done(false, busy ? 'busy' : 'other', busy ? undefined : 'stopped: ' + (se.message || se.type || 'error').slice(0, 60));
+        if (busy) throw new AiBusyError('Claude is very busy right now. Please wait a minute, then use "Retry failed parts".');
+        throw new Error('Claude: ' + (se.message || 'the answer stopped'));
+    }
     if (res.ok) {
-        const data = (await res.json()) as {
-            content?: { type?: string; text?: string }[];
-            stop_reason?: string;
-            usage?: { input_tokens?: number; output_tokens?: number; cache_creation_input_tokens?: number; cache_read_input_tokens?: number };
-        };
-        const u = data.usage || {};
+        const u = usage;
         const tok = { inTok: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), outTok: u.output_tokens || 0 };
-        const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text || '').join('');
+        const data = { stop_reason: stop };
         // Cut off: once more with twice the room (only the tokens written are paid).
         const had = body.max_tokens as number;
         if (data.stop_reason === 'max_tokens' && had < CLAUDE_MAX_OUT) {
@@ -652,13 +775,25 @@ async function claude(key: string, req: GeminiReq, room?: number): Promise<strin
  * an error), the same request goes to Gemini, so the plan still finishes; the speed report shows which model wrote what.
  */
 async function ask(key: string, claudeKey: string, req: GeminiReq): Promise<string> {
-    if (!claudeKey) return gemini(key, req);
+    return askRead(key, claudeKey, req, (t) => t);
+}
+
+/** Like ask, and `read` turns the answer into what the caller needs; an answer it cannot read also goes to the backup. */
+async function askRead<T>(key: string, claudeKey: string, req: GeminiReq, read: (text: string) => T): Promise<T> {
+    if (!claudeKey) return read(await gemini(key, req));
     try {
-        return await claude(claudeKey, req);
+        return read(await claude(claudeKey, req));
     } catch (e) {
         if (!key) throw e;
-        return gemini(key, req);
+        return read(await gemini(key, req));
     }
+}
+
+/** A JSON answer as an object, or an error the app reports (and tries once or twice more). */
+function readJson(text: string): object {
+    const parsed = parseJson(text);
+    if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
+    return parsed;
 }
 
 /** Puts back fixed-choice spellings after Claude (harmless for Gemini answers). */
@@ -677,13 +812,14 @@ function parseJson(text: string): unknown {
     } catch {
         // fall through
     }
-    const start = t.indexOf('{');
+    // JSON with words around it (an answer written as text): try each "{" from the start, up to the last "}".
     const end = t.lastIndexOf('}');
-    if (start >= 0 && end > start) {
+    let start = t.indexOf('{');
+    for (let n = 0; start >= 0 && start < end && n < 25; n++) {
         try {
             return JSON.parse(t.slice(start, end + 1));
         } catch {
-            return null;
+            start = t.indexOf('{', start + 1);
         }
     }
     return null;
@@ -711,15 +847,18 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
     const key = await geminiKey(o.key || '');
     const ck = (o.claudeKey || '').trim();
     if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
-    const text = await ask(key, ck, {
-        system: o.system,
-        parts: [{ text: o.content ? o.prompt + '\n\nCONTENT TO READ:\n' + o.content : o.prompt }],
-        maxTokens: o.maxTokens,
-        schema: o.schema,
-        prefer: o.prefer,
-    });
-    const parsed = parseJson(text);
-    if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
+    const parsed = await askRead(
+        key,
+        ck,
+        {
+            system: o.system,
+            parts: [{ text: o.content ? o.prompt + '\n\nCONTENT TO READ:\n' + o.content : o.prompt }],
+            maxTokens: o.maxTokens,
+            schema: o.schema,
+            prefer: o.prefer,
+        },
+        readJson,
+    );
     return cleanParsed(parsed, o.schema);
 }
 
@@ -736,9 +875,7 @@ export async function aiJsonParts(o: {
     const key = await geminiKey(o.key || '');
     const ck = (o.claudeKey || '').trim();
     if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
-    const text = await ask(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer });
-    const parsed = parseJson(text);
-    if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
+    const parsed = await askRead(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer }, readJson);
     return cleanParsed(parsed, o.schema);
 }
 
