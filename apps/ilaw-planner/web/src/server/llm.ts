@@ -555,12 +555,22 @@ async function claudeError(res: Response): Promise<Error> {
     if (res.status === 404) return new AiSetupError('Claude Haiku 5.5 is not available to this Claude key (' + (msg || 'not found') + ').');
     const e = new Error('Claude: ' + (msg || 'error ' + res.status)) as Error & { statusCode?: number; schemaProblem?: boolean };
     e.statusCode = res.status;
-    e.schemaProblem = res.status === 400 && /schema|output_config|format|compil|complex/i.test(msg);
+    e.schemaProblem = res.status === 400 && !/max_tokens/i.test(msg) && /schema|output_config|format|compil|complex/i.test(msg);
     return e;
 }
 
+/**
+ * Room for Claude's answer. Claude counts text in smaller pieces than Gemini (more tokens for the same words), so the
+ * limits made for Gemini cut Claude's answers off. Only the tokens actually written are paid, so the room is generous.
+ */
+function claudeRoom(maxTokens: number): number {
+    return Math.min(CLAUDE_MAX_OUT, Math.round(maxTokens * 2) + 2000);
+}
+/** The most Claude may write in one answer (lowered if the model says its limit is smaller). */
+let CLAUDE_MAX_OUT = 32000;
+
 /** One Claude request (Haiku 5.5). Schemas Claude cannot take are sent as text instead (once, then remembered). */
-async function claude(key: string, req: GeminiReq): Promise<string> {
+async function claude(key: string, req: GeminiReq, room?: number): Promise<string> {
     const tag = keyTag(key);
     if ((claudeOffUntil.get(tag) || 0) > Date.now()) throw new AiSetupError('Claude is not available with this key right now.');
     const sig = req.schema ? schemaSig(req.schema) : '';
@@ -568,7 +578,7 @@ async function claude(key: string, req: GeminiReq): Promise<string> {
     const schemaText = req.schema && !useSchema ? 'Return only JSON (no other text) that matches this JSON Schema:\n' + JSON.stringify(req.schema) : '';
     const body: Record<string, unknown> = {
         model: CLAUDE_MODEL,
-        max_tokens: Math.min(16000, req.maxTokens + 1024),
+        max_tokens: room || claudeRoom(req.maxTokens),
         messages: [{ role: 'user', content: claudeContent(req.parts, schemaText) }],
     };
     if (req.system) body.system = req.system;
@@ -579,7 +589,7 @@ async function claude(key: string, req: GeminiReq): Promise<string> {
     let res: Response;
     try {
         // A new answer format is prepared by Claude the first time it is used, so the first request gets more time.
-        res = await fetchTimeout(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, timeLimit(req.maxTokens) + (useSchema ? 30000 : 0));
+        res = await fetchTimeout(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, timeLimit(req.maxTokens) + 30000);
     } catch (e) {
         const timedOut = (e as Error).message === 'TIMEOUT';
         done(false, timedOut ? 'slow' : 'network', timedOut ? undefined : 'no connection');
@@ -594,6 +604,12 @@ async function claude(key: string, req: GeminiReq): Promise<string> {
         const u = data.usage || {};
         const tok = { inTok: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), outTok: u.output_tokens || 0 };
         const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text || '').join('');
+        // Cut off: once more with twice the room (only the tokens written are paid).
+        const had = body.max_tokens as number;
+        if (data.stop_reason === 'max_tokens' && had < CLAUDE_MAX_OUT) {
+            done(false, 'other', 'answer too long, asked again with more room', tok);
+            return claude(key, req, Math.min(CLAUDE_MAX_OUT, had * 2));
+        }
         if (data.stop_reason === 'max_tokens' || data.stop_reason === 'refusal') {
             done(false, 'other', 'stopped (' + data.stop_reason + ')', tok);
             throw new Error(data.stop_reason === 'refusal' ? 'Claude did not write this part. Please try again.' : 'Claude\'s answer was too long and was cut off. Please try again.');
@@ -618,7 +634,14 @@ async function claude(key: string, req: GeminiReq): Promise<string> {
     if (err.schemaProblem && useSchema) {
         done(false, 'other', 'answer format refused');
         claudeNoSchema.add(sig);
-        return claude(key, req);
+        return claude(key, req, room);
+    }
+    // The model can write less than asked: use its own limit from now on.
+    const lim = err.message.match(/max_tokens[^0-9]*\d+[^0-9]+(\d{4,6})/i);
+    if (err.statusCode === 400 && lim && Number(lim[1]) < (body.max_tokens as number)) {
+        done(false, 'other', 'answer room too large, using ' + lim[1]);
+        CLAUDE_MAX_OUT = Number(lim[1]);
+        return claude(key, req, Math.min(CLAUDE_MAX_OUT, body.max_tokens as number));
     }
     done(false, 'other', 'error ' + (err.statusCode || '') + ': ' + err.message.replace(/^Claude: /, '').slice(0, 80));
     throw err;

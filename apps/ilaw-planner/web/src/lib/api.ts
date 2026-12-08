@@ -72,22 +72,42 @@ export function saveClaudeKey(key: string): void {
     }
 }
 
-/** The teacher chose to write plans with Claude Haiku 5.5 (and has a Claude key). */
-export function claudeOn(): boolean {
+const AI_MODE_STORE = 'ilaw.aiMode';
+
+/**
+ * Which AI writes the plans: Gemini; Claude only (Gemini is never used); or Claude with the Gemini key as the backup
+ * for a part Claude cannot make.
+ */
+export type AiMode = 'gemini' | 'claude' | 'claude+gemini';
+
+export function loadAiMode(): AiMode {
     try {
-        return localStorage.getItem(CLAUDE_ON_STORE) === '1' && !!loadClaudeKey();
+        const m = localStorage.getItem(AI_MODE_STORE);
+        if (m === 'gemini' || m === 'claude' || m === 'claude+gemini') return m;
+        // Before the choice existed: Claude switched on meant Claude.
+        return localStorage.getItem(CLAUDE_ON_STORE) === '1' ? 'claude' : 'gemini';
     } catch {
-        return false;
+        return 'gemini';
     }
 }
 
-export function setClaudeOn(on: boolean): void {
+export function saveAiMode(m: AiMode): void {
     try {
-        if (on) localStorage.setItem(CLAUDE_ON_STORE, '1');
-        else localStorage.removeItem(CLAUDE_ON_STORE);
+        localStorage.setItem(AI_MODE_STORE, m);
+        localStorage.removeItem(CLAUDE_ON_STORE);
     } catch {
         // storage blocked
     }
+}
+
+/** Claude writes the plans (the teacher chose it and has a Claude key). */
+export function claudeOn(): boolean {
+    return loadAiMode() !== 'gemini' && !!loadClaudeKey();
+}
+
+/** Claude only: no Gemini key is sent at all. */
+export function claudeOnly(): boolean {
+    return loadAiMode() === 'claude' && !!loadClaudeKey();
 }
 
 /** Parts of a plan that can use their own Gemini key (from a separate Google Cloud project, so they have their own free limit). */
@@ -174,8 +194,9 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
     // With ILAW accounts, the admin decides: AI on or paused, and the key (the one they gave, or the teacher's own).
     let key = own;
     try {
-        key = await aiKey(own || (claude ? CLAUDE_ONLY : ''));
-        if (key === CLAUDE_ONLY) key = '';
+        // Claude only: the account check still runs (AI on, own keys allowed), but no Gemini key goes with the request.
+        key = await aiKey(claude && claudeOnly() ? CLAUDE_ONLY : own || (claude ? CLAUDE_ONLY : ''));
+        if (key === CLAUDE_ONLY || (claude && claudeOnly())) key = '';
     } catch (e) {
         const blocked = new Error((e as Error).message) as ApiError;
         blocked.setup = true;
@@ -254,7 +275,13 @@ export async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
             let wait = Math.min(20, 2 * fails);
             if (status === 429 && !e.daily) wait = Math.min(45, Math.max(4, e.retryAfter || 15));
             else if (status === 503) wait = Math.min(30, Math.max(5, e.retryAfter || 8) + 3 * (fails - 1));
-            if (retryListener) retryListener('The AI is busy right now. The app is waiting and trying again; please keep this page open.');
+            if (retryListener) {
+                retryListener(
+                    status === 503 || status === 429
+                        ? 'The AI is busy right now. The app is waiting and trying again; please keep this page open.'
+                        : 'A part did not come through (' + (e.message || 'error').slice(0, 90) + '). The app is trying again; please keep this page open.',
+                );
+            }
             const ms = wait * 1000 + Math.random() * 1500;
             waits.push({ at: Date.now(), ms });
             if (waits.length > 400) waits.splice(0, waits.length - 400);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { KEY_PARTS, claudeOn, loadClaudeKey, loadOwnKey, loadPartKeys, post, saveClaudeKey, saveOwnKey, savePartKey, setClaudeOn } from '../lib/api';
-import type { KeyPart } from '../lib/api';
+import { KEY_PARTS, loadAiMode, loadClaudeKey, loadOwnKey, loadPartKeys, post, saveAiMode, saveClaudeKey, saveOwnKey, savePartKey } from '../lib/api';
+import type { AiMode, KeyPart } from '../lib/api';
 import { Spinner, inputCls } from './ui';
 import { accountsOn, cachedAccount } from '../lib/account';
 
@@ -18,7 +18,16 @@ export default function AiPanel() {
     const [checking, setChecking] = useState(false);
     const [own, setOwn] = useState(loadOwnKey);
     const [draft, setDraft] = useState('');
-    const [editing, setEditing] = useState(() => !loadOwnKey());
+    const [editing, setEditing] = useState(() => !loadOwnKey() && !loadClaudeKey());
+    const [claudeKey, setClaudeKey] = useState(loadClaudeKey);
+    const [mode, setModeState] = useState<AiMode>(loadAiMode);
+    const setMode = (m: AiMode) => {
+        saveAiMode(m);
+        setModeState(m);
+    };
+    // Which AI writes the plans now (Claude needs its key).
+    const usesClaude = !!claudeKey && mode !== 'gemini';
+    const claudeOnlyNow = usesClaude && mode === 'claude';
 
     const check = async () => {
         setChecking(true);
@@ -45,14 +54,40 @@ export default function AiPanel() {
           ? 'Google Gemini' + (given ? ' (the key your ILAW admin gave you)' : ' (your own key)') + (status.model ? ' · ' + status.model : '')
           : status.message;
 
+    const claudeAllowed = !ownOff && (!acct || acct.own_key_allowed);
     return (
         <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm">
             <p className="font-semibold text-stone-800">AI service</p>
-            <p className="flex items-center gap-2 text-stone-700" role="status">
-                {checking && <Spinner className="text-amber-600" />}
-                {checking ? 'Checking...' : status ? (status.ok ? label : status.message) : ''}
-            </p>
-            {status && status.ok && status.provider === 'gemini' && (
+            {claudeAllowed && claudeKey && (
+                <fieldset className="space-y-1 rounded-lg border border-stone-200 bg-white px-2.5 py-2" aria-label="AI for my plans">
+                    <legend className="px-1 text-xs font-semibold text-stone-800">AI for my plans</legend>
+                    {(
+                        [
+                            ['claude', 'Claude Haiku 5.5 only', 'Gemini is never used.'],
+                            ['claude+gemini', 'Claude Haiku 5.5, with Gemini as the backup', 'A part Claude cannot make is made with your Gemini key.'],
+                            ['gemini', 'Google Gemini', 'Your Gemini key(s) below.'],
+                        ] as [AiMode, string, string][]
+                    ).map(([m, title, note]) => (
+                        <label key={m} className="flex items-start gap-2 text-xs text-stone-700">
+                            <input type="radio" name="ai-mode" className="mt-0.5" checked={mode === m} onChange={() => setMode(m)} />
+                            <span>
+                                <b>{title}</b> <span className="text-stone-500">{note}</span>
+                            </span>
+                        </label>
+                    ))}
+                </fieldset>
+            )}
+            {usesClaude ? (
+                <p className="text-stone-700" role="status">
+                    Plans are written by Claude Haiku 5.5 (your own key){claudeOnlyNow ? '; Gemini is not used.' : ', with Gemini as the backup.'}
+                </p>
+            ) : (
+                <p className="flex items-center gap-2 text-stone-700" role="status">
+                    {checking && <Spinner className="text-amber-600" />}
+                    {checking ? 'Checking...' : status ? (status.ok ? label : status.message) : ''}
+                </p>
+            )}
+            {!usesClaude && status && status.ok && status.provider === 'gemini' && (
                 <p className="text-xs text-stone-500">
                     The free tier allows a limited number of requests per minute and per day (the daily limit resets at 4:00 PM Philippine time). A 5-session plan needs
                     about 20-30 requests.
@@ -108,8 +143,16 @@ export default function AiPanel() {
                     </div>
                 </div>
             )}
-            {!given && !ownOff && <PartKeys />}
-            {!ownOff && (!acct || acct.own_key_allowed) && <ClaudeKey hasGemini={given || !!own} />}
+            {!given && !ownOff && !claudeOnlyNow && <PartKeys />}
+            {claudeAllowed && (
+                <ClaudeKey
+                    onChange={(k) => {
+                        setClaudeKey(k);
+                        // A new Claude key: write with Claude only (Gemini stays saved for switching back). No key: Gemini.
+                        setMode(k ? 'claude' : 'gemini');
+                    }}
+                />
+            )}
         </div>
     );
 }
@@ -118,9 +161,8 @@ export default function AiPanel() {
  * Optional: write the plans with Claude Haiku 5.5 (the teacher's own paid key from platform.claude.com). The Gemini key
  * stays as the backup: when Claude cannot answer (credits used up, busy, an error), that part is made with Gemini.
  */
-function ClaudeKey(props: { hasGemini: boolean }) {
+function ClaudeKey(props: { onChange: (key: string) => void }) {
     const [saved, setSaved] = useState(loadClaudeKey);
-    const [on, setOn] = useState(claudeOn);
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState('');
     const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
@@ -141,10 +183,8 @@ function ClaudeKey(props: { hasGemini: boolean }) {
         <div className="space-y-1.5 border-t border-stone-200 pt-2">
             <p className="text-xs font-semibold text-stone-800">Claude (optional, paid)</p>
             <p className="text-xs text-stone-600">
-                Write plans with <b>Claude Haiku 5.5</b> using your own Claude key (about ₱3 for a 3-session plan, from your Claude credits).{' '}
-                {props.hasGemini
-                    ? 'Your Gemini key stays as the backup: a part Claude cannot make (credits used up, busy, an error) is made with Gemini.'
-                    : 'Add a Gemini key too, as a backup for when Claude cannot answer.'}
+                Write plans with <b>Claude Haiku 5.5</b> using your own Claude key (about ₱3 for a 3-session plan, from your Claude credits). Choose above
+                whether Gemini may be the backup.
             </p>
             {!editing ? (
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600">
@@ -189,9 +229,7 @@ function ClaudeKey(props: { hasGemini: boolean }) {
                                 const v = draft.trim();
                                 saveClaudeKey(v);
                                 setSaved(v);
-                                // A new key turns Claude on; removing the key turns it off.
-                                setClaudeOn(!!v);
-                                setOn(!!v);
+                                props.onChange(v);
                                 setDraft('');
                                 setEditing(false);
                                 setResult(null);
@@ -205,19 +243,6 @@ function ClaudeKey(props: { hasGemini: boolean }) {
                         </button>
                     </div>
                 </div>
-            )}
-            {saved && (
-                <label className="flex items-center gap-2 text-xs text-stone-700">
-                    <input
-                        type="checkbox"
-                        checked={on}
-                        onChange={(e) => {
-                            setClaudeOn(e.target.checked);
-                            setOn(e.target.checked);
-                        }}
-                    />
-                    Write my plans with Claude Haiku 5.5
-                </label>
             )}
         </div>
     );
