@@ -179,6 +179,52 @@ function thinkingConfig(t: Think): Record<string, unknown> | null {
 /** Models that refuse ILAW's answer format (a JSON schema): the schema is sent as text to them from then on. */
 const noSchema = new Set<string>();
 
+/**
+ * Answer formats that took too long to prepare (the AI prepares a big format before writing a word; for a session
+ * with an experiment and learning stations this can take minutes): asked as text from then on, remembered across
+ * restarts. Keys: "<model>:<format>".
+ */
+const slowFormats = new Map<string, number>();
+const SLOW_FORMATS_STORE = 'ilaw.slowFormats';
+/** A slow format is asked as text for 3 days, then tried again (the slowness may have been a busy moment). */
+const SLOW_FORMAT_MS = 3 * 24 * 60 * 60 * 1000;
+try {
+    const saved = JSON.parse((typeof localStorage !== 'undefined' && localStorage.getItem(SLOW_FORMATS_STORE)) || '{}') as unknown;
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+        Object.entries(saved as Record<string, unknown>).forEach(([k, t]) => {
+            if (typeof t === 'number' && Date.now() - t < SLOW_FORMAT_MS) slowFormats.set(k, t);
+        });
+    }
+} catch {
+    // nothing saved
+}
+function isSlowFormat(k: string): boolean {
+    const t = slowFormats.get(k);
+    return t !== undefined && Date.now() - t < SLOW_FORMAT_MS;
+}
+function unmarkSlowFormat(k: string): void {
+    if (!slowFormats.delete(k)) return;
+    try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem(SLOW_FORMATS_STORE, JSON.stringify(Object.fromEntries(slowFormats.entries())));
+    } catch {
+        // only this run remembers
+    }
+}
+function markSlowFormat(k: string): void {
+    slowFormats.set(k, Date.now());
+    try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem(SLOW_FORMATS_STORE, JSON.stringify(Object.fromEntries(Array.from(slowFormats.entries()).slice(-200))));
+    } catch {
+        // only this run remembers
+    }
+}
+
+/** Which AI an error came from, for the message the teacher sees. */
+function fromAi<E>(e: E, name: string): E {
+    if (e && typeof e === 'object' && !(e as { aiName?: string }).aiName) (e as { aiName?: string }).aiName = name;
+    return e;
+}
+
 /** One AI request, for the speed report. */
 export interface AiCall {
     at: number;
@@ -411,15 +457,18 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     const models = pool.map((m, i) => ({ m, i, r: rank(m) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.m);
     // A model that thinks a little (3.8 Flash) gets a little more time.
     const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
-    const deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
+    let deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
     let lastErr: Error | null = null;
+    // The format being tried as text after it was too slow (if that is slow too, the model was the cause, not the format).
+    let formatRetry = '';
     for (let i = 0; i < models.length; i++) {
         if (deadline - Date.now() < 3000) break;
         // The models that work for this key have reached their free limit, and the rest were just busy or too slow:
         // say so now (the app waits for the limit, or tells the teacher) instead of waiting on a struggling model.
         if (lastErr instanceof AiQuotaError && (isBusy(models[i]) || shaky(models[i]))) break;
         const think = thinkFor(models[i]);
-        const useSchema = !!req.schema && !noSchema.has(models[i]);
+        const fmt = req.schema ? models[i] + ':' + schemaSig(req.schema) : '';
+        const useSchema = !!req.schema && !noSchema.has(models[i]) && !isSlowFormat(fmt);
         const parts = req.parts.slice();
         if (req.schema && !useSchema && typeof parts[0].text === 'string') {
             parts[0] = { text: parts[0].text + '\n\nReturn only JSON that matches this JSON Schema:\n' + JSON.stringify(req.schema) };
@@ -468,6 +517,22 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             );
         } catch (e) {
             const timedOut = (e as Error).message === 'TIMEOUT';
+            // Nothing came at all while a big answer format was in use: the format is the likely cause. Ask the same
+            // model again at once with the format as text (remembered for next time).
+            // Only when the model has been answering (a struggling model is the likelier cause) and had its full time.
+            if (timedOut && useSchema && !streamed && !shaky(models[i]) && budget >= left - 1000) {
+                done(false, 'slow', 'answer format too slow to prepare; asked as text');
+                formatRetry = fmt;
+                markSlowFormat(fmt);
+                // The asking-as-text try gets its own full time.
+                deadline = Date.now() + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
+                i--;
+                continue;
+            }
+            if (timedOut && formatRetry && !streamed) {
+                unmarkSlowFormat(formatRetry);
+                formatRetry = '';
+            }
             // Too slow (usually high demand): the next requests start with another model for a while.
             if (timedOut) markTrouble(models[i], true);
             done(false, timedOut ? 'slow' : 'network', timedOut ? undefined : 'no connection');
@@ -535,7 +600,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         done(false, 'other', 'error ' + ((err as Error & { statusCode?: number }).statusCode || '') + ': ' + err.message.replace(/^Gemini: /, '').slice(0, 80));
         throw err;
     }
-    throw lastErr || new Error('TIMEOUT');
+    throw fromAi(lastErr || new Error('TIMEOUT'), 'Gemini');
 }
 
 // ---------- Claude (optional, paid: the teacher's own key from platform.claude.com) ----------
@@ -666,8 +731,12 @@ async function claude(key: string, req: GeminiReq, room?: number): Promise<strin
     const tag = keyTag(key);
     if ((claudeOffUntil.get(tag) || 0) > Date.now()) throw new AiSetupError('Claude is not available with this key right now.');
     const sig = req.schema ? schemaSig(req.schema) : '';
-    const useSchema = !!req.schema && !claudeNoSchema.has(sig);
-    const schemaText = req.schema && !useSchema ? 'Return only JSON (no other text) that matches this JSON Schema:\n' + JSON.stringify(req.schema) : '';
+    const useSchema = !!req.schema && !claudeNoSchema.has(sig) && !isSlowFormat(CLAUDE_MODEL + ':' + sig);
+    const schemaText =
+        req.schema && !useSchema
+            ? 'Return only one JSON object (no markdown, no comments, no other text) that matches this JSON Schema. Escape quotes and line breaks inside strings.\nJSON Schema:\n' +
+              JSON.stringify(req.schema)
+            : '';
     const body: Record<string, unknown> = {
         model: CLAUDE_MODEL,
         max_tokens: room || claudeRoom(req.maxTokens),
@@ -687,7 +756,7 @@ async function claude(key: string, req: GeminiReq, room?: number): Promise<strin
     let streamErr: { type?: string; message?: string } | null = null;
     try {
         // A new answer format is prepared by Claude before it starts writing, so the first piece may take a while.
-        res = await postStream(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, useSchema ? 90000 : 60000, (ev) => {
+        res = await postStream(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, useSchema ? 60000 : 45000, (ev) => {
             const d = ev as {
                 type?: string;
                 message?: { usage?: typeof usage };
@@ -712,8 +781,21 @@ async function claude(key: string, req: GeminiReq, room?: number): Promise<strin
         });
     } catch (e) {
         const timedOut = (e as Error).message === 'TIMEOUT';
+        // Nothing written yet while the answer format was being prepared: ask again at once with the format as text
+        // (remembered for next time).
+        if (timedOut && useSchema && !text) {
+            done(false, 'slow', 'answer format too slow to prepare; asked as text');
+            markSlowFormat(CLAUDE_MODEL + ':' + sig);
+            try {
+                return await claude(key, req, room);
+            } catch (e2) {
+                // Slow as text too: Claude itself was slow, not the format.
+                if ((e2 as Error).message === 'TIMEOUT') unmarkSlowFormat(CLAUDE_MODEL + ':' + sig);
+                throw e2;
+            }
+        }
         done(false, timedOut ? 'slow' : 'network', timedOut ? undefined : 'no connection');
-        throw e;
+        throw fromAi(e, 'Claude Haiku 5.5');
     }
     const se = streamErr as { type?: string; message?: string } | null;
     if (se) {
@@ -780,12 +862,19 @@ async function ask(key: string, claudeKey: string, req: GeminiReq): Promise<stri
 
 /** Like ask, and `read` turns the answer into what the caller needs; an answer it cannot read also goes to the backup. */
 async function askRead<T>(key: string, claudeKey: string, req: GeminiReq, read: (text: string) => T): Promise<T> {
-    if (!claudeKey) return read(await gemini(key, req));
+    const viaGemini = async () => {
+        try {
+            return read(await gemini(key, req));
+        } catch (e) {
+            throw fromAi(e, 'Gemini');
+        }
+    };
+    if (!claudeKey) return viaGemini();
     try {
         return read(await claude(claudeKey, req));
     } catch (e) {
-        if (!key) throw e;
-        return read(await gemini(key, req));
+        if (!key) throw fromAi(e, 'Claude Haiku 5.5');
+        return viaGemini();
     }
 }
 

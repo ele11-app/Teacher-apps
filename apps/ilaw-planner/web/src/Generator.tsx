@@ -27,7 +27,7 @@ import { DEFAULT_FORM, MATERIALS, STRATEGY_FROM_STYLE, sessionCountOf, testMinut
 import { readStrategies } from './server/strategies';
 import { flowGaps, gapNames, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
 import type { Gap } from './lib/strategies';
-import { claudeOn, errorMessage, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
+import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
 import { speedReport } from './lib/speed';
 import type { SpeedReport } from './lib/speed';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems } from './lib/game';
@@ -1569,7 +1569,8 @@ export default function Generator({
 
         // With separate keys for the parts (each project has its own per-minute limit), or with Claude (high limits on a
         // paid key), every session can be made at once.
-        const pool = claudeOn() || Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
+        // A paid Gemini key: every session at once.
+        const pool = geminiPaid() ? Math.max(5, sessionJobs.length + keptJobs.length) : claudeOn() || Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
         await Promise.all([runPool([...sessionJobs, ...keptJobs], pool), testJob(), ptJob()]);
         setStage('done');
         // The time on the review screen is the teacher's, so it is not counted.

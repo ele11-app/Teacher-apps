@@ -1,5 +1,18 @@
 import { useEffect, useState } from 'react';
-import { KEY_PARTS, loadAiMode, loadClaudeKey, loadOwnKey, loadPartKeys, post, saveAiMode, saveClaudeKey, saveOwnKey, savePartKey } from '../lib/api';
+import {
+    KEY_PARTS,
+    geminiPaid,
+    loadAiMode,
+    loadClaudeKey,
+    loadOwnKey,
+    loadPartKeys,
+    post,
+    saveAiMode,
+    saveClaudeKey,
+    saveOwnKey,
+    savePartKey,
+    setGeminiPaid,
+} from '../lib/api';
 import type { AiMode, KeyPart } from '../lib/api';
 import { Spinner, inputCls } from './ui';
 import { accountsOn, cachedAccount } from '../lib/account';
@@ -27,6 +40,11 @@ export default function AiPanel() {
     };
     // Which AI writes the plans now (Claude needs its key).
     const usesClaude = !!claudeKey && mode !== 'gemini';
+    const [paid, setPaidState] = useState(geminiPaid);
+    const setPaid = (on: boolean) => {
+        setGeminiPaid(on);
+        setPaidState(on);
+    };
     const claudeOnlyNow = usesClaude && mode === 'claude';
 
     const check = async () => {
@@ -51,7 +69,7 @@ export default function AiPanel() {
     const label = !status
         ? ''
         : status.provider === 'gemini'
-          ? 'Google Gemini' + (given ? ' (the key your ILAW admin gave you)' : ' (your own key)') + (status.model ? ' · ' + status.model : '')
+          ? 'Google Gemini' + (given ? ' (the key your ILAW admin gave you' : ' (your own key') + (paid ? ', paid)' : ')') + (status.model ? ' · ' + status.model : '')
           : status.message;
 
     const claudeAllowed = !ownOff && (!acct || acct.own_key_allowed);
@@ -87,7 +105,7 @@ export default function AiPanel() {
                     {checking ? 'Checking...' : status ? (status.ok ? label : status.message) : ''}
                 </p>
             )}
-            {!usesClaude && status && status.ok && status.provider === 'gemini' && (
+            {!usesClaude && status && status.ok && status.provider === 'gemini' && !paid && (
                 <p className="text-xs text-stone-500">
                     The free tier allows a limited number of requests per minute and per day (the daily limit resets at 4:00 PM Philippine time). A 5-session plan needs
                     about 20-30 requests.
@@ -143,7 +161,17 @@ export default function AiPanel() {
                     </div>
                 </div>
             )}
-            {!given && !ownOff && !claudeOnlyNow && <PartKeys />}
+            {!claudeOnlyNow && (given || own) && (
+                <label className="flex items-start gap-2 rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs text-stone-700">
+                    <input type="checkbox" className="mt-0.5" checked={paid} onChange={(e) => setPaid(e.target.checked)} />
+                    <span>
+                        <b>{given ? 'This Gemini key is paid' : 'My main Gemini key' + (own ? ' (…' + own.slice(-4) + ')' : '') + ' is paid'}</b> (billing on, Tier 1 in
+                        Google AI Studio). Every part of the plan uses this key, all sessions are made at the same time, and the learner sheets are written by full
+                        Gemini Flash. About ₱20–25 for a 3-session plan until Dec 31, then about double.
+                    </span>
+                </label>
+            )}
+            {!given && !ownOff && !claudeOnlyNow && !paid && <PartKeys />}
             {claudeAllowed && (
                 <ClaudeKey
                     onChange={(k) => {

@@ -73,6 +73,25 @@ export function saveClaudeKey(key: string): void {
 }
 
 const AI_MODE_STORE = 'ilaw.aiMode';
+const GEMINI_PAID_STORE = 'ilaw.geminiPaid';
+
+/** The teacher's main Gemini key is on a paid plan (billing on, Tier 1): much higher limits. */
+export function geminiPaid(): boolean {
+    try {
+        return localStorage.getItem(GEMINI_PAID_STORE) === '1';
+    } catch {
+        return false;
+    }
+}
+
+export function setGeminiPaid(on: boolean): void {
+    try {
+        if (on) localStorage.setItem(GEMINI_PAID_STORE, '1');
+        else localStorage.removeItem(GEMINI_PAID_STORE);
+    } catch {
+        // storage blocked
+    }
+}
 
 /**
  * Which AI writes the plans: Gemini; Claude only (Gemini is never used); or Claude with the Gemini key as the backup
@@ -82,6 +101,14 @@ export type AiMode = 'gemini' | 'claude' | 'claude+gemini';
 
 export function loadAiMode(): AiMode {
     try {
+        // Once, with the version made for a paid Gemini key: back to Gemini (Claude stays one tap away).
+        if (!localStorage.getItem('ilaw.aiModeBackToGemini')) {
+            localStorage.setItem('ilaw.aiModeBackToGemini', '1');
+            if (localStorage.getItem(AI_MODE_STORE) || localStorage.getItem(CLAUDE_ON_STORE)) {
+                localStorage.setItem(AI_MODE_STORE, 'gemini');
+                localStorage.removeItem(CLAUDE_ON_STORE);
+            }
+        }
         const m = localStorage.getItem(AI_MODE_STORE);
         if (m === 'gemini' || m === 'claude' || m === 'claude+gemini') return m;
         // Before the choice existed: Claude switched on meant Claude.
@@ -178,7 +205,9 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
     // The teacher's own Gemini key goes with each request, so their own free limit is used.
     // PowerPoint, learning materials and group activities use their own key when the teacher saved one for them.
     const part = keyPart || partOf(url, body);
-    const partKey = part ? loadPartKeys()[part] || '' : '';
+    // With a paid main key, every part uses it (the separate free keys would only bring back the free limits).
+    const paid = geminiPaid();
+    const partKey = part && !paid ? loadPartKeys()[part] || '' : '';
     const own = partKey || loadOwnKey();
     if (url !== '/api/ai/status' && typeof navigator !== 'undefined' && navigator.onLine === false) {
         const offline = new Error('You are offline. Making a plan needs the internet (for the AI). Connect to Wi-Fi or mobile data and try again.') as ApiError;
@@ -206,7 +235,7 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
     if (ai) countUse('request');
     const payload =
         body && typeof body === 'object' && !Array.isArray(body)
-            ? { ...(body as Record<string, unknown>), ...(key ? { aiKey: key } : {}), ...(claude ? { aiClaudeKey: claude } : {}) }
+            ? { ...(body as Record<string, unknown>), ...(key ? { aiKey: key } : {}), ...(claude ? { aiClaudeKey: claude } : {}), ...(paid && key ? { aiPaid: true } : {}) }
             : body;
     let res: { status: number; data: unknown };
     try {

@@ -66,26 +66,33 @@ function failure(err: unknown, label: string): RouterResponse {
     if (err instanceof AiSetupError) {
         return json({ error: err.message, setup: true }, 400);
     }
-    const e = err as { statusCode?: number; responseText?: string; message?: string } | null;
+    const e = err as { statusCode?: number; responseText?: string; message?: string; aiName?: string } | null;
     console.error(label + ' failed', e && (e.message || e.statusCode));
+    // Which AI it was (Claude or Gemini), so the teacher and the speed report agree.
+    const by = e && e.aiName ? ' (' + e.aiName + ')' : '';
     if (e && /failed to fetch|networkerror|network request failed|load failed/i.test(e.message || '')) {
         return json({ error: 'The AI could not be reached. Please check your internet connection and try again.', retryAfter: 5 }, 503);
     }
     if (e && e.message === 'TIMEOUT') {
-        return error('The AI took too long to answer. Please check your internet connection and try again.', 504);
+        return error('The AI' + by + ' took too long to answer. Please check your internet connection and try again.', 504);
     }
     if (e && e.statusCode === 429) {
         return error('The AI service is busy right now. Please wait a few seconds and try again.', 429);
     }
     if (e && e.statusCode != null) {
-        return error('The AI service returned an error (' + e.statusCode + '). Please try again.', 502);
+        return error('The AI service' + by + ' returned an error (' + e.statusCode + '). Please try again.', 502);
     }
-    return error((e && e.message) || 'The AI request failed. Please try again.', 502);
+    return error(((e && e.message) || 'The AI request failed. Please try again.') + by, 502);
 }
 
 /** The teacher's own Gemini key, saved on this phone (never logged or returned). */
 function keyOf(body: Record<string, unknown>): string {
     return typeof body.aiKey === 'string' ? body.aiKey.trim().slice(0, 200) : '';
+}
+
+/** The teacher's main Gemini key is on a paid plan (billing on): no need to save the free limit for the main parts. */
+function paidOf(body: Record<string, unknown>): boolean {
+    return body.aiPaid === true;
 }
 
 /** The teacher's own Claude key, when they chose Claude in step 7 (never logged or returned). */
@@ -158,7 +165,8 @@ export async function handleFrameExtras(ctx: RouterContext): Promise<RouterRespo
             temperature: 0.5,
             fresh: body.fresh === true,
             key: keyOf(body), claudeKey: claudeOf(body),
-            prefer: 'lite',
+            // With a paid key, the learner context, resources and references are written by full Flash (better).
+            prefer: paidOf(body) ? undefined : 'lite',
         });
         return json({ extras });
     } catch (e) {
@@ -235,7 +243,8 @@ export async function handleDifferentiate(ctx: RouterContext): Promise<RouterRes
             temperature: 0.5,
             fresh: body.fresh === true,
             key: keyOf(body), claudeKey: claudeOf(body),
-            prefer: 'lite',
+            // With a paid key, the support and extension sheets (learners read them) are written by full Flash.
+            prefer: paidOf(body) ? undefined : 'lite',
         });
         return json({ sheets });
     } catch (e) {

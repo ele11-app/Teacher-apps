@@ -239,7 +239,8 @@ export default function PlanView(props: Props) {
                 {panel === 'checks' && !props.building && <ChecksPanel slots={props.checkSlots} disabled={props.building} onCheck={props.onCheckSession} />}
 
                 {!props.building && props.speed && (
-                    <details className="mt-3 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700">
+                    // Opened by itself when a part failed, so the reason (which AI, what happened) is in view.
+                    <details open={failed.length > 0} className="mt-3 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700">
                         <summary className="cursor-pointer font-semibold text-stone-800">
                             Made in {duration(props.speed.intentionsMs + props.speed.buildMs)}
                             {props.speed.intentionsMs ? ' (intentions ' + duration(props.speed.intentionsMs) + ', sessions and test ' + duration(props.speed.buildMs) + ')' : ''} · Speed report
@@ -253,7 +254,11 @@ export default function PlanView(props: Props) {
                                 <li>
                                     Tokens: {props.speed.inTok.toLocaleString('en-US')} read, {props.speed.outTok.toLocaleString('en-US')} written.
                                     {props.speed.claudeUsd > 0 ? ' Claude cost: ' + money(props.speed.claudeUsd) + '.' : ''}
-                                    {props.speed.geminiUsd ? ' Gemini: free on a free key; ' + money(props.speed.geminiUsd) + ' on a paid key.' : ''}
+                                    {props.speed.geminiUsd
+                                        ? props.speed.geminiPaid
+                                            ? ' Gemini cost: ' + money(props.speed.geminiUsd) + '.'
+                                            : ' Gemini: free on a free key; ' + money(props.speed.geminiUsd) + ' on a paid key.'
+                                        : ''}
                                 </li>
                             )}
                             {props.speed.models.length > 0 && (
@@ -377,7 +382,7 @@ export default function PlanView(props: Props) {
                     {failed.length > 0 && !props.building && (
                         <div className="mt-3 space-y-2">
                             {/* Each different reason, e.g. one key's daily limit and another part's problem. */}
-                            {Array.from(new Set(failed.map((t) => t.error || 'A part failed to generate.')))
+                            {Array.from(new Set(failed.map((t) => (/waits for/.test(t.error || '') ? '' : t.label + ': ') + (t.error || 'A part failed to generate.'))))
                                 .slice(0, 4)
                                 .map((msg) => (
                                     <Notice key={msg} tone="error">

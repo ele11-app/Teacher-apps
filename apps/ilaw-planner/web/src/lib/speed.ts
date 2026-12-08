@@ -1,6 +1,6 @@
 // Where the time of the last plan went: the AI requests (which model, how long, which failed) and the waits.
 import { aiCallsSince } from '../server/llm';
-import { waitsSince } from './api';
+import { geminiPaid, waitsSince } from './api';
 
 export interface SpeedReport {
     /** Drafting the intentions (0 when the plan was not started from the form). */
@@ -26,6 +26,8 @@ export interface SpeedReport {
     claudeUsd: number;
     /** What the Gemini requests would cost on a paid Gemini key (free keys pay nothing), in US dollars; null when a model's price is not known. */
     geminiUsd: number | null;
+    /** The Gemini key is paid (so the Gemini cost is real). */
+    geminiPaid: boolean;
 }
 
 /** Prices in US dollars per million tokens (input, output), from the companies' price pages in December 2026. */
@@ -87,6 +89,7 @@ export function speedReport(runStart: number, intentionsMs: number, intentionsSt
             }
             return sum;
         })(),
+        geminiPaid: geminiPaid(),
         errors: Array.from(
             calls
                 .filter((c) => !c.ok && (c.why === 'other' || c.why === 'network'))
