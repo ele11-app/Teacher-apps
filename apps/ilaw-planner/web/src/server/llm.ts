@@ -189,6 +189,9 @@ export interface AiCall {
     why?: string;
     /** For other failures: what Gemini said, in short (for the speed report). */
     detail?: string;
+    /** Tokens read and written (thinking included), as the AI reported them. */
+    inTok?: number;
+    outTok?: number;
 }
 
 const calls: AiCall[] = [];
@@ -359,7 +362,8 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         if (req.system) body.systemInstruction = { parts: [{ text: req.system }] };
         let res: Response;
         const t0 = Date.now();
-        const done = (ok: boolean, why?: string, detail?: string) => logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why, detail });
+        const done = (ok: boolean, why?: string, detail?: string, tok?: { inTok: number; outTok: number }) =>
+            logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why, detail, ...(tok || {}) });
         // A model that was busy or too slow lately gets less time when another model can take over: a full answer of
         // this length normally comes well within it, and waiting the whole minute for a struggling model costs the most.
         const left = deadline - Date.now();
@@ -380,14 +384,19 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             throw e;
         }
         if (res.ok) {
-            const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[] };
+            const data = (await res.json()) as {
+                candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[];
+                usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+            };
+            const u = data.usageMetadata || {};
+            const tok = { inTok: u.promptTokenCount || 0, outTok: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) };
             const c = (data.candidates || [])[0];
             const text = ((c && c.content && c.content.parts) || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
             if (!text && c && c.finishReason && c.finishReason !== 'STOP') {
                 done(false, 'other', 'stopped (' + c.finishReason + ')');
                 throw new Error('Gemini stopped (' + c.finishReason + '). Please try again.');
             }
-            done(true);
+            done(true, undefined, undefined, tok);
             clearTrouble(models[i]);
             return text;
         }
@@ -437,6 +446,203 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     throw lastErr || new Error('TIMEOUT');
 }
 
+// ---------- Claude (optional, paid: the teacher's own key from platform.claude.com) ----------
+
+/** The Claude model ILAW writes with: Haiku 5.5, fast and the cheapest. */
+export const CLAUDE_MODEL = 'claude-haiku-5-5';
+const CLAUDE_URL = 'https://api.anthropic.com/v1/';
+
+function claudeHeaders(key: string): Record<string, string> {
+    return {
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'content-type': 'application/json',
+        // ILAW calls Claude straight from the phone with the teacher's own key, as it does Gemini.
+        'anthropic-dangerous-direct-browser-access': 'true',
+    };
+}
+
+/** Claude cannot be used now (key refused or credits used up): skipped until then, so the plan goes on with Gemini at once. */
+const claudeOffUntil = new Map<string, number>();
+const CLAUDE_OFF_MS = 10 * 60 * 1000;
+
+/** Answer formats Claude could not take as a schema: sent as text in the prompt from then on. */
+const claudeNoSchema = new Set<string>();
+
+function schemaSig(s: Record<string, unknown>): string {
+    const t = JSON.stringify(s);
+    let h = 0;
+    for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    return t.length + ':' + h;
+}
+
+/** Schema in Claude's format: every object lists all its fields as required and allows no others. */
+function claudeSchema(s: Record<string, unknown>): Record<string, unknown> {
+    const type = String(s.type || 'string').toLowerCase();
+    const out: Record<string, unknown> = { type };
+    if (typeof s.description === 'string') out.description = s.description;
+    if (Array.isArray(s.enum)) out.enum = s.enum;
+    if (type === 'object') {
+        const props = (s.properties && typeof s.properties === 'object' ? s.properties : {}) as Record<string, Record<string, unknown>>;
+        const mapped: Record<string, unknown> = {};
+        Object.keys(props).forEach((k) => {
+            mapped[k] = claudeSchema(props[k]);
+        });
+        out.properties = mapped;
+        out.required = Object.keys(props);
+        out.additionalProperties = false;
+    }
+    if (type === 'array' && s.items && typeof s.items === 'object') out.items = claudeSchema(s.items as Record<string, unknown>);
+    return out;
+}
+
+/** Claude may change the capital letters of a fixed choice ("Bullets" for "bullets"): put back the schema's own spelling. */
+export function fixEnums(v: unknown, s: Record<string, unknown> | undefined): unknown {
+    if (!s || v == null) return v;
+    if (Array.isArray(s.enum) && typeof v === 'string') {
+        const hit = (s.enum as unknown[]).find((e) => typeof e === 'string' && e.toLowerCase() === v.toLowerCase());
+        return hit !== undefined ? hit : v;
+    }
+    if (Array.isArray(v) && s.items && typeof s.items === 'object') return v.map((x) => fixEnums(x, s.items as Record<string, unknown>));
+    if (typeof v === 'object' && !Array.isArray(v) && s.properties && typeof s.properties === 'object') {
+        const props = s.properties as Record<string, Record<string, unknown>>;
+        const o = v as Record<string, unknown>;
+        Object.keys(o).forEach((k) => {
+            if (props[k]) o[k] = fixEnums(o[k], props[k]);
+        });
+    }
+    return v;
+}
+
+const CLAUDE_IMAGES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
+/** The request's text and pictures as Claude content blocks. */
+function claudeContent(parts: Record<string, unknown>[], schemaText: string): Record<string, unknown>[] {
+    const blocks: Record<string, unknown>[] = [];
+    parts.forEach((p) => {
+        if (typeof p.text === 'string') blocks.push({ type: 'text', text: p.text });
+        const inline = p.inlineData as { mimeType?: string; data?: string } | undefined;
+        if (inline && typeof inline.data === 'string') {
+            const mt = String(inline.mimeType || 'image/jpeg').toLowerCase();
+            if (mt === 'application/pdf') blocks.push({ type: 'document', source: { type: 'base64', media_type: mt, data: inline.data } });
+            else blocks.push({ type: 'image', source: { type: 'base64', media_type: CLAUDE_IMAGES.includes(mt) ? mt : 'image/jpeg', data: inline.data } });
+        }
+    });
+    if (schemaText) blocks.push({ type: 'text', text: schemaText });
+    if (!blocks.length) blocks.push({ type: 'text', text: '' });
+    return blocks;
+}
+
+async function claudeError(res: Response): Promise<Error> {
+    let body: { error?: { type?: string; message?: string } } = {};
+    try {
+        body = await res.json();
+    } catch {
+        // no body
+    }
+    const msg = (body.error && body.error.message) || '';
+    const kind = (body.error && body.error.type) || '';
+    if (res.status === 401) return new AiSetupError('The Claude API key is not valid. Copy it again from platform.claude.com (API keys).');
+    if (res.status === 403) return new AiSetupError('This Claude API key may not be used here (' + (msg || 'permission denied') + ').');
+    if (/credit balance|billing|purchase credits/i.test(msg)) {
+        return new AiSetupError('Your Claude credits are used up. Add credits at platform.claude.com (Billing).');
+    }
+    if (res.status === 429) {
+        const ra = Number(res.headers.get('retry-after') || '') || 20;
+        return new AiQuotaError('Claude allows only so many requests per minute. Please wait a minute, then use "Retry failed parts".', ra, false);
+    }
+    if (res.status === 529 || res.status >= 500 || kind === 'overloaded_error') return new AiBusyError('Claude is very busy right now. Please wait a minute, then use "Retry failed parts".');
+    if (res.status === 404) return new AiSetupError('Claude Haiku 5.5 is not available to this Claude key (' + (msg || 'not found') + ').');
+    const e = new Error('Claude: ' + (msg || 'error ' + res.status)) as Error & { statusCode?: number; schemaProblem?: boolean };
+    e.statusCode = res.status;
+    e.schemaProblem = res.status === 400 && /schema|output_config|format|compil|complex/i.test(msg);
+    return e;
+}
+
+/** One Claude request (Haiku 5.5). Schemas Claude cannot take are sent as text instead (once, then remembered). */
+async function claude(key: string, req: GeminiReq): Promise<string> {
+    const tag = keyTag(key);
+    if ((claudeOffUntil.get(tag) || 0) > Date.now()) throw new AiSetupError('Claude is not available with this key right now.');
+    const sig = req.schema ? schemaSig(req.schema) : '';
+    const useSchema = !!req.schema && !claudeNoSchema.has(sig);
+    const schemaText = req.schema && !useSchema ? 'Return only JSON (no other text) that matches this JSON Schema:\n' + JSON.stringify(req.schema) : '';
+    const body: Record<string, unknown> = {
+        model: CLAUDE_MODEL,
+        max_tokens: Math.min(16000, req.maxTokens + 1024),
+        messages: [{ role: 'user', content: claudeContent(req.parts, schemaText) }],
+    };
+    if (req.system) body.system = req.system;
+    if (req.schema && useSchema) body.output_config = { format: { type: 'json_schema', schema: claudeSchema(req.schema) } };
+    const t0 = Date.now();
+    const done = (ok: boolean, why?: string, detail?: string, tok?: { inTok: number; outTok: number }) =>
+        logCall({ at: t0, ms: Date.now() - t0, model: CLAUDE_MODEL, ok, why, detail, ...(tok || {}) });
+    let res: Response;
+    try {
+        // A new answer format is prepared by Claude the first time it is used, so the first request gets more time.
+        res = await fetchTimeout(CLAUDE_URL + 'messages', { method: 'POST', headers: claudeHeaders(key), body: JSON.stringify(body) }, timeLimit(req.maxTokens) + (useSchema ? 30000 : 0));
+    } catch (e) {
+        const timedOut = (e as Error).message === 'TIMEOUT';
+        done(false, timedOut ? 'slow' : 'network', timedOut ? undefined : 'no connection');
+        throw e;
+    }
+    if (res.ok) {
+        const data = (await res.json()) as {
+            content?: { type?: string; text?: string }[];
+            stop_reason?: string;
+            usage?: { input_tokens?: number; output_tokens?: number; cache_creation_input_tokens?: number; cache_read_input_tokens?: number };
+        };
+        const u = data.usage || {};
+        const tok = { inTok: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), outTok: u.output_tokens || 0 };
+        const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text || '').join('');
+        if (data.stop_reason === 'max_tokens' || data.stop_reason === 'refusal') {
+            done(false, 'other', 'stopped (' + data.stop_reason + ')', tok);
+            throw new Error(data.stop_reason === 'refusal' ? 'Claude did not write this part. Please try again.' : 'Claude\'s answer was too long and was cut off. Please try again.');
+        }
+        done(true, undefined, undefined, tok);
+        return text;
+    }
+    const err = (await claudeError(res)) as Error & { schemaProblem?: boolean; statusCode?: number };
+    if (err instanceof AiSetupError) {
+        done(false, 'other', /credits/.test(err.message) ? 'credits used up' : /not valid/.test(err.message) ? 'key not valid' : 'key problem');
+        claudeOffUntil.set(tag, Date.now() + CLAUDE_OFF_MS);
+        throw err;
+    }
+    if (err instanceof AiBusyError) {
+        done(false, 'busy');
+        throw err;
+    }
+    if (err instanceof AiQuotaError) {
+        done(false, 'limit');
+        throw err;
+    }
+    if (err.schemaProblem && useSchema) {
+        done(false, 'other', 'answer format refused');
+        claudeNoSchema.add(sig);
+        return claude(key, req);
+    }
+    done(false, 'other', 'error ' + (err.statusCode || '') + ': ' + err.message.replace(/^Claude: /, '').slice(0, 80));
+    throw err;
+}
+
+/**
+ * Claude when the teacher chose it, else Gemini. When Claude cannot answer (no credits, key refused, busy, too slow,
+ * an error), the same request goes to Gemini, so the plan still finishes; the speed report shows which model wrote what.
+ */
+async function ask(key: string, claudeKey: string, req: GeminiReq): Promise<string> {
+    if (!claudeKey) return gemini(key, req);
+    try {
+        return await claude(claudeKey, req);
+    } catch (e) {
+        if (!key) throw e;
+        return gemini(key, req);
+    }
+}
+
+/** Puts back fixed-choice spellings after Claude (harmless for Gemini answers). */
+function cleanParsed(parsed: unknown, schema: Record<string, unknown> | undefined): unknown {
+    return fixEnums(parsed, schema);
+}
+
 // ---------- What the handlers call ----------
 
 function parseJson(text: string): unknown {
@@ -473,13 +679,16 @@ export interface JsonOpts {
     key?: string;
     /** 'lite': try the faster Flash-Lite models first (smaller side parts), leaving Flash's free limit for the main parts. */
     prefer?: 'lite';
+    /** The teacher's own Claude key, when they chose Claude (Gemini is then used only when Claude cannot answer). */
+    claudeKey?: string;
 }
 
 /** A structured (JSON) answer. */
 export async function aiJson(o: JsonOpts): Promise<unknown> {
     const key = await geminiKey(o.key || '');
-    if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
-    const text = await gemini(key, {
+    const ck = (o.claudeKey || '').trim();
+    if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
+    const text = await ask(key, ck, {
         system: o.system,
         parts: [{ text: o.content ? o.prompt + '\n\nCONTENT TO READ:\n' + o.content : o.prompt }],
         maxTokens: o.maxTokens,
@@ -488,24 +697,34 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
     });
     const parsed = parseJson(text);
     if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
-    return parsed;
+    return cleanParsed(parsed, o.schema);
 }
 
 /** A structured (JSON) answer about text and pictures sent together (e.g. which photo fits a slide). */
-export async function aiJsonParts(o: { system: string; parts: Record<string, unknown>[]; schema: Record<string, unknown>; maxTokens: number; key?: string; prefer?: 'lite' }): Promise<unknown> {
+export async function aiJsonParts(o: {
+    system: string;
+    parts: Record<string, unknown>[];
+    schema: Record<string, unknown>;
+    maxTokens: number;
+    key?: string;
+    prefer?: 'lite';
+    claudeKey?: string;
+}): Promise<unknown> {
     const key = await geminiKey(o.key || '');
-    if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
-    const text = await gemini(key, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer });
+    const ck = (o.claudeKey || '').trim();
+    if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
+    const text = await ask(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer });
     const parsed = parseJson(text);
     if (!parsed || typeof parsed !== 'object') throw new Error('The AI returned an incomplete answer. Please try again.');
-    return parsed;
+    return cleanParsed(parsed, o.schema);
 }
 
 /** Text read from page images. */
-export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string }): Promise<string> {
+export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string; claudeKey?: string }): Promise<string> {
     const key = await geminiKey(o.key || '');
-    if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
-    return gemini(key, {
+    const ck = (o.claudeKey || '').trim();
+    if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
+    return ask(key, ck, {
         parts: [{ text: o.prompt }, ...o.images.map((i) => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))],
         maxTokens: o.maxTokens,
     });
@@ -522,5 +741,24 @@ export async function aiStatus(teacherKey: string): Promise<{ provider: string; 
         return { provider: 'gemini', source, model: models[0] || '', ok: true, message: 'Google Gemini is ready (' + (models[0] || 'Flash') + ').' };
     } catch (e) {
         return { provider: 'gemini', source, model: '', ok: false, message: (e as Error).message === 'TIMEOUT' ? 'Gemini did not answer in time.' : (e as Error).message };
+    }
+}
+
+/** Whether the teacher's Claude key works (lists the models; uses no credits). */
+export async function aiClaudeStatus(claudeKey: string): Promise<{ provider: string; source: string; model: string; ok: boolean; message: string }> {
+    const key = (claudeKey || '').trim();
+    if (!key) return { provider: 'claude', source: 'none', model: '', ok: false, message: 'No Claude key yet.' };
+    try {
+        const res = await fetchTimeout(CLAUDE_URL + 'models?limit=100', { headers: claudeHeaders(key) }, 10000);
+        if (!res.ok) throw await claudeError(res);
+        const data = (await res.json()) as { data?: { id?: string }[] };
+        const ids = (data.data || []).map((m) => String(m.id || ''));
+        if (ids.length && !ids.includes(CLAUDE_MODEL)) {
+            return { provider: 'claude', source: 'teacher', model: '', ok: false, message: 'This Claude key works, but Claude Haiku 5.5 is not in its model list.' };
+        }
+        claudeOffUntil.delete(keyTag(key));
+        return { provider: 'claude', source: 'teacher', model: CLAUDE_MODEL, ok: true, message: 'Claude is ready (Haiku 5.5).' };
+    } catch (e) {
+        return { provider: 'claude', source: 'teacher', model: '', ok: false, message: (e as Error).message === 'TIMEOUT' ? 'Claude did not answer in time.' : (e as Error).message };
     }
 }

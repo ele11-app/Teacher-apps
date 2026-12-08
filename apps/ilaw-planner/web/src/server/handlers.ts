@@ -1,7 +1,7 @@
 // Runs inside the app (see src/lib/api.ts): the AI requests go straight from
 // the phone to Google Gemini with the teacher's own free key.
 import { json, error } from './sdk';
-import { AiBusyError, AiQuotaError, AiSetupError, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
+import { AiBusyError, AiQuotaError, AiSetupError, aiClaudeStatus, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
 import type { JsonOpts } from './llm';
 import type { RouterContext, RouterResponse } from './sdk';
 import {
@@ -88,6 +88,11 @@ function keyOf(body: Record<string, unknown>): string {
     return typeof body.aiKey === 'string' ? body.aiKey.trim().slice(0, 200) : '';
 }
 
+/** The teacher's own Claude key, when they chose Claude in step 7 (never logged or returned). */
+function claudeOf(body: Record<string, unknown>): string {
+    return typeof body.aiClaudeKey === 'string' ? body.aiClaudeKey.trim().slice(0, 300) : '';
+}
+
 /** A structured answer from the app's AI (Gemini when a key is set; see llm.ts). */
 function generateJson(opts: JsonOpts): Promise<unknown> {
     return aiJson(opts);
@@ -132,7 +137,7 @@ export async function handleFrame(ctx: RouterContext): Promise<RouterResponse> {
             maxTokens: 3500,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ frame });
     } catch (e) {
@@ -152,7 +157,7 @@ export async function handleFrameExtras(ctx: RouterContext): Promise<RouterRespo
             maxTokens: 2500,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
             prefer: 'lite',
         });
         return json({ extras });
@@ -180,7 +185,7 @@ export async function handleSession(ctx: RouterContext): Promise<RouterResponse>
             maxTokens: support ? 2500 : sessionStrategies(input, frame, k).length ? 4800 : 4000,
             temperature: 0.6,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ session });
     } catch (e) {
@@ -203,7 +208,7 @@ export async function handleSlides(ctx: RouterContext): Promise<RouterResponse> 
             maxTokens: 4600,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ deck });
     } catch (e) {
@@ -229,7 +234,7 @@ export async function handleDifferentiate(ctx: RouterContext): Promise<RouterRes
             maxTokens: 2600,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
             prefer: 'lite',
         });
         return json({ sheets });
@@ -254,7 +259,7 @@ export async function handleMaterials(ctx: RouterContext): Promise<RouterRespons
             maxTokens: sessionStrategies(input, frame, k).some((id) => id === 'stations' || id === 'experiment') ? 6500 : 4500,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ materials });
     } catch (e) {
@@ -327,7 +332,7 @@ export async function handlePictureChoose(ctx: RouterContext): Promise<RouterRes
             parts,
             schema: PICK_SCHEMA,
             maxTokens: 900,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
             prefer: 'lite',
         })) as Record<string, unknown>;
         const picks = (Array.isArray(out.picks) ? out.picks : [])
@@ -362,7 +367,7 @@ export async function handlePerformanceTask(ctx: RouterContext): Promise<RouterR
             maxTokens: 2200,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ ptask });
     } catch (e) {
@@ -385,7 +390,7 @@ export async function handleAssessment(ctx: RouterContext): Promise<RouterRespon
             maxTokens: 3500,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         })) as Record<string, unknown>;
         return json({ sections: Array.isArray(out.sections) ? out.sections : [] });
     } catch (e) {
@@ -410,7 +415,7 @@ export async function handleBowParse(ctx: RouterContext): Promise<RouterResponse
             maxTokens: 3500,
             temperature: 0.1,
             fresh: false,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         })) as Record<string, unknown>;
         const rawEntries = Array.isArray(data.entries) ? data.entries : [];
         const entries = rawEntries
@@ -447,7 +452,7 @@ export async function handleBowStandards(ctx: RouterContext): Promise<RouterResp
             maxTokens: 1600,
             temperature: 0,
             fresh: false,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         })) as Record<string, unknown>;
         // Standards the AI itself says belong to another term or topic are not used (the plan drafts them instead).
         const fits = data.standardsMatch !== false;
@@ -491,7 +496,7 @@ export async function handleBowPace(ctx: RouterContext): Promise<RouterResponse>
             maxTokens: 1800,
             temperature: 0.2,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         })) as Record<string, unknown>;
         const days = Array.isArray(out.days) ? out.days.map((d) => Math.round(Number(d)) || 0) : [];
         const reasons = Array.isArray(out.reasons) ? out.reasons.map((r) => s(r, 120)) : [];
@@ -518,7 +523,7 @@ export async function handleOcr(ctx: RouterContext): Promise<RouterResponse> {
     try {
         const text = await aiOcr({
             images,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
             prompt:
                 body.kind === 'reference'
                     ? 'Transcribe all text on this page of a textbook, learner\'s material, or module in reading order: headings, paragraphs, definitions, examples, activities, questions, captions, and the printed page number (write it as "Printed page: N" on its own line). For tables, write one row per line with the cells separated by " | ". For each picture, diagram, map, or chart, write one line in square brackets describing it and its labels, e.g. [Figure: parts of a volcano labelled crater, vent, magma chamber]. Do not add anything that is not on the page.'
@@ -534,6 +539,8 @@ export async function handleOcr(ctx: RouterContext): Promise<RouterResponse> {
 /** Which AI the app uses and whether the Gemini key works (GET: the app's key; POST with aiKey: a teacher's key). */
 export async function handleAiStatus(ctx: RouterContext): Promise<RouterResponse> {
     const body = bodyOf(ctx);
+    // { claude: true }: check the teacher's Claude key instead.
+    if (body.claude === true) return json(await aiClaudeStatus(claudeOf(body)));
     return json(await aiStatus(keyOf(body)));
 }
 
@@ -552,7 +559,7 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
             maxTokens: 6000,
             temperature: 0.2,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ review });
     } catch (e) {
@@ -575,7 +582,7 @@ export async function handleGame(ctx: RouterContext): Promise<RouterResponse> {
             maxTokens: 9000,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ game });
     } catch (e) {
@@ -596,7 +603,7 @@ export async function handleLocate(ctx: RouterContext): Promise<RouterResponse> 
             parts: [{ text: locatePrompt(s(body.subject, 300), names) }, { inlineData: { mimeType: typeof img.mimeType === 'string' ? img.mimeType : 'image/jpeg', data } }],
             schema: LOCATE_SCHEMA,
             maxTokens: 800,
-            key: keyOf(body),
+            key: keyOf(body), claudeKey: claudeOf(body),
         });
         return json({ located: out });
     } catch (e) {

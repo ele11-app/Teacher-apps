@@ -19,6 +19,31 @@ export interface SpeedReport {
     limit: number;
     /** Other failed requests, by model and reason, most first. */
     errors: { model: string; detail: string; count: number }[];
+    /** Tokens read and written by all requests (as the AI reported them). */
+    inTok: number;
+    outTok: number;
+    /** Cost of the Claude requests (always paid), in US dollars. */
+    claudeUsd: number;
+    /** What the Gemini requests would cost on a paid Gemini key (free keys pay nothing), in US dollars; null when a model's price is not known. */
+    geminiUsd: number | null;
+}
+
+/** Prices in US dollars per million tokens (input, output), from the companies' price pages in December 2026. */
+function priceOf(model: string, at: number): { inp: number; out: number } | null {
+    if (/^claude-haiku-5-5/.test(model)) return { inp: 0.1, out: 0.5 };
+    if (/^claude-sonnet-5-5/.test(model)) return { inp: 2, out: 10 };
+    // Gemini 3.x Flash: introductory price until 31 December 2026, then double.
+    if (/^gemini-(3\.\d+-flash|flash-latest)$/.test(model)) return at < Date.UTC(2027, 0, 1) ? { inp: 0.75, out: 3.75 } : { inp: 1.5, out: 7.5 };
+    return null;
+}
+
+/** About how many pesos a dollar buys (for a rough peso figure only). */
+const PESO_PER_USD = 58;
+
+/** "$0.05 (about ₱3)" */
+export function money(usd: number): string {
+    const peso = usd * PESO_PER_USD;
+    return '$' + (usd < 0.1 ? usd.toFixed(3) : usd.toFixed(2)) + ' (about ₱' + (peso < 10 ? peso.toFixed(1) : Math.round(peso)) + ')';
 }
 
 export function speedReport(runStart: number, intentionsMs: number, intentionsStart = 0): SpeedReport {
@@ -44,6 +69,24 @@ export function speedReport(runStart: number, intentionsMs: number, intentionsSt
         busy: calls.filter((c) => c.why === 'busy').length,
         slow: calls.filter((c) => c.why === 'slow').length,
         limit: calls.filter((c) => c.why === 'limit').length,
+        inTok: calls.reduce((a, c) => a + (c.inTok || 0), 0),
+        outTok: calls.reduce((a, c) => a + (c.outTok || 0), 0),
+        claudeUsd: calls
+            .filter((c) => /^claude-/.test(c.model))
+            .reduce((a, c) => {
+                const p = priceOf(c.model, c.at);
+                return a + (p ? ((c.inTok || 0) * p.inp + (c.outTok || 0) * p.out) / 1e6 : 0);
+            }, 0),
+        geminiUsd: (() => {
+            const g = calls.filter((c) => /^gemini-/.test(c.model) && ((c.inTok || 0) > 0 || (c.outTok || 0) > 0));
+            let sum = 0;
+            for (const c of g) {
+                const p = priceOf(c.model, c.at);
+                if (!p) return null;
+                sum += ((c.inTok || 0) * p.inp + (c.outTok || 0) * p.out) / 1e6;
+            }
+            return sum;
+        })(),
         errors: Array.from(
             calls
                 .filter((c) => !c.ok && (c.why === 'other' || c.why === 'network'))

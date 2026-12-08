@@ -1,5 +1,5 @@
 import { route } from '../server/router';
-import { aiKey, countUse } from './account';
+import { accountsOn, aiKey, cachedAccount, countUse } from './account';
 
 export function errorMessage(err: unknown): string {
     const e = err as {
@@ -46,6 +46,45 @@ export function saveOwnKey(key: string): void {
     try {
         if (key.trim()) localStorage.setItem(KEY_STORE, key.trim());
         else localStorage.removeItem(KEY_STORE);
+    } catch {
+        // storage blocked
+    }
+}
+
+const CLAUDE_KEY_STORE = 'ilaw.claudeKey';
+const CLAUDE_ON_STORE = 'ilaw.useClaude';
+
+/** The teacher's own Claude key (platform.claude.com), kept only on this device. */
+export function loadClaudeKey(): string {
+    try {
+        return localStorage.getItem(CLAUDE_KEY_STORE) || '';
+    } catch {
+        return '';
+    }
+}
+
+export function saveClaudeKey(key: string): void {
+    try {
+        if (key.trim()) localStorage.setItem(CLAUDE_KEY_STORE, key.trim());
+        else localStorage.removeItem(CLAUDE_KEY_STORE);
+    } catch {
+        // storage blocked
+    }
+}
+
+/** The teacher chose to write plans with Claude Haiku 5.5 (and has a Claude key). */
+export function claudeOn(): boolean {
+    try {
+        return localStorage.getItem(CLAUDE_ON_STORE) === '1' && !!loadClaudeKey();
+    } catch {
+        return false;
+    }
+}
+
+export function setClaudeOn(on: boolean): void {
+    try {
+        if (on) localStorage.setItem(CLAUDE_ON_STORE, '1');
+        else localStorage.removeItem(CLAUDE_ON_STORE);
     } catch {
         // storage blocked
     }
@@ -112,6 +151,9 @@ export function setRetryListener(fn: ((message: string) => void) | null): void {
     retryListener = fn;
 }
 
+/** A stand-in for "no Gemini key, but Claude is chosen", so the account check lets the request through. */
+const CLAUDE_ONLY = '\u0000claude-only';
+
 export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Promise<T> {
     // The teacher's own Gemini key goes with each request, so their own free limit is used.
     // PowerPoint, learning materials and group activities use their own key when the teacher saved one for them.
@@ -123,10 +165,17 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
         offline.setup = true;
         throw offline;
     }
+    // Claude, when the teacher chose it (their own key, so only where the ILAW admin allows own keys).
+    let claude = claudeOn() ? loadClaudeKey() : '';
+    if (accountsOn() && claude) {
+        const a = cachedAccount();
+        if (a && !a.own_key_allowed) claude = '';
+    }
     // With ILAW accounts, the admin decides: AI on or paused, and the key (the one they gave, or the teacher's own).
     let key = own;
     try {
-        key = await aiKey(own);
+        key = await aiKey(own || (claude ? CLAUDE_ONLY : ''));
+        if (key === CLAUDE_ONLY) key = '';
     } catch (e) {
         const blocked = new Error((e as Error).message) as ApiError;
         blocked.setup = true;
@@ -136,7 +185,7 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
     if (ai) countUse('request');
     const payload =
         body && typeof body === 'object' && !Array.isArray(body)
-            ? { ...(body as Record<string, unknown>), ...(key ? { aiKey: key } : {}) }
+            ? { ...(body as Record<string, unknown>), ...(key ? { aiKey: key } : {}), ...(claude ? { aiClaudeKey: claude } : {}) }
             : body;
     let res: { status: number; data: unknown };
     try {

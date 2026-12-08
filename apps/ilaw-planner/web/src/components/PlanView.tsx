@@ -14,7 +14,7 @@ import PicturesPanel from './PicturesPanel';
 import type { PictureSlot } from './PicturesPanel';
 import SlidesPanel from './SlidesPanel';
 import ChecksPanel from './ChecksPanel';
-import { duration } from '../lib/speed';
+import { duration, money } from '../lib/speed';
 import type { SpeedReport } from '../lib/speed';
 import GamePanel from './GamePanel';
 import type { GameSlot } from './GamePanel';
@@ -248,7 +248,14 @@ export default function PlanView(props: Props) {
                             <li>
                                 {props.speed.requests} AI requests; an answer took {duration(props.speed.avgMs)} on average.
                             </li>
-                            <li>Waited {duration(props.speed.waitedMs)} in all for Gemini to be free again.</li>
+                            <li>Waited {duration(props.speed.waitedMs)} in all for the AI to be free again.</li>
+                            {props.speed.inTok + props.speed.outTok > 0 && (
+                                <li>
+                                    Tokens: {props.speed.inTok.toLocaleString('en-US')} read, {props.speed.outTok.toLocaleString('en-US')} written.
+                                    {props.speed.claudeUsd > 0 ? ' Claude cost: ' + money(props.speed.claudeUsd) + '.' : ''}
+                                    {props.speed.geminiUsd ? ' Gemini: free on a free key; ' + money(props.speed.geminiUsd) + ' on a paid key.' : ''}
+                                </li>
+                            )}
                             {props.speed.models.length > 0 && (
                                 <li>
                                     Answered by: {props.speed.models.map((m) => m.model + ' ' + m.count + '× (' + duration(m.avgMs) + ' each)').join(', ')}

@@ -493,7 +493,7 @@ export default function FormView(props: Props) {
                         <span>
                             <b>Add a picture to each visual aid:</b> maps on a grid, graphs, cycles, processes and timelines are drawn by the app from the lesson's exact
                             facts; other pictures are free-to-use photos found online (Wikimedia Commons, Openverse, and Pixabay or Pexels if you add their free keys in
-                            step 7), with credit, and Gemini checks that each one fits the lesson. When none fits, the visual aid keeps its drawing description, and you can
+                            step 7), with credit, and the AI checks that each one fits the lesson. When none fits, the visual aid keeps its drawing description, and you can
                             add your own picture later. Needs internet. Check each picture before class.
                         </span>
                     </label>

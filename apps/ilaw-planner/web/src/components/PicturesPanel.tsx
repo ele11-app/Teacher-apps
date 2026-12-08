@@ -48,7 +48,7 @@ export default function PicturesPanel(props: {
                     {checking ? 'Checking pictures... (about a minute)' : 'Check all pictures with AI'}
                 </button>
                 <p className="mt-1.5 text-xs text-stone-700">
-                    Gemini looks at every picture from the internet in this plan and its PowerPoints. A picture that does not fit the lesson is replaced with
+                    The AI looks at every picture from the internet in this plan and its PowerPoints. A picture that does not fit the lesson is replaced with
                     one that does, or removed. Your own pictures are not changed.
                 </p>
             </div>

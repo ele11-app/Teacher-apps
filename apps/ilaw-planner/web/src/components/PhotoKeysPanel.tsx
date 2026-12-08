@@ -36,7 +36,7 @@ export default function PhotoKeysPanel() {
         <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm">
             <p className="font-semibold text-stone-800">More photo sources (optional)</p>
             <p className="text-xs text-stone-600">
-                Pictures come from Wikimedia Commons and Openverse. Add free keys for Pixabay and Pexels to give Gemini more photos to choose from. The keys are
+                Pictures come from Wikimedia Commons and Openverse. Add free keys for Pixabay and Pexels to give the AI more photos to choose from. The keys are
                 kept only on this phone.
             </p>
             <ul className="space-y-2">

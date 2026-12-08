@@ -32,6 +32,11 @@
       "expect": "^(400|403) "
     },
     {
+      "label": "Claude can be reached from the app",
+      "expr": "fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': 'not-a-real-key', 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 5, messages: [{ role: 'user', content: 'hi' }] }) }).then(r => r.text().then(t => r.status + ' ' + t.slice(0, 160))).catch(e => 'blocked ' + e.name + ': ' + e.message)",
+      "expect": "^401 "
+    },
+    {
       "label": "App pictures load from inside the APK",
       "expr": "Promise.all(['./icons/mugnai.svg','./icons/plans.svg','./icons/creator.svg','./android-bridge.js'].map(u => fetch(u).then(r => u + ' ' + r.status))).then(a => a.join(' | '))",
       "expect": "mugnai.svg 200 \\| ./icons/plans.svg 200 \\| ./icons/creator.svg 200 \\| ./android-bridge.js 200"
