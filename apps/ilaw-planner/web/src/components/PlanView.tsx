@@ -259,6 +259,11 @@ export default function PlanView(props: Props) {
                                     Not answered: {props.speed.busy} busy, {props.speed.slow} too slow, {props.speed.limit} at a free limit (ILAW then used another model).
                                 </li>
                             )}
+                            {props.speed.errors.length > 0 && (
+                                <li>
+                                    Errors: {props.speed.errors.slice(0, 4).map((e) => e.model + ' ' + e.count + '× (' + e.detail + ')').join(', ')}
+                                </li>
+                            )}
                         </ul>
                     </details>
                 )}

@@ -83,14 +83,56 @@ const limitUntil = new Map<string, number>();
 /** The model that answered this key last: tried first next time, so requests go where answers come. */
 const lastGood = new Map<string, string>();
 
+/** Models this key cannot use (not found or not offered to it): skipped for hours instead of failing every request. */
+const goneUntil = new Map<string, number>();
+const GONE_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * How much a model may think before it answers. Less thinking answers sooner; the plan's structure, rules and the
+ * teacher's choices come from ILAW's prompts, so the lowest level a model accepts is used:
+ * minimal for Gemini 3 to 3.7 Flash and Flash-Lite, low for 3.8 Flash and later (they refuse minimal),
+ * no thinking (budget 0) for Gemini 2.x. When a model refuses its setting, the next one is used and remembered,
+ * so the same refusal does not happen on every request.
+ */
+type Think = 'minimal' | 'low' | 'budget0' | 'none';
+const thinkLearned = new Map<string, Think>();
+
+function thinkFor(model: string): Think {
+    const known = thinkLearned.get(model);
+    if (known) return known;
+    const v = versionOf(model);
+    if (v >= 3.8) return 'low';
+    if (v >= 3) return 'minimal';
+    // Names such as gemini-flash-latest point to the newest model, which may refuse minimal.
+    if (v === 0) return /lite/.test(model) ? 'minimal' : 'low';
+    return 'budget0';
+}
+
+function nextThink(t: Think): Think | null {
+    if (t === 'minimal') return 'low';
+    if (t === 'low' || t === 'budget0') return 'none';
+    return null;
+}
+
+function thinkingConfig(t: Think): Record<string, unknown> | null {
+    if (t === 'minimal' || t === 'low') return { thinkingLevel: t };
+    if (t === 'budget0') return { thinkingBudget: 0 };
+    return null;
+}
+
+/** Models that refuse ILAW's answer format (a JSON schema): the schema is sent as text to them from then on. */
+const noSchema = new Set<string>();
+
 /** One AI request, for the speed report. */
 export interface AiCall {
     at: number;
     ms: number;
     model: string;
     ok: boolean;
-    /** Why it failed: busy, slow, limit, other. */
+    /** Why it failed: busy, slow, limit, network, other. */
     why?: string;
+    /** For other failures: what Gemini said, in short (for the speed report). */
+    detail?: string;
 }
 
 const calls: AiCall[] = [];
@@ -219,34 +261,44 @@ interface GeminiReq {
 
 /** One generateContent call, trying the next model when one is gone, overloaded, or its free limit is used up. */
 async function gemini(key: string, req: GeminiReq): Promise<string> {
-    const deadline = Date.now() + timeLimit(req.maxTokens);
-    const listed = await modelsFor(key, deadline);
+    const start = Date.now();
+    const listed = await modelsFor(key, start + timeLimit(req.maxTokens));
     const all = req.prefer === 'lite' ? [...listed.filter((m) => /lite/.test(m)), ...listed.filter((m) => !/lite/.test(m))] : listed;
     const now = Date.now();
     const tag = keyTag(key);
     const isBusy = (m: string) => (busyUntil.get(m) || 0) > now || (limitUntil.get(tag + m) || 0) > now;
-    // The model that answered this key last goes first (unless it is busy now), then the usual order.
+    const isGone = (m: string) => (goneUntil.get(tag + m) || 0) > now;
+    // The model that answered this key last goes first (unless it is busy now), then the usual order. Models this key
+    // cannot use are left out (unless no other model is left).
     const good = lastGood.get(tag);
     const ordered = good && all.includes(good) && req.prefer !== 'lite' ? [good, ...all.filter((m) => m !== good)] : all;
-    const models = [...ordered.filter((m) => !isBusy(m)), ...ordered.filter(isBusy)];
-    let useSchema = !!req.schema;
-    let useThinking = true;
+    const usable = ordered.filter((m) => !isGone(m));
+    const pool = usable.length ? usable : ordered;
+    const models = [...pool.filter((m) => !isBusy(m)), ...pool.filter(isBusy)];
+    // A model that thinks a little (3.8 Flash) gets a little more time.
+    const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
+    const deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
     let lastErr: Error | null = null;
     for (let i = 0; i < models.length; i++) {
         if (deadline - Date.now() < 3000) break;
+        const think = thinkFor(models[i]);
+        const useSchema = !!req.schema && !noSchema.has(models[i]);
         const parts = req.parts.slice();
         if (req.schema && !useSchema && typeof parts[0].text === 'string') {
             parts[0] = { text: parts[0].text + '\n\nReturn only JSON that matches this JSON Schema:\n' + JSON.stringify(req.schema) };
         }
-        const generationConfig: Record<string, unknown> = { maxOutputTokens: Math.min(16000, req.maxTokens + 2048) };
+        // Thinking counts toward the answer's length limit, so a model that thinks gets more room.
+        const room = think === 'minimal' || think === 'budget0' ? 2048 : 4096;
+        const generationConfig: Record<string, unknown> = { maxOutputTokens: Math.min(16000, req.maxTokens + room) };
         if (req.schema) generationConfig.responseMimeType = 'application/json';
         if (req.schema && useSchema) generationConfig.responseSchema = geminiSchema(req.schema);
-        if (useThinking) generationConfig.thinkingConfig = versionOf(models[i]) >= 3 ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
+        const tc = thinkingConfig(think);
+        if (tc) generationConfig.thinkingConfig = tc;
         const body: Record<string, unknown> = { contents: [{ role: 'user', parts }], generationConfig };
         if (req.system) body.systemInstruction = { parts: [{ text: req.system }] };
         let res: Response;
         const t0 = Date.now();
-        const done = (ok: boolean, why?: string) => logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why });
+        const done = (ok: boolean, why?: string, detail?: string) => logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why, detail });
         try {
             res = await fetchTimeout(
                 BASE + 'models/' + models[i] + ':generateContent',
@@ -256,7 +308,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         } catch (e) {
             // Too slow (usually high demand): the next requests start with another model for a while.
             if ((e as Error).message === 'TIMEOUT') busyUntil.set(models[i], Date.now() + SLOW_MS);
-            done(false, (e as Error).message === 'TIMEOUT' ? 'slow' : 'network');
+            done(false, (e as Error).message === 'TIMEOUT' ? 'slow' : 'network', (e as Error).message === 'TIMEOUT' ? undefined : 'no connection');
             throw e;
         }
         if (res.ok) {
@@ -264,7 +316,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             const c = (data.candidates || [])[0];
             const text = ((c && c.content && c.content.parts) || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
             if (!text && c && c.finishReason && c.finishReason !== 'STOP') {
-                done(false, 'other');
+                done(false, 'other', 'stopped (' + c.finishReason + ')');
                 throw new Error('Gemini stopped (' + c.finishReason + '). Please try again.');
             }
             done(true);
@@ -273,9 +325,10 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             return text;
         }
         const err = (await geminiError(res)) as Error & { modelGone?: boolean; schemaProblem?: boolean; thinkingProblem?: boolean };
-        lastErr = err;
+        // A missing model says less than an earlier "busy" or "limit reached", so it does not replace that message.
+        if (!(err.modelGone && lastErr)) lastErr = err;
         if (err instanceof AiSetupError) {
-            done(false, 'other');
+            done(false, 'other', 'key problem');
             throw err;
         }
         if (err instanceof AiBusyError) {
@@ -291,21 +344,27 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             if (i + 1 < models.length) continue;
             throw err;
         }
-        done(false, 'other');
-        if (err.thinkingProblem && useThinking) {
-            useThinking = false;
-            i--;
+        if (err.thinkingProblem) {
+            done(false, 'other', 'thinking setting "' + think + '" refused');
+            const next = nextThink(think);
+            if (next) {
+                thinkLearned.set(models[i], next);
+                i--;
+            }
             continue;
         }
         if (err.schemaProblem && useSchema) {
-            useSchema = false;
+            done(false, 'other', 'answer format refused');
+            noSchema.add(models[i]);
             i--;
             continue;
         }
         if (err.modelGone) {
-            modelCache.delete(keyTag(key));
+            done(false, 'other', 'model not available to this key');
+            goneUntil.set(tag + models[i], Date.now() + GONE_MS);
             continue;
         }
+        done(false, 'other', 'error ' + ((err as Error & { statusCode?: number }).statusCode || '') + ': ' + err.message.replace(/^Gemini: /, '').slice(0, 80));
         throw err;
     }
     throw lastErr || new Error('TIMEOUT');

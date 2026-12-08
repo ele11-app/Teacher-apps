@@ -17,6 +17,8 @@ export interface SpeedReport {
     busy: number;
     slow: number;
     limit: number;
+    /** Other failed requests, by model and reason, most first. */
+    errors: { model: string; detail: string; count: number }[];
 }
 
 export function speedReport(runStart: number, intentionsMs: number, intentionsStart = 0): SpeedReport {
@@ -42,6 +44,18 @@ export function speedReport(runStart: number, intentionsMs: number, intentionsSt
         busy: calls.filter((c) => c.why === 'busy').length,
         slow: calls.filter((c) => c.why === 'slow').length,
         limit: calls.filter((c) => c.why === 'limit').length,
+        errors: Array.from(
+            calls
+                .filter((c) => !c.ok && (c.why === 'other' || c.why === 'network'))
+                .reduce((m, c) => {
+                    const k = c.model + '\u0000' + (c.detail || 'error');
+                    m.set(k, (m.get(k) || 0) + 1);
+                    return m;
+                }, new Map<string, number>())
+                .entries(),
+        )
+            .map(([k, count]) => ({ model: k.split('\u0000')[0], detail: k.split('\u0000')[1], count }))
+            .sort((a, b) => b.count - a.count),
     };
 }
 
