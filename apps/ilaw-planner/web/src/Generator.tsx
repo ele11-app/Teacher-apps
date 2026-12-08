@@ -27,7 +27,9 @@ import { DEFAULT_FORM, MATERIALS, STRATEGY_FROM_STYLE, sessionCountOf, testMinut
 import { readStrategies } from './server/strategies';
 import { flowGaps, gapNames, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
 import type { Gap } from './lib/strategies';
-import { errorMessage, post, runPool, setRetryListener, withRetry } from './lib/api';
+import { errorMessage, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
+import { speedReport } from './lib/speed';
+import type { SpeedReport } from './lib/speed';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems } from './lib/game';
 import { startPlan } from './lib/account';
 import { addGameMedia } from './lib/gameMedia';
@@ -310,6 +312,10 @@ export default function Generator({
     // Scores that came back from Classroom Quiz, by group activity id.
     const [gameResults, setGameResults] = useState<Record<string, GameResults>>({});
     const [tasks, setTasks] = useState<BuildTask[]>([]);
+    // How long the last plan took, and where the time went (shown under the plan's tools).
+    const [speed, setSpeed] = useState<SpeedReport | null>(null);
+    const intentionsMs = useRef(0);
+    const intentionsStart = useRef(0);
     const [loadedHtml, setLoadedHtml] = useState<string | null>(null);
     const [planId, setPlanId] = useState('');
     const [plans, setPlans] = useState<SavedPlan[]>(loadPlans);
@@ -971,6 +977,8 @@ export default function Generator({
         setTasks((list) => list.map((t) => (t.key === key ? { ...t, ...patch } : t)));
 
     const buildPlan = async (fr: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
+        const runStart = Date.now();
+        setSpeed(null);
         const n = fr.sessions.length;
         const ptRows = ptaskEntries(snap.bow);
         const slidesOn = snap.form.includeSlides !== false;
@@ -1362,14 +1370,17 @@ export default function Generator({
                     } finally {
                         matResolvers[i - 1](mats);
                     }
-                    // The picture comes before the lesson flow, so the flow can refer to it.
-                    if (mats) {
-                        doing('finding the picture for the visual aid');
-                        mats = await addPicture(i, mats);
-                    }
-                    // The group activity comes next, so the lesson flow and the checks can use it.
-                    if (run.includes('g' + i)) doing('waiting for its group activity');
-                    let game = run.includes('g' + i) ? await makeGame(i, mats) : prevGames[i - 1] || null;
+                    // The picture and the group activity come before the lesson flow, so the flow can refer to both. They do not
+                    // depend on each other, so they are made at the same time.
+                    const gameNow = run.includes('g' + i);
+                    if (mats || gameNow) doing(mats && gameNow ? 'finding the picture and making the group activity' : mats ? 'finding the picture for the visual aid' : 'making the group activity');
+                    const matsNow = mats;
+                    const [withPicture, madeGame] = await Promise.all([
+                        matsNow ? addPicture(i, matsNow) : Promise.resolve(matsNow),
+                        gameNow ? makeGame(i, matsNow) : Promise.resolve(prevGames[i - 1] || null),
+                    ]);
+                    mats = withPicture;
+                    let game = madeGame;
                     const gameInfo = game ? gameSummary(game) : undefined;
                     // Its real photos and clip are found while the lesson flow is written.
                     const withMedia = game && run.includes('g' + i) && usePics ? gameMediaFor(i, game) : null;
@@ -1539,8 +1550,14 @@ export default function Generator({
             }
         };
 
-        await Promise.all([runPool([...sessionJobs, ...keptJobs], 3), testJob(), ptJob()]);
+        // With separate keys for the parts, each project has its own per-minute limit, so every session can be made at once.
+        const pool = Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
+        await Promise.all([runPool([...sessionJobs, ...keptJobs], pool), testJob(), ptJob()]);
         setStage('done');
+        // The time on the review screen is the teacher's, so it is not counted.
+        setSpeed(speedReport(runStart, intentionsMs.current, intentionsStart.current));
+        intentionsMs.current = 0;
+        intentionsStart.current = 0;
     };
 
     const generate = async (fresh = false) => {
@@ -1584,6 +1601,7 @@ export default function Generator({
                 setSnapshot(snap);
             }
             // With ILAW accounts: counted as one lesson plan, or stopped (AI paused, today's limit reached).
+            const t0 = Date.now();
             await startPlan();
             const input = buildInput(snap.form, snap.bow, snap.refTitles);
             const lessonRefs = refExcerpt(snap, lessonQuery(snap), 5000, snap.form.contentStandard);
@@ -1594,6 +1612,8 @@ export default function Generator({
             const coreObj = core.frame && typeof core.frame === 'object' ? (core.frame as Record<string, unknown>) : {};
             const extrasObj = extras.extras && typeof extras.extras === 'object' ? (extras.extras as Record<string, unknown>) : {};
             const fr = normalizeFrame({ ...extrasObj, ...coreObj }, sessionCountOf(snap.form), snap.form);
+            intentionsMs.current = Date.now() - t0;
+            intentionsStart.current = t0;
             setFrame(fr);
             if (snap.form.reviewFirst) setStage('review');
             else await buildPlan(fr, snap, fresh);
@@ -2134,6 +2154,7 @@ export default function Generator({
                         title={title}
                         building={stage === 'building'}
                         tasks={tasks}
+                        speed={speed}
                         strategyNotes={sessions
                             .map((sp, j) => ({ session: j + 1, names: sp && sp.strategyGaps ? gapNames(sp.strategyGaps) : [] }))
                             .filter((x) => x.names.length)}

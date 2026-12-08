@@ -164,6 +164,13 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/** Waits before trying a part again (Gemini busy or at its per-minute limit), for the speed report. */
+const waits: { at: number; ms: number }[] = [];
+
+export function waitsSince(since: number): { at: number; ms: number }[] {
+    return waits.filter((w) => w.at >= since);
+}
+
 /** How long one part keeps trying before it is reported as failed. */
 const KEEP_TRYING_MS = 5 * 60 * 1000;
 
@@ -199,7 +206,10 @@ export async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
             if (status === 429 && !e.daily) wait = Math.min(45, Math.max(4, e.retryAfter || 15));
             else if (status === 503) wait = Math.min(30, Math.max(5, e.retryAfter || 8) + 3 * (fails - 1));
             if (retryListener) retryListener('The AI is busy right now. The app is waiting and trying again; please keep this page open.');
-            await sleep(wait * 1000 + Math.random() * 1500);
+            const ms = wait * 1000 + Math.random() * 1500;
+            waits.push({ at: Date.now(), ms });
+            if (waits.length > 400) waits.splice(0, waits.length - 400);
+            await sleep(ms);
         }
     }
 }

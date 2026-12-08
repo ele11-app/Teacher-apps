@@ -71,9 +71,42 @@ const PREFERRED = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.6-flash'
 
 const modelCache = new Map<string, { models: string[]; at: number }>();
 
-/** Models that were overloaded or too slow recently: tried last for a minute, so requests go to a model that answers. */
+/** Models that were overloaded or too slow recently: tried last for a while, so requests go to a model that answers. */
 const busyUntil = new Map<string, number>();
 const BUSY_MS = 60 * 1000;
+/** A model that was too slow to answer in time is skipped longer: waiting for it again costs the most. */
+const SLOW_MS = 5 * 60 * 1000;
+
+/** Models whose free limit this key has used up (per key and model): skipped until the limit resets, so no request is wasted on them. */
+const limitUntil = new Map<string, number>();
+
+/** The model that answered this key last: tried first next time, so requests go where answers come. */
+const lastGood = new Map<string, string>();
+
+/** One AI request, for the speed report. */
+export interface AiCall {
+    at: number;
+    ms: number;
+    model: string;
+    ok: boolean;
+    /** Why it failed: busy, slow, limit, other. */
+    why?: string;
+}
+
+const calls: AiCall[] = [];
+
+/** The AI requests made since `since` (newest last), for the speed report. */
+export function aiCallsSince(since: number): AiCall[] {
+    return calls.filter((c) => c.at >= since);
+}
+
+function logCall(c: AiCall): void {
+    calls.push(c);
+    if (calls.length > 400) calls.splice(0, calls.length - 400);
+}
+
+/** When the free daily limit resets: midnight Pacific time (about 3 or 4 PM in the Philippines); 6 hours is a safe wait. */
+const DAY_SKIP_MS = 6 * 60 * 60 * 1000;
 
 async function fetchTimeout(url: string, init: RequestInit, ms: number): Promise<Response> {
     const ctl = new AbortController();
@@ -190,8 +223,12 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     const listed = await modelsFor(key, deadline);
     const all = req.prefer === 'lite' ? [...listed.filter((m) => /lite/.test(m)), ...listed.filter((m) => !/lite/.test(m))] : listed;
     const now = Date.now();
-    const isBusy = (m: string) => (busyUntil.get(m) || 0) > now;
-    const models = [...all.filter((m) => !isBusy(m)), ...all.filter(isBusy)];
+    const tag = keyTag(key);
+    const isBusy = (m: string) => (busyUntil.get(m) || 0) > now || (limitUntil.get(tag + m) || 0) > now;
+    // The model that answered this key last goes first (unless it is busy now), then the usual order.
+    const good = lastGood.get(tag);
+    const ordered = good && all.includes(good) && req.prefer !== 'lite' ? [good, ...all.filter((m) => m !== good)] : all;
+    const models = [...ordered.filter((m) => !isBusy(m)), ...ordered.filter(isBusy)];
     let useSchema = !!req.schema;
     let useThinking = true;
     let lastErr: Error | null = null;
@@ -208,6 +245,8 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         const body: Record<string, unknown> = { contents: [{ role: 'user', parts }], generationConfig };
         if (req.system) body.systemInstruction = { parts: [{ text: req.system }] };
         let res: Response;
+        const t0 = Date.now();
+        const done = (ok: boolean, why?: string) => logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why });
         try {
             res = await fetchTimeout(
                 BASE + 'models/' + models[i] + ':generateContent',
@@ -215,30 +254,44 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
                 deadline - Date.now(),
             );
         } catch (e) {
-            // Too slow (usually high demand): the next request starts with another model.
-            if ((e as Error).message === 'TIMEOUT') busyUntil.set(models[i], Date.now() + BUSY_MS);
+            // Too slow (usually high demand): the next requests start with another model for a while.
+            if ((e as Error).message === 'TIMEOUT') busyUntil.set(models[i], Date.now() + SLOW_MS);
+            done(false, (e as Error).message === 'TIMEOUT' ? 'slow' : 'network');
             throw e;
         }
         if (res.ok) {
             const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[] };
             const c = (data.candidates || [])[0];
             const text = ((c && c.content && c.content.parts) || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
-            if (!text && c && c.finishReason && c.finishReason !== 'STOP') throw new Error('Gemini stopped (' + c.finishReason + '). Please try again.');
+            if (!text && c && c.finishReason && c.finishReason !== 'STOP') {
+                done(false, 'other');
+                throw new Error('Gemini stopped (' + c.finishReason + '). Please try again.');
+            }
+            done(true);
+            // Remember a full Flash model only, so the main parts never start with a lighter model.
+            if (!/lite/.test(models[i])) lastGood.set(tag, models[i]);
             return text;
         }
         const err = (await geminiError(res)) as Error & { modelGone?: boolean; schemaProblem?: boolean; thinkingProblem?: boolean };
         lastErr = err;
-        if (err instanceof AiSetupError) throw err;
+        if (err instanceof AiSetupError) {
+            done(false, 'other');
+            throw err;
+        }
         if (err instanceof AiBusyError) {
+            done(false, 'busy');
             busyUntil.set(models[i], Date.now() + BUSY_MS);
             if (i + 1 < models.length) continue;
             throw err;
         }
         if (err instanceof AiQuotaError) {
-            // Each model has its own free limits (per minute and per day): try the next one.
+            // Each model has its own free limits (per minute and per day): try the next one, and skip this one until its limit resets.
+            done(false, 'limit');
+            limitUntil.set(tag + models[i], Date.now() + (err.daily ? DAY_SKIP_MS : Math.max(20, err.retryAfter || 20) * 1000));
             if (i + 1 < models.length) continue;
             throw err;
         }
+        done(false, 'other');
         if (err.thinkingProblem && useThinking) {
             useThinking = false;
             i--;

@@ -1,0 +1,53 @@
+// Where the time of the last plan went: the AI requests (which model, how long, which failed) and the waits.
+import { aiCallsSince } from '../server/llm';
+import { waitsSince } from './api';
+
+export interface SpeedReport {
+    /** Drafting the intentions (0 when the plan was not started from the form). */
+    intentionsMs: number;
+    /** Building the sessions, test and other parts. */
+    buildMs: number;
+    requests: number;
+    /** Average time of the requests that were answered. */
+    avgMs: number;
+    /** Time spent waiting before trying again (Gemini busy or at its per-minute limit). */
+    waitedMs: number;
+    /** Answered requests per model, most first. */
+    models: { model: string; count: number; avgMs: number }[];
+    busy: number;
+    slow: number;
+    limit: number;
+}
+
+export function speedReport(runStart: number, intentionsMs: number, intentionsStart = 0): SpeedReport {
+    const since = (intentionsStart && intentionsMs ? Math.min(intentionsStart, runStart) : runStart) - 1000;
+    const calls = aiCallsSince(since);
+    const ok = calls.filter((c) => c.ok);
+    const by = new Map<string, { count: number; ms: number }>();
+    ok.forEach((c) => {
+        const m = by.get(c.model) || { count: 0, ms: 0 };
+        m.count += 1;
+        m.ms += c.ms;
+        by.set(c.model, m);
+    });
+    return {
+        intentionsMs,
+        buildMs: Date.now() - runStart,
+        requests: calls.length,
+        avgMs: ok.length ? Math.round(ok.reduce((a, c) => a + c.ms, 0) / ok.length) : 0,
+        waitedMs: Math.round(waitsSince(since).reduce((a, w) => a + w.ms, 0)),
+        models: Array.from(by.entries())
+            .map(([model, v]) => ({ model, count: v.count, avgMs: Math.round(v.ms / v.count) }))
+            .sort((a, b) => b.count - a.count),
+        busy: calls.filter((c) => c.why === 'busy').length,
+        slow: calls.filter((c) => c.why === 'slow').length,
+        limit: calls.filter((c) => c.why === 'limit').length,
+    };
+}
+
+/** "6 min 12 s", "38 s" */
+export function duration(ms: number): string {
+    const s = Math.round(ms / 1000);
+    if (s < 60) return s + ' s';
+    return Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
+}

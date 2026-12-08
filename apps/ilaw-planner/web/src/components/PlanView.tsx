@@ -14,6 +14,8 @@ import PicturesPanel from './PicturesPanel';
 import type { PictureSlot } from './PicturesPanel';
 import SlidesPanel from './SlidesPanel';
 import ChecksPanel from './ChecksPanel';
+import { duration } from '../lib/speed';
+import type { SpeedReport } from '../lib/speed';
 import GamePanel from './GamePanel';
 import type { GameSlot } from './GamePanel';
 import type { CheckSlot } from './ChecksPanel';
@@ -26,6 +28,8 @@ interface Props {
     title: string;
     building: boolean;
     tasks: BuildTask[];
+    /** How long the last plan took and where the time went. */
+    speed?: SpeedReport | null;
     /** Sessions where some of the teacher's chosen strategies are still not fully built (after asking the AI again). */
     strategyNotes?: { session: number; names: string[] }[];
     canRegenerate: boolean;
@@ -234,6 +238,30 @@ export default function PlanView(props: Props) {
 
                 {panel === 'checks' && !props.building && <ChecksPanel slots={props.checkSlots} disabled={props.building} onCheck={props.onCheckSession} />}
 
+                {!props.building && props.speed && (
+                    <details className="mt-3 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700">
+                        <summary className="cursor-pointer font-semibold text-stone-800">
+                            Made in {duration(props.speed.intentionsMs + props.speed.buildMs)}
+                            {props.speed.intentionsMs ? ' (intentions ' + duration(props.speed.intentionsMs) + ', sessions and test ' + duration(props.speed.buildMs) + ')' : ''} · Speed report
+                        </summary>
+                        <ul className="mt-1.5 space-y-0.5">
+                            <li>
+                                {props.speed.requests} AI requests; an answer took {duration(props.speed.avgMs)} on average.
+                            </li>
+                            <li>Waited {duration(props.speed.waitedMs)} in all for Gemini to be free again.</li>
+                            {props.speed.models.length > 0 && (
+                                <li>
+                                    Answered by: {props.speed.models.map((m) => m.model + ' ' + m.count + '× (' + duration(m.avgMs) + ' each)').join(', ')}
+                                </li>
+                            )}
+                            {props.speed.busy + props.speed.slow + props.speed.limit > 0 && (
+                                <li>
+                                    Not answered: {props.speed.busy} busy, {props.speed.slow} too slow, {props.speed.limit} at a free limit (ILAW then used another model).
+                                </li>
+                            )}
+                        </ul>
+                    </details>
+                )}
                 {!props.building && props.strategyNotes && props.strategyNotes.length > 0 && (
                     <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
                         <b>Check your chosen strategies.</b>{' '}
