@@ -52,18 +52,28 @@ export function saveOwnKey(key: string): void {
 }
 
 /** Parts of a plan that can use their own Gemini key (from a separate Google Cloud project, so they have their own free limit). */
-export type KeyPart = 'slides' | 'ims' | 'activity';
+export type KeyPart = 'intentions' | 'flow' | 'checks' | 'ims' | 'slides' | 'activity' | 'test' | 'review';
 
+/** In the order a plan is made. */
 export const KEY_PARTS: { id: KeyPart; label: string; uses: string }[] = [
-    { id: 'slides', label: 'PowerPoint', uses: 'the slides of each session' },
+    { id: 'intentions', label: 'Intentions', uses: 'objectives, scope, learner context, resources, references' },
     { id: 'ims', label: 'Learning materials (IMs)', uses: "teacher's notes, readings, activity sheets, visual aids and their pictures, support and extension sheets" },
     { id: 'activity', label: 'Group activities on phones', uses: 'the Classroom Quiz activities and their photos' },
+    { id: 'flow', label: 'Lesson flow', uses: 'the phases, main activity and examples of each session' },
+    { id: 'checks', label: 'Checks', uses: 'differentiation, synthesis, formative checks and ways forward of each session' },
+    { id: 'slides', label: 'PowerPoint', uses: 'the slides of each session' },
+    { id: 'test', label: 'Test and performance task', uses: 'the end-of-lesson test and the performance task' },
+    { id: 'review', label: 'Final check', uses: 'the last check of each finished session' },
 ];
 
 const PART_KEYS_STORE = 'ilaw.geminiKeys';
 
-/** Which part a request belongs to (other requests use the main key). */
-export function partOf(url: string): KeyPart | null {
+/** Which part a request belongs to (other requests, e.g. reading the BoW or photos, use the main key). */
+export function partOf(url: string, body?: unknown): KeyPart | null {
+    if (url === '/api/plan/frame' || url === '/api/plan/frame-extras') return 'intentions';
+    if (url === '/api/plan/session') return body && typeof body === 'object' && (body as { step?: unknown }).step === 'support' ? 'checks' : 'flow';
+    if (url === '/api/plan/assessment' || url === '/api/plan/ptask') return 'test';
+    if (url === '/api/plan/review') return 'review';
     if (url === '/api/plan/slides') return 'slides';
     if (url === '/api/plan/materials' || url === '/api/plan/differentiate' || url === '/api/pictures/choose') return 'ims';
     if (url === '/api/plan/game' || url === '/api/plan/locate') return 'activity';
@@ -105,7 +115,7 @@ export function setRetryListener(fn: ((message: string) => void) | null): void {
 export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Promise<T> {
     // The teacher's own Gemini key goes with each request, so their own free limit is used.
     // PowerPoint, learning materials and group activities use their own key when the teacher saved one for them.
-    const part = keyPart || partOf(url);
+    const part = keyPart || partOf(url, body);
     const partKey = part ? loadPartKeys()[part] || '' : '';
     const own = partKey || loadOwnKey();
     if (url !== '/api/ai/status' && typeof navigator !== 'undefined' && navigator.onLine === false) {

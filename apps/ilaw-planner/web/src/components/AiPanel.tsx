@@ -114,7 +114,7 @@ export default function AiPanel() {
 }
 
 /**
- * Optional separate keys for the big parts of a plan. Google counts the free limit per Cloud project, so each key
+ * Optional separate keys for the parts of a plan. Google counts the free limit per Cloud project, so each key
  * should come from its own project; a part with no key of its own uses the main key.
  */
 function PartKeys() {
@@ -124,14 +124,15 @@ function PartKeys() {
     return (
         <div className="border-t border-stone-200 pt-2">
             <button type="button" className="text-xs font-semibold text-navy underline underline-offset-2" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
-                {open ? 'Hide separate keys' : 'Separate keys for PowerPoint, learning materials and group activities (optional)' + (count ? ' · ' + count + ' saved' : '')}
+                {open ? 'Hide separate keys' : 'Separate keys for each part of the plan (optional)' + (count ? ' · ' + count + ' saved' : '')}
             </button>
             {open && (
                 <div className="mt-2 space-y-2">
                     <p className="text-xs text-stone-600">
                         Each part below can use its own key, so it gets its own free limit. Google counts the limit per <b>project</b>, so make each key in a{' '}
                         <b>separate project</b>: at aistudio.google.com/apikey, tap <b>Create API key</b> and choose <b>Create a new project</b>. A part without its own
-                        key uses your main key. When a key's limit runs out, only its part waits; ILAW does not switch it to another key.
+                        key uses your main key (which also reads your Budget of Work and photos). When a key's limit runs out, only its part waits; ILAW does not switch
+                        it to another key.
                     </p>
                     {KEY_PARTS.map((p) => (
                         <PartKeyRow
