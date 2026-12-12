@@ -82,48 +82,128 @@ function credit(pic: PictureRef, language: string): string {
     return (fil ? 'Larawan: ' : 'Photo: ') + [pic.creator, pic.license, via].filter(Boolean).join(', ');
 }
 
-function addPicture(slide: Slide, pic: PictureRef, data: string, x: number, y: number, w: number, h: number, theme: SlideTheme, language: string) {
-    const c = credit(pic, language);
-    const box = contain(pic, x, y, w, h - (c ? 0.3 : 0));
-    slide.addShape('rect', { x: box.x - 0.06, y: box.y - 0.06, w: box.w + 0.12, h: box.h + 0.12, fill: { color: 'FFFFFF' }, line: { color: theme.soft, width: 1 }, objectName: M.picFrame });
-    slide.addImage({ data, x: box.x, y: box.y, w: box.w, h: box.h, objectName: M.pic });
-    if (c) slide.addText(c, { x, y: box.y + box.h + 0.08, w, h: 0.3, fontFace: FONT, fontSize: 9, color: GRAY, align: 'center', valign: 'top', margin: 0, objectName: M.credit });
+/** Big headlines on bold slides (title, statements, dividers): a tall, heavy face, written in capitals. */
+const DISPLAY = 'Impact';
+const INK = '111827';
+const LIGHT = 'F3F4F6';
+const LINE = 'E5E7EB';
+
+/** A real photo (cropped to fill its box) or a drawing (kept whole, on white). */
+function isPhoto(pic: PictureRef): boolean {
+    return pic.source !== 'diagram' && pic.source !== 'teacher';
 }
 
-/** Light content slide: accent strip, phase tag, title, footer with the lesson and slide number. */
-function frame(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string): Slide {
-    slide.background = { color: theme.bg };
-    slide.addShape('rect', { x: 0, y: 0, w: 0.18, h: H, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: M.strip });
-    if (s.tag) {
-        slide.addText(s.tag.toUpperCase(), { x: 0.6, y: 0.3, w: 10.5, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: theme.accent, charSpacing: 1, margin: 0, valign: 'middle', objectName: M.tag });
+/** A photo that fills its box (cropped at the edges, never stretched), with its credit on it. */
+function coverPhoto(slide: Slide, pic: PictureRef, data: string, x: number, y: number, w: number, h: number, language: string) {
+    const iw = pic.width || 4;
+    const ih = pic.height || 3;
+    slide.addImage({ data, x, y, w: 4, h: (4 * ih) / iw, sizing: { type: 'cover', w, h }, objectName: M.pic });
+    const c = credit(pic, language);
+    if (c) {
+        slide.addText(c, {
+            x: x + 0.2,
+            y: y + h - 0.36,
+            w: w - 0.4,
+            h: 0.26,
+            fontFace: FONT,
+            fontSize: 8,
+            color: 'FFFFFF',
+            align: 'right',
+            valign: 'middle',
+            margin: 0,
+            shadow: { type: 'outer', color: '000000', opacity: 0.85, blur: 2, offset: 1, angle: 45 },
+            objectName: M.credit,
+        });
     }
-    const tSize = s.title.length > 60 ? 28 : s.title.length > 38 ? 32 : 38;
-    slide.addText(s.title, { x: 0.6, y: 0.7, w: W - 1.2, h: 1.1, fontFace: FONT, fontSize: tSize, bold: true, color: theme.dark, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.title });
-    slide.addShape('rect', { x: 0.6, y: 1.86, w: 1.4, h: 0.06, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: M.rule });
-    slide.addText(footer, { x: 0.6, y: H - 0.45, w: 10, h: 0.3, fontFace: FONT, fontSize: 10, color: GRAY, margin: 0, objectName: M.footer });
-    slide.slideNumber = { x: W - 1.1, y: H - 0.48, w: 0.7, h: 0.3, fontFace: FONT, fontSize: 12, color: theme.accent, bold: true, align: 'right' };
+}
+
+/** A picture in its box: a photo fills it; a drawing is kept whole on a white panel, with its credit below. */
+function addPicture(slide: Slide, pic: PictureRef, data: string, x: number, y: number, w: number, h: number, language: string) {
+    if (isPhoto(pic)) {
+        coverPhoto(slide, pic, data, x, y, w, h, language);
+        return;
+    }
+    slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF' }, line: { color: LINE, width: 1 }, objectName: M.picFrame });
+    const c = credit(pic, language);
+    const box = contain(pic, x + 0.15, y + 0.15, w - 0.3, h - 0.3 - (c ? 0.3 : 0));
+    slide.addImage({ data, x: box.x, y: box.y, w: box.w, h: box.h, objectName: M.pic });
+    if (c) slide.addText(c, { x, y: y + h - 0.4, w, h: 0.3, fontFace: FONT, fontSize: 8, color: GRAY, align: 'center', valign: 'middle', margin: 0, objectName: M.credit });
+}
+
+/**
+ * A white content slide: a header row (the lesson and session at the left, the part of the lesson in an accent box at
+ * the right) over a thin line, the title in bold, and the slide number. `right` = where the text column ends (a photo
+ * fills the rest of the slide).
+ */
+function frame(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, right = W - 0.6, left = 0.6): Slide {
+    slide.background = { color: 'FFFFFF' };
+    const cw = right - left;
+    slide.addText(footer, { x: left, y: 0.32, w: cw * 0.55, h: 0.32, fontFace: FONT, fontSize: 10, color: GRAY, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+    if (s.tag) {
+        const tag = s.tag.toUpperCase();
+        const tw = Math.min(cw * 0.45, 0.6 + tag.length * 0.095);
+        slide.addText(tag, { x: right - tw, y: 0.3, w: tw, h: 0.36, fontFace: FONT, fontSize: 10, bold: true, color: 'FFFFFF', fill: { color: theme.accent }, align: 'center', valign: 'middle', margin: 2, fit: 'shrink', objectName: M.tag });
+    }
+    slide.addShape('rect', { x: left, y: 0.82, w: cw, h: 0.02, fill: { color: LINE }, line: { color: LINE, width: 0 }, objectName: M.strip });
+    const tSize = fitSize([s.title], cw, 1.0, 36, 24, 0);
+    slide.addText(s.title, { x: left, y: 1.0, w: cw, h: 1.0, fontFace: FONT, fontSize: tSize, bold: true, color: INK, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.title });
+    slide.addShape('rect', { x: left, y: 2.08, w: 0.9, h: 0.07, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: M.rule });
+    slide.slideNumber = { x: right - 0.8, y: H - 0.5, w: 0.8, h: 0.3, fontFace: FONT, fontSize: 11, color: GRAY, bold: true, align: 'right' };
     if (s.notes) slide.addNotes(s.notes);
     return slide;
 }
 
 const NUMBERED = /^\s*(\d+|[A-Za-z])[.)]\s/;
 
-/** Body text as a numbered or bullet list, sized to fit. Lines that already start with "1." or "a)" are not numbered again. */
-function addList(slide: Slide, items: string[], x: number, y: number, w: number, h: number, theme: SlideTheme, numbered: boolean, max = 30) {
+/** Lines a paragraph takes in a box w inches wide at fs points (estimated). */
+function linesOf(text: string, wIn: number, fs: number, widthFactor = 0.53): number {
+    const perLine = Math.max(6, Math.floor((wIn * 72 - 10) / (fs * widthFactor)));
+    let lines = 1;
+    let len = 0;
+    text.split(/\s+/).forEach((w) => {
+        if (len && len + 1 + w.length > perLine) {
+            lines += 1;
+            len = w.length;
+        } else len += (len ? 1 : 0) + w.length;
+    });
+    return lines;
+}
+
+/**
+ * Body text as a list sized to fit. Numbered lists get a numbered accent square at each item; other lists a small
+ * accent square bullet. Lines that already start with "1." or "a)" are not numbered again.
+ */
+function addList(slide: Slide, items: string[], x: number, y: number, w: number, h: number, theme: SlideTheme, numbered: boolean, max = 28) {
     if (!items.length) return;
     const plain = items.every((t) => NUMBERED.test(t));
-    const fs = fitSize(items, w - 0.5, h, max, 16, max * 0.45);
+    if (numbered && !plain && items.length <= 7) {
+        const sq = 0.42;
+        const tw = w - sq - 0.25;
+        let fs = max;
+        const heightAt = (f: number) => items.reduce((sum, t) => sum + Math.max(sq, (linesOf(t, tw, f, 0.44) * f * 1.2) / 72) + 0.22, 0);
+        while (fs > 14 && heightAt(fs) > h) fs -= 1;
+        let iy = y;
+        items.forEach((t, i) => {
+            const ih = Math.max(sq, (linesOf(t, tw, fs, 0.44) * fs * 1.2) / 72);
+            // The text is centered in its row and the square beside it, so the rows look even even when a line fits.
+            slide.addText(String(i + 1), { x, y: iy + (ih - sq) / 2, w: sq, h: sq, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', fill: { color: theme.accent }, align: 'center', valign: 'middle', margin: 0 });
+            slide.addText(t, { x: x + sq + 0.25, y: iy - 0.05, w: tw, h: ih + 0.1, fontFace: FONT, fontSize: fs, color: INK, valign: 'middle', margin: 0 });
+            iy += ih + 0.22;
+        });
+        return;
+    }
+    const fs = fitSize(items, w - 0.5, h, max, 14, max * 0.45);
     const runs: TextRun[] = items.map((t, i) => ({
         text: t,
         options: {
-            bullet: plain ? false : numbered ? { type: 'number' as const } : { code: '25CF' },
+            bullet: plain ? false : numbered ? { type: 'number' as const } : { code: '25A0' },
             breakLine: i < items.length - 1,
             fontSize: fs,
-            color: theme.text,
-            paraSpaceAfter: Math.round(fs * 0.45),
+            color: INK,
+            paraSpaceAfter: Math.round(fs * 0.55),
         },
     }));
-    slide.addText(runs, { x, y, w, h, fontFace: FONT, valign: 'top', margin: 4, objectName: ANIM_LINES });
+    slide.addText(runs, { x, y, w, h, fontFace: FONT, valign: 'top', margin: 2, objectName: ANIM_LINES });
 }
 
 /** "term: meaning" (also "term - meaning" or "term = meaning"). */
@@ -133,124 +213,183 @@ function splitTerm(t: string): [string, string] {
 }
 
 /**
- * An answer slide: the question it answers, small, at the top; the answer below, big, appearing after a moment.
+ * An answer slide: the question it answers, small, in a light box; the answer below, big, in the accent color.
  * For a list of questions (the Quick Check), each question with its answer under it.
  */
-function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: number, bodyH: number, textW: number) {
+function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: number, bodyH: number, textW: number, left = 0.6) {
     if (s.pairs && s.pairs.length) {
         const paras: string[] = [];
         s.pairs.forEach((p) => paras.push(p.q, '→ ' + p.a));
         const fs = fitSize(paras, textW - 0.5, bodyH, 26, 14, 4);
         const runs: TextRun[] = [];
         s.pairs.forEach((p, i) => {
-            runs.push({ text: p.q, options: { color: theme.text, fontSize: fs, breakLine: true, paraSpaceAfter: 2 } });
-            runs.push({ text: '→ ' + p.a, options: { color: theme.accent, bold: true, fontSize: fs, breakLine: i < s.pairs!.length - 1, paraSpaceAfter: Math.round(fs * 0.7) } });
+            runs.push({ text: p.q, options: { color: GRAY, fontSize: fs, breakLine: true, paraSpaceAfter: 2 } });
+            runs.push({ text: '→ ' + p.a, options: { color: theme.accent, bold: true, fontSize: fs, breakLine: i < s.pairs!.length - 1, paraSpaceAfter: Math.round(fs * 0.8) } });
         });
-        slide.addText(runs, { x: 0.6, y: top, w: textW, h: bodyH, fontFace: FONT, valign: 'top', margin: 4, objectName: ANIM_LINES });
+        slide.addText(runs, { x: left, y: top, w: textW, h: bodyH, fontFace: FONT, valign: 'top', margin: 2, objectName: ANIM_LINES });
         return;
     }
     let y = top;
     if (s.prompt) {
-        const ph = Math.min(1.5, Math.max(0.7, (fitSize([s.prompt], textW - 0.6, 1.5, 22, 14, 0) < 18 ? 1.5 : 1.0)));
-        slide.addShape('roundRect', { x: 0.6, y, w: textW, h: ph, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.1, objectName: M.panel });
-        const pf = fitSize([s.prompt], textW - 0.6, ph - 0.1, 22, 14, 0);
-        slide.addText(s.prompt, { x: 0.8, y: y + 0.05, w: textW - 0.4, h: ph - 0.1, fontFace: FONT, fontSize: pf, italic: true, color: theme.text, valign: 'middle', margin: 2, objectName: M.q });
-        y += ph + 0.25;
+        const ph = fitSize([s.prompt], textW - 0.6, 1.0, 20, 14, 0) < 16 ? 1.4 : 1.0;
+        slide.addShape('rect', { x: left, y, w: textW, h: ph, fill: { color: LIGHT }, line: { color: LIGHT, width: 0 }, objectName: M.panel });
+        const pf = fitSize([s.prompt], textW - 0.6, ph - 0.1, 20, 13, 0);
+        slide.addText(s.prompt, { x: left + 0.25, y: y + 0.05, w: textW - 0.5, h: ph - 0.1, fontFace: FONT, fontSize: pf, italic: true, color: GRAY, valign: 'middle', margin: 0, objectName: M.q });
+        y += ph + 0.3;
     }
     const h = top + bodyH - y;
-    slide.addShape('rect', { x: 0.6, y, w: 0.12, h, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
+    slide.addShape('rect', { x: left, y, w: 0.1, h, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
     if (s.bullets.length === 1) {
-        const fs = fitSize(s.bullets, textW - 0.8, h, 36, 18, 0);
-        slide.addText(s.bullets[0], { x: 1.0, y, w: textW - 0.4, h, fontFace: FONT, fontSize: fs, bold: true, color: theme.dark, valign: 'middle', margin: 4, objectName: ANIM_SHAPE });
+        const fs = fitSize(s.bullets, textW - 0.6, h, 36, 18, 0);
+        slide.addText(s.bullets[0], { x: left + 0.35, y, w: textW - 0.35, h, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, valign: 'middle', margin: 0, objectName: ANIM_SHAPE });
     } else {
-        addList(slide, s.bullets, 1.0, y, textW - 0.4, h, theme, !!s.numbered, 30);
+        addList(slide, s.bullets, left + 0.35, y, textW - 0.35, h, theme, !!s.numbered, 28);
     }
 }
 
-function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, pics: Record<string, string>, language: string) {
-    const pic = s.picture && pics[s.picture.id] ? s.picture : null;
-    const data = pic ? pics[pic.id] : '';
-    let layout = s.layout;
-    if (layout === 'picture' && !pic) layout = 'bullets';
-    frame(slide, theme, s, footer);
-    const top = 2.15;
-    const bodyH = H - top - 0.7;
-    const textW = pic && layout !== 'picture' ? 6.9 : W - 1.2;
-    if (pic && layout !== 'picture') addPicture(slide, pic, data, 7.85, top - 0.05, 4.9, bodyH, theme, language);
+/**
+ * A bold slide: the accent color behind, a big headline in capitals (or bold sentence for long text), and a photo
+ * filling the right part when there is one.
+ */
+function boldSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, headline: string, rest: string[], pic: PictureRef | null, data: string, language: string) {
+    slide.background = { color: theme.accent };
+    const textW = pic ? 6.5 : W - 1.6;
+    if (pic) {
+        coverPhoto(slide, pic, data, 7.4, 0, W - 7.4, H, language);
+        slide.addShape('rect', { x: 7.4, y: 0, w: 0.12, h: H, fill: { color: theme.highlight }, line: { color: theme.highlight, width: 0 }, objectName: M.picFrame });
+    }
+    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.8, y: 0.55, w: textW, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: 'FFFFFF', charSpacing: 2, margin: 0, valign: 'middle', objectName: M.tag });
+    slide.addShape('rect', { x: 0.8, y: 1.0, w: 0.9, h: 0.07, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, objectName: M.rule });
+    const headH = rest.length ? 3.6 : 5.0;
+    const display = headline.length <= 70;
+    const text = display ? headline.toUpperCase() : headline;
+    let fs = display ? 66 : 36;
+    const lh = display ? 1.0 : 1.2;
+    while (fs > (display ? 28 : 20)) {
+        const lines = linesOf(text, textW, fs, display ? 0.5 : 0.55);
+        if ((lines * fs * lh) / 72 <= headH - 0.1) break;
+        fs -= 2;
+    }
+    slide.addText(text, { x: 0.8, y: 1.3, w: textW, h: headH, fontFace: display ? DISPLAY : FONT, fontSize: fs, bold: !display, color: 'FFFFFF', valign: 'middle', margin: 0, lineSpacingMultiple: display ? 0.95 : 1.05, fit: 'shrink', objectName: M.q });
+    if (rest.length) {
+        const ry = 1.3 + headH + 0.2;
+        const rf = fitSize(rest, textW, H - 0.7 - ry, 20, 13, 6);
+        slide.addText(rest.join('\n'), { x: 0.8, y: ry, w: textW, h: H - 0.7 - ry, fontFace: FONT, fontSize: rf, color: 'FFFFFF', valign: 'top', margin: 0, objectName: ANIM_LINES });
+    }
+    slide.addText(footer, { x: 0.8, y: H - 0.55, w: textW - 1, h: 0.3, fontFace: FONT, fontSize: 10, color: 'FFFFFF', margin: 0, transparency: 20, objectName: M.footer });
+    if (s.notes) slide.addNotes(s.notes);
+}
 
-    if (layout === 'picture' && pic) {
+function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, pics: Record<string, string>, language: string, extra: PictureRef | null) {
+    const own = s.picture && pics[s.picture.id] ? s.picture : null;
+    let layout = s.layout;
+    if (layout === 'picture' && !own) layout = 'bullets';
+    if (layout === 'statement') {
+        // A big idea: the bold slide, with the slide's own photo or the lesson's photo.
+        const pic = own || (extra && pics[extra.id] ? extra : null);
+        boldSlide(slide, theme, s, footer, s.question || s.bullets[0] || s.title, s.question ? s.bullets : s.bullets.slice(1), pic, pic ? pics[pic.id] : '', language);
+        return;
+    }
+    const pic = own;
+    const data = pic ? pics[pic.id] : '';
+    const data0 = (p: PictureRef) => pics[p.id];
+    // A photo fills the right part of the slide (the picture layout: the left part, bigger). A drawing (a diagram) is
+    // kept whole under the title, at the left, with the text at the right.
+    if (layout === 'picture' && pic && !isPhoto(pic)) {
+        frame(slide, theme, s, footer);
+        const t2 = 2.45;
+        const h2 = H - t2 - 0.7;
         const hasText = s.bullets.length > 0 || !!s.question;
-        addPicture(slide, pic, data, 0.6, top - 0.05, hasText ? 7.6 : W - 1.2, bodyH, theme, language);
+        const dw = hasText ? 7.9 : W - 1.2;
+        addPicture(slide, pic, data0(pic), 0.6, t2, dw, h2, language);
         if (hasText) {
-            if (s.question) slide.addText(s.question, { x: 8.5, y: top, w: 4.25, h: 1.4, fontFace: FONT, fontSize: 22, bold: true, color: theme.dark, valign: 'top', margin: 4, fit: 'shrink', objectName: M.q });
-            addList(slide, s.bullets, 8.5, top + (s.question ? 1.5 : 0), 4.25, bodyH - (s.question ? 1.5 : 0), theme, false, 22);
+            const x2 = 0.6 + dw + 0.4;
+            const w2 = W - 0.6 - x2;
+            if (s.question) slide.addText(s.question, { x: x2, y: t2, w: w2, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
+            addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, h2 - (s.question ? 1.4 : 0), theme, false, 22);
         }
+        return;
+    }
+    const big = layout === 'picture' && !!pic;
+    const split = !!pic;
+    const photoW = big ? 7.4 : 5.6;
+    const left = big ? photoW + 0.6 : 0.6;
+    const right = split && !big ? W - photoW - 0.5 : W - 0.6;
+    frame(slide, theme, s, footer, right, left);
+    if (pic) {
+        if (big) addPicture(slide, pic, data, 0, 0, photoW, H, language);
+        else addPicture(slide, pic, data, W - photoW, 0, photoW, H, language);
+    }
+    const top = 2.45;
+    const bodyH = H - top - 0.7;
+    const textW = right - left;
+
+    if (big) {
+        if (s.question) slide.addText(s.question, { x: left, y: top, w: textW, h: 1.4, fontFace: FONT, fontSize: 22, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
+        addList(slide, s.bullets, left, top + (s.question ? 1.5 : 0), textW, bodyH - (s.question ? 1.5 : 0), theme, false, 22);
         return;
     }
     if (layout === 'question' || layout === 'truefalse') {
         const q = s.question || s.bullets[0] || '';
         const rest = s.question ? s.bullets : s.bullets.slice(1);
-        const panelH = rest.length ? 2.9 : bodyH - 0.2;
-        slide.addShape('roundRect', { x: 0.6, y: top, w: textW, h: panelH, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.12, objectName: M.panel });
-        let qy = top + 0.15;
+        const panelH = rest.length ? 2.8 : bodyH - 0.1;
+        slide.addShape('rect', { x: left, y: top, w: textW, h: panelH, fill: { color: LIGHT }, line: { color: LIGHT, width: 0 }, objectName: M.panel });
+        slide.addShape('rect', { x: left, y: top, w: 0.12, h: panelH, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
+        let qy = top + 0.2;
         if (layout === 'truefalse') {
             const tf = language === 'Filipino' ? 'TAMA o MALI?' : 'TRUE or FALSE?';
-            slide.addText(tf, { x: 0.9, y: top + 0.2, w: 3.2, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0, objectName: M.badge });
-            qy = top + 0.75;
+            slide.addText(tf, { x: left + 0.4, y: top + 0.25, w: 2.8, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0, objectName: M.badge });
+            qy = top + 0.85;
+        } else {
+            slide.addText('?', { x: left + textW - 1.4, y: top + 0.1, w: 1.2, h: panelH - 0.2, fontFace: DISPLAY, fontSize: Math.min(150, panelH * 50), color: theme.accent, align: 'center', valign: 'middle', margin: 0, transparency: 75 });
         }
-        const qh = panelH - (qy - top) - 0.15;
-        const qs = fitSize([q], textW - 0.8, qh, 40, 22, 0);
-        slide.addText(q, { x: 0.9, y: qy, w: textW - 0.6, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: theme.dark, align: 'center', valign: 'middle', margin: 4, objectName: M.q });
-        if (rest.length) addList(slide, rest, 0.6, top + panelH + 0.2, textW, bodyH - panelH - 0.2, theme, false, 24);
+        const qh = panelH - (qy - top) - 0.2;
+        const qw = textW - (layout === 'truefalse' ? 0.8 : 1.9);
+        const qs = fitSize([q], qw, qh, 38, 20, 0);
+        slide.addText(q, { x: left + 0.4, y: qy, w: qw, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: INK, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
+        if (rest.length) addList(slide, rest, left, top + panelH + 0.25, textW, bodyH - panelH - 0.25, theme, false, 22);
         return;
     }
     if (layout === 'problem') {
         // A worked example's problem (the solution is on the next slide).
-        const panelH = bodyH - 0.2;
-        slide.addShape('roundRect', { x: 0.6, y: top, w: textW, h: panelH, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.12, objectName: M.panel });
+        const panelH = bodyH - 0.1;
+        slide.addShape('rect', { x: left, y: top, w: textW, h: panelH, fill: { color: LIGHT }, line: { color: LIGHT, width: 0 }, objectName: M.panel });
+        slide.addShape('rect', { x: left, y: top, w: 0.12, h: panelH, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
         const tag = language === 'Filipino' ? 'HALIMBAWA' : 'EXAMPLE';
-        slide.addText(tag, { x: 0.9, y: top + 0.2, w: 2.6, h: 0.5, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0, objectName: M.badge });
-        const qh = panelH - 0.95;
-        const qs = fitSize([s.question], textW - 0.8, qh, 36, 20, 0);
-        slide.addText(s.question, { x: 0.9, y: top + 0.8, w: textW - 0.6, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: theme.dark, align: 'left', valign: 'middle', margin: 4, objectName: M.q });
+        slide.addText(tag, { x: left + 0.4, y: top + 0.25, w: 2.2, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', fill: { color: theme.accent }, margin: 0, objectName: M.badge });
+        const qh = panelH - 1.05;
+        const qs = fitSize([s.question], textW - 0.8, qh, 34, 18, 0);
+        slide.addText(s.question, { x: left + 0.4, y: top + 0.85, w: textW - 0.8, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: INK, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
         return;
     }
     if (layout === 'answer') {
-        answerBody(slide, s, theme, top, bodyH, textW);
+        answerBody(slide, s, theme, top, bodyH, textW, left);
         return;
     }
     if (layout === 'terms') {
+        // Accent tiles: the term in bold, its meaning below.
         const terms = s.bullets.slice(0, 4).map(splitTerm);
-        const cols = terms.length > 1 ? 2 : 1;
+        const cols = terms.length > 1 && textW > 6 ? 2 : 1;
         const rows = Math.ceil(terms.length / cols);
-        const gap = 0.25;
+        const gap = 0.2;
         const cw = (textW - gap * (cols - 1)) / cols;
         const ch = (bodyH - gap * (rows - 1)) / rows;
         terms.forEach(([term, meaning], i) => {
-            const x = 0.6 + (i % cols) * (cw + gap);
+            const x = left + (i % cols) * (cw + gap);
             const y = top + Math.floor(i / cols) * (ch + gap);
-            slide.addShape('roundRect', { x, y, w: cw, h: ch, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, rectRadius: 0.1 });
-            slide.addShape('rect', { x, y, w: 0.1, h: ch, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
-            const fs = fitSize([term, meaning], cw - 0.5, ch - 0.2, 24, 14, 6);
+            const dark = i % 2 === 1 && cols === 1 ? true : (i % cols) + Math.floor(i / cols) === 1;
+            const fill = dark ? theme.dark : theme.accent;
+            slide.addShape('rect', { x, y, w: cw, h: ch, fill: { color: fill }, line: { color: fill, width: 0 } });
+            const fs = fitSize([term, meaning], cw - 0.5, ch - 0.3, 22, 12, 6);
             slide.addText(
                 [
-                    { text: term, options: { bold: true, color: theme.accent, fontSize: fs + 2, breakLine: !!meaning } },
-                    ...(meaning ? [{ text: meaning, options: { color: theme.text, fontSize: fs } }] : []),
+                    { text: term.toUpperCase(), options: { bold: true, color: 'FFFFFF', fontSize: fs + 2, breakLine: !!meaning } },
+                    ...(meaning ? [{ text: meaning, options: { color: 'FFFFFF', fontSize: fs } }] : []),
                 ],
-                { x: x + 0.25, y: y + 0.1, w: cw - 0.4, h: ch - 0.2, fontFace: FONT, valign: 'middle', margin: 2, paraSpaceAfter: 6, objectName: ANIM_SHAPE },
+                { x: x + 0.25, y: y + 0.15, w: cw - 0.5, h: ch - 0.3, fontFace: FONT, valign: 'top', margin: 0, paraSpaceAfter: 6, objectName: ANIM_SHAPE },
             );
         });
-        if (!terms.length && s.question) addList(slide, [s.question], 0.6, top, textW, bodyH, theme, false);
-        return;
-    }
-    if (layout === 'statement') {
-        const main = s.question || s.bullets[0] || '';
-        const rest = s.question ? s.bullets : s.bullets.slice(1);
-        const mh = rest.length ? 2.4 : bodyH - 0.3;
-        slide.addShape('rect', { x: 0.6, y: top + 0.1, w: 0.12, h: mh - 0.2, fill: { color: theme.highlight }, line: { color: theme.highlight, width: 0 } });
-        const fs = fitSize([main], textW - 1, mh, 38, 22, 0);
-        slide.addText(main, { x: 1.0, y: top, w: textW - 0.4, h: mh, fontFace: FONT, fontSize: fs, bold: true, color: theme.dark, valign: 'middle', margin: 4, objectName: ANIM_SHAPE });
-        if (rest.length) addList(slide, rest, 0.6, top + mh + 0.2, textW, bodyH - mh - 0.2, theme, false, 24);
+        if (!terms.length && s.question) addList(slide, [s.question], left, top, textW, bodyH, theme, false);
         return;
     }
     const numbered = layout === 'steps' || layout === 'example' || !!s.numbered;
@@ -258,70 +397,76 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     let y = top;
     let items = s.bullets;
     if (s.question && numbered) {
-        slide.addText(s.question, { x: 0.6, y, w: textW, h: 0.55, fontFace: FONT, fontSize: 22, italic: true, color: theme.accent, valign: 'top', margin: 4, fit: 'shrink', objectName: M.q });
-        y += 0.65;
+        slide.addText(s.question, { x: left, y, w: textW, h: 0.5, fontFace: FONT, fontSize: 18, italic: true, color: GRAY, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
+        y += 0.6;
     } else if (s.question) items = [s.question, ...s.bullets];
-    const h = H - 0.7 - y;
+    const h = H - 0.75 - y;
     if (layout === 'example') {
-        slide.addShape('roundRect', { x: 0.6, y: y - 0.05, w: textW, h: h + 0.1, fill: { color: 'FFFFFF' }, line: { color: theme.soft, width: 2 }, rectRadius: 0.08, objectName: M.panel });
-        addList(slide, items, 0.75, y + 0.05, textW - 0.3, h - 0.1, theme, true, 30);
+        slide.addShape('rect', { x: left, y: y - 0.05, w: textW, h: h + 0.1, fill: { color: LIGHT }, line: { color: LIGHT, width: 0 }, objectName: M.panel });
+        addList(slide, items, left + 0.25, y + 0.15, textW - 0.5, h - 0.3, theme, true, 28);
         return;
     }
-    addList(slide, items, 0.6, y, textW, h, theme, numbered);
+    addList(slide, items, left, y, textW, h, theme, numbered);
 }
 
+/** The opening: the accent color with the lesson's name in big capitals, the title photo filling the right part. */
 function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Record<string, string>, language: string) {
     slide.background = { color: theme.accent };
     const pic = s.picture && pics[s.picture.id] ? s.picture : null;
-    const textW = pic ? 6.6 : W - 1.6;
+    const textW = pic ? 6.4 : W - 1.6;
     if (pic) {
-        slide.addShape('rect', { x: 7.2, y: 0, w: W - 7.2, h: H, fill: { color: theme.dark }, line: { color: theme.dark, width: 0 }, objectName: M.picPanel });
-        const box = contain(pic, 7.5, 0.6, W - 7.8, H - 1.5);
-        slide.addImage({ data: pics[pic.id], x: box.x, y: box.y, w: box.w, h: box.h, objectName: M.pic });
-        const c = credit(pic, language);
-        if (c) slide.addText(c, { x: 7.5, y: box.y + box.h + 0.1, w: W - 7.8, h: 0.3, fontFace: FONT, fontSize: 9, color: 'E2E8F0', align: 'center', margin: 0, objectName: M.credit });
+        slide.addShape('rect', { x: 7.0, y: 0, w: W - 7.0, h: H, fill: { color: theme.dark }, line: { color: theme.dark, width: 0 }, objectName: M.picPanel });
+        addPicture(slide, pic, pics[pic.id], 7.0, 0, W - 7.0, H, language);
+        slide.addShape('rect', { x: 7.0, y: 0, w: 0.12, h: H, fill: { color: theme.highlight }, line: { color: theme.highlight, width: 0 }, objectName: M.picFrame });
     }
-    slide.addShape('rect', { x: 0.8, y: 1.55, w: 1.2, h: 0.08, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, objectName: M.rule });
-    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.8, y: 1.0, w: textW, h: 0.45, fontFace: FONT, fontSize: 16, bold: true, color: 'FFFFFF', charSpacing: 1, margin: 0, objectName: M.tag });
-    const ts = fitSize([s.title], textW, 2.6, 46, 28, 0);
-    slide.addText(s.title, { x: 0.8, y: 1.85, w: textW, h: 2.7, fontFace: FONT, fontSize: ts, bold: true, color: 'FFFFFF', valign: 'top', margin: 0, objectName: M.title });
-    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 4.7, w: textW, h: 1.4, fontFace: FONT, fontSize: 24, color: 'FFFFFF', valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
+    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.8, y: 0.6, w: textW, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: 'FFFFFF', charSpacing: 2, margin: 0, valign: 'middle', objectName: M.tag });
+    slide.addShape('rect', { x: 0.8, y: 1.12, w: 1.1, h: 0.08, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, objectName: M.rule });
+    const title = s.title.toUpperCase();
+    let fs = 80;
+    while (fs > 30 && (linesOf(title, textW, fs, 0.5) * fs * 0.98) / 72 > 3.5) fs -= 2;
+    slide.addText(title, { x: 0.8, y: 1.4, w: textW, h: 3.7, fontFace: DISPLAY, fontSize: fs, color: 'FFFFFF', valign: 'middle', margin: 0, lineSpacingMultiple: 0.92, fit: 'shrink', objectName: M.title });
+    if (s.bullets[0]) {
+        slide.addShape('rect', { x: 0.8, y: 5.35, w: textW, h: 0.02, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 } });
+        slide.addText(s.bullets[0], { x: 0.8, y: 5.5, w: textW, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: 'FFFFFF', valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
+    }
 }
 
+/** A divider (the answer key): the dark color, the name in big capitals, a note under it. */
 function dividerSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide) {
     slide.background = { color: theme.dark };
-    slide.addText(s.title, { x: 0.8, y: 2.4, w: W - 1.6, h: 1.4, fontFace: FONT, fontSize: 48, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: M.title });
-    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 3.9, w: W - 1.6, h: 0.8, fontFace: FONT, fontSize: 24, color: 'FDE68A', align: 'center', valign: 'top', margin: 0, objectName: M.subtitle });
+    slide.addShape('rect', { x: 0.8, y: 2.2, w: 1.1, h: 0.08, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: M.rule });
+    slide.addText(s.title.toUpperCase(), { x: 0.8, y: 2.45, w: W - 1.6, h: 1.8, fontFace: DISPLAY, fontSize: 72, color: 'FFFFFF', align: 'left', valign: 'middle', margin: 0, fit: 'shrink', objectName: M.title });
+    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 4.35, w: W - 1.6, h: 0.7, fontFace: FONT, fontSize: 22, color: mix(theme.highlight, 'FFFFFF', 0.5), align: 'left', valign: 'top', margin: 0, objectName: M.subtitle });
 }
 
 function tableSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string) {
     frame(slide, theme, s, footer);
-    let y = 2.15;
+    let y = 2.45;
     if (s.bullets.length) {
         const intro = s.bullets.join('\n');
-        const fs = fitSize(s.bullets, W - 1.2, 1.2, 20, 14, 4);
-        slide.addText(intro, { x: 0.6, y, w: W - 1.2, h: 1.0, fontFace: FONT, fontSize: fs, color: theme.text, valign: 'top', margin: 2, italic: true });
-        y += 1.1;
+        const fs = fitSize(s.bullets, W - 1.2, 1.0, 18, 13, 4);
+        slide.addText(intro, { x: 0.6, y, w: W - 1.2, h: 0.8, fontFace: FONT, fontSize: fs, color: GRAY, valign: 'top', margin: 0, italic: true });
+        y += 0.9;
     }
     const t = s.table;
     if (!t) return;
     const tw = W - 1.2;
     const widths = t.widths && t.widths.length === t.headers.length ? t.widths : t.headers.map(() => 1 / Math.max(1, t.headers.length));
-    // Largest font (24 down to 12 pt) at which all rows fit the space below the title.
-    const avail = (H - 0.65 - y) * 72;
+    // Largest font (22 down to 12 pt) at which all rows fit the space below the title.
+    const avail = (H - 0.7 - y) * 72;
     const colIn = widths.map((x) => x * tw);
-    let fs = 24;
+    let fs = 22;
     for (; fs > 12; fs -= 2) {
         const perLine = colIn.map((c) => Math.max(4, Math.floor((c * 72 - 10) / (fs * 0.53))));
         const rowsPt = [t.headers, ...t.rows.map((r) => r.slice(0, t.headers.length))].reduce((sum, r) => sum + Math.max(...r.map((c, j) => Math.ceil(Math.max(1, c.length) / perLine[j] || 1))) * fs * 1.2 + 9, 0);
         if (rowsPt <= avail) break;
     }
-    const head: PptxGenJS.TableCell[] = t.headers.map((h) => ({ text: h, options: { bold: true, color: 'FFFFFF', fill: { color: theme.accent }, fontSize: fs } }));
+    const head: PptxGenJS.TableCell[] = t.headers.map((h) => ({ text: h.toUpperCase(), options: { bold: true, color: 'FFFFFF', fill: { color: theme.accent }, fontSize: fs - 2 } }));
     // Every row has exactly one cell per column (a missing cell breaks the table in PowerPoint and shows as a colored block).
     const cols = t.headers.length;
     const rows = t.rows.map((r) => Array.from({ length: cols }, (_, j) => (j < r.length ? r[j] : '')));
     const body: PptxGenJS.TableCell[][] = rows.map((r, i) =>
-        r.map((c, j) => ({ text: c, options: { color: theme.text, fill: { color: i % 2 ? 'FFFFFF' : theme.soft }, fontSize: fs, bold: j === 0 && t.headers.length > 2 } })),
+        r.map((c, j) => ({ text: c, options: { color: INK, fill: { color: i % 2 ? LIGHT : 'FFFFFF' }, fontSize: fs, bold: j === 0 && t.headers.length > 2 } })),
     );
     slide.addTable([head, ...body], {
         x: 0.6,
@@ -329,9 +474,9 @@ function tableSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
         w: tw,
         colW: colIn,
         fontFace: FONT,
-        border: { type: 'solid', pt: 1, color: 'CBD5E1' },
+        border: { type: 'solid', pt: 1, color: LINE },
         valign: 'middle',
-        margin: 0.06,
+        margin: 0.08,
         autoPage: false,
     });
 }
@@ -339,40 +484,40 @@ function tableSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
 /** Test items: question in bold, choices below (two columns when short), a line for written answers. */
 function itemsSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, language: string) {
     frame(slide, theme, s, footer);
-    let y = 2.1;
+    let y = 2.4;
     if (s.bullets.length) {
-        slide.addText(s.bullets.join(' '), { x: 0.6, y, w: W - 1.2, h: 0.7, fontFace: FONT, fontSize: 16, italic: true, color: theme.text, valign: 'top', margin: 2, fit: 'shrink' });
-        y += 0.75;
+        slide.addText(s.bullets.join(' '), { x: 0.6, y, w: W - 1.2, h: 0.6, fontFace: FONT, fontSize: 15, italic: true, color: GRAY, valign: 'top', margin: 0, fit: 'shrink' });
+        y += 0.65;
     }
     const items = s.items || [];
-    const avail = H - 0.65 - y;
+    const avail = H - 0.7 - y;
     const per = avail / Math.max(1, items.length);
     const yn = language === 'Filipino' ? ['Tama', 'Mali'] : ['True', 'False'];
     items.forEach((it, i) => {
         const iy = y + i * per;
         if (it.statements.length) {
-            slide.addText(it.number + '. ' + it.question, { x: 0.6, y: iy, w: W - 1.2, h: 0.8, fontFace: FONT, fontSize: 18, bold: true, color: theme.dark, valign: 'top', margin: 2, fit: 'shrink' });
+            slide.addText(it.number + '. ' + it.question, { x: 0.6, y: iy, w: W - 1.2, h: 0.7, fontFace: FONT, fontSize: 18, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink' });
             const rows: PptxGenJS.TableCell[][] = [
                 [{ text: language === 'Filipino' ? 'Pahayag' : 'Statement', options: { bold: true, color: 'FFFFFF', fill: { color: theme.accent } } }, { text: yn[0], options: { bold: true, color: 'FFFFFF', fill: { color: theme.accent }, align: 'center' } }, { text: yn[1], options: { bold: true, color: 'FFFFFF', fill: { color: theme.accent }, align: 'center' } }],
                 ...it.statements.map((st) => [{ text: st }, { text: '' }, { text: '' }] as PptxGenJS.TableCell[]),
             ];
-            slide.addTable(rows, { x: 0.6, y: iy + 0.85, w: W - 1.2, colW: [W - 1.2 - 2.4, 1.2, 1.2], fontFace: FONT, fontSize: 15, color: theme.text, border: { type: 'solid', pt: 1, color: 'CBD5E1' }, autoPage: false });
+            slide.addTable(rows, { x: 0.6, y: iy + 0.75, w: W - 1.2, colW: [W - 1.2 - 2.4, 1.2, 1.2], fontFace: FONT, fontSize: 15, color: INK, border: { type: 'solid', pt: 1, color: LINE }, autoPage: false });
             return;
         }
         const short = it.choices.length && it.choices.every((c) => c.length <= 40);
         const paras = [it.number + '. ' + it.question, ...(short ? [it.choices.join('    ')] : it.choices)];
-        const fs = fitSize(paras, W - 1.4, per - 0.1, 28, 14, 4);
-        const runs: TextRun[] = [{ text: it.number + '. ' + it.question, options: { bold: true, color: theme.dark, fontSize: fs, breakLine: true } }];
+        const fs = fitSize(paras, W - 1.4, per - 0.1, 26, 13, 4);
+        const runs: TextRun[] = [{ text: it.number + '. ' + it.question, options: { bold: true, color: INK, fontSize: fs, breakLine: true } }];
         if (it.choices.length) {
             if (short) {
-                runs.push({ text: it.choices.map((c, j) => 'ABCDEFGH'[j] + '. ' + c).join('      '), options: { color: theme.text, fontSize: fs, indentLevel: 1, breakLine: true } });
+                runs.push({ text: it.choices.map((c, j) => 'ABCDEFGH'[j] + '. ' + c).join('      '), options: { color: INK, fontSize: fs, indentLevel: 1, breakLine: true } });
             } else {
-                it.choices.forEach((c, j) => runs.push({ text: 'ABCDEFGH'[j] + '. ' + c, options: { color: theme.text, fontSize: fs, indentLevel: 1, breakLine: true } }));
+                it.choices.forEach((c, j) => runs.push({ text: 'ABCDEFGH'[j] + '. ' + c, options: { color: INK, fontSize: fs, indentLevel: 1, breakLine: true } }));
             }
         } else if (it.blank) {
             runs.push({ text: '______________________________', options: { color: GRAY, fontSize: fs, indentLevel: 1, breakLine: true } });
         }
-        slide.addText(runs, { x: 0.6, y: iy, w: W - 1.2, h: per - 0.05, fontFace: FONT, valign: 'top', margin: 2, paraSpaceAfter: 4 });
+        slide.addText(runs, { x: 0.6, y: iy, w: W - 1.2, h: per - 0.05, fontFace: FONT, valign: 'top', margin: 0, paraSpaceAfter: 4 });
     });
 }
 
@@ -561,10 +706,15 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             return target;
         },
         addImage(o: Record<string, unknown>) {
-            const r = sc(o, true);
             const sizing = o.sizing as { type: string; w: number; h: number } | undefined;
-            if (sizing) r.sizing = { ...sizing, w: inch(sizing.w * k), h: inch(sizing.h * k) };
-            real.addImage({ ...(r as PptxGenJS.ImageProps), objectName: name() });
+            if (sizing) {
+                // A cropped photo: the box is the sizing area; w and h only give the photo's shape.
+                const b = place({ ...o, w: sizing.w, h: sizing.h });
+                const ratio = (o.h as number) / (o.w as number);
+                real.addImage({ ...(o as PptxGenJS.ImageProps), x: b.x, y: b.y, w: 4, h: 4 * ratio, rotate: b.rotate, sizing: { type: sizing.type as 'cover', w: b.w, h: b.h }, objectName: name() });
+                return target;
+            }
+            real.addImage({ ...(sc(o, true) as PptxGenJS.ImageProps), objectName: name() });
             return target;
         },
         addTable(rows: PptxGenJS.TableRow[], o: Record<string, unknown>) {
@@ -865,12 +1015,21 @@ export function deckFromSlides(
     tween = 0,
     boardPics: PictureRef[] = [],
 ) {
+    // The lesson's own photos (title and background) for the bold slides that have none of their own, taking turns.
+    const lessonPhotos = [slides[0] && slides[0].picture, ...boardPics].filter((p): p is PictureRef => !!p && !!pics[p.id] && isPhoto(p));
+    const extraOf = new Map<ComposedSlide, PictureRef>();
+    let bold = 0;
+    slides.forEach((x) => {
+        if (x.layout === 'statement' && lessonPhotos.length) extraOf.set(x, lessonPhotos[bold++ % lessonPhotos.length]);
+    });
     const draw = (slide: Slide, s: ComposedSlide) => {
         if (s.layout === 'title') titleSlide(slide, theme, s, pics, lang);
         else if (s.layout === 'divider') dividerSlide(slide, theme, s);
         else if (s.layout === 'table' || s.layout === 'matching') tableSlide(slide, theme, s, footer);
         else if (s.items) itemsSlide(slide, theme, s, footer, lang);
-        else lessonSlide(slide, theme, s, footer, pics, lang);
+        else {
+            lessonSlide(slide, theme, s, footer, pics, lang, extraOf.get(s) || null);
+        }
     };
     if (style === 'classic') slides.forEach((s) => draw(pptx.addSlide(), s));
     else journeyDeck(pptx, slides, theme, draw, lang, tween, boardPics.map((p) => ({ ref: p, data: pics[p.id] })).filter((p) => !!p.data));
