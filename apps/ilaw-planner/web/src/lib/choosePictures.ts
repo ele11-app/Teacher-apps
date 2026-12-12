@@ -16,6 +16,8 @@ export interface PictureNeed {
     search: string;
     /** Where it is used, e.g. the slide title. */
     context: string;
+    /** Shown full screen (the PowerPoint's background): a wide photo, downloaded larger. */
+    big?: boolean;
 }
 
 export interface LessonInfo {
@@ -31,7 +33,9 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
     const gathered = await Promise.all(
         needs.map(async (need) => {
             try {
-                const candidates = await findCandidates(need.search || need.subject, used, 7);
+                let candidates = await findCandidates(need.search || need.subject, used, need.big ? 10 : 7);
+                // A background must be wide (landscape): leave out tall pictures when the collection says their shape.
+                if (need.big) candidates = candidates.filter((c) => !c.aspect || c.aspect >= 1.2).slice(0, 7);
                 const checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
                 const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
                 return keep.length ? { need, candidates: keep.map((x) => x.c), images: keep.map((x) => x.img as { data: string; mimeType: string }) } : null;
@@ -64,7 +68,7 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
             if (!list || !cand || used.has(cand.fullUrl)) return;
             used.add(cand.fullUrl);
             try {
-                found[list.need.id] = await downloadCandidate(cand);
+                found[list.need.id] = await downloadCandidate(cand, !!list.need.big);
             } catch {
                 // could not download the chosen one: leave it out
             }

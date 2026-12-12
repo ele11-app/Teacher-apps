@@ -379,7 +379,7 @@ function itemsSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
 // ---------- Journey: the slides as cards on one big board ----------
 
 /** Share of the screen the card fills when the camera is on it (the board shows around it). */
-const CARD_ZOOM = 0.92;
+const CARD_ZOOM = 0.88;
 const GAP_X = 2.2;
 const GAP_Y = 2.6;
 const GROUP_GAP = 9;
@@ -575,67 +575,62 @@ function journeyDeck(
         const near = [cams[i - 1], cams[i], cams[i + 1]].filter(Boolean) as Cam[];
         return new Set(slides.map((_, j) => j).filter((j) => near.some((c) => onScreen(c, board.cards[j]))));
     };
-    const view = (cam: Cam, full: Set<number>, primary: number) => {
+    // One photo of the topic behind everything, like the land the class travels through: it is bigger than the slide
+    // and drifts more slowly than the cards (so it feels far away), across the photo from the first slide to the
+    // last, and it widens a little when the camera zooms out to a part.
+    const photo = photos[0] || null;
+    const aspect = photo ? Math.max(0.3, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1;
+    const centersOf = cams.map((c) => ({ x: (W / 2 - c.dx) / c.s, y: (H / 2 - c.dy) / c.s }));
+    const span = (vals: number[]) => {
+        const lo = Math.min(...vals);
+        const hi = Math.max(...vals);
+        return (v: number) => (hi - lo > 0.01 ? (v - lo) / (hi - lo) : 0.5);
+    };
+    const ux = span(centersOf.map((c) => c.x));
+    const uy = span(centersOf.map((c) => c.y));
+    const bgs: Box[] = cams.map((c, i) => {
+        const z = 0.78 + 0.22 * Math.min(1, c.s / CARD_ZOOM);
+        const dw = Math.max(W * 1.7, H * 1.7 * aspect) * z;
+        const dh = dw / aspect;
+        return { x: -ux(centersOf[i].x) * (dw - W), y: -uy(centersOf[i].y) * (dh - H), w: dw, h: dh };
+    });
+    const photoCredit = photo ? credit(photo.ref, language) : '';
+    // Dots along the trail from card to card (a route on the land), when there is a photo.
+    const dots: { x: number; y: number }[] = [];
+    for (let j = 0; j + 1 < centers.length; j++) {
+        const a = centers[j];
+        const b = centers[j + 1];
+        const n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 1.3));
+        for (let q = 0; q < n; q++) dots.push({ x: a.x + ((b.x - a.x) * q) / n, y: a.y + ((b.y - a.y) * q) / n });
+    }
+    const view = (cam: Cam, full: Set<number>, primary: number, bg: Box) => {
         const slide = pptx.addSlide();
         slide.background = { color: boardColor };
         const at = (b: Box) => ({ x: inch(cam.s * b.x + cam.dx), y: inch(cam.s * b.y + cam.dy), w: inch(cam.s * b.w), h: inch(cam.s * b.h) });
-        blobs.forEach((bl, bi) => {
-            slide.addShape('ellipse', { ...at(bl.b), fill: { color: bl.color, transparency: bl.t }, line: { color: bl.color, width: 0, transparency: 100 }, objectName: '!!blob' + bi });
-        });
-        // A big photo of the topic behind each part of the lesson, in a white frame, with its credit under it.
-        if (photos.length) {
-            board.areas.forEach((a, gi) => {
-                const ph = photos[gi % photos.length];
-                const box = { x: a.x - 3.5, y: a.y - 3, w: a.w + 7, h: a.h + 6 };
-                const rot = gi % 2 ? 1.2 : -1.2;
-                const v = at(box);
-                const pad = 0.45 * cam.s;
-                slide.addShape('rect', {
-                    x: inch(cam.s * box.x + cam.dx - pad),
-                    y: inch(cam.s * box.y + cam.dy - pad),
-                    w: inch(cam.s * box.w + 2 * pad),
-                    h: inch(cam.s * box.h + 2 * pad),
-                    rotate: rot,
+        if (photo) {
+            slide.addImage({ data: photo.data, x: bg.x, y: bg.y, w: bg.w, h: bg.h, objectName: '!!bg' });
+            const r = 0.21;
+            dots.forEach((d, di) => {
+                slide.addShape('ellipse', {
+                    ...at({ x: d.x - r, y: d.y - r, w: 2 * r, h: 2 * r }),
                     fill: { color: 'FFFFFF' },
-                    line: { color: 'FFFFFF', width: 0 },
-                    shadow: { type: 'outer', color: '000000', opacity: 0.3, blur: 18 * cam.s, offset: 6 * cam.s, angle: 90 },
-                    objectName: '!!photoframe' + gi,
+                    line: { color: theme.dark, width: Math.max(0.25, 2 * cam.s) },
+                    objectName: '!!dot' + di,
                 });
-                const pw = Math.max(1, ph.ref.width || 4);
-                const phh = Math.max(1, ph.ref.height || 3);
-                slide.addImage({
-                    data: ph.data,
-                    x: v.x,
-                    y: v.y,
-                    w: 10,
-                    h: (10 * phh) / pw,
-                    sizing: { type: 'cover', w: v.w, h: v.h },
-                    rotate: rot,
-                    objectName: '!!photo' + gi,
-                });
-                const c = credit(ph.ref, language);
-                if (c) {
-                    slide.addText(c, {
-                        ...at({ x: box.x, y: box.y + box.h + 0.6, w: box.w, h: 0.9 }),
-                        fontFace: FONT,
-                        fontSize: 22 * cam.s,
-                        color: theme.dark,
-                        align: 'left',
-                        valign: 'top',
-                        margin: 0,
-                        objectName: '!!photocredit' + gi,
-                    });
-                }
             });
-        }
-        // The trail from card to card, under the cards.
-        for (let j = 0; j + 1 < centers.length; j++) {
-            const a = centers[j];
-            const b = centers[j + 1];
-            const len = Math.hypot(b.x - a.x, b.y - a.y);
-            const t = 0.3;
-            const box = at({ x: (a.x + b.x) / 2 - len / 2, y: (a.y + b.y) / 2 - t / 2, w: len, h: t });
-            slide.addShape('rect', { ...box, rotate: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, fill: { color: theme.dark, transparency: 20 }, line: { color: theme.dark, width: 0, transparency: 100 }, objectName: '!!trail' + j });
+        } else {
+            blobs.forEach((bl, bi) => {
+                slide.addShape('ellipse', { ...at(bl.b), fill: { color: bl.color, transparency: bl.t }, line: { color: bl.color, width: 0, transparency: 100 }, objectName: '!!blob' + bi });
+            });
+            // The trail from card to card, under the cards.
+            for (let j = 0; j + 1 < centers.length; j++) {
+                const a = centers[j];
+                const b = centers[j + 1];
+                const len = Math.hypot(b.x - a.x, b.y - a.y);
+                const t = 0.3;
+                const box = at({ x: (a.x + b.x) / 2 - len / 2, y: (a.y + b.y) / 2 - t / 2, w: len, h: t });
+                slide.addShape('rect', { ...box, rotate: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, fill: { color: theme.dark, transparency: 20 }, line: { color: theme.dark, width: 0, transparency: 100 }, objectName: '!!trail' + j });
+            }
         }
         board.labels.forEach((lb, gi) => {
             if (!lb) return;
@@ -666,10 +661,13 @@ function journeyDeck(
                 slide.addShape('rect', { ...at(b), fill: { color: c }, line: { color: c, width: 0 }, objectName: '!!card' + j });
             }
         });
+        if (photoCredit) {
+            slide.addText(photoCredit, { x: 0.25, y: H - 0.27, w: W - 0.5, h: 0.24, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, shadow: { type: 'outer', color: '000000', opacity: 0.8, blur: 2, offset: 1, angle: 45 }, objectName: '!!bgcredit' });
+        }
         return slide;
     };
     stops.forEach((st, i) => {
-        const slide = view(cams[i], nearOf(i), 'card' in st ? st.card : -1);
+        const slide = view(cams[i], nearOf(i), 'card' in st ? st.card : -1, bgs[i]);
         if ('overview' in st) {
             const g = groups[st.overview];
             slide.addNotes(g.label + ' — ' + g.cards.length + (language === 'Filipino' ? ' na slide.' : ' slides.'));
@@ -682,7 +680,10 @@ function journeyDeck(
             for (let f = 1; f <= tween; f++) {
                 const x = f / (tween + 1);
                 const t = x * x * (3 - 2 * x);
-                view({ s: a.s + (b.s - a.s) * t, dx: a.dx + (b.dx - a.dx) * t, dy: a.dy + (b.dy - a.dy) * t }, both, -1);
+                const p = bgs[i];
+                const q = bgs[i + 1];
+                const lerp = (u: number, v: number) => u + (v - u) * t;
+                view({ s: lerp(a.s, b.s), dx: lerp(a.dx, b.dx), dy: lerp(a.dy, b.dy) }, both, -1, { x: lerp(p.x, q.x), y: lerp(p.y, q.y), w: lerp(p.w, q.w), h: lerp(p.h, q.h) });
             }
         }
     });

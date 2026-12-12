@@ -84,6 +84,8 @@ export async function prunePictures(keep: Set<string>, minAgeMs: number): Promis
 // ---------- Images ----------
 
 const MAX_SIDE = 900;
+/** Longest side of a photo shown full screen (the PowerPoint's background), so it stays sharp. */
+const BIG_SIDE = 2400;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
@@ -189,12 +191,12 @@ export async function fetchWithTimeout(url: string, ms: number, headers: Record<
     }
 }
 
-async function download(url: string): Promise<{ dataUrl: string; width: number; height: number }> {
-    const res = await fetchWithTimeout(url, 15000);
+async function download(url: string, maxSide = MAX_SIDE): Promise<{ dataUrl: string; width: number; height: number }> {
+    const res = await fetchWithTimeout(url, maxSide > MAX_SIDE ? 25000 : 15000);
     if (!res.ok) throw new Error('Download failed (' + res.status + ').');
     const blob = await res.blob();
     if (!blob.type.startsWith('image/')) throw new Error('Not an image.');
-    return toJpeg(await blobToDataUrl(blob));
+    return toJpeg(await blobToDataUrl(blob), maxSide);
 }
 
 // ---------- Searching free-to-use photos ----------
@@ -304,6 +306,10 @@ export async function findFreePicture(query: string): Promise<FoundPicture | nul
 export interface PictureCandidate {
     thumbUrl: string;
     fullUrl: string;
+    /** A larger version, for a photo shown full screen (the PowerPoint's background). */
+    bigUrl?: string;
+    /** Width / height of the original, when the collection says. */
+    aspect?: number;
     source: 'wikimedia' | 'openverse' | 'pixabay' | 'pexels';
     creator: string;
     license: string;
@@ -330,12 +336,16 @@ async function commonsCandidates(query: string, max: number): Promise<PictureCan
         const full = String(ii.thumburl || '');
         const w = Number(ii.thumbwidth || ii.width || 0);
         if (!OK_MIME.test(mime) || !full || w < 300) continue;
+        const ow = Number(ii.width || 0);
+        const oh = Number(ii.height || 0);
         const meta = (ii.extmetadata || {}) as Record<string, { value?: string }>;
         const v = (k: string) => (meta[k] && meta[k].value ? String(meta[k].value) : '');
         out.push({
             // Commons makes any width on request: a small one is enough for the check.
             thumbUrl: full.replace('/' + MAX_SIDE + 'px-', '/330px-'),
             fullUrl: full,
+            bigUrl: ow >= BIG_SIDE && full.indexOf('/' + MAX_SIDE + 'px-') >= 0 ? full.replace('/' + MAX_SIDE + 'px-', '/' + BIG_SIDE + 'px-') : String(ii.url || full),
+            aspect: ow && oh ? ow / oh : undefined,
             source: 'wikimedia',
             creator: plain(v('Artist')).slice(0, 120) || 'Wikimedia Commons contributor',
             license: plain(v('LicenseShortName')) || 'see the file page',
@@ -359,9 +369,13 @@ async function openverseCandidates(query: string, max: number): Promise<PictureC
         if (!thumb && !full) continue;
         const lic = String(r.license || '');
         const licLabel = lic ? (lic === 'cc0' || lic === 'pdm' ? lic.toUpperCase() : 'CC ' + lic.toUpperCase() + (r.license_version ? ' ' + r.license_version : '')) : '';
+        const ow = Number(r.width || 0);
+        const oh = Number(r.height || 0);
         out.push({
             thumbUrl: thumb || full,
             fullUrl: thumb || full,
+            bigUrl: full || thumb,
+            aspect: ow && oh ? ow / oh : undefined,
             source: 'openverse',
             creator: String(r.creator || '').slice(0, 120) || 'unknown creator',
             license: licLabel || 'open license',
@@ -411,6 +425,8 @@ async function pixabayCandidates(query: string, max: number, key: string): Promi
         .map((h) => ({
             thumbUrl: String(h.webformatURL),
             fullUrl: String(h.largeImageURL || h.webformatURL),
+            bigUrl: String(h.largeImageURL || h.webformatURL),
+            aspect: Number(h.imageWidth) && Number(h.imageHeight) ? Number(h.imageWidth) / Number(h.imageHeight) : undefined,
             source: 'pixabay' as const,
             creator: String(h.user || '').slice(0, 120) || 'Pixabay contributor',
             license: 'Pixabay Content License',
@@ -423,13 +439,15 @@ async function pexelsCandidates(query: string, max: number, key: string): Promis
     const url = 'https://api.pexels.com/v1/search?per_page=8&query=' + encodeURIComponent(query.slice(0, 100));
     const res = await fetchWithTimeout(url, 12000, { Authorization: key });
     if (!res.ok) return [];
-    const data = (await res.json()) as { photos?: { url?: string; photographer?: string; src?: Record<string, string> }[] };
+    const data = (await res.json()) as { photos?: { url?: string; photographer?: string; width?: number; height?: number; src?: Record<string, string> }[] };
     return (data.photos || [])
         .filter((p) => p.src && (p.src.medium || p.src.large))
         .slice(0, max)
         .map((p) => ({
             thumbUrl: String((p.src && (p.src.medium || p.src.large)) || ''),
             fullUrl: String((p.src && (p.src.large || p.src.medium)) || ''),
+            bigUrl: String((p.src && (p.src.large2x || p.src.large || p.src.medium)) || ''),
+            aspect: p.width && p.height ? p.width / p.height : undefined,
             source: 'pexels' as const,
             creator: String(p.photographer || '').slice(0, 120) || 'Pexels photographer',
             license: 'Pexels License',
@@ -493,8 +511,17 @@ export async function candidateForCheck(c: PictureCandidate): Promise<{ data: st
 }
 
 /** Downloads the chosen candidate for the plan. */
-export async function downloadCandidate(c: PictureCandidate): Promise<FoundPicture> {
-    const img = await download(c.fullUrl);
+/** Downloads a chosen picture; big = the larger version (for a full-screen background), else the usual size. */
+export async function downloadCandidate(c: PictureCandidate, big = false): Promise<FoundPicture> {
+    let img: { dataUrl: string; width: number; height: number } | null = null;
+    if (big && c.bigUrl && c.bigUrl !== c.fullUrl) {
+        try {
+            img = await download(c.bigUrl, BIG_SIDE);
+        } catch {
+            img = null;
+        }
+    }
+    if (!img) img = await download(c.fullUrl, big ? BIG_SIDE : MAX_SIDE);
     return { ...img, source: c.source, creator: c.creator, license: c.license, link: c.link };
 }
 

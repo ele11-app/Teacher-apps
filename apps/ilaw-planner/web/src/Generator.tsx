@@ -56,7 +56,7 @@ import { loadPictures, prunePictures, savePicture, shrinkForCheck, stripPictureD
 import type { FoundPicture } from './lib/pictures';
 import { choosePictures, recheckPictures } from './lib/choosePictures';
 import { diagramPng } from './lib/diagram';
-import type { RecheckNeed } from './lib/choosePictures';
+import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
 import { applyReview, reviewSource } from './lib/review';
@@ -1129,20 +1129,22 @@ export default function Generator({
         /** Checked free photos for the slides that asked for one; a slide without a fitting one keeps its text. */
         const addDeckPictures = async (dk: SlideDeck): Promise<SlideDeck> => {
             const slides = dk.slides.slice();
-            const needs = slides
+            const needs: PictureNeed[] = slides
                 .map((sl, j) => ({ id: 's' + j, subject: sl.pictureSearch + (sl.title ? ' (for the slide "' + sl.title + '")' : ''), search: sl.pictureSearch, context: 'slide "' + sl.title + '"' }))
                 .filter((_, j) => !!slides[j].pictureSearch);
             // The title slide's own photo: real, and one that makes learners curious (checked like the others).
             const tq = dk.titlePictureSearch || '';
             if (tq) needs.unshift({ id: 'title', subject: tq + ' (title slide photo that makes learners curious about "' + lesson.topic + '"; no diagram, labels or text)', search: tq, context: 'title slide' });
-            // Photos shown big behind the slides (the PowerPoint's board): real scenes of the topic.
+            // One wide photo of the topic shown big behind all the slides (the PowerPoint's board): three searches, the
+            // first one that finds a fitting photo is used.
             const bq = (dk.boardPictureSearches || []).slice(0, 3);
             bq.forEach((q, b) =>
                 needs.push({
                     id: 'board' + b,
-                    subject: q + ' (wide photo shown big behind the slides of a lesson on "' + lesson.topic + '": clearly about the topic, clear and attractive; no text, labels, diagram, chart or watermark)',
+                    subject: q + ' (one wide landscape photo shown full screen behind all the slides of a lesson on "' + lesson.topic + '": clearly about the topic, sharp and attractive, a wide scene; no text, labels, diagram, chart or watermark)',
                     search: q,
                     context: 'slide background',
+                    big: true,
                 }),
             );
             // At most about a minute for the slide photos; slides without one keep their text.
@@ -1184,7 +1186,7 @@ export default function Generator({
                 }
             }
             const boardPictures: PictureRef[] = [];
-            for (let b = 0; b < bq.length; b++) {
+            for (let b = 0; b < bq.length && !boardPictures.length; b++) {
                 const made = chosen['board' + b];
                 if (!made) continue;
                 try {
