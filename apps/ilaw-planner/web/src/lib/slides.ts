@@ -43,6 +43,10 @@ export interface SlideDeck {
     titlePictureSearch?: string;
     /** The photo found for the title slide. */
     titlePicture?: PictureRef | null;
+    /** Search words for the photos shown big behind the slides (the board of the PowerPoint). */
+    boardPictureSearches?: string[];
+    /** The photos found for the board (each checked to fit the lesson). */
+    boardPictures?: PictureRef[];
     madeAt: number;
 }
 
@@ -350,7 +354,8 @@ export function normalizeDeck(
         if (!exitAnswer) exitAnswer = none(str(obj(raw).exitAnswer, 500));
     });
     const titlePictureSearch = none(str(first.titlePictureSearch, 60));
-    return { theme, iCan, slides, checkAnswers, exitAnswer, titlePictureSearch, madeAt: Date.now() };
+    const boardPictureSearches = strs(first.boardPictureSearches, 3, 60).map(none).filter(Boolean);
+    return { theme, iCan, slides, checkAnswers, exitAnswer, titlePictureSearch, boardPictureSearches, madeAt: Date.now() };
 }
 
 /**

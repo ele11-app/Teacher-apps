@@ -537,7 +537,15 @@ function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boole
  * zoomed out to a whole part before its first card. Morph (PowerPoint 2019 and later, Microsoft 365, PowerPoint for the
  * web, Android and iPhone) flies the camera from view to view; other apps show the same views with a fade.
  */
-function journeyDeck(pptx: PptxGenJS, slides: ComposedSlide[], theme: SlideTheme, draw: (slide: Slide, s: ComposedSlide) => void, language: string, tween = 0) {
+function journeyDeck(
+    pptx: PptxGenJS,
+    slides: ComposedSlide[],
+    theme: SlideTheme,
+    draw: (slide: Slide, s: ComposedSlide) => void,
+    language: string,
+    tween = 0,
+    photos: { ref: PictureRef; data: string }[] = [],
+) {
     const groups = deckGroups(slides);
     const stops = deckStops(slides);
     const board = layoutBoard(slides, groups);
@@ -574,6 +582,52 @@ function journeyDeck(pptx: PptxGenJS, slides: ComposedSlide[], theme: SlideTheme
         blobs.forEach((bl, bi) => {
             slide.addShape('ellipse', { ...at(bl.b), fill: { color: bl.color, transparency: bl.t }, line: { color: bl.color, width: 0, transparency: 100 }, objectName: '!!blob' + bi });
         });
+        // A big photo of the topic behind each part of the lesson, in a white frame, with its credit under it.
+        if (photos.length) {
+            board.areas.forEach((a, gi) => {
+                const ph = photos[gi % photos.length];
+                const box = { x: a.x - 3.5, y: a.y - 3, w: a.w + 7, h: a.h + 6 };
+                const rot = gi % 2 ? 1.2 : -1.2;
+                const v = at(box);
+                const pad = 0.45 * cam.s;
+                slide.addShape('rect', {
+                    x: inch(cam.s * box.x + cam.dx - pad),
+                    y: inch(cam.s * box.y + cam.dy - pad),
+                    w: inch(cam.s * box.w + 2 * pad),
+                    h: inch(cam.s * box.h + 2 * pad),
+                    rotate: rot,
+                    fill: { color: 'FFFFFF' },
+                    line: { color: 'FFFFFF', width: 0 },
+                    shadow: { type: 'outer', color: '000000', opacity: 0.3, blur: 18 * cam.s, offset: 6 * cam.s, angle: 90 },
+                    objectName: '!!photoframe' + gi,
+                });
+                const pw = Math.max(1, ph.ref.width || 4);
+                const phh = Math.max(1, ph.ref.height || 3);
+                slide.addImage({
+                    data: ph.data,
+                    x: v.x,
+                    y: v.y,
+                    w: 10,
+                    h: (10 * phh) / pw,
+                    sizing: { type: 'cover', w: v.w, h: v.h },
+                    rotate: rot,
+                    objectName: '!!photo' + gi,
+                });
+                const c = credit(ph.ref, language);
+                if (c) {
+                    slide.addText(c, {
+                        ...at({ x: box.x, y: box.y + box.h + 0.6, w: box.w, h: 0.9 }),
+                        fontFace: FONT,
+                        fontSize: 22 * cam.s,
+                        color: theme.dark,
+                        align: 'left',
+                        valign: 'top',
+                        margin: 0,
+                        objectName: '!!photocredit' + gi,
+                    });
+                }
+            });
+        }
         // The trail from card to card, under the cards.
         for (let j = 0; j + 1 < centers.length; j++) {
             const a = centers[j];
@@ -652,12 +706,24 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     const first = decks.find((x) => !!x);
     const theme = themeById(first ? first.theme : decks[k - 1] ? (decks[k - 1] as { theme: string }).theme : 'classic');
     const footer = d.frame.lessonTitle + ' · ' + (d.form.language === 'Filipino' ? 'Sesyon ' : 'Session ') + k;
-    deckFromSlides(pptx, slides, theme, footer, pics, d.form.language, style);
+    const dk = decks[k - 1];
+    const boardPics = ((dk && dk.boardPictures) || []).filter((p) => !!pics[p.id]);
+    deckFromSlides(pptx, slides, theme, footer, pics, d.form.language, style, 0, boardPics);
     return pptx;
 }
 
 /** Adds the slides to the presentation, as a journey (cards on a board) or as classic slides. */
-export function deckFromSlides(pptx: PptxGenJS, slides: ComposedSlide[], theme: SlideTheme, footer: string, pics: Record<string, string>, lang: string, style: DeckStyle, tween = 0) {
+export function deckFromSlides(
+    pptx: PptxGenJS,
+    slides: ComposedSlide[],
+    theme: SlideTheme,
+    footer: string,
+    pics: Record<string, string>,
+    lang: string,
+    style: DeckStyle,
+    tween = 0,
+    boardPics: PictureRef[] = [],
+) {
     const draw = (slide: Slide, s: ComposedSlide) => {
         if (s.layout === 'title') titleSlide(slide, theme, s, pics, lang);
         else if (s.layout === 'divider') dividerSlide(slide, theme, s);
@@ -666,7 +732,7 @@ export function deckFromSlides(pptx: PptxGenJS, slides: ComposedSlide[], theme: 
         else lessonSlide(slide, theme, s, footer, pics, lang);
     };
     if (style === 'classic') slides.forEach((s) => draw(pptx.addSlide(), s));
-    else journeyDeck(pptx, slides, theme, draw, lang, tween);
+    else journeyDeck(pptx, slides, theme, draw, lang, tween, boardPics.map((p) => ({ ref: p, data: pics[p.id] })).filter((p) => !!p.data));
 }
 
 export function deckFileName(d: PlanData, k: number): string {
@@ -882,5 +948,7 @@ export function deckPictureIds(d: PlanData, k: number): string[] {
     (composeDeck(d, k) || []).forEach((s) => {
         if (s.picture) ids.add(s.picture.id);
     });
+    const dk = (d.decks || [])[k - 1];
+    ((dk && dk.boardPictures) || []).forEach((p) => ids.add(p.id));
     return Array.from(ids);
 }

@@ -1315,9 +1315,10 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
         part.index === 1
             ? '11. iCan: exactly 3 statements for learners, one for each objective (knowledge, skills, values), starting with "I can" (in Filipino: "Kaya kong"). theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '. ' +
                   (x.pictures
-                      ? 'titlePictureSearch: 2-5 English words for one real photo for the title slide that makes learners curious about the lesson (a real place, object, organism or event of the lesson, e.g., "typhoon satellite view"); never a diagram, chart, labels, text or the lesson\'s answer, and not the same photo as another slide.'
-                      : 'titlePictureSearch: an empty string.')
-            : '11. iCan: an empty array. theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '. titlePictureSearch: an empty string.',
+                      ? 'titlePictureSearch: 2-5 English words for one real photo for the title slide that makes learners curious about the lesson (a real place, object, organism or event of the lesson, e.g., "typhoon satellite view"); never a diagram, chart, labels, text or the lesson\'s answer, and not the same photo as another slide. ' +
+                        'boardPictureSearches: 3 different searches of 2-5 English words, each for a real wide photo of the lesson topic that is shown big behind the slides (real scenes, places, events or things of the topic, e.g., for typhoons "typhoon satellite view", "storm waves hitting seawall", "flooded street heavy rain"; for fractions "pizza slices on table"); never a diagram, chart, labels or text, and not the title photo.'
+                      : 'titlePictureSearch: an empty string. boardPictureSearches: an empty array.')
+            : '11. iCan: an empty array. theme: the theme whose topic fits this lesson best: ' + SLIDE_THEMES.join('; ') + '. titlePictureSearch: an empty string. boardPictureSearches: an empty array.',
     );
     return L.filter((y): y is string => y !== null).join('\n');
 }

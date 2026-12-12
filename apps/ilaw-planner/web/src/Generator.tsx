@@ -350,6 +350,7 @@ export default function Generator({
             });
             ((p.data && p.data.decks) || []).forEach((dk) => {
                 if (dk && dk.titlePicture) keep.add(dk.titlePicture.id);
+                ((dk && dk.boardPictures) || []).forEach((x) => keep.add(x.id));
                 (dk ? dk.slides : []).forEach((x) => {
                     if (x.picture) keep.add(x.picture.id);
                 });
@@ -1134,6 +1135,16 @@ export default function Generator({
             // The title slide's own photo: real, and one that makes learners curious (checked like the others).
             const tq = dk.titlePictureSearch || '';
             if (tq) needs.unshift({ id: 'title', subject: tq + ' (title slide photo that makes learners curious about "' + lesson.topic + '"; no diagram, labels or text)', search: tq, context: 'title slide' });
+            // Photos shown big behind the slides (the PowerPoint's board): real scenes of the topic.
+            const bq = (dk.boardPictureSearches || []).slice(0, 3);
+            bq.forEach((q, b) =>
+                needs.push({
+                    id: 'board' + b,
+                    subject: q + ' (wide photo shown big behind the slides of a lesson on "' + lesson.topic + '": clearly about the topic, clear and attractive; no text, labels, diagram, chart or watermark)',
+                    search: q,
+                    context: 'slide background',
+                }),
+            );
             // At most about a minute for the slide photos; slides without one keep their text.
             const chosen = needs.length
                 ? await Promise.race([
@@ -1172,7 +1183,21 @@ export default function Generator({
                     // the title slide keeps no photo
                 }
             }
-            return { ...dk, slides, titlePicture };
+            const boardPictures: PictureRef[] = [];
+            for (let b = 0; b < bq.length; b++) {
+                const made = chosen['board' + b];
+                if (!made) continue;
+                try {
+                    const id = newId();
+                    await savePicture(id, made.dataUrl);
+                    const dataUrl = made.dataUrl;
+                    setPicSrc((prev) => ({ ...prev, [id]: dataUrl }));
+                    boardPictures.push({ id, subject: bq[b], caption: '', source: made.source, creator: made.creator, license: made.license, link: made.link, width: made.width, height: made.height });
+                } catch {
+                    // the board shows its colors instead
+                }
+            }
+            return { ...dk, slides, titlePicture, boardPictures };
         };
 
         const setDiff = (i: number, d: DiffSheets | null) =>
