@@ -254,13 +254,15 @@ function axes(ax: Axis, ay: Axis, spec: DiagramSpec, labels?: string[]): { body:
     return { body, sx, sy };
 }
 
-/** True when the grid is latitude/longitude around the Philippines (so the islands are drawn under it). */
+/** True when the grid is latitude and longitude (anywhere on Earth), so it is drawn as a real map with coastlines. */
 export function isPhilippineGrid(spec: DiagramSpec): boolean {
-    const e = /°\s*E|^\s*E\s*$/i.test(spec.xUnit) || /long/i.test(spec.xLabel);
-    const n = /°\s*N|^\s*N\s*$/i.test(spec.yUnit) || /lat/i.test(spec.yLabel);
-    return e && n && spec.xMin < 127 && spec.xMax > 117 && spec.yMin < 19 && spec.yMax > 6;
+    const lon = /°\s*[EW]|^\s*[EW]\s*$/i.test(spec.xUnit) || /long|longhitud|longitud/i.test(spec.xLabel) || (/°/.test(spec.xUnit) && /°/.test(spec.yUnit));
+    const lat = /°\s*[NS]|^\s*[NS]\s*$/i.test(spec.yUnit) || /lat/i.test(spec.yLabel) || (/°/.test(spec.xUnit) && /°/.test(spec.yUnit));
+    const inRange = Math.min(spec.yMin, spec.yMax) >= -90 && Math.max(spec.yMin, spec.yMax) <= 90 && Math.min(spec.xMin, spec.xMax) >= -360 && Math.max(spec.xMin, spec.xMax) <= 360;
+    // Temperature-like units (°C, °F) are not maps.
+    const notTemp = !/°\s*[CF]\b/i.test(spec.xUnit + ' ' + spec.yUnit);
+    return lon && lat && inRange && notTemp && Math.abs(spec.xMax - spec.xMin) >= 1 && Math.abs(spec.yMax - spec.yMin) >= 1;
 }
-
 function coordinates(spec: DiagramSpec): string {
     const ax = axis(spec.xMin, spec.xMax, spec.xStep, spec.points.map((p) => p.x), false);
     const ay = axis(spec.yMin, spec.yMax, spec.yStep, spec.points.map((p) => p.y), false);

@@ -4,6 +4,7 @@
 
 import type { DiagramSpec } from './diagram';
 import { PH_LAND, REGION_LAND } from './phMapData';
+import { WORLD_LAND } from './worldMapData';
 
 const FONT = 'Arial, Helvetica, sans-serif';
 const INK = '#14213d';
@@ -35,11 +36,28 @@ function halo(x: number, y: number, s: string, size: number, opt: { fill?: strin
     );
 }
 
-/** Grid steps for the map: labelled major lines and 1° (or finer) minor lines to plot between. */
+/** Grid steps for the map: labelled major lines and minor lines to plot between (1° on regional maps). */
 function steps(span: number, given: number): { major: number; minor: number } {
-    const major = given > 0 && span / given <= 12 && span / given >= 2 ? given : span <= 12 ? 2 : span <= 30 ? 5 : 10;
-    const minor = major <= 1 ? major / 2 : major <= 2 ? 1 : major % 1 === 0 ? 1 : major / 5;
-    return { major, minor: span / minor > 60 ? major : minor };
+    const nice = [1, 2, 5, 10, 15, 20, 30, 45, 60, 90];
+    const major = given > 0 && span / given <= 12 && span / given >= 2 ? given : nice.find((n) => span / n <= 9) || 90;
+    const minorOf: Record<number, number> = { 1: 1, 2: 1, 5: 1, 10: 2, 15: 5, 20: 5, 30: 10, 45: 15, 60: 15, 90: 30 };
+    let minor = minorOf[major] || major;
+    while (span / minor > 60) minor = minor === 1 ? 5 : minor * 2;
+    return { major, minor: Math.min(minor, major) };
+}
+
+/** Longitude as people write it: 120°E, 75°W, 0°, 180°. */
+function lonText(v: number): string {
+    let l = ((((v + 180) % 360) + 360) % 360) - 180;
+    if (Math.abs(l + 180) < 1e-9 && v > 0) l = 180;
+    const r = Math.round(Math.abs(l) * 100) / 100;
+    return r === 0 || r === 180 ? r + '°' : r + '°' + (l > 0 ? 'E' : 'W');
+}
+
+/** Latitude as people write it: 15°N, 30°S, 0°. */
+function latText(v: number): string {
+    const r = Math.round(Math.abs(v) * 100) / 100;
+    return r === 0 ? '0°' : r + '°' + (v > 0 ? 'N' : 'S');
 }
 
 interface Placed {
@@ -47,6 +65,9 @@ interface Placed {
     lon: number;
     lat: number;
     kind: 'country' | 'sea' | 'group' | 'big';
+    /** Shown on maps at most this many degrees wide (default: Philippine-region maps, 50°). */
+    maxSpan?: number;
+    minSpan?: number;
 }
 
 const LABELS: Placed[] = [
@@ -66,6 +87,32 @@ const LABELS: Placed[] = [
     { text: 'MALAYSIA', lon: 116.9, lat: 5.3, kind: 'country' },
     { text: 'INDONESIA', lon: 121.3, lat: 0.9, kind: 'country' },
     { text: 'JAPAN', lon: 128.2, lat: 26.7, kind: 'country' },
+    // Wider maps: countries around the Pacific, then continents and oceans.
+    { text: 'Philippines', lon: 129.5, lat: 12.5, kind: 'group', minSpan: 50, maxSpan: 140 },
+    { text: 'JAPAN', lon: 140.5, lat: 41.5, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'CHINA', lon: 104, lat: 33, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'INDIA', lon: 78.5, lat: 21, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'INDONESIA', lon: 114, lat: -1.5, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'PAPUA NEW GUINEA', lon: 144, lat: -10.5, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'AUSTRALIA', lon: 134, lat: -25, kind: 'country', minSpan: 50 },
+    { text: 'NEW ZEALAND', lon: 172, lat: -36.5, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'RUSSIA', lon: 100, lat: 62, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'USA', lon: -100, lat: 39, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'MEXICO', lon: -103, lat: 23.5, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'CHILE', lon: -76.5, lat: -32, kind: 'country', minSpan: 50, maxSpan: 140 },
+    { text: 'ASIA', lon: 95, lat: 48, kind: 'big', minSpan: 140 },
+    { text: 'EUROPE', lon: 18, lat: 52, kind: 'big', minSpan: 140 },
+    { text: 'AFRICA', lon: 20, lat: 6, kind: 'big', minSpan: 140 },
+    { text: 'NORTH AMERICA', lon: -102, lat: 45, kind: 'big', minSpan: 140 },
+    { text: 'SOUTH AMERICA', lon: -60, lat: -12, kind: 'big', minSpan: 140 },
+    { text: 'ANTARCTICA', lon: 30, lat: -80, kind: 'big', minSpan: 140 },
+    { text: 'Pacific Ocean', lon: -150, lat: 8, kind: 'sea', minSpan: 50 },
+    { text: 'Pacific Ocean', lon: 165, lat: 20, kind: 'sea', minSpan: 50 },
+    { text: 'Atlantic Ocean', lon: -38, lat: 22, kind: 'sea', minSpan: 50 },
+    { text: 'Atlantic Ocean', lon: -18, lat: -25, kind: 'sea', minSpan: 50 },
+    { text: 'Indian Ocean', lon: 78, lat: -22, kind: 'sea', minSpan: 50 },
+    { text: 'Southern Ocean', lon: 90, lat: -58, kind: 'sea', minSpan: 140 },
+    { text: 'Arctic Ocean', lon: -10, lat: 83, kind: 'sea', minSpan: 140 },
 ];
 
 const CITIES = [
@@ -76,6 +123,29 @@ const CITIES = [
 
 /** The map as an SVG with its size (proportions follow the latitude/longitude range). */
 export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; height: number } {
+    return geoMapSvg(spec);
+}
+
+/** True when a map of this range is the detailed Philippine-region map (otherwise the world map). */
+function regional(x0: number, x1: number, y0: number, y1: number): boolean {
+    return x1 - x0 <= 50 && y1 - y0 <= 50 && x0 >= 95 && x1 <= 155 && y0 >= -7 && y1 <= 37;
+}
+
+/** A latitude/longitude map of any range: real coastlines under the grid. */
+export function geoMapSvg(spec: DiagramSpec): { svg: string; width: number; height: number } {
+    // Degrees west and south written as positive numbers with a W or S unit become negative.
+    const west = /W/.test(spec.xUnit) && !/E/.test(spec.xUnit);
+    const south = /S/.test(spec.yUnit) && !/N/.test(spec.yUnit);
+    if (west || south) {
+        spec = {
+            ...spec,
+            xMin: west ? -spec.xMax : spec.xMin,
+            xMax: west ? -spec.xMin : spec.xMax,
+            yMin: south ? -spec.yMax : spec.yMin,
+            yMax: south ? -spec.yMin : spec.yMax,
+            points: spec.points.map((p) => ({ ...p, x: west ? -p.x : p.x, y: south ? -p.y : p.y })),
+        };
+    }
     let x0 = Math.min(spec.xMin, spec.xMax);
     let x1 = Math.max(spec.xMin, spec.xMax);
     let y0 = Math.min(spec.yMin, spec.yMax);
@@ -87,6 +157,10 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
         if (p.y < y0 + 1) y0 = Math.floor(p.y) - 1;
         if (p.y > y1 - 1) y1 = Math.ceil(p.y) + 1;
     });
+    y0 = Math.max(-90, y0);
+    y1 = Math.min(90, y1);
+    const span = x1 - x0;
+    const local = regional(x0, x1, y0, y1);
     const sx = steps(x1 - x0, spec.xStep);
     const sy = steps(y1 - y0, spec.yStep);
 
@@ -106,14 +180,30 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
     const Y = (lat: number) => top + (y1 - lat) * pxPerDeg;
     const inMap = (lon: number, lat: number, padDeg = 0) => lon >= x0 + padDeg && lon <= x1 - padDeg && lat >= y0 + padDeg && lat <= y1 - padDeg;
 
-    const ringPath = (rings: number[][]) =>
-        rings
-            .map((r) => {
-                let d = '';
-                for (let i = 0; i < r.length; i += 2) d += (i ? 'L' : 'M') + X(r[i] / 100).toFixed(1) + ' ' + Y(r[i + 1] / 100).toFixed(1);
-                return d + 'Z';
-            })
-            .join('');
+    // Rings in hundredths (regional) or tenths (world) of a degree; drawn again 360° left or right where the map
+    // runs past 180° (a Pacific-centred map), and only where they reach the map.
+    const ringPath = (rings: number[][], unit: number) => {
+        let d = '';
+        rings.forEach((r) => {
+            let a = Infinity;
+            let b = -Infinity;
+            let c = Infinity;
+            let e = -Infinity;
+            for (let i = 0; i < r.length; i += 2) {
+                a = Math.min(a, r[i]);
+                b = Math.max(b, r[i]);
+                c = Math.min(c, r[i + 1]);
+                e = Math.max(e, r[i + 1]);
+            }
+            if (e / unit < y0 - 1 || c / unit > y1 + 1) return;
+            for (const shift of [-720, -360, 0, 360, 720]) {
+                if (b / unit + shift < x0 - 1 || a / unit + shift > x1 + 1) continue;
+                for (let i = 0; i < r.length; i += 2) d += (i ? 'L' : 'M') + X(r[i] / unit + shift).toFixed(1) + ' ' + Y(r[i + 1] / unit).toFixed(1);
+                d += 'Z';
+            }
+        });
+        return d;
+    };
 
     let s =
         '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">' +
@@ -128,8 +218,8 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
     // Sea, land, the Philippines.
     s += '<g clip-path="url(#map)">';
     s += '<rect x="' + left + '" y="' + top + '" width="' + mw.toFixed(1) + '" height="' + mh.toFixed(1) + '" fill="url(#sea)"/>';
-    s += '<path d="' + ringPath(REGION_LAND) + '" fill="' + LAND + '" stroke="' + LAND_EDGE + '" stroke-width="1.2" stroke-linejoin="round"/>';
-    s += '<path d="' + ringPath(PH_LAND) + '" fill="' + PH + '" stroke="' + PH_EDGE + '" stroke-width="1.5" stroke-linejoin="round" filter="url(#shadow)"/>';
+    s += '<path d="' + (local ? ringPath(REGION_LAND, 100) : ringPath(WORLD_LAND, 10)) + '" fill="' + LAND + '" stroke="' + LAND_EDGE + '" stroke-width="' + (local ? 1.2 : 0.9) + '" stroke-linejoin="round"/>';
+    s += '<path d="' + ringPath(PH_LAND, 100) + '" fill="' + PH + '" stroke="' + PH_EDGE + '" stroke-width="' + (local ? 1.5 : 0.9) + '" stroke-linejoin="round"' + (local ? ' filter="url(#shadow)"' : '') + '/>';
 
     // The grid: thin lines every minor step to plot between, stronger labelled lines every major step.
     const lines = (xs: number, ys: number, color: string, w: number) => {
@@ -141,12 +231,29 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
     const minor = Math.min(sx.minor, sy.minor);
     s += lines(minor, minor, 'rgba(28,64,104,0.24)', 1);
     s += lines(sx.major, sy.major, 'rgba(28,64,104,0.62)', 1.8);
+    // The Equator, and the tropics on wide maps.
+    const parallel = (lat: number, name: string, dash: string, w: number) => {
+        if (lat <= y0 || lat >= y1) return;
+        s += '<path d="M' + left + ' ' + Y(lat).toFixed(1) + 'H' + (left + mw).toFixed(1) + '" stroke="#b23a2b" stroke-width="' + w + '" stroke-dasharray="' + dash + '" opacity="0.85"/>';
+        s += halo(left + 10, Y(lat) - 13, name, 16, { anchor: 'start', fill: '#b23a2b', weight: 'bold', halo: 'rgba(255,255,255,0.85)' });
+    };
+    parallel(0, 'Equator', '12 6', 2.2);
+    if (y1 - y0 >= 40) {
+        parallel(23.44, 'Tropic of Cancer', '6 6', 1.4);
+        parallel(-23.44, 'Tropic of Capricorn', '6 6', 1.4);
+    }
 
     // Place names: only where they fit inside the map.
     const sizeOf = (k: Placed['kind']) => (k === 'big' ? 30 : k === 'group' ? 21 : k === 'sea' ? 22 : 19);
-    LABELS.forEach((l) => {
-        const size = sizeOf(l.kind);
-        const half = (l.text.length * size * 0.33) / pxPerDeg;
+    LABELS.forEach((l0) => {
+        const shown = l0.minSpan === undefined ? local : span >= l0.minSpan && span <= (l0.maxSpan ?? 1000);
+        if (!shown) return;
+        const lon = [l0.lon, l0.lon + 360, l0.lon - 360].find((v) => v > x0 && v < x1);
+        if (lon === undefined) return;
+        const l = { ...l0, lon };
+        const size = l.kind === 'big' && !local ? 22 : sizeOf(l.kind);
+        const spacing = l.kind === 'big' ? 6 : l.kind === 'country' ? 4 : 0;
+        const half = (l.text.length * (size * 0.36 + spacing / 2) + 8) / pxPerDeg;
         if (!inMap(l.lon - half, l.lat) || !inMap(l.lon + half, l.lat) || !inMap(l.lon, l.lat, 0.4)) return;
         // Leave plotted points and their labels clear.
         if (spec.points.some((p) => Math.abs(p.y - l.lat) < 0.9 && p.x > l.lon - half - 0.8 && p.x < l.lon + half + 0.8)) return;
@@ -156,7 +263,7 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
         else s += halo(X(l.lon), Y(l.lat), l.text, size, { fill: '#77736a', weight: 'bold', spacing: 4, halo: 'rgba(255,255,255,0.7)' });
     });
     CITIES.forEach((c) => {
-        if (!inMap(c.lon, c.lat, 0.6)) return;
+        if (!local || !inMap(c.lon, c.lat, 0.6)) return;
         s += '<rect x="' + (X(c.lon) - 5) + '" y="' + (Y(c.lat) - 5) + '" width="10" height="10" fill="#b23a2b" stroke="#ffffff" stroke-width="2"/>';
         s += halo(X(c.lon) - 10, Y(c.lat) + 1, c.text, 16, { anchor: 'end', fill: '#3a2a0c', halo: 'rgba(255,255,255,0.9)' });
     });
@@ -178,7 +285,7 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
         s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8" fill="#b23a2b" stroke="#ffffff" stroke-width="3"/>';
         if (p.label) {
             const rightSide = px < left + mw - 160;
-            s += halo(rightSide ? px + 13 : px - 13, py - 16, p.label, 20, { anchor: rightSide ? 'start' : 'end', weight: 'bold' });
+            s += halo(rightSide ? px + 13 : px - 13, py - 16, p.label, local ? 20 : 18, { anchor: rightSide ? 'start' : 'end', weight: 'bold' });
         }
     });
     s += '</g>';
@@ -189,7 +296,7 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
     const by = top - band;
     s += '<rect x="' + bx + '" y="' + by + '" width="' + (mw + 2 * band).toFixed(1) + '" height="' + (mh + 2 * band).toFixed(1) + '" fill="none" stroke="' + INK + '" stroke-width="2"/>';
     let bars = '';
-    const deg = Math.min(sx.minor, sy.minor) >= 1 ? 1 : Math.min(sx.minor, sy.minor);
+    const deg = Math.min(sx.minor, sy.minor);
     let k = 0;
     for (let v = x0; v < x1 - 1e-9; v += deg, k++) {
         if (k % 2) continue;
@@ -210,15 +317,13 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
     s += '<rect x="' + left + '" y="' + top + '" width="' + mw.toFixed(1) + '" height="' + mh.toFixed(1) + '" fill="none" stroke="' + INK + '" stroke-width="1.5"/>';
 
     // Degree labels on all four sides, at every major line.
-    const xu = spec.xUnit || '°E';
-    const yu = spec.yUnit || '°N';
     for (let v = Math.ceil(x0 / sx.major - 1e-9) * sx.major; v <= x1 + 1e-9; v += sx.major) {
-        s += '<text x="' + X(v).toFixed(1) + '" y="' + (top + mh + band + 26) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" text-anchor="middle" fill="' + INK + '">' + esc(fmtDeg(v, xu)) + '</text>';
-        s += '<text x="' + X(v).toFixed(1) + '" y="' + (by - 10) + '" font-family="' + FONT + '" font-size="17" text-anchor="middle" fill="#4a5568">' + esc(fmtDeg(v, xu)) + '</text>';
+        s += '<text x="' + X(v).toFixed(1) + '" y="' + (top + mh + band + 26) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" text-anchor="middle" fill="' + INK + '">' + esc(lonText(v)) + '</text>';
+        s += '<text x="' + X(v).toFixed(1) + '" y="' + (by - 10) + '" font-family="' + FONT + '" font-size="17" text-anchor="middle" fill="#4a5568">' + esc(lonText(v)) + '</text>';
     }
     for (let v = Math.ceil(y0 / sy.major - 1e-9) * sy.major; v <= y1 + 1e-9; v += sy.major) {
-        s += '<text x="' + (bx - 8) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" text-anchor="end" dominant-baseline="middle" fill="' + INK + '">' + esc(fmtDeg(v, yu)) + '</text>';
-        s += '<text x="' + (left + mw + band + 6) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#4a5568">' + esc(fmtDeg(v, yu)) + '</text>';
+        s += '<text x="' + (bx - 8) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" text-anchor="end" dominant-baseline="middle" fill="' + INK + '">' + esc(latText(v)) + '</text>';
+        s += '<text x="' + (left + mw + band + 6) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#4a5568">' + esc(latText(v)) + '</text>';
     }
 
     // North arrow (top right, inside the map) and a scale bar (bottom left, inside the map).
@@ -229,6 +334,7 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
         '<path d="M' + nx + ' ' + (ny - 28) + 'L' + (nx + 11) + ' ' + (ny + 10) + 'L' + nx + ' ' + (ny + 3) + 'Z" fill="' + INK + '"/>' +
         '<path d="M' + nx + ' ' + (ny - 28) + 'L' + (nx - 11) + ' ' + (ny + 10) + 'L' + nx + ' ' + (ny + 3) + 'Z" fill="#ffffff" stroke="' + INK + '" stroke-width="1.2"/>' +
         '<text x="' + nx + '" y="' + (ny + 26) + '" font-family="' + FONT + '" font-size="16" font-weight="bold" text-anchor="middle" fill="' + INK + '">N</text></g>';
+    if (span <= 60) {
     const kmPerDeg = 111.32 * Math.cos((((y0 + y1) / 2) * Math.PI) / 180);
     const kmTarget = (mw / pxPerDeg) * kmPerDeg * 0.22;
     const km = [100, 200, 250, 500, 1000, 2000].reduce((a, b) => (Math.abs(b - kmTarget) < Math.abs(a - kmTarget) ? b : a));
@@ -239,12 +345,13 @@ export function phMapSvg(spec: DiagramSpec): { svg: string; width: number; heigh
     s += '<rect x="' + sbx + '" y="' + sby + '" width="' + (barPx / 2).toFixed(1) + '" height="8" fill="' + INK + '"/><rect x="' + (sbx + barPx / 2).toFixed(1) + '" y="' + sby + '" width="' + (barPx / 2).toFixed(1) + '" height="8" fill="#ffffff" stroke="' + INK + '" stroke-width="1.5"/>';
     s += '<text x="' + sbx + '" y="' + (sby - 10) + '" font-family="' + FONT + '" font-size="15" text-anchor="middle" fill="' + INK + '">0</text>';
     s += '<text x="' + (sbx + barPx).toFixed(1) + '" y="' + (sby - 10) + '" font-family="' + FONT + '" font-size="15" text-anchor="middle" fill="' + INK + '">' + km + ' km</text>';
+    }
 
     // Axis names and a reading note for learners.
     const xName = spec.xLabel.trim() || 'Longitude';
     const yName = spec.yLabel.trim() || 'Latitude';
-    s += '<text x="' + (left + mw / 2).toFixed(1) + '" y="' + (top + mh + band + 64) + '" font-family="' + FONT + '" font-size="22" font-weight="bold" text-anchor="middle" fill="' + INK + '">' + esc(xName) + ' (degrees East)</text>';
-    s += '<text transform="translate(26 ' + (top + mh / 2).toFixed(1) + ') rotate(-90)" font-family="' + FONT + '" font-size="22" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="' + INK + '">' + esc(yName) + ' (degrees North)</text>';
+    s += '<text x="' + (left + mw / 2).toFixed(1) + '" y="' + (top + mh + band + 64) + '" font-family="' + FONT + '" font-size="22" font-weight="bold" text-anchor="middle" fill="' + INK + '">' + esc(xName) + '</text>';
+    s += '<text transform="translate(26 ' + (top + mh / 2).toFixed(1) + ') rotate(-90)" font-family="' + FONT + '" font-size="22" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="' + INK + '">' + esc(yName) + '</text>';
     const sq = Math.min(sx.minor, sy.minor);
     s +=
         '<text x="' + left + '" y="' + (height - 26) + '" font-family="' + FONT + '" font-size="17" fill="#4a5568">Each small square is ' + fmtDeg(sq, '°') + ' × ' + fmtDeg(sq, '°') +

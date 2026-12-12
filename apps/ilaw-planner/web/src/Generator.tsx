@@ -58,7 +58,7 @@ import { choosePictures, recheckPictures } from './lib/choosePictures';
 import { diagramPng } from './lib/diagram';
 
 /** Marks plotting grids drawn with the current map, so older drawings are redrawn. */
-const GRID_DRAWING = 'map-2';
+const GRID_DRAWING = 'map-3';
 import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
