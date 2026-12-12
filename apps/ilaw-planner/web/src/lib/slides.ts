@@ -459,6 +459,8 @@ export type SlideKind = 'title' | 'objectives' | 'lesson' | 'answer' | 'check' |
 
 export interface ComposedSlide {
     kind: SlideKind;
+    /** The opening routine (attendance, rules) shown with the title, for plans whose flow has no Opening Routine part. */
+    routine?: boolean;
     /** Lesson flow phase (0-based); -1 for the answer key. */
     phase: number;
     layout: SlideLayout | 'title' | 'table' | 'divider' | 'matching' | 'answer' | 'problem';
@@ -816,7 +818,12 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     });
     // The objectives ("Today, I can...") open the part where the teacher states the lesson's purpose; when the flow has
     // no such part, they come right after the title.
-    const purposeAt = sp.flow.findIndex((ph) => /purpose|intention|objective|goal|layunin|target/i.test(ph.phase));
+    // The standard opening of a Filipino class: checking of attendance, the classroom rules, then the objectives. They go
+    // in the Opening Routine (or the lesson-purpose part, or right after the title in plans made before it).
+    const openingAt = sp.flow.findIndex((ph) => /opening|routine|preliminar|panimula|paunang|attendance|daily routine/i.test(ph.phase));
+    const purposeFound = sp.flow.findIndex((ph) => /purpose|intention|objective|goal|layunin|target/i.test(ph.phase));
+    const purposeAt = openingAt >= 0 && (purposeFound < 0 || purposeFound > openingAt + 1) ? openingAt : purposeFound;
+    const routineAt = openingAt;
     const objectives = (p: number): ComposedSlide => ({
         kind: 'objectives',
         phase: p,
@@ -828,10 +835,47 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         notes: (fs ? fs.objectives.filter(Boolean).join(' / ') : '') + (purposeAt >= 0 ? '\n(' + sp.flow[purposeAt].phase + ', ' + sp.flow[purposeAt].minutes + ' min)' : ''),
         numbered: true,
     });
+    const fil0 = d.form.language === 'Filipino';
+    const routine = (p: number): ComposedSlide[] => {
+        const tag = p >= 0 && sp.flow[p] ? sp.flow[p].phase : fil0 ? 'Panimulang Gawain' : 'Opening Routine';
+        const ph = Math.max(0, p);
+        return [
+            {
+                kind: 'lesson',
+                phase: ph,
+                layout: 'steps',
+                tag,
+                title: fil0 ? 'Pagtatala ng Liban at Pumasok' : 'Checking of Attendance',
+                bullets: fil0
+                    ? ['Sabihin ang "Present po!" kapag tinawag ang iyong pangalan.', 'Mga lider ng grupo: sino ang liban sa inyong grupo ngayon?']
+                    : ['Say "Present!" when your name is called.', 'Group leaders: who is absent in your group today?'],
+                question: '',
+                notes: fil0 ? 'Tawagin ang pangalan ng bawat mag-aaral o ipaulat sa mga lider ng grupo ang liban. (1 minuto)' : 'Call the roll or let group leaders report who is absent. (1 minute)',
+                numbered: true,
+                routine: p < 0,
+            },
+            {
+                kind: 'lesson',
+                phase: ph,
+                layout: 'steps',
+                tag,
+                title: fil0 ? 'Mga Alituntunin sa Klase' : 'Our Classroom Rules',
+                bullets: fil0
+                    ? ['Pumasok sa oras at maging handang matuto.', 'Makinig kapag may nagsasalita.', 'Itaas ang kamay bago magsalita.', 'Igalang ang kaklase at ang kanilang mga ideya.', 'Ingatan ang mga gamit at panatilihing malinis ang silid.']
+                    : ['Come on time and be ready to learn.', 'Listen when someone is speaking.', 'Raise your hand before you speak.', 'Respect your classmates and their ideas.', 'Take care of materials and keep the room clean.'],
+                question: '',
+                notes: fil0 ? 'Basahin nang sabay-sabay ng klase ang mga alituntunin. (1 minuto)' : 'Let the class read the rules aloud together. (1 minute)',
+                numbered: true,
+                routine: p < 0,
+            },
+        ];
+    };
+    if (routineAt < 0) out.push(...routine(-1));
     if (purposeAt < 0) out.push(objectives(0));
     const a = withTest ? d.assessment : null;
     for (let p = 0; p < sp.flow.length; p++) {
         const ph = sp.flow[p];
+        if (p === routineAt) out.push(...routine(p));
         if (p === purposeAt) out.push(objectives(p));
         const before = out.length;
         // The group activity on phones: how to start it, first in the phase where the lesson flow plays it.
@@ -1058,9 +1102,11 @@ export interface DeckGroup {
 export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
     const out: DeckGroup[] = [];
     const keyTitle = (slides.find((x) => x.kind === 'keyDivider') || { title: '' }).title;
+    let inOpening = false;
     slides.forEach((s, i) => {
-        // The opening: the title (and the objectives when they come right after it).
-        const opening = s.kind === 'title' || (s.kind === 'objectives' && i > 0 && slides[i - 1].kind === 'title');
+        // The opening: the title (and the opening routine and the objectives when they come right after it).
+        const opening = s.kind === 'title' || (inOpening && i > 0 && (s.kind === 'objectives' || !!s.routine));
+        inOpening = opening;
         const key = opening ? 'intro' : s.phase < 0 ? 'key' : s.phase + '|' + s.tag;
         const last = out[out.length - 1];
         if (last && last.key === key) last.cards.push(i);

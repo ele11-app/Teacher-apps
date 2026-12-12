@@ -286,6 +286,20 @@ function activitySheetSchema(ids: StrategyId[]): Schema {
     props.tableRows = { type: 'array', items: obj({ cells: strArr() }) };
     props.tasks = strArr('Questions or tasks learners answer');
     props.answerKey = strArr('Answers to the tasks and expected table entries');
+    props.answerGrid = obj({
+        kind: { type: 'string', enum: ['none', 'coordinates', 'line'], description: 'The empty grid or graph printed on the sheet for learners to plot on, or none' },
+        title: str('Title of the grid, e.g. "Plot the typhoon track"'),
+        xLabel: str('x-axis title, e.g. "Longitude"'),
+        yLabel: str('y-axis title, e.g. "Latitude"'),
+        xMin: num('Lowest x value'),
+        xMax: num('Highest x value'),
+        xStep: num('Distance between x grid lines'),
+        yMin: num('Lowest y value'),
+        yMax: num('Highest y value'),
+        yStep: num('Distance between y grid lines'),
+        xUnit: str('Unit after x values, e.g. "°E", or empty'),
+        yUnit: str('Unit after y values, e.g. "°N", or empty'),
+    });
     return obj(props);
 }
 

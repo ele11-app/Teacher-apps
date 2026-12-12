@@ -69,7 +69,7 @@ export function plainLabel(label: string): string {
 }
 
 /** A clean diagram, or null when there is nothing usable to draw. */
-export function readDiagram(raw: unknown): DiagramSpec | null {
+export function readDiagram(raw: unknown, blank = false): DiagramSpec | null {
     if (!raw || typeof raw !== 'object') return null;
     const o = raw as Record<string, unknown>;
     const kind = DIAGRAM_KINDS.includes(o.kind as DiagramKind) ? (o.kind as DiagramKind) : 'none';
@@ -107,6 +107,12 @@ export function readDiagram(raw: unknown): DiagramSpec | null {
         shapeLabel: text(o.shapeLabel, 40),
         items,
     };
+    if (blank) {
+        // An empty grid to plot on: it needs a usable range on both axes.
+        const ok = (a: number, b: number) => Number.isFinite(a) && Number.isFinite(b) && b > a;
+        if (kind === 'coordinates' || kind === 'line') return ok(spec.xMin, spec.xMax) && ok(spec.yMin, spec.yMax) ? { ...spec, points: [], shape: [], items: [] } : null;
+        return null;
+    }
     if ((kind === 'coordinates' || kind === 'line') && points.length < 2) return null;
     if (kind === 'bar' && points.length < 2) return null;
     if ((kind === 'cycle' || kind === 'flow' || kind === 'timeline') && items.length < 3) return null;
@@ -220,16 +226,23 @@ function axes(ax: Axis, ay: Axis, spec: DiagramSpec, labels?: string[]): { body:
     const sx = (v: number) => p.left + ((v - ax.min) / (ax.max - ax.min)) * (p.right - p.left);
     const sy = (v: number) => p.bottom - ((v - ay.min) / (ay.max - ay.min)) * (p.bottom - p.top);
     let body = '<rect x="' + p.left + '" y="' + p.top + '" width="' + (p.right - p.left) + '" height="' + (p.bottom - p.top) + '" fill="' + SOFT + '" stroke="' + INK + '" stroke-width="2"/>';
-    for (let v = ay.min; v <= ay.max + 1e-9; v += ay.step) {
+    // Labels every grid line, or every 2nd, 5th... line when they would touch.
+    const every = (px: number, need: number) => [1, 2, 5, 10, 20].find((n) => n * px >= need) || 50;
+    const yEvery = every(Math.abs(sy(ay.min + ay.step) - sy(ay.min)), 26);
+    let yi = 0;
+    for (let v = ay.min; v <= ay.max + 1e-9; v += ay.step, yi++) {
         const y = sy(v);
         body += '<line x1="' + p.left + '" y1="' + y + '" x2="' + p.right + '" y2="' + y + '" stroke="#b8c4d6" stroke-width="1.5"/>';
-        body += textBlock([fmt(v) + spec.yUnit], p.left - 12, y, 20, { anchor: 'end' });
+        if (yi % yEvery === 0) body += textBlock([fmt(v) + spec.yUnit], p.left - 12, y, 20, { anchor: 'end' });
     }
     if (!labels) {
-        for (let v = ax.min; v <= ax.max + 1e-9; v += ax.step) {
+        const labelW = Math.max(fmt(ax.min).length, fmt(ax.max).length) * 11 + spec.xUnit.length * 12 + 14;
+        const xEvery = every(sx(ax.min + ax.step) - sx(ax.min), labelW);
+        let xi = 0;
+        for (let v = ax.min; v <= ax.max + 1e-9; v += ax.step, xi++) {
             const x = sx(v);
             body += '<line x1="' + x + '" y1="' + p.top + '" x2="' + x + '" y2="' + p.bottom + '" stroke="#b8c4d6" stroke-width="1.5"/>';
-            body += textBlock([fmt(v) + spec.xUnit], x, p.bottom + 24, 20);
+            if (xi % xEvery === 0) body += textBlock([fmt(v) + spec.xUnit], x, p.bottom + 24, 20);
         }
     }
     if (spec.xLabel) body += textBlock([spec.xLabel], (p.left + p.right) / 2, H - 40, 24, { weight: 'bold' });
@@ -239,11 +252,58 @@ function axes(ax: Axis, ay: Axis, spec: DiagramSpec, labels?: string[]): { body:
     return { body, sx, sy };
 }
 
+/**
+ * The main Philippine islands as simple outlines (longitude °E, latitude °N), drawn under a latitude/longitude grid so
+ * learners see where their points are. A schematic map for plotting, not for measuring coastlines.
+ */
+const PH_ISLANDS: [string, number[][]][] = [
+    ['Luzon', [[120.8,18.6],[121.6,18.4],[122.2,18.5],[122.1,17.6],[122.4,17.1],[122.2,16.6],[121.6,15.9],[121.4,15.4],[121.6,14.7],[122.0,14.1],[122.6,14.3],[123.0,14.1],[123.4,13.9],[123.9,13.8],[124.1,13.1],[124.1,12.6],[123.8,12.9],[123.3,13.2],[122.8,13.6],[122.6,13.2],[122.4,13.5],[122.3,13.9],[121.8,13.8],[121.4,13.6],[121.0,13.6],[120.6,13.9],[120.9,14.3],[120.95,14.6],[120.6,14.8],[120.5,14.45],[120.1,14.8],[119.9,15.4],[119.8,16.3],[120.2,16.05],[120.35,16.6],[120.4,17.5],[120.5,18.3]]],
+    ['Catanduanes', [[124.0,14.0],[124.4,13.8],[124.2,13.5],[124.0,13.6]]],
+    ['Mindoro', [[120.3,13.5],[121.2,13.4],[121.5,12.6],[121.2,12.2],[120.8,12.3],[120.4,12.9]]],
+    ['Palawan', [[119.3,11.4],[119.8,10.9],[119.0,10.0],[118.1,9.1],[117.6,8.6],[117.2,8.3],[117.1,8.6],[117.8,9.3],[118.5,10.2],[119.2,11.0]]],
+    ['Panay', [[121.9,11.9],[122.6,11.8],[123.1,11.5],[122.6,10.7],[122.0,10.4],[121.9,11.0]]],
+    ['Negros', [[122.9,10.95],[123.6,10.8],[123.2,9.6],[123.0,9.05],[122.4,9.6],[122.5,10.5]]],
+    ['Cebu', [[124.0,11.3],[124.1,10.6],[123.4,9.4],[123.3,9.8],[123.8,10.6]]],
+    ['Bohol', [[123.8,10.1],[124.4,10.15],[124.6,9.8],[124.0,9.6],[123.75,9.75]]],
+    ['Masbate', [[123.2,12.4],[123.8,12.4],[124.0,12.0],[123.4,11.9]]],
+    ['Samar', [[124.2,12.55],[125.0,12.6],[125.4,12.3],[125.75,11.1],[125.0,11.2],[124.6,11.6]]],
+    ['Leyte', [[124.3,11.55],[124.9,11.35],[125.0,11.0],[125.2,10.3],[124.8,10.0],[124.3,10.4],[124.4,11.0]]],
+    ['Mindanao', [[122.05,6.9],[122.1,7.5],[122.8,8.0],[123.3,8.6],[123.8,8.5],[124.2,8.2],[124.6,8.5],[124.9,8.9],[125.4,9.0],[125.5,9.8],[126.1,9.3],[126.4,8.3],[126.6,7.3],[126.2,6.3],[125.9,7.0],[125.6,7.1],[125.4,6.3],[125.2,5.6],[124.8,5.9],[124.2,6.2],[124.0,7.0],[123.7,7.6],[123.4,7.8],[123.0,7.5],[122.7,7.4],[122.3,6.9]]],
+];
+
+/** True when the grid is latitude/longitude around the Philippines (so the islands are drawn under it). */
+export function isPhilippineGrid(spec: DiagramSpec): boolean {
+    const e = /e/i.test(spec.xUnit) || /long/i.test(spec.xLabel);
+    const n = /n/i.test(spec.yUnit) || /lat/i.test(spec.yLabel);
+    return e && n && spec.xMin < 127 && spec.xMax > 117 && spec.yMin < 19 && spec.yMax > 6;
+}
+
 function coordinates(spec: DiagramSpec): string {
     const ax = axis(spec.xMin, spec.xMax, spec.xStep, spec.points.map((p) => p.x), false);
     const ay = axis(spec.yMin, spec.yMax, spec.yStep, spec.points.map((p) => p.y), false);
     const { body: grid, sx, sy } = axes(ax, ay, spec);
     let body = grid;
+    if (isPhilippineGrid(spec)) {
+        // Sea, then the islands, then the grid lines again on top so every line can be read.
+        const p0 = plotArea();
+        let land = '<rect x="' + p0.left + '" y="' + p0.top + '" width="' + (p0.right - p0.left) + '" height="' + (p0.bottom - p0.top) + '" fill="#d7ecf7"/>';
+        land += '<clipPath id="plot"><rect x="' + p0.left + '" y="' + p0.top + '" width="' + (p0.right - p0.left) + '" height="' + (p0.bottom - p0.top) + '"/></clipPath><g clip-path="url(#plot)">';
+        PH_ISLANDS.forEach(([, pts]) => {
+            land += '<polygon points="' + pts.map(([lo, la]) => sx(lo) + ',' + sy(la)).join(' ') + '" fill="#e9dcb5" stroke="#8a6d3b" stroke-width="2" stroke-linejoin="round"/>';
+        });
+        [['LUZON', 121.1, 16.9], ['VISAYAS', 123.4, 11.25], ['MINDANAO', 125.0, 7.9]].forEach(([t, lo, la]) => {
+            land += '<text x="' + sx(lo as number) + '" y="' + sy(la as number) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" fill="#6b5328" text-anchor="middle" opacity="0.8">' + t + '</text>';
+        });
+        land += '<text x="' + sx(127.6) + '" y="' + sy(13.5) + '" font-family="' + FONT + '" font-size="20" font-style="italic" fill="#2c6e91" text-anchor="middle">Philippine Sea</text>';
+        land += '<text x="' + sx(117.6) + '" y="' + sy(14.5) + '" font-family="' + FONT + '" font-size="18" font-style="italic" fill="#2c6e91" text-anchor="middle">West Philippine Sea</text>';
+        land += '</g>';
+        // The grid lines over the map.
+        let lines = '';
+        const pa = plotArea();
+        for (let v = ay.min; v <= ay.max + 1e-9; v += ay.step) lines += '<line x1="' + pa.left + '" y1="' + sy(v) + '" x2="' + pa.right + '" y2="' + sy(v) + '" stroke="#5b7a99" stroke-width="1.3" stroke-opacity="0.75"/>';
+        for (let v = ax.min; v <= ax.max + 1e-9; v += ax.step) lines += '<line x1="' + sx(v) + '" y1="' + pa.top + '" x2="' + sx(v) + '" y2="' + pa.bottom + '" stroke="#5b7a99" stroke-width="1.3" stroke-opacity="0.75"/>';
+        body = grid + land + lines + '<rect x="' + pa.left + '" y="' + pa.top + '" width="' + (pa.right - pa.left) + '" height="' + (pa.bottom - pa.top) + '" fill="none" stroke="' + INK + '" stroke-width="2"/>';
+    }
     const byLabel = new Map(spec.points.map((p) => [p.label.toLowerCase(), p]));
     const path = spec.shape.map((l) => byLabel.get(l.toLowerCase())).filter((p): p is DiagramPoint => !!p);
     if (path.length >= 2) {

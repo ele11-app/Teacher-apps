@@ -956,6 +956,17 @@ function pictureBlock(m: SessionMaterials, k: number, L: Labels, pics: Record<st
     return '<p class="muted pic-none" data-k="' + k + '">' + esc(L.picNone + ' ' + req.subject) + '</p>';
 }
 
+/** The empty grid or map on Activity Sheet C where learners plot their points (full width, large enough to write on). */
+function gridHtml(m: SessionMaterials, L: Labels, pics: Record<string, string>): string {
+    const g = m.activitySheet.answerGridPicture;
+    if (!g) return '';
+    const src = pics[g.id] || '';
+    return (
+        '<figure class="pic answer-grid"><img data-pic-id="' + esc(g.id) + '"' + (src ? ' src="' + esc(src) + '"' : '') + ' alt="' + esc(g.caption) + '" data-w="' + g.width + '" data-h="' + g.height + '" style="width:100%;max-width:100%">' +
+        '<figcaption><b>' + esc(g.caption || L.tasksL) + '</b></figcaption></figure>'
+    );
+}
+
 /** Figure kD: the picture with its caption and credit. */
 function figureHtml(pic: PictureRef, k: number, L: Labels, src: string): string {
     const via =
@@ -1015,7 +1026,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         // title, the same tasks in the same order, the same answers. One activity, not two.
         const mg = mainGameOf(d, k);
         if (mg) {
-            html += gameSheet(d, L, k, mg, pics);
+            html += gameSheet(d, L, k, mg, pics, gridHtml(m, L, pics));
         } else html +=
             '<div class="materials-sheet page-break">' + learnerHead(d, L) +
             '<h3>' + L.material + ' ' + k + 'C: ' + L.matActivity + ' &ndash; ' + esc(as.title) + '</h3>' +
@@ -1025,6 +1036,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             '<p class="lbl">' + L.instructions + '</p>' + list_(as.instructions, true) +
             stationsSheet(as.stations, as.rotation, L) +
             dataTable(as.tableHeaders, as.tableRows) +
+            gridHtml(m, L, pics) +
             (as.tasks.length
                 ? '<p class="lbl">' + L.tasksL + '</p>' + as.tasks.map((t, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(t) + '</p><div class="line"></div></div>').join('')
                 : '') +
@@ -1058,7 +1070,7 @@ function mainGameOf(d: PlanData, k: number): GroupActivity | null {
 }
 
 /** Activity Sheet C as the group's paper answer sheet of the activity on phones: the phone's tasks, numbered alike. */
-function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Record<string, string>): string {
+function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Record<string, string>, grid = ''): string {
     // The printed tasks need the activity kit's styles; pictures saved in the app are filled in.
     try {
         AK.injectCss();
@@ -1078,6 +1090,7 @@ function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Re
         '<p class="lbl">' + L.instructions + '</p>' + list_(steps, true) +
         '<p class="lbl">' + L.tasksL + '</p>' +
         g.items.map((it, i) => '<div class="item gp-task">' + fillPics(AK.printHtml(it, { number: i + 1 })) + '</div>').join('') +
+        grid +
         (g.reportOut.length ? '<p class="lbl">' + (fil ? 'Pag-uulat' : 'Report-out') + '</p>' + g.reportOut.map((q, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(q) + '</p><div class="line"></div></div>').join('') : '') +
         '</div>'
     );

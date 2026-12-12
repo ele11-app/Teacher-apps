@@ -355,6 +355,10 @@ export interface SessionMaterials {
         experiment?: Experiment | null;
         stations?: Station[];
         rotation?: string;
+        /** The empty grid or graph learners plot on (a map grid shows the Philippine islands under latitude/longitude). */
+        answerGrid?: DiagramSpec | null;
+        /** The grid drawn as a picture for the sheet. */
+        answerGridPicture?: PictureRef | null;
     };
     /** Localized materials: what, from where, and how this session uses it. */
     localMaterials?: { material: string; source: string; use: string }[];

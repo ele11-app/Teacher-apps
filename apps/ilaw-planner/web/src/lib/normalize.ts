@@ -395,6 +395,7 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
             tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map(str) : [] })),
             tasks: strs(as.tasks).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
             answerKey: strs(as.answerKey),
+            answerGrid: readDiagram(as.answerGrid, true),
             ...sheetStrategyParts(as),
         },
         ...(Array.isArray(r.localMaterials)

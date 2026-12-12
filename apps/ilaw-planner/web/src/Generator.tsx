@@ -347,6 +347,7 @@ export default function Generator({
         loadPlans().forEach((p) => {
             ((p.data && p.data.materials) || []).forEach((m) => {
                 if (m && m.picture) keep.add(m.picture.id);
+                if (m && m.activitySheet && m.activitySheet.answerGridPicture) keep.add(m.activitySheet.answerGridPicture.id);
             });
             ((p.data && p.data.decks) || []).forEach((dk) => {
                 if (dk && dk.titlePicture) keep.add(dk.titlePicture.id);
@@ -1048,11 +1049,28 @@ export default function Generator({
         const usedPictures = new Set<string>();
         const lesson = { gradeLevel: snap.form.gradeLevel, learningArea: snap.form.learningArea, topic: input.lessonTitle || input.topic || input.competency };
 
+        /** The empty grid or map learners plot on, drawn on the activity sheet (always, even without photos). */
+        const addAnswerGrid = async (mats: SessionMaterials): Promise<SessionMaterials> => {
+            const g = mats.activitySheet.answerGrid;
+            if (!g) return mats;
+            try {
+                const img = await diagramPng(g);
+                const id = newId();
+                await savePicture(id, img.dataUrl);
+                setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
+                const ref: PictureRef = { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: '', link: '', width: img.width, height: img.height };
+                return { ...mats, activitySheet: { ...mats.activitySheet, answerGridPicture: ref } };
+            } catch {
+                return mats;
+            }
+        };
+
         /**
          * The picture of session i's visual aid: a free-to-use photo found online that the AI checked really shows it.
          * Never fails the session: without a picture the visual aid keeps its drawing description.
          */
-        const addPicture = async (i: number, mats: SessionMaterials): Promise<SessionMaterials> => {
+        const addPicture = async (i: number, given: SessionMaterials): Promise<SessionMaterials> => {
+            const mats = await addAnswerGrid(given);
             const req = mats.visualAid.picture;
             const dg = mats.visualAid.diagram;
             if (!usePics) return mats;
