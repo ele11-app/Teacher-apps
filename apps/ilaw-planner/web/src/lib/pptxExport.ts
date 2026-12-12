@@ -378,6 +378,9 @@ function itemsSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
 
 // ---------- Journey: the slides as cards on one big board ----------
 
+/** The parts of a card shown while it is not the slide's own card (see cardOnBoard). */
+const CLOSED_PARTS = new Set<string>([M.strip, M.tag, M.title, M.rule, M.footer, M.subtitle]);
+
 /** Share of the screen the card fills when the camera is on it (the board shows around it). */
 const CARD_ZOOM = 0.88;
 const GAP_X = 2.2;
@@ -470,6 +473,12 @@ function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boole
     let n = 0;
     const k = cam.s;
     const name = () => '!!c' + j + '-' + n++;
+    /**
+     * A card that is not this slide's own is shown closed: only its frame (strip, part name, title, footer), never its
+     * questions, answers, pictures or tables, so nothing is revealed before the class gets to it. The shapes keep the
+     * same names as on the card's own slide, so the frame flies smoothly and the content appears when the card arrives.
+     */
+    const shown = (o: Record<string, unknown>) => primary || CLOSED_PARTS.has(String(o.objectName || ''));
     const sc = (o: Record<string, unknown>, place: boolean): Record<string, unknown> => {
         const r: Record<string, unknown> = { ...o };
         if (place) {
@@ -507,20 +516,25 @@ function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boole
             real.addText(String(slideNo), { ...(sc(o, true) as PptxGenJS.TextPropsOptions), margin: 0, objectName: name() });
         },
         addShape(shape: PptxGenJS.SHAPE_NAME, o: Record<string, unknown>) {
-            real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: name() });
+            const nm = name();
+            if (shown(o)) real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: nm });
             return target;
         },
         addText(t: unknown, o: Record<string, unknown>) {
-            real.addText(runs(t) as PptxGenJS.TextProps[], { ...(sc(o, true) as PptxGenJS.TextPropsOptions), objectName: name() });
+            const nm = name();
+            if (shown(o)) real.addText(runs(t) as PptxGenJS.TextProps[], { ...(sc(o, true) as PptxGenJS.TextPropsOptions), objectName: nm });
             return target;
         },
         addImage(o: Record<string, unknown>) {
-            real.addImage({ ...(sc(o, true) as PptxGenJS.ImageProps), objectName: name() });
+            const nm = name();
+            if (shown(o)) real.addImage({ ...(sc(o, true) as PptxGenJS.ImageProps), objectName: nm });
             return target;
         },
         addTable(rows: PptxGenJS.TableRow[], o: Record<string, unknown>) {
+            const nm = name();
+            if (!primary) return target;
             const scaled = rows.map((r) => r.map((c) => ({ text: c.text, options: c.options ? (sc(c.options as Record<string, unknown>, false) as PptxGenJS.TableCellProps) : undefined })));
-            real.addTable(scaled as PptxGenJS.TableRow[], { ...(sc(o, true) as PptxGenJS.TableProps), objectName: name() });
+            real.addTable(scaled as PptxGenJS.TableRow[], { ...(sc(o, true) as PptxGenJS.TableProps), objectName: nm });
             return target;
         },
         addNotes(t: string) {
