@@ -834,8 +834,28 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         const ph = sp.flow[p];
         if (p === purposeAt) out.push(objectives(p));
         const before = out.length;
+        // The group activity on phones: how to start it, first in the phase where the lesson flow plays it.
+        if (game && p === gamePhase) {
+            const fil = d.form.language === 'Filipino';
+            out.push({
+                kind: 'lesson',
+                phase: p,
+                layout: 'steps',
+                tag: ph.phase,
+                title: '👥 ' + game.title,
+                bullets: fil
+                    ? ['Pumunta sa inyong grupo (tingnan ang TV).', 'Phone handler: i-scan ang QR code ng grupo.', game.items.length + ' gawain · ' + game.minutes + ' minuto. Magkasundo bago pumindot!', game.use === 'main' && mats ? 'Recorder: isulat ang bawat sagot sa Activity Sheet ' + k + 'C.' : 'Basahin ang inyong mga tungkulin sa telepono.', 'Reporter: ipaliliwanag ang sagot ng grupo.']
+                    : ['Go to your group (see the TV).', "Phone handler: scan your group's QR code.", game.items.length + ' tasks · ' + game.minutes + ' minutes. Agree before you tap!', game.use === 'main' && mats ? 'Recorder: write each answer on Activity Sheet ' + k + 'C.' : 'Read your roles on the phone.', "Reporter: get ready to explain your group's answers."],
+                question: '',
+                notes: (game.intro ? game.intro + ' ' : '') + 'Open Classroom Quiz > Groups > Make groups, then show the TV screen. Tap Start when every group has scanned its code.',
+                numbered: true,
+            });
+        }
+        // When the main activity is the group activity on phones, the app's own slides show it (above, and the
+        // report-out below): a slide of the steps of the activity written by the slide AI would be a second version.
+        const mainGameHere = !!game && game.use === 'main' && p === gamePhase;
         deck.slides
-            .filter((s) => s.phase === p)
+            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps'))
             .forEach((s) => {
                 const notes = s.notes + (s.notes ? '\n' : '') + '(' + ph.phase + ', ' + ph.minutes + ' min)';
                 const picture = s.useVisualAid ? visual || s.picture || null : s.picture || null;
@@ -889,6 +909,24 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                 });
                 phaseText.push(q);
             });
+        if (game && p === gamePhase) {
+            const fil = d.form.language === 'Filipino';
+    // The report-out questions of the group activity, for the whole-class review after it.
+                const ro = game.reportOut.filter((q) => q.trim());
+                if (ro.length) {
+                    out.push({
+                        kind: 'lesson',
+                        phase: p,
+                        layout: 'steps',
+                        tag: ph.phase,
+                        title: fil ? 'Pag-uulat ng Grupo' : 'Group Report-out',
+                        bullets: ro,
+                        question: '',
+                        notes: fil ? 'Tawagin ang reporter ng bawat grupo upang sagutin ang mga tanong habang ipinapakita ang tamang sagot sa TV.' : "Call on each group's reporter to answer these questions while the correct answers show on the TV.",
+                        numbered: true,
+                    });
+                }
+        }
         if (p === ins.check && sp.formative.tasks.length) {
             const f = sp.formative;
             // The plan writes each task with its answer (for the teacher): learners see only the task.
@@ -947,38 +985,6 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     : { kind: 'lesson', phase: p, layout: 'bullets', tag: ph.phase, title: ph.phase, bullets: ph.students.slice(0, 4), question: '', notes: ph.teacher.join(' ') },
             );
         }
-        // The group activity on phones: how to start it, on the phase where the lesson flow plays it.
-        if (game && p === gamePhase) {
-            const fil = d.form.language === 'Filipino';
-            out.push({
-                kind: 'lesson',
-                phase: p,
-                layout: 'steps',
-                tag: ph.phase,
-                title: '👥 ' + game.title,
-                bullets: fil
-                    ? ['Pumunta sa inyong grupo (tingnan ang TV).', 'Phone handler: i-scan ang QR code ng grupo.', 'Basahin ang inyong mga tungkulin sa telepono.', game.items.length + ' gawain · ' + game.minutes + ' minuto. Magkasundo bago pumindot!', 'Reporter: ipaliliwanag ang sagot ng grupo.']
-                    : ['Go to your group (see the TV).', "Phone handler: scan your group's QR code.", 'Read your roles on the phone.', game.items.length + ' tasks · ' + game.minutes + ' minutes. Agree before you tap!', "Reporter: get ready to explain your group's answers."],
-                question: '',
-                notes: (game.intro ? game.intro + ' ' : '') + 'Open Classroom Quiz > Groups > Make groups, then show the TV screen. Tap Start when every group has scanned its code.',
-                numbered: true,
-            });
-            // The report-out questions of the group activity, for the whole-class review after it.
-            const ro = game.reportOut.filter((q) => q.trim());
-            if (ro.length) {
-                out.push({
-                    kind: 'lesson',
-                    phase: p,
-                    layout: 'steps',
-                    tag: ph.phase,
-                    title: fil ? 'Pag-uulat ng Grupo' : 'Group Report-out',
-                    bullets: ro,
-                    question: '',
-                    notes: fil ? 'Tawagin ang reporter ng bawat grupo upang sagutin ang mga tanong habang ipinapakita ang tamang sagot sa TV.' : "Call on each group's reporter to answer these questions while the correct answers show on the TV.",
-                    numbered: true,
-                });
-            }
-        }
     }
     // Answer key: last, behind a divider.
     const key: ComposedSlide[] = [];
@@ -998,7 +1004,9 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
             });
         }
     }
-    if (mats && mats.activitySheet.answerKey.length) {
+    // With the group activity on phones as the main activity, Activity Sheet C is its paper answer sheet: its key is
+    // the activity's key above.
+    if (mats && mats.activitySheet.answerKey.length && !(game && game.use === 'main')) {
         const ak = mats.activitySheet.answerKey;
         const per = Math.ceil(ak.length / Math.ceil(ak.length / 8));
         for (let i = 0; i < ak.length; i += per) {

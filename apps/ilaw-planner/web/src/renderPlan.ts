@@ -1,4 +1,4 @@
-import type { Assessment, DiffSheets, Experiment, PlanData, PictureRef, SessionMaterials, SessionPlan, Station, StrategyId, TaskStatus, TestItem, TestSection } from './types';
+import type { Assessment, DiffSheets, Experiment, GroupActivity, PlanData, PictureRef, SessionMaterials, SessionPlan, Station, StrategyId, TaskStatus, TestItem, TestSection } from './types';
 import { flowSlideLabels } from './lib/slides';
 import { AK } from './lib/activityKit';
 import { resultsLine } from './lib/game';
@@ -648,7 +648,7 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
     const matRef = mats
         ? '<p class="mat-ref"><span class="lbl">' + L.matRef + ' (' + L.seeAppendix + '):</span> ' +
         esc(
-            k + 'A ' + L.matTeacher + '; ' + k + 'B ' + L.matReading + ' "' + mats.reading.title + '"; ' + k + 'C ' + L.matActivity + ' "' + mats.activitySheet.title + '"; ' + k + 'D ' + L.matVisual + ' "' + mats.visualAid.title + '"' +
+            k + 'A ' + L.matTeacher + '; ' + k + 'B ' + L.matReading + ' "' + mats.reading.title + '"; ' + k + 'C ' + L.matActivity + ' "' + (mainGameOf(d, k) ? mainGameOf(d, k)!.title : mats.activitySheet.title) + '"; ' + k + 'D ' + L.matVisual + ' "' + mats.visualAid.title + '"' +
             (dfs ? '; ' + k + 'E ' + L.matSupport + ' "' + dfs.support.title + '"; ' + k + 'F ' + L.matExtension + ' "' + dfs.extension.title + '"' : ''),
         ) +
         '</p>'
@@ -1011,7 +1011,12 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             (rd.checkQuestions.length ? '<p class="lbl">' + L.checkQ + '</p>' + list_(rd.checkQuestions, true) : '') +
             '</div>';
         const as = m.activitySheet;
-        html +=
+        // When the main activity is the group activity on phones, Activity Sheet C is its paper answer sheet: the same
+        // title, the same tasks in the same order, the same answers. One activity, not two.
+        const mg = mainGameOf(d, k);
+        if (mg) {
+            html += gameSheet(d, L, k, mg, pics);
+        } else html +=
             '<div class="materials-sheet page-break">' + learnerHead(d, L) +
             '<h3>' + L.material + ' ' + k + 'C: ' + L.matActivity + ' &ndash; ' + esc(as.title) + '</h3>' +
             (as.grouping ? '<p><span class="lbl">' + L.grouping + ':</span> ' + esc(as.grouping) + '</p>' : '') +
@@ -1027,7 +1032,8 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         const va = m.visualAid;
         html +=
             '<div class="mat-teacher">' +
-            '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'C</h3>' + list_(as.answerKey, true) +
+            '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'C</h3>' +
+            (mg ? '<ol>' + mg.items.map((it) => '<li><b>' + esc(it.text) + '</b><br>' + esc(AK.answerText(it)) + (it.explain ? '<br><i>' + esc(it.explain) + '</i>' : '') + '</li>').join('') + '</ol>' : list_(as.answerKey, true)) +
             (as.rule ? '<p><span class="lbl">' + L.ruleFirst + ':</span> ' + txt(as.rule) + '</p>' : '') +
             (as.generalization ? '<p><span class="lbl">' + L.generalization + ':</span> ' + txt(as.generalization) + '</p>' : '') +
             (as.experiment && as.experiment.conclusion ? '<p><span class="lbl">' + L.expConclusion + ':</span> ' + txt(as.experiment.conclusion) + '</p>' : '') +
@@ -1043,6 +1049,38 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         else if (status['d' + k] === 'running' || status['d' + k] === 'pending') html += '<div class="pending">' + esc(L.generating + ' ' + L.material + ' ' + k + 'E / ' + k + 'F...') + '</div>';
     });
     return html;
+}
+
+/** The session's group activity on phones when it is the main activity (null otherwise). */
+function mainGameOf(d: PlanData, k: number): GroupActivity | null {
+    const g = d.games ? d.games[k - 1] : null;
+    return g && g.use === 'main' && g.items.length ? g : null;
+}
+
+/** Activity Sheet C as the group's paper answer sheet of the activity on phones: the phone's tasks, numbered alike. */
+function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Record<string, string>): string {
+    // The printed tasks need the activity kit's styles; pictures saved in the app are filled in.
+    try {
+        AK.injectCss();
+    } catch {
+        // no styles (tests)
+    }
+    const fillPics = (h: string) => h.replace(/idb:([\w-]+)/g, (_m, id: string) => pics[id] || '');
+    const fil = d.form.language === 'Filipino';
+    const steps = fil
+        ? ['Pumunta sa inyong grupo at hatiin ang mga tungkulin: phone handler, reader, checker, recorder, reporter.', 'I-scan ng phone handler ang QR code ng grupo sa TV.', 'Babasahin nang malakas ng reader ang bawat gawain; pag-usapan ng grupo ang sagot.', 'Isusulat ng recorder dito ang sagot ng grupo sa bawat gawain (pareho ang bilang sa telepono).', 'Sasagutin ng reporter ang mga tanong sa pag-uulat pagkatapos.']
+        : ['Go to your group and share the roles: phone handler, reader, checker, recorder, reporter.', "The phone handler scans your group's QR code on the TV.", 'The reader reads each task aloud; the group agrees on the answer.', "The recorder writes the group's answer to each task here (the numbers match the phone).", 'The reporter answers the report-out questions afterward.'];
+    return (
+        '<div class="materials-sheet page-break">' + learnerHead(d, L) +
+        '<h3>' + L.material + ' ' + k + 'C: ' + L.matActivity + ' &ndash; ' + esc(g.title) + '</h3>' +
+        '<p><span class="lbl">' + L.grouping + ':</span> ' + esc(fil ? 'Pangkat na may isang telepono bawat grupo (Classroom Quiz)' : 'Groups with one phone each (Classroom Quiz)') + ' &middot; ' + g.items.length + (fil ? ' gawain' : ' tasks') + ' &middot; ' + g.minutes + ' ' + L.minutes + '</p>' +
+        (g.intro ? '<p>' + esc(g.intro) + '</p>' : '') +
+        '<p class="lbl">' + L.instructions + '</p>' + list_(steps, true) +
+        '<p class="lbl">' + L.tasksL + '</p>' +
+        g.items.map((it, i) => '<div class="item gp-task">' + fillPics(AK.printHtml(it, { number: i + 1 })) + '</div>').join('') +
+        (g.reportOut.length ? '<p class="lbl">' + (fil ? 'Pag-uulat' : 'Report-out') + '</p>' + g.reportOut.map((q, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(q) + '</p><div class="line"></div></div>').join('') : '') +
+        '</div>'
+    );
 }
 
 /** The experiment on a learner's activity sheet (the expected conclusion is in the teacher's part). */

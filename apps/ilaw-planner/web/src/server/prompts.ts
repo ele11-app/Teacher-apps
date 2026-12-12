@@ -1551,7 +1551,7 @@ export function gamePrompt(p: PlanInput, x: GameSource): string {
         x.diagramStages.length ? '- The visual aid is a diagram the app draws with these stages: ' + x.diagramStages.join(' -> ') + '. A task of type "diagram" lets the groups drag these names back onto it (the app makes it; give only prompt, points, hint and explain).' : null,
         '',
         'DESIGN',
-        '- title: a catchy mission name (e.g., "Mission: Spring Tide!"). intro: what the teacher says to start (2-3 sentences that set the mission). goal: for the teacher. reportOut: 2-3 questions for the reporters.',
+        '- title: a catchy mission name (e.g., "Mission: Spring Tide!"). intro: what the teacher says to start (2-3 sentences that set the mission; never say how many tasks or challenges there are). goal: for the teacher. reportOut: 2-3 questions for the reporters.',
         '- minutes: ' + (main ? '10-18' : '6-12') + ' minutes of work on the phone.',
         '- items: ' + (main ? '5-8' : '5-7') + ' tasks, easy to harder. At least 3 are interactive (slider, build, place, tap, diagram, sort, order, match, plot); at most 3 are mc, tf or short. Use different types. When it fits, the last task applies the idea to a real situation in the Philippines.',
         '- Choose types that fit THIS content (any subject):',
