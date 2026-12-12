@@ -116,9 +116,11 @@ final class Slots {
                 for (Object eo : want) {
                     List<Object> e = list(eo);
                     double ex = num(e.size() > 0 ? e.get(0) : null, 0), ey = num(e.size() > 1 ? e.get(1) : null, 0);
+                    // A point may carry its own tolerance (map tasks: 0 on whole-degree crossings).
+                    double px = e.size() > 2 ? num(e.get(2), tx) : tx, py = e.size() > 3 ? num(e.get(3), ty) : ty;
                     for (int i = 0; i < given.size(); i++) {
                         if (used[i]) continue;
-                        if (Math.abs(given.get(i)[0] - ex) <= tx + 1e-9 && Math.abs(given.get(i)[1] - ey) <= ty + 1e-9) {
+                        if (Math.abs(given.get(i)[0] - ex) <= px + 1e-6 && Math.abs(given.get(i)[1] - ey) <= py + 1e-6) {
                             used[i] = true;
                             hits++;
                             break;

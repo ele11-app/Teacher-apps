@@ -15,4 +15,5 @@ if (existsSync('../../../shared/android-bridge.js')) {
 }
 // The interactive activity types, shared with ILAW Planner.
 copyFileSync('../../../shared/activity-kit.js', 'dist/activity-kit.js');
+copyFileSync('../../../shared/geo-land.js', 'dist/geo-land.js');
 console.log('Built dist/');

@@ -133,7 +133,7 @@ function toKit(r: Record<string, unknown>): Record<string, unknown> {
     }
     if (t === 'slider') Object.assign(x, { vars: r.vars, outputs: r.outputs, goal: r.goal, view: r.view });
     if (t === 'build') Object.assign(x, { parts: r.parts, readouts: r.readouts, max: r.max, why: r.why });
-    if (t === 'plot') Object.assign(x, { x: r.xAxis, y: r.numberLine ? null : r.yAxis, numberLine: r.numberLine, marks: r.marks, line: r.line, why: r.why });
+    if (t === 'plot') Object.assign(x, { x: r.xAxis, y: r.numberLine ? null : r.yAxis, numberLine: r.numberLine, marks: r.marks, line: r.line, map: r.map === 'geo' ? 'geo' : undefined, join: r.join, why: r.why });
     return x;
 }
 

@@ -1,6 +1,7 @@
 // The interactive activity types shared with Classroom Quiz (shared/activity-kit.js).
 // ILAW's AI only fills in the content; the kit checks it, previews it, prints the paper
 // version, and Classroom Quiz runs it on the groups' phones.
+import '../../../../../shared/geo-land.js';
 import '../../../../../shared/activity-kit.js';
 
 /** One task of a group activity, as the kit keeps it (see shared/activity-kit.js). */

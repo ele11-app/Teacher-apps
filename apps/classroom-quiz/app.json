@@ -15,6 +15,7 @@
     "./android-bridge.js",
     "./icon.svg",
     "./activity-kit.js",
+    "./geo-land.js",
     "./tv.html"
   ],
   "extraChecks": [

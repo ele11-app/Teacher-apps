@@ -523,6 +523,8 @@ const GAME_ITEM: Schema = some(
         numberLine: bool('plot: true for a number line (no y axis)'),
         marks: arr(some({ x: num(), y: num(), label: str() }, ['x', 'y']), 'plot: the correct points'),
         line: bool('plot: join the points with a line'),
+        map: { type: 'string', enum: ['none', 'geo'], description: 'plot: "geo" for a map of latitude and longitude (real coastlines, pinch to zoom); xAxis = longitude °E, yAxis = latitude °N' },
+        join: { type: 'string', enum: ['none', 'path', 'closed'], description: 'plot on a map: join the points in the order plotted as a path (a typhoon track) or a closed shape (the PAR boundary)' },
         table: some({ headers: strArr(), rows: arr(some({ cells: strArr() }, ['cells'])) }, ['headers', 'rows'], 'a data table shown with the task'),
         picture: some({ subject: str('exactly what the photo must show'), search: str('2-4 English search words') }, ['subject', 'search'], 'a real photo shown above the task (the app finds and checks it)'),
         photo: some({ subject: str('exactly what the photo must show, with all the parts visible'), search: str('2-4 English search words') }, ['subject', 'search'], 'place/tap: use a real photo as the picture (the app finds the parts on it); the drawn scene is the backup'),

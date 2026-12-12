@@ -610,6 +610,22 @@
       var tol = raw.tol && typeof raw.tol === 'object' ? raw.tol : {};
       it.tol = { x: Math.abs(num(tol.x, it.x.step / 4)) || it.x.step / 4, y: it.y ? Math.abs(num(tol.y, it.y.step / 4)) || it.y.step / 4 : 0 };
       it.line = !!raw.line;
+      // A map: longitude across, latitude up (°E/°N, or the axes named so). Points on whole degrees (e.g. the PAR
+      // corners) must be on the exact crossing; points with decimals (e.g. a typhoon at 12.5°N) may be up to `near`
+      // degrees away.
+      var geoUnits = /°\s*[EW]/i.test(it.x.unit) && /°\s*[NS]/i.test(it.y ? it.y.unit : '');
+      var geoNames = /long/i.test(it.x.label) && it.y && /lat/i.test(it.y.label);
+      it.geo = !!it.y && (raw.map === 'geo' || raw.map === true || geoUnits || geoNames) && it.y.min >= -90 && it.y.max <= 90;
+      if (it.geo) {
+        var near = Math.abs(num(raw.near, num(tol.x, 0.5))) || 0.5;
+        it.near = Math.min(2, near);
+        it.marks.forEach(function (m) {
+          var whole = Math.abs(m.x - Math.round(m.x)) < 1e-9 && Math.abs(m.y - Math.round(m.y)) < 1e-9;
+          m.tol = whole ? 0 : it.near;
+        });
+        it.join = raw.join === 'closed' || raw.join === 'path' ? raw.join : it.line ? 'path' : 'none';
+        it.line = false;
+      }
       it.why = str(raw.why, 300);
       return true;
     }
@@ -716,7 +732,12 @@
       pub.y = it.y;
       pub.count = it.marks.length;
       pub.line = it.line;
-      key = { slots: [{ id: 'pts', kind: 'pts', tx: it.tol.x, ty: it.tol.y, pts: it.marks.map(function (p) { return [p.x, p.y]; }) }] };
+      if (it.geo) {
+        pub.geo = true;
+        pub.join = it.join;
+        pub.labels = it.marks.map(function (p) { return p.label || ''; });
+      }
+      key = { slots: [{ id: 'pts', kind: 'pts', tx: it.tol.x, ty: it.tol.y, pts: it.marks.map(function (p) { return it.geo ? [p.x, p.y, p.tol, p.tol] : [p.x, p.y]; }) }] };
     }
     return { pub: pub, key: key };
   };
@@ -764,9 +785,11 @@
       var given = arr(v).map(function (p) { return [num(p && p[0], NaN), num(p && p[1], 0)]; }).filter(function (p) { return isFinite(p[0]) && isFinite(p[1]); });
       var used = {}, hits = 0;
       s.pts.forEach(function (e) {
+        // A point may carry its own tolerance (map tasks: 0 on whole-degree crossings).
+        var tx = e.length > 2 ? num(e[2], s.tx) : s.tx, ty = e.length > 3 ? num(e[3], s.ty) : s.ty;
         for (var i = 0; i < given.length; i++) {
           if (used[i]) continue;
-          if (Math.abs(given[i][0] - e[0]) <= s.tx + 1e-9 && Math.abs(given[i][1] - e[1]) <= s.ty + 1e-9) { used[i] = 1; hits++; break; }
+          if (Math.abs(given[i][0] - e[0]) <= tx + 1e-6 && Math.abs(given[i][1] - e[1]) <= ty + 1e-6) { used[i] = 1; hits++; break; }
         }
       });
       return s.pts.length ? hits / Math.max(s.pts.length, given.length) : 0;
@@ -943,6 +966,12 @@
     '.ak-atom{display:block;width:100%;max-width:340px;margin:8px auto}',
     '.ak-reads{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.ak-read{background:#1f2a37;color:#fff;border-radius:10px;padding:6px 10px;font-size:14px}.ak-read b{font-size:17px}',
     '.ak-plot{display:block;width:100%;max-width:520px;margin:6px auto;background:#fff;border:1px solid var(--ak-line);border-radius:12px;touch-action:manipulation;cursor:crosshair}',
+    '.ak-plot.ak-geo{max-width:760px}',
+    '.ak-geo-wrap{position:relative;margin:6px auto;max-width:760px}',
+    '.ak-geo-live{display:block;width:100%;height:auto;background:#cfe5f3;border:1px solid var(--ak-line);border-radius:12px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}',
+    '.ak-geo-btns{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}',
+    '.ak-geo-btns button{width:44px;height:44px;border-radius:10px;border:1px solid #9aa7b8;background:#fff;font-size:22px;font-weight:700;color:#14213d;box-shadow:0 1px 3px rgba(0,0,0,.2)}',
+    '.ak-geo-read{min-height:1.4em;text-align:center}',
     '.ak-hint{margin-top:10px}.ak-hint button{font:600 14px system-ui;border:1px dashed var(--ak-warn);background:#fff7ed;color:var(--ak-warn);border-radius:10px;padding:8px 12px;cursor:pointer}',
     '.ak-hint .txt{background:#fff7ed;border-left:4px solid var(--ak-warn);padding:8px 10px;border-radius:8px;font-size:15px}',
     '.ak-mark{font-weight:800}.ak-mark.good{color:var(--ak-good)}.ak-mark.bad{color:var(--ak-bad)}',
@@ -1037,7 +1066,7 @@
     else if (t === 'tap') view = renderTap(body, pub, opts, emit);
     else if (t === 'slider') view = renderSlider(body, pub, opts, emit, function () { return alive && root.isConnected; });
     else if (t === 'build') view = renderBuild(body, pub, opts, emit);
-    else if (t === 'plot') view = renderPlot(body, pub, opts, emit);
+    else if (t === 'plot') view = pub.geo ? renderGeo(body, pub, opts, emit) : renderPlot(body, pub, opts, emit);
     else view = { value: function () { return ''; }, answered: function () { return false; } };
     if (pub.hint) {
       var hb = doc.createElement('div');
@@ -1572,14 +1601,19 @@
     }
     return { open: s, sx: sx, sy: sy, W: W, H: H, L: L, R: R, T: T, B: B, line: line };
   }
-  function plotPoints(f, pts, color, hollow, joined) {
+  function plotPoints(f, pts, color, hollow, joined, labels) {
     var s = '';
-    if (joined && pts.length > 1) {
+    if ((joined === 'path' || joined === 'closed') && pts.length > 1) {
+      // A map path or shape: joined in the order the points were plotted.
+      s += '<' + (joined === 'closed' ? 'polygon' : 'polyline') + ' points="' + pts.map(function (p) { return round(f.sx(p[0]), 1) + ',' + round(f.sy(p[1]), 1); }).join(' ') + '" fill="' + (joined === 'closed' ? color : 'none') + '" fill-opacity="0.08" stroke="' + color + '" stroke-width="3" stroke-dasharray="' + (hollow ? '8 5' : '') + '" stroke-linejoin="round"/>';
+    } else if (joined === true && pts.length > 1) {
       var sorted = pts.slice().sort(function (a, b) { return a[0] - b[0]; });
       s += '<polyline points="' + sorted.map(function (p) { return round(f.sx(p[0]), 1) + ',' + round(f.sy(p[1]), 1); }).join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>';
     }
-    pts.forEach(function (p) {
+    pts.forEach(function (p, i) {
       s += '<circle cx="' + round(f.sx(p[0]), 1) + '" cy="' + round(f.sy(p[1]), 1) + '" r="' + (hollow ? 9 : 6.5) + '" fill="' + (hollow ? 'none' : color) + '" stroke="' + color + '" stroke-width="' + (hollow ? 2.5 : 1.5) + '"/>';
+      var lb = labels && labels[i];
+      if (lb) s += '<text x="' + round(f.sx(p[0]) + 11, 1) + '" y="' + round(f.sy(p[1]) - 9, 1) + '" font-size="15" font-weight="700" fill="' + color + '" stroke="#fff" stroke-width="4" paint-order="stroke">' + esc(lb) + '</text>';
     });
     return s;
   }
@@ -1614,6 +1648,233 @@
     }
     return { value: function () { return pts.length ? { pts: pts.slice() } : {}; }, answered: function () { return pts.length > 0; } };
   }
+
+  // ---------- maps: "Plot it" on latitude and longitude, with real coastlines ----------
+  function lonText(v) {
+    var l = ((((v + 180) % 360) + 360) % 360) - 180;
+    if (Math.abs(l + 180) < 1e-9 && v > 0) l = 180;
+    var r = round(Math.abs(l), 2);
+    return r === 0 || r === 180 ? r + '°' : r + '°' + (l > 0 ? 'E' : 'W');
+  }
+  function latText(v) {
+    var r = round(Math.abs(v), 2);
+    return r === 0 ? '0°' : r + '°' + (v > 0 ? 'N' : 'S');
+  }
+  K.geoText = function (x, y) { return latText(y) + ', ' + lonText(x); };
+  function geoSteps(span) {
+    var major = span <= 12 ? 2 : span <= 40 ? 5 : span <= 90 ? 10 : 30;
+    var minor = major <= 5 ? 1 : major / 5;
+    return { major: major, minor: minor };
+  }
+  var GEO_PLACES = [
+    ['Luzon', 121.35, 16.75, 'g'], ['Visayas', 123.2, 11.35, 'g'], ['Mindanao', 124.95, 7.75, 'g'], ['Palawan', 117.3, 9.9, 'g'],
+    ['West Philippine Sea', 116.6, 14.6, 's'], ['Philippine Sea', 129, 13.2, 's'], ['Sulu Sea', 120.4, 8.6, 's'], ['Celebes Sea', 122.6, 4.4, 's'],
+    ['TAIWAN', 121, 23.75, 'c'], ['MALAYSIA', 116.9, 5.3, 'c'], ['Pacific Ocean', 137.5, 9, 's']
+  ];
+  /** The map of a plot task, in map units: sea, land, the Philippines, the grid and place names (no labels at the edges). */
+  function geoMap(pub, sx, sy, W0, H0, x0, y0) {
+    var G = (typeof window !== 'undefined' ? window : globalThis).ActivityKitGeo;
+    var xa = pub.x.min, xb = pub.x.max, ya = pub.y.min, yb = pub.y.max, span = xb - xa;
+    var local = span <= 50 && yb - ya <= 50 && xa >= 95 && xb <= 155 && ya >= -7 && yb <= 37;
+    function rings(list, unit) {
+      var d = '';
+      (list || []).forEach(function (r) {
+        var a = Infinity, b = -Infinity, c = Infinity, e = -Infinity, i;
+        for (i = 0; i < r.length; i += 2) { a = Math.min(a, r[i]); b = Math.max(b, r[i]); c = Math.min(c, r[i + 1]); e = Math.max(e, r[i + 1]); }
+        if (e / unit < ya - 1 || c / unit > yb + 1) return;
+        [-360, 0, 360].forEach(function (sh) {
+          if (b / unit + sh < xa - 1 || a / unit + sh > xb + 1) return;
+          for (i = 0; i < r.length; i += 2) d += (i ? 'L' : 'M') + round(sx(r[i] / unit + sh), 1) + ' ' + round(sy(r[i + 1] / unit), 1);
+          d += 'Z';
+        });
+      });
+      return d;
+    }
+    var s = '<rect x="' + x0 + '" y="' + y0 + '" width="' + W0 + '" height="' + H0 + '" fill="#cfe5f3"/>';
+    if (G) {
+      s += '<path d="' + (local ? rings(G.region, 100) : rings(G.world, 10)) + '" fill="#e6e3da" stroke="#9d998c" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+      s += '<path d="' + rings(G.ph, 100) + '" fill="#f2dfa7" stroke="#7a5b1e" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+    }
+    var st = geoSteps(span), g1 = '', g2 = '', v;
+    for (v = Math.ceil(xa / st.minor) * st.minor; v <= xb + 1e-9; v += st.minor) (Math.abs(v / st.major - Math.round(v / st.major)) < 1e-9 ? function (d) { g2 += d; } : function (d) { g1 += d; })('M' + round(sx(v), 1) + ' ' + y0 + 'V' + (y0 + H0));
+    for (v = Math.ceil(ya / st.minor) * st.minor; v <= yb + 1e-9; v += st.minor) (Math.abs(v / st.major - Math.round(v / st.major)) < 1e-9 ? function (d) { g2 += d; } : function (d) { g1 += d; })('M' + x0 + ' ' + round(sy(v), 1) + 'H' + (x0 + W0));
+    s += '<path d="' + g1 + '" stroke="#1c4068" stroke-opacity="0.25" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>';
+    s += '<path d="' + g2 + '" stroke="#1c4068" stroke-opacity="0.65" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/>';
+    if (ya < 0 && yb > 0) s += '<path d="M' + x0 + ' ' + round(sy(0), 1) + 'H' + (x0 + W0) + '" stroke="#b23a2b" stroke-width="1.6" stroke-dasharray="8 5" fill="none" vector-effect="non-scaling-stroke"/>';
+    if (local) {
+      var k = W0 / span;
+      GEO_PLACES.forEach(function (p) {
+        if (p[1] < xa + 1 || p[1] > xb - 1 || p[2] < ya + 0.5 || p[2] > yb - 0.5) return;
+        var fs = round(k * (p[3] === 's' ? 0.5 : 0.45), 1);
+        s += '<text x="' + round(sx(p[1]), 1) + '" y="' + round(sy(p[2]), 1) + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="middle"' +
+          (p[3] === 's' ? ' font-style="italic" fill="#2b6a92"' : p[3] === 'g' ? ' font-weight="700" fill="#5c4413"' : ' font-weight="700" fill="#77736a" letter-spacing="2"') +
+          ' stroke="#fff" stroke-opacity="0.7" stroke-width="' + round(fs / 5, 1) + '" paint-order="stroke">' + esc(p[0]) + '</text>';
+      });
+    }
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + W0 + '" height="' + H0 + '" fill="none" stroke="#14213d" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    return s;
+  }
+  /** The printed and review version: the whole map with degree labels on the edges (same interface as plotFrame). */
+  function geoFrame(pub) {
+    var span = pub.x.max - pub.x.min, k = 900 / span;
+    var L = 58, T = 14, R = 14, B = 40, W0 = 900, H0 = (pub.y.max - pub.y.min) * k;
+    var W = L + W0 + R, H = T + H0 + B;
+    var sx = function (x) { return L + (x - pub.x.min) * k; };
+    var sy = function (y) { return T + (pub.y.max - y) * k; };
+    var s = '<svg class="ak-plot ak-geo" viewBox="0 0 ' + round(W, 1) + ' ' + round(H, 1) + '" xmlns="http://www.w3.org/2000/svg" data-plot>' + geoMap(pub, sx, sy, W0, H0, L, T);
+    var st = geoSteps(span), v;
+    for (v = Math.ceil(pub.x.min / st.major) * st.major; v <= pub.x.max + 1e-9; v += st.major) s += '<text x="' + round(sx(v), 1) + '" y="' + round(T + H0 + 20, 1) + '" font-size="15" font-weight="700" text-anchor="middle" fill="#14213d">' + lonText(v) + '</text>';
+    for (v = Math.ceil(pub.y.min / st.major) * st.major; v <= pub.y.max + 1e-9; v += st.major) s += '<text x="' + (L - 6) + '" y="' + round(sy(v) + 5, 1) + '" font-size="15" font-weight="700" text-anchor="end" fill="#14213d">' + latText(v) + '</text>';
+    s += '<text x="' + round(L + W0 / 2, 1) + '" y="' + round(H - 4, 1) + '" font-size="13" text-anchor="middle" fill="#555">Each small square is ' + st.minor + '° × ' + st.minor + '°</text>';
+    return { open: s, sx: sx, sy: sy, W: W, H: H, L: L, R: R, T: T, B: B, line: false };
+  }
+  /** The map on the phone: pinch or the buttons to zoom, drag to move, tap to plot (tap a dot again to remove it). */
+  function renderGeo(body, pub, opts, emit) {
+    var pts = (parseValue(opts.value).pts || []).filter(function (p) { return Array.isArray(p); }).map(function (p) { return [num(p[0], 0), num(p[1], 0)]; });
+    var span = pub.x.max - pub.x.min, k = 1000 / span;
+    var W = 1000, H = (pub.y.max - pub.y.min) * k;
+    var sx = function (x) { return (x - pub.x.min) * k; };
+    var sy = function (y) { return (pub.y.max - y) * k; };
+    var view = { x: 0, y: 0, w: W, h: H };
+    var labels = pub.labels || [];
+    var last = '';
+    body.innerHTML =
+      '<div class="ak-help" data-geo-help></div>' +
+      '<div class="ak-geo-wrap"><svg class="ak-geo-live" viewBox="0 0 ' + W + ' ' + round(H, 1) + '" style="aspect-ratio:' + W + ' / ' + round(H, 1) + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<g>' + geoMap(pub, sx, sy, W, H, 0, 0) + '</g><g data-geo-labels></g><g data-geo-pts></g></svg>' +
+      '<div class="ak-geo-btns"><button type="button" data-z="in" aria-label="Zoom in">＋</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Show the whole map">⤢</button></div></div>' +
+      '<div class="ak-help ak-geo-read" data-geo-read></div>';
+    var svg = body.querySelector('svg'), gl = body.querySelector('[data-geo-labels]'), gp = body.querySelector('[data-geo-pts]');
+    function upp() { var r = svg.getBoundingClientRect(); return r.width ? view.w / r.width : 1; }
+    function setView() {
+      view.w = clamp(view.w, W / 16, W);
+      view.h = view.w * H / W;
+      view.x = clamp(view.x, 0, W - view.w);
+      view.y = clamp(view.y, 0, H - view.h);
+      svg.setAttribute('viewBox', round(view.x, 2) + ' ' + round(view.y, 2) + ' ' + round(view.w, 2) + ' ' + round(view.h, 2));
+      drawLabels();
+      drawPts();
+    }
+    function drawLabels() {
+      // Degree labels along the top and left edges of what is on screen, every 1, 2, 5 or 10 degrees.
+      var u = upp(), deg = view.w / k, step = [0.5, 1, 2, 5, 10, 30].filter(function (n) { return deg / n <= 7; })[0] || 30;
+      var fs = 12 * u, s = '', v, a = pub.x.min + view.x / k, b = a + view.w / k, top = pub.y.max - view.y / k, bot = top - view.h / k;
+      for (v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) s += '<text x="' + round(sx(v), 2) + '" y="' + round(view.y + 15 * u, 2) + '" font-size="' + round(fs, 2) + '" text-anchor="middle" font-weight="700" fill="#14213d" stroke="#fff" stroke-width="' + round(3 * u, 2) + '" paint-order="stroke">' + lonText(round(v, 4)) + '</text>';
+      for (v = Math.ceil(bot / step) * step; v <= top + 1e-9; v += step) s += '<text x="' + round(view.x + 5 * u, 2) + '" y="' + round(sy(v) + 4 * u, 2) + '" font-size="' + round(fs, 2) + '" font-weight="700" fill="#14213d" stroke="#fff" stroke-width="' + round(3 * u, 2) + '" paint-order="stroke">' + latText(round(v, 4)) + '</text>';
+      gl.innerHTML = s;
+    }
+    function drawPts() {
+      var u = upp(), s = '';
+      if ((pub.join === 'path' || pub.join === 'closed') && pts.length > 1)
+        s += '<' + (pub.join === 'closed' ? 'polygon' : 'polyline') + ' points="' + pts.map(function (p) { return round(sx(p[0]), 2) + ',' + round(sy(p[1]), 2); }).join(' ') + '" fill="' + (pub.join === 'closed' ? '#2e86ab' : 'none') + '" fill-opacity="0.12" stroke="#2e86ab" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+      pts.forEach(function (p, i) {
+        s += '<circle cx="' + round(sx(p[0]), 2) + '" cy="' + round(sy(p[1]), 2) + '" r="' + round(7 * u, 2) + '" fill="#2e86ab" stroke="#fff" stroke-width="' + round(2 * u, 2) + '"/>';
+        var lb = labels[i] || String(i + 1);
+        s += '<text x="' + round(sx(p[0]) + 10 * u, 2) + '" y="' + round(sy(p[1]) - 9 * u, 2) + '" font-size="' + round(14 * u, 2) + '" font-weight="700" fill="#1b4f72" stroke="#fff" stroke-width="' + round(3.5 * u, 2) + '" paint-order="stroke">' + esc(lb) + '</text>';
+      });
+      gp.innerHTML = s;
+      var next = pts.length < pub.count ? (labels[pts.length] ? 'Next: <b>' + esc(labels[pts.length]) + '</b>. ' : '') : '';
+      body.querySelector('[data-geo-help]').innerHTML = 'Pinch or use ＋ − to zoom, drag to move. Tap where a point goes; tap a dot to remove it. ' + next + 'Points: <b>' + pts.length + '</b> of ' + pub.count;
+      body.querySelector('[data-geo-read]').innerHTML = last;
+    }
+    function toMap(cx, cy) {
+      var r = svg.getBoundingClientRect();
+      return { x: view.x + (cx - r.left) / r.width * view.w, y: view.y + (cy - r.top) / r.height * view.h };
+    }
+    function zoomAt(f, mx, my) {
+      var nw = clamp(view.w / f, W / 16, W);
+      var g = nw / view.w;
+      view.x = mx - (mx - view.x) * g;
+      view.y = my - (my - view.y) * g;
+      view.w = nw;
+      setView();
+    }
+    function tap(cx, cy) {
+      var m = toMap(cx, cy), u = upp(), i;
+      for (i = 0; i < pts.length; i++) {
+        var dx = sx(pts[i][0]) - m.x, dy = sy(pts[i][1]) - m.y;
+        if (Math.sqrt(dx * dx + dy * dy) < 16 * u) { pts.splice(i, 1); last = ''; drawPts(); emit({ pts: pts.slice() }); return; }
+      }
+      if (pts.length >= pub.count + 3) return;
+      var lon = pub.x.min + m.x / k, lat = pub.y.max - m.y / k;
+      // Close to a grid crossing (on screen): exactly on it. Otherwise to the nearest tenth of a degree.
+      var cl = Math.round(lon), ca = Math.round(lat);
+      var ex = sx(cl) - m.x, ey = sy(ca) - m.y;
+      if (Math.sqrt(ex * ex + ey * ey) < 14 * u) { lon = cl; lat = ca; }
+      else { lon = round(Math.round(lon * 10) / 10, 1); lat = round(Math.round(lat * 10) / 10, 1); }
+      lon = clamp(lon, pub.x.min, pub.x.max);
+      lat = clamp(lat, pub.y.min, pub.y.max);
+      pts.push([lon, lat]);
+      last = 'You plotted <b>' + esc(labels[pts.length - 1] || 'point ' + pts.length) + '</b> at <b>' + latText(lat) + ', ' + lonText(lon) + '</b>';
+      drawPts();
+      emit({ pts: pts.slice() });
+    }
+    setView();
+    // Size-dependent labels: draw again once the map has its size on screen.
+    if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(function () { setView(); });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-z]');
+      if (!b) return;
+      var c = { x: view.x + view.w / 2, y: view.y + view.h / 2 };
+      if (b.getAttribute('data-z') === 'fit') { view.x = 0; view.y = 0; view.w = W; setView(); }
+      else zoomAt(b.getAttribute('data-z') === 'in' ? 2 : 0.5, c.x, c.y);
+    });
+    var down = {}, start = null, pinch = null;
+    svg.addEventListener('pointerdown', function (e) {
+      down[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { svg.setPointerCapture(e.pointerId); } catch (er) { /* older browsers */ }
+      var ids = Object.keys(down);
+      if (ids.length === 1) start = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, t: Date.now(), moved: false };
+      else if (ids.length === 2) {
+        var a = down[ids[0]], b = down[ids[1]];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, w: view.w };
+        if (start) start.moved = true;
+      }
+    });
+    svg.addEventListener('pointermove', function (e) {
+      if (!down[e.pointerId]) return;
+      down[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(down);
+      if (ids.length >= 2 && pinch) {
+        var a = down[ids[0]], b = down[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        var mid = toMap((a.x + b.x) / 2, (a.y + b.y) / 2);
+        zoomAt(view.w / (pinch.w * pinch.d / d), mid.x, mid.y);
+      } else if (start) {
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!start.moved && Math.hypot(dx, dy) > 8) start.moved = true;
+        if (start.moved) {
+          var u = upp();
+          view.x = start.vx - dx * u;
+          view.y = start.vy - dy * u;
+          setView();
+        }
+      }
+    });
+    function up(e) {
+      var was = down[e.pointerId];
+      delete down[e.pointerId];
+      var left = Object.keys(down).length;
+      if (left < 2) pinch = null;
+      if (left === 0 && start && was) {
+        var s0 = start;
+        start = null;
+        if (!s0.moved && Date.now() - s0.t < 700 && !opts.disabled) tap(was.x, was.y);
+      } else if (left === 1) {
+        var id = Object.keys(down)[0];
+        start = { x: down[id].x, y: down[id].y, vx: view.x, vy: view.y, t: 0, moved: true };
+      }
+    }
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', function (e) { delete down[e.pointerId]; pinch = null; start = null; });
+    svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var m = toMap(e.clientX, e.clientY);
+      zoomAt(e.deltaY < 0 ? 1.25 : 0.8, m.x, m.y);
+    }, { passive: false });
+    return { value: function () { return pts.length ? { pts: pts.slice() } : {}; }, answered: function () { return pts.length > 0; } };
+  }
+
 
 
   // ---------- answers, feedback and paper versions (plain HTML) ----------
@@ -1719,9 +1980,9 @@
       var c = counts(it, true);
       h += buildPicture(it, c) + readsHtml(it, c) + '<ul class="ak-list">' + it.parts.map(function (p) { return '<li>' + (p.emoji ? esc(p.emoji) + ' ' : '') + esc(p.name) + ': <b>' + p.target + '</b></li>'; }).join('') + '</ul>' + whyHtml(it.why);
     } else if (t === 'plot') {
-      var f = plotFrame(it);
-      h += f.open + plotPoints(f, it.marks.map(function (p) { return [p.x, p.y]; }), '#1d7a46', false, it.line) + '</svg>';
-      h += '<div class="ak-help">Points: ' + it.marks.map(function (p) { return '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')' + (p.label ? ' ' + esc(p.label) : ''); }).join('  ') + '</div>' + whyHtml(it.why);
+      var f = it.geo ? geoFrame(it) : plotFrame(it);
+      h += f.open + plotPoints(f, it.marks.map(function (p) { return [p.x, p.y]; }), '#1d7a46', false, it.geo ? it.join : it.line, it.geo ? it.marks.map(function (p) { return p.label || ''; }) : null) + '</svg>';
+      h += '<div class="ak-help">Points: ' + it.marks.map(function (p) { return it.geo ? (p.label ? esc(p.label) + ': ' : '') + K.geoText(p.x, p.y) : '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')' + (p.label ? ' ' + esc(p.label) : ''); }).join(it.geo ? ' · ' : '  ') + '</div>' + whyHtml(it.why);
     }
     if (it.explain) h += '<div class="ak-fb info">💬 ' + esc(it.explain) + '</div>';
     return h + '</div>';
@@ -1814,9 +2075,10 @@
         return '<li>' + mark(ok) + ' ' + (p.emoji ? esc(p.emoji) + ' ' : '') + esc(p.name) + ': <b>' + c[p.id] + '</b>' + (ok ? '' : ' <span style="color:#1d7a46">(correct: ' + p.target + ')</span>') + '</li>';
       }).join('') + '</ul>' + (g.correct ? '' : whyHtml(it.why));
     } else if (t === 'plot') {
-      var f = plotFrame(it), mine2 = (v.pts || []).map(function (p) { return [num(p[0], 0), num(p[1], 0)]; });
-      h += f.open + plotPoints(f, it.marks.map(function (p) { return [p.x, p.y]; }), '#1d7a46', true, false) + plotPoints(f, mine2, '#2e86ab', false, it.line) + '</svg>';
-      h += '<div class="ak-help">Blue dots = the answer given · green circles = the correct points: ' + it.marks.map(function (p) { return '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')'; }).join(' ') + '</div>' + (g.correct ? '' : whyHtml(it.why));
+      var f = it.geo ? geoFrame(it) : plotFrame(it), mine2 = (v.pts || []).map(function (p) { return [num(p[0], 0), num(p[1], 0)]; });
+      var rlabels = it.geo ? it.marks.map(function (p) { return p.label || ''; }) : null;
+      h += f.open + plotPoints(f, it.marks.map(function (p) { return [p.x, p.y]; }), '#1d7a46', true, it.geo ? it.join : false, rlabels) + plotPoints(f, mine2, '#2e86ab', false, it.geo ? it.join : it.line) + '</svg>';
+      h += '<div class="ak-help">Blue dots = the answer given · green circles = the correct points: ' + it.marks.map(function (p) { return it.geo ? (p.label ? esc(p.label) + ' ' : '') + K.geoText(p.x, p.y) : '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')'; }).join(it.geo ? ' · ' : ' ') + '</div>' + (g.correct ? '' : whyHtml(it.why));
     }
     if (it.explain) h += '<div class="ak-fb info">💬 ' + esc(it.explain) + '</div>';
     return h + '</div>';
@@ -1869,8 +2131,8 @@
     } else if (t === 'build') {
       h += '<table class="ak-table ak-boxes"><tr><th>Part</th><th>How many?</th></tr>' + it.parts.map(function (p) { return '<tr><td>' + (p.emoji ? esc(p.emoji) + ' ' : '') + esc(p.name) + '</td><td style="min-width:90px"></td></tr>'; }).join('') + '</table>';
     } else if (t === 'plot') {
-      var f = plotFrame(it);
-      h += f.open + '</svg><div class="ak-help">Plot ' + it.marks.length + ' point' + (it.marks.length === 1 ? '' : 's') + '.</div>';
+      var f = it.geo ? geoFrame(it) : plotFrame(it);
+      h += f.open + '</svg><div class="ak-help">Plot ' + it.marks.length + ' point' + (it.marks.length === 1 ? '' : 's') + (it.geo && it.join === 'closed' ? ' and join them in order to close the shape' : it.geo && it.join === 'path' ? ' and join them in order' : '') + '.</div>';
     }
     return h + '</div>';
   };
@@ -1891,7 +2153,7 @@
       var ex = goalExample(it);
       s = formulasText(it, it.outputs).join('; ') + (it.goal ? '. Goal: ' + it.goal.text + (ex ? ' (e.g., ' + varsText(it, ex) + ')' : '') : '');
     } else if (t === 'build') s = it.parts.map(function (p) { return p.name + ' ' + p.target; }).join(', ');
-    else if (t === 'plot') s = it.marks.map(function (p) { return '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')'; }).join(' ');
+    else if (t === 'plot') s = it.geo ? it.marks.map(function (p) { return (p.label ? p.label + ': ' : '') + K.geoText(p.x, p.y); }).join('; ') : it.marks.map(function (p) { return '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')'; }).join(' ');
     return s;
   };
 
