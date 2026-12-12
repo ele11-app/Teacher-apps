@@ -56,6 +56,9 @@ import { loadPictures, prunePictures, savePicture, shrinkForCheck, stripPictureD
 import type { FoundPicture } from './lib/pictures';
 import { choosePictures, recheckPictures } from './lib/choosePictures';
 import { diagramPng } from './lib/diagram';
+
+/** Marks plotting grids drawn with the current map, so older drawings are redrawn. */
+const GRID_DRAWING = 'map-2';
 import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
@@ -1058,7 +1061,7 @@ export default function Generator({
                 const id = newId();
                 await savePicture(id, img.dataUrl);
                 setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
-                const ref: PictureRef = { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: '', link: '', width: img.width, height: img.height };
+                const ref: PictureRef = { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: GRID_DRAWING, link: '', width: img.width, height: img.height };
                 return { ...mats, activitySheet: { ...mats.activitySheet, answerGridPicture: ref } };
             } catch {
                 return mats;
@@ -2030,6 +2033,36 @@ export default function Generator({
         persist(planHtml, true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [gameResults, planHtml, games]);
+
+    // Plotting grids drawn by an older version of the app (e.g. the first, hand-drawn Philippine map) are drawn again
+    // with the current map when the plan is open, and the plan is saved.
+    const redrawing = useRef(false);
+    useEffect(() => {
+        if (redrawing.current || stage !== 'done') return;
+        const old = materials.map((m, i) => (m && m.activitySheet.answerGrid && (!m.activitySheet.answerGridPicture || m.activitySheet.answerGridPicture.license !== GRID_DRAWING) ? i : -1)).filter((i) => i >= 0);
+        if (!old.length) return;
+        redrawing.current = true;
+        (async () => {
+            const fresh: Record<number, PictureRef> = {};
+            for (const i of old) {
+                const g = materials[i]!.activitySheet.answerGrid!;
+                try {
+                    const img = await diagramPng(g);
+                    const id = newId();
+                    await savePicture(id, img.dataUrl);
+                    setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
+                    fresh[i] = { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: GRID_DRAWING, link: '', width: img.width, height: img.height };
+                } catch {
+                    // keep the old picture
+                }
+            }
+            if (Object.keys(fresh).length) {
+                setMaterials((prev) => prev.map((m, i) => (m && fresh[i] ? { ...m, activitySheet: { ...m.activitySheet, answerGridPicture: fresh[i] } } : m)));
+                saveAfterResults.current = true;
+            }
+            redrawing.current = false;
+        })();
+    }, [materials, stage]);
 
     /** What the final check of each session found and corrected (sessions checked so far). */
     const checkSlots: CheckSlot[] = useMemo(() => {

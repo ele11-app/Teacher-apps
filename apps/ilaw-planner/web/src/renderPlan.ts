@@ -16,7 +16,7 @@ export const DOC_CSS = `
 .ilaw-doc h4 { font-size: 10.5pt; margin: 10pt 0 4pt 0; color: #111111; }
 .ilaw-doc p { margin: 3pt 0; }
 .ilaw-doc table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0; }
-.ilaw-doc th, .ilaw-doc td { border: 1px solid #7d8a9c; padding: 4pt 5pt; vertical-align: top; text-align: left; }
+.ilaw-doc th, .ilaw-doc td { border: 1px solid #7d8a9c; padding: 4pt 5pt; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
 .ilaw-doc th { background: #eef2f7; font-weight: bold; }
 .ilaw-doc th.rowh { width: 22%; }
 .ilaw-doc thead th { background: #dde5f0; }
@@ -45,6 +45,7 @@ export const DOC_CSS = `
 .ilaw-doc .verify { background: #fff8e6; border: 1px solid #e0b400; padding: 4pt 8pt; margin: 4pt 0 8pt 0; }
 .ilaw-doc figure.pic { margin: 6pt 0 8pt 0; text-align: center; page-break-inside: avoid; break-inside: avoid; }
 .ilaw-doc figure.pic img { max-width: 100%; max-height: 9cm; border: 1px solid #c9cfd8; }
+.ilaw-doc figure.answer-grid img { max-height: 21cm; border: 0; }
 .ilaw-doc figure.pic figcaption { font-size: 9pt; color: #333333; margin-top: 3pt; text-align: center; }
 .ilaw-doc figure.pic .credit { font-size: 8pt; color: #666666; word-break: break-all; }
 `;
@@ -957,13 +958,12 @@ function pictureBlock(m: SessionMaterials, k: number, L: Labels, pics: Record<st
 }
 
 /** The empty grid or map on Activity Sheet C where learners plot their points (full width, large enough to write on). */
-function gridHtml(m: SessionMaterials, L: Labels, pics: Record<string, string>): string {
+function gridHtml(m: SessionMaterials, pics: Record<string, string>): string {
     const g = m.activitySheet.answerGridPicture;
     if (!g) return '';
     const src = pics[g.id] || '';
     return (
-        '<figure class="pic answer-grid"><img data-pic-id="' + esc(g.id) + '"' + (src ? ' src="' + esc(src) + '"' : '') + ' alt="' + esc(g.caption) + '" data-w="' + g.width + '" data-h="' + g.height + '" style="width:100%;max-width:100%">' +
-        '<figcaption><b>' + esc(g.caption || L.tasksL) + '</b></figcaption></figure>'
+        '<figure class="pic answer-grid"><img data-pic-id="' + esc(g.id) + '"' + (src ? ' src="' + esc(src) + '"' : '') + ' alt="' + esc(g.caption) + '" data-w="' + g.width + '" data-h="' + g.height + '" style="width:100%;max-width:100%"></figure>'
     );
 }
 
@@ -1026,7 +1026,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         // title, the same tasks in the same order, the same answers. One activity, not two.
         const mg = mainGameOf(d, k);
         if (mg) {
-            html += gameSheet(d, L, k, mg, pics, gridHtml(m, L, pics));
+            html += gameSheet(d, L, k, mg, pics, gridHtml(m, pics));
         } else html +=
             '<div class="materials-sheet page-break">' + learnerHead(d, L) +
             '<h3>' + L.material + ' ' + k + 'C: ' + L.matActivity + ' &ndash; ' + esc(as.title) + '</h3>' +
@@ -1036,7 +1036,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             '<p class="lbl">' + L.instructions + '</p>' + list_(as.instructions, true) +
             stationsSheet(as.stations, as.rotation, L) +
             dataTable(as.tableHeaders, as.tableRows) +
-            gridHtml(m, L, pics) +
+            gridHtml(m, pics) +
             (as.tasks.length
                 ? '<p class="lbl">' + L.tasksL + '</p>' + as.tasks.map((t, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(t) + '</p><div class="line"></div></div>').join('')
                 : '') +

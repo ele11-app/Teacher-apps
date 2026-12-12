@@ -237,7 +237,9 @@ class Converter {
             const w0 = Number(img.getAttribute('data-w')) || img.naturalWidth || 800;
             const h0 = Number(img.getAttribute('data-h')) || img.naturalHeight || 600;
             // At most the text width and about 9 cm tall (pixels at 96 dpi; 15 twips per pixel).
-            const scale = Math.min(1, Math.floor(this.contentWidth / 15) / w0, 340 / h0);
+            // A plotting map on an activity sheet gets most of the page (about 21 cm tall) so learners can mark on it.
+            const tall = !!img.closest('figure.answer-grid');
+            const scale = Math.min(1, Math.floor(this.contentWidth / 15) / w0, (tall ? 800 : 340) / h0);
             out.push(
                 new d.Paragraph({
                     alignment: d.AlignmentType.CENTER,
