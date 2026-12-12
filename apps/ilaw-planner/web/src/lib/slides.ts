@@ -605,6 +605,15 @@ export function slideLabels(language: string): SlideLabels {
     return language === 'Filipino' ? LABELS.Filipino : LABELS.English;
 }
 
+/** True when the slide text already asks this guiding question (most of its key words, in any wording close to it). */
+export function sameQuestion(q: string, text: string): boolean {
+    const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9ñ\s]/g, ' ').split(/\s+/).filter((w) => w.length > 3);
+    const qw = Array.from(new Set(words(q)));
+    if (!qw.length) return true;
+    const tw = new Set(words(text));
+    return qw.filter((w) => tw.has(w)).length / qw.length >= 0.75;
+}
+
 /** Groups items so each slide stays readable: weights add up to at most 1 per slide. */
 function packItems<T>(items: T[], weight: (x: T) => number): T[][] {
     const out: T[][] = [];
@@ -861,6 +870,25 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     });
                 }
             });
+        // Every guiding question of the plan is on a slide of its phase: those the slide AI left out are added here,
+        // word for word, one per slide (the learners' expected responses go in the notes).
+        const fil = d.form.language === 'Filipino';
+        const phaseText = out.slice(before).map((x) => [x.title, x.question, x.prompt || '', ...x.bullets].join(' '));
+        ph.questions
+            .filter((q) => q.trim() && !phaseText.some((t) => sameQuestion(q, t)))
+            .forEach((q) => {
+                out.push({
+                    kind: 'lesson',
+                    phase: p,
+                    layout: 'question',
+                    tag: ph.phase,
+                    title: fil ? 'Gabay na Tanong' : 'Guiding Question',
+                    bullets: [],
+                    question: q.trim(),
+                    notes: (fil ? 'Inaasahang sagot ng mga mag-aaral: ' : 'Expected learner responses: ') + ph.students.join(' / ') + '\n(' + ph.phase + ', ' + ph.minutes + ' min)',
+                });
+                phaseText.push(q);
+            });
         if (p === ins.check && sp.formative.tasks.length) {
             const f = sp.formative;
             // The plan writes each task with its answer (for the teacher): learners see only the task.
@@ -935,6 +963,21 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                 notes: (game.intro ? game.intro + ' ' : '') + 'Open Classroom Quiz > Groups > Make groups, then show the TV screen. Tap Start when every group has scanned its code.',
                 numbered: true,
             });
+            // The report-out questions of the group activity, for the whole-class review after it.
+            const ro = game.reportOut.filter((q) => q.trim());
+            if (ro.length) {
+                out.push({
+                    kind: 'lesson',
+                    phase: p,
+                    layout: 'steps',
+                    tag: ph.phase,
+                    title: fil ? 'Pag-uulat ng Grupo' : 'Group Report-out',
+                    bullets: ro,
+                    question: '',
+                    notes: fil ? 'Tawagin ang reporter ng bawat grupo upang sagutin ang mga tanong habang ipinapakita ang tamang sagot sa TV.' : "Call on each group's reporter to answer these questions while the correct answers show on the TV.",
+                    numbered: true,
+                });
+            }
         }
     }
     // Answer key: last, behind a divider.
