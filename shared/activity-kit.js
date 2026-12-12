@@ -382,6 +382,9 @@
     mc: function (raw, it, problems) {
       it.choices = arr(raw.choices).map(function (c) { return str(typeof c === 'object' && c ? c.text : c, 300); }).filter(Boolean).slice(0, 8);
       if (it.choices.length < 2) { problems.push('needs 2 choices'); return false; }
+      // Choices written with their own letters ("A. ...", "B) ...") lose them: the app adds the letters.
+      var lettered = it.choices.every(function (c, i) { var m = c.match(/^\s*\(?([a-h])[.)]\s+/i); return m && m[1].toUpperCase() === letter(i); });
+      if (lettered) it.choices = it.choices.map(function (c) { return c.replace(/^\s*\(?[a-h][.)]\s+/i, ''); });
       var a = raw.answer, ai = -1;
       if (typeof a === 'number') ai = a >= 1 && a <= it.choices.length ? a - 1 : a;
       else {

@@ -610,7 +610,10 @@ function gridKey(raw: unknown): DiagramSpec | null {
     const pts = Array.isArray(g.answerPoints) ? g.answerPoints : [];
     if (pts.length < 1) return null;
     const join = g.answerJoin === 'path' || g.answerJoin === 'closed' ? g.answerJoin : 'none';
-    const labels = pts.map((p) => (p && typeof p === 'object' ? String((p as Record<string, unknown>).label || '') : '')).filter((l) => l);
+    const all = pts.map((p) => (p && typeof p === 'object' ? String((p as Record<string, unknown>).label || '') : '')).filter((l) => l);
+    // Only the points named as joined (e.g. the PAR corners, not the typhoon positions plotted inside it).
+    const named = Array.isArray(g.answerJoinPoints) ? g.answerJoinPoints.map((x) => String(x)).filter((l) => all.includes(l)) : [];
+    const labels = named.length >= 2 ? named : all;
     const spec = readDiagram({ ...g, points: pts, shape: join === 'none' ? [] : labels, shapeClosed: join === 'closed', shapeLabel: typeof g.answerJoinLabel === 'string' ? g.answerJoinLabel : '' }, false);
     if (spec) return spec;
     // A single point: readDiagram needs two, so draw it on the empty grid with the point added.

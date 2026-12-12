@@ -2,7 +2,7 @@
 // activity kit (the same code Classroom Quiz runs), and package it for Classroom Quiz.
 import { AK } from './activityKit';
 import type { ActivityItem } from './activityKit';
-import { diagramLabelBoxes, diagramPng } from './diagram';
+import { diagramLabelBoxes, diagramPng, isPhilippineGrid } from './diagram';
 import type { DiagramSpec } from './diagram';
 import type { GameResults, GroupActivity, MediaWant, SessionMaterials } from '../types';
 import { savePicture } from './pictures';
@@ -32,7 +32,17 @@ export function gameSource(k: number, use: 'main' | 'assessment', focus: string,
         answerKey: mats ? mats.activitySheet.answerKey : [],
         visual: mats ? [mats.visualAid.title, mats.visualAid.picture && mats.visualAid.picture.caption ? 'picture: ' + mats.visualAid.picture.caption : ''].filter(Boolean).join(' - ') : '',
         diagramStages: stages.length >= 3 ? stages : [],
+        activityMap: mapText(mats),
     };
+}
+
+/** The activity sheet's latitude/longitude map in words: its range, and the correct points with their labels and joins. */
+function mapText(mats: SessionMaterials | null): string {
+    const g = mats && mats.activitySheet.answerGrid;
+    if (!g || !isPhilippineGrid(g)) return '';
+    const key = mats!.activitySheet.answerGridKey;
+    const pts = key ? key.points.map((p) => (p.label ? p.label + ' ' : '') + '(' + p.y + '°N, ' + p.x + '°E)').join(', ') : '';
+    return 'longitude ' + g.xMin + ' to ' + g.xMax + '°E, latitude ' + g.yMin + ' to ' + g.yMax + '°N' + (pts ? '; the correct points: ' + pts + (key && key.shape.length ? (key.shapeClosed ? ' (joined as a closed shape' : ' (joined as a path') + (key.shapeLabel ? ': ' + key.shapeLabel : '') + ')' : '') : '');
 }
 
 /** "Label the diagram": the visual aid's diagram drawn without its stage names, which the groups drag back. */

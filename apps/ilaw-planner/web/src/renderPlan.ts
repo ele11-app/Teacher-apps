@@ -763,9 +763,16 @@ function formativeTable(d: PlanData, L: Labels): string {
             const sp = d.sessions[s.session - 1];
             if (!sp) return '<tr><td><b>' + L.session + ' ' + s.session + '</b></td><td colspan="3">' + dash + '</td></tr>';
             const f = sp.formative;
+            // When the formative check is the group activity on phones, its tasks are the phone's tasks, all of them,
+            // word for word with their answers (not the AI's summary of some of them).
+            const g = d.games ? d.games[s.session - 1] : null;
+            const phone = g && g.use === 'assessment' && g.items.length ? g : null;
+            const tasks = phone
+                ? phone.items.map((it) => it.text + ' (' + (d.form.language === 'Filipino' ? 'Sagot' : 'Answer') + ': ' + AK.answerText(it) + ')')
+                : f.tasks;
             return (
                 '<tr><td><b>' + L.session + ' ' + s.session + '</b></td>' +
-                '<td><p>' + val(f.description) + '</p><p class="lbl">' + L.tasks + ':</p>' + list(f.tasks, true) + '</td>' +
+                '<td><p>' + (phone ? '<b>' + esc(phone.title) + '</b> (Classroom Quiz). ' : '') + val(f.description) + '</p><p class="lbl">' + L.tasks + ':</p>' + list(tasks, true) + '</td>' +
                 '<td><p><span class="lbl">' + L.administration + ':</span> ' + val(f.administration) + '</p><p><span class="lbl">' + L.useResults + ':</span> ' + val(f.useOfResults) + '</p></td>' +
                 '<td><p><span class="lbl">' + L.scoring + ':</span> ' + val(f.scoring) + '</p><p><span class="lbl">' + L.accom + ':</span> ' + val(f.accommodations) + '</p></td></tr>'
             );
@@ -1041,6 +1048,9 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
                 ? '<p class="lbl">' + L.tasksL + '</p>' + as.tasks.map((t, i) => '<div class="item"><p>' + (i + 1) + '. ' + txt(t) + '</p><div class="line"></div></div>').join('')
                 : '') +
             '</div>';
+        // The formative check on phones, printed: the groups' answer sheet with the same tasks (and maps) as the phones.
+        const fg = d.games ? d.games[k - 1] : null;
+        if (fg && fg.use === 'assessment' && fg.items.length) html += gameSheet(d, L, k, fg, pics, '', 'E');
         const va = m.visualAid;
         html +=
             '<div class="mat-teacher">' +
@@ -1071,7 +1081,7 @@ function mainGameOf(d: PlanData, k: number): GroupActivity | null {
 }
 
 /** Activity Sheet C as the group's paper answer sheet of the activity on phones: the phone's tasks, numbered alike. */
-function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Record<string, string>, grid = ''): string {
+function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Record<string, string>, grid = '', letter = 'C'): string {
     // The printed tasks need the activity kit's styles; pictures saved in the app are filled in.
     try {
         AK.injectCss();
@@ -1085,7 +1095,7 @@ function gameSheet(d: PlanData, L: Labels, k: number, g: GroupActivity, pics: Re
         : ['Go to your group and share the roles: phone handler, reader, checker, recorder, reporter.', "The phone handler scans your group's QR code on the TV.", 'The reader reads each task aloud; the group agrees on the answer.', "The recorder writes the group's answer to each task here (the numbers match the phone).", 'The reporter answers the report-out questions afterward.'];
     return (
         '<div class="materials-sheet page-break">' + learnerHead(d, L) +
-        '<h3>' + L.material + ' ' + k + 'C: ' + L.matActivity + ' &ndash; ' + esc(g.title) + '</h3>' +
+        '<h3>' + L.material + ' ' + k + letter + ': ' + (letter === 'C' ? L.matActivity : d.form.language === 'Filipino' ? 'Sagutang Papel ng Grupo (Classroom Quiz)' : 'Group Answer Sheet (Classroom Quiz)') + ' &ndash; ' + esc(g.title) + '</h3>' +
         '<p><span class="lbl">' + L.grouping + ':</span> ' + esc(fil ? 'Pangkat na may isang telepono bawat grupo (Classroom Quiz)' : 'Groups with one phone each (Classroom Quiz)') + ' &middot; ' + g.items.length + (fil ? ' gawain' : ' tasks') + ' &middot; ' + g.minutes + ' ' + L.minutes + '</p>' +
         (g.intro ? '<p>' + esc(g.intro) + '</p>' : '') +
         '<p class="lbl">' + L.instructions + '</p>' + list_(steps, true) +

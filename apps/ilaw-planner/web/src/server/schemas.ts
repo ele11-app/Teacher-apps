@@ -306,6 +306,7 @@ function activitySheetSchema(ids: StrategyId[]): Schema {
         },
         answerJoin: { type: 'string', enum: ['none', 'path', 'closed'], description: 'How the correct points are joined on the key: none, a path in order (e.g. a typhoon track), or a closed shape (e.g. the PAR boundary)' },
         answerJoinLabel: str('Label of the path or shape on the key (e.g. "PAR"), or empty'),
+        answerJoinPoints: strArr('Labels of the points that are joined, in order (e.g. a, b, c, d, e, f for the PAR; not the typhoon positions plotted inside it)'),
     });
     return obj(props);
 }
