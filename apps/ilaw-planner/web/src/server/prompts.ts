@@ -692,7 +692,7 @@ export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = '', 
         refBlock(refs, 'materials'),
         '',
         'RULES',
-        '- teacherNotes: the accurate content the teacher explains, in teaching order: definitions, explanations, rules or steps (keyConcepts); 1-3 complete worked examples or model answers (workedExamples); 1-3 common misconceptions with how to correct them.',
+        '- teacherNotes: the accurate content the teacher explains, in teaching order: definitions, explanations, rules or steps (keyConcepts); 1-3 complete worked examples or model answers (workedExamples); 1-3 common misconceptions with how to correct them (the first one is used in the lesson flow as a "Fact or misconception?" check, so make it the most common and important one).',
         '- reading: a self-contained learner text (' + readingLength(p.gradeLevel) + ') at the grade\'s reading level, with a title, 3-6 key terms with simple meanings, and 2-4 check questions. Use Filipino contexts.',
         '- activitySheet: the main learning activity as a ready-to-use sheet: grouping, physical materials needed, numbered instructions, a data or answer table when useful (put ALL data learners need inside the table or instructions), the tasks or questions, and the answer key. Learners must be able to finish it using only this sheet and the reading. ' +
             'It is SHORT: at most 3-5 short tasks that average Grade-level learners (including slow readers) finish in 10-15 minutes, with simple words and an example of what to write. ' +
@@ -720,6 +720,7 @@ export function materialsPrompt(p: PlanInput, f: FrameIn, k: number, refs = '', 
 export interface MaterialsSummary {
     keyConcepts: string[];
     workedExamples: string[];
+    misconceptions?: string[];
     readingTitle: string;
     keyTerms: string[];
     activityTitle: string;
@@ -743,6 +744,7 @@ export function readMaterialsSummary(raw: unknown): MaterialsSummary | null {
     const m: MaterialsSummary = {
         keyConcepts: sa(o.keyConcepts, 8, 300),
         workedExamples: sa(o.workedExamples, 3, 400),
+        misconceptions: sa(o.misconceptions, 3, 400),
         readingTitle: s(o.readingTitle, 200),
         keyTerms: sa(o.keyTerms, 8, 120),
         activityTitle: s(o.activityTitle, 200),
@@ -766,6 +768,7 @@ function materialsBlock(m: MaterialsSummary, k: number): string {
         'LEARNING MATERIALS FOR THIS SESSION (already written - use them by name and refer to no other source):',
         '- Material ' + k + 'A Teacher\'s Notes - key concepts: ' + m.keyConcepts.join(' / '),
         m.workedExamples.length ? '  Worked examples: ' + m.workedExamples.join(' / ') : null,
+        m.misconceptions && m.misconceptions.length ? '  Common misconceptions (with how to correct them): ' + m.misconceptions.join(' / ') : null,
         '- Material ' + k + 'B Learner Reading: "' + m.readingTitle + '" - key terms: ' + m.keyTerms.join(', '),
         '- Material ' + k + 'C Activity Sheet: "' + m.activityTitle + '"' + (m.grouping ? ' (' + m.grouping + ')' : '') + ' - steps: ' + m.steps.join(' / '),
         m.tasks.length ? '  Activity tasks: ' + m.tasks.join(' / ') : null,
@@ -832,6 +835,9 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
             : null,
         testPhase,
         '- IT MUST FIT ' + p.minutes + ' MINUTES IN A REAL FILIPINO CLASSROOM of mixed abilities, including learners who read slowly or struggle: simple words, one idea at a time, the teacher models before learners try, short tasks with clear steps, and only ONE main activity (no second activity, no station rotation that cannot be finished, no long writing). Leave time to give out and collect materials. Prefer fewer, easier tasks that everyone completes over many hard ones.',
+        '- FACT OR MISCONCEPTION CHECK (once, in Guided Exploration / Modeling, or in Synthesis and Application if it fits better; about 2 minutes): the teacher shows one common misconception about the lesson as a statement and learners decide whether it is a fact or a misconception and say why. ' +
+            (mats && mats.misconceptions && mats.misconceptions.length ? 'Use the FIRST misconception of the Teacher\'s Notes above (the same idea, written as the wrong belief). ' : 'Use a misconception Filipino learners commonly have about this topic. ') +
+            'Write it in that phase as: a teacher instruction ("Show the statement and ask: Fact or misconception?"), a guiding question worded exactly "Fact or misconception? \"<the wrong belief>\" Why?", and the student response with the correct answer ("Misconception: <the correct idea>").',
         '- Each phase: 2-4 concrete teacher instructions (what to say, write, show, and how to group), 2-4 student actions with expected responses (include the correct answers), and up to 3 guiding questions. Keep each bullet under 25 words.',
         '- Include the actual content the teacher will use: definitions, worked examples or sample problems with answers, sample sentences, steps - not just "discuss the concept". Stay strictly within this session\'s objectives and the scope.',
         '- Develop all of this session\'s objectives: the knowledge and skills objectives through the activities and practice, and the affective objective through a meaningful moment (e.g., a values or real-life connection during processing or synthesis), not a separate lecture on values.',
@@ -1308,7 +1314,7 @@ export function slidesPrompt(p: PlanInput, x: SlidesSource): string {
         '3. FOR LEARNERS: slides are read by ' + p.gradeLevel + ' learners. Short words they know, a title of at most 8 words, at most 5 lines of at most 14 words. One idea per slide. Teacher instructions never go on a slide: put them in the notes.',
         '4. EFFECTIVE SLIDE TYPES (layout): "question" = one guiding question of the plan per slide, shown big (bullets: only a short think prompt such as "Think-Pair-Share: 1 minute to think" when the flow uses one); "steps" = activity steps of Activity Sheet ' + k + 'C with groups, materials and time; "terms" = up to 4 key terms written "term: meaning"; "truefalse" = one common misconception as a statement to judge; "example" = a worked example: the problem in "question" and the solution steps in "bullets", one step per line, the final answer last (the app shows the problem first and the solution on the next slide); "statement" = one key idea, or the values / real-life connection; "picture" = the Visual Aid picture with what to notice in it (only what that picture really shows, as described under PICTURE AVAILABLE); "bullets" = information only, never a question in its title.',
         '5. EVERY QUESTION OF THE PLAN IS ON THE SLIDES: each guiding question of a phase gets its own "question" slide in that phase, in the plan\'s order, worded exactly as in the plan, with its answer in "answer" taken from the learners\' expected responses of that phase; a question the teacher asks in the flow ("Ask: ...") too. Show each question, misconception and example only once in the whole deck. ' +
-            'INCLUDE as well, when their phase is in this part: a hook slide with a question; the key concepts; the main activity steps; one misconception "truefalse" slide when misconceptions are given; the values / real-life connection (from the affective objective); a synthesis slide with sentence starters (e.g., "Today I learned that ..."); and a homework slide at the end of the last phase when there is homework.',
+            'INCLUDE as well, when their phase is in this part: a hook slide with a question; the key concepts; the main activity steps; the plan\'s "Fact or misconception?" check as ONE "truefalse" slide in its phase, with the statement word for word as in the plan (no other misconception slide); the values / real-life connection (from the affective objective); a synthesis slide with sentence starters (e.g., "Today I learned that ..."); and a homework slide at the end of the last phase when there is homework.',
         '6. QUESTIONS AND ANSWERS ARE ON SEPARATE SLIDES: a slide that asks something never shows its answer. For every "question" and "truefalse" slide write the answer in "answer" (1-3 short lines learners can read; for "truefalse" start with TRUE or FALSE (in Filipino: TAMA or MALI) and say why; for open or opinion questions give 2-3 sample answers on separate lines). The app shows the answer on the next slide. Answers to the activity tasks stay only in the notes.',
         inserted.length
             ? '7. THE APP ADDS THESE SLIDES ITSELF, right after your slides of that phase: ' + inserted.join('; ') + '. Do not write those questions, tasks or test items, and no lead-in slide for them: the app\'s slides have their own title and directions. A phase whose only content is one of these needs no slide from you.'

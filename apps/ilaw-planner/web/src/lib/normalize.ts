@@ -465,6 +465,7 @@ export function materialsSummary(m: SessionMaterials | null | undefined) {
     return {
         keyConcepts: m.teacherNotes.keyConcepts.slice(0, 8),
         workedExamples: m.teacherNotes.workedExamples.slice(0, 3),
+        misconceptions: m.teacherNotes.misconceptions.slice(0, 3),
         readingTitle: m.reading.title,
         keyTerms: m.reading.keyTerms.map((t) => t.term).slice(0, 8),
         activityTitle: m.activitySheet.title,
