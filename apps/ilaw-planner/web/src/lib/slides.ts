@@ -473,6 +473,8 @@ export interface ComposedSlide {
     table?: { headers: string[]; rows: string[][]; widths?: number[] };
     /** Numbered list (steps, test items). */
     numbered?: boolean;
+    /** Minutes of the lesson flow part this slide is in (slides of a flow part only). */
+    minutes?: number;
     /** Items of a test slide (question + choices). */
     items?: { number: number; question: string; choices: string[]; statements: string[]; blank: boolean }[];
     /** Answer slides: the question being answered (shown small above the answer). */
@@ -803,20 +805,25 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         notes: '',
         picture: firstPicture,
     });
-    out.push({
+    // The objectives ("Today, I can...") open the part where the teacher states the lesson's purpose; when the flow has
+    // no such part, they come right after the title.
+    const purposeAt = sp.flow.findIndex((ph) => /purpose|intention|objective|goal|layunin|target/i.test(ph.phase));
+    const objectives = (p: number): ComposedSlide => ({
         kind: 'objectives',
-        phase: 0,
+        phase: p,
         layout: 'steps',
-        tag: L.session + ' ' + k,
+        tag: purposeAt >= 0 ? sp.flow[purposeAt].phase : L.session + ' ' + k,
         title: L.iCan,
         bullets: deck.iCan.length ? deck.iCan : fs ? fs.objectives.filter(Boolean) : [],
         question: '',
-        notes: fs ? fs.objectives.filter(Boolean).join(' / ') : '',
+        notes: (fs ? fs.objectives.filter(Boolean).join(' / ') : '') + (purposeAt >= 0 ? '\n(' + sp.flow[purposeAt].phase + ', ' + sp.flow[purposeAt].minutes + ' min)' : ''),
         numbered: true,
     });
+    if (purposeAt < 0) out.push(objectives(0));
     const a = withTest ? d.assessment : null;
     for (let p = 0; p < sp.flow.length; p++) {
         const ph = sp.flow[p];
+        if (p === purposeAt) out.push(objectives(p));
         const before = out.length;
         deck.slides
             .filter((s) => s.phase === p)
@@ -979,6 +986,10 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         out.push({ kind: 'keyDivider', phase: -1, layout: 'divider', tag: '', title: L.keyTitle, bullets: [L.keyNote], question: '', notes: '' });
         out.push(...key);
     }
+    out.forEach((x) => {
+        const ph = x.phase >= 0 ? sp.flow[x.phase] : null;
+        if (ph && x.tag === ph.phase && x.kind !== 'title') x.minutes = ph.minutes;
+    });
     return out;
 }
 
@@ -997,7 +1008,9 @@ export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
     const out: DeckGroup[] = [];
     const keyTitle = (slides.find((x) => x.kind === 'keyDivider') || { title: '' }).title;
     slides.forEach((s, i) => {
-        const key = s.kind === 'title' || s.kind === 'objectives' ? 'intro' : s.phase < 0 ? 'key' : s.phase + '|' + s.tag;
+        // The opening: the title (and the objectives when they come right after it).
+        const opening = s.kind === 'title' || (s.kind === 'objectives' && i > 0 && slides[i - 1].kind === 'title');
+        const key = opening ? 'intro' : s.phase < 0 ? 'key' : s.phase + '|' + s.tag;
         const last = out[out.length - 1];
         if (last && last.key === key) last.cards.push(i);
         else out.push({ key, label: key === 'intro' ? '' : key === 'key' ? keyTitle || s.tag : s.tag, cards: [i] });
@@ -1005,15 +1018,19 @@ export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
     return out;
 }
 
-/** The deck as it is shown, slide by slide: each of composeDeck's slides with the group it belongs to. */
-export interface DeckStop {
-    card: number;
-    group: number;
-}
+/**
+ * The deck as it is shown, slide by slide: each of composeDeck's slides, and before each part of the lesson flow a
+ * signpost with the part's name (the camera stops on it so the class can read it). The opening and the answer key
+ * (which has its own divider) have no signpost.
+ */
+export type DeckStop = { card: number; group: number } | { post: number };
 
 export function deckStops(slides: ComposedSlide[]): DeckStop[] {
     const out: DeckStop[] = [];
-    deckGroups(slides).forEach((g, gi) => g.cards.forEach((c) => out.push({ card: c, group: gi })));
+    deckGroups(slides).forEach((g, gi) => {
+        if (g.key !== 'intro' && g.key !== 'key' && g.label) out.push({ post: gi });
+        g.cards.forEach((c) => out.push({ card: c, group: gi }));
+    });
     return out;
 }
 
@@ -1028,10 +1045,12 @@ export function flowSlideLabels(d: PlanData, k: number): string[] {
     const sp = d.sessions[k - 1];
     if (!slides || !sp) return [];
     const stops = deckStops(slides);
+    const groups = deckGroups(slides);
     return sp.flow.map((_, p) => {
         const nums: number[] = [];
         stops.forEach((st, i) => {
-            if (slides[st.card].phase === p) nums.push(i + 1);
+            const phase = 'card' in st ? slides[st.card].phase : slides[groups[st.post].cards[0]].phase;
+            if (phase === p) nums.push(i + 1);
         });
         if (!nums.length) return '';
         const lo = nums[0];

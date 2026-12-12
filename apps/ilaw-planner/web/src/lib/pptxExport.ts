@@ -2,8 +2,8 @@
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
-import { composeDeck, deckGroups, deckSlideCount, themeById } from './slides';
-import type { ComposedSlide, DeckGroup, SlideTheme } from './slides';
+import { composeDeck, deckGroups, deckSlideCount, deckStops, themeById } from './slides';
+import type { ComposedSlide, DeckGroup, DeckStop, SlideTheme } from './slides';
 
 const W = 13.333;
 /** Shape names the animation step looks for: text that appears line by line, or a whole shape that fades in. */
@@ -382,9 +382,10 @@ function itemsSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
 const CARD_ZOOM = 0.9;
 /** Half the diagonal of a slide, in inches. */
 const HALF_DIAG = Math.hypot(W / 2, H / 2);
-/** The part's name on a signpost between two parts: height and largest width on the board, in inches. */
-const POST_H = 2.2;
-const POST_MAX_W = 13;
+/** A signpost (the name of the next part of the lesson): height on the board in inches, and the share of the screen
+ * width it fills when the camera stops on it. */
+const POST_H = 3.6;
+const POST_FILL = 0.68;
 
 /** A card's place on the board: center (inches), turn (degrees, clockwise) and size (1 = a slide). */
 interface Pose {
@@ -467,38 +468,44 @@ function cellLines(text: string, widthIn: number, pt: number): number {
     return Math.max(1, text.split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / perLine)), 0));
 }
 
+/** One stop of the journey on the board: where it is (center, turn), and its size (a card's k; a signpost's width). */
+interface StopPose extends Pose {
+    /** Signpost width in inches (signposts only). */
+    w?: number;
+}
+
 /**
- * The cards along a winding route. Each card has its own turn and size, so the camera turns, zooms and travels from
- * one to the next. Cards are far enough apart that, when the camera is on a card, the cards before and after it are
- * off the screen; between two parts of the lesson there is more room, for a signpost with the next part's name.
+ * The stops (slide cards and signposts) along a winding route. Each card has its own turn and size, so the camera
+ * turns, zooms and travels from one stop to the next. Stops are far enough apart that, when the camera rests on one,
+ * the stops before and after it are off the screen: only one slide (or one signpost) is ever seen at rest.
  */
-function layoutJourney(slides: ComposedSlide[], groups: DeckGroup[]) {
-    const groupOf: number[] = [];
-    groups.forEach((g, gi) => g.cards.forEach((c) => (groupOf[c] = gi)));
-    const viewDiag = (k: number) => (HALF_DIAG * k) / CARD_ZOOM;
-    const poses: Pose[] = [];
-    const posts: { x: number; y: number; r: number; w: number; text: string; after: number }[] = [];
-    slides.forEach((_, j) => {
-        const r = j === 0 ? 0 : Math.max(-24, Math.min(24, 16 * Math.sin(j * 2.3) + 8 * Math.sin(j * 0.9 + 1)));
-        const k = j === 0 ? 1 : 1 + 0.16 * Math.sin(j * 1.9 + 0.3);
-        if (j === 0) {
-            poses.push({ x: 0, y: 0, r, k });
+function layoutJourney(slides: ComposedSlide[], groups: DeckGroup[], stops: DeckStop[]) {
+    const cardR = slides.map((_, j) => (j === 0 ? 0 : Math.max(-24, Math.min(24, 16 * Math.sin(j * 2.3) + 8 * Math.sin(j * 0.9 + 1)))));
+    const cardK = slides.map((_, j) => (j === 0 ? 1 : 1 + 0.16 * Math.sin(j * 1.9 + 0.3)));
+    const postW = (gi: number) => Math.min(14, Math.max(8.5, 3 + groups[gi].label.length * 0.5));
+    // Half the screen's diagonal, on the board, when the camera rests on a stop.
+    const viewDiag = (st: DeckStop) => ('card' in st ? (HALF_DIAG * cardK[st.card]) / CARD_ZOOM : (HALF_DIAG * postW(st.post)) / (POST_FILL * W));
+    // Half the diagonal of the stop itself, on the board.
+    const ownDiag = (st: DeckStop) => ('card' in st ? HALF_DIAG * cardK[st.card] : Math.hypot(postW(st.post) / 2, POST_H / 2));
+    const poses: StopPose[] = [];
+    stops.forEach((st, i) => {
+        const nextCard = stops.slice(i + 1).find((x) => 'card' in x) as { card: number } | undefined;
+        const prev = poses[i - 1];
+        const r = 'card' in st ? cardR[st.card] : ((prev ? prev.r : 0) + (nextCard ? cardR[nextCard.card] : 0)) / 2;
+        const k = 'card' in st ? cardK[st.card] : 1;
+        const w = 'post' in st ? postW(st.post) : undefined;
+        if (!prev) {
+            poses.push({ x: 0, y: 0, r, k, w });
             return;
         }
-        const a = poses[j - 1];
-        const g = groups[groupOf[j]];
-        const newPart = groupOf[j] !== groupOf[j - 1] && g.label !== '';
-        let d = Math.max(viewDiag(a.k) + HALF_DIAG * k, viewDiag(k) + HALF_DIAG * a.k) + 1.2;
-        const postW = Math.min(POST_MAX_W, Math.max(7, 2 + g.label.length * 0.6));
-        if (newPart) d = Math.max(d, 2 * (viewDiag(Math.max(a.k, k)) + Math.hypot(postW / 2, POST_H / 2) + 0.6));
-        // Mostly ahead (to the right of the card before), winding up and down.
-        const dir = a.r + 24 * Math.sin(j * 1.1 + 0.4);
+        const ps = stops[i - 1];
+        const d = Math.max(viewDiag(ps) + ownDiag(st), viewDiag(st) + ownDiag(ps)) + 1.2;
+        // Mostly ahead (to the right of the stop before), winding up and down.
+        const dir = prev.r + 24 * Math.sin(i * 1.1 + 0.4);
         const step = turn(d, 0, dir);
-        const p = { x: a.x + step.x, y: a.y + step.y, r, k };
-        poses.push(p);
-        if (newPart) posts.push({ x: (a.x + p.x) / 2, y: (a.y + p.y) / 2, r: (a.r + r) / 2, w: postW, text: g.label, after: j - 1 });
+        poses.push({ x: prev.x + step.x, y: prev.y + step.y, r, k, w });
     });
-    return { poses, posts };
+    return poses;
 }
 
 /**
@@ -614,11 +621,12 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
 
 /**
  * The deck as a journey: the slides are cards along a route across one picture of the topic, each card turned and
- * sized its own way, with a signpost naming each new part of the lesson. Each PowerPoint slide is the camera on one
- * card, turned and zoomed so the card is straight and fills the screen; the cards before and after it wait off the
- * screen with all their content. Morph (PowerPoint 2019 and later, Microsoft 365, PowerPoint for the web, Android and
- * iPhone) flies the camera along the route, turning and zooming, so the next card comes in whole, text and all; the
- * picture behind drifts more slowly (it feels far away). Other apps show the same slides with a fade.
+ * sized its own way, and before each part of the lesson a signpost with the part's name. Each PowerPoint slide is the
+ * camera resting on one card (turned and zoomed so the card is straight and fills the screen) or on one signpost; the
+ * stops before and after it wait off the screen, whole. Morph (PowerPoint 2019 and later, Microsoft 365, PowerPoint
+ * for the web, Android and iPhone) flies the camera along the route, turning and zooming, so the next card comes in
+ * whole, text and all; the picture behind drifts more slowly (it feels far away). Other apps show the same slides with
+ * a fade.
  */
 function journeyDeck(
     pptx: PptxGenJS,
@@ -630,12 +638,23 @@ function journeyDeck(
     photos: { ref: PictureRef; data: string }[] = [],
 ) {
     const groups = deckGroups(slides);
-    const { poses, posts } = layoutJourney(slides, groups);
+    const stops = deckStops(slides);
+    const poses = layoutJourney(slides, groups, stops);
     const boardColor = mix(theme.soft, theme.accent, 0.14);
     const cardColor = (s: ComposedSlide) => (s.layout === 'title' ? theme.accent : s.layout === 'divider' ? theme.dark : theme.bg);
-    const cams: Cam[] = poses.map((p) => ({ x: p.x, y: p.y, r: p.r, s: CARD_ZOOM / p.k }));
+    const cams: Cam[] = stops.map((st, i) => {
+        const p = poses[i];
+        return { x: p.x, y: p.y, r: p.r, s: 'card' in st ? CARD_ZOOM / p.k : (POST_FILL * W) / (p.w || 10) };
+    });
+    const fil = language === 'Filipino';
+    const postCount = stops.filter((st) => 'post' in st).length;
+    const postNo: number[] = [];
+    let pn = 0;
+    stops.forEach((st, i) => {
+        if ('post' in st) postNo[i] = ++pn;
+    });
 
-    // The picture: bigger than the screen, turning with the camera, drifting across from the first slide to the last.
+    // The picture: bigger than the screen, turning with the camera, drifting across from the first stop to the last.
     const photo = photos[0] || null;
     const aspect = photo ? Math.max(0.3, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1;
     const span = (vals: number[]) => {
@@ -656,7 +675,7 @@ function journeyDeck(
             return Math.abs(q.x) <= b.w / 2 - 0.05 && Math.abs(q.y) <= b.h / 2 - 0.05;
         });
     const bgs = cams.map((c) => {
-        const z = Math.pow(c.s / CARD_ZOOM, 0.35);
+        const z = Math.pow(Math.min(1.6, c.s / CARD_ZOOM), 0.35);
         let w = Math.max(W * 2.1, H * 2.1 * aspect) * z;
         let h = w / aspect;
         const r = -c.r;
@@ -673,57 +692,89 @@ function journeyDeck(
     });
     const photoCredit = photo ? credit(photo.ref, language) : '';
 
-    // Dots along the route from card to card (segment i joins card i and card i + 1).
+    // Small dots along the route from stop to stop (segment i joins stop i and stop i + 1).
     const segDots: { x: number; y: number }[][] = [];
     for (let i = 0; i + 1 < poses.length; i++) {
         const a = poses[i];
         const b = poses[i + 1];
-        const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 1.3));
+        const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 1.1));
         segDots.push(Array.from({ length: n }, (_, q) => ({ x: a.x + ((b.x - a.x) * q) / n, y: a.y + ((b.y - a.y) * q) / n })));
     }
 
-    // The slide number each card has.
-    const slideNo = slides.map((_, j) => j + 1);
+    // A signpost: the part's number and time, and its name, on a dark banner.
+    const drawPost = (slide: Slide, cam: Cam, i: number, gi: number) => {
+        const p = poses[i];
+        const w = p.w || 10;
+        const g = groups[gi];
+        const first = slides[g.cards[0]];
+        const name = '!!post' + i + '-';
+        const box = (x: number, y: number, bw: number, bh: number) => pos(onBoard(cam, ...rel(x, y), bw, bh, p.r));
+        // A point of the banner (inches from its center) on the board.
+        const rel = (x: number, y: number): [number, number] => {
+            const t = turn(x, y, p.r);
+            return [p.x + t.x, p.y + t.y];
+        };
+        const k = cam.s;
+        slide.addShape('roundRect', {
+            ...box(0, 0, w, POST_H),
+            rectRadius: 0.5 * k,
+            fill: { color: theme.dark },
+            line: { color: theme.highlight, width: 2.5 * k },
+            shadow: { type: 'outer', color: '000000', opacity: 0.4, blur: 18 * k, offset: 6 * k, angle: 90 },
+            objectName: name + 0,
+        });
+        const top = (fil ? 'BAHAGI ' + postNo[i] + ' NG ' + postCount : 'PART ' + postNo[i] + ' OF ' + postCount) + (first.minutes ? ' · ' + first.minutes + (fil ? ' MINUTO' : ' MINUTES') : '');
+        slide.addText(top, {
+            ...box(0, -POST_H / 2 + 0.8, w - 1.2, 0.6),
+            fontFace: FONT,
+            fontSize: 24 * k,
+            bold: true,
+            charSpacing: 3 * k,
+            color: mix(theme.highlight, 'FFFFFF', 0.6),
+            align: 'center',
+            valign: 'middle',
+            margin: 0,
+            objectName: name + 1,
+        });
+        // A thin line between the part's number and its name.
+        slide.addShape('rect', { ...box(0, -POST_H / 2 + 1.3, 1.6, 0.06), fill: { color: theme.highlight }, line: { color: theme.highlight, width: 0 }, objectName: name + 3 });
+        const pt = Math.min(64, ((w - 1.4) * 140) / Math.max(1, g.label.length));
+        slide.addText(g.label, {
+            ...box(0, 0.45, w - 1.2, POST_H - 1.7),
+            fontFace: FONT,
+            fontSize: pt * k,
+            bold: true,
+            color: 'FFFFFF',
+            align: 'center',
+            valign: 'middle',
+            margin: 0,
+            fit: 'shrink',
+            objectName: name + 2,
+        });
+    };
 
-    const view = (cam: Cam, bg: { cx: number; cy: number; w: number; h: number; r: number }, cards: number[], segs: number[], primary: number) => {
+    const view = (cam: Cam, bg: { cx: number; cy: number; w: number; h: number; r: number }, near: number[], segs: number[], primary: number) => {
         const slide = pptx.addSlide();
         slide.background = { color: photo ? theme.dark : boardColor };
         if (photo) {
             slide.addImage({ data: photo.data, x: inch(bg.cx - bg.w / 2), y: inch(bg.cy - bg.h / 2), w: inch(bg.w), h: inch(bg.h), rotate: angle(bg.r), objectName: '!!bg' });
         }
-        const rd = 0.21;
+        const rd = 0.15;
         segs.forEach((si) => {
             segDots[si].forEach((d, di) => {
                 slide.addShape('ellipse', {
                     ...pos(onBoard(cam, d.x, d.y, 2 * rd, 2 * rd)),
-                    fill: { color: 'FFFFFF' },
-                    line: { color: theme.dark, width: Math.max(0.25, 2 * cam.s) },
+                    fill: { color: 'FFFFFF', transparency: 8 },
+                    line: { color: theme.dark, width: Math.max(0.25, 1.2 * cam.s), transparency: 30 },
                     objectName: '!!dot' + si + '-' + di,
                 });
             });
-            posts
-                .filter((p) => p.after === si)
-                .forEach((p) => {
-                    const pt = Math.min(80, ((p.w - 1.4) * 144) / Math.max(1, p.text.length));
-                    slide.addText(p.text, {
-                        ...pos(onBoard(cam, p.x, p.y, p.w, POST_H, p.r)),
-                        shape: 'roundRect' as PptxGenJS.SHAPE_NAME,
-                        rectRadius: (POST_H / 2) * cam.s,
-                        fill: { color: theme.dark },
-                        line: { color: 'FFFFFF', width: Math.max(0.5, 3 * cam.s) },
-                        color: 'FFFFFF',
-                        bold: true,
-                        fontFace: FONT,
-                        fontSize: pt * cam.s,
-                        align: 'center',
-                        valign: 'middle',
-                        margin: 0,
-                        fit: 'shrink',
-                        objectName: '!!post' + si,
-                    });
-                });
         });
-        cards.forEach((j) => draw(cardOnBoard(slide, cam, poses[j], j, j === primary, cardColor(slides[j]), slideNo[j]), slides[j]));
+        near.forEach((i) => {
+            const st = stops[i];
+            if ('post' in st) drawPost(slide, cam, i, st.post);
+            else draw(cardOnBoard(slide, cam, poses[i], st.card, i === primary, cardColor(slides[st.card]), i + 1), slides[st.card]);
+        });
         if (photoCredit) {
             slide.addText(photoCredit, {
                 x: 0.25,
@@ -743,14 +794,19 @@ function journeyDeck(
         return slide;
     };
 
-    // On slide i: the card and the cards just before and after it (off the screen, ready to fly in whole), and the
+    // On slide i: its stop and the stops just before and after it (off the screen, ready to fly in whole), and the
     // route around them.
-    const near = (i: number) => [i - 1, i, i + 1].filter((j) => j >= 0 && j < slides.length);
+    const near = (i: number) => [i - 1, i, i + 1].filter((j) => j >= 0 && j < stops.length);
     const segsNear = (i: number) => [i - 2, i - 1, i, i + 1].filter((si) => si >= 0 && si < segDots.length);
-    slides.forEach((_, i) => {
-        view(cams[i], bgs[i], near(i), segsNear(i), i);
-        // Only for previews: in-between views while the camera moves to the next slide.
-        if (tween > 0 && i + 1 < slides.length) {
+    stops.forEach((st, i) => {
+        const slide = view(cams[i], bgs[i], near(i), segsNear(i), i);
+        if ('post' in st) {
+            const g = groups[st.post];
+            const first = slides[g.cards[0]];
+            slide.addNotes(g.label + (first.minutes ? ' (' + first.minutes + ' min)' : '') + ' — ' + g.cards.length + (fil ? ' na slide.' : ' slides.'));
+        }
+        // Only for previews: in-between views while the camera moves to the next stop.
+        if (tween > 0 && i + 1 < stops.length) {
             const a = cams[i];
             const b = cams[i + 1];
             const p = bgs[i];

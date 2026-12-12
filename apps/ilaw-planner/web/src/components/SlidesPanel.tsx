@@ -42,7 +42,7 @@ export default function SlidesPanel(props: {
             <p className="mb-2 text-xs text-stone-600">
                 The slides are cards along a route across one big photo of the topic (found online, checked by the AI, with its credit), so the class travels
                 through the topic. In PowerPoint (phone or computer), press Play: Morph turns and glides the camera to each slide, which flies in whole with its
-                text, and a signpost names each new part of the lesson. Only one slide is on the screen at a time. In the editor, the slides before and after wait
+                text. Before each part of the lesson, the camera stops on a signpost with the part's name and time. Only one slide is on the screen at a time. In the editor, the slides before and after wait
                 outside the slide's edges. Google Slides, WPS and Canva show the same slides with a fade. The slide numbers are shown in the flow as "(Slide n)". The
                 check, exit ticket, test and performance task are in the phase where they are given, and the answer key is at the end. Speaker notes have the
                 teacher's steps and expected answers.
