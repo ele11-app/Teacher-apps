@@ -2,7 +2,7 @@
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
-import { composeDeck, deckGroups, deckSlideCount, deckStops, themeById } from './slides';
+import { composeDeck, deckGroups, deckSlideCount, themeById } from './slides';
 import type { ComposedSlide, DeckGroup, SlideTheme } from './slides';
 
 const W = 13.333;
@@ -376,29 +376,36 @@ function itemsSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
     });
 }
 
-// ---------- Journey: the slides as cards on one big board ----------
+// ---------- Journey: the slides as cards along a route across one picture ----------
 
-/** The parts of a card shown while it is not the slide's own card (see cardOnBoard). */
-const CLOSED_PARTS = new Set<string>([M.strip, M.tag, M.title, M.rule, M.footer, M.subtitle]);
+/** Share of the screen a card fills when the camera is on it (a little of the picture shows around it). */
+const CARD_ZOOM = 0.9;
+/** Half the diagonal of a slide, in inches. */
+const HALF_DIAG = Math.hypot(W / 2, H / 2);
+/** The part's name on a signpost between two parts: height and largest width on the board, in inches. */
+const POST_H = 2.2;
+const POST_MAX_W = 13;
 
-/** Share of the screen the card fills when the camera is on it (the board shows around it). */
-const CARD_ZOOM = 0.88;
-const GAP_X = 2.2;
-const GAP_Y = 2.6;
-const GROUP_GAP = 9;
-const LABEL_H = 2.4;
-
-/** Where the camera is: a board point (x, y) in inches shows on the slide at (s·x + dx, s·y + dy). */
-interface Cam {
-    s: number;
-    dx: number;
-    dy: number;
+/** A card's place on the board: center (inches), turn (degrees, clockwise) and size (1 = a slide). */
+interface Pose {
+    x: number;
+    y: number;
+    r: number;
+    k: number;
 }
-interface Box {
+/** The camera: the board point in the middle of the screen, its turn (degrees, clockwise) and its zoom. */
+interface Cam {
+    x: number;
+    y: number;
+    r: number;
+    s: number;
+}
+interface Placed {
     x: number;
     y: number;
     w: number;
     h: number;
+    rotate: number;
 }
 
 /**
@@ -415,86 +422,112 @@ function mix(a: string, b: string, t: number): string {
     return [0, 2, 4].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
-function union(boxes: Box[], margin = 0): Box {
-    const x0 = Math.min(...boxes.map((b) => b.x)) - margin;
-    const y0 = Math.min(...boxes.map((b) => b.y)) - margin;
-    const x1 = Math.max(...boxes.map((b) => b.x + b.w)) + margin;
-    const y1 = Math.max(...boxes.map((b) => b.y + b.h)) + margin;
-    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+/** Turns (x, y) clockwise by d degrees (screen coordinates: y goes down). */
+function turn(x: number, y: number, d: number) {
+    const a = (d * Math.PI) / 180;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    return { x: x * c - y * s, y: x * s + y * c };
 }
 
-/** Camera that shows the box as large as possible, centered. */
-function camOn(b: Box, fill = 1): Cam {
-    const s = Math.min(W / b.w, H / b.h) * fill;
-    return { s, dx: W / 2 - s * (b.x + b.w / 2), dy: H / 2 - s * (b.y + b.h / 2) };
+/** An angle for PowerPoint: 0 to 360 (Morph turns the short way between two slides). */
+function angle(d: number): number {
+    const r = ((d % 360) + 360) % 360;
+    return Math.abs(r - 360) < 1e-6 ? 0 : r;
 }
 
-function onScreen(cam: Cam, b: Box): boolean {
-    const x = cam.s * b.x + cam.dx;
-    const y = cam.s * b.y + cam.dy;
-    return x + cam.s * b.w > -0.05 && x < W + 0.05 && y + cam.s * b.h > -0.05 && y < H + 0.05;
+/** Board point → screen point. */
+function toScreen(cam: Cam, x: number, y: number) {
+    const t = turn(x - cam.x, y - cam.y, -cam.r);
+    return { x: W / 2 + cam.s * t.x, y: H / 2 + cam.s * t.y };
 }
 
-/** The board: where each slide's card lies, the name of each part above it, and soft shapes behind. */
-function layoutBoard(slides: ComposedSlide[], groups: DeckGroup[]) {
-    const cards: Box[] = slides.map(() => ({ x: 0, y: 0, w: W, h: H }));
-    const labels: (Box | null)[] = [];
-    const areas: Box[] = [];
-    let left = 0;
-    groups.forEach((g, gi) => {
-        const n = g.cards.length;
-        const cols = n <= 3 ? n : n === 4 ? 2 : n <= 9 ? 3 : 4;
-        const rows = Math.ceil(n / cols);
-        const gw = cols * W + (cols - 1) * GAP_X;
-        const gh = rows * H + (rows - 1) * GAP_Y;
-        // The parts go left to right, a little up and down, like a trail.
-        const top = (gi % 2 ? 6 : -2) - gh / 2;
-        g.cards.forEach((j, i) => {
-            const r = Math.floor(i / cols);
-            const c = r % 2 ? cols - 1 - (i % cols) : i % cols;
-            const jx = (((j * 7919) % 5) - 2) * 0.18;
-            const jy = (((j * 104729) % 7) - 3) * 0.16;
-            cards[j] = { x: left + c * (W + GAP_X) + jx, y: top + r * (H + GAP_Y) + jy, w: W, h: H };
-        });
-        const label = g.key === 'intro' ? null : { x: left, y: top - LABEL_H - 1.0, w: Math.min(Math.max(gw, 16), Math.max(9, 2.2 + g.label.length * 0.62)), h: LABEL_H };
-        labels.push(label);
-        areas.push(union([...g.cards.map((j) => cards[j]), ...(label ? [label] : [])]));
-        left += gw + GROUP_GAP;
-    });
-    return { cards, labels, areas };
+/** A box of a card's own slide (inches, turned by rot) placed on the screen. */
+function onCard(cam: Cam, card: Pose, x: number, y: number, w: number, h: number, rot = 0): Placed {
+    const local = turn(x + w / 2 - W / 2, y + h / 2 - H / 2, card.r);
+    const c = toScreen(cam, card.x + card.k * local.x, card.y + card.k * local.y);
+    const f = cam.s * card.k;
+    return { x: c.x - (w * f) / 2, y: c.y - (h * f) / 2, w: w * f, h: h * f, rotate: angle(rot + card.r - cam.r) };
+}
+
+/** A box on the board (its center, size and turn) placed on the screen. */
+function onBoard(cam: Cam, cx: number, cy: number, w: number, h: number, rot = 0): Placed {
+    const c = toScreen(cam, cx, cy);
+    return { x: c.x - (w * cam.s) / 2, y: c.y - (h * cam.s) / 2, w: w * cam.s, h: h * cam.s, rotate: angle(rot - cam.r) };
+}
+
+/** For pptxgenjs: inches (EMU when far) and the turn. */
+function pos(p: Placed) {
+    return { x: inch(p.x), y: inch(p.y), w: inch(p.w), h: inch(p.h), rotate: p.rotate };
+}
+
+/** Lines of text a cell needs (a rough count, from the font size and the cell width). */
+function cellLines(text: string, widthIn: number, pt: number): number {
+    const perLine = Math.max(1, Math.floor(widthIn / ((pt / 72) * 0.5)));
+    return Math.max(1, text.split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / perLine)), 0));
 }
 
 /**
- * Draws one card's slide (made by the normal slide functions) onto a board slide: every position and size goes through
- * the camera, and every shape gets a name that is the same on every slide ("!!c<card>-<n>"), so Morph flies the whole
- * card, text and pictures together, from one view to the next.
+ * The cards along a winding route. Each card has its own turn and size, so the camera turns, zooms and travels from
+ * one to the next. Cards are far enough apart that, when the camera is on a card, the cards before and after it are
+ * off the screen; between two parts of the lesson there is more room, for a signpost with the next part's name.
  */
-function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boolean, cardColor: string, slideNo: number): Slide {
-    let n = 0;
-    const k = cam.s;
-    const name = () => '!!c' + j + '-' + n++;
-    /**
-     * A card that is not this slide's own is shown closed: only its frame (strip, part name, title, footer), never its
-     * questions, answers, pictures or tables, so nothing is revealed before the class gets to it. The shapes keep the
-     * same names as on the card's own slide, so the frame flies smoothly and the content appears when the card arrives.
-     */
-    const shown = (o: Record<string, unknown>) => primary || CLOSED_PARTS.has(String(o.objectName || ''));
-    const sc = (o: Record<string, unknown>, place: boolean): Record<string, unknown> => {
-        const r: Record<string, unknown> = { ...o };
-        if (place) {
-            if (typeof o.x === 'number') r.x = inch(k * (card.x + o.x) + cam.dx);
-            if (typeof o.y === 'number') r.y = inch(k * (card.y + o.y) + cam.dy);
-            if (typeof o.w === 'number') r.w = inch(o.w * k);
-            if (typeof o.h === 'number') r.h = inch(o.h * k);
+function layoutJourney(slides: ComposedSlide[], groups: DeckGroup[]) {
+    const groupOf: number[] = [];
+    groups.forEach((g, gi) => g.cards.forEach((c) => (groupOf[c] = gi)));
+    const viewDiag = (k: number) => (HALF_DIAG * k) / CARD_ZOOM;
+    const poses: Pose[] = [];
+    const posts: { x: number; y: number; r: number; w: number; text: string; after: number }[] = [];
+    slides.forEach((_, j) => {
+        const r = j === 0 ? 0 : Math.max(-24, Math.min(24, 16 * Math.sin(j * 2.3) + 8 * Math.sin(j * 0.9 + 1)));
+        const k = j === 0 ? 1 : 1 + 0.16 * Math.sin(j * 1.9 + 0.3);
+        if (j === 0) {
+            poses.push({ x: 0, y: 0, r, k });
+            return;
         }
+        const a = poses[j - 1];
+        const g = groups[groupOf[j]];
+        const newPart = groupOf[j] !== groupOf[j - 1] && g.label !== '';
+        let d = Math.max(viewDiag(a.k) + HALF_DIAG * k, viewDiag(k) + HALF_DIAG * a.k) + 1.2;
+        const postW = Math.min(POST_MAX_W, Math.max(7, 2 + g.label.length * 0.6));
+        if (newPart) d = Math.max(d, 2 * (viewDiag(Math.max(a.k, k)) + Math.hypot(postW / 2, POST_H / 2) + 0.6));
+        // Mostly ahead (to the right of the card before), winding up and down.
+        const dir = a.r + 24 * Math.sin(j * 1.1 + 0.4);
+        const step = turn(d, 0, dir);
+        const p = { x: a.x + step.x, y: a.y + step.y, r, k };
+        poses.push(p);
+        if (newPart) posts.push({ x: (a.x + p.x) / 2, y: (a.y + p.y) / 2, r: (a.r + r) / 2, w: postW, text: g.label, after: j - 1 });
+    });
+    return { poses, posts };
+}
+
+/**
+ * Draws one card's slide (made by the normal slide functions) onto a board slide: every position, size and turn goes
+ * through the camera, and every shape gets a name that is the same on every slide ("!!c<card>-<n>"), so Morph flies
+ * the whole card, text and pictures together, from one view to the next. Tables are drawn as cells (PowerPoint cannot
+ * turn a table).
+ */
+function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: boolean, cardColor: string, slideNo: number): Slide {
+    let n = 0;
+    const k = cam.s * card.k;
+    const name = () => '!!c' + j + '-' + n++;
+    const place = (o: Record<string, unknown>) => {
+        const x = typeof o.x === 'number' ? o.x : 0;
+        const y = typeof o.y === 'number' ? o.y : 0;
+        const w = typeof o.w === 'number' ? o.w : W;
+        const h = typeof o.h === 'number' ? o.h : H;
+        return pos(onCard(cam, card, x, y, w, h, typeof o.rotate === 'number' ? o.rotate : 0));
+    };
+    const sc = (o: Record<string, unknown>, isBox: boolean): Record<string, unknown> => {
+        const r: Record<string, unknown> = { ...o };
+        if (isBox) Object.assign(r, place(o));
         for (const f of ['fontSize', 'paraSpaceAfter', 'paraSpaceBefore', 'charSpacing', 'rectRadius']) if (typeof o[f] === 'number') r[f] = (o[f] as number) * k;
         if (typeof o.margin === 'number') r.margin = o.margin * k;
         else if (Array.isArray(o.margin)) r.margin = (o.margin as number[]).map((m) => m * k);
         const line = o.line as { width?: number } | undefined;
         if (line && typeof line.width === 'number') r.line = { ...line, width: line.width * k };
-        const border = o.border as { pt?: number } | undefined;
-        if (border && !Array.isArray(border) && typeof border.pt === 'number') r.border = { ...border, pt: border.pt * k };
-        if (Array.isArray(o.colW)) r.colW = (o.colW as number[]).map((c) => c * k);
+        const shadow = o.shadow as { blur?: number; offset?: number } | undefined;
+        if (shadow) r.shadow = { ...shadow, blur: (shadow.blur || 0) * k, offset: (shadow.offset || 0) * k };
         if (o.bullet) r.bullet = o.bullet === true ? { indent: 27 * k } : { ...(o.bullet as object), indent: (((o.bullet as { indent?: number }).indent ?? 27) as number) * k };
         return r;
     };
@@ -502,13 +535,10 @@ function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boole
     const target = {
         set background(b: { color: string }) {
             real.addShape('rect', {
-                x: inch(k * card.x + cam.dx),
-                y: inch(k * card.y + cam.dy),
-                w: inch(k * card.w),
-                h: inch(k * card.h),
+                ...place({ x: 0, y: 0, w: W, h: H }),
                 fill: { color: b.color || cardColor },
                 line: { color: b.color || cardColor, width: 0 },
-                shadow: { type: 'outer', color: '000000', opacity: 0.28, blur: 14 * k, offset: 5 * k, angle: 90 },
+                shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 16 * k, offset: 6 * k, angle: 90 },
                 objectName: '!!card' + j,
             });
         },
@@ -516,25 +546,62 @@ function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boole
             real.addText(String(slideNo), { ...(sc(o, true) as PptxGenJS.TextPropsOptions), margin: 0, objectName: name() });
         },
         addShape(shape: PptxGenJS.SHAPE_NAME, o: Record<string, unknown>) {
-            const nm = name();
-            if (shown(o)) real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: nm });
+            real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: name() });
             return target;
         },
         addText(t: unknown, o: Record<string, unknown>) {
-            const nm = name();
-            if (shown(o)) real.addText(runs(t) as PptxGenJS.TextProps[], { ...(sc(o, true) as PptxGenJS.TextPropsOptions), objectName: nm });
+            real.addText(runs(t) as PptxGenJS.TextProps[], { ...(sc(o, true) as PptxGenJS.TextPropsOptions), objectName: name() });
             return target;
         },
         addImage(o: Record<string, unknown>) {
-            const nm = name();
-            if (shown(o)) real.addImage({ ...(sc(o, true) as PptxGenJS.ImageProps), objectName: nm });
+            const r = sc(o, true);
+            const sizing = o.sizing as { type: string; w: number; h: number } | undefined;
+            if (sizing) r.sizing = { ...sizing, w: inch(sizing.w * k), h: inch(sizing.h * k) };
+            real.addImage({ ...(r as PptxGenJS.ImageProps), objectName: name() });
             return target;
         },
         addTable(rows: PptxGenJS.TableRow[], o: Record<string, unknown>) {
-            const nm = name();
-            if (!primary) return target;
-            const scaled = rows.map((r) => r.map((c) => ({ text: c.text, options: c.options ? (sc(c.options as Record<string, unknown>, false) as PptxGenJS.TableCellProps) : undefined })));
-            real.addTable(scaled as PptxGenJS.TableRow[], { ...(sc(o, true) as PptxGenJS.TableProps), objectName: nm });
+            // Cells as boxes with text, placed like the table would be.
+            const x0 = typeof o.x === 'number' ? o.x : 0.5;
+            const y0 = typeof o.y === 'number' ? o.y : 1;
+            const tw = typeof o.w === 'number' ? o.w : W - 1;
+            const cols = Math.max(...rows.map((r) => r.length));
+            const colW = Array.isArray(o.colW) ? (o.colW as number[]) : Array.from({ length: cols }, () => tw / cols);
+            const m = typeof o.margin === 'number' ? (o.margin >= 1 ? o.margin / 72 : o.margin) : 0.06;
+            const border = (o.border as { pt?: number; color?: string } | undefined) || { pt: 1, color: 'CBD5E1' };
+            let y = y0;
+            rows.forEach((row) => {
+                const cells = row.map((c) => ({ text: String(c.text || ''), opt: (c.options || {}) as Record<string, unknown> }));
+                const pt = (c: { opt: Record<string, unknown> }) => (typeof c.opt.fontSize === 'number' ? c.opt.fontSize : typeof o.fontSize === 'number' ? o.fontSize : 14);
+                const rowH = Math.max(...cells.map((c, ci) => (cellLines(c.text, (colW[ci] || 1) - 2 * m, pt(c)) * pt(c) * 1.22) / 72 + 2 * m + 0.04));
+                let x = x0;
+                cells.forEach((c, ci) => {
+                    const w = colW[ci] || 1;
+                    const fill = c.opt.fill as { color?: string } | undefined;
+                    real.addShape('rect', {
+                        ...place({ x, y, w, h: rowH }),
+                        fill: fill && fill.color ? { color: fill.color } : { color: 'FFFFFF' },
+                        line: { color: border.color || 'CBD5E1', width: (border.pt || 1) * k },
+                        objectName: name(),
+                    });
+                    if (c.text) {
+                        real.addText(c.text, {
+                            ...place({ x, y, w, h: rowH }),
+                            fontFace: (o.fontFace as string) || FONT,
+                            fontSize: pt(c) * k,
+                            color: (c.opt.color as string) || (o.color as string) || '1F2937',
+                            bold: !!c.opt.bold,
+                            align: (c.opt.align as PptxGenJS.HAlign) || 'left',
+                            valign: 'middle',
+                            margin: m * 72 * k,
+                            fit: 'shrink',
+                            objectName: name(),
+                        });
+                    } else name();
+                    x += w;
+                });
+                y += rowH;
+            });
             return target;
         },
         addNotes(t: string) {
@@ -546,10 +613,12 @@ function cardOnBoard(real: Slide, cam: Cam, card: Box, j: number, primary: boole
 }
 
 /**
- * The deck as a journey: all slides lie as cards on one board along a trail, grouped by part of the lesson, with the
- * part's name above it. Each PowerPoint slide is a camera view of the board: on a card (the board shows around it), or
- * zoomed out to a whole part before its first card. Morph (PowerPoint 2019 and later, Microsoft 365, PowerPoint for the
- * web, Android and iPhone) flies the camera from view to view; other apps show the same views with a fade.
+ * The deck as a journey: the slides are cards along a route across one picture of the topic, each card turned and
+ * sized its own way, with a signpost naming each new part of the lesson. Each PowerPoint slide is the camera on one
+ * card, turned and zoomed so the card is straight and fills the screen; the cards before and after it wait off the
+ * screen with all their content. Morph (PowerPoint 2019 and later, Microsoft 365, PowerPoint for the web, Android and
+ * iPhone) flies the camera along the route, turning and zooming, so the next card comes in whole, text and all; the
+ * picture behind drifts more slowly (it feels far away). Other apps show the same slides with a fade.
  */
 function journeyDeck(
     pptx: PptxGenJS,
@@ -561,143 +630,144 @@ function journeyDeck(
     photos: { ref: PictureRef; data: string }[] = [],
 ) {
     const groups = deckGroups(slides);
-    const stops = deckStops(slides);
-    const board = layoutBoard(slides, groups);
+    const { poses, posts } = layoutJourney(slides, groups);
     const boardColor = mix(theme.soft, theme.accent, 0.14);
     const cardColor = (s: ComposedSlide) => (s.layout === 'title' ? theme.accent : s.layout === 'divider' ? theme.dark : theme.bg);
-    const cams: Cam[] = stops.map((st) => {
-        if ('overview' in st) return camOn(board.areas[st.overview], 0.94);
-        const b = board.cards[st.card];
-        const cw = b.w * CARD_ZOOM;
-        return { s: CARD_ZOOM, dx: (W - cw) / 2 - CARD_ZOOM * b.x, dy: (H - b.h * CARD_ZOOM) / 2 - CARD_ZOOM * b.y };
-    });
-    // Soft round shapes behind each part, so the board is not plain when the camera moves.
-    const blobs: { b: Box; color: string; t: number }[] = [];
-    board.areas.forEach((a, gi) => {
-        blobs.push({ b: { x: a.x - 6, y: a.y - 4, w: 16, h: 12 }, color: theme.soft, t: 25 });
-        blobs.push({ b: { x: a.x + a.w * 0.55, y: a.y + a.h - 5, w: 20, h: 14 }, color: gi % 2 ? theme.highlight : theme.accent, t: 86 });
-        blobs.push({ b: { x: a.x + a.w - 4, y: a.y - 7, w: 11, h: 9 }, color: theme.dark, t: 90 });
-    });
-    const centers = board.cards.map((b) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 }));
-    // The slide number each card has (the slide where the camera is on it).
-    const slideNo: number[] = [];
-    stops.forEach((st, i) => {
-        if ('card' in st) slideNo[st.card] = i + 1;
-    });
-    // Cards seen in a view or the one before or after (so they fly in and out whole); the rest are drawn as blank cards.
-    const nearOf = (i: number) => {
-        const near = [cams[i - 1], cams[i], cams[i + 1]].filter(Boolean) as Cam[];
-        return new Set(slides.map((_, j) => j).filter((j) => near.some((c) => onScreen(c, board.cards[j]))));
-    };
-    // One photo of the topic behind everything, like the land the class travels through: it is bigger than the slide
-    // and drifts more slowly than the cards (so it feels far away), across the photo from the first slide to the
-    // last, and it widens a little when the camera zooms out to a part.
+    const cams: Cam[] = poses.map((p) => ({ x: p.x, y: p.y, r: p.r, s: CARD_ZOOM / p.k }));
+
+    // The picture: bigger than the screen, turning with the camera, drifting across from the first slide to the last.
     const photo = photos[0] || null;
     const aspect = photo ? Math.max(0.3, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1;
-    const centersOf = cams.map((c) => ({ x: (W / 2 - c.dx) / c.s, y: (H / 2 - c.dy) / c.s }));
     const span = (vals: number[]) => {
         const lo = Math.min(...vals);
         const hi = Math.max(...vals);
         return (v: number) => (hi - lo > 0.01 ? (v - lo) / (hi - lo) : 0.5);
     };
-    const ux = span(centersOf.map((c) => c.x));
-    const uy = span(centersOf.map((c) => c.y));
-    const bgs: Box[] = cams.map((c, i) => {
-        const z = 0.78 + 0.22 * Math.min(1, c.s / CARD_ZOOM);
-        const dw = Math.max(W * 1.7, H * 1.7 * aspect) * z;
-        const dh = dw / aspect;
-        return { x: -ux(centersOf[i].x) * (dw - W), y: -uy(centersOf[i].y) * (dh - H), w: dw, h: dh };
+    const ux = span(cams.map((c) => c.x));
+    const uy = span(cams.map((c) => c.y));
+    const covers = (b: { cx: number; cy: number; w: number; h: number; r: number }) =>
+        [
+            [0, 0],
+            [W, 0],
+            [0, H],
+            [W, H],
+        ].every(([px, py]) => {
+            const q = turn(px - b.cx, py - b.cy, -b.r);
+            return Math.abs(q.x) <= b.w / 2 - 0.05 && Math.abs(q.y) <= b.h / 2 - 0.05;
+        });
+    const bgs = cams.map((c) => {
+        const z = Math.pow(c.s / CARD_ZOOM, 0.35);
+        let w = Math.max(W * 2.1, H * 2.1 * aspect) * z;
+        let h = w / aspect;
+        const r = -c.r;
+        for (let grow = 0; grow < 6; grow++) {
+            const want = turn((0.5 - ux(c.x)) * (w - W) * 0.9, (0.5 - uy(c.y)) * (h - H) * 0.9, r);
+            for (const f of [1, 0.8, 0.6, 0.4, 0.2, 0]) {
+                const b = { cx: W / 2 + want.x * f, cy: H / 2 + want.y * f, w, h, r };
+                if (covers(b)) return b;
+            }
+            w *= 1.15;
+            h *= 1.15;
+        }
+        return { cx: W / 2, cy: H / 2, w, h, r };
     });
     const photoCredit = photo ? credit(photo.ref, language) : '';
-    // Dots along the trail from card to card (a route on the land), when there is a photo.
-    const dots: { x: number; y: number }[] = [];
-    for (let j = 0; j + 1 < centers.length; j++) {
-        const a = centers[j];
-        const b = centers[j + 1];
-        const n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 1.3));
-        for (let q = 0; q < n; q++) dots.push({ x: a.x + ((b.x - a.x) * q) / n, y: a.y + ((b.y - a.y) * q) / n });
+
+    // Dots along the route from card to card (segment i joins card i and card i + 1).
+    const segDots: { x: number; y: number }[][] = [];
+    for (let i = 0; i + 1 < poses.length; i++) {
+        const a = poses[i];
+        const b = poses[i + 1];
+        const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 1.3));
+        segDots.push(Array.from({ length: n }, (_, q) => ({ x: a.x + ((b.x - a.x) * q) / n, y: a.y + ((b.y - a.y) * q) / n })));
     }
-    const view = (cam: Cam, full: Set<number>, primary: number, bg: Box) => {
+
+    // The slide number each card has.
+    const slideNo = slides.map((_, j) => j + 1);
+
+    const view = (cam: Cam, bg: { cx: number; cy: number; w: number; h: number; r: number }, cards: number[], segs: number[], primary: number) => {
         const slide = pptx.addSlide();
-        slide.background = { color: boardColor };
-        const at = (b: Box) => ({ x: inch(cam.s * b.x + cam.dx), y: inch(cam.s * b.y + cam.dy), w: inch(cam.s * b.w), h: inch(cam.s * b.h) });
+        slide.background = { color: photo ? theme.dark : boardColor };
         if (photo) {
-            slide.addImage({ data: photo.data, x: bg.x, y: bg.y, w: bg.w, h: bg.h, objectName: '!!bg' });
-            const r = 0.21;
-            dots.forEach((d, di) => {
+            slide.addImage({ data: photo.data, x: inch(bg.cx - bg.w / 2), y: inch(bg.cy - bg.h / 2), w: inch(bg.w), h: inch(bg.h), rotate: angle(bg.r), objectName: '!!bg' });
+        }
+        const rd = 0.21;
+        segs.forEach((si) => {
+            segDots[si].forEach((d, di) => {
                 slide.addShape('ellipse', {
-                    ...at({ x: d.x - r, y: d.y - r, w: 2 * r, h: 2 * r }),
+                    ...pos(onBoard(cam, d.x, d.y, 2 * rd, 2 * rd)),
                     fill: { color: 'FFFFFF' },
                     line: { color: theme.dark, width: Math.max(0.25, 2 * cam.s) },
-                    objectName: '!!dot' + di,
+                    objectName: '!!dot' + si + '-' + di,
                 });
             });
-        } else {
-            blobs.forEach((bl, bi) => {
-                slide.addShape('ellipse', { ...at(bl.b), fill: { color: bl.color, transparency: bl.t }, line: { color: bl.color, width: 0, transparency: 100 }, objectName: '!!blob' + bi });
-            });
-            // The trail from card to card, under the cards.
-            for (let j = 0; j + 1 < centers.length; j++) {
-                const a = centers[j];
-                const b = centers[j + 1];
-                const len = Math.hypot(b.x - a.x, b.y - a.y);
-                const t = 0.3;
-                const box = at({ x: (a.x + b.x) / 2 - len / 2, y: (a.y + b.y) / 2 - t / 2, w: len, h: t });
-                slide.addShape('rect', { ...box, rotate: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, fill: { color: theme.dark, transparency: 20 }, line: { color: theme.dark, width: 0, transparency: 100 }, objectName: '!!trail' + j });
-            }
-        }
-        board.labels.forEach((lb, gi) => {
-            if (!lb) return;
-            const text = groups[gi].label;
-            const pt = Math.min(96, ((lb.w - 1.6) * 144) / Math.max(1, text.length));
-            slide.addText(text, {
-                ...at(lb),
-                shape: 'roundRect' as PptxGenJS.SHAPE_NAME,
-                rectRadius: (lb.h / 2) * cam.s,
-                fill: { color: theme.dark },
-                color: 'FFFFFF',
-                bold: true,
+            posts
+                .filter((p) => p.after === si)
+                .forEach((p) => {
+                    const pt = Math.min(80, ((p.w - 1.4) * 144) / Math.max(1, p.text.length));
+                    slide.addText(p.text, {
+                        ...pos(onBoard(cam, p.x, p.y, p.w, POST_H, p.r)),
+                        shape: 'roundRect' as PptxGenJS.SHAPE_NAME,
+                        rectRadius: (POST_H / 2) * cam.s,
+                        fill: { color: theme.dark },
+                        line: { color: 'FFFFFF', width: Math.max(0.5, 3 * cam.s) },
+                        color: 'FFFFFF',
+                        bold: true,
+                        fontFace: FONT,
+                        fontSize: pt * cam.s,
+                        align: 'center',
+                        valign: 'middle',
+                        margin: 0,
+                        fit: 'shrink',
+                        objectName: '!!post' + si,
+                    });
+                });
+        });
+        cards.forEach((j) => draw(cardOnBoard(slide, cam, poses[j], j, j === primary, cardColor(slides[j]), slideNo[j]), slides[j]));
+        if (photoCredit) {
+            slide.addText(photoCredit, {
+                x: 0.25,
+                y: H - 0.27,
+                w: W - 0.5,
+                h: 0.24,
                 fontFace: FONT,
-                fontSize: pt * cam.s,
-                align: 'center',
+                fontSize: 8,
+                color: 'FFFFFF',
+                align: 'right',
                 valign: 'middle',
                 margin: 0,
-                fit: 'shrink',
-                objectName: '!!label' + gi,
+                shadow: { type: 'outer', color: '000000', opacity: 0.8, blur: 2, offset: 1, angle: 45 },
+                objectName: '!!bgcredit',
             });
-        });
-        slides.forEach((s, j) => {
-            const b = board.cards[j];
-            if (full.has(j)) {
-                draw(cardOnBoard(slide, cam, b, j, j === primary, cardColor(s), slideNo[j]), s);
-            } else {
-                const c = cardColor(s);
-                slide.addShape('rect', { ...at(b), fill: { color: c }, line: { color: c, width: 0 }, objectName: '!!card' + j });
-            }
-        });
-        if (photoCredit) {
-            slide.addText(photoCredit, { x: 0.25, y: H - 0.27, w: W - 0.5, h: 0.24, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, shadow: { type: 'outer', color: '000000', opacity: 0.8, blur: 2, offset: 1, angle: 45 }, objectName: '!!bgcredit' });
         }
         return slide;
     };
-    stops.forEach((st, i) => {
-        const slide = view(cams[i], nearOf(i), 'card' in st ? st.card : -1, bgs[i]);
-        if ('overview' in st) {
-            const g = groups[st.overview];
-            slide.addNotes(g.label + ' — ' + g.cards.length + (language === 'Filipino' ? ' na slide.' : ' slides.'));
-        }
-        // Only for previews: the in-between views that Morph shows while it moves the camera to the next slide.
-        if (tween > 0 && i + 1 < stops.length) {
+
+    // On slide i: the card and the cards just before and after it (off the screen, ready to fly in whole), and the
+    // route around them.
+    const near = (i: number) => [i - 1, i, i + 1].filter((j) => j >= 0 && j < slides.length);
+    const segsNear = (i: number) => [i - 2, i - 1, i, i + 1].filter((si) => si >= 0 && si < segDots.length);
+    slides.forEach((_, i) => {
+        view(cams[i], bgs[i], near(i), segsNear(i), i);
+        // Only for previews: in-between views while the camera moves to the next slide.
+        if (tween > 0 && i + 1 < slides.length) {
             const a = cams[i];
             const b = cams[i + 1];
-            const both = new Set(Array.from(nearOf(i)).filter((j) => nearOf(i + 1).has(j)));
+            const p = bgs[i];
+            const q = bgs[i + 1];
+            const both = near(i).filter((j) => near(i + 1).includes(j));
+            const segs = segsNear(i).filter((si) => segsNear(i + 1).includes(si));
             for (let f = 1; f <= tween; f++) {
                 const x = f / (tween + 1);
                 const t = x * x * (3 - 2 * x);
-                const p = bgs[i];
-                const q = bgs[i + 1];
                 const lerp = (u: number, v: number) => u + (v - u) * t;
-                view({ s: lerp(a.s, b.s), dx: lerp(a.dx, b.dx), dy: lerp(a.dy, b.dy) }, both, -1, { x: lerp(p.x, q.x), y: lerp(p.y, q.y), w: lerp(p.w, q.w), h: lerp(p.h, q.h) });
+                view(
+                    { x: lerp(a.x, b.x), y: lerp(a.y, b.y), r: lerp(a.r, b.r), s: a.s * Math.pow(b.s / a.s, t) },
+                    { cx: lerp(p.cx, q.cx), cy: lerp(p.cy, q.cy), w: lerp(p.w, q.w), h: lerp(p.h, q.h), r: lerp(p.r, q.r) },
+                    both,
+                    segs,
+                    -1,
+                );
             }
         }
     });
