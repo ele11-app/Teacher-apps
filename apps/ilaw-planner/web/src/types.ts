@@ -359,6 +359,9 @@ export interface SessionMaterials {
         answerGrid?: DiagramSpec | null;
         /** The grid drawn as a picture for the sheet. */
         answerGridPicture?: PictureRef | null;
+        /** The same grid with the correct points plotted, for the answer key. */
+        answerGridKey?: DiagramSpec | null;
+        answerGridKeyPicture?: PictureRef | null;
     };
     /** Localized materials: what, from where, and how this session uses it. */
     localMaterials?: { material: string; source: string; use: string }[];

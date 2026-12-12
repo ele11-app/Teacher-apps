@@ -299,6 +299,13 @@ function activitySheetSchema(ids: StrategyId[]): Schema {
         yStep: num('Distance between y grid lines'),
         xUnit: str('Unit after x values, e.g. "°E", or empty'),
         yUnit: str('Unit after y values, e.g. "°N", or empty'),
+        answerPoints: {
+            type: 'array',
+            description: 'The CORRECT positions learners should plot, for the answer key map (label as in the tasks, e.g. "P1" or "a")',
+            items: obj({ label: str('Point label'), x: num('x value (longitude, east positive)'), y: num('y value (latitude, north positive)') }),
+        },
+        answerJoin: { type: 'string', enum: ['none', 'path', 'closed'], description: 'How the correct points are joined on the key: none, a path in order (e.g. a typhoon track), or a closed shape (e.g. the PAR boundary)' },
+        answerJoinLabel: str('Label of the path or shape on the key (e.g. "PAR"), or empty'),
     });
     return obj(props);
 }

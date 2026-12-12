@@ -5,6 +5,7 @@
 import type { GroupActivity, PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
 import { visualAidPictureText } from './normalize';
 import { AK } from './activityKit';
+import { isPhilippineGrid } from './diagram';
 
 export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
 export const SLIDE_LAYOUTS: SlideLayout[] = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
@@ -787,6 +788,26 @@ function findGamePhase(sp: SessionPlan, g: GroupActivity): number {
     return Math.max(0, sp.flow.length - 2);
 }
 
+/** The phase where learners work on Activity Sheet C (where its plotting map is shown). */
+function findSheetPhase(sp: SessionPlan, k: number, game: GroupActivity | null): number {
+    if (game && game.use === 'main') return findGamePhase(sp, game);
+    const words = (ph: SessionPlan['flow'][number]) => (ph.phase + ' ' + ph.teacher.join(' ') + ' ' + ph.students.join(' ')).toLowerCase();
+    const ma = sp.mainActivity.title.toLowerCase();
+    let i = sp.flow.findIndex((ph) => new RegExp('activity sheet|' + k + 'c\\b|plot|map').test(words(ph)) || (!!ma && words(ph).includes(ma)));
+    if (i >= 0) return i;
+    i = sp.flow.findIndex((ph) => /collaborat|practice|guided|explor|model/i.test(ph.phase));
+    return i >= 0 ? i : Math.min(sp.flow.length - 1, 2);
+}
+
+/** Map positions as people read them: 8°N, 138°E. */
+function pointText(p: { label: string; x: number; y: number }, map: boolean): string {
+    if (!map) return (p.label ? p.label + ': ' : '') + '(' + p.x + ', ' + p.y + ')';
+    const lon = ((((p.x + 180) % 360) + 360) % 360) - 180;
+    const lat = Math.round(Math.abs(p.y) * 100) / 100 + '°' + (p.y > 0 ? 'N' : p.y < 0 ? 'S' : '');
+    const lo = Math.round(Math.abs(lon) * 100) / 100 + '°' + (lon > 0 ? 'E' : lon < 0 ? 'W' : '');
+    return (p.label ? p.label + ': ' : '') + lat + ', ' + lo;
+}
+
 export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     const deck = d.decks ? d.decks[k - 1] : null;
     const sp = d.sessions[k - 1];
@@ -801,6 +822,9 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     const visual = mats && mats.picture ? mats.picture : null;
     const game = d.games ? d.games[k - 1] || null : null;
     const gamePhase = game ? findGamePhase(sp, game) : -1;
+    const sheet = mats ? mats.activitySheet : null;
+    const gridPic = sheet && sheet.answerGrid && sheet.answerGridPicture ? sheet.answerGridPicture : null;
+    const sheetPhase = gridPic ? findSheetPhase(sp, k, game) : -1;
     const out: ComposedSlide[] = [];
     // The title slide gets its own photo that makes learners curious, never the Visual Aid (which teaches the lesson's
     // content at its own place in the flow). Decks made before that use the photo of the earliest slide that has one.
@@ -892,6 +916,29 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     : ['Go to your group (see the TV).', "Phone handler: scan your group's QR code.", game.items.length + ' tasks · ' + game.minutes + ' minutes. Agree before you tap!', game.use === 'main' && mats ? 'Recorder: write each answer on Activity Sheet ' + k + 'C.' : 'Read your roles on the phone.', "Reporter: get ready to explain your group's answers."],
                 question: '',
                 notes: (game.intro ? game.intro + ' ' : '') + 'Open Classroom Quiz > Groups > Make groups, then show the TV screen. Tap Start when every group has scanned its code.',
+                numbered: true,
+            });
+        }
+        // The plotting map or graph of Activity Sheet C, so the teacher can model plotting the first point on screen.
+        if (gridPic && sheet && sheet.answerGrid && p === sheetPhase) {
+            const fil = d.form.language === 'Filipino';
+            const map = isPhilippineGrid(sheet.answerGrid);
+            out.push({
+                kind: 'lesson',
+                phase: p,
+                layout: 'picture',
+                tag: ph.phase,
+                title: sheet.answerGrid.title || (fil ? 'Ang Ating Mapa' : 'Our Plotting Map'),
+                bullets: map
+                    ? fil
+                        ? ['Hanapin ang longhitud sa ibaba (°E).', 'Hanapin ang latitud sa gilid (°N).', 'Markahan kung saan nagtatagpo ang dalawang linya.']
+                        : ['Find the longitude along the bottom (°E).', 'Find the latitude along the side (°N).', 'Mark the point where the two lines meet.']
+                    : fil
+                      ? ['Hanapin ang halaga sa pahalang na aksis.', 'Hanapin ang halaga sa patayong aksis.', 'Markahan kung saan sila nagtatagpo.']
+                      : ['Find the value on the horizontal axis.', 'Find the value on the vertical axis.', 'Mark the point where they meet.'],
+                question: '',
+                notes: (fil ? 'Ipakita kung paano iplot ang unang punto bago magtrabaho ang mga grupo. Ito rin ang mapa sa Activity Sheet ' : 'Model plotting the first point with the class before the groups work. This is the same map as on Activity Sheet ') + k + 'C.',
+                picture: gridPic,
                 numbered: true,
             });
         }
@@ -1056,6 +1103,21 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         for (let i = 0; i < ak.length; i += per) {
             key.push({ kind: 'key', phase: -1, layout: 'steps', tag: L.keyTitle, title: L.keyActivity + ' ' + k + 'C' + (i ? ' ' + L.continued : ''), bullets: ak.slice(i, i + per), question: '', notes: '', numbered: true });
         }
+    }
+    // The answer key map: the correct points plotted on the same map.
+    if (sheet && sheet.answerGridKey && sheet.answerGridKeyPicture) {
+        const map = isPhilippineGrid(sheet.answerGridKey);
+        key.push({
+            kind: 'key',
+            phase: -1,
+            layout: 'picture',
+            tag: L.keyTitle,
+            title: L.keyActivity + ' ' + k + 'C: ' + (d.form.language === 'Filipino' ? 'Tamang Plot' : 'Correct Plot'),
+            bullets: sheet.answerGridKey.points.slice(0, 9).map((pt) => pointText(pt, map)),
+            question: '',
+            notes: '',
+            picture: sheet.answerGridKeyPicture,
+        });
     }
     if (sp.formative.scoring) {
         key.push({ kind: 'key', phase: -1, layout: 'bullets', tag: L.keyTitle, title: L.keyCheck, bullets: lines(sp.formative.scoring).slice(0, 8), question: '', notes: '' });

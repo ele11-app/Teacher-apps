@@ -958,8 +958,8 @@ function pictureBlock(m: SessionMaterials, k: number, L: Labels, pics: Record<st
 }
 
 /** The empty grid or map on Activity Sheet C where learners plot their points (full width, large enough to write on). */
-function gridHtml(m: SessionMaterials, pics: Record<string, string>): string {
-    const g = m.activitySheet.answerGridPicture;
+function gridHtml(m: SessionMaterials, pics: Record<string, string>, key = false): string {
+    const g = key ? m.activitySheet.answerGridKeyPicture : m.activitySheet.answerGridPicture;
     if (!g) return '';
     const src = pics[g.id] || '';
     return (
@@ -1046,6 +1046,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             '<div class="mat-teacher">' +
             '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'C</h3>' +
             (mg ? '<ol>' + mg.items.map((it) => '<li><b>' + esc(it.text) + '</b><br>' + esc(AK.answerText(it)) + (it.explain ? '<br><i>' + esc(it.explain) + '</i>' : '') + '</li>').join('') + '</ol>' : list_(as.answerKey, true)) +
+            gridHtml(m, pics, true) +
             (as.rule ? '<p><span class="lbl">' + L.ruleFirst + ':</span> ' + txt(as.rule) + '</p>' : '') +
             (as.generalization ? '<p><span class="lbl">' + L.generalization + ':</span> ' + txt(as.generalization) + '</p>' : '') +
             (as.experiment && as.experiment.conclusion ? '<p><span class="lbl">' + L.expConclusion + ':</span> ' + txt(as.experiment.conclusion) + '</p>' : '') +

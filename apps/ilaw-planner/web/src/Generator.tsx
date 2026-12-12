@@ -55,7 +55,8 @@ import { REF_MAX_CHARS, deleteRef, loadRefs, pickExcerpt, saveRef, titleFromFile
 import { loadPictures, prunePictures, savePicture, shrinkForCheck, stripPictureData, toJpeg } from './lib/pictures';
 import type { FoundPicture } from './lib/pictures';
 import { choosePictures, recheckPictures } from './lib/choosePictures';
-import { diagramPng } from './lib/diagram';
+import { diagramPng, isPhilippineGrid } from './lib/diagram';
+import type { DiagramSpec } from './lib/diagram';
 
 /** Marks plotting grids drawn with the current map, so older drawings are redrawn. */
 const GRID_DRAWING = 'map-3';
@@ -351,6 +352,7 @@ export default function Generator({
             ((p.data && p.data.materials) || []).forEach((m) => {
                 if (m && m.picture) keep.add(m.picture.id);
                 if (m && m.activitySheet && m.activitySheet.answerGridPicture) keep.add(m.activitySheet.answerGridPicture.id);
+                if (m && m.activitySheet && m.activitySheet.answerGridKeyPicture) keep.add(m.activitySheet.answerGridKeyPicture.id);
             });
             ((p.data && p.data.decks) || []).forEach((dk) => {
                 if (dk && dk.titlePicture) keep.add(dk.titlePicture.id);
@@ -1054,18 +1056,11 @@ export default function Generator({
 
         /** The empty grid or map learners plot on, drawn on the activity sheet (always, even without photos). */
         const addAnswerGrid = async (mats: SessionMaterials): Promise<SessionMaterials> => {
-            const g = mats.activitySheet.answerGrid;
-            if (!g) return mats;
-            try {
-                const img = await diagramPng(g);
-                const id = newId();
-                await savePicture(id, img.dataUrl);
-                setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
-                const ref: PictureRef = { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: GRID_DRAWING, link: '', width: img.width, height: img.height };
-                return { ...mats, activitySheet: { ...mats.activitySheet, answerGridPicture: ref } };
-            } catch {
-                return mats;
-            }
+            const sheet = mats.activitySheet;
+            if (!sheet.answerGrid) return mats;
+            const empty = await drawGridPicture(sheet.answerGrid);
+            const key = sheet.answerGridKey ? await drawGridPicture(sheet.answerGridKey) : null;
+            return { ...mats, activitySheet: { ...sheet, answerGridPicture: empty || sheet.answerGridPicture || null, answerGridKeyPicture: key } };
         };
 
         /**
@@ -1091,7 +1086,7 @@ export default function Generator({
                         caption: dg.title || mats.visualAid.title,
                         source: 'diagram',
                         creator: '',
-                        license: '',
+                        license: GRID_DRAWING,
                         link: '',
                         width: img.width,
                         height: img.height,
@@ -2034,34 +2029,69 @@ export default function Generator({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [gameResults, planHtml, games]);
 
-    // Plotting grids drawn by an older version of the app (e.g. the first, hand-drawn Philippine map) are drawn again
-    // with the current map when the plan is open, and the plan is saved.
+    /** A grid, graph or map drawn as a saved picture (marked as drawn by the current map code). */
+    const drawGridPicture = async (g: DiagramSpec): Promise<PictureRef | null> => {
+        try {
+            const img = await diagramPng(g);
+            const id = newId();
+            await savePicture(id, img.dataUrl);
+            setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
+            return { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: GRID_DRAWING, link: '', width: img.width, height: img.height };
+        } catch {
+            return null;
+        }
+    };
+
+    // Maps and plotting grids drawn by an older version of the app (e.g. the first, hand-drawn Philippine map) are
+    // drawn again with the current map when the plan is open, and the plan is saved: the activity sheet's empty grid,
+    // its answer key, and a visual aid that is a latitude/longitude map.
     const redrawing = useRef(false);
     useEffect(() => {
         if (redrawing.current || stage !== 'done') return;
-        const old = materials.map((m, i) => (m && m.activitySheet.answerGrid && (!m.activitySheet.answerGridPicture || m.activitySheet.answerGridPicture.license !== GRID_DRAWING) ? i : -1)).filter((i) => i >= 0);
-        if (!old.length) return;
+        const stale = (ref: PictureRef | null | undefined) => !ref || ref.license !== GRID_DRAWING;
+        const todo = materials
+            .map((m, i) => {
+                if (!m) return null;
+                const as = m.activitySheet;
+                const grid = !!as.answerGrid && stale(as.answerGridPicture);
+                const key = !!as.answerGridKey && stale(as.answerGridKeyPicture);
+                const vd = m.visualAid.diagram;
+                const va = !!vd && isPhilippineGrid(vd) && !!m.picture && m.picture.source === 'diagram' && stale(m.picture);
+                return grid || key || va ? { i, grid, key, va } : null;
+            })
+            .filter((x): x is { i: number; grid: boolean; key: boolean; va: boolean } => x !== null);
+        if (!todo.length) return;
         redrawing.current = true;
         (async () => {
-            const fresh: Record<number, PictureRef> = {};
-            for (const i of old) {
-                const g = materials[i]!.activitySheet.answerGrid!;
-                try {
-                    const img = await diagramPng(g);
-                    const id = newId();
-                    await savePicture(id, img.dataUrl);
-                    setPicSrc((prev) => ({ ...prev, [id]: img.dataUrl }));
-                    fresh[i] = { id, subject: g.title, caption: g.title, source: 'diagram', creator: '', license: GRID_DRAWING, link: '', width: img.width, height: img.height };
-                } catch {
-                    // keep the old picture
+            const fresh: Record<number, { grid?: PictureRef; key?: PictureRef; va?: PictureRef }> = {};
+            for (const t of todo) {
+                const m = materials[t.i]!;
+                const f: { grid?: PictureRef; key?: PictureRef; va?: PictureRef } = {};
+                if (t.grid) f.grid = (await drawGridPicture(m.activitySheet.answerGrid!)) || undefined;
+                if (t.key) f.key = (await drawGridPicture(m.activitySheet.answerGridKey!)) || undefined;
+                if (t.va) {
+                    const r = await drawGridPicture(m.visualAid.diagram!);
+                    if (r) f.va = { ...m.picture!, id: r.id, width: r.width, height: r.height, license: GRID_DRAWING };
                 }
+                if (f.grid || f.key || f.va) fresh[t.i] = f;
             }
             if (Object.keys(fresh).length) {
-                setMaterials((prev) => prev.map((m, i) => (m && fresh[i] ? { ...m, activitySheet: { ...m.activitySheet, answerGridPicture: fresh[i] } } : m)));
+                setMaterials((prev) =>
+                    prev.map((m, i) => {
+                        const f = fresh[i];
+                        if (!m || !f) return m;
+                        return {
+                            ...m,
+                            picture: f.va || m.picture,
+                            activitySheet: { ...m.activitySheet, answerGridPicture: f.grid || m.activitySheet.answerGridPicture, answerGridKeyPicture: f.key || m.activitySheet.answerGridKeyPicture },
+                        };
+                    }),
+                );
                 saveAfterResults.current = true;
             }
             redrawing.current = false;
         })();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [materials, stage]);
 
     /** What the final check of each session found and corrected (sessions checked so far). */

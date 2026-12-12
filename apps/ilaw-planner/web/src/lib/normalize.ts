@@ -1,5 +1,6 @@
 import type { GameUse, Assessment, BowEntry, DiffSheets, Experiment, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, Station, StrategyId, TestItem, TestSection } from '../types';
 import { diagramSummary, readDiagram } from './diagram';
+import type { DiagramSpec } from './diagram';
 import { EVERY_SESSION, PLACED, readStrategies } from '../server/strategies';
 
 export const KSA: ObjDomain[] = ['K', 'S', 'A'];
@@ -396,6 +397,7 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
             tasks: strs(as.tasks).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
             answerKey: strs(as.answerKey),
             answerGrid: readDiagram(as.answerGrid, true),
+            answerGridKey: gridKey(as.answerGrid),
             ...sheetStrategyParts(as),
         },
         ...(Array.isArray(r.localMaterials)
@@ -598,4 +600,23 @@ export function visualAidPictureText(m: SessionMaterials): string {
     if (!m.picture) return '';
     if (m.picture.source === 'diagram' && m.visualAid.diagram) return diagramSummary(m.visualAid.diagram);
     return (m.visualAid.picture && (m.visualAid.picture.caption || m.visualAid.picture.subject)) || m.picture.caption || m.picture.subject;
+}
+
+/** The plotting grid with the correct points (and their path or shape) for the answer key, or null. */
+function gridKey(raw: unknown): DiagramSpec | null {
+    if (!raw || typeof raw !== 'object') return null;
+    const g = raw as Record<string, unknown>;
+    const pts = Array.isArray(g.answerPoints) ? g.answerPoints : [];
+    if (pts.length < 1) return null;
+    const join = g.answerJoin === 'path' || g.answerJoin === 'closed' ? g.answerJoin : 'none';
+    const labels = pts.map((p) => (p && typeof p === 'object' ? String((p as Record<string, unknown>).label || '') : '')).filter((l) => l);
+    const spec = readDiagram({ ...g, points: pts, shape: join === 'none' ? [] : labels, shapeClosed: join === 'closed', shapeLabel: typeof g.answerJoinLabel === 'string' ? g.answerJoinLabel : '' }, false);
+    if (spec) return spec;
+    // A single point: readDiagram needs two, so draw it on the empty grid with the point added.
+    const blank = readDiagram(raw, true);
+    if (!blank) return null;
+    const p = pts[0] as Record<string, unknown>;
+    const x = Number(p && p.x);
+    const y = Number(p && p.y);
+    return Number.isFinite(x) && Number.isFinite(y) ? { ...blank, points: [{ label: String((p && p.label) || ''), x, y }] } : null;
 }

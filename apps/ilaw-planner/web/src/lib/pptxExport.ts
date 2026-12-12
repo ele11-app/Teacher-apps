@@ -295,6 +295,29 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     const data0 = (p: PictureRef) => pics[p.id];
     // A photo fills the right part of the slide (the picture layout: the left part, bigger). A drawing (a diagram) is
     // kept whole under the title, at the left, with the text at the right.
+    // A map or plotting grid (a drawing about as tall as it is wide): as big as the slide allows, at the left from top
+    // to bottom, so learners can read every grid line on the TV; the title and the steps at the right.
+    if (layout === 'picture' && pic && !isPhoto(pic) && pic.width > 0 && pic.height > 0 && pic.width / pic.height < 1.45) {
+        const a = pic.width / pic.height;
+        let mh = H - 0.5;
+        let mw = mh * a;
+        if (mw > 7.7) {
+            mw = 7.7;
+            mh = mw / a;
+        }
+        const mx = 0.35;
+        const my = (H - mh) / 2;
+        const x2 = mx + mw + 0.4;
+        // The frame first: it lays the white card (in the journey style) that the map sits on.
+        frame(slide, theme, s, footer, W - 0.6, x2);
+        slide.addShape('rect', { x: mx, y: my, w: mw, h: mh, fill: { color: 'FFFFFF' }, line: { color: LINE, width: 0.75 }, objectName: M.picFrame });
+        slide.addImage({ data: data0(pic), x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08, objectName: M.pic });
+        const t2 = 2.45;
+        const w2 = W - 0.6 - x2;
+        if (s.question) slide.addText(s.question, { x: x2, y: t2, w: w2, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
+        addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, H - t2 - 0.8 - (s.question ? 1.4 : 0), theme, !!s.numbered, s.bullets.length > 6 ? 16 : 20);
+        return;
+    }
     if (layout === 'picture' && pic && !isPhoto(pic)) {
         frame(slide, theme, s, footer);
         const t2 = 2.45;
