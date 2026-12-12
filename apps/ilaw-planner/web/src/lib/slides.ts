@@ -978,14 +978,60 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
 }
 
 /** "(Slide 3)" or "(Slides 3–5)" for each phase of session k's lesson flow ('' when it has no deck). */
+/** Slides that belong together on the deck's board: the opening, one part of the lesson flow, or the answer key. */
+export interface DeckGroup {
+    key: string;
+    /** Name shown on the board above the group ('' for the opening). */
+    label: string;
+    /** Indexes of the group's slides in composeDeck's list. */
+    cards: number[];
+}
+
+/** composeDeck's slides grouped in order: the opening, each part of the lesson flow (and the test), the answer key. */
+export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
+    const out: DeckGroup[] = [];
+    const keyTitle = (slides.find((x) => x.kind === 'keyDivider') || { title: '' }).title;
+    slides.forEach((s, i) => {
+        const key = s.kind === 'title' || s.kind === 'objectives' ? 'intro' : s.phase < 0 ? 'key' : s.phase + '|' + s.tag;
+        const last = out[out.length - 1];
+        if (last && last.key === key) last.cards.push(i);
+        else out.push({ key, label: key === 'intro' ? '' : key === 'key' ? keyTitle || s.tag : s.tag, cards: [i] });
+    });
+    return out;
+}
+
+/**
+ * The deck as it is shown, slide by slide: each of composeDeck's slides, and before each part of the lesson flow with
+ * two or more slides, a view of that whole part on the board (the camera zooms out to it, then into its first slide).
+ */
+export type DeckStop = { card: number; group: number } | { overview: number };
+
+export function deckStops(slides: ComposedSlide[]): DeckStop[] {
+    const out: DeckStop[] = [];
+    deckGroups(slides).forEach((g, gi) => {
+        if (g.key !== 'intro' && g.key !== 'key' && g.label && g.cards.length >= 2) out.push({ overview: gi });
+        g.cards.forEach((c) => out.push({ card: c, group: gi }));
+    });
+    return out;
+}
+
+/** Number of slides in session k's PowerPoint (0 when it has none). */
+export function deckSlideCount(d: PlanData, k: number): number {
+    const slides = composeDeck(d, k);
+    return slides ? deckStops(slides).length : 0;
+}
+
 export function flowSlideLabels(d: PlanData, k: number): string[] {
     const slides = composeDeck(d, k);
     const sp = d.sessions[k - 1];
     if (!slides || !sp) return [];
+    const groups = deckGroups(slides);
+    const stops = deckStops(slides);
     return sp.flow.map((_, p) => {
         const nums: number[] = [];
-        slides.forEach((s, i) => {
-            if (s.phase === p) nums.push(i + 1);
+        stops.forEach((st, i) => {
+            const phase = 'card' in st ? slides[st.card].phase : slides[groups[st.overview].cards[0]].phase;
+            if (phase === p) nums.push(i + 1);
         });
         if (!nums.length) return '';
         const lo = nums[0];

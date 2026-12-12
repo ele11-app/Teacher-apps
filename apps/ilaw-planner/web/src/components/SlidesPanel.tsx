@@ -40,9 +40,10 @@ export default function SlidesPanel(props: {
         <div className="mt-2 rounded-xl border border-stone-200 bg-stone-50 p-3 text-sm">
             <p className="font-semibold text-navy">PowerPoint for each session</p>
             <p className="mb-2 text-xs text-stone-600">
-                The slides follow the lesson flow; the slide numbers are shown in the flow as "(Slide n)". The check, exit ticket, test and performance task are in
-                the phase where they are given, and the answer key is at the end. Opens in PowerPoint, Google Slides, WPS or Canva. Speaker notes have the teacher's
-                steps and expected answers.
+                The slides are cards on one board, grouped by part of the lesson flow. In PowerPoint (phone or computer), Morph zooms out to each part, then glides
+                from slide to slide; Google Slides, WPS and Canva show the same slides with a fade. The slide numbers are shown in the flow as "(Slide n)". The
+                check, exit ticket, test and performance task are in the phase where they are given, and the answer key is at the end. Speaker notes have the
+                teacher's steps and expected answers.
             </p>
             <ul aria-label="PowerPoint files" className="space-y-1.5">
                 {props.slots.map((s) => (

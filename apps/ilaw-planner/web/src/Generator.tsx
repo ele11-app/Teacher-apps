@@ -57,7 +57,7 @@ import type { FoundPicture } from './lib/pictures';
 import { choosePictures, recheckPictures } from './lib/choosePictures';
 import { diagramPng } from './lib/diagram';
 import type { RecheckNeed } from './lib/choosePictures';
-import { composeDeck, deckParts, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
+import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
 import { applyReview, reviewSource } from './lib/review';
 import type { ReviewFix, ReviewParts } from './lib/review';
@@ -1944,7 +1944,7 @@ export default function Generator({
         return frame.sessions.map((fs) => {
             const k = fs.session;
             const dk = decks[k - 1];
-            if (dk) return { k, focus: fs.focus, status: 'ready' as const, count: (composeDeck(planData, k) || []).length };
+            if (dk) return { k, focus: fs.focus, status: 'ready' as const, count: deckSlideCount(planData, k) };
             if (making.includes(k)) return { k, focus: fs.focus, status: 'making' as const, count: 0 };
             return { k, focus: fs.focus, status: dk === null ? ('failed' as const) : ('none' as const), count: 0 };
         });
