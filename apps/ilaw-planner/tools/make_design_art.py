@@ -240,3 +240,95 @@ g.putalpha(alpha)
 g = fibers(g, 700, (255, 255, 255), 34, (6, 22), 1, 91)
 g.save(os.path.join(OUT, 'paper-grain.png'))
 print('art done:', sorted(os.listdir(OUT)))
+
+# ---- Papercraft scenery (cut paper with soft shadows and grain) ----
+def paper_layers(W, H, layers, seed=5):
+    """Stacked cut-paper shapes: [(polygon points, rgb)], back to front, each with a soft shadow above it."""
+    S = 2
+    im = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
+    for pts, col in layers:
+        P = [(x * S, y * S) for x, y in pts]
+        m = Image.new('L', im.size, 0); ImageDraw.Draw(m).polygon(P, fill=255)
+        sh = m.filter(ImageFilter.GaussianBlur(7 * S)).point(lambda v: int(v * 0.32))
+        shadow = Image.new('RGBA', im.size, (20, 30, 20, 255)); shadow.putalpha(sh)
+        im = Image.alpha_composite(im, ImageChops.offset(shadow, 0, -3 * S) if False else shadow)
+        fill = texture(col, im.size[0], im.size[1], blot=0.04, fine=7, seed=seed, vignette=0).convert('RGBA'); fill.putalpha(m)
+        im = Image.alpha_composite(im, fill)
+        seed += 1
+    return im.resize((W, H), Image.LANCZOS)
+
+def wave(W, y0, amp, k, ph, H):
+    pts = [(0, H)]
+    for x in range(0, W + 1, 8):
+        pts.append((x, y0 + amp * math.sin(x / W * math.pi * k + ph) * math.cos(x / W * math.pi * 0.7 + ph * 0.5)))
+    pts.append((W, H))
+    return pts
+
+HILLS = [(185, 217, 143), (140, 192, 110), (103, 166, 92), (74, 138, 80), (46, 106, 80)]
+# content pages: a strip of hills along the bottom (13.333 x 0.8 in)
+W, H = 2400, 144
+strip = paper_layers(W, H, [(wave(W, 30 + i * 26, 14, 3 + i, i * 1.3, H), HILLS[i + 1]) for i in range(4)], 11)
+strip.save(os.path.join(OUT, 'paper-hills.png'), optimize=True)
+
+def mountain(cx, base, w, h):
+    return [(cx, base - h), (cx + w / 2, base), (cx - w / 2, base)]
+def snow(cx, base, w, h):
+    k = 0.28; tw = w * k / 2; th = h * k
+    top = base - h
+    return [(cx, top), (cx + tw, top + th), (cx + tw * 0.45, top + th * 0.75), (cx + tw * 0.05, top + th * 0.98), (cx - tw * 0.35, top + th * 0.72), (cx - tw * 0.7, top + th * 0.92), (cx - tw, top + th)]
+def tree(x, base, h):
+    w = h * 0.55; out = []
+    for i, f in enumerate([0, 0.22, 0.44]):
+        tw = w * (1 - i * 0.18); top = base - h + h * f * 0.95
+        out.append([(x, top), (x + tw / 2, top + h * 0.5), (x - tw / 2, top + h * 0.5)])
+    return out
+
+# cover: mountains, hills and trees across the lower half (13.333 x 7.5 in, transparent sky)
+W, H = 2400, 1350
+L = []
+L.append((mountain(1500, 900, 760, 480), (143, 169, 191)))
+L.append((snow(1500, 900, 760, 480), (251, 251, 247)))
+L.append((mountain(1960, 900, 840, 560), (111, 143, 170)))
+L.append((snow(1960, 900, 840, 560), (251, 251, 247)))
+L.append((mountain(1720, 930, 600, 360), (169, 192, 208)))
+L.append((snow(1720, 930, 600, 360), (251, 251, 247)))
+for i in range(5):
+    L.append((wave(W, 820 + i * 95, 40, 2 + i * 0.6, i * 1.1, H), HILLS[i]))
+for x, b, h, c in [(2150, 1000, 280, (46, 106, 80)), (2260, 1060, 220, (63, 127, 85)), (80, 1110, 240, (63, 127, 85)), (1250, 1180, 150, (74, 138, 80))]:
+    L.append(([(x - 8, b), (x + 8, b), (x + 8, b - h * 0.25), (x - 8, b - h * 0.25)], (122, 82, 51)))
+    for t in tree(x, b - h * 0.18, h): L.append((t, c))
+scene = paper_layers(W, H, L, 21)
+scene.save(os.path.join(OUT, 'paper-scene.png'), optimize=True)
+
+# a cut-paper cloud and sun
+def blob_png(shapes, W, H, name, seed):
+    S = 2
+    m = Image.new('L', (W * S, H * S), 0); d = ImageDraw.Draw(m)
+    for (x0, y0, x1, y1) in shapes: d.ellipse([x0 * S, y0 * S, x1 * S, y1 * S], fill=255)
+    return m
+W, H = 420, 200
+m = blob_png([(20, 70, 400, 180), (90, 20, 230, 150), (200, 40, 330, 160)], W, H, 'cloud', 1)
+cl = Image.new('RGBA', m.size, (0, 0, 0, 0))
+sh = m.filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.25)); cl.paste(Image.new('RGBA', m.size, (40, 60, 80, 255)), (0, 8), sh)
+tex = texture((252, 252, 250), m.size[0], m.size[1], blot=0.03, fine=6, seed=31, vignette=0).convert('RGBA'); cl.paste(tex, (0, 0), m)
+cl.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, 'paper-cloud.png'), optimize=True)
+W = H = 360
+S = 2
+sun = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
+for r, col, sd in [(170, (246, 196, 69), 41), (120, (249, 216, 111), 42)]:
+    m = Image.new('L', sun.size, 0); ImageDraw.Draw(m).ellipse([W * S / 2 - r * S, H * S / 2 - r * S, W * S / 2 + r * S, H * S / 2 + r * S], fill=255)
+    sh = m.filter(ImageFilter.GaussianBlur(9 * S)).point(lambda v: int(v * 0.3)); s2 = Image.new('RGBA', sun.size, (120, 80, 0, 255)); s2.putalpha(sh); sun = Image.alpha_composite(sun, s2)
+    f = texture(col, sun.size[0], sun.size[1], blot=0.04, fine=6, seed=sd, vignette=0).convert('RGBA'); f.putalpha(m); sun = Image.alpha_composite(sun, f)
+sun.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, 'paper-sun.png'), optimize=True)
+print('papercraft scenery done')
+
+# the Papercraft cover, baked into one picture (sky, sun, cloud, mountains, hills, trees) to keep the file small
+cover = Image.new('RGBA', (2400, 1350), (220, 238, 242, 255))
+cover.alpha_composite(Image.open(os.path.join(OUT, 'paper-scene.png')))
+cover.alpha_composite(Image.open(os.path.join(OUT, 'paper-sun.png')), (1950, 60))
+cover.alpha_composite(Image.open(os.path.join(OUT, 'paper-cloud.png')), (1560, 140))
+cover.alpha_composite(Image.open(os.path.join(OUT, 'paper-cloud.png')).resize((300, 143)), (180, 70))
+cover.convert('RGB').save(os.path.join(OUT, 'paper-cover.jpg'), quality=86)
+for n in ('paper-scene.png', 'paper-sun.png'):
+    os.remove(os.path.join(OUT, n))
+print('papercraft cover baked')

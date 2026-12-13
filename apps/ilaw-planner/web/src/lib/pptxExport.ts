@@ -183,7 +183,7 @@ export const DESIGN_ART: Record<DesignId, string[]> = {
     editorial: [],
     geometric: [],
     vintage: ['parchment.jpg', 'maroon.jpg', 'torn-parchment.png', 'torn-beige.png'],
-    papercraft: ['paper-grain.png'],
+    papercraft: ['paper-grain.png', 'paper-hills.png', 'paper-cloud.png', 'paper-cover.jpg'],
     scrapbook: ['kraft.jpg', 'torn-white.png', 'torn-grey.png', 'torn-strip.png', 'tape.png', 'clip.png', 'leaf-green.png', 'leaf-gold.png'],
     notebook: ['halftone.jpg', 'notebook.png', 'grid.png', 'paperclip.png'],
 };
@@ -196,18 +196,16 @@ function art(slide: Slide, name: string, x: number, y: number, w: number, h: num
     return !!data;
 }
 
-/** A shape from points (inches, inside its box). */
-function poly(slide: Slide, x: number, y: number, w: number, h: number, pts: [number, number][], fill: string, extra: Record<string, unknown> = {}) {
-    slide.addShape('custGeom' as PptxGenJS.SHAPE_NAME, {
-        x,
-        y,
-        w,
-        h,
-        points: [...pts.map(([px, py]) => ({ x: px, y: py })), { close: true }],
-        fill: { color: fill },
-        line: { type: 'none' },
-        ...extra,
-    } as PptxGenJS.ShapeProps);
+/**
+ * A right triangle (a standard shape every PowerPoint shows, unlike custom shapes): corner = where its right angle is
+ * (bl, br, tl, tr).
+ */
+function rtri(slide: Slide, x: number, y: number, w: number, h: number, color: string, corner: 'bl' | 'br' | 'tl' | 'tr', extra: Record<string, unknown> = {}) {
+    slide.addShape('rtTriangle', { x, y, w, h, fill: { color }, line: { type: 'none' }, flipH: corner === 'br' || corner === 'tr', flipV: corner === 'tl' || corner === 'tr', ...extra } as PptxGenJS.ShapeProps);
+}
+/** A thick straight band from (x1, y1) to (x2, y2) (a line with flat ends). */
+function band(slide: Slide, x1: number, y1: number, x2: number, y2: number, color: string, pt: number) {
+    slide.addShape('line', { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), flipH: x2 < x1 !== y2 < y1, line: { color, width: pt } } as PptxGenJS.ShapeProps);
 }
 
 interface Skin {
@@ -300,8 +298,8 @@ const GEOMETRIC: Skin = {
     theme: (t) => ({ ...t, bg: 'FFFFFF', pop: brightOf(t.accent), highlight: brightOf(t.accent), soft: mix(brightOf(t.accent), 'FFFFFF', 0.82) }),
     page: (slide, t) => {
         slide.background = { color: 'FFFFFF' };
-        poly(slide, W - 3.4, H - 1.15, 3.4, 1.15, [[3.4, 0], [3.4, 1.15], [0.9, 1.15]], t.accent);
-        poly(slide, W - 4.3, H - 0.38, 1.6, 0.38, [[0.35, 0], [1.6, 0], [1.25, 0.38], [0, 0.38]], t.pop || t.highlight);
+        rtri(slide, W - 2.5, H - 1.15, 2.5, 1.15, t.accent, 'br');
+        slide.addShape('parallelogram', { x: W - 4.3, y: H - 0.38, w: 1.6, h: 0.38, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
     },
     title: (slide, t, s, left, right) => {
         const cw = right - left;
@@ -310,13 +308,14 @@ const GEOMETRIC: Skin = {
         const wTitle = Math.min(cw - 0.6, Math.max(...wrapHead(s.title, cw - 0.6, fs).map((l) => headWidth(l, fs))) / 72);
         const bw = left + wTitle + 0.9;
         const bh = Math.max(1.05, (lines * fs * 1.15) / 72 + 0.45);
-        poly(slide, 0, 0.55, bw + 0.5, bh, [[0, 0], [bw + 0.5, 0], [bw, bh], [0, bh]], t.accent, { objectName: M.panel });
-        poly(slide, 0, 0.55 + bh + 0.06, bw - 0.4, 0.12, [[0, 0], [bw - 0.4, 0], [bw - 0.44, 0.12], [0, 0.12]], t.pop || t.highlight);
+        slide.addShape('rect', { x: 0, y: 0.55, w: bw, h: bh, fill: { color: t.accent }, line: { type: 'none' }, objectName: M.panel });
+        rtri(slide, bw - 0.005, 0.55, 0.5, bh, t.accent, 'tl');
+        slide.addShape('rect', { x: 0, y: 0.55 + bh + 0.06, w: bw - 0.42, h: 0.12, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
         if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.2, w: cw * 0.7, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: t.accent, charSpacing: 2, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
         slide.addText(s.title, { x: left, y: 0.55, w: wTitle + 0.3, h: bh, fontFace: SK.head, bold: true, fontSize: fs, color: 'FFFFFF', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
     },
     ornament: (slide, t, x, y, line) => {
-        poly(slide, x, y - 0.04, 0.5, 0.2, [[0.12, 0], [0.5, 0], [0.38, 0.2], [0, 0.2]], t.pop || t.highlight);
+        slide.addShape('parallelogram', { x, y: y - 0.04, w: 0.5, h: 0.2, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
         if (line) slide.addShape('rect', { x: x + 0.65, y: y + 0.05, w: line, h: 0.03, fill: { color: t.accent }, line: { type: 'none' } });
     },
     band: (slide, _t, footer) => {
@@ -328,7 +327,8 @@ const GEOMETRIC: Skin = {
         slide.addShape('rect', { x, y, w: 0.1, h, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
     },
     panel: (slide, t, x, y, w, h) => {
-        poly(slide, x, y, w, h, [[0.6, 0], [w, 0], [w, h], [0, h]], t.soft, { objectName: M.panel });
+        slide.addShape('rect', { x: x + 0.6, y, w: w - 0.6, h, fill: { color: t.soft }, line: { type: 'none' }, objectName: M.panel });
+        rtri(slide, x + 0.005, y, 0.6, h, t.soft, 'br');
     },
     marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label === '›' ? '✓' : label, hidden, t.accent, 'FFFFFF', true),
     photo: (slide, t, pic, data, x, y, w, h, language) => {
@@ -336,9 +336,9 @@ const GEOMETRIC: Skin = {
         coverPhoto(slide, pic, data, x, y, w, h, language);
         // The photo cut on a diagonal at its top left, a bright sliver along the cut.
         const c = Math.min(w, h) * 0.42;
-        poly(slide, x - 0.01, y - 0.01, c, c, [[0, 0], [c, 0], [0, c]], 'FFFFFF');
-        poly(slide, x, y, c + 0.3, c + 0.3, [[c, 0], [c + 0.3, 0], [0, c + 0.3], [0, c]], t.pop || t.highlight);
-        poly(slide, x + w - c * 0.7, y + h - c * 0.7, c * 0.7, c * 0.7, [[c * 0.7, 0], [c * 0.7, c * 0.7], [0, c * 0.7]], t.accent);
+        rtri(slide, x - 0.01, y - 0.01, c, c, 'FFFFFF', 'tl');
+        band(slide, x + c + 0.15, y, x, y + c + 0.15, t.pop || t.highlight, 15);
+        rtri(slide, x + w - c * 0.7, y + h - c * 0.7, c * 0.7, c * 0.7, t.accent, 'br');
     },
     round: (slide, t, pic, data, cx, cy, d) => {
         slide.addShape('ellipse', { x: cx - d / 2 - 0.1, y: cy - d / 2 - 0.1, w: d + 0.2, h: d + 0.2, fill: { color: t.pop || t.highlight }, line: { type: 'none' }, shadow: shadow(0.25, 8, 3) });
@@ -347,22 +347,25 @@ const GEOMETRIC: Skin = {
         slide.addImage({ data, x: cx - d / 2, y: cy - d / 2, w: iw / ih >= 1 ? d * (iw / ih) : d, h: iw / ih >= 1 ? d : d * (ih / iw), sizing: { type: 'cover', w: d, h: d }, rounding: true, objectName: M.pic } as PptxGenJS.ImageProps);
     },
     button: (slide, t, x, y, d) => {
-        poly(slide, x, y, d * 1.4, d * 0.8, [[0, 0], [d * 1.0, 0], [d * 1.4, d * 0.4], [d * 1.0, d * 0.8], [0, d * 0.8], [d * 0.4, d * 0.4]], t.pop || t.highlight);
+        slide.addShape('chevron', { x, y, w: d * 1.4, h: d * 0.8, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
     },
     cover: (slide, t, s, pics, language, extra) => {
         slide.background = { color: 'FFFFFF' };
         const pic = s.picture && pics[s.picture.id] ? s.picture : null;
         // The photo at the right, cut by the deep angled block that holds the title.
         if (pic) coverPhoto(slide, pic, pics[pic.id], 5.2, 0, W - 5.2, H, language);
-        poly(slide, 0, 0, 7.6, H, [[0, 0], [7.6, 0], [5.6, H], [0, H]], t.accent, { objectName: M.panel });
-        poly(slide, 5.6, 0, 2.6, H, [[2.0, 0], [2.6, 0], [0.6, H], [0, H]], t.pop || t.highlight);
-        poly(slide, W - 3.3, H - 0.75, 3.3, 0.75, [[0.5, 0], [3.3, 0], [3.3, 0.75], [0, 0.75]], t.accent);
+        slide.addShape('rect', { x: 0, y: 0, w: 5.6, h: H, fill: { color: t.accent }, line: { type: 'none' }, objectName: M.panel });
+        rtri(slide, 5.595, 0, 2.0, H, t.accent, 'tl');
+        band(slide, 7.9, -0.1, 5.87, H + 0.1, t.pop || t.highlight, 42);
+        slide.addShape('rect', { x: W - 2.8, y: H - 0.75, w: 2.8, h: 0.75, fill: { color: t.accent }, line: { type: 'none' } });
+        rtri(slide, W - 3.3, H - 0.75, 0.505, 0.75, t.accent, 'br');
         if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.75, y: 0.75, w: 5.5, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: t.pop || t.highlight, charSpacing: 2, margin: 0, objectName: M.tag });
         const title = s.title;
         const fs = headFit(title, 5.1, 3.0, 54, 24);
         slide.addText(title, { x: 0.75, y: 1.25, w: 5.2, h: 3.2, fontFace: SK.head, bold: true, fontSize: fs, color: 'FFFFFF', valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title });
         if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.75, y: 4.75, w: 4.6, h: 1.0, fontFace: FONT, fontSize: 18, bold: true, color: 'FFFFFF', valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
-        poly(slide, 0, H - 0.75, 4.9, 0.4, [[0, 0], [4.9, 0], [4.7, 0.4], [0, 0.4]], t.pop || t.highlight);
+        slide.addShape('rect', { x: 0, y: H - 0.75, w: 4.7, h: 0.4, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
+        rtri(slide, 4.695, H - 0.75, 0.2, 0.4, t.pop || t.highlight, 'tl');
         void extra;
     },
     titleColor: (t) => t.accent,
@@ -463,49 +466,9 @@ const VINTAGE: Skin = {
 // Papercraft: layered cut-paper hills along the bottom with soft shadows, a cut-paper cloud and sun, rounded paper
 // cards, a storybook title font.
 const PAPER_THEME = { accent: '2E6A50', dark: '1F4C39', soft: 'D6EBD0', bg: 'DCEEF2', highlight: 'F2B84B', pop: 'F2B84B', mid: '4F7F95', text: '1F2A24' };
-const HILLS = ['B9D98F', '8CC06E', '67A65C', '4A8A50', '2E6A50'];
-function paperHills(slide: Slide, t: SlideTheme, top: number, layers: number, seed = 1) {
-    void t;
-    const cols = HILLS.slice(HILLS.length - Math.min(layers, HILLS.length));
-    const n = Math.min(layers, cols.length);
-    const span = H - top;
-    for (let i = 0; i < n; i++) {
-        const y0 = top + (span * i) / (n + 0.4);
-        const h = H - y0;
-        const amp = Math.min(0.5, h * 0.4);
-        const pts: [number, number][] = [[0, h]];
-        const steps = 14;
-        for (let k = 0; k <= steps; k++) {
-            const x = (W * k) / steps;
-            const yy = amp * (0.5 + 0.5 * Math.sin(k * 0.9 + i * 1.7 + seed) * Math.cos(k * 0.37 + i));
-            pts.push([x, Math.max(0, yy)]);
-        }
-        pts.push([W, h]);
-        poly(slide, 0, y0, W, h, pts, cols[i], { shadow: { type: 'outer', color: '000000', opacity: 0.28, blur: 7, offset: 2, angle: 270 } });
-    }
-    art(slide, 'paper-grain.png', 0, top, W, H - top);
-}
-/** A cut-paper mountain with a snow cap. */
-function paperMountain(slide: Slide, x: number, y: number, w: number, h: number, color: string) {
-    poly(slide, x, y, w, h, [[w / 2, 0], [w, h], [0, h]], color, { shadow: { type: 'outer', color: '000000', opacity: 0.25, blur: 6, offset: 2, angle: 315 } });
-    const c = h * 0.28;
-    const k = (w / 2) * (c / h);
-    poly(slide, x + w / 2 - k, y, k * 2, c, [[k, 0], [k * 2, c], [k * 1.55, c * 0.72], [k * 1.15, c * 0.95], [k * 0.8, c * 0.7], [k * 0.4, c * 0.9], [0, c]], 'FBFBF7');
-}
-/** A cut-paper pine tree. */
-function paperTree(slide: Slide, x: number, y: number, h: number, color: string) {
-    const w = h * 0.55;
-    slide.addShape('rect', { x: x + w / 2 - h * 0.04, y: y + h * 0.78, w: h * 0.08, h: h * 0.22, fill: { color: '7A5233' }, line: { type: 'none' } });
-    [0, 0.25, 0.5].forEach((f, i) => {
-        const tw = w * (1 - i * 0.18);
-        poly(slide, x + (w - tw) / 2, y + h * f * 0.6, tw, h * 0.5, [[tw / 2, 0], [tw, h * 0.5], [0, h * 0.5]], color, { shadow: { type: 'outer', color: '000000', opacity: 0.22, blur: 4, offset: 1.5, angle: 315 } });
-    });
-}
-function paperCloud(slide: Slide, x: number, y: number, s: number) {
-    const sh = { type: 'outer' as const, color: '000000', opacity: 0.18, blur: 5, offset: 2, angle: 90 };
-    slide.addShape('ellipse', { x, y: y + 0.25 * s, w: 1.6 * s, h: 0.6 * s, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: sh });
-    slide.addShape('ellipse', { x: x + 0.3 * s, y, w: 0.7 * s, h: 0.65 * s, fill: { color: 'FFFFFF' }, line: { type: 'none' } });
-    slide.addShape('ellipse', { x: x + 0.75 * s, y: y + 0.08 * s, w: 0.6 * s, h: 0.55 * s, fill: { color: 'FFFFFF' }, line: { type: 'none' } });
+/** Cut-paper hills along the bottom of a page (drawn artwork). */
+function paperHills(slide: Slide) {
+    if (!art(slide, 'paper-hills.png', 0, H - 0.8, W, 0.8)) slide.addShape('rect', { x: 0, y: H - 0.45, w: W, h: 0.45, fill: { color: '67A65C' }, line: { type: 'none' } });
 }
 const PAPERCRAFT: Skin = {
     ...EDITORIAL,
@@ -515,8 +478,8 @@ const PAPERCRAFT: Skin = {
     theme: (t) => ({ ...t, ...PAPER_THEME }),
     page: (slide, t) => {
         slide.background = { color: t.bg };
-        paperHills(slide, t, H - 0.78, 4);
-        paperCloud(slide, W - 2.3, 0.28, 0.8);
+        paperHills(slide);
+        art(slide, 'paper-cloud.png', W - 2.35, 0.22, 1.5, 0.71);
     },
     ornament: (slide, t, x, y, line) => {
         [t.accent, mix(t.soft, t.accent, 0.5), t.soft].forEach((c, i) => slide.addShape('ellipse', { x: x + i * 0.26, y: y - 0.03, w: 0.18, h: 0.18, fill: { color: c }, line: { type: 'none' }, shadow: shadow(0.2, 3, 1) }));
@@ -543,19 +506,9 @@ const PAPERCRAFT: Skin = {
     cover: (slide, t, s, pics, language, extra) => {
         slide.background = { color: t.bg };
         const pic = s.picture && pics[s.picture.id] ? s.picture : null;
-        // Paper sun and clouds, the photo on a paper card, and hills rising in five layers.
-        slide.addShape('ellipse', { x: 10.6, y: 0.35, w: 1.7, h: 1.7, fill: { color: 'F6C445' }, line: { type: 'none' }, shadow: shadow(0.25, 6, 3) });
-        slide.addShape('ellipse', { x: 10.85, y: 0.6, w: 1.2, h: 1.2, fill: { color: 'F9D86F' }, line: { type: 'none' } });
-        paperCloud(slide, 8.9, 0.55, 1.1);
-        paperCloud(slide, 0.6, 0.35, 0.8);
+        // The paper landscape (sky, sun, clouds, mountains, hills, trees), the photo on a paper card over it.
+        art(slide, 'paper-cover.jpg', 0, 0, W, H);
         const pic0 = pic;
-        paperMountain(slide, 6.2, 2.6, 4.2, 2.6, '8FA9BF');
-        paperMountain(slide, 9.0, 2.2, 4.6, 3.0, '6F8FAA');
-        paperMountain(slide, 7.6, 3.2, 3.2, 2.0, 'A9C0D0');
-        paperHills(slide, t, 4.55, 5, 2);
-        paperTree(slide, 11.9, 4.6, 1.5, '2E6A50');
-        paperTree(slide, 12.5, 5.0, 1.2, '3F7F55');
-        paperTree(slide, 0.35, 5.2, 1.3, '3F7F55');
         if (pic0) {
             slide.addShape('roundRect', { x: 0.75, y: 4.15, w: 3.3, h: 2.45, rectRadius: 0.22, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 5), rotate: -3 });
             coverPhoto(slide, pic0, pics[pic0.id], 0.9, 4.3, 3.0, 2.15, language);
@@ -2160,6 +2113,12 @@ function fingerprint(b64: string): string {
  * Adds the transitions and animations to a written .pptx and keeps each picture once (a journey deck shows the same
  * picture on several slides; PowerPoint can point them all to one copy).
  */
+/** Characters PowerPoint refuses in a file (control characters that may come with text read from documents). */
+export function cleanXml(xml: string): string {
+    // eslint-disable-next-line no-control-regex
+    return xml.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+}
+
 /** Pictures marked for black and white (Vintage, Notebook) get PowerPoint's grayscale effect; the mark is removed. */
 export function grayPictures(xml: string): string {
     if (!xml.includes(GRAY_PIC)) return xml;
@@ -2181,7 +2140,11 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
         const names = Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
         for (const n of names) {
             const xml = await zip.file(n)!.async('string');
-            zip.file(n, animateSlideXml(grayPictures(fixTablePositions(xml)), style === 'journey' ? 1300 : 1000));
+            zip.file(n, animateSlideXml(grayPictures(fixTablePositions(cleanXml(xml))), style === 'journey' ? 1300 : 1000));
+        }
+        // Speaker notes and the presentation's own details are cleaned too.
+        for (const n of Object.keys(zip.files).filter((x) => /^(ppt\/notesSlides\/notesSlide\d+|docProps\/(core|app))\.xml$/.test(x))) {
+            zip.file(n, cleanXml(await zip.file(n)!.async('string')));
         }
         try {
             const media = Object.keys(zip.files).filter((n) => /^ppt\/media\/[^/]+$/.test(n));
