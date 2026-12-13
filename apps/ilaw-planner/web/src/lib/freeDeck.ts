@@ -6,7 +6,7 @@ import PptxGenJS from 'pptxgenjs';
 import type { PictureRef } from '../types';
 import { SLIDE_LAYOUTS, answerLines, guessTheme, splitAnswer, themeById } from './slides';
 import type { ComposedSlide, SlideLayout } from './slides';
-import { deckFromSlides, finishDeck, loadDesignArt } from './pptxExport';
+import { deckFromSlides, finishDeck, loadDesignArt, slidePictures } from './pptxExport';
 import { photoMainColor, themeFromColor } from './palette';
 import type { DesignId } from './designs';
 
@@ -140,7 +140,7 @@ export async function freeDeckFile(
     const main = photo ? await photoMainColor(photo).catch(() => null) : null;
     if (main) theme = themeFromColor(main, theme);
     const footer = fd.title + (fd.subtitle ? ' · ' + fd.subtitle : '');
-    deckFromSlides(pptx, slides, theme, footer.slice(0, 90), pics, language, style, 0, board, design, await loadDesignArt(design));
+    deckFromSlides(pptx, slides, theme, footer.slice(0, 90), await slidePictures(pics), language, style, 0, board, design, await loadDesignArt(design));
     const data = (await pptx.write({ outputType: 'arraybuffer' })) as ArrayBuffer;
     return finishDeck(data, style);
 }

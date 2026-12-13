@@ -183,7 +183,7 @@ export const DESIGN_ART: Record<DesignId, string[]> = {
     editorial: [],
     geometric: [],
     vintage: ['parchment.jpg', 'maroon.jpg', 'torn-parchment.png', 'torn-beige.png'],
-    papercraft: ['paper-grain.png', 'paper-hills.png', 'paper-cloud.png', 'paper-cover.jpg'],
+    papercraft: ['paper-hills.png', 'paper-cloud.png', 'paper-cover.jpg'],
     scrapbook: ['kraft.jpg', 'torn-white.png', 'torn-grey.png', 'torn-strip.png', 'tape.png', 'clip.png', 'leaf-green.png', 'leaf-gold.png'],
     notebook: ['halftone.jpg', 'notebook.png', 'grid.png', 'paperclip.png'],
 };
@@ -393,7 +393,8 @@ const VINTAGE: Skin = {
         const lines = headLines(text, cw - 0.5, fs);
         const bh = Math.max(1.0, (lines * fs * 1.12) / 72 + 0.5);
         const bw = left + wt + 0.55;
-        if (!art(slide, 'maroon.jpg', 0, 0.5, bw, bh, { sizing: { type: 'cover', w: bw, h: bh } } as Partial<PptxGenJS.ImageProps>)) slide.addShape('rect', { x: 0, y: 0.5, w: bw, h: bh, fill: { color: t.accent }, line: { type: 'none' } });
+        slide.addShape('rect', { x: 0, y: 0.5, w: bw, h: bh, fill: { color: t.accent }, line: { type: 'none' } });
+        art(slide, 'maroon.jpg', 0, 0.5, bw, bh, { sizing: { type: 'cover', w: bw, h: bh } } as Partial<PptxGenJS.ImageProps>);
         slide.addShape('rect', { x: 0, y: 0.5 + bh + 0.08, w: bw - 0.3, h: 0.04, fill: { color: t.accent }, line: { type: 'none' } });
         if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.16, w: cw * 0.7, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: t.accent, charSpacing: 3, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
         slide.addText(text, { x: left, y: 0.5, w: wt + 0.3, h: bh, fontFace: SK.head, fontSize: fs, color: 'F3E6C8', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
@@ -492,7 +493,6 @@ const PAPERCRAFT: Skin = {
     },
     card: (slide, _t, x, y, w, h) => {
         slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.2, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.26, 7, 4), objectName: M.panel });
-        art(slide, 'paper-grain.png', x, y, w, h);
     },
     panel: (slide, t, x, y, w, h) => {
         slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.3, fill: { color: t.soft }, line: { type: 'none' }, shadow: shadow(0.2, 6, 3), objectName: M.panel });
@@ -549,12 +549,10 @@ const SCRAPBOOK: Skin = {
         slide.background = { color: t.bg };
         art(slide, 'kraft.jpg', 0, 0, W, H);
         art(slide, 'leaf-green.png', -0.35, H - 3.3, 1.15, 2.9, { rotate: 18 });
-        art(slide, 'leaf-gold.png', W - 0.75, -0.55, 0.95, 2.4, { rotate: 200 });
     },
     sheet: (slide, _t, x, y, w, h) => {
         if (!art(slide, 'torn-white.png', x, y, w, h)) slide.addShape('rect', { x, y, w, h, fill: { color: 'FAF8F2' }, line: { type: 'none' }, shadow: shadow() });
-        tape(slide, x + w * 0.1, y - 0.1, 1.2, -6);
-        tape(slide, x + w * 0.9 - 1.2, y - 0.1, 1.2, 5);
+        tape(slide, x + w * 0.9 - 1.3, y - 0.1, 1.2, 5);
     },
     title: (slide, t, s, left, right) => {
         const cw = right - left;
@@ -581,7 +579,6 @@ const SCRAPBOOK: Skin = {
     card: (slide, _t, x, y, w, h) => {
         // A sticky note with a strip of tape.
         slide.addShape('rect', { x, y, w, h, fill: { color: 'F7EFC6' }, line: { type: 'none' }, shadow: shadow(0.25, 6, 3), objectName: M.panel });
-        tape(slide, x + w / 2 - 0.6, y - 0.16, 1.2, -2);
     },
     panel: (slide, t, x, y, w, h) => {
         if (!art(slide, 'torn-strip.png', x - 0.2, y - 0.1, w + 0.4, h + 0.2)) slide.addShape('rect', { x, y, w, h, fill: { color: t.soft }, line: { type: 'none' } });
@@ -1613,6 +1610,12 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             return target;
         },
         addImage(o: Record<string, unknown>) {
+            // Only the card the camera rests on carries pictures: a card passing by at the edge has none (they appear as
+            // it lands). PowerPoint on phones cannot open decks with many pictures on every slide.
+            if (!primary) {
+                name();
+                return target;
+            }
             const sizing = o.sizing as { type: string; w: number; h: number } | undefined;
             if (sizing) {
                 // A cropped photo: the box is the sizing area; w and h only give the photo's shape.
@@ -1924,7 +1927,7 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     const photo = boardPics[0] ? pics[boardPics[0].id] : '';
     const main = photo && style === 'journey' ? await photoMainColor(photo).catch(() => null) : null;
     if (main) theme = themeFromColor(main, theme);
-    deckFromSlides(pptx, slides, theme, footer, pics, d.form.language, style, 0, boardPics, design, await loadDesignArt(design));
+    deckFromSlides(pptx, slides, theme, footer, await slidePictures(pics), d.form.language, style, 0, boardPics, design, await loadDesignArt(design));
     return pptx;
 }
 
@@ -2142,6 +2145,12 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
             const xml = await zip.file(n)!.async('string');
             zip.file(n, animateSlideXml(grayPictures(fixTablePositions(cleanXml(xml))), style === 'journey' ? 1300 : 1000));
         }
+        // The package index lists only parts that are in the file (pptxgenjs adds entries for masters it never writes).
+        const ct = zip.file('[Content_Types].xml');
+        if (ct) {
+            const xml = await ct.async('string');
+            zip.file('[Content_Types].xml', xml.replace(/<Override PartName="\/([^"]+)"[^>]*\/>/g, (m, part: string) => (zip.file(part) ? m : '')));
+        }
         // Speaker notes and the presentation's own details are cleaned too.
         for (const n of Object.keys(zip.files).filter((x) => /^(ppt\/notesSlides\/notesSlide\d+|docProps\/(core|app))\.xml$/.test(x))) {
             zip.file(n, cleanXml(await zip.file(n)!.async('string')));
@@ -2204,6 +2213,46 @@ export async function downloadDeck(d: PlanData, k: number, pics: Record<string, 
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     return deckSlideCount(d, k);
+}
+
+/**
+ * The pictures as big as a slide needs (at most 2000 px on their long side): PowerPoint on phones runs out of memory
+ * on very large pictures (a map drawn for print is 3200 px). Only in the browser; elsewhere they stay as they are.
+ */
+export async function slidePictures(pics: Record<string, string>, max = 2000): Promise<Record<string, string>> {
+    if (typeof document === 'undefined' || typeof Image === 'undefined') return pics;
+    const out: Record<string, string> = {};
+    await Promise.all(
+        Object.entries(pics).map(async ([id, data]) => {
+            out[id] = data;
+            try {
+                const img = await new Promise<HTMLImageElement>((res, rej) => {
+                    const im = new Image();
+                    im.onload = () => res(im);
+                    im.onerror = () => rej(new Error('picture'));
+                    im.src = data;
+                });
+                const long = Math.max(img.naturalWidth, img.naturalHeight);
+                if (long <= max) return;
+                const k = max / long;
+                const c = document.createElement('canvas');
+                c.width = Math.round(img.naturalWidth * k);
+                c.height = Math.round(img.naturalHeight * k);
+                const ctx = c.getContext('2d');
+                if (!ctx) return;
+                const png = /^data:image\/png/.test(data);
+                if (!png) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                }
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                out[id] = png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.9);
+            } catch {
+                // keep the picture as it is
+            }
+        }),
+    );
+    return out;
 }
 
 /** Keeps session k's PowerPoint in PanindutAi's library (by the plan's subject and term). */
