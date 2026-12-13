@@ -190,7 +190,7 @@ function frame(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string
     dots(slide, W - 2.6, H - 0.32, 'FFFFFF', 0.08);
     if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.42, w: cw * 0.6, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: mid, charSpacing: 2, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
     dots(slide, right - 2.35, 0.51, theme.accent, 0.11, 1.05);
-    const tSize = fitSize([s.title], cw, 1.35, 36, 22, 0);
+    const tSize = headFit(s.title, cw, 1.35, 36, 18);
     slide.addText(s.title, { x: left, y: 0.85, w: cw, h: 1.4, fontFace: HEAD, fontSize: tSize, color: theme.accent, margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, fit: 'shrink', objectName: M.title });
     slide.slideNumber = { x: W - 1.2, y: H - 0.47, w: 0.6, h: 0.4, fontFace: FONT, fontSize: 11, color: theme.accent, bold: true, align: 'right' };
     if (s.notes) slide.addNotes(s.notes);
@@ -200,6 +200,43 @@ function frame(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string
 const NUMBERED = /^\s*(\d+|[A-Za-z])[.)]\s/;
 
 /** Lines a paragraph takes in a box w inches wide at fs points (estimated). */
+// Arial Black's letter widths (thousandths of the font size), so a heavy title is sized from what it really needs: a
+// viewer that ignores "shrink text on overflow" (phones, Google Slides) still shows it whole, and no word is ever split.
+const HEAD_W: Record<string, number> = {
+    A: 778, B: 778, C: 778, D: 778, E: 722, F: 667, G: 833, H: 833, I: 389, J: 667, K: 833, L: 667, M: 944, N: 833, O: 833, P: 722, Q: 833, R: 778, S: 722, T: 722, U: 833, V: 778, W: 1000, X: 778, Y: 778, Z: 722,
+    a: 667, b: 667, c: 667, d: 667, e: 667, f: 389, g: 667, h: 667, i: 333, j: 333, k: 667, l: 333, m: 1000, n: 667, o: 667, p: 667, q: 667, r: 444, s: 611, t: 444, u: 667, v: 611, w: 944, x: 667, y: 611, z: 556,
+    ' ': 333, '-': 333, ':': 333, ',': 333, '.': 333, "'": 278, '?': 611, '!': 333, '(': 389, ')': 389, '&': 833, '/': 278,
+};
+/** Width of a text in the heavy title font, in points. */
+function headWidth(t: string, fs: number): number {
+    let u = 0;
+    for (const ch of t) u += HEAD_W[ch] ?? (/[0-9]/.test(ch) ? 667 : /[A-ZÀ-Þ]/.test(ch) ? 778 : 667);
+    return (u / 1000) * fs * 1.04;
+}
+/** Lines a heavy title takes at a size in a box wIn wide; Infinity when one word alone is wider than the box. */
+function headLines(text: string, wIn: number, fs: number): number {
+    const max = wIn * 72 - 2;
+    let lines = 0;
+    let cur = '';
+    for (const w of text.split(/\s+/).filter(Boolean)) {
+        if (headWidth(w, fs) > max) return Infinity;
+        const next = cur ? cur + ' ' + w : w;
+        if (cur && headWidth(next, fs) > max) {
+            lines++;
+            cur = w;
+        } else cur = next;
+    }
+    return lines + (cur ? 1 : 0);
+}
+/** The largest heavy-title size (max down to min, even steps) at which the text fits the box whole. */
+function headFit(text: string, wIn: number, hIn: number, max: number, min: number, spacing = 0.95): number {
+    for (let fs = max; fs > min; fs -= 2) {
+        const n = headLines(text, wIn, fs);
+        if (n !== Infinity && n * fs * spacing * 1.17 <= hIn * 72) return fs;
+    }
+    return min;
+}
+
 function linesOf(text: string, wIn: number, fs: number, widthFactor = 0.53): number {
     const perLine = Math.max(6, Math.floor((wIn * 72 - 10) / (fs * widthFactor)));
     let lines = 1;
@@ -324,8 +361,7 @@ function boldSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: st
     if (pic) photoBlock(slide, pic, data, 0.7, 0.55, 5.6, H - 1.45, language);
     dots(slide, x0, 1.15, theme.accent, 0.12, 1.2);
     if (s.tag) slide.addText(s.tag.toUpperCase(), { x: x0, y: 1.45, w: textW, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: theme.mid || theme.highlight, charSpacing: 2, margin: 0, valign: 'middle', objectName: M.tag });
-    let fs = headline.length <= 50 ? 40 : 30;
-    while (fs > 18 && (linesOf(headline, textW, fs, 0.62) * fs * 1.05) / 72 > 2.2) fs -= 2;
+    const fs = headFit(headline, textW, 2.2, headline.length <= 50 ? 40 : 30, 16, 0.98);
     slide.addText(headline, { x: x0, y: 1.8, w: textW, h: 2.25, fontFace: HEAD, fontSize: fs, color: theme.accent, valign: 'middle', margin: 0, lineSpacingMultiple: 0.98, fit: 'shrink', objectName: M.q });
     if (rest.length) {
         const rf = fitSize(rest, textW, 2.1, 20, 13, 6);
@@ -608,19 +644,15 @@ function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Rec
     const tw = W - x0 - 0.7;
     dots(slide, x0, 0.85, theme.accent, 0.13, tw - 1.6);
     if (s.tag) slide.addText(s.tag.toUpperCase(), { x: x0, y: 1.15, w: tw, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: theme.mid || theme.highlight, charSpacing: 2, margin: 0, valign: 'middle', objectName: M.tag });
-    // Two tones: the words before the last two (lighter), then the last two (bigger, deeper).
-    const words = s.title.toUpperCase().split(/\s+/).filter(Boolean);
-    const cut = words.length > 3 ? words.length - 2 : words.length > 1 ? 1 : 0;
-    const first = words.slice(0, cut).join(' ');
-    const second = words.slice(cut).join(' ');
-    let f2 = 60;
-    while (f2 > 30 && linesOf(second, tw, f2, 0.75) > 2) f2 -= 2;
-    let f1 = Math.min(40, f2 * 0.7);
-    while (f1 > 20 && linesOf(first, tw, f1, 0.75) > 3) f1 -= 2;
-    const runs: TextRun[] = [];
-    if (first) runs.push({ text: first, options: { fontSize: f1, color: theme.mid || theme.highlight, breakLine: true } });
-    runs.push({ text: second, options: { fontSize: f2, color: theme.accent } });
-    slide.addText(runs, { x: x0, y: 1.5, w: tw, h: 2.8, fontFace: HEAD, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, fit: 'shrink', objectName: M.title });
+    // Two tones, as in the reference: a big, deep part (the key words) and a smaller, lighter part. The split and the
+    // sizes are chosen from the real letter widths so the whole title fits its box without shrinking, on whole words,
+    // never breaking at "the", "of", "in"...: the layout with the biggest key words wins.
+    const title = layoutCoverTitle(s.title.toUpperCase(), tw, 2.8);
+    const runs: TextRun[] = title.parts.map((p, i) => ({
+        text: p.text,
+        options: { fontSize: p.size, color: p.big ? theme.accent : theme.mid || theme.highlight, breakLine: i < title.parts.length - 1 },
+    }));
+    slide.addText(runs, { x: x0, y: 1.5, w: tw, h: 2.8, fontFace: HEAD, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title });
     if (s.bullets[0]) {
         slide.addShape('rect', { x: x0 - 0.45, y: 4.6, w: W - x0 + 0.45, h: 1.55, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, objectName: M.panel });
         slide.addText(s.bullets[0], { x: x0, y: 4.7, w: tw - 1.3, h: 1.35, fontFace: FONT, fontSize: 22, bold: true, color: INK, valign: 'middle', margin: 0, fit: 'shrink', objectName: M.subtitle });
@@ -628,11 +660,63 @@ function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Rec
     circleButton(slide, theme, W - 1.55, 5.0, 0.85);
 }
 
+const SMALL_WORD = /^(THE|OF|IN|ON|AT|TO|FOR|AND|OR|A|AN|WITH|BY|FROM|ANG|NG|SA|MGA|AT|NA|NG|KUNG)$/;
+
+/**
+ * The cover title in two tones: the key words big and deep, the rest smaller and lighter, either before or after them.
+ * Every split on whole words is tried; the parts never start or end on a small word ("of", "the", "sa"...); sizes come
+ * from the real letter widths, so it fits the box (w x h inches) without any shrinking.
+ */
+function layoutCoverTitle(text: string, wIn: number, hIn: number): { parts: { text: string; size: number; big: boolean }[] } {
+    const words = text.split(/\s+/).filter(Boolean);
+    const room = hIn * 72;
+    const height = (t: string, fs: number) => headLines(t, wIn, fs) * fs * 0.95 * 1.17;
+    let best: { score: number; parts: { text: string; size: number; big: boolean }[] } | null = null;
+    const consider = (bigText: string, smallText: string, bigFirst: boolean) => {
+        for (let f2 = 64; f2 >= 28; f2 -= 2) {
+            const f1 = Math.max(20, Math.round((f2 * 0.55) / 2) * 2);
+            const lb = headLines(bigText, wIn, f2);
+            const ls = smallText ? headLines(smallText, wIn, f1) : 0;
+            if (lb > 2 || ls > 3 || lb === Infinity || ls === Infinity) continue;
+            if (height(bigText, f2) + (smallText ? height(smallText, f1) : 0) > room) continue;
+            // Bigger key words are better; 2-4 key words read best.
+            const n = bigText.split(' ').length;
+            const smallEnd = smallText.split(' ').pop() || '';
+            const score =
+                f2 -
+                (n > 4 ? 8 : 0) -
+                (n === 1 && words.length > 3 ? 14 : 0) -
+                (/[,;:]$/.test(bigText) ? 10 : 0) -
+                (bigFirst ? 0 : /^(AND|OR|AT|O)$/.test(smallEnd) ? 6 : 0);
+            if (!best || score > best.score) {
+                const big = { text: bigText, size: f2, big: true };
+                const small = { text: smallText, size: f1, big: false };
+                best = { score, parts: smallText ? (bigFirst ? [big, small] : [small, big]) : [big] };
+            }
+            return;
+        }
+    };
+    const small = (w: string) => SMALL_WORD.test(w);
+    if (words.length <= 2) consider(words.join(' '), '', true);
+    for (let cut = 1; cut < words.length; cut++) {
+        const a = words.slice(0, cut);
+        const b = words.slice(cut);
+        // Key words first, the rest after ("TRACKING TYPHOONS" / "IN THE PHILIPPINE AREA OF RESPONSIBILITY"): the key
+        // words neither start nor end on a small word.
+        if (!small(a[0]) && !small(a[a.length - 1])) consider(a.join(' '), b.join(' '), true);
+        // ...or the lighter words first and the key words last ("RESTORING THE" / "FOREST").
+        if (!small(b[0]) && !small(b[b.length - 1])) consider(b.join(' '), a.join(' '), false);
+    }
+    if (best) return best;
+    // Very long titles: one tone, as big as fits.
+    return { parts: [{ text, size: headFit(text, wIn, hIn, 44, 18), big: true }] };
+}
+
 /** A divider (e.g. the test's answer key): the soft band color, five dots, the name in a heavy font, a note under it. */
 function dividerSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide) {
     slide.background = { color: theme.soft };
     dots(slide, 0.9, 2.3, theme.accent, 0.14, 2.2);
-    slide.addText(s.title, { x: 0.9, y: 2.6, w: W - 1.8, h: 1.8, fontFace: HEAD, fontSize: 60, color: theme.accent, align: 'left', valign: 'middle', margin: 0, fit: 'shrink', objectName: M.title });
+    slide.addText(s.title, { x: 0.9, y: 2.6, w: W - 1.8, h: 1.8, fontFace: HEAD, fontSize: headFit(s.title, W - 1.8, 1.8, 60, 24), color: theme.accent, align: 'left', valign: 'middle', margin: 0, fit: 'shrink', objectName: M.title });
     if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.9, y: 4.45, w: W - 1.8, h: 0.7, fontFace: FONT, fontSize: 22, color: INK, align: 'left', valign: 'top', margin: 0, objectName: M.subtitle });
     circleButton(slide, theme, W - 1.7, H - 1.6, 0.85);
 }
