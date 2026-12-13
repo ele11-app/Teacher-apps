@@ -1,0 +1,17 @@
+The page did not answer at first; starting the app again
+PASS Page loads — {"title":"Volkimo","rootChildren":1,"textLength":213,"href":"https://appassets.androidplatform.net/www/index.html"}
+PASS Runs as Android app — object / true
+PASS No outside requests
+PASS Files inside the APK load — manifest.json 200 514 | icon.svg 200 757 | icon.svg 200 757 | manifest.json 200 514 | android-bridge.js 200 2379
+FAIL Camera opens — the page did not answer in time
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 7587 ms
+PASS Back button goes back inside the app — before #back-check, after (none), app open true
+PASS 3D volcano draws on the home screen — webgl 483x757 lost=false
+PASS Lessons open (Words to know) — opened
+PASS World map data is inside the app — page=true canvas=true
+PASS Saved data survives a restart — kept
+Tabs: []
+PASS Screens open — 0 tabs
+
+12 passed, 1 failed
