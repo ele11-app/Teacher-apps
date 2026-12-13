@@ -8,6 +8,8 @@ import { AK } from './activityKit';
 import { diagramLabelBoxes, isPhilippineGrid } from './diagram';
 import type { DiagramSpec } from './diagram';
 import { sheetMapPoints } from './mapPoints';
+import { coordsIn, isReserved, latText, lonText, pointName, practicePath, practicePoints, swapPoint } from './practicePoints';
+import type { PracticePoint } from './practicePoints';
 import { findGamePhase, repeats, tidyPlan, tidySession } from './questions';
 
 export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
@@ -993,83 +995,169 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         return Math.round(Math.abs(l) * 100) / 100 + '°' + (l < 0 ? 'W' : 'E');
     };
     const demoSlides: ComposedSlide[] = [];
+    // "We do" (the class says where each practice point goes) and a path to follow: after the plan's own modelling.
+    const practiceSlides: ComposedSlide[] = [];
     let modelled: DemoPoint | null = null;
     const mp = sheetMapPoints(mats);
     const grid = sheet && sheet.answerGrid && sheet.answerGridPicture ? { spec: sheet.answerGrid, pic: sheet.answerGridPicture } : null;
-    if (demoAt >= 0 && grid && mp) {
-        const tag = sp.flow[demoAt].phase;
-        const isMap = isPhilippineGrid(grid.spec);
-        const all = [...mp.shape, ...mp.others];
-        // The point to model: the one the lesson flow names in this part (e.g. "Point c" or "21°N, 120°E"), else the first.
-        const txt = [...sp.flow[demoAt].teacher, ...sp.flow[demoAt].questions].join(' ');
-        const named = all.find((q) => new RegExp('\\bpoint\\s+' + q.label.replace(/[^\w]/g, '') + '\\b', 'i').test(txt) || (isMap && txt.includes(degLat(q.y)) && txt.includes(degLon(q.x))));
-        const pt = named || all[0];
-        modelled = pt;
-        const where = isMap ? degLat(pt.y) + ', ' + degLon(pt.x) : '(' + pt.x + ', ' + pt.y + ')';
-        const steps = fil0
+    const isMapGrid = !!grid && isPhilippineGrid(grid.spec);
+    const where = (q: { x: number; y: number }) => (isMapGrid ? latText(q.y) + ', ' + lonText(q.x) : '(' + q.x + ', ' + q.y + ')');
+    // Everything the activity, the activity sheet, the test or the exit ticket asks learners to plot or find is
+    // theirs to find: the teacher models and the class practises with other points (the plan's own when they are
+    // free, else clean ones on the same grid).
+    const reserved: { x: number; y: number }[] = [];
+    const actLabels: string[] = [];
+    let free: PracticePoint[] = [];
+    // The plan's slides (by their place in the slide AI's list) that become a plotting simulation, with their point.
+    const plotUse = new Map<number, { pt: DemoPoint; from: { x: number; y: number } | null; label: string }>();
+    const teachUpTo = demoAt >= 0 ? demoAt : -1;
+    if (grid) {
+        if (mp) [...mp.shape, ...mp.others].forEach((q) => {
+            reserved.push({ x: q.x, y: q.y });
+            actLabels.push(q.label);
+        });
+        const keptText = JSON.stringify([game ? game.items : [], mats ? mats.activitySheet : null, d.assessment ? d.assessment.sections : [], pts, sp.formative]);
+        coordsIn(keptText, isMapGrid).forEach((c) => reserved.push({ x: c.x, y: c.y }));
+        const preferred: PracticePoint[] = [];
+        const planTexts = [
+            ...sp.flow.slice(0, teachUpTo + 1).flatMap((ph) => [...ph.teacher, ...ph.questions]),
+            ...(deck ? deck.slides.filter((x) => x.phase <= teachUpTo).map((x) => [x.title, x.question, ...x.bullets, x.answer || ''].join(' ')) : []),
+        ];
+        planTexts.forEach((t) => coordsIn(t, isMapGrid).forEach((c) => preferred.push({ label: pointName(t, c.raw), x: c.x, y: c.y })));
+        // Names like the activity's (a, b... or P1, P2...) are not used for practice points.
+        const clash = (l: string) => !l || actLabels.some((a) => a.toLowerCase() === l.toLowerCase() || a.replace(/\d+$/, '').toLowerCase() === l.toLowerCase());
+        free = practicePoints(grid.spec, reserved, preferred, 9, [...actLabels, ...actLabels.map((a) => a.replace(/\d+$/, ''))]);
+        // Names for the plan's unnamed points and for points that would share a name with the activity's.
+        const spare = ['P', 'Q', 'R', 'T', 'U', 'V', 'W', 'K', 'M', 'N'].filter((l) => !clash(l) && !free.some((f) => f.label === l));
+        free = free.map((f) => (clash(f.label) ? { ...f, label: spare.shift() || f.label } : f));
+        const inside = (c: { x: number; y: number }) => {
+            const g = grid.spec;
+            return c.x > Math.min(g.xMin, g.xMax) && c.x < Math.max(g.xMin, g.xMax) && c.y > Math.min(g.yMin, g.yMax) && c.y < Math.max(g.yMin, g.yMax);
+        };
+        // The plan's worked examples and practice slides about plotting ONE point become simulations on this grid.
+        const plotting = deck
+            ? deck.slides
+                  .map((x, i) => {
+                      if (x.phase > teachUpTo) return null;
+                      const text = [x.title, x.question, ...x.bullets, x.answer || ''].join(' ');
+                      const cs = coordsIn(text, isMapGrid).filter(inside);
+                      const one = cs.filter((c, n) => cs.findIndex((o) => o.x === c.x && o.y === c.y) === n);
+                      if (one.length !== 1 || !/plot|locat|find|mark|point|punto|hanap|marka|i-plot|graph|coordinate|koordinat/i.test(text)) return null;
+                      const t = text.match(/\b(?:point|punto)\s+([A-Za-z]{1,2}\d{0,2})\b/i);
+                      return { i, c: one[0], named: pointName(text, one[0].raw) || (t ? t[1] : '') };
+                  })
+                  .filter((x): x is { i: number; c: { x: number; y: number; raw: string }; named: string } => !!x)
+            : [];
+        // First the plan's own free points (they keep their slides), then stand-ins for the activity's points.
+        plotting.forEach(({ i, c, named }) => {
+            if (isReserved(c, reserved)) return;
+            const k2 = free.findIndex((f) => f.x === c.x && f.y === c.y);
+            const f = k2 >= 0 ? free.splice(k2, 1)[0] : null;
+            plotUse.set(i, { pt: { label: named && !clash(named) ? named : f ? f.label : spare.shift() || 'P', x: c.x, y: c.y }, from: null, label: named });
+        });
+        const planNamed = new Set(plotting.map((x) => x.named.toLowerCase()).filter(Boolean));
+        plotting.forEach(({ i, c, named }) => {
+            if (!isReserved(c, reserved)) return;
+            // the activity's own point: the same task with a new practice point (not one the plan uses elsewhere)
+            const k2 = free.findIndex((f) => !planNamed.has(f.label.toLowerCase()));
+            if (k2 < 0) return;
+            const f = free.splice(k2, 1)[0];
+            plotUse.set(i, { pt: { label: named && !clash(named) ? named : f.label, x: f.x, y: f.y }, from: { x: c.x, y: c.y }, label: named });
+        });
+    }
+    /** The four lines of a plotting simulation (one per click: the task, the longitude, the latitude, the point). */
+    const plotSteps = (pt: DemoPoint, guided: boolean) =>
+        fil0
             ? [
-                  'Hanapin natin ang punto ' + pt.label + ': ' + where + '.',
-                  isMap ? 'Hakbang 1: Hanapin ang ' + degLon(pt.x) + ' sa ibaba (longhitud).' : 'Hakbang 1: Hanapin ang x = ' + pt.x + ' sa pahalang na aksis.',
-                  isMap ? 'Hakbang 2: Hanapin ang ' + degLat(pt.y) + ' sa gilid (latitud).' : 'Hakbang 2: Hanapin ang y = ' + pt.y + ' sa patayong aksis.',
+                  (guided ? 'Ikaw naman: hanapin ang punto ' : 'Hanapin natin ang punto ') + pt.label + ': ' + where(pt) + '.',
+                  isMapGrid ? 'Hakbang 1: Hanapin ang ' + lonText(pt.x) + ' sa ibaba (longhitud).' : 'Hakbang 1: Hanapin ang x = ' + pt.x + ' sa pahalang na aksis.',
+                  isMapGrid ? 'Hakbang 2: Hanapin ang ' + latText(pt.y) + ' sa gilid (latitud).' : 'Hakbang 2: Hanapin ang y = ' + pt.y + ' sa patayong aksis.',
                   'Hakbang 3: Markahan ang punto ' + pt.label + ' kung saan nagtatagpo ang dalawang linya.',
               ]
             : [
-                  "Let's find point " + pt.label + ': ' + where + '.',
-                  isMap ? 'Step 1: Find ' + degLon(pt.x) + ' along the bottom (longitude).' : 'Step 1: Find x = ' + pt.x + ' on the horizontal axis.',
-                  isMap ? 'Step 2: Find ' + degLat(pt.y) + ' along the side (latitude).' : 'Step 2: Find y = ' + pt.y + ' on the vertical axis.',
+                  (guided ? 'Your turn: find point ' : "Let's find point ") + pt.label + ': ' + where(pt) + '.',
+                  isMapGrid ? 'Step 1: Find ' + lonText(pt.x) + ' along the bottom (longitude).' : 'Step 1: Find x = ' + pt.x + ' on the horizontal axis.',
+                  isMapGrid ? 'Step 2: Find ' + latText(pt.y) + ' along the side (latitude).' : 'Step 2: Find y = ' + pt.y + ' on the vertical axis.',
                   'Step 3: Mark point ' + pt.label + ' where the two lines meet.',
               ];
-        demoSlides.push({
-            kind: 'lesson',
-            phase: demoAt,
-            layout: 'picture',
-            tag,
-            title: (fil0 ? 'Pagmomodelo: Pag-plot ng Punto ' : 'Modeling: Plotting Point ') + pt.label,
-            bullets: steps,
-            question: '',
-            notes: (fil0 ? 'I-click para sa bawat hakbang. ' : 'Click for each step. ') + steps.join(' '),
-            picture: grid.pic,
-            numbered: true,
-            demo: { kind: 'plot', spec: grid.spec, point: pt, steps },
-        });
-        // We do: the points appear one per click, after the class says where each goes (not joined yet).
-        const pts = (mp.shape.length >= 3 ? mp.shape : all).slice(0, 8);
-        if (pts.length >= 3) {
+    if (demoAt >= 0 && grid && free.length + plotUse.size > 0) {
+        const tag = sp.flow[demoAt].phase;
+        // I do: the plan's own worked example about plotting (made a simulation below), else one of our own.
+        const planModels = deck ? deck.slides.some((x, i) => plotUse.has(i) && x.layout === 'example' && x.phase === demoAt) : false;
+        if (!planModels && free.length) {
+            const pt = free.shift()!;
+            modelled = pt;
+            const steps = plotSteps(pt, false);
             demoSlides.push({
                 kind: 'lesson',
                 phase: demoAt,
                 layout: 'picture',
                 tag,
-                title: fil0 ? 'Ikaw Naman: Saan ang Bawat Punto?' : 'Your Turn: Where Does Each Point Go?',
-                bullets: pts.map((q) => q.label + ': ' + (isMap ? degLat(q.y) + ', ' + degLon(q.x) : '(' + q.x + ', ' + q.y + ')')),
+                title: (fil0 ? 'Pagmomodelo: Pag-plot ng Punto ' : 'Modeling: Plotting Point ') + pt.label,
+                bullets: steps,
                 question: '',
-                notes: fil0
-                    ? 'Itanong muna kung saan ilalagay ang bawat punto, saka i-click para ipakita ito.'
-                    : 'For each point, ask the class where it goes first, then click to show it.',
+                notes: (fil0 ? 'I-click para sa bawat hakbang. (Hindi ito punto sa gawain: sa mga grupo iyon.) ' : "Click for each step. (Not one of the activity's points: those are for the groups.) ") + steps.join(' '),
                 picture: grid.pic,
-                numbered: false,
-                demo: { kind: 'points', spec: grid.spec, points: pts },
+                numbered: true,
+                demo: { kind: 'plot', spec: grid.spec, point: pt, steps },
             });
         }
-        // A path (e.g. a typhoon's positions in time order): a marker moves along it, leaving a trail.
+        // We do: the class says where each practice point goes, then a click shows it (not joined).
+        const pts3 = free.splice(0, 3);
+        if (pts3.length >= 2) {
+            practiceSlides.push({
+                kind: 'lesson',
+                phase: demoAt,
+                layout: 'picture',
+                tag,
+                title: fil0 ? 'Ikaw Naman: Saan ang Bawat Punto?' : 'Your Turn: Where Does Each Point Go?',
+                bullets: pts3.map((q) => q.label + ': ' + where(q)),
+                question: '',
+                notes: fil0
+                    ? 'Itanong muna kung saan ilalagay ang bawat punto, saka i-click para ipakita ito. Mga punto ito para sa pagsasanay, hindi ang nasa gawain.'
+                    : "For each point, ask the class where it goes first, then click to show it. These are practice points, not the activity's.",
+                picture: grid.pic,
+                numbered: false,
+                demo: { kind: 'points', spec: grid.spec, points: pts3 },
+            });
+        }
+        // A path (e.g. a typhoon's positions in time order): practised on a path of practice points, not the activity's.
         const key = sheet && sheet.answerGridKey;
         if (key && key.shape.length >= 2 && !key.shapeClosed) {
-            const path = key.shape.map((l) => key.points.find((q) => q.label === l)).filter((q): q is DemoPoint => !!q);
-            if (path.length >= 2)
-                demoSlides.push({
-                    kind: 'lesson',
-                    phase: demoAt,
-                    layout: 'picture',
-                    tag,
-                    title: fil0 ? 'Pagsunod sa Landas' : 'Following the Path',
-                    bullets: path.map((q) => q.label + ': ' + (isMap ? degLat(q.y) + ', ' + degLon(q.x) : '(' + q.x + ', ' + q.y + ')')),
-                    question: '',
-                    notes: fil0 ? 'I-click para sundan ang landas mula sa isang punto hanggang sa susunod.' : 'Click to follow the path from one point to the next.',
-                    picture: grid.pic,
-                    demo: { kind: 'track', spec: grid.spec, points: path },
-                });
+            const usedNames = new Set([...actLabels, ...actLabels.map((a) => a.replace(/\d+$/, ''))].map((l) => l.toLowerCase()));
+            const shown = [...demoSlides, ...practiceSlides].flatMap((x) => (x.demo && 'points' in x.demo ? x.demo.points : x.demo && 'point' in x.demo ? [x.demo.point] : []));
+            shown.forEach((q) => usedNames.add(q.label.toLowerCase()));
+            plotUse.forEach((u) => usedNames.add(u.pt.label.toLowerCase()));
+            const base = ['Z', 'K', 'M', 'N', 'H', 'J'].find((b) => !usedNames.has(b.toLowerCase())) || 'Z';
+            const names = [1, 2, 3, 4].map((n) => base + n);
+            const path = practicePath(grid.spec, reserved, [...shown, ...[...plotUse.values()].map((u) => u.pt)], 4, isMapGrid, names);
+            practiceSlides.push({
+                kind: 'lesson',
+                phase: demoAt,
+                layout: 'picture',
+                tag,
+                title: fil0 ? 'Pagsunod sa Landas' : 'Following the Path',
+                bullets: path.map((q) => q.label + ': ' + where(q)),
+                question: '',
+                notes: fil0 ? 'I-click para sundan ang landas mula sa isang punto hanggang sa susunod. (Halimbawang landas, hindi ang nasa gawain.)' : "Click to follow the path from one point to the next. (A practice path, not the activity's.)",
+                picture: grid.pic,
+                demo: { kind: 'track', spec: grid.spec, points: path },
+            });
         }
     }
+    const inQ0 = (q: string) => splitAnswer(q).question;
+    // The activity's, the activity sheet's and the test's own items (a worked example must not be one of them).
+    const arr = <T,>(v: T[] | undefined | null): T[] => (Array.isArray(v) ? v : []);
+    const keptItems = [
+        ...arr(game && game.items).map((it) => String((it as { text?: string }).text || '')),
+        ...arr(mats && mats.activitySheet ? mats.activitySheet.tasks : null).map(String),
+        ...arr(d.assessment && d.assessment.sections).flatMap((sec) => arr(sec.items).map((it) => String((it as { text?: string }).text || ''))),
+    ].filter((t) => t.trim().length > 12);
+    const numbersOf = (t: string) => (t.match(/-?\d+(?:\.\d+)?/g) || []).join(' ');
+    const solvesKept = (problem: string) => {
+        const pn = numbersOf(problem);
+        return keptItems.some((it) => (repeats(problem, it) || repeats(it, problem)) && (!pn || numbersOf(it).includes(pn) || pn.includes(numbersOf(it))));
+    };
     // A cycle or a process drawn as the visual aid: its stages appear one per click.
     const vd = mats && mats.visualAid.diagram;
     const vpic = mats && mats.picture && mats.picture.source === 'diagram' ? mats.picture : null;
@@ -1132,7 +1220,7 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                       ? ['Hanapin ang halaga sa pahalang na aksis.', 'Hanapin ang halaga sa patayong aksis.', 'Markahan kung saan sila nagtatagpo.']
                       : ['Find the value on the horizontal axis.', 'Find the value on the vertical axis.', 'Mark the point where they meet.'],
                 question: '',
-                notes: (fil ? 'Ipakita kung paano iplot ang unang punto bago magtrabaho ang mga grupo. Ito rin ang mapa sa Activity Sheet ' : 'Model plotting the first point with the class before the groups work. This is the same map as on Activity Sheet ') + k + 'C.',
+                notes: (fil ? 'Ipaalala kung paano basahin ang mapa (gumamit ng punto para sa pagsasanay, hindi ang nasa gawain) bago magtrabaho ang mga grupo. Ito rin ang mapa sa Activity Sheet ' : "Remind the class how to read the map (with a practice point, not one of the activity's) before the groups work. This is the same map as on Activity Sheet ") + k + 'C.',
                 picture: gridPic,
                 numbered: true,
             });
@@ -1144,6 +1232,8 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         // slide AI wrote for them would be a second, different version.
         const appMade = (s: { title: string }) => /\b(homework|takdang[- ]aralin|assignment|exit ticket|quick check|mabilisang pagsusuri)\b/i.test(s.title);
         if (p === demoAt) out.push(...demoSlides);
+        // "Your turn" comes after the plan's own modelling and practice slides of this part (after "I do").
+        let practiceAt = p === demoAt ? out.length : -1;
         // The slide AI's own text version of what a simulation now shows (the same point modelled in words, or the
         // visual aid's diagram once more) is left out.
         const shownByDemo = (s: { layout: string; title: string; question: string; bullets: string[]; useVisualAid?: boolean }) => {
@@ -1164,6 +1254,47 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
             .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps') && !appMade(s) && !shownByDemo(s) && !askedElsewhere(s))
             .forEach((s) => {
                 const notes = s.notes + (s.notes ? '\n' : '') + '(' + ph.phase + ', ' + ph.minutes + ' min)';
+                // The plan's worked example or practice about plotting one point: a simulation on the lesson's grid
+                // (with a practice point when the plan used one of the activity's), one step per click.
+                const use = grid ? plotUse.get(deck.slides.indexOf(s)) : undefined;
+                if (use && grid) {
+                    const guided = s.layout !== 'example';
+                    const sw = (t: string) => {
+                        let x = use.from ? swapPoint(t, use.from, use.pt, isMapGrid) : t;
+                        if (use.label && use.label !== use.pt.label) x = x.replace(new RegExp('\\b(point|punto)\\s+' + use.label + '\\b', 'gi'), (_m, w) => w + ' ' + use.pt.label);
+                        return x;
+                    };
+                    const steps = plotSteps(use.pt, guided);
+                    const planSteps = [inQ0(s.question), ...s.bullets].map(sw).filter(Boolean);
+                    out.push({
+                        kind: 'lesson',
+                        phase: p,
+                        layout: 'picture',
+                        tag: ph.phase,
+                        title: sw(s.title) || (fil0 ? 'Pag-plot ng Punto ' : 'Plotting Point ') + use.pt.label,
+                        bullets: steps,
+                        question: '',
+                        notes:
+                            (guided
+                                ? fil0
+                                    ? 'Hayaang subukan muna ng magkapares, saka i-click para tingnan ang bawat hakbang. '
+                                    : 'Let the pairs find it first, then click to check each step. '
+                                : fil0
+                                  ? 'I-click para sa bawat hakbang. '
+                                  : 'Click for each step. ') +
+                            planSteps.join(' ') +
+                            (use.from ? (fil0 ? ' (Ibang punto ito sa ginamit ng gawain, para hindi maibigay ang sagot.)' : " (A different point from the activity's, so its answer is not given away.)") : '') +
+                            '\n' + notes,
+                        picture: grid.pic,
+                        numbered: true,
+                        demo: { kind: 'plot', spec: grid.spec, point: use.pt, steps },
+                    });
+                    if (p === demoAt) practiceAt = out.length;
+                    return;
+                }
+                // Before the activity, a worked example that is one of the activity's (or the test's) own items
+                // would solve it for the class: it is left out (the teacher models with other examples).
+                if (s.layout === 'example' && (actPhase < 0 || p <= actPhase) && solvesKept(splitAnswer(s.question).question || s.title)) return;
                 const picture = s.useVisualAid ? visual || s.picture || null : s.picture || null;
                 // Decks made earlier are checked again: no answer is ever shown next to its question.
                 const inQ = splitAnswer(s.question);
@@ -1199,6 +1330,7 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     });
                 }
             });
+        if (practiceSlides.length && p === demoAt) out.splice(practiceAt, 0, ...practiceSlides);
         // Every guiding question of the plan is on a slide of its phase: those the slide AI left out are added here,
         // word for word, one per slide (the learners' expected responses go in the notes).
         const fil = d.form.language === 'Filipino';
