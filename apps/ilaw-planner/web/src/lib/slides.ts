@@ -68,6 +68,8 @@ export interface SlideTheme {
     highlight: string;
     /** Main text color. */
     text: string;
+    /** Bright complementary accent shown on the main color (tags, stripes); from the board photo. */
+    pop?: string;
 }
 
 /** Fixed themes, checked for contrast (white on accent, dark/text on bg and soft at least 4.5:1). */
@@ -491,6 +493,8 @@ interface SlideLabels {
     check: string;
     checkNote: string;
     exit: string;
+    homework: string;
+    exitNote: string;
     test: string;
     directions: string;
     time: string;
@@ -531,6 +535,8 @@ const LABELS: Record<'English' | 'Filipino', SlideLabels> = {
         check: 'Quick Check',
         checkNote: 'Answer on your own paper.',
         exit: 'Exit Ticket',
+        homework: 'Homework',
+        exitNote: 'Answer on your own paper, on your own.',
         test: 'End-of-Lesson Test',
         directions: 'Directions',
         time: 'Time',
@@ -569,6 +575,8 @@ const LABELS: Record<'English' | 'Filipino', SlideLabels> = {
         check: 'Mabilisang Pagsusuri',
         checkNote: 'Sagutin sa sariling papel.',
         exit: 'Exit Ticket',
+        homework: 'Takdang-Aralin',
+        exitNote: 'Sagutin nang mag-isa sa sariling papel.',
         test: 'Pangwakas na Pagtataya',
         directions: 'Panuto',
         time: 'Oras',
@@ -945,8 +953,11 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         // When the main activity is the group activity on phones, the app's own slides show it (above, and the
         // report-out below): a slide of the steps of the activity written by the slide AI would be a second version.
         const mainGameHere = !!game && game.use === 'main' && p === gamePhase;
+        // Homework, the exit ticket and the quick check are made by the app from the plan, word for word: slides the
+        // slide AI wrote for them would be a second, different version.
+        const appMade = (s: { title: string }) => /\b(homework|takdang[- ]aralin|assignment|exit ticket|quick check|mabilisang pagsusuri)\b/i.test(s.title);
         deck.slides
-            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps'))
+            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps') && !appMade(s))
             .forEach((s) => {
                 const notes = s.notes + (s.notes ? '\n' : '') + '(' + ph.phase + ', ' + ph.minutes + ' min)';
                 const picture = s.useVisualAid ? visual || s.picture || null : s.picture || null;
@@ -1018,10 +1029,17 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     });
                 }
         }
-        if (p === ins.check && sp.formative.tasks.length) {
+        // ONE written check at the end of the lesson, as the plan has it: the exit ticket is the formative check's tasks
+        // (word for word, with their answers after). When the formative check is the phone game, the exit ticket is the
+        // plan's own exit ticket. A task that repeats a guiding question already on the slides is not asked again.
+        const phoneCheck = !!game && game.use === 'assessment';
+        const written = !phoneCheck && sp.formative.tasks.length > 0;
+        const checkAt = written ? (ins.exit >= 0 ? ins.exit : ins.check) : -1;
+        if (p === checkAt) {
             const f = sp.formative;
-            // The plan writes each task with its answer (for the teacher): learners see only the task.
-            const tasks = f.tasks.map(splitAnswer);
+            const asked = out.filter((x) => x.kind === 'lesson' && (x.layout === 'question' || x.layout === 'truefalse')).map((x) => x.question);
+            const tasks = f.tasks.map(splitAnswer).filter((x) => x.question && !asked.some((q) => sameQuestion(x.question, q)));
+            const answers = deck.checkAnswers || [];
             const groups = packItems(
                 tasks.map((x) => x.question),
                 (t) => (t.length > 160 ? 1 : t.length > 90 ? 0.5 : 1 / 3),
@@ -1032,30 +1050,44 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     phase: p,
                     layout: 'steps',
                     tag: ph.phase,
-                    title: L.check + (gi ? ' ' + L.continued : ''),
+                    title: L.exit + (gi ? ' ' + L.continued : ''),
                     bullets: g,
-                    question: gi ? '' : L.checkNote,
+                    question: gi ? '' : L.exitNote,
                     notes: [f.description, f.administration, f.scoring ? 'Scoring: ' + f.scoring : ''].filter(Boolean).join('\n'),
                     numbered: true,
                 }),
             );
-            // The answers come right after the check, on their own slides.
-            const answers = deck.checkAnswers || [];
-            if (answers.some(Boolean) || tasks.some((x) => x.answer)) {
-                const pairs = tasks.map((x, i) => ({ q: x.question, a: answers[i] || x.answer })).filter((x) => x.a);
+            if (tasks.some((x) => x.answer) || answers.some(Boolean)) {
+                const pairs = tasks.map((x) => ({ q: x.question, a: x.answer || answers[f.tasks.map(splitAnswer).findIndex((y) => y.question === x.question)] || '' })).filter((x) => x.a);
                 packItems(pairs, (x) => (x.q.length + x.a.length > 220 ? 1 : x.q.length + x.a.length > 110 ? 0.5 : 1 / 3)).forEach((g, gi) =>
-                    out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.checkAnswers + (gi ? ' ' + L.continued : ''), bullets: [], question: '', notes: '', pairs: g }),
+                    out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.exitAnswer + (gi ? ' ' + L.continued : ''), bullets: [], question: '', notes: '', pairs: g }),
                 );
             }
         }
-        if (p === ins.exit && sp.synthesis.exitTicket) {
+        if (!written && p === ins.exit && sp.synthesis.exitTicket) {
             // The plan writes the exit ticket with its expected answer (for the teacher): the answer gets its own slide.
             const ex = splitAnswer(sp.synthesis.exitTicket);
-            out.push({ kind: 'exit', phase: p, layout: 'question', tag: ph.phase, title: L.exit, bullets: [], question: ex.question, notes: sp.synthesis.closing });
             const exAnswer = splitAnswer(deck.exitAnswer || '').answer || deck.exitAnswer || ex.answer;
+            out.push({
+                kind: 'exit',
+                phase: p,
+                layout: 'question',
+                tag: ph.phase,
+                title: L.exit,
+                bullets: [L.exitNote],
+                question: ex.question,
+                notes: (d.form.language === 'Filipino' ? 'Sasagutin nang mag-isa sa papel.' : 'Learners answer on their own, on paper.') + (exAnswer ? (d.form.language === 'Filipino' ? ' Inaasahang sagot: ' : ' Expected answer: ') + exAnswer : ''),
+            });
             if (exAnswer) {
                 out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.exitAnswer, bullets: answerLines(exAnswer), question: '', notes: '', prompt: ex.question });
             }
+        }
+        // The plan's homework, word for word, last in the last phase of the lesson (not in a test phase).
+        const hw = ((sp.waysForward && sp.waysForward.homework) || '').trim();
+        const hwAt = ins.exit >= 0 ? ins.exit : sp.flow.length - 1;
+        if (p === hwAt && hw && !/^(none|wala)\b/i.test(hw)) {
+            const parts = hw.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map((x) => x.trim()).filter(Boolean);
+            out.push({ kind: 'lesson', phase: p, layout: 'steps', tag: ph.phase, title: L.homework, bullets: parts.length > 1 && parts.length <= 5 ? parts : [hw], question: '', notes: hw, numbered: parts.length > 1 && parts.length <= 5 });
         }
         if (p === ins.pt) pts.forEach((pt) => out.push(...ptaskSlides(pt, L, p)));
         if (p === ins.test && a && a.sections.length) out.push(...testSlides(a.sections, L, p, a.title, a.generalDirections, a.timeMinutes));
