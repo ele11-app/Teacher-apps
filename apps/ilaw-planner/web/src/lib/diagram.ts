@@ -3,7 +3,7 @@
 // Used for visual aids that are maps on a grid, graphs, cycles, processes or
 // timelines, where a photo from the internet is rarely accurate.
 
-import { phMapSvg } from './phMap';
+import { geoFrac, phMapSvg } from './phMap';
 
 export type DiagramKind = 'none' | 'coordinates' | 'bar' | 'line' | 'cycle' | 'flow' | 'timeline';
 export const DIAGRAM_KINDS: DiagramKind[] = ['none', 'coordinates', 'bar', 'line', 'cycle', 'flow', 'timeline'];
@@ -583,4 +583,21 @@ export function diagramSummary(d: DiagramSpec): string {
             d.points.map((p) => (p.label || withUnit(p.x, d.xUnit)) + ' = ' + withUnit(p.y, d.yUnit)).join('; ');
     }
     return (KIND_WORDS[d.kind] + ' drawn by the app (not a photo), "' + d.title + '": ' + body).slice(0, 700);
+}
+
+/**
+ * Where a point (x, y in the grid's own units, or longitude and latitude on a map) falls on the drawn picture, as
+ * fractions (0-1) of its width and height; null for diagrams that are not grids. Used to draw on top of the picture
+ * on slides (a line sliding to a coordinate, a dot dropping onto a crossing).
+ */
+export function pointFrac(spec: DiagramSpec): ((x: number, y: number) => [number, number]) | null {
+    if (spec.kind === 'coordinates' && isPhilippineGrid(spec)) return geoFrac(spec);
+    if (spec.kind === 'coordinates' || spec.kind === 'line') {
+        const pts = spec.points;
+        const ax = axis(spec.xMin, spec.xMax, spec.xStep, pts.map((p) => p.x), false);
+        const ay = axis(spec.yMin, spec.yMax, spec.yStep, pts.map((p) => p.y), false);
+        const p = plotArea();
+        return (x, y) => [(p.left + ((x - ax.min) / (ax.max - ax.min)) * (p.right - p.left)) / W, (p.bottom - ((y - ay.min) / (ay.max - ay.min)) * (p.bottom - p.top)) / H];
+    }
+    return null;
 }

@@ -131,8 +131,8 @@ function regional(x0: number, x1: number, y0: number, y1: number): boolean {
     return x1 - x0 <= 50 && y1 - y0 <= 50 && x0 >= 95 && x1 <= 155 && y0 >= -7 && y1 <= 37;
 }
 
-/** A latitude/longitude map of any range: real coastlines under the grid. */
-export function geoMapSvg(spec: DiagramSpec): { svg: string; width: number; height: number } {
+/** Where everything of a latitude/longitude map is: its size, and where a longitude and latitude fall on it. */
+export function geoLayout(spec: DiagramSpec) {
     // Degrees west and south written as positive numbers with a W or S unit become negative.
     const west = /W/.test(spec.xUnit) && !/E/.test(spec.xUnit);
     const south = /S/.test(spec.yUnit) && !/N/.test(spec.yUnit);
@@ -178,6 +178,22 @@ export function geoMapSvg(spec: DiagramSpec): { svg: string; width: number; heig
     const height = Math.round(top + mh + bottom);
     const X = (lon: number) => left + (lon - x0) * pxPerDeg;
     const Y = (lat: number) => top + (y1 - lat) * pxPerDeg;
+    return { spec, x0, x1, y0, y1, span, local, sx, sy, hasTitle, top, left, right, bottom, pxPerDeg, mw, mh, width, height, X, Y };
+}
+
+/** A longitude and latitude as fractions (0-1) of the map picture's width and height (for shapes drawn over it). */
+export function geoFrac(spec: DiagramSpec): (lon: number, lat: number) => [number, number] {
+    const g = geoLayout(spec);
+    const west = /W/.test(spec.xUnit) && !/E/.test(spec.xUnit);
+    const south = /S/.test(spec.yUnit) && !/N/.test(spec.yUnit);
+    return (lon, lat) => [g.X(west ? -lon : lon) / g.width, g.Y(south ? -lat : lat) / g.height];
+}
+
+/** A latitude/longitude map of any range: real coastlines under the grid. */
+export function geoMapSvg(spec: DiagramSpec): { svg: string; width: number; height: number } {
+    const g = geoLayout(spec);
+    spec = g.spec;
+    const { x0, x1, y0, y1, span, local, sx, sy, hasTitle, top, left, right, pxPerDeg, mw, mh, width, height, X, Y } = g;
     const inMap = (lon: number, lat: number, padDeg = 0) => lon >= x0 + padDeg && lon <= x1 - padDeg && lat >= y0 + padDeg && lat <= y1 - padDeg;
 
     // Rings in hundredths (regional) or tenths (world) of a degree; drawn again 360° left or right where the map

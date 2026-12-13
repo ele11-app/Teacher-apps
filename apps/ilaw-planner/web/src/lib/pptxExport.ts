@@ -2,7 +2,9 @@
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
-import { composeDeck, deckGroups, deckSlideCount, deckStops, themeById } from './slides';
+import { composeDeck, deckGroups, deckSlideCount, deckStops, framesOf, themeById } from './slides';
+import type { Demo } from './slides';
+import { pointFrac } from './diagram';
 import { photoMainColor, themeFromColor } from './palette';
 import type { ComposedSlide, DeckGroup, DeckStop, SlideTheme } from './slides';
 
@@ -150,9 +152,10 @@ function circleButton(slide: Slide, theme: SlideTheme, x: number, y: number, d =
 }
 
 /** A small rounded square in the main color with a white chevron (or a number): the reference's list marker. */
-function chevron(slide: Slide, theme: SlideTheme, x: number, y: number, sq: number, label = '›') {
-    slide.addShape('roundRect', { x, y, w: sq, h: sq, rectRadius: sq * 0.18, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
-    slide.addText(label, { x, y: label === '›' ? y - sq * 0.08 : y, w: sq, h: sq, fontFace: label === '›' ? FONT : HEAD, fontSize: label === '›' ? sq * 58 : sq * 34, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+function chevron(slide: Slide, theme: SlideTheme, x: number, y: number, sq: number, label = '›', hidden = false) {
+    const t = hidden ? 100 : 0;
+    slide.addShape('roundRect', { x, y, w: sq, h: sq, rectRadius: sq * 0.18, fill: { color: theme.accent, transparency: t }, line: { type: 'none' } });
+    slide.addText(label, { x, y: label === '›' ? y - sq * 0.08 : y, w: sq, h: sq, fontFace: label === '›' ? FONT : HEAD, fontSize: label === '›' ? sq * 58 : sq * 34, bold: true, color: 'FFFFFF', transparency: t, align: 'center', valign: 'middle', margin: 0 });
 }
 
 /** A photo as a block with a soft shadow (it does not bleed off the slide). */
@@ -215,9 +218,12 @@ function linesOf(text: string, wIn: number, fs: number, widthFactor = 0.53): num
  * number, for steps) beside each item; two columns when there are 4-6 short items and room for them. Longer lists
  * become plain bulleted text sized to fit.
  */
-function addList(slide: Slide, items: string[], x: number, y: number, w: number, h: number, theme: SlideTheme, numbered: boolean, max = 28) {
+function addList(slide: Slide, items: string[], x: number, y: number, w: number, h: number, theme: SlideTheme, numbered: boolean, max = 28, shown = Infinity) {
     if (!items.length) return;
     const plain = items.every((t) => NUMBERED.test(t));
+    // Step by step (a simulation's frames): every line is placed, the ones not reached yet are invisible, so the layout
+    // never jumps and Morph fades each new line in.
+    if (shown !== Infinity && items.length > 6) items = items.slice(0, 6);
     if (!plain && items.length <= 6) {
         const cols = items.length >= 4 && w > 8 && items.every((t) => t.length <= 70) ? 2 : 1;
         const colGap = 0.4;
@@ -236,8 +242,9 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
             items.slice(r * cols, r * cols + cols).forEach((t, c) => {
                 const ix = x + c * (cw + colGap);
                 const i = r * cols + c;
-                chevron(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + 1) : '›');
-                slide.addText(t, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: INK, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
+                const hide = i >= shown;
+                chevron(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + 1) : '›', hide);
+                slide.addText(t, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: INK, transparency: hide ? 100 : 0, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
             });
             iy += hs[r] + gap;
         }
@@ -267,7 +274,7 @@ function splitTerm(t: string): [string, string] {
  * An answer slide: the question it answers, small and grey; the answer below beside a chevron, bold, in the main color.
  * For a list of questions (the exit ticket), each question with its answer under it.
  */
-function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: number, bodyH: number, textW: number, left = 0.6) {
+function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: number, bodyH: number, textW: number, left = 0.6, shown = Infinity) {
     if (s.pairs && s.pairs.length) {
         const paras: string[] = [];
         s.pairs.forEach((p) => paras.push(p.q, '→ ' + p.a));
@@ -301,7 +308,7 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
         const fs = fitSize(s.bullets, textW - 1.5, h - 0.4, 34, 18, 0);
         slide.addText(s.bullets[0], { x: left + 1.1, y: y + 0.2, w: textW - 1.4, h: h - 0.4, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, valign: 'middle', margin: 0, objectName: ANIM_SHAPE });
     } else {
-        addList(slide, s.bullets, left + 0.35, y + 0.3, textW - 0.7, h - 0.6, theme, !!s.numbered, 26);
+        addList(slide, s.bullets, left + 0.35, y + 0.3, textW - 0.7, h - 0.6, theme, !!s.numbered, 26, shown);
     }
 }
 
@@ -329,7 +336,83 @@ function boldSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: st
     if (s.notes) slide.addNotes(s.notes);
 }
 
-function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, pics: Record<string, string>, language: string, extra: PictureRef | null) {
+/**
+ * A simulation drawn over a grid or map picture (box = where the picture is on the slide), for frame f:
+ * plot  - the x line slides up, then the y line slides across, then the dot drops onto the crossing with its label;
+ * points - the points appear one per frame; track - a marker moves from point to point, leaving a trail.
+ * Every shape is drawn in every frame (invisible until its turn), so the shapes match from frame to frame and Morph
+ * moves, grows and fades them.
+ */
+function drawGridDemo(slide: Slide, theme: SlideTheme, demo: Demo, f: number, box: { x: number; y: number; w: number; h: number }) {
+    if (demo.kind !== 'plot' && demo.kind !== 'points' && demo.kind !== 'track') return;
+    const frac = pointFrac(demo.spec);
+    if (!frac) return;
+    const at = (x: number, y: number) => {
+        const [fx, fy] = frac(x, y);
+        return { x: box.x + fx * box.w, y: box.y + fy * box.h };
+    };
+    const xs = [demo.spec.xMin, demo.spec.xMax];
+    const ys = [demo.spec.yMin, demo.spec.yMax];
+    const pop = theme.highlight;
+    const dot = (p: { x: number; y: number }, d: number, color: string, show: boolean) =>
+        slide.addShape('ellipse', { x: p.x - (show ? d : 0.01) / 2, y: p.y - (show ? d : 0.01) / 2, w: show ? d : 0.01, h: show ? d : 0.01, fill: { color, transparency: show ? 0 : 100 }, line: show ? { color: 'FFFFFF', width: 2 } : { type: 'none' } });
+    const label = (p: { x: number; y: number }, text: string, show: boolean) =>
+        slide.addText(text, { x: p.x + 0.12, y: p.y - 0.5, w: Math.max(0.5, text.length * 0.16 + 0.25), h: 0.36, fontFace: FONT, fontSize: 15, bold: true, color: theme.accent, fill: { color: 'FFFFFF', transparency: show ? 10 : 100 }, transparency: show ? 0 : 100, align: 'center', valign: 'middle', margin: 0 });
+    if (demo.kind === 'plot') {
+        const pt = demo.point;
+        const c = at(pt.x, pt.y);
+        const bottom = at(pt.x, Math.min(...ys)).y;
+        const top = at(pt.x, Math.max(...ys)).y;
+        const leftX = at(Math.min(...xs), pt.y).x;
+        const rightX = at(Math.max(...xs), pt.y).x;
+        const t = 0.06;
+        // Step 1: the longitude (x) line grows up from the bottom edge.
+        slide.addShape('rect', f >= 1 ? { x: c.x - t / 2, y: top, w: t, h: bottom - top, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } } : { x: c.x - t / 2, y: bottom - 0.01, w: t, h: 0.01, fill: { color: theme.accent, transparency: 100 }, line: { color: theme.accent, width: 0 } });
+        // Step 2: the latitude (y) line grows across from the left edge.
+        slide.addShape('rect', f >= 2 ? { x: leftX, y: c.y - t / 2, w: rightX - leftX, h: t, fill: { color: pop }, line: { color: pop, width: 0 } } : { x: leftX, y: c.y - t / 2, w: 0.01, h: t, fill: { color: pop, transparency: 100 }, line: { color: pop, width: 0 } });
+        // Step 3: the dot drops onto the crossing, with its name.
+        dot(c, 0.34, theme.accent, f >= 3);
+        label(c, pt.label, f >= 3);
+        return;
+    }
+    if (demo.kind === 'points') {
+        demo.points.forEach((p, k) => {
+            const c = at(p.x, p.y);
+            dot(c, 0.28, theme.accent, k < f);
+            label(c, p.label, k < f);
+        });
+        return;
+    }
+    // track: the trail first (under the marker), then the points, then the marker.
+    const cs = demo.points.map((p) => at(p.x, p.y));
+    for (let k = 0; k + 1 < cs.length; k++) {
+        const a = cs[k];
+        const b = cs[k + 1];
+        const show = k < f;
+        slide.addShape('line', { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.max(0.01, Math.abs(b.x - a.x)), h: Math.max(0.01, Math.abs(b.y - a.y)), flipH: b.x < a.x !== b.y < a.y ? true : undefined, line: { color: theme.accent, width: 3, dashType: 'dash', transparency: show ? 0 : 100 } } as PptxGenJS.ShapeProps);
+    }
+    cs.forEach((c, k) => {
+        dot(c, 0.22, theme.accent, k <= f);
+        label(c, demo.points[k].label, k <= f);
+    });
+    const m = cs[Math.min(f, cs.length - 1)];
+    slide.addShape('ellipse', { x: m.x - 0.26, y: m.y - 0.26, w: 0.52, h: 0.52, fill: { color: pop, transparency: 15 }, line: { color: 'FFFFFF', width: 2.5 } });
+}
+
+/** The stages of a cycle or process drawing appear one per frame: the ones not reached yet are covered (box = picture). */
+function drawReveal(slide: Slide, demo: Demo, f: number, box: { x: number; y: number; w: number; h: number }) {
+    if (demo.kind !== 'reveal') return;
+    demo.boxes.forEach((b, k) => {
+        const pad = 0.012;
+        const x = box.x + (b.x - b.w / 2 - pad) * box.w;
+        const y = box.y + (b.y - b.h / 2 - pad) * box.h;
+        slide.addShape('rect', { x, y, w: (b.w + 2 * pad) * box.w, h: (b.h + 2 * pad) * box.h, fill: { color: 'FFFFFF', transparency: k < f ? 100 : 0 }, line: { color: 'FFFFFF', width: 0 } });
+    });
+}
+
+function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, pics: Record<string, string>, language: string, extra: PictureRef | null, fno = 0) {
+    // In a step-by-step simulation, how many of the slide's lines are shown in this frame.
+    const shownLines = !s.demo ? undefined : s.demo.kind === 'plot' ? fno + 1 : s.demo.kind === 'points' ? fno : s.demo.kind === 'track' ? fno + 1 : s.demo.kind === 'list' ? fno + 1 : undefined;
     const own = s.picture && pics[s.picture.id] ? s.picture : null;
     let layout = s.layout;
     if (layout === 'picture' && !own) layout = 'bullets';
@@ -361,10 +444,12 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         frame(slide, theme, s, footer, W - 0.6, x2);
         slide.addShape('rect', { x: mx, y: my, w: mw, h: mh, fill: { color: 'FFFFFF' }, line: { color: LINE, width: 0.75 }, objectName: M.picFrame });
         slide.addImage({ data: data0(pic), x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08, objectName: M.pic });
+        if (s.demo) drawGridDemo(slide, theme, s.demo, fno, { x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08 });
+        if (s.demo) drawReveal(slide, s.demo, fno, { x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08 });
         const t2 = 2.45;
         const w2 = W - 0.6 - x2;
         if (s.question) slide.addText(s.question, { x: x2, y: t2, w: w2, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
-        addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, H - t2 - 0.8 - (s.question ? 1.4 : 0), theme, !!s.numbered, s.bullets.length > 6 ? 16 : 20);
+        addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, H - t2 - 1.0 - (s.question ? 1.4 : 0), theme, !!s.numbered, s.bullets.length > 6 ? 16 : 20, shownLines);
         return;
     }
     if (layout === 'picture' && pic && !isPhoto(pic)) {
@@ -374,11 +459,17 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         const hasText = s.bullets.length > 0 || !!s.question;
         const dw = hasText ? 7.9 : W - 1.2;
         addPicture(slide, pic, data0(pic), 0.6, t2, dw, h2, language);
+        if (s.demo) {
+            // Where addPicture put the drawing (kept whole inside its panel).
+            const b = contain(pic, 0.6 + 0.15, t2 + 0.15, dw - 0.3, h2 - 0.3);
+            drawGridDemo(slide, theme, s.demo, fno, b);
+            drawReveal(slide, s.demo, fno, b);
+        }
         if (hasText) {
             const x2 = 0.6 + dw + 0.4;
             const w2 = W - 0.6 - x2;
             if (s.question) slide.addText(s.question, { x: x2, y: t2, w: w2, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
-            addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, h2 - (s.question ? 1.4 : 0), theme, false, 22);
+            addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, h2 - (s.question ? 1.4 : 0), theme, false, 22, shownLines);
         }
         return;
     }
@@ -446,7 +537,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         return;
     }
     if (layout === 'answer') {
-        answerBody(slide, s, theme, top, bodyH, textW, left);
+        answerBody(slide, s, theme, top, bodyH, textW, left, shownLines);
         return;
     }
     if (layout === 'terms') {
@@ -493,10 +584,10 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     }
     if (layout === 'example') {
         slide.addShape('roundRect', { x: left, y: y - 0.05, w: tw, h: h + 0.1, rectRadius: 0.12, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.16, blur: 9, offset: 3, angle: 90 }, objectName: M.panel });
-        addList(slide, items, left + 0.25, y + 0.15, tw - 0.5, h - 0.3, theme, true, 28);
+        addList(slide, items, left + 0.25, y + 0.15, tw - 0.5, h - 0.3, theme, true, 28, shownLines);
         return;
     }
-    addList(slide, items, left, y, tw, h, theme, numbered);
+    addList(slide, items, left, y, tw, h, theme, numbered, 28, shownLines);
 }
 
 /**
@@ -743,6 +834,11 @@ function layoutJourney(slides: ComposedSlide[], groups: DeckGroup[], stops: Deck
     stops.forEach((st, i) => {
         const nextCard = stops.slice(i + 1).find((x) => 'card' in x) as { card: number } | undefined;
         const prev = poses[i - 1];
+        // The next frame of the same card: the camera stays where it is (only the card's contents change).
+        if ('card' in st && st.frame > 0 && prev) {
+            poses.push({ ...prev });
+            return;
+        }
         const r = 'card' in st ? cardR[st.card] : ((prev ? prev.r : 0) + (nextCard ? cardR[nextCard.card] : 0)) / 2;
         const k = 'card' in st ? cardK[st.card] : 1;
         const w = 'post' in st ? postW(st.post) : undefined;
@@ -889,7 +985,7 @@ function journeyDeck(
     pptx: PptxGenJS,
     slides: ComposedSlide[],
     theme: SlideTheme,
-    draw: (slide: Slide, s: ComposedSlide) => void,
+    draw: (slide: Slide, s: ComposedSlide, frame: number) => void,
     language: string,
     tween = 0,
     photos: { ref: PictureRef; data: string }[] = [],
@@ -954,7 +1050,8 @@ function journeyDeck(
     for (let i = 0; i + 1 < poses.length; i++) {
         const a = poses[i];
         const b = poses[i + 1];
-        const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 1.1));
+        const len = Math.hypot(b.x - a.x, b.y - a.y);
+        const n = len < 0.01 ? 0 : Math.max(2, Math.round(len / 1.1));
         segDots.push(Array.from({ length: n }, (_, q) => ({ x: a.x + ((b.x - a.x) * q) / n, y: a.y + ((b.y - a.y) * q) / n })));
     }
 
@@ -1027,10 +1124,16 @@ function journeyDeck(
                 });
             });
         });
+        // Each card once: the frame of the stop the camera rests on, else the frame of the nearest stop showing it.
+        const cardAt = new Map<number, number>();
+        near.forEach((i) => {
+            const st = stops[i];
+            if ('card' in st && (!cardAt.has(st.card) || i === primary)) cardAt.set(st.card, i);
+        });
         near.forEach((i) => {
             const st = stops[i];
             if ('post' in st) drawPost(slide, cam, i, st.post);
-            else draw(cardOnBoard(slide, cam, poses[i], st.card, i === primary, cardColor(slides[st.card]), i + 1), slides[st.card]);
+            else if (cardAt.get(st.card) === i) draw(cardOnBoard(slide, cam, poses[i], st.card, i === primary, cardColor(slides[st.card]), i + 1), slides[st.card], st.frame);
         });
         if (photoCredit) {
             slide.addText(photoCredit, {
@@ -1133,7 +1236,7 @@ export function deckFromSlides(
     slides.forEach((x) => {
         if (x.layout === 'statement' && lessonPhotos.length) extraOf.set(x, lessonPhotos[bold++ % lessonPhotos.length]);
     });
-    const draw = (slide: Slide, s: ComposedSlide) => {
+    const draw = (slide: Slide, s: ComposedSlide, frame = 0) => {
         if (s.layout === 'title') titleSlide(slide, theme, s, pics, lang, lessonPhotos.find((x) => !s.picture || x.id !== s.picture.id) || null);
         else if (s.layout === 'divider') dividerSlide(slide, theme, s);
         else if (s.layout === 'table' || s.layout === 'matching') tableSlide(slide, theme, s, footer);
@@ -1145,10 +1248,13 @@ export function deckFromSlides(
             const roundPic = s.picture && isPhoto(s.picture) && lessonPhotos.length && idx % 2 === 0
                 ? lessonPhotos.find((x) => x.id !== s.picture!.id) || null
                 : textOnly && lessonPhotos.length ? lessonPhotos[idx % lessonPhotos.length] : null;
-            lessonSlide(slide, theme, s, footer, pics, lang, extraOf.get(s) || roundPic);
+            lessonSlide(slide, theme, s, footer, pics, lang, extraOf.get(s) || roundPic, frame);
         }
     };
-    if (style === 'classic') slides.forEach((s) => draw(pptx.addSlide(), s));
+    // A slide with a simulation is shown once per frame (one click each); Morph animates the changes.
+    if (style === 'classic') slides.forEach((s) => {
+        for (let f = 0; f < framesOf(s); f++) draw(pptx.addSlide(), s, f);
+    });
     else journeyDeck(pptx, slides, theme, draw, lang, tween, boardPics.map((p) => ({ ref: p, data: pics[p.id] })).filter((p) => !!p.data));
 }
 

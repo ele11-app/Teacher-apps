@@ -5,7 +5,9 @@
 import type { GroupActivity, PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
 import { visualAidPictureText } from './normalize';
 import { AK } from './activityKit';
-import { isPhilippineGrid } from './diagram';
+import { diagramLabelBoxes, isPhilippineGrid } from './diagram';
+import type { DiagramSpec } from './diagram';
+import { sheetMapPoints } from './mapPoints';
 
 export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
 export const SLIDE_LAYOUTS: SlideLayout[] = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
@@ -488,6 +490,41 @@ export interface ComposedSlide {
     prompt?: string;
     /** Answer slides for a list of questions (e.g., the Quick Check). */
     pairs?: { q: string; a: string }[];
+    /** A teacher-led simulation: the slide is shown in several frames (one per click), Morph animating the changes. */
+    demo?: Demo;
+}
+
+/** A point on a grid or map (x = longitude, y = latitude on a map). */
+export interface DemoPoint {
+    label: string;
+    x: number;
+    y: number;
+}
+
+/**
+ * The teacher-led simulations, made from the lesson's own data so they work for any topic:
+ * - plot: modelling one point (the x line slides up, the y line slides across, the dot drops onto the crossing);
+ * - points: the points appear one per click (learners say where each goes first);
+ * - track: a marker moves from point to point leaving a trail (e.g. a typhoon's path);
+ * - reveal: the stages of a cycle or process appear one per click (boxes as fractions of the picture);
+ * - list: the slide's steps appear one per click (worked solutions, modelled procedures).
+ */
+export type Demo =
+    | { kind: 'plot'; spec: DiagramSpec; point: DemoPoint; steps: string[] }
+    | { kind: 'points'; spec: DiagramSpec; points: DemoPoint[] }
+    | { kind: 'track'; spec: DiagramSpec; points: DemoPoint[] }
+    | { kind: 'reveal'; boxes: { x: number; y: number; w: number; h: number; label: string; detail: string }[] }
+    | { kind: 'list' };
+
+/** How many PowerPoint slides (clicks) a slide takes: one, or one per frame of its simulation. */
+export function framesOf(s: ComposedSlide): number {
+    const d = s.demo;
+    if (!d) return 1;
+    if (d.kind === 'plot') return 4;
+    if (d.kind === 'points') return d.points.length + 1;
+    if (d.kind === 'track') return d.points.length;
+    if (d.kind === 'reveal') return d.boxes.length + 1;
+    return Math.max(1, s.bullets.length);
 }
 
 interface SlideLabels {
@@ -955,6 +992,115 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         if (game && game.use === 'assessment' && sp.formative.scoring) ks.push({ kind: 'answer', phase: p, layout: 'bullets', tag, title: fil ? 'Gabay sa Pagmamarka' : 'Scoring Guide', bullets: lines(sp.formative.scoring).slice(0, 6), question: '', notes: '' });
         return ks;
     };
+
+    // ---- Teacher-led simulations (one card, a frame per click), made from the lesson's own data, for any topic ----
+    const modelAt = sp.flow.findIndex((ph) => /guided|model|explicit|demonstrat|\bi do\b|pagmomodelo|ginabayan|explor/i.test(ph.phase));
+    const demoAt = modelAt >= 0 ? modelAt : actPhase > 0 ? actPhase - 1 : actPhase;
+    const degLat = (v: number) => Math.round(Math.abs(v) * 100) / 100 + '°' + (v < 0 ? 'S' : 'N');
+    const degLon = (v: number) => {
+        const l = ((((v + 180) % 360) + 360) % 360) - 180;
+        return Math.round(Math.abs(l) * 100) / 100 + '°' + (l < 0 ? 'W' : 'E');
+    };
+    const demoSlides: ComposedSlide[] = [];
+    let modelled: DemoPoint | null = null;
+    const mp = sheetMapPoints(mats);
+    const grid = sheet && sheet.answerGrid && sheet.answerGridPicture ? { spec: sheet.answerGrid, pic: sheet.answerGridPicture } : null;
+    if (demoAt >= 0 && grid && mp) {
+        const tag = sp.flow[demoAt].phase;
+        const isMap = isPhilippineGrid(grid.spec);
+        const all = [...mp.shape, ...mp.others];
+        // The point to model: the one the lesson flow names in this part (e.g. "Point c" or "21°N, 120°E"), else the first.
+        const txt = [...sp.flow[demoAt].teacher, ...sp.flow[demoAt].questions].join(' ');
+        const named = all.find((q) => new RegExp('\\bpoint\\s+' + q.label.replace(/[^\w]/g, '') + '\\b', 'i').test(txt) || (isMap && txt.includes(degLat(q.y)) && txt.includes(degLon(q.x))));
+        const pt = named || all[0];
+        modelled = pt;
+        const where = isMap ? degLat(pt.y) + ', ' + degLon(pt.x) : '(' + pt.x + ', ' + pt.y + ')';
+        const steps = fil0
+            ? [
+                  'Hanapin natin ang punto ' + pt.label + ': ' + where + '.',
+                  isMap ? 'Hakbang 1: Hanapin ang ' + degLon(pt.x) + ' sa ibaba (longhitud).' : 'Hakbang 1: Hanapin ang x = ' + pt.x + ' sa pahalang na aksis.',
+                  isMap ? 'Hakbang 2: Hanapin ang ' + degLat(pt.y) + ' sa gilid (latitud).' : 'Hakbang 2: Hanapin ang y = ' + pt.y + ' sa patayong aksis.',
+                  'Hakbang 3: Markahan ang punto ' + pt.label + ' kung saan nagtatagpo ang dalawang linya.',
+              ]
+            : [
+                  "Let's find point " + pt.label + ': ' + where + '.',
+                  isMap ? 'Step 1: Find ' + degLon(pt.x) + ' along the bottom (longitude).' : 'Step 1: Find x = ' + pt.x + ' on the horizontal axis.',
+                  isMap ? 'Step 2: Find ' + degLat(pt.y) + ' along the side (latitude).' : 'Step 2: Find y = ' + pt.y + ' on the vertical axis.',
+                  'Step 3: Mark point ' + pt.label + ' where the two lines meet.',
+              ];
+        demoSlides.push({
+            kind: 'lesson',
+            phase: demoAt,
+            layout: 'picture',
+            tag,
+            title: (fil0 ? 'Pagmomodelo: Pag-plot ng Punto ' : 'Modeling: Plotting Point ') + pt.label,
+            bullets: steps,
+            question: '',
+            notes: (fil0 ? 'I-click para sa bawat hakbang. ' : 'Click for each step. ') + steps.join(' '),
+            picture: grid.pic,
+            numbered: true,
+            demo: { kind: 'plot', spec: grid.spec, point: pt, steps },
+        });
+        // We do: the points appear one per click, after the class says where each goes (not joined yet).
+        const pts = (mp.shape.length >= 3 ? mp.shape : all).slice(0, 8);
+        if (pts.length >= 3) {
+            demoSlides.push({
+                kind: 'lesson',
+                phase: demoAt,
+                layout: 'picture',
+                tag,
+                title: fil0 ? 'Ikaw Naman: Saan ang Bawat Punto?' : 'Your Turn: Where Does Each Point Go?',
+                bullets: pts.map((q) => q.label + ': ' + (isMap ? degLat(q.y) + ', ' + degLon(q.x) : '(' + q.x + ', ' + q.y + ')')),
+                question: '',
+                notes: fil0
+                    ? 'Itanong muna kung saan ilalagay ang bawat punto, saka i-click para ipakita ito.'
+                    : 'For each point, ask the class where it goes first, then click to show it.',
+                picture: grid.pic,
+                numbered: false,
+                demo: { kind: 'points', spec: grid.spec, points: pts },
+            });
+        }
+        // A path (e.g. a typhoon's positions in time order): a marker moves along it, leaving a trail.
+        const key = sheet && sheet.answerGridKey;
+        if (key && key.shape.length >= 2 && !key.shapeClosed) {
+            const path = key.shape.map((l) => key.points.find((q) => q.label === l)).filter((q): q is DemoPoint => !!q);
+            if (path.length >= 2)
+                demoSlides.push({
+                    kind: 'lesson',
+                    phase: demoAt,
+                    layout: 'picture',
+                    tag,
+                    title: fil0 ? 'Pagsunod sa Landas' : 'Following the Path',
+                    bullets: path.map((q) => q.label + ': ' + (isMap ? degLat(q.y) + ', ' + degLon(q.x) : '(' + q.x + ', ' + q.y + ')')),
+                    question: '',
+                    notes: fil0 ? 'I-click para sundan ang landas mula sa isang punto hanggang sa susunod.' : 'Click to follow the path from one point to the next.',
+                    picture: grid.pic,
+                    demo: { kind: 'track', spec: grid.spec, points: path },
+                });
+        }
+    }
+    // A cycle or a process drawn as the visual aid: its stages appear one per click.
+    const vd = mats && mats.visualAid.diagram;
+    const vpic = mats && mats.picture && mats.picture.source === 'diagram' ? mats.picture : null;
+    let revealed = false;
+    if (demoAt >= 0 && vd && vpic && (vd.kind === 'cycle' || vd.kind === 'flow')) {
+        const boxes = diagramLabelBoxes(vd).map((b) => ({ x: b.x / 100, y: b.y / 100, w: b.w / 100, h: b.h / 100, label: b.label, detail: b.detail }));
+        if (boxes.length >= 3) {
+            revealed = true;
+            demoSlides.push({
+                kind: 'lesson',
+                phase: demoAt,
+                layout: 'picture',
+                tag: sp.flow[demoAt].phase,
+                title: vd.title || mats!.visualAid.title,
+                bullets: [],
+                question: '',
+                notes: (fil0 ? 'I-click para sa bawat yugto: ' : 'Click for each stage: ') + boxes.map((b, i) => i + 1 + '. ' + b.label + (b.detail ? ' – ' + b.detail : '')).join(' '),
+                picture: vpic,
+                demo: { kind: 'reveal', boxes },
+            });
+        }
+    }
     for (let p = 0; p < sp.flow.length; p++) {
         const ph = sp.flow[p];
         if (p === routineAt) out.push(...routine(p));
@@ -1006,8 +1152,18 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
         // Homework, the exit ticket and the quick check are made by the app from the plan, word for word: slides the
         // slide AI wrote for them would be a second, different version.
         const appMade = (s: { title: string }) => /\b(homework|takdang[- ]aralin|assignment|exit ticket|quick check|mabilisang pagsusuri)\b/i.test(s.title);
+        if (p === demoAt) out.push(...demoSlides);
+        // The slide AI's own text version of what a simulation now shows (the same point modelled in words, or the
+        // visual aid's diagram once more) is left out.
+        const shownByDemo = (s: { layout: string; title: string; question: string; bullets: string[]; useVisualAid?: boolean }) => {
+            if (p !== demoAt) return false;
+            if (revealed && s.useVisualAid && s.layout === 'picture') return true;
+            if (!modelled) return false;
+            const t = [s.title, s.question, ...s.bullets].join(' ');
+            return (s.layout === 'example' || s.layout === 'problem') && t.includes(degLat(modelled.y)) && t.includes(degLon(modelled.x));
+        };
         deck.slides
-            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps') && !appMade(s))
+            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps') && !appMade(s) && !shownByDemo(s))
             .forEach((s) => {
                 const notes = s.notes + (s.notes ? '\n' : '') + '(' + ph.phase + ', ' + ph.minutes + ' min)';
                 const picture = s.useVisualAid ? visual || s.picture || null : s.picture || null;
@@ -1019,13 +1175,16 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     const steps = s.bullets.length ? s.bullets : inQ.answer ? [inQ.answer] : [];
                     out.push({ kind: 'lesson', phase: p, layout: 'problem', tag: ph.phase, title: s.title || L.example, bullets: [], question: problem, notes, picture });
                     if (steps.length) {
-                        out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.solution, bullets: steps, question: '', notes: '', prompt: problem, numbered: steps.length > 1 });
+                        // A worked solution with several steps: one step per click, as the teacher works it out.
+                        out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.solution, bullets: steps, question: '', notes: '', prompt: problem, numbered: steps.length > 1, demo: steps.length >= 2 && steps.length <= 6 ? { kind: 'list' } : undefined });
                     }
                     return;
                 }
                 const ask = s.layout === 'question' || s.layout === 'truefalse';
                 const shown = ask ? s.bullets.map((b) => splitAnswer(b).question).filter((b) => !ANSWER_LINE.test(b)) : s.bullets;
-                out.push({ kind: 'lesson', phase: p, layout: s.layout, tag: ph.phase, title: s.title, bullets: shown, question: inQ.question, notes, picture, numbered: s.layout === 'steps' });
+                // In the teacher-led part, a list of steps appears one step per click, as the teacher models them.
+                const stepByStep = p === demoAt && s.layout === 'steps' && shown.length >= 2 && shown.length <= 6;
+                out.push({ kind: 'lesson', phase: p, layout: s.layout, tag: ph.phase, title: s.title, bullets: shown, question: inQ.question, notes, picture, numbered: s.layout === 'steps', demo: stepByStep ? { kind: 'list' } : undefined });
                 const answer = s.answer || inQ.answer || answerFromNotes(s.notes);
                 if (ask && answer) {
                     const lines = answerLines(answer);
@@ -1224,13 +1383,16 @@ export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
  * signpost with the part's name (the camera stops on it so the class can read it). The opening and the answer key
  * (which has its own divider) have no signpost.
  */
-export type DeckStop = { card: number; group: number } | { post: number };
+export type DeckStop = { card: number; group: number; frame: number } | { post: number };
 
+/** Every PowerPoint slide of the deck in order: signposts and cards, a card with a simulation once per frame. */
 export function deckStops(slides: ComposedSlide[]): DeckStop[] {
     const out: DeckStop[] = [];
     deckGroups(slides).forEach((g, gi) => {
         if (g.key !== 'intro' && g.key !== 'key' && g.label) out.push({ post: gi });
-        g.cards.forEach((c) => out.push({ card: c, group: gi }));
+        g.cards.forEach((c) => {
+            for (let f = 0; f < framesOf(slides[c]); f++) out.push({ card: c, group: gi, frame: f });
+        });
     });
     return out;
 }
