@@ -1384,21 +1384,25 @@ function splitTerm(t: string): [string, string] {
  * An answer slide: the question it answers, small and grey; the answer below beside a chevron, bold, in the main color.
  * For a list of questions (the exit ticket), each question with its answer under it.
  */
-function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: number, bodyH: number, textW: number, left = 0.6, shown = Infinity) {
+function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: number, bodyH: number, textW: number, left = 0.6, shown = Infinity, fno = Infinity) {
     if (s.pairs && s.pairs.length) {
         const paras: string[] = [];
         s.pairs.forEach((p) => paras.push(p.q, '→ ' + p.a));
         const fs = fitSize(paras, textW - 0.9, bodyH, 24, 13, 4);
         let y = top;
         const per = bodyH / s.pairs.length;
-        s.pairs.forEach((p) => {
-            SK.marker(slide, theme, left, y + 0.04, 0.4, '›', false);
+        // Question i shows on click 2i (the class answers it), its answer on click 2i + 1; everything is drawn on
+        // every click (hidden until its turn), so the slide glides from one click to the next.
+        s.pairs.forEach((p, i) => {
+            const q = 2 * i <= fno;
+            const a = 2 * i + 1 <= fno;
+            SK.marker(slide, theme, left, y + 0.04, 0.4, '›', !q);
             slide.addText(
                 [
-                    { text: p.q, options: { color: GRAY, fontSize: fs * 0.85, breakLine: true, paraSpaceAfter: 2 } },
-                    { text: p.a, options: { color: theme.accent, bold: true, fontSize: fs } },
+                    { text: p.q, options: { color: GRAY, fontSize: fs * 0.85, breakLine: true, paraSpaceAfter: 2, transparency: q ? 0 : 100 } },
+                    { text: p.a, options: { color: theme.accent, bold: true, fontSize: fs, transparency: a ? 0 : 100 } },
                 ],
-                { x: left + 0.6, y, w: textW - 0.6, h: per - 0.1, fontFace: FONT, valign: 'top', margin: 0, objectName: ANIM_LINES },
+                { x: left + 0.6, y, w: textW - 0.6, h: per - 0.1, fontFace: FONT, valign: 'top', margin: 0 },
             );
             y += per;
         });
@@ -1486,26 +1490,29 @@ function drawGridDemo(slide: Slide, theme: SlideTheme, demo: Demo, f: number, bo
         return;
     }
     if (demo.kind === 'points') {
+        // Point k's coordinates show on click 2k (the class says where it goes), the point itself on click 2k + 1.
         demo.points.forEach((p, k) => {
             const c = at(p.x, p.y);
-            dot(c, 0.28, theme.accent, k < f);
-            label(c, p.label, k < f);
+            dot(c, 0.28, theme.accent, 2 * k + 1 <= f);
+            label(c, p.label, 2 * k + 1 <= f);
         });
         return;
     }
-    // track: the trail first (under the marker), then the points, then the marker.
+    // track: the trail first (under the marker), then the points, then the marker. The next position's coordinates
+    // show on one click (the class says where it goes), the path to it on the next.
     const cs = demo.points.map((p) => at(p.x, p.y));
+    const reached = Math.min(cs.length - 1, Math.floor(f / 2));
     for (let k = 0; k + 1 < cs.length; k++) {
         const a = cs[k];
         const b = cs[k + 1];
-        const show = k < f;
+        const show = k + 1 <= reached;
         slide.addShape('line', { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.max(0.01, Math.abs(b.x - a.x)), h: Math.max(0.01, Math.abs(b.y - a.y)), flipH: b.x < a.x !== b.y < a.y ? true : undefined, line: { color: theme.accent, width: 3, dashType: 'dash', transparency: show ? 0 : 100 } } as PptxGenJS.ShapeProps);
     }
     cs.forEach((c, k) => {
-        dot(c, 0.22, theme.accent, k <= f);
-        label(c, demo.points[k].label, k <= f);
+        dot(c, 0.22, theme.accent, k <= reached);
+        label(c, demo.points[k].label, k <= reached);
     });
-    const m = cs[Math.min(f, cs.length - 1)];
+    const m = cs[reached];
     slide.addShape('ellipse', { x: m.x - 0.26, y: m.y - 0.26, w: 0.52, h: 0.52, fill: { color: pop, transparency: 15 }, line: { color: 'FFFFFF', width: 2.5 } });
 }
 
@@ -1522,7 +1529,17 @@ function drawReveal(slide: Slide, demo: Demo, f: number, box: { x: number; y: nu
 
 function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, pics: Record<string, string>, language: string, extra: PictureRef | null, fno = 0) {
     // In a step-by-step simulation, how many of the slide's lines are shown in this frame.
-    const shownLines = !s.demo ? undefined : s.demo.kind === 'plot' ? fno + 1 : s.demo.kind === 'points' ? fno : s.demo.kind === 'track' ? fno + 1 : s.demo.kind === 'list' ? fno + 1 : undefined;
+    const shownLines = !s.demo
+        ? undefined
+        : s.demo.kind === 'plot'
+          ? fno + 1
+          : s.demo.kind === 'points'
+            ? Math.floor(fno / 2) + 1
+            : s.demo.kind === 'track'
+              ? Math.min(s.demo.points.length, 1 + Math.floor((fno + 1) / 2))
+              : s.demo.kind === 'list'
+                ? fno + 1
+                : undefined;
     const own = s.picture && pics[s.picture.id] ? s.picture : null;
     let layout = s.layout;
     if (layout === 'picture' && !own) layout = 'bullets';
@@ -1646,7 +1663,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         return;
     }
     if (layout === 'answer') {
-        answerBody(slide, s, theme, top, bodyH, textW, left, shownLines);
+        answerBody(slide, s, theme, top, bodyH, textW, left, shownLines, fno);
         return;
     }
     if (layout === 'terms') {

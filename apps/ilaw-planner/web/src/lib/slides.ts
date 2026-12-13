@@ -520,12 +520,17 @@ export type Demo =
     | { kind: 'list' };
 
 /** How many PowerPoint slides (clicks) a slide takes: one, or one per frame of its simulation. */
+/**
+ * How many clicks (slides) a slide takes. Whatever the class is asked to try comes first and its answer on the NEXT
+ * click: a point's coordinates, then the point on the map; the next position on a path, then the path drawn to it;
+ * each question of an answer list, then its answer.
+ */
 export function framesOf(s: ComposedSlide): number {
     const d = s.demo;
-    if (!d) return 1;
+    if (!d) return s.pairs && s.pairs.length ? s.pairs.length * 2 : 1;
     if (d.kind === 'plot') return 4;
-    if (d.kind === 'points') return d.points.length + 1;
-    if (d.kind === 'track') return d.points.length;
+    if (d.kind === 'points') return Math.max(1, d.points.length * 2);
+    if (d.kind === 'track') return Math.max(1, d.points.length * 2 - 1);
     if (d.kind === 'reveal') return d.boxes.length + 1;
     return Math.max(1, s.bullets.length);
 }
@@ -1114,8 +1119,8 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                 bullets: pts3.map((q) => q.label + ': ' + where(q)),
                 question: '',
                 notes: fil0
-                    ? 'Itanong muna kung saan ilalagay ang bawat punto, saka i-click para ipakita ito. Mga punto ito para sa pagsasanay, hindi ang nasa gawain.'
-                    : "For each point, ask the class where it goes first, then click to show it. These are practice points, not the activity's.",
+                    ? 'Bawat punto: lalabas muna ang koordinato nito. Itanong kung saan ito ilalagay, saka i-click para ipakita ang punto sa mapa. Mga punto ito para sa pagsasanay, hindi ang nasa gawain.'
+                    : "For each point, its coordinates show first: ask the class where it goes, then click to show the point on the map. These are practice points, not the activity's.",
                 picture: grid.pic,
                 numbered: false,
                 demo: { kind: 'points', spec: grid.spec, points: pts3 },
@@ -1139,7 +1144,9 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                 title: fil0 ? 'Pagsunod sa Landas' : 'Following the Path',
                 bullets: path.map((q) => q.label + ': ' + where(q)),
                 question: '',
-                notes: fil0 ? 'I-click para sundan ang landas mula sa isang punto hanggang sa susunod. (Halimbawang landas, hindi ang nasa gawain.)' : "Click to follow the path from one point to the next. (A practice path, not the activity's.)",
+                notes: fil0
+                    ? 'Bawat click: lalabas muna ang koordinato ng susunod na posisyon. Itanong kung saan ito, saka i-click para iguhit ang landas papunta roon. (Halimbawang landas, hindi ang nasa gawain.)'
+                    : "Each next position's coordinates show first: ask the class where it is, then click to draw the path to it. (A practice path, not the activity's.)",
                 picture: grid.pic,
                 demo: { kind: 'track', spec: grid.spec, points: path },
             });
@@ -1494,6 +1501,9 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     out.forEach((x) => {
         const ph = x.phase >= 0 ? sp.flow[x.phase] : null;
         if (ph && x.tag === ph.phase && x.kind !== 'title') x.minutes = ph.minutes;
+        // A list of questions with their answers: each answer comes on the click after its question.
+        if (!x.demo && x.pairs && x.pairs.length)
+            x.notes = (x.notes ? x.notes + '\n' : '') + (fil0 ? 'Itanong muna ang bawat tanong; i-click para ipakita ang sagot nito.' : 'Ask each question first; click to show its answer.');
     });
     return withPartTitles(out, d.form.language);
 }
