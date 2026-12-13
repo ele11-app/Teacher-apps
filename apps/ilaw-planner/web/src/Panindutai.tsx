@@ -1,10 +1,19 @@
 // PanindutAi: the PowerPoints. "Create PowerPoint" makes the PowerPoint of a saved lesson plan's sessions in a design
 // the teacher picks; "My PowerPoints" keeps every PowerPoint made, by subject and term, in folders she makes.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderInput, FolderPlus, Loader2, Pencil, Presentation, Search, Trash2, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderInput, FolderPlus, Loader2, Pencil, Presentation, Search, Sparkles, Trash2, Upload, X } from 'lucide-react';
 import DesignGallery from './components/DesignGallery';
 import { coverOf, termName, useLongPress } from './Plans';
-import { loadPlans } from './lib/storage';
+import { loadForm, loadPlans } from './lib/storage';
+import { REF_ACCEPTED_FILES, REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from './lib/fileText';
+import { post, withRetry } from './lib/api';
+import { choosePictures } from './lib/choosePictures';
+import type { PictureNeed } from './lib/choosePictures';
+import type { FoundPicture } from './lib/pictures';
+import { composeFree, freeDeckFile, readFreeDeck } from './lib/freeDeck';
+import { deckStops } from './lib/slides';
+import { saveDeck } from './lib/deckLibrary';
+import { termOf } from './lib/bowWeek';
 import { loadPictures } from './lib/pictures';
 import { deckFile, deckFileName, deckPictureIds, keepInLibrary } from './lib/pptxExport';
 import { deckSlideCount } from './lib/slides';
@@ -13,7 +22,7 @@ import type { DeckEntry, DeckFolder } from './lib/deckLibrary';
 import { DESIGNS, designOf } from './lib/designs';
 import type { DesignId } from './lib/designs';
 import { subjectOf } from './lib/library';
-import type { SavedPlan } from './types';
+import type { PictureRef, SavedPlan } from './types';
 
 const plural = (n: number, one: string, many: string) => n + ' ' + (n === 1 ? one : many);
 const designName = (id: string) => (DESIGNS.find((d) => d.id === id) || DESIGNS[0]).name;
@@ -299,6 +308,294 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                 </div>
             )}
         </div>
+    );
+}
+
+// ---------- From an uploaded lesson plan, or from a request ----------
+
+type Source = 'saved' | 'upload' | 'prompt';
+const SLIDE_COUNTS = [
+    { v: 0, label: 'Auto' },
+    { v: 15, label: 'About 15' },
+    { v: 25, label: 'About 25' },
+    { v: 35, label: 'About 35' },
+];
+
+function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => void }) {
+    const fil0 = (loadForm() || {}).language === 'Filipino';
+    const [files, setFiles] = useState<File[]>([]);
+    const [text, setText] = useState('');
+    const [readInfo, setReadInfo] = useState('');
+    const [reading, setReading] = useState('');
+    const [request, setRequest] = useState('');
+    const [subject, setSubject] = useState('');
+    const [grade, setGrade] = useState('');
+    const [term, setTerm] = useState('');
+    const [language, setLanguage] = useState(fil0 ? 'Filipino' : 'English');
+    const [count, setCount] = useState(0);
+    const [design, setDesign] = useState<DesignId>('editorial');
+    const [busy, setBusy] = useState('');
+    const [error, setError] = useState('');
+    const [made, setMade] = useState<DeckEntry | null>(null);
+    const top = useRef<HTMLDivElement>(null);
+    const upload = props.mode === 'upload';
+
+    const read = async (list: FileList | null) => {
+        const fs = Array.from(list || []);
+        if (!fs.length) return;
+        setFiles(fs);
+        setError('');
+        setText('');
+        setReadInfo('');
+        try {
+            const photos = fs.filter(isImageFile);
+            const docs = fs.filter((f) => !isImageFile(f));
+            const parts: string[] = [];
+            let pages = 0;
+            for (const f of docs) {
+                const r = await extractReferenceText(f, setReading);
+                parts.push(r.text);
+                pages += r.pages || 0;
+            }
+            if (photos.length) {
+                const r = await extractReferencePhotos(photos, setReading);
+                parts.push(r.text);
+                pages += r.pages || 0;
+            }
+            const all = parts.join('\n\n').trim();
+            if (all.length < 80) throw new Error('Very little text could be read. Upload a clearer file, or photos of each page taken straight on, in good light.');
+            setText(all);
+            setReadInfo((pages ? plural(pages, 'page', 'pages') + ' · ' : '') + all.length.toLocaleString() + ' characters read');
+        } catch (e) {
+            setError((e as Error).message || 'The file could not be read.');
+        } finally {
+            setReading('');
+        }
+    };
+
+    const generate = async () => {
+        setError('');
+        setMade(null);
+        try {
+            setBusy(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…');
+            const r = await withRetry(() =>
+                post<{ deck: unknown }>('/api/deck/free', { mode: upload ? 'plan' : 'prompt', text, request, language, gradeLevel: grade, subject, slides: count || 0 }),
+            );
+            const fd = readFreeDeck(r.deck);
+            if (subject.trim()) fd.subject = subject.trim();
+            if (grade.trim()) fd.gradeLevel = grade.trim();
+            // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
+            setBusy('Finding photos for the slides…');
+            const needs: PictureNeed[] = [];
+            if (fd.titlePictureSearch) needs.push({ id: 'title', subject: fd.titlePictureSearch + ' (title slide photo for "' + fd.title + '"; no text)', search: fd.titlePictureSearch, context: 'title slide' });
+            fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
+            const searches = Array.from(new Set(fd.slides.map((x) => x.pictureSearch).filter(Boolean))).slice(0, 12);
+            searches.forEach((q, i) => needs.push({ id: 's' + i, subject: q, search: q, context: 'slide photo' }));
+            const chosen: Record<string, FoundPicture> = {};
+            await Promise.race([choosePictures(needs, { gradeLevel: fd.gradeLevel, learningArea: fd.subject, topic: fd.title }, new Set(), chosen), new Promise<void>((res) => window.setTimeout(res, 90000))]);
+            const pics: Record<string, string> = {};
+            const ref = (id: string, q: string, f: FoundPicture): PictureRef => {
+                pics[id] = f.dataUrl;
+                return { id, subject: q, caption: '', source: f.source, creator: f.creator, license: f.license, link: f.link, width: f.width, height: f.height };
+            };
+            const title = chosen.title ? ref('free-title', fd.titlePictureSearch, chosen.title) : null;
+            const bi = fd.boardPictureSearches.findIndex((_, b) => !!chosen['board' + b]);
+            const board = bi >= 0 ? [ref('free-board', fd.boardPictureSearches[bi], chosen['board' + bi])] : [];
+            const bySearch: Record<string, PictureRef> = {};
+            searches.forEach((q, i) => {
+                if (chosen['s' + i]) bySearch[q] = ref('free-s' + i, q, chosen['s' + i]);
+            });
+            setBusy('Drawing the PowerPoint in ' + designName(design) + '…');
+            const slides = composeFree(fd, { title, bySearch }, language);
+            const data = await freeDeckFile(fd, slides, pics, board, design, language);
+            const sub = subjectOf(fd.subject || 'Other');
+            const n = termOf(term || fd.term) || (/^\s*(\d)\s*$/.test(term || fd.term) ? Number((term || fd.term).trim()) : null);
+            const entry = await saveDeck(
+                {
+                    name: 'ILAW - ' + fd.title.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70) + '.pptx',
+                    subjectKey: sub.key,
+                    subject: sub.name,
+                    termKey: n ? String(n) : 'none',
+                    grade: fd.gradeLevel,
+                    planId: '',
+                    planTitle: fd.title,
+                    session: 0,
+                    design,
+                    slides: deckStops(slides).length,
+                },
+                data,
+            );
+            if (!entry) {
+                downloadFile(data, 'ILAW - ' + fd.title + '.pptx');
+                throw new Error('The PowerPoint was made and downloaded, but the phone storage is full: it was not kept in My PowerPoints.');
+            }
+            setMade(entry);
+            window.setTimeout(() => top.current && top.current.scrollIntoView({ behavior: 'smooth' }), 50);
+        } catch (e) {
+            setError((e as Error).message || 'Could not make the PowerPoint. Please try again.');
+        } finally {
+            setBusy('');
+        }
+    };
+
+    const ready = upload ? text.length >= 80 : request.trim().length >= 5;
+    const field = 'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/20';
+    return (
+        <div ref={top} className="space-y-6">
+            {made && (
+                <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                    <h2 className="flex items-center gap-2 text-base font-bold text-emerald-900">
+                        <Check className="h-5 w-5" /> Your PowerPoint is ready
+                    </h2>
+                    <div className="mt-3 flex items-center gap-3 rounded-xl bg-white px-3 py-2.5">
+                        <Presentation className="h-5 w-5 shrink-0 text-emerald-700" />
+                        <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-semibold text-navy">{made.name}</span>
+                            <span className="block text-xs text-stone-600">{plural(made.slides, 'slide', 'slides') + ' · ' + designName(made.design) + ' · ' + sizeText(made.size)}</span>
+                        </span>
+                        <button
+                            type="button"
+                            onClick={async () => {
+                                const d = await deckData(made.id);
+                                if (d) downloadFile(d, made.name);
+                            }}
+                            className="inline-flex items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white"
+                        >
+                            <Download className="h-4 w-4" /> Open
+                        </button>
+                    </div>
+                    <button type="button" onClick={props.openLibrary} className="mt-3 text-sm font-semibold text-emerald-900 underline">
+                        See it in My PowerPoints
+                    </button>
+                </section>
+            )}
+            {error && <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">{error}</p>}
+
+            {upload ? (
+                <section>
+                    <h2 className="step-title">1. Upload your lesson plan</h2>
+                    <p className="mt-1 text-xs text-stone-600">Any format: DLL, DLP, detailed or semi-detailed, 4As, 5Es, 7Es, MATATAG… as Word (.docx), PDF, or photos of the printed pages.</p>
+                    <label className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-stone-300 bg-white px-4 py-6 text-center hover:border-navy">
+                        <Upload className="h-7 w-7 text-navy" />
+                        <span className="text-sm font-semibold text-navy">{files.length ? files.map((f) => f.name).join(', ') : 'Choose a file or photos'}</span>
+                        <span className="text-xs text-stone-500">Word, PDF, text, or up to {REF_MAX_OCR} photos</span>
+                        <input type="file" multiple accept={REF_ACCEPTED_FILES} className="sr-only" onChange={(e) => void read(e.target.files)} />
+                    </label>
+                    {reading && (
+                        <p className="mt-2 flex items-center gap-2 text-sm text-stone-700">
+                            <Loader2 className="h-4 w-4 animate-spin" /> {reading}
+                        </p>
+                    )}
+                    {readInfo && (
+                        <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
+                            <Check className="h-4 w-4" /> {readInfo}
+                        </p>
+                    )}
+                    <label className="mt-4 block text-sm font-semibold text-stone-800">
+                        Anything to add? <span className="font-normal text-stone-500">(optional)</span>
+                        <textarea value={request} onChange={(e) => setRequest(e.target.value)} rows={2} placeholder="e.g. Session 2 only; add more practice examples; make it fun for Grade 4" className={field + ' mt-1'} />
+                    </label>
+                </section>
+            ) : (
+                <section>
+                    <h2 className="step-title">1. Describe your presentation</h2>
+                    <textarea
+                        value={request}
+                        onChange={(e) => setRequest(e.target.value)}
+                        rows={5}
+                        placeholder={'e.g. A Grade 8 Science lesson on how typhoons form, with a short activity and a 5-item quiz\n\ne.g. A report for our PTA meeting on the school\'s reading program results'}
+                        className={field + ' mt-2'}
+                    />
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                        <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className={field} aria-label="Subject" />
+                        <input value={grade} onChange={(e) => setGrade(e.target.value)} placeholder="Grade (optional)" className={field} aria-label="Grade" />
+                    </div>
+                </section>
+            )}
+
+            <section>
+                <h2 className="step-title">2. Options</h2>
+                <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <label className="text-sm font-semibold text-stone-800">
+                        Language
+                        <select value={language} onChange={(e) => setLanguage(e.target.value)} className={field + ' mt-1'}>
+                            <option>English</option>
+                            <option>Filipino</option>
+                        </select>
+                    </label>
+                    <label className="text-sm font-semibold text-stone-800">
+                        Number of slides
+                        <select value={count} onChange={(e) => setCount(Number(e.target.value))} className={field + ' mt-1'}>
+                            {SLIDE_COUNTS.map((c) => (
+                                <option key={c.v} value={c.v}>
+                                    {c.label}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                    <label className="text-sm font-semibold text-stone-800">
+                        Term (for My PowerPoints)
+                        <select value={term} onChange={(e) => setTerm(e.target.value)} className={field + ' mt-1'}>
+                            <option value="">{upload ? 'As the plan says' : 'None'}</option>
+                            <option value="1">Term 1</option>
+                            <option value="2">Term 2</option>
+                            <option value="3">Term 3</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section>
+                <h2 className="step-title">3. Choose the design</h2>
+                <div className="mt-2">
+                    <DesignGallery value={design} onChange={setDesign} />
+                </div>
+            </section>
+
+            <div className="sticky bottom-0 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+                <button
+                    type="button"
+                    disabled={!ready || !!busy || !!reading}
+                    onClick={generate}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50"
+                >
+                    {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
+                    {busy || (ready ? 'Generate the PowerPoint' : upload ? 'Upload a lesson plan first' : 'Describe your presentation first')}
+                </button>
+                {busy && <p className="mt-1.5 text-center text-xs text-stone-600">This takes 1-3 minutes. Keep the app open.</p>}
+            </div>
+        </div>
+    );
+}
+
+/** Create PowerPoint: from a saved plan, an uploaded plan, or a request. */
+function CreateScreen(props: { openPlan: (id: string) => void; openLibrary: () => void }) {
+    const [source, setSource] = useState<Source>(() => (loadPlans().some((p) => !!p.data) ? 'saved' : 'upload'));
+    const tabs: { id: Source; label: string; Icon: typeof FileStack }[] = [
+        { id: 'saved', label: 'My lesson plans', Icon: FileStack },
+        { id: 'upload', label: 'Upload a lesson plan', Icon: Upload },
+        { id: 'prompt', label: 'Describe it', Icon: Sparkles },
+    ];
+    return (
+        <>
+            <div className="mb-5 grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1" role="tablist" aria-label="Make it from">
+                {tabs.map((t) => (
+                    <button
+                        key={t.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={source === t.id}
+                        onClick={() => setSource(t.id)}
+                        className={'flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[12px] font-semibold leading-tight sm:flex-row sm:justify-center sm:text-sm ' + (source === t.id ? 'bg-white text-navy shadow-sm' : 'text-stone-600')}
+                    >
+                        <t.Icon className="h-4 w-4" /> {t.label}
+                    </button>
+                ))}
+            </div>
+            {source === 'saved' && <CreateDeck openPlan={props.openPlan} openLibrary={props.openLibrary} />}
+            {source === 'upload' && <FreeDeckMaker key="upload" mode="upload" openLibrary={props.openLibrary} />}
+            {source === 'prompt' && <FreeDeckMaker key="prompt" mode="prompt" openLibrary={props.openLibrary} />}
+        </>
     );
 }
 
@@ -687,9 +984,9 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
     if (screen === 'create')
         return (
             <div className="min-h-screen bg-paper">
-                <Header title="Create PowerPoint" sub="From your lesson plan, in the design you choose" back="PanindutAi" onBack={() => props.up('#/panindutai')} />
+                <Header title="Create PowerPoint" sub="From a lesson plan or your own idea, in the design you choose" back="PanindutAi" onBack={() => props.up('#/panindutai')} />
                 <main className="mx-auto max-w-5xl px-4 pb-6 pt-5 sm:px-6">
-                    <CreateDeck openPlan={props.openPlan} openLibrary={() => props.go('#/panindutai/library')} />
+                    <CreateScreen openPlan={props.openPlan} openLibrary={() => props.go('#/panindutai/library')} />
                 </main>
             </div>
         );
@@ -717,7 +1014,7 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
                         <Presentation className="h-8 w-8" />
                     </span>
                     <span className="pa-card-title">Create PowerPoint</span>
-                    <span className="pa-card-text">Choose a lesson plan and its sessions, pick one of {DESIGNS.length} designs, and generate.</span>
+                    <span className="pa-card-text">From your saved lesson plans, an uploaded lesson plan in any format, or just a description, in one of {DESIGNS.length} designs.</span>
                 </button>
                 <button type="button" onClick={() => props.go('#/panindutai/library')} className="pa-card pa-library">
                     <span className="pa-card-icon">

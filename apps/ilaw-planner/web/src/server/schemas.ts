@@ -419,6 +419,39 @@ export const SLIDES_SCHEMA: Schema = obj({
     exitAnswer: str('A model answer to the exit ticket (empty string when the exit ticket is not in this part)'),
 });
 
+/** A presentation written from any lesson plan (uploaded) or from the teacher's own request (PanindutAi). */
+export const FREE_DECK_SCHEMA: Schema = obj({
+    title: str('The presentation title (the lesson title, or a fitting title for the request)'),
+    subtitle: str('One short line under the title, e.g. "Session 1: Defining and Plotting the PAR Boundary" or the purpose of the presentation'),
+    subject: str('The learning area / subject (e.g. "Science"), or "" when it is not a class lesson'),
+    gradeLevel: str('The grade level (e.g. "Grade 8"), or ""'),
+    term: str('The quarter or term number as written (e.g. "2" for Quarter 2), or ""'),
+    titlePictureSearch: str('2-5 English words to find a real photo for the title slide, or ""'),
+    boardPictureSearches: strArr('3 different searches of 2-5 English words, each for a real wide photo of the topic shown behind the slides; never a diagram, chart or text'),
+    parts: {
+        type: 'array',
+        description: 'The parts of the presentation in order (for a lesson plan: its own parts, e.g. Preliminary Activities, Review, Motivation, Discussion, Application, Generalization, Evaluation, Assignment; or Elicit, Engage, Explore...)',
+        items: obj({
+            name: str('The part name, as the plan writes it (short)'),
+            minutes: int('Minutes for this part when the plan says so, else 0'),
+        }),
+    },
+    slides: {
+        type: 'array',
+        description: 'All the slides in order',
+        items: obj({
+            part: int('Number of the part (1 = the first part) this slide belongs to'),
+            layout: { type: 'string', enum: SLIDE_LAYOUT_IDS, description: 'How the slide is laid out' },
+            title: str('Slide title, at most 8 words'),
+            bullets: strArr('0-5 short lines shown on the slide, each at most 14 words'),
+            question: str('question / truefalse: the question or statement shown big (never its answer); example: the problem; otherwise ""'),
+            answer: str('question / truefalse: the answer, in 1-3 short lines (shown on the NEXT slide); otherwise ""'),
+            pictureSearch: str('2-5 English words to find a free real photo for this slide, or ""'),
+            notes: str('Speaker notes, at most 60 words: what the presenter says and does here, and the expected answers'),
+        }),
+    },
+});
+
 /** The differentiated instruction's two learner sheets for one session (support and extension) and the teacher's answer guide. */
 export const DIFF_SCHEMA: Schema = obj({
     support: obj({

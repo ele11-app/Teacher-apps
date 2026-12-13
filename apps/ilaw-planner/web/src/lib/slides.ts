@@ -421,7 +421,7 @@ export function splitAnswer(text: string): { question: string; answer: string } 
 }
 
 /** An answer as the lines of its slide: "1. ... 2. ... 3. ..." written on one line become one line each. */
-function answerLines(text: string): string[] {
+export function answerLines(text: string): string[] {
     const lines = (text || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
     if (lines.length === 1 && (lines[0].match(/(?:^|\s)\d{1,2}[.)]\s/g) || []).length >= 2) {
         return lines[0].split(/\s(?=\d{1,2}[.)]\s)/).map((x) => x.trim().replace(/[,;]$/, '')).filter(Boolean);

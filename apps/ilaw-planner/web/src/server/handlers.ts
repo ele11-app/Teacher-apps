@@ -20,6 +20,7 @@ import {
     REVIEW_SCHEMA,
     GAME_SCHEMA,
     REPORT_ANSWERS_SCHEMA,
+    FREE_DECK_SCHEMA,
     LOCATE_SCHEMA,
 } from './schemas';
 import {
@@ -49,6 +50,7 @@ import {
     readReviewSource,
     reviewPrompt,
     gamePrompt,
+    freeDeckPrompt,
     locatePrompt,
     readGameSummary,
     readGameSource,
@@ -614,6 +616,31 @@ export async function handleReportAnswers(ctx: RouterContext): Promise<RouterRes
         return json({ answers: qs.map((_, i) => answers[i] || '') });
     } catch (e) {
         return failure(e, 'report-out answers');
+    }
+}
+
+/** PanindutAi: a presentation from any uploaded lesson plan (its text) or from the teacher's own request. */
+export async function handleFreeDeck(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const mode = body.mode === 'prompt' ? 'prompt' : 'plan';
+    const text = typeof body.text === 'string' ? body.text.slice(0, 60000) : '';
+    const request = typeof body.request === 'string' ? body.request.slice(0, 2000) : '';
+    if (mode === 'plan' && text.trim().length < 80) return error('The lesson plan has too little text to read. Upload a clearer file or photos.', 400);
+    if (mode === 'prompt' && request.trim().length < 5) return error('Write what the presentation is about.', 400);
+    const str = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
+    try {
+        const deck = await aiJson({
+            system: 'You are an expert Filipino teacher and presentation designer. You turn lesson plans and requests into clear, accurate classroom slides.',
+            prompt: freeDeckPrompt({ mode, text, request, language: str(body.language, 20), grade: str(body.gradeLevel, 40), subject: str(body.subject, 80), slides: typeof body.slides === 'number' ? body.slides : 0 }),
+            schema: FREE_DECK_SCHEMA,
+            maxTokens: 16000,
+            temperature: 0.4,
+            fresh: body.fresh === true,
+            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+        });
+        return json({ deck });
+    } catch (e) {
+        return failure(e, 'the presentation');
     }
 }
 

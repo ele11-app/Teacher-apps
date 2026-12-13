@@ -934,6 +934,51 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
     ].filter((x): x is string => x !== null).join('\n');
 }
 
+/** PanindutAi: a presentation from any uploaded lesson plan, or from the teacher's own request. */
+export function freeDeckPrompt(o: { mode: 'plan' | 'prompt'; text: string; request: string; language: string; grade: string; subject: string; slides: number }): string {
+    const fil = o.language === 'Filipino';
+    const n = Math.max(8, Math.min(45, o.slides || 22));
+    const common = [
+        'SLIDE RULES',
+        '- FOR THE AUDIENCE: ' + (o.grade ? o.grade + ' learners' : 'the audience') + ' read these slides. Short words, a title of at most 8 words, at most 5 lines of at most 14 words, one idea per slide. Presenter instructions never go on a slide: put them in the notes.',
+        '- SLIDE TYPES (layout): "question" = one question shown big (its answer in "answer", shown on the next slide); "steps" = the steps of an activity or procedure with groups, materials and time; "terms" = up to 4 key terms written "term: meaning"; "truefalse" = a common misconception as a statement to judge (answer in "answer"); "example" = a worked example: the problem in "question" and the solution steps in "bullets", one step per line, the final answer last; "statement" = one key idea; "bullets" = information only, never a question in its title. Do not use "picture".',
+        '- QUESTIONS AND ANSWERS ARE ON SEPARATE SLIDES: a slide that asks something never shows its answer; write the answer in "answer".',
+        '- PHOTOS: pictureSearch (2-5 English words) only for slides where a real photo helps (about one slide in three); never for question, steps or example slides.',
+        '- Write everything on the slides in ' + (fil ? 'Filipino' : 'English') + '; notes in the same language.',
+        '- Accurate facts only. Never invent names, numbers, dates or quotes.',
+    ];
+    if (o.mode === 'plan')
+        return [
+            'TASK: Turn this lesson plan into the PowerPoint presentation the teacher shows in class.',
+            "The plan may be in ANY format (DLL, DLP, detailed or semi-detailed lesson plan, 4As, 5Es, 7Es, MATATAG, IDEA, ILAW, a school's own template) and may have been read from a scan (ignore broken table lines and page headers).",
+            o.request ? 'THE TEACHER ALSO ASKS: ' + o.request : '',
+            '',
+            'THE LESSON PLAN:',
+            '<<<',
+            o.text,
+            '>>>',
+            '',
+            'PLAN RULES',
+            "- parts: the plan's own parts of the lesson, in its order and with its names (e.g. \"Review\", \"Motivation\", \"Discussion\", \"Generalization\", \"Evaluation\", \"Assignment\"), with minutes when the plan gives them. Skip the header (school, teacher, date) and the reflection/remarks parts.",
+            "- Follow the plan exactly: its objectives (one \"I can ...\" slide near the start), its activities, its questions WORD FOR WORD (each as a \"question\" slide with the plan's expected answer), its examples, its key terms, its evaluation items (each as a question slide with its answer key) and its assignment. Never add an activity, question or fact the plan does not have; only short explanations of what the plan teaches.",
+            '- Every part gets at least one slide. About ' + n + ' slides in total (fewer for a short plan): about one slide per 2-3 minutes of a part; more for teaching parts, fewer for long group work.',
+            '- subject, gradeLevel and term: as the plan says.',
+            ...common,
+        ].filter(Boolean).join('\n');
+    return [
+        'TASK: Write a presentation for this request of a Filipino teacher.',
+        'REQUEST: ' + o.request,
+        o.subject || o.grade ? 'FOR: ' + [o.subject, o.grade].filter(Boolean).join(', ') : '',
+        o.text ? '\nMATERIAL TO USE (from the teacher):\n<<<\n' + o.text + '\n>>>' : '',
+        '',
+        'PLAN RULES',
+        '- First decide the parts: for a class lesson, a clear lesson flow (e.g. Review, Motivation, Discussion with examples, Practice, Generalization, Evaluation, Assignment) that fits a 45-60 minute class; for anything else (a report, a seminar, a parent meeting, a school program), the parts that presentation needs. Give minutes only for a class lesson.',
+        '- About ' + n + ' slides in total. Teach well: explain, show a worked example, check understanding with questions (each with its answer), and connect to Filipino daily life.',
+        '- subject and gradeLevel: from the request (or the FOR line); term: "" unless the request says it.',
+        ...common,
+    ].filter(Boolean).join('\n');
+}
+
 export interface TestPart {
     kind: 'regular' | 'pisa';
     type: string;
