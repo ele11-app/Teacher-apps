@@ -1,0 +1,25 @@
+PASS Page loads — {"title":"Teacher · Classroom Quiz","rootChildren":5,"textLength":524,"href":"http://127.0.0.1:8000/teacher"}
+PASS Runs as Android app — object / true
+PASS No outside requests
+PASS Files inside the APK load — icon.svg 200 952 | jsQR.js 200 256885 | qrcode.js 200 29342 | style.css 200 9454 | android-bridge.js 200 2379 | icon.svg 200 952 | activity-kit.js 200 130029 | geo-land.js 200 122579 | tv.html 200 11450 | paper.png 200 59865
+PASS Camera opens — ok camera2 0, facing back
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 6320 ms
+PASS Back button goes back one screen at a time — from gradebook: results → home → left
+Warning: Activity not started, its current task has been brought to the front
+PASS Class server answers inside the app — android teacher=true port=8000
+PASS Students' page is served — student page
+PASS A student can submit and the score is saved — score 1/1 saved=true
+PASS QR reader is inside the app — function / camera button present
+PASS Hotspot address list answers — ips ["10.0.2.15","10.0.2.16"]
+PASS Group play: groups, roles, one score for every member — score 3/3 members 3/3 roles true
+PASS TV screen is served — tv page
+PASS Can hand files to ILAW Planner — function function
+PASS Nothing is wider than the screen — overflow 0
+PASS Preview shows an activity as learners see it — preview ok
+PASS Print screen opens — mCurrentFocus=Window{6fa8630 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}   mFocusedApp=ActivityRecord{b4d0866 u0 com.google.android.apps.nexus
+PASS Saved data survives a restart — kept
+Tabs: ["🏠Home","📝Activities","👥Groups","✅Results","🧑‍🎓Students","⚙️Settings"]
+PASS Screens open — 6 tabs
+
+21 passed, 0 failed
