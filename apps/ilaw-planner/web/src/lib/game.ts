@@ -121,6 +121,164 @@ export async function upgradeDiagramItems(g: GroupActivity, mats: SessionMateria
     return changed ? { ...g, items } : null;
 }
 
+// ---------- map tasks made by the app from Activity Sheet C's coordinates ----------
+
+interface MapPoint {
+    label: string;
+    x: number;
+    y: number;
+}
+
+/** "5°N", "12.5° S", "115°E" in a cell: the number with its sign (south and west negative), or null. */
+function degree(cell: string, axis: 'lat' | 'lon'): number | null {
+    const m = cell.match(axis === 'lat' ? /(-?\d+(?:\.\d+)?)\s*°\s*([NS])\b/i : /(-?\d+(?:\.\d+)?)\s*°\s*([EW])\b/i);
+    if (!m) return null;
+    const v = Number(m[1]);
+    return /[SW]/i.test(m[2]) ? -Math.abs(v) : v;
+}
+
+/** A short point label: "Position 1 (P1)" -> "P1", "Point a" -> "a". */
+function shortLabel(s: string): string {
+    const par = s.match(/\(([^)]{1,6})\)/);
+    if (par) return par[1].trim();
+    const m = s.match(/^\s*(?:point|position|punto|posisyon|station|place|lugar)\s+(.{1,6})$/i);
+    return (m ? m[1] : s).trim().slice(0, 12);
+}
+
+/**
+ * The points learners plot on Activity Sheet C, split into a shape (e.g. the PAR corners, joined in order) and the
+ * other positions (e.g. P1-P3): from the answer key map when the sheet has one, else from the rows of its data table.
+ */
+export function sheetMapPoints(mats: SessionMaterials | null): { shape: MapPoint[]; closed: boolean; shapeName: string; others: MapPoint[]; range: { x0: number; x1: number; y0: number; y1: number } } | null {
+    if (!mats) return null;
+    const as = mats.activitySheet;
+    let pts: MapPoint[] = [];
+    let shapeLabels: string[] = [];
+    let closed = false;
+    let shapeName = '';
+    const key = as.answerGridKey;
+    if (key && isPhilippineGrid(key) && key.points.length >= 2) {
+        pts = key.points.map((p) => ({ label: p.label, x: p.x, y: p.y }));
+        shapeLabels = key.shape;
+        closed = key.shapeClosed;
+        shapeName = key.shapeLabel;
+    } else {
+        // Table rows with a latitude and a longitude, e.g. "Point a | 5°N | 115°E | PAR Boundary".
+        for (const r of as.tableRows) {
+            const cells = r.cells.map((c) => String(c));
+            let lat: number | null = null;
+            let lon: number | null = null;
+            for (const c of cells) {
+                if (lat === null) lat = degree(c, 'lat');
+                if (lon === null) lon = degree(c, 'lon');
+            }
+            if (lat !== null && lon !== null && cells[0]) pts.push({ label: shortLabel(cells[0]), x: lon, y: lat });
+        }
+        if (pts.length < 2) return null;
+        // The first rows that share a name ("Point a", "Point b", ...) form the shape when there are 3 or more of them
+        // and the sheet is about a boundary or area.
+        const word = (i: number) => (as.tableRows[i] ? String(as.tableRows[i].cells[0] || '').trim().split(/\s+/)[0].toLowerCase() : '');
+        let n = 0;
+        while (n < pts.length && word(n) === word(0)) n++;
+        const text = [as.title, ...as.instructions, ...as.tableRows.map((r) => r.cells.join(' '))].join(' ');
+        if (n >= 3 && n < pts.length + 1 && /boundary|border|PAR\b|area|shape|polygon|hangganan/i.test(text)) {
+            shapeLabels = pts.slice(0, n).map((p) => p.label);
+            closed = true;
+            shapeName = /PAR\b/.test(text) ? 'PAR' : '';
+        }
+    }
+    if (pts.length < 2) return null;
+    const ok = pts.every((p) => p.y >= -90 && p.y <= 90 && p.x >= -360 && p.x <= 360);
+    if (!ok) return null;
+    const inShape = new Set(shapeLabels.length >= 3 ? shapeLabels : []);
+    const shape = shapeLabels.map((l) => pts.find((p) => p.label === l)).filter((p): p is MapPoint => !!p);
+    const others = pts.filter((p) => !inShape.has(p.label));
+    // The sheet's map range when it has one, else the points with a 2-degree margin, on whole degrees.
+    const g = as.answerGrid && isPhilippineGrid(as.answerGrid) ? as.answerGrid : null;
+    const xs = pts.map((p) => p.x);
+    const ys = pts.map((p) => p.y);
+    const range = {
+        x0: Math.min(g ? g.xMin : Infinity, Math.floor(Math.min(...xs)) - 2),
+        x1: Math.max(g ? g.xMax : -Infinity, Math.ceil(Math.max(...xs)) + 2),
+        y0: Math.max(-90, Math.min(g ? g.yMin : Infinity, Math.floor(Math.min(...ys)) - 2)),
+        y1: Math.min(90, Math.max(g ? g.yMax : -Infinity, Math.ceil(Math.max(...ys)) + 2)),
+    };
+    return { shape: shape.length >= 3 ? shape : [], closed, shapeName, others: shape.length >= 3 ? others : pts, range };
+}
+
+const degText = (p: MapPoint) => {
+    const lat = Math.abs(p.y) + '°' + (p.y < 0 ? 'S' : 'N');
+    const lon = Math.abs(p.x > 180 ? p.x - 360 : p.x) + '°' + ((p.x > 180 ? p.x - 360 : p.x) < 0 ? 'W' : 'E');
+    return lat + ', ' + lon;
+};
+
+/** The map tasks for Activity Sheet C's points: one for the shape (tap its corners in order), one for the other positions. */
+export function mapTasks(mats: SessionMaterials | null, fil: boolean): ActivityItem[] {
+    const m = sheetMapPoints(mats);
+    if (!m) return [];
+    const axes = {
+        x: { label: fil ? 'Longhitud' : 'Longitude', unit: '°E', min: m.range.x0, max: m.range.x1, step: 5 },
+        y: { label: fil ? 'Latitud' : 'Latitude', unit: '°N', min: m.range.y0, max: m.range.y1, step: 5 },
+    };
+    const out: ActivityItem[] = [];
+    const list = (ps: MapPoint[]) => ps.map((p) => p.label + ' (' + degText(p) + ')').join(', ');
+    if (m.shape.length >= 3) {
+        const name = m.shapeName || (fil ? 'hugis' : 'shape');
+        const raw = {
+            type: 'plot',
+            map: 'geo',
+            join: m.closed ? 'closed' : 'path',
+            text: fil
+                ? 'I-tap sa mapa ang mga sulok ng ' + name + ' ayon sa pagkakasunod: ' + list(m.shape) + '. Pagdudugtungin ng app ang mga ito.'
+                : 'Tap the corners of the ' + name + ' on the map, in order: ' + list(m.shape) + '. The app joins them into the ' + (m.shapeName ? m.shapeName + ' boundary' : 'shape') + '.',
+            points: Math.min(4, Math.max(2, Math.round(m.shape.length / 2))),
+            hint: fil ? 'Hanapin muna ang longhitud sa itaas o ibaba, saka ang latitud sa gilid. Mag-zoom para tumpak.' : 'Find the longitude along the top or bottom first, then the latitude along the side. Zoom in to tap exactly on the crossing.',
+            explain: fil ? 'Ang mga sulok ay nasa eksaktong tagpuan ng mga linya ng latitud at longhitud.' : 'Each corner is exactly where its latitude and longitude lines cross.',
+            ...axes,
+            marks: m.shape.map((p) => ({ x: p.x, y: p.y, label: p.label })),
+        };
+        const it = AK.normalize(raw, []);
+        if (it) out.push(it);
+    }
+    if (m.others.length >= 1) {
+        const raw = {
+            type: 'plot',
+            map: 'geo',
+            join: 'none',
+            text: fil ? 'I-plot sa mapa ang mga posisyon: ' + list(m.others) + '.' : 'Plot these positions on the map: ' + list(m.others) + '.',
+            points: Math.min(3, Math.max(1, m.others.length)),
+            hint: fil ? 'Mag-zoom at i-tap kung saan nagtatagpo ang latitud at longhitud.' : 'Zoom in and tap where the latitude and the longitude meet.',
+            explain: fil ? 'Ang bawat posisyon ay nasa tagpuan ng latitud at longhitud nito.' : 'Each position is where its latitude and longitude meet.',
+            ...axes,
+            marks: m.others.map((p) => ({ x: p.x, y: p.y, label: p.label })),
+        };
+        const it = AK.normalize(raw, []);
+        if (it) out.push(it);
+    }
+    return out;
+}
+
+/**
+ * A phone activity always has Activity Sheet C's map tasks when the sheet has points to plot: they go right after the
+ * first task (the warm-up), replacing nothing the AI made except what would make the activity too long (at most 6 tasks).
+ * Returns null when nothing changes.
+ */
+export function withMapTasks(items: ActivityItem[], mats: SessionMaterials | null, fil: boolean): ActivityItem[] | null {
+    const isMap = (it: ActivityItem) => (it as unknown as Record<string, unknown>).type === 'plot' && !!(it as unknown as Record<string, unknown>).geo;
+    if (items.some(isMap)) return null;
+    const add = mapTasks(mats, fil);
+    if (!add.length) return null;
+    const rest = items.slice(1);
+    const keep = Math.max(1, 6 - 1 - add.length);
+    return [...items.slice(0, 1), ...add, ...rest.slice(0, keep)];
+}
+
+/** A saved phone activity made before map tasks: the map tasks added (null when nothing changes). */
+export function upgradeMapTasks(g: GroupActivity, mats: SessionMaterials | null, fil: boolean): GroupActivity | null {
+    const items = withMapTasks(g.items, mats, fil);
+    return items ? { ...g, items } : null;
+}
+
 /** The AI's task in the activity kit's words. */
 function toKit(r: Record<string, unknown>): Record<string, unknown> {
     const t = str(r.type, 12);
@@ -148,7 +306,7 @@ function toKit(r: Record<string, unknown>): Record<string, unknown> {
 }
 
 /** A checked group activity, or an error saying what was wrong. Tasks the kit cannot use are left out. */
-export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'assessment', mats: SessionMaterials | null): Promise<GroupActivity> {
+export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'assessment', mats: SessionMaterials | null, fil = false): Promise<GroupActivity> {
     const r = o(raw);
     const problems: string[] = [];
     const items: ActivityItem[] = [];
@@ -172,6 +330,9 @@ export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'asse
             wants.push(...wantsOf(ri, item, wants.some((w) => w.kind === 'video')));
         } else problems.push((str(ri.prompt, 50) || String(ri.type)) + ': ' + p.join(', '));
     }
+    // Activity Sheet C's points are always on the phones as map tasks (made by the app, not left to the AI).
+    const withMaps = withMapTasks(items, mats, fil);
+    if (withMaps) items.splice(0, items.length, ...withMaps);
     if (items.length < 3) throw new Error('The group activity came back with too few usable tasks' + (problems.length ? ' (' + problems.slice(0, 3).join('; ') + ')' : '') + '. Please retry.');
     const minutes = Math.round(Number(r.minutes));
     return {

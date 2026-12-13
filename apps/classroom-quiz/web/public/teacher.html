@@ -234,8 +234,9 @@ Answer: photosynthesis | photo synthesis
         <button class="secondary" data-add="order">+ Put in order</button>
         <button class="secondary" data-add="sort">+ Sort into groups</button>
         <button class="secondary" data-add="match">+ Match pairs</button>
+        <button class="secondary" data-add="map">+ 🗺 Plot on a map</button>
       </div>
-      <p class="small muted">Labeling, tap-the-picture, slider labs, build-it and plotting activities are made by <b>ILAW Planner</b> and sent here. You can still change their text, points, hint and explanation.</p>
+      <p class="small muted"><b>Plot on a map:</b> learners tap points (latitude and longitude) on a real map they can zoom, e.g. the PAR corners or a typhoon's positions. Labeling, tap-the-picture, slider labs and build-it activities are made by <b>ILAW Planner</b> and sent here; you can still change their text, points, hint and explanation.</p>
       <p class="small muted">Short answer: separate accepted answers with <b>|</b> (e.g. <i>photosynthesis | photo synthesis</i>). Capitals and extra spaces are ignored. Essays are scored by you in Scan &amp; Scores.</p>
     </div>
     <div class="card">
@@ -566,11 +567,64 @@ function mediaRow(q){
   return '<div class="row small" style="margin-top:8px">'+(q.media?(q.media.kind==='video'?'🎬 <span class="grow">Video added</span>':'<img class="thumb" src="'+esc(q.media.src)+'"><span class="grow"></span>')+'<button class="ghost" data-nomedia>Remove</button>':
     '<label class="secondary btn" style="margin:0;font-weight:600">🖼 Add picture or video<input type="file" accept="image/*,video/*" data-media style="display:none"></label><span class="grow muted">Shown above the question</span>')+'<span data-upl></span></div>';
 }
+// ---------- map tasks (Plot on a map) ----------
+const MAP_AREAS={
+  ph:{name:'Philippines and the PAR (113–140°E, 3–27°N)',x:[113,140,5],y:[3,27,5]},
+  asia:{name:'Asia and the western Pacific (90–160°E, 15°S–45°N)',x:[90,160,10],y:[-15,45,10]},
+  ring:{name:'Pacific Ring of Fire (90°E–60°W, 60°S–70°N)',x:[90,300,30],y:[-60,70,30]},
+  world:{name:'Whole world (180°W–180°E, 60°S–80°N)',x:[-180,180,30],y:[-60,80,30]},
+  auto:{name:'Fit to my points (2° around them)'}
+};
+const isMapQ=q=>q&&q.type==='plot'&&(q.map==='geo'||q.geo);
+function degText(v,pos,neg){const r=Math.round(Math.abs(v)*100)/100;return r+'°'+(v<0?neg:pos)}
+function mapLines(q){return (q.marks||[]).map(m=>(m.label||'')+', '+degText(m.y,'N','S')+', '+degText(m.x>180?m.x-360:m.x,'E','W')).join('\n')}
+/** "a, 5°N, 115°E", "P2 14 N 125.5 E" or "b, 15, 115" -> {label,x,y}; south and west are negative. */
+function readMapLine(l){
+  const re=/(-?\d+(?:\.\d+)?)\s*°?\s*([NSEW](?![a-z]))?/gi;
+  const nums=[];let m,first=-1;
+  while((m=re.exec(l))){
+    // a number inside the label (e.g. "P1", "Position 2") is part of the label, not a coordinate
+    if(m.index>0&&/[a-z]/i.test(l[m.index-1])&&nums.length===0) continue;
+    if(first<0)first=m.index;nums.push({v:+m[1],d:(m[2]||'').toUpperCase()});
+  }
+  if(nums.length<2) return null;
+  const label=(first>0?l.slice(0,first):'').replace(/[\s,;:\t]+$/,'').trim();
+  let lat=null,lon=null;
+  nums.forEach(n=>{
+    if(n.d==='N'||n.d==='S'){if(lat===null)lat=n.d==='S'?-Math.abs(n.v):n.v}
+    else if(n.d==='E'||n.d==='W'){if(lon===null)lon=n.d==='W'?-Math.abs(n.v):n.v}
+    else if(lat===null)lat=n.v; else if(lon===null)lon=n.v;
+  });
+  if(lat===null||lon===null||Math.abs(lat)>90) return null;
+  return {label:label.slice(0,30),x:lon,y:lat};
+}
+function setMapArea(q){
+  const a=MAP_AREAS[q.area||'ph']||MAP_AREAS.ph;
+  if(a.x){q.x={label:'Longitude',unit:'°E',min:a.x[0],max:a.x[1],step:a.x[2]};q.y={label:'Latitude',unit:'°N',min:a.y[0],max:a.y[1],step:a.y[2]};}
+  else{
+    const ms=q.marks||[];if(!ms.length){q.x={label:'Longitude',unit:'°E',min:113,max:140,step:5};q.y={label:'Latitude',unit:'°N',min:3,max:27,step:5};return}
+    const xs=ms.map(m=>m.x),ys=ms.map(m=>m.y);
+    const x0=Math.floor(Math.min(...xs))-2,x1=Math.ceil(Math.max(...xs))+2,y0=Math.max(-90,Math.floor(Math.min(...ys))-2),y1=Math.min(90,Math.ceil(Math.max(...ys))+2);
+    const span=Math.max(x1-x0,y1-y0),st=span<=40?5:span<=90?10:30;
+    q.x={label:'Longitude',unit:'°E',min:x0,max:x1,step:st};q.y={label:'Latitude',unit:'°N',min:y0,max:y1,step:st};
+  }
+}
+/** Points outside the chosen map area are put back in by widening it ("fit to my points"). */
+function mapFits(q){const ms=q.marks||[];return ms.every(m=>m.x>=q.x.min&&m.x<=q.x.max&&m.y>=q.y.min&&m.y<=q.y.max)}
+/** The question the activity kit can use (map questions are checked and keep their own tolerances). */
+function kitQ(q){
+  if(!isMapQ(q)) return full(q);
+  const c=Object.assign({},full(q),{map:'geo'});
+  c.marks=(q.marks||[]).map(m=>({x:m.x,y:m.y,label:m.label}));
+  const it=K.normalize(JSON.parse(JSON.stringify(c)),[]);
+  return it||c;
+}
+
 function drawQs(){
   const L=i=>String.fromCharCode(65+i);
   $('#edQs').innerHTML=EDIT.questions.map((q,i)=>{
     const ix=K.isInteractive(q.type);
-    let h='<div class="qedit" data-i="'+i+'"><div class="row"><b class="grow">'+(i+1)+'. '+esc(typeName(q.type))+'</b>'+
+    let h='<div class="qedit" data-i="'+i+'"><div class="row"><b class="grow">'+(i+1)+'. '+esc(isMapQ(q)?'🗺 Plot on a map':typeName(q.type))+'</b>'+
       '<span class="small">Points</span><input type="number" min="0" step="0.5" value="'+(q.points??1)+'" data-f="points" style="width:80px">'+
       '<button class="ghost" data-mv="-1" title="Move up">↑</button><button class="ghost" data-mv="1" title="Move down">↓</button><button class="danger" data-rm>✕</button></div>'+
       '<label>Question</label><textarea data-f="text" style="min-height:60px">'+esc(q.text)+'</textarea>';
@@ -585,6 +639,12 @@ function drawQs(){
     else if(q.type==='order') h+='<label>Steps in the correct order (one per line)</label><textarea data-f="orderText" placeholder="First step&#10;Second step&#10;Third step">'+esc(orderText(q))+'</textarea><p class="small muted">Students see them shuffled.</p>';
     else if(q.type==='sort') h+='<label>One group per line — Group name: item, item, item</label><textarea data-f="sortText" placeholder="Metals: iron, copper&#10;Nonmetals: sulfur, oxygen">'+esc(sortText(q))+'</textarea>';
     else if(q.type==='match') h+='<label>One pair per line — left = right (a line starting with = is an extra wrong card)</label><textarea data-f="matchText" placeholder="Proton = positive&#10;Electron = negative&#10;= no charge">'+esc(matchText(q))+'</textarea>';
+    else if(isMapQ(q)){
+      h+='<label>Points to plot, in order (one per line: label, latitude, longitude)</label><textarea data-f="mapText" style="min-height:120px" placeholder="a, 5°N, 115°E&#10;b, 15°N, 115°E&#10;P1, 12.5°N, 128.3°E">'+esc(mapLines(q))+'</textarea>'+
+        '<label>Join the points</label><select data-f="mapJoin"><option value="none"'+((q.join||'none')==='none'?' selected':'')+'>No, separate points</option><option value="closed"'+(q.join==='closed'?' selected':'')+'>Into a closed shape, in order (e.g. the PAR)</option><option value="path"'+(q.join==='path'?' selected':'')+'>Into a track, in order (e.g. a typhoon\'s path)</option></select>'+
+        '<label>Map</label><select data-f="mapArea">'+Object.keys(MAP_AREAS).map(k=>'<option value="'+k+'"'+((q.area||'ph')===k?' selected':'')+'>'+esc(MAP_AREAS[k].name)+'</option>').join('')+'</select>'+
+        '<p class="small muted">Points on whole degrees (e.g. 5°N, 115°E) must be tapped exactly on the crossing; points with decimals (e.g. 12.5°N) count within 0.5°. Write the coordinates in the question too, so learners know where to plot. <span data-mapmsg></span></p>';
+    }
     else h+='<p class="small muted">Made in ILAW Planner. Tap Preview to see it the way students do, and the answer.</p>';
     h+=mediaRow(q);
     h+='<label>Hint (optional; using it costs half a point)</label><input data-f="hint" value="'+esc(q.hint||'')+'" placeholder="A clue that helps without giving the answer">';
@@ -604,6 +664,17 @@ function drawQs(){
         else if(f==='orderText') readOrder(q,el.value);
         else if(f==='sortText') readSort(q,el.value);
         else if(f==='matchText') readMatch(q,el.value);
+        else if(f==='mapText'){
+          const lines=el.value.split('\n').map(l=>l.trim()).filter(Boolean);
+          const pts=lines.map(readMapLine);
+          q.marks=pts.filter(Boolean);
+          if(q.area==='auto')setMapArea(q);
+          const bad=pts.map((p,j)=>p?0:j+1).filter(Boolean);
+          const mm=box.querySelector('[data-mapmsg]');
+          if(mm) mm.innerHTML=bad.length?'<b style="color:var(--bad)">Line '+bad.join(', ')+' is not readable (write e.g. <i>a, 5°N, 115°E</i>).</b>':(!mapFits(q)?'<b style="color:var(--bad)">Some points are outside this map. Choose a bigger map or “Fit to my points”.</b>':'<b>'+q.marks.length+' point'+(q.marks.length===1?'':'s')+' ready.</b>');
+        }
+        else if(f==='mapJoin') q.join=el.value;
+        else if(f==='mapArea'){q.area=el.value;setMapArea(q);const mm=box.querySelector('[data-mapmsg]');if(mm&&!mapFits(q))mm.innerHTML='<b style="color:var(--bad)">Some points are outside this map. Choose a bigger map or “Fit to my points”.</b>'}
         else if(f==='hint'){q.hint=el.value.trim();if(q.hint&&q.hintCost==null)q.hintCost=0.5;if(!q.hint)delete q.hint}
         else q[f]=el.value;
       };
@@ -616,11 +687,11 @@ function drawQs(){
     box.querySelector('[data-pv]').onclick=()=>{
       const pv=box.querySelector('.pv');
       if(!pv.classList.contains('hide')){pv.classList.add('hide');pv.innerHTML='';return}
-      const probs=[];const it=K.normalize(JSON.parse(JSON.stringify(full(q))),probs);
+      const probs=[];const it=K.normalize(JSON.parse(JSON.stringify(isMapQ(q)?Object.assign({},full(q),{map:'geo'}):full(q))),probs);
       pv.classList.remove('hide');
       if(!it){pv.innerHTML='<div class="msg err">Not ready yet: '+esc(probs.join('; '))+'</div>';return}
-      pv.innerHTML='<b class="small">Students see:</b><div data-try></div><b class="small">Answer:</b>'+K.answerHtml(full(q),{noPoints:true});
-      K.render(pv.querySelector('[data-try]'),full(q),{});
+      pv.innerHTML='<b class="small">Students see:</b><div data-try></div><b class="small">Answer:</b>'+K.answerHtml(it,{noPoints:true});
+      K.render(pv.querySelector('[data-try]'),it,{});
     };
   });
 }
@@ -670,6 +741,7 @@ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
   const q={id:uid(),type:t,text:'',points:K.isInteractive(t)?0:1};
   if(t==='mc'){q.choices=['','','',''];q.answer='A'} else if(t==='tf') q.answer='True'; else if(t==='short') q.answer='';
   if(t==='order') q.items=[]; if(t==='sort'){q.groups=[];q.cards=[]} if(t==='match'){q.pairs=[];q.extras=[]}
+  if(t==='map'){q.type='plot';q.map='geo';q.join='none';q.area='ph';q.marks=[];q.points=0;setMapArea(q);q.text='Plot these points on the map: ';}
   EDIT.questions.push(q);
   drawQs();const all=document.querySelectorAll('.qedit');all[all.length-1].scrollIntoView({behavior:'smooth'});
 });
@@ -769,6 +841,13 @@ $('#btnSaveAct').onclick=async()=>{
     if(q.type==='mc'){q.choices=(q.choices||[]).filter(c=>c.trim());if(q.choices.length<2) return msg('#edMsg','Question '+(i+1)+' needs at least 2 choices.','err');
       if(!q.answer||q.answer.charCodeAt(0)-65>=q.choices.length) q.answer='A';}
     if(q.type==='short'&&!String(q.answer||'').trim()) return msg('#edMsg','Question '+(i+1)+' needs an accepted answer.','err');
+    if(isMapQ(q)){
+      if(!(q.marks||[]).length) return msg('#edMsg','Question '+(i+1)+' (map): add the points to plot, one per line, e.g. a, 5°N, 115°E.','err');
+      if(!mapFits(q)) return msg('#edMsg','Question '+(i+1)+' (map): some points are outside the map. Choose a bigger map or “Fit to my points”.','err');
+      const probs=[];const it=K.normalize(JSON.parse(JSON.stringify(Object.assign({},full(q),{map:'geo',points:q.points||0}))),probs);
+      if(!it) return msg('#edMsg','Question '+(i+1)+': '+probs.join('; '),'err');
+      it.area=q.area;EDIT.questions[i]=it;continue;
+    }
     if(K.isInteractive(q.type)){
       const probs=[];if(!K.normalize(JSON.parse(JSON.stringify(full(q))),probs)) return msg('#edMsg','Question '+(i+1)+': '+probs.join('; '),'err');
       if(!q.points) q.points=q.type==='slider'&&!q.goal?0:Math.max(1,K.slotCount(full(q)));

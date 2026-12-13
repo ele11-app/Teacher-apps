@@ -30,7 +30,7 @@ import type { Gap } from './lib/strategies';
 import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
 import { speedReport } from './lib/speed';
 import type { SpeedReport } from './lib/speed';
-import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems } from './lib/game';
+import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems, upgradeMapTasks } from './lib/game';
 import { startPlan } from './lib/account';
 import { addGameMedia } from './lib/gameMedia';
 import type { GameSlot } from './components/GamePanel';
@@ -1317,7 +1317,7 @@ export default function Generator({
             for (let attempt = 0; attempt < 2; attempt++) {
                 try {
                     const r = await withRetry(() => post<{ game: unknown }>('/api/plan/game', { input, source, fresh: fresh || attempt > 0 }));
-                    const g = await normalizeGame(r.game, i, use, mats);
+                    const g = await normalizeGame(r.game, i, use, mats, form.language === 'Filipino');
                     if (keepTitle) g.title = keepTitle;
                     setGame(i, g);
                     updateTask(key, { status: 'done' });
@@ -2140,10 +2140,20 @@ export default function Generator({
             const oldMats = p.data.materials || [];
             void (async () => {
                 const up = await Promise.all(oldGames.map((g, i) => (g ? upgradeDiagramItems(g, oldMats[i] || null).catch(() => null) : Promise.resolve(null))));
-                if (!up.some(Boolean)) return;
-                setGames((prev) => prev.map((g, i) => (g && up[i] && up[i]!.id === g.id ? up[i]! : g)));
+                // Activities made before the app added the map tasks itself get them now (Activity Sheet C's points).
+                const filp = !!p.data && p.data.form.language === 'Filipino';
+                const maps = oldGames.map((g, i) => {
+                    const base = up[i] || g;
+                    return base ? upgradeMapTasks(base, oldMats[i] || null, filp) : null;
+                });
+                if (!up.some(Boolean) && !maps.some(Boolean)) return;
+                setGames((prev) => prev.map((g, i) => (g && (maps[i] || up[i]) && (maps[i] || up[i])!.id === g.id ? (maps[i] || up[i])! : g)));
                 saveAfterResults.current = true;
-                setToast('The labeling task was redrawn: the clues are now large, under the picture. Send it to Classroom Quiz again to update it there.');
+                setToast(
+                    maps.some(Boolean)
+                        ? 'Map tasks were added to the group activity (' + maps.map((x, i) => (x ? 'Session ' + (i + 1) : '')).filter(Boolean).join(', ') + '). Send it to Classroom Quiz again to update it there.'
+                        : 'The labeling task was redrawn: the clues are now large, under the picture. Send it to Classroom Quiz again to update it there.',
+                );
             })();
             const n = p.data.frame.sessions.length;
             const hasPt = !!(p.data.ptasks && p.data.ptasks.length);
