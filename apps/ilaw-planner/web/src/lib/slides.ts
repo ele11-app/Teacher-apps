@@ -70,6 +70,8 @@ export interface SlideTheme {
     text: string;
     /** Bright complementary accent shown on the main color (tags, stripes); from the board photo. */
     pop?: string;
+    /** A lighter tone of the main color (first line of the title, dots, small labels). */
+    mid?: string;
 }
 
 /** Fixed themes, checked for contrast (white on accent, dark/text on bg and soft at least 4.5:1). */
@@ -553,7 +555,7 @@ const LABELS: Record<'English' | 'Filipino', SlideLabels> = {
         keyTitle: 'Answer Key',
         keyNote: 'Show only after the learners finish.',
         keyActivity: 'Activity Sheet',
-        keyCheck: 'Quick Check – scoring guide',
+        keyCheck: 'Exit Ticket – scoring guide',
         keyTest: 'End-of-Lesson Test',
         answer: 'Answer',
         session: 'Session',
@@ -593,7 +595,7 @@ const LABELS: Record<'English' | 'Filipino', SlideLabels> = {
         keyTitle: 'Susi sa Pagwawasto',
         keyNote: 'Ipakita lamang pagkatapos sumagot ng mga mag-aaral.',
         keyActivity: 'Activity Sheet',
-        keyCheck: 'Mabilisang Pagsusuri – gabay sa pagmamarka',
+        keyCheck: 'Exit Ticket – gabay sa pagmamarka',
         keyTest: 'Pangwakas na Pagtataya',
         answer: 'Sagot',
         session: 'Sesyon',
@@ -905,6 +907,54 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     if (routineAt < 0) out.push(...routine(-1));
     if (purposeAt < 0) out.push(objectives(0));
     const a = withTest ? d.assessment : null;
+    // The activity's answers come right after the activity (after the group report-out), in its own part of the
+    // lesson: the phone activity's answers, Activity Sheet C's answers and the map with the correct points.
+    const actPhase = game ? gamePhase : mats ? findSheetPhase(sp, k, null) : -1;
+    const activityKey = (p: number, tag: string): ComposedSlide[] => {
+        const fil = d.form.language === 'Filipino';
+        const ks: ComposedSlide[] = [];
+        if (game) {
+            const per = 6;
+            for (let i = 0; i < game.items.length; i += per) {
+                ks.push({
+                    kind: 'answer',
+                    phase: p,
+                    layout: 'table',
+                    tag,
+                    title: (fil ? 'Mga Sagot: ' : 'Answers: ') + game.title + (i ? ' ' + L.continued : ''),
+                    bullets: [],
+                    question: '',
+                    notes: game.items.slice(i, i + per).map((it, j) => i + j + 1 + '. ' + (it.explain || '')).join('\n'),
+                    table: { headers: ['#', L.answer], rows: game.items.slice(i, i + per).map((it, j) => [String(i + j + 1), AK.answerText(it).slice(0, 260)]), widths: [0.08, 0.92] },
+                });
+            }
+        }
+        // With the phone activity as the main activity, Activity Sheet C is its paper sheet: its answers are the above.
+        if (mats && mats.activitySheet.answerKey.length && !(game && game.use === 'main')) {
+            const ak = mats.activitySheet.answerKey;
+            const per = Math.ceil(ak.length / Math.ceil(ak.length / 6));
+            for (let i = 0; i < ak.length; i += per) {
+                ks.push({ kind: 'answer', phase: p, layout: 'steps', tag, title: L.keyActivity + ' ' + k + 'C: ' + (fil ? 'Mga Sagot' : 'Answers') + (i ? ' ' + L.continued : ''), bullets: ak.slice(i, i + per), question: '', notes: '', numbered: true });
+            }
+        }
+        if (sheet && sheet.answerGridKey && sheet.answerGridKeyPicture) {
+            const map = isPhilippineGrid(sheet.answerGridKey);
+            ks.push({
+                kind: 'answer',
+                phase: p,
+                layout: 'picture',
+                tag,
+                title: L.keyActivity + ' ' + k + 'C: ' + (fil ? 'Tamang Plot' : 'Correct Plot'),
+                bullets: sheet.answerGridKey.points.slice(0, 9).map((pt) => pointText(pt, map)),
+                question: '',
+                notes: '',
+                picture: sheet.answerGridKeyPicture,
+            });
+        }
+        // A team game as the formative check: its scoring guide follows its answers.
+        if (game && game.use === 'assessment' && sp.formative.scoring) ks.push({ kind: 'answer', phase: p, layout: 'bullets', tag, title: fil ? 'Gabay sa Pagmamarka' : 'Scoring Guide', bullets: lines(sp.formative.scoring).slice(0, 6), question: '', notes: '' });
+        return ks;
+    };
     for (let p = 0; p < sp.flow.length; p++) {
         const ph = sp.flow[p];
         if (p === routineAt) out.push(...routine(p));
@@ -1029,6 +1079,7 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     });
                 }
         }
+        if (p === actPhase) out.push(...activityKey(p, ph.phase));
         // ONE written check at the end of the lesson, as the plan has it: the exit ticket is the formative check's tasks
         // (word for word, with their answers after). When the formative check is the phone game, the exit ticket is the
         // plan's own exit ticket. A task that repeats a guiding question already on the slides is not asked again.
@@ -1063,6 +1114,7 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                     out.push({ kind: 'answer', phase: p, layout: 'answer', tag: ph.phase, title: L.exitAnswer + (gi ? ' ' + L.continued : ''), bullets: [], question: '', notes: '', pairs: g }),
                 );
             }
+            if (f.scoring) out.push({ kind: 'answer', phase: p, layout: 'bullets', tag: ph.phase, title: L.keyCheck, bullets: lines(f.scoring).slice(0, 6), question: '', notes: '' });
         }
         if (!written && p === ins.exit && sp.synthesis.exitTicket) {
             // The plan writes the exit ticket with its expected answer (for the teacher): the answer gets its own slide.
@@ -1109,51 +1161,9 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
             );
         }
     }
-    // Answer key: last, behind a divider.
+    // Answer key at the end, behind a divider: only the end-of-lesson test's answers (the activity's answers and the
+    // exit ticket's scoring guide come right after them, above).
     const key: ComposedSlide[] = [];
-    if (game) {
-        const per = 6;
-        for (let i = 0; i < game.items.length; i += per) {
-            key.push({
-                kind: 'key',
-                phase: -1,
-                layout: 'table',
-                tag: L.keyTitle,
-                title: '👥 ' + game.title + (i ? ' ' + L.continued : ''),
-                bullets: [],
-                question: '',
-                notes: game.items.slice(i, i + per).map((it, j) => i + j + 1 + '. ' + (it.explain || '')).join('\n'),
-                table: { headers: ['#', L.answer], rows: game.items.slice(i, i + per).map((it, j) => [String(i + j + 1), AK.answerText(it).slice(0, 260)]), widths: [0.08, 0.92] },
-            });
-        }
-    }
-    // With the group activity on phones as the main activity, Activity Sheet C is its paper answer sheet: its key is
-    // the activity's key above.
-    if (mats && mats.activitySheet.answerKey.length && !(game && game.use === 'main')) {
-        const ak = mats.activitySheet.answerKey;
-        const per = Math.ceil(ak.length / Math.ceil(ak.length / 8));
-        for (let i = 0; i < ak.length; i += per) {
-            key.push({ kind: 'key', phase: -1, layout: 'steps', tag: L.keyTitle, title: L.keyActivity + ' ' + k + 'C' + (i ? ' ' + L.continued : ''), bullets: ak.slice(i, i + per), question: '', notes: '', numbered: true });
-        }
-    }
-    // The answer key map: the correct points plotted on the same map.
-    if (sheet && sheet.answerGridKey && sheet.answerGridKeyPicture) {
-        const map = isPhilippineGrid(sheet.answerGridKey);
-        key.push({
-            kind: 'key',
-            phase: -1,
-            layout: 'picture',
-            tag: L.keyTitle,
-            title: L.keyActivity + ' ' + k + 'C: ' + (d.form.language === 'Filipino' ? 'Tamang Plot' : 'Correct Plot'),
-            bullets: sheet.answerGridKey.points.slice(0, 9).map((pt) => pointText(pt, map)),
-            question: '',
-            notes: '',
-            picture: sheet.answerGridKeyPicture,
-        });
-    }
-    if (sp.formative.scoring) {
-        key.push({ kind: 'key', phase: -1, layout: 'bullets', tag: L.keyTitle, title: L.keyCheck, bullets: lines(sp.formative.scoring).slice(0, 8), question: '', notes: '' });
-    }
     if (a && a.sections.length) {
         const all = a.sections.flatMap((s) => s.items);
         const per = Math.ceil(all.length / Math.ceil(all.length / 10));

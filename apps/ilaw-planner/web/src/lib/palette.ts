@@ -77,16 +77,19 @@ export function themeFromColor(main: string, base: SlideTheme): SlideTheme {
     const h2 = grey ? 38 : (h + 180) % 360;
     const highlight = readable(h2, 0.85, 0.45, 'FFFFFF', 3.2);
     const pop = readable(h2, 0.9, 0.62, accent, 3.0, false);
+    // The reference look: an off-white page, a soft muted band, a deep heading color and a lighter second tone.
+    const muted = Math.min(0.3, s * 0.55);
     return {
         ...base,
         id: base.id,
         accent,
         dark,
-        soft: hex(fromHsl(h, Math.min(0.5, s), 0.93)),
-        bg: hex(fromHsl(h, Math.min(0.45, s), 0.975)),
+        soft: hex(fromHsl(h, muted, 0.86)),
+        bg: hex(fromHsl(h, Math.min(0.2, s * 0.4), 0.965)),
         highlight,
         pop,
-        text: '1F2937',
+        mid: readable(h, Math.max(0.25, s * 0.6), 0.5, hex(fromHsl(h, Math.min(0.2, s * 0.4), 0.965)), 3.0),
+        text: '2A2F2B',
     };
 }
 
