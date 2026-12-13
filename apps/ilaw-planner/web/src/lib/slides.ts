@@ -1394,19 +1394,21 @@ export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
 }
 
 /**
- * The deck as it is shown, slide by slide: each of composeDeck's slides, and before each part of the lesson flow a
- * signpost with the part's name (the camera stops on it so the class can read it). The opening and the answer key
- * (which has its own divider) have no signpost.
+ * The deck as it is shown, slide by slide: each of composeDeck's slides fills the screen (a slide with a simulation
+ * once per frame); between two different slides, a "move" slide where the camera zooms out over the background, the
+ * route and the next part's name, then flies to the next slide (it plays by itself).
  */
-export type DeckStop = { card: number; group: number; frame: number } | { post: number };
+export type DeckStop = { card: number; group: number; frame: number } | { move: number; from: number; to: number };
 
-/** Every PowerPoint slide of the deck in order: signposts and cards, a card with a simulation once per frame. */
+/** Every PowerPoint slide of the deck in order. */
 export function deckStops(slides: ComposedSlide[]): DeckStop[] {
     const out: DeckStop[] = [];
+    let last = -1;
     deckGroups(slides).forEach((g, gi) => {
-        if (g.key !== 'intro' && g.key !== 'key' && g.label) out.push({ post: gi });
         g.cards.forEach((c) => {
+            if (last >= 0) out.push({ move: gi, from: last, to: c });
             for (let f = 0; f < framesOf(slides[c]); f++) out.push({ card: c, group: gi, frame: f });
+            last = c;
         });
     });
     return out;
@@ -1423,11 +1425,10 @@ export function flowSlideLabels(d: PlanData, k: number): string[] {
     const sp = d.sessions[k - 1];
     if (!slides || !sp) return [];
     const stops = deckStops(slides);
-    const groups = deckGroups(slides);
     return sp.flow.map((_, p) => {
         const nums: number[] = [];
         stops.forEach((st, i) => {
-            const phase = 'card' in st ? slides[st.card].phase : slides[groups[st.post].cards[0]].phase;
+            const phase = 'card' in st ? slides[st.card].phase : slides[st.to].phase;
             if (phase === p) nums.push(i + 1);
         });
         if (!nums.length) return '';
