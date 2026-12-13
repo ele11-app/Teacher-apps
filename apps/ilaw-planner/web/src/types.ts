@@ -12,6 +12,8 @@ export type ActivityMode = 'auto' | 'manual';
 export type TestStyle = 'regular' | 'pisa';
 
 export interface FormState {
+    /** The PowerPoint design (lib/designs.ts); empty = Editorial. */
+    design?: string;
     school: string;
     teacher: string;
     schoolHead: string;

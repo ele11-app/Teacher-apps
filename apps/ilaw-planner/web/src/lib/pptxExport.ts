@@ -6,6 +6,11 @@ import { composeDeck, deckGroups, deckSlideCount, deckStops, framesOf, themeById
 import type { Demo } from './slides';
 import { pointFrac } from './diagram';
 import { photoMainColor, themeFromColor } from './palette';
+import { designOf } from './designs';
+import type { DesignId } from './designs';
+import { saveDeck } from './deckLibrary';
+import { subjectOf } from './library';
+import { termOf } from './bowWeek';
 import type { ComposedSlide, DeckGroup, DeckStop, SlideTheme } from './slides';
 
 const W = 13.333;
@@ -1274,7 +1279,8 @@ function journeyDeck(
 }
 
 /** The .pptx of session k (null when the session has no slides yet). `pics` holds the image data of the pictures. */
-export async function buildDeck(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey'): Promise<PptxGenJS | null> {
+export async function buildDeck(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey', design: DesignId = designOf(d.form.design).id): Promise<PptxGenJS | null> {
+    void design;
     const slides = composeDeck(d, k);
     if (!slides || !slides.length) return null;
     const mod = await import('pptxgenjs');
@@ -1452,8 +1458,8 @@ export function animateSlideXml(xml: string, morphMs = 1000): string {
 }
 
 /** The finished .pptx of session k (with transitions and animations), or null when it has no slides yet. */
-export async function deckFile(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey'): Promise<ArrayBuffer | null> {
-    const pptx = await buildDeck(d, k, pics, style);
+export async function deckFile(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey', design?: DesignId): Promise<ArrayBuffer | null> {
+    const pptx = await buildDeck(d, k, pics, style, design || designOf(d.form.design).id);
     if (!pptx) return null;
     return finishDeck((await pptx.write({ outputType: 'arraybuffer' })) as ArrayBuffer, style);
 }
@@ -1539,9 +1545,11 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
 }
 
 /** Builds session k's PowerPoint and downloads it. Returns the number of slides (0 when there is none). */
-export async function downloadDeck(d: PlanData, k: number, pics: Record<string, string>): Promise<number> {
-    const data = await deckFile(d, k, pics);
+export async function downloadDeck(d: PlanData, k: number, pics: Record<string, string>, planId = '', design?: DesignId): Promise<number> {
+    const data = await deckFile(d, k, pics, 'journey', design);
     if (!data) return 0;
+    // Every PowerPoint made is also kept in PanindutAi's library.
+    await keepInLibrary(d, k, data, planId, design || designOf(d.form.design).id);
     // The file must say it is a PowerPoint; otherwise phones save it as ".pptx.zip" (a .pptx is a zip inside).
     const blob = new Blob([data], { type: PPTX_MIME });
     const url = URL.createObjectURL(blob);
@@ -1553,6 +1561,27 @@ export async function downloadDeck(d: PlanData, k: number, pics: Record<string, 
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     return deckSlideCount(d, k);
+}
+
+/** Keeps session k's PowerPoint in PanindutAi's library (by the plan's subject and term). */
+export async function keepInLibrary(d: PlanData, k: number, data: ArrayBuffer, planId: string, design: DesignId) {
+    const sub = subjectOf(d.form.learningArea);
+    const n = termOf(d.form.term) || (/^\s*(\d)\s*$/.test(d.form.term) ? Number(d.form.term.trim()) : null);
+    await saveDeck(
+        {
+            name: deckFileName(d, k),
+            subjectKey: sub.key,
+            subject: sub.name,
+            termKey: n ? String(n) : 'none',
+            grade: d.form.gradeLevel,
+            planId,
+            planTitle: d.frame.lessonTitle,
+            session: k,
+            design,
+            slides: deckSlideCount(d, k),
+        },
+        data,
+    );
 }
 
 /** Ids of all pictures a session's PowerPoint uses (to read them from the device's picture store). */

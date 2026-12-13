@@ -4,6 +4,7 @@ import Home from './Home';
 import type { AppStatus } from './Home';
 import Plans from './Plans';
 import Creator from './Creator';
+import Panindutai from './Panindutai';
 import { DOC_CSS } from './renderPlan';
 import { receiveResults } from './lib/game';
 import { AccountGate, AccountPage } from './Account';
@@ -12,7 +13,7 @@ import { type Account, accountsOn, cachedAccount, myAccount, signedIn } from './
 import { loadForm, saveForm } from './lib/storage';
 import { DEFAULT_FORM } from './options';
 
-type View = 'home' | 'mugnai' | 'plans' | 'creator' | 'account' | 'admin';
+type View = 'home' | 'mugnai' | 'panindutai' | 'plans' | 'creator' | 'account' | 'admin';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -43,6 +44,7 @@ function routeOf(hash: string): Route | null {
         });
     if (parts[0] === 'mugnai') return { view: 'mugnai', path: [] };
     if (parts[0] === 'plans') return { view: 'plans', path: parts.slice(1, 3) };
+    if (parts[0] === 'panindutai') return { view: 'panindutai', path: parts.slice(1, 5) };
     if (parts[0] === 'creator') return { view: 'creator', path: [] };
     if (parts[0] === 'account') return { view: 'account', path: [] };
     if (parts[0] === 'admin') return { view: 'admin', path: [] };
@@ -169,6 +171,8 @@ function App() {
             // Where the icon is, on the page MugnAi will show (it comes back at its last scroll position).
             setOpening({ x: from.left + from.width / 2, y: from.top + from.height / 2 + scrollY.current });
             go('#/mugnai');
+        } else if (id === 'panindutai') {
+            go('#/panindutai');
         } else if (id === 'plans') {
             go('#/plans');
         } else if (id === 'creator') {
@@ -222,6 +226,13 @@ function App() {
                             status,
                         },
                         {
+                            id: 'panindutai',
+                            name: 'PanindutAi',
+                            icon: './icons/panindutai.svg',
+                            about: 'PowerPoint presentations from your lesson plans, in the design you choose, and all your PowerPoints in folders',
+                            status: 'idle',
+                        },
+                        {
                             id: 'plans',
                             name: 'Lesson Plans',
                             icon: './icons/plans.svg',
@@ -257,6 +268,7 @@ function App() {
                     onDeleted={() => setPlansVersion((v) => v + 1)}
                 />
             )}
+            {view === 'panindutai' && <Panindutai path={route.path} go={go} up={up} openPlan={openPlan} backLabel="Home" />}
             {view === 'creator' && <Creator onBack={() => up('')} backLabel="Home" />}
             {view === 'account' && accountsOn() && (
                 <AccountPage
@@ -282,7 +294,7 @@ function App() {
                 >
                     <Generator
                         onHome={mugnaiBack}
-                        backLabel={from.startsWith('#/plans') ? 'Lesson Plans' : 'Home'}
+                        backLabel={from.startsWith('#/plans') ? 'Lesson Plans' : from.startsWith('#/panindutai') ? 'PanindutAi' : 'Home'}
                         onStage={onStage}
                         openRequest={openRequest}
                         plansVersion={plansVersion}

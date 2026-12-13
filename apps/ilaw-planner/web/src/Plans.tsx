@@ -21,7 +21,7 @@ const COVERS: Record<string, { color: string; cls: string; Icon: Icon }> = {
 };
 const OTHER_COLORS = ['#1d3557', '#115e59', '#7c2d12', '#4c1d95', '#831843'];
 
-function coverOf(key: string) {
+export function coverOf(key: string) {
     const known = COVERS[key];
     if (known) return known;
     let h = 0;
@@ -35,7 +35,7 @@ const plural = (n: number, one: string, many: string) => n + ' ' + (n === 1 ? on
  * Press and hold (or right-click): calls onLong instead of the tap. Moving the finger (scrolling) cancels it.
  * Returns the handlers to spread on the card.
  */
-function useLongPress(onLong: (key: string) => void) {
+export function useLongPress(onLong: (key: string) => void) {
     const timer = useRef(0);
     const start = useRef({ x: 0, y: 0 });
     const fired = useRef(false);
@@ -184,7 +184,7 @@ function PlanSheet(props: { item: Sequenced; subject: string; term: string; colo
         </div>
     );
 }
-const termName = (key: string) => (key === 'none' ? 'No term set' : 'Term ' + key);
+export const termName = (key: string) => (key === 'none' ? 'No term set' : 'Term ' + key);
 
 export default function Plans(props: {
     /** [] = subjects; [subject] = its terms; [subject, term] = its plans. */

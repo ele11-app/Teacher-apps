@@ -1,3 +1,4 @@
+import DesignGallery from './DesignGallery';
 import { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import type { BowState, FormState, PlanMode, RefDoc, StdStatus } from '../types';
@@ -510,6 +511,13 @@ export default function FormView(props: Props) {
                         topic, free photos, the check, exit ticket, test and answer key, and speaker notes. The lesson flow shows which slide to use, e.g. "(Slide 3)".
                     </span>
                 </label>
+                {form.includeSlides !== false && (
+                    <div className="rounded-xl border border-stone-200 bg-white px-4 py-3">
+                        <p className="text-sm font-bold text-stone-800">PowerPoint design</p>
+                        <p className="mb-3 text-xs text-stone-600">You can make it again in another design later in PanindutAi.</p>
+                        <DesignGallery compact value={form.design || 'editorial'} onChange={(v) => set('design', v)} />
+                    </div>
+                )}
                 <label className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800">
                     <input
                         type="checkbox"

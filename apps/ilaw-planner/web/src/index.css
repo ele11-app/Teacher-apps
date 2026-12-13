@@ -592,3 +592,67 @@ body {
     display: none !important;
   }
 }
+
+/* ---------- PanindutAi ---------- */
+.pa-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    padding: 1.5rem 1.4rem 1.6rem;
+    min-height: 13rem;
+    text-align: left;
+    color: #fff;
+    box-shadow: 0 10px 30px -12px rgba(19, 39, 68, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pa-card:active {
+    transform: scale(0.98);
+}
+.pa-card::after {
+    content: '';
+    position: absolute;
+    right: -3.5rem;
+    bottom: -3.5rem;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+.pa-create {
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 55%, #3b0764 100%);
+}
+.pa-library {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 55%, #0c4a6e 100%);
+}
+.pa-card-icon {
+    display: flex;
+    height: 3.5rem;
+    width: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.18);
+    margin-bottom: 0.75rem;
+}
+.pa-card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+.pa-card-text {
+    position: relative;
+    z-index: 1;
+    max-width: 22rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.88);
+}
+.step-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #1d3557;
+}

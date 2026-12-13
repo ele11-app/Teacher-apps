@@ -35,7 +35,7 @@ const KNOWN: { key: string; name: string; test: RegExp }[] = [
     { key: 'makabansa', name: 'Makabansa', test: /makabansa/ },
 ];
 
-function subjectOf(text: string): { key: string; name: string } {
+export function subjectOf(text: string): { key: string; name: string } {
     const t = (text || '').trim().replace(/\s+/g, ' ');
     const low = t.toLowerCase();
     if (!low) return { key: 'other', name: 'Other subjects' };

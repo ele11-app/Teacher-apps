@@ -2145,7 +2145,7 @@ export default function Generator({
         try {
             const ids = deckPictureIds(planData, k).filter((id) => !picSrc[id]);
             const pics = ids.length ? { ...picSrc, ...(await loadPictures(ids)) } : picSrc;
-            const count = await downloadDeck(planData, k, pics);
+            const count = await downloadDeck(planData, k, pics, planId || '');
             setToast(count ? 'PowerPoint for Session ' + k + ' downloaded (' + count + ' slides).' : 'Session ' + k + ' has no PowerPoint yet.');
         } catch (e) {
             console.error('PowerPoint', e);
