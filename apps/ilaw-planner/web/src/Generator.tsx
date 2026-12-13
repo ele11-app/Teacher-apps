@@ -66,6 +66,8 @@ import type { SlideDeck } from './lib/slides';
 import { applyReview, reviewSource } from './lib/review';
 import type { ReviewFix, ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
+import { AK } from './lib/activityKit';
+import { tidyPlan, tidySession } from './lib/questions';
 import type { SlideSlot } from './components/SlidesPanel';
 import type { CheckSlot } from './components/ChecksPanel';
 import { entryWhens, findWeek, termOf, termWordOf, weekLabel } from './lib/bowWeek';
@@ -1257,8 +1259,10 @@ export default function Generator({
         };
 
         /** Session i's PowerPoint: the AI writes the slides of its lesson flow (in 1-2 parts); the app checks and keeps them. */
-        const makeDeck = async (i: number, sp: SessionPlan, mats: SessionMaterials | null): Promise<SlideDeck | null> => {
+        const makeDeck = async (i: number, sp0: SessionPlan, mats: SessionMaterials | null, game: GroupActivity | null = null): Promise<SlideDeck | null> => {
             const key = 'p' + i;
+            // The slides follow the plan's tidied questions (few, none asked twice).
+            const sp = tidySession(sp0, game).sp;
             updateTask(key, { status: 'running', error: undefined });
             try {
                 const withPt = ptRows.some((e) => ptGivenSession(snap.bow, e) === i);
@@ -1318,8 +1322,9 @@ export default function Generator({
             for (let attempt = 0; attempt < 2; attempt++) {
                 try {
                     const r = await withRetry(() => post<{ game: unknown }>('/api/plan/game', { input, source, fresh: fresh || attempt > 0 }));
-                    const g = await normalizeGame(r.game, i, use, mats, form.language === 'Filipino');
+                    let g = await normalizeGame(r.game, i, use, mats, form.language === 'Filipino');
                     if (keepTitle) g.title = keepTitle;
+                    g = (await withReportAnswers(g, { topic: frame ? frame.lessonTitle : form.topic, gradeLevel: form.gradeLevel, learningArea: form.learningArea, language: form.language })) || g;
                     setGame(i, g);
                     updateTask(key, { status: 'done' });
                     return g;
@@ -1506,7 +1511,7 @@ export default function Generator({
                     updateTask(k, { status: 'done', note: undefined });
                     // The PowerPoint follows the finished lesson flow; the support and extension sheets follow its differentiation.
                     const [dk, df] = await Promise.all([
-                        run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
+                        run.includes('p' + i) ? makeDeck(i, sp, mats, game || null) : Promise.resolve(prevDecks[i - 1] || null),
                         run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
                     ]);
                     if (withMedia) game = await withMedia;
@@ -1547,7 +1552,7 @@ export default function Generator({
                 let game = run.includes('g' + i) ? await makeGame(i, mats, old ? old.title : '') : old || null;
                 if (game && run.includes('g' + i) && usePics) game = await gameMediaFor(i, game);
                 const [dk, df] = await Promise.all([
-                    run.includes('p' + i) ? makeDeck(i, sp, mats) : Promise.resolve(prevDecks[i - 1] || null),
+                    run.includes('p' + i) ? makeDeck(i, sp, mats, game || null) : Promise.resolve(prevDecks[i - 1] || null),
                     run.includes('d' + i) ? makeDiff(i, sp, mats) : Promise.resolve(prevDiffs[i - 1] || null),
                 ]);
                 if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null, game });
@@ -2030,6 +2035,34 @@ export default function Generator({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [gameResults, planHtml, games]);
 
+    /**
+     * The expected answers to an activity's report-out questions, when it has none yet (activities made before the app
+     * asked for them, or an AI answer that left them out). Kept to the first 2 questions. Never throws: on failure the
+     * activity stays as it was.
+     */
+    const withReportAnswers = async (g: GroupActivity, f: { topic?: string; gradeLevel: string; learningArea: string; language: string }): Promise<GroupActivity | null> => {
+        const qs = g.reportOut.slice(0, 2);
+        if (!qs.length || (g.reportAnswers && g.reportAnswers.length >= qs.length && g.reportAnswers.slice(0, qs.length).every((a) => a.trim()))) return null;
+        try {
+            const r = await withRetry(() =>
+                post<{ answers: string[] }>('/api/plan/report-answers', {
+                    questions: qs,
+                    tasks: g.items.map((it) => it.text + ' Answer: ' + AK.answerText(it)),
+                    title: g.title,
+                    topic: f.topic || '',
+                    gradeLevel: f.gradeLevel,
+                    learningArea: f.learningArea,
+                    language: f.language,
+                }),
+            );
+            const answers = (r.answers || []).map((a) => String(a || '').trim());
+            if (!answers.some(Boolean)) return null;
+            return { ...g, reportOut: qs, reportAnswers: qs.map((_, i) => answers[i] || '') };
+        } catch {
+            return null;
+        }
+    };
+
     /** A grid, graph or map drawn as a saved picture (marked as drawn by the current map code). */
     const drawGridPicture = async (g: DiagramSpec): Promise<PictureRef | null> => {
         try {
@@ -2136,6 +2169,8 @@ export default function Generator({
             setDiffs(p.data.diffs || []);
             setGames(p.data.games || []);
             setGameResults(p.data.gameResults || {});
+            // Plans made before the few-questions rule show their tidied questions (the page is made again from the data).
+            if (tidyPlan(p.data) !== p.data) setLoadedHtml(null);
             // labeling tasks from before 1.0.34 are redrawn with large clues under the picture
             const oldGames = p.data.games || [];
             const oldMats = p.data.materials || [];
@@ -2147,8 +2182,26 @@ export default function Generator({
                     const base = up[i] || g;
                     return base ? upgradeMapTasks(base, oldMats[i] || null, filp) : null;
                 });
+                // Report-out questions get their expected answers (for the plan, the answer key and the slides).
+                const pd = p.data!;
+                const answered = await Promise.all(
+                    oldGames.map((g, i) => {
+                        const base = maps[i] || up[i] || g;
+                        return base ? withReportAnswers(base, { topic: pd.frame.lessonTitle, gradeLevel: pd.form.gradeLevel, learningArea: pd.form.learningArea, language: pd.form.language }) : Promise.resolve(null);
+                    }),
+                );
+                if (answered.some(Boolean)) {
+                    setGames((prev) => prev.map((g, i) => (g && answered[i] && answered[i]!.id === g.id ? answered[i]! : g)));
+                    setLoadedHtml(null);
+                    saveAfterResults.current = true;
+                    if (!up.some(Boolean) && !maps.some(Boolean)) {
+                        setToast('The report-out questions now have their expected answers (in the plan, the answer key and the PowerPoint).');
+                        return;
+                    }
+                }
                 if (!up.some(Boolean) && !maps.some(Boolean)) return;
-                setGames((prev) => prev.map((g, i) => (g && (maps[i] || up[i]) && (maps[i] || up[i])!.id === g.id ? (maps[i] || up[i])! : g)));
+                setGames((prev) => prev.map((g, i) => (g && (maps[i] || up[i]) && (maps[i] || up[i])!.id === g.id ? (answered[i] || maps[i] || up[i])! : g)));
+                setLoadedHtml(null);
                 saveAfterResults.current = true;
                 setToast(
                     maps.some(Boolean)

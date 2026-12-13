@@ -227,6 +227,8 @@ export interface GroupActivity {
     items: ActivityItem[];
     /** Questions for the reporters after the activity. */
     reportOut: string[];
+    /** The expected answer to each report-out question (same order), for the teacher and the answer slide. */
+    reportAnswers?: string[];
     made: number;
     /** Real photos and video clips the AI asked for; the app finds, checks and attaches them. */
     wants?: MediaWant[];

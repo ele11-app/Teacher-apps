@@ -274,8 +274,11 @@ export default function GamePanel(props: Props) {
                                             <div className="text-sm">
                                                 <b>Report-out questions</b>
                                                 <ol className="ml-5 list-decimal">
-                                                    {g.reportOut.map((q, i) => (
-                                                        <li key={i}>{q}</li>
+                                                    {g.reportOut.slice(0, 2).map((q, i) => (
+                                                        <li key={i}>
+                                                            {q}
+                                                            {g.reportAnswers && g.reportAnswers[i] ? <div className="text-gray-500">Expected answer: {g.reportAnswers[i]}</div> : null}
+                                                        </li>
                                                     ))}
                                                 </ol>
                                             </div>

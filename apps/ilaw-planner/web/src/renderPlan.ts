@@ -2,6 +2,7 @@ import type { Assessment, DiffSheets, Experiment, GroupActivity, PlanData, Pictu
 import { flowSlideLabels } from './lib/slides';
 import { AK } from './lib/activityKit';
 import { resultsLine } from './lib/game';
+import { tidyPlan } from './lib/questions';
 import { STRATEGY_NAME, STRATEGY_NAME_FIL } from './server/strategies';
 
 export const DOC_CSS = `
@@ -231,6 +232,7 @@ const EN: Labels = {
     instructions: 'Instructions',
     tasksL: 'Answer these',
     answerKeyAct: 'Answer Key',
+    expectedAnswer: 'Expected answer',
     matVisual: 'Board / Manila Paper Visual',
     matSupport: 'Support Sheet',
     matExtension: 'Extension Task',
@@ -436,6 +438,7 @@ const FIL: Labels = {
     instructions: 'Panuto',
     tasksL: 'Sagutin',
     answerKeyAct: 'Susi sa Pagwawasto',
+    expectedAnswer: 'Inaasahang sagot',
     matVisual: 'Biswal sa Pisara / Manila Paper',
     matSupport: 'Gabay na Gawain (Support Sheet)',
     matExtension: 'Karagdagang Hamon (Extension Task)',
@@ -660,7 +663,7 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         (g.use === 'main' ? L.gameMain : L.gameCheck) + ' · ' + g.items.length + ' ' + L.gameTasks + ' · ' + g.minutes + ' ' + L.minutes + ' · ' + L.gameGroups + ')</span></p>' +
         (g.goal ? '<p>' + esc(g.goal) + '</p>' : '') +
         '<ol>' + g.items.map((it) => '<li>[' + esc((AK.TYPES[it.type] || { name: it.type }).name) + (it.media ? (it.media.kind === 'video' ? ' 🎬' : ' 📷') : '') + (it.scene && (it.scene as { image?: string }).image ? ' 🖼' : '') + '] ' + esc(it.text) + '<br><span class="muted">' + L.gameAnswer + ': ' + esc(AK.answerText(it)) + '</span></li>').join('') + '</ol>' +
-        (g.reportOut.length ? '<p><span class="lbl">' + L.gameReport + ':</span></p>' + list(g.reportOut) : '') +
+        (g.reportOut.length ? '<p><span class="lbl">' + L.gameReport + ':</span></p>' + reportList(g, L) : '') +
         '<p class="note">' + L.gameNote + '</p></div>'
         : '';
     return (
@@ -1056,6 +1059,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
             '<div class="mat-teacher">' +
             '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'C</h3>' +
             (mg ? '<ol>' + mg.items.map((it) => '<li><b>' + esc(it.text) + '</b><br>' + esc(AK.answerText(it)) + (it.explain ? '<br><i>' + esc(it.explain) + '</i>' : '') + '</li>').join('') + '</ol>' : list_(as.answerKey, true)) +
+            (mg && mg.reportOut.length ? '<p class="lbl">' + L.gameReport + '</p>' + reportList(mg, L) : '') +
             gridHtml(m, pics, true) +
             (as.rule ? '<p><span class="lbl">' + L.ruleFirst + ':</span> ' + txt(as.rule) + '</p>' : '') +
             (as.generalization ? '<p><span class="lbl">' + L.generalization + ':</span> ' + txt(as.generalization) + '</p>' : '') +
@@ -1072,6 +1076,12 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         else if (status['d' + k] === 'running' || status['d' + k] === 'pending') html += '<div class="pending">' + esc(L.generating + ' ' + L.material + ' ' + k + 'E / ' + k + 'F...') + '</div>';
     });
     return html;
+}
+
+/** The report-out questions, each with its expected answer when the plan has it (for the teacher). */
+function reportList(g: GroupActivity, L: Labels): string {
+    const ans = g.reportAnswers || [];
+    return '<ol>' + g.reportOut.map((q, i) => '<li>' + esc(q) + (ans[i] ? '<br><span class="muted">' + L.expectedAnswer + ': ' + esc(ans[i]) + '</span>' : '') + '</li>').join('') + '</ol>';
 }
 
 /** The session's group activity on phones when it is the main activity (null otherwise). */
@@ -1196,6 +1206,8 @@ function signatures(d: PlanData, L: Labels): string {
 }
 
 export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics: Record<string, string> = {}): string {
+    // Few questions, none asked twice (plans made before this rule too).
+    d = tidyPlan(d);
     const L = d.form.language === 'Filipino' ? FIL : EN;
     const f = d.form;
     const sub = [f.learningArea, f.gradeLevel, f.term, f.week ? L.week + ' ' + f.week : ''].filter(Boolean).join(' · ');

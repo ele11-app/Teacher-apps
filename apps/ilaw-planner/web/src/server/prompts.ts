@@ -838,7 +838,10 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         '- FACT OR MISCONCEPTION CHECK (once, in Guided Exploration / Modeling, or in Synthesis and Application if it fits better; about 2 minutes): the teacher shows one common misconception about the lesson as a statement and learners decide whether it is a fact or a misconception and say why. ' +
             (mats && mats.misconceptions && mats.misconceptions.length ? 'Use the FIRST misconception of the Teacher\'s Notes above (the same idea, written as the wrong belief). ' : 'Use a misconception Filipino learners commonly have about this topic. ') +
             'Write it in that phase as: a teacher instruction ("Show the statement and ask: Fact or misconception?"), a guiding question worded exactly "Fact or misconception? \"<the wrong belief>\" Why?", and the student response with the correct answer ("Misconception: <the correct idea>").',
-        '- Each phase: 2-4 concrete teacher instructions (what to say, write, show, and how to group), 2-4 student actions with expected responses (include the correct answers), and up to 3 guiding questions. Keep each bullet under 25 words.',
+        '- Each phase: 2-4 concrete teacher instructions (what to say, write, show, and how to group) and 2-4 student actions with expected responses (include the correct answers). Keep each bullet under 25 words.',
+        '- FEW QUESTIONS, NEVER REPEATED (a 45-minute class cannot carry many): each phase has exactly ONE key guiding question (the Opening Routine may have none); Guided Exploration / Modeling may add the Fact or misconception question. ' +
+            (game && game.use === 'main' ? 'The phase of the group activity on phones has NO guiding questions of its own: its 2 report-out questions are its processing questions. ' : '') +
+            'Every question asks something new: never ask again, in other words, what a phone task, the report-out, an earlier guiding question or the exit ticket already asks. Synthesis and Application does not ask the reporters to explain again what they already reported; its one question asks learners to apply the idea to their own life.',
         '- Include the actual content the teacher will use: definitions, worked examples or sample problems with answers, sample sentences, steps - not just "discuss the concept". Stay strictly within this session\'s objectives and the scope.',
         '- Develop all of this session\'s objectives: the knowledge and skills objectives through the activities and practice, and the affective objective through a meaningful moment (e.g., a values or real-life connection during processing or synthesis), not a separate lecture on values.',
         ptaskLine(p, k),
@@ -856,22 +859,25 @@ export interface GameSummary {
     use: 'main' | 'assessment';
     minutes: number;
     tasks: string[];
+    /** The questions the reporters answer after the activity. */
+    reportOut: string[];
 }
 
 export function readGameSummary(raw: unknown): GameSummary | null {
     const o = obj(raw);
     const title = s(o.title, 200);
     if (!title) return null;
-    return { title, use: o.use === 'assessment' ? 'assessment' : 'main', minutes: n(o.minutes, 3, 40, 10), tasks: sa(o.tasks, 10, 240) };
+    return { title, use: o.use === 'assessment' ? 'assessment' : 'main', minutes: n(o.minutes, 3, 40, 10), tasks: sa(o.tasks, 10, 240), reportOut: sa(o.reportOut, 3, 300) };
 }
 
 function gameBlock(g: GameSummary, k: number): string {
     return [
         'GROUP ACTIVITY ON PHONES (already made, in the app Classroom Quiz): "' + g.title + '" - ' + g.tasks.length + ' tasks, about ' + g.minutes + ' minutes on the phone:',
         ...g.tasks.map((t, i) => '  ' + (i + 1) + '. ' + t),
+        g.reportOut.length ? 'Report-out questions (asked after it; do not ask them, or the tasks, again anywhere): ' + g.reportOut.join(' | ') : '',
         'How it runs: the class works in 4-6 groups that share ONE smartphone each (the teacher\'s hotspot; no internet needed). The TV shows each group\'s members, roles and QR code; the phone handler scans it; the reader reads each task aloud, the checker makes sure all agree, the recorder writes the answers, and the reporter explains them later. The TV shows a timer and a live leaderboard. Afterwards the teacher shows each task\'s correct answer and explanation on the TV and the reporters explain their answers.',
         g.use === 'main'
-            ? 'It is this session\'s MAIN ACTIVITY: set mainActivity.title to "' + g.title + '", grouping to "4-6 groups, one smartphone per group (roles: phone handler, reader, checker, recorder, reporter)", and write its procedure (show the groups on the TV, groups scan the QR code and read their roles, solve the tasks in ' + g.minutes + ' minutes' + (k ? ' while the recorder fills in Activity Sheet ' + k + 'C' : '') + ', report-out with the answers on the TV). Give its phase about ' + (g.minutes + 7) + ' minutes (setting up, playing, report-out), and process the answers with guiding questions.'
+            ? 'It is this session\'s MAIN ACTIVITY: set mainActivity.title to "' + g.title + '", grouping to "4-6 groups, one smartphone per group (roles: phone handler, reader, checker, recorder, reporter)", and write its procedure (show the groups on the TV, groups scan the QR code and read their roles, solve the tasks in ' + g.minutes + ' minutes' + (k ? ' while the recorder fills in Activity Sheet ' + k + 'C' : '') + ', report-out with the answers on the TV). Give its phase about ' + (g.minutes + 7) + ' minutes (about 3 to set up, ' + g.minutes + ' playing, about 4 for the answers on the TV and the 2 report-out questions, answered by 2-3 groups), and write no other guiding questions in that phase.'
             : 'It is this session\'s FORMATIVE CHECK as a team game near the end (before the synthesis): give it its own phase of about ' + (g.minutes + 5) + ' minutes (setting up, playing, going over the answers on the TV). The exit ticket stays individual.',
         'Keep the group activity tasks as they are; do not invent other phone tasks.',
     ].join('\n');
@@ -908,6 +914,7 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
         mats ? '- Key concepts taught (Teacher\'s Notes ' + k + 'A): ' + mats.keyConcepts.join(' / ') : null,
         mats ? '- Key terms (Reading ' + k + 'B): ' + mats.keyTerms.join(', ') : null,
         game ? '- Group activity on phones (Classroom Quiz, 4-6 groups with one phone each): "' + game.title + '" (' + (game.use === 'main' ? 'the main activity' : 'the formative check') + '): ' + game.tasks.join(' / ') : null,
+        game && game.reportOut.length ? '- Its report-out questions: ' + game.reportOut.join(' | ') : null,
         '',
         'RULES',
         game && game.use === 'assessment'
@@ -919,7 +926,7 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
         mats ? '- Check only the content above. Formative tasks must differ from the Activity Sheet tasks. Remediation and enrichment may reuse Reading ' + k + 'B and Activity Sheet ' + k + 'C. Do not refer to any textbook or other source.' : null,
         supportStrategyLine(sessionStrategies(p, f, k)) || null,
         '- differentiation: specific support for struggling learners (smaller steps, worked examples, peer buddy, oral answers), an on-level task, and an advanced extension - all tied to the main activity.',
-        '- synthesis: a closing discussion question, an exit ticket with its expected answer, and a real-life connection. The exit ticket is THE ONE written check of the session: ' + (game && game.use === 'assessment' ? 'one short item' : 'the same 2-3 items as the formative tasks below, word for word') + ', and it never repeats a guiding question of the lesson flow.',
+        '- synthesis: ONE closing question that asks learners to apply the idea to their own life (not a question already asked in the lesson flow' + (game && game.reportOut.length ? ', the phone tasks or the report-out' : '') + '), an exit ticket with its expected answer, and a real-life connection. The exit ticket is THE ONE written check of the session: ' + (game && game.use === 'assessment' ? 'one short item' : 'the same 2-3 items as the formative tasks below, word for word') + ', and it never repeats a guiding question of the lesson flow.',
         '- formative: ' + (game && game.use === 'assessment' ? 'a quick check' : 'the exit ticket (the session\'s one written check, answered individually on paper in the last minutes of Synthesis and Application)') + ' with ' + (game && game.use === 'assessment' ? '2-5' : '2-3 short') + ' sample tasks (each with its answer; none repeats a guiding question of the lesson flow), how it is given, how results are used (e.g., "If fewer than 75% answer 2 of 3 correctly, reteach ... at the start of the next session"), a simple scoring guide, and accommodations. Add one simple observation indicator for the affective objective (e.g., a checklist item the teacher ticks while learners work).' + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).assessment ? ' Align it with the BoW assessment for this competency: ' + (entryFor(p, k) as BowEntryIn).assessment + '.' : '') + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).performanceTask ? ' The BoW performance task is separate (done outside class): do not use it as the formative check.' : ''),
         '- waysForward: homework that needs no internet or special materials (or "None" if not appropriate for the grade), enrichment, remediation, and a simple family engagement idea.',
         '- Every quick check task and the exit ticket must include its correct answer, and use the same facts and terms as the lesson flow and materials.',
@@ -1572,7 +1579,7 @@ export function gamePrompt(p: PlanInput, x: GameSource): string {
         x.diagramStages.length ? '- The visual aid is a diagram the app draws with these stages: ' + x.diagramStages.join(' -> ') + '. A task of type "diagram" lets the groups drag these names back onto it (the app makes it; give only prompt, points, hint and explain).' : null,
         '',
         'DESIGN',
-        '- title: a catchy mission name (e.g., "Mission: Spring Tide!"). intro: what the teacher says to start (2-3 sentences that set the mission; never say how many tasks or challenges there are). goal: for the teacher. reportOut: 2-3 questions for the reporters.',
+        '- title: a catchy mission name (e.g., "Mission: Spring Tide!"). intro: what the teacher says to start (2-3 sentences that set the mission; never say how many tasks or challenges there are). goal: for the teacher. reportOut: EXACTLY 2 questions for the reporters, answered from what the groups found in the tasks: one about the big idea or pattern, one about why it matters in real life; never a repeat of a task. reportAnswers: the expected answer to each, in the same order (1-2 short sentences learners can say).',
         '- minutes: ' + (main ? '10-12' : '6-10') + ' minutes of work on the phone (it must fit the Collaborative Practice time of a 45-60 minute class).',
         '- items: ' + (main ? '4-5' : '4-6') + ' short tasks, easy to harder, that average Filipino learners (including slow readers) can do: simple words, one step each. At least 3 are interactive (slider, build, place, tap, diagram, sort, order, match, plot); at most 3 are mc, tf or short. Use different types. When it fits, the last task applies the idea to a real situation in the Philippines.',
         '- Choose types that fit THIS content (any subject):',

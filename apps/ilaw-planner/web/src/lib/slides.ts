@@ -8,6 +8,7 @@ import { AK } from './activityKit';
 import { diagramLabelBoxes, isPhilippineGrid } from './diagram';
 import type { DiagramSpec } from './diagram';
 import { sheetMapPoints } from './mapPoints';
+import { findGamePhase, repeats, tidyPlan, tidySession } from './questions';
 
 export type SlideLayout = 'bullets' | 'question' | 'steps' | 'terms' | 'truefalse' | 'picture' | 'example' | 'statement';
 export const SLIDE_LAYOUTS: SlideLayout[] = ['bullets', 'question', 'steps', 'terms', 'truefalse', 'picture', 'example', 'statement'];
@@ -820,21 +821,6 @@ function lines(text: string): string[] {
  * The whole PowerPoint of session k, in flow order: title, objectives, the AI slides of each phase with the plan's
  * own check / exit ticket / performance task / test slides in the phase where they are given, then the answer key.
  */
-/** The lesson flow phase where the group activity is played (named there, else the main activity's or the check's phase). */
-function findGamePhase(sp: SessionPlan, g: GroupActivity): number {
-    const words = (ph: SessionPlan['flow'][number]) => (ph.phase + ' ' + ph.teacher.join(' ') + ' ' + ph.students.join(' ')).toLowerCase();
-    const title = g.title.toLowerCase();
-    let i = sp.flow.findIndex((ph) => words(ph).includes(title) || /classroom quiz/.test(words(ph)));
-    if (i >= 0) return i;
-    if (g.use === 'main') {
-        const ma = sp.mainActivity.title.toLowerCase();
-        i = ma ? sp.flow.findIndex((ph) => words(ph).includes(ma)) : -1;
-        if (i >= 0) return i;
-        return Math.min(sp.flow.length - 1, 2);
-    }
-    return Math.max(0, sp.flow.length - 2);
-}
-
 /** The phase where learners work on Activity Sheet C (where its plotting map is shown). */
 function findSheetPhase(sp: SessionPlan, k: number, game: GroupActivity | null): number {
     if (game && game.use === 'main') return findGamePhase(sp, game);
@@ -856,6 +842,11 @@ function pointText(p: { label: string; x: number; y: number }, map: boolean): st
 }
 
 export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
+    // Few questions, none asked twice: the plan's tidied questions; the slide AI's slides for the questions taken out
+    // (or for a report-out question, which the app shows itself) are left out below.
+    const s0 = d.sessions[k - 1];
+    const dropped = s0 ? tidySession(s0, d.games ? d.games[k - 1] || null : null).dropped : [];
+    d = tidyPlan(d);
     const deck = d.decks ? d.decks[k - 1] : null;
     const sp = d.sessions[k - 1];
     if (!deck || !sp) return null;
@@ -1162,8 +1153,15 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
             const t = [s.title, s.question, ...s.bullets].join(' ');
             return (s.layout === 'example' || s.layout === 'problem') && t.includes(degLat(modelled.y)) && t.includes(degLon(modelled.x));
         };
+        const reportQs = game ? game.reportOut : [];
+        const askedElsewhere = (s: { layout: string; title: string; question: string }) => {
+            if (s.layout !== 'question' && s.layout !== 'truefalse') return false;
+            const q = splitAnswer(s.question).question || s.title;
+            if (ph.questions.some((x) => repeats(q, x) || repeats(x, q))) return false;
+            return [...dropped, ...reportQs].some((x) => repeats(q, x) || repeats(x, q));
+        };
         deck.slides
-            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps') && !appMade(s) && !shownByDemo(s))
+            .filter((s) => s.phase === p && !(mainGameHere && s.layout === 'steps') && !appMade(s) && !shownByDemo(s) && !askedElsewhere(s))
             .forEach((s) => {
                 const notes = s.notes + (s.notes ? '\n' : '') + '(' + ph.phase + ', ' + ph.minutes + ' min)';
                 const picture = s.useVisualAid ? visual || s.picture || null : s.picture || null;
@@ -1220,25 +1218,42 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
                 });
                 phaseText.push(q);
             });
+        // After the activity: its answers on the TV (the leaderboard review), then the report-out questions, then their
+        // expected answers.
+        if (p === actPhase) out.push(...activityKey(p, ph.phase));
         if (game && p === gamePhase) {
             const fil = d.form.language === 'Filipino';
-    // The report-out questions of the group activity, for the whole-class review after it.
-                const ro = game.reportOut.filter((q) => q.trim());
-                if (ro.length) {
+            const ro = game.reportOut.filter((q) => q.trim());
+            const ra = game.reportAnswers || [];
+            if (ro.length) {
+                out.push({
+                    kind: 'lesson',
+                    phase: p,
+                    layout: 'steps',
+                    tag: ph.phase,
+                    title: fil ? 'Pag-uulat ng Grupo' : 'Group Report-out',
+                    bullets: ro,
+                    question: '',
+                    notes: fil
+                        ? 'Tumawag ng 2-3 reporter (iba-iba ang grupo) para sa bawat tanong. Sa susunod na slide ang inaasahang sagot.'
+                        : 'Call on 2-3 group reporters (different groups) for each question. The expected answers are on the next slide.',
+                    numbered: true,
+                });
+                const pairs = ro.map((q, i) => ({ q, a: (ra[i] || '').trim() })).filter((x) => x.a);
+                if (pairs.length)
                     out.push({
-                        kind: 'lesson',
+                        kind: 'answer',
                         phase: p,
-                        layout: 'steps',
+                        layout: 'answer',
                         tag: ph.phase,
-                        title: fil ? 'Pag-uulat ng Grupo' : 'Group Report-out',
-                        bullets: ro,
+                        title: fil ? 'Pag-uulat: Inaasahang Sagot' : 'Report-out: Expected Answers',
+                        bullets: [],
                         question: '',
-                        notes: fil ? 'Tawagin ang reporter ng bawat grupo upang sagutin ang mga tanong habang ipinapakita ang tamang sagot sa TV.' : "Call on each group's reporter to answer these questions while the correct answers show on the TV.",
-                        numbered: true,
+                        notes: fil ? 'Ipakita pagkatapos sumagot ang mga reporter.' : 'Show this after the reporters have answered.',
+                        pairs,
                     });
-                }
+            }
         }
-        if (p === actPhase) out.push(...activityKey(p, ph.phase));
         // ONE written check at the end of the lesson, as the plan has it: the exit ticket is the formative check's tasks
         // (word for word, with their answers after). When the formative check is the phone game, the exit ticket is the
         // plan's own exit ticket. A task that repeats a guiding question already on the slides is not asked again.

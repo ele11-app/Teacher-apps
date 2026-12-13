@@ -541,7 +541,12 @@ export const GAME_SCHEMA: Schema = obj({
     intro: str('What the teacher says to start the activity (2-3 sentences)'),
     minutes: int('Minutes the groups work on the phone'),
     items: arr(GAME_ITEM, '5-8 tasks'),
-    reportOut: strArr('2-3 questions the reporters answer after the activity'),
+    reportOut: strArr('Exactly 2 questions the reporters answer after the activity: they make learners explain the big idea the tasks lead to, and never repeat a task'),
+    reportAnswers: strArr('The expected answer to each reportOut question, in the same order (1-2 short sentences each, in the words learners can say)'),
+});
+
+export const REPORT_ANSWERS_SCHEMA: Schema = obj({
+    answers: strArr('The expected answer to each question, in the same order'),
 });
 
 export const LOCATE_SCHEMA: Schema = obj({

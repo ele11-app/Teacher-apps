@@ -19,6 +19,7 @@ import {
     TEST_PART_SCHEMA,
     REVIEW_SCHEMA,
     GAME_SCHEMA,
+    REPORT_ANSWERS_SCHEMA,
     LOCATE_SCHEMA,
 } from './schemas';
 import {
@@ -578,6 +579,41 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
         return json({ review });
     } catch (e) {
         return failure(e, 'review ' + src.session);
+    }
+}
+
+/**
+ * The expected answers to an activity's report-out questions, for activities made before the app asked for them:
+ * answered from the activity's own tasks and answers, in the plan's language, as learners can say them.
+ */
+export async function handleReportAnswers(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const qs = (Array.isArray(body.questions) ? body.questions : []).map((x) => (typeof x === 'string' ? x.slice(0, 300) : '')).filter(Boolean).slice(0, 3);
+    const tasks = (Array.isArray(body.tasks) ? body.tasks : []).map((x) => (typeof x === 'string' ? x.slice(0, 500) : '')).filter(Boolean).slice(0, 10);
+    if (!qs.length) return error('No report-out questions.', 400);
+    const fil = body.language === 'Filipino';
+    const str = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
+    try {
+        const out = (await aiJson({
+            system: 'You are an experienced Filipino ' + str(body.learningArea, 80) + ' teacher. You write short, correct, expected learner answers' + (fil ? ', in Filipino.' : ', in simple English.'),
+            prompt: [
+                'Lesson: "' + str(body.topic, 200) + '" (' + str(body.gradeLevel, 40) + ').',
+                'The groups just finished this activity on their phones: "' + str(body.title, 200) + '". Its tasks and correct answers:',
+                ...tasks.map((t, i) => '  ' + (i + 1) + '. ' + t),
+                '',
+                'Write the expected answer to each report-out question below, in the same order: 1-2 short sentences each that a Grade-level learner can say, correct, based on the tasks above, with the key numbers or facts.',
+                ...qs.map((q, i) => (i + 1) + '. ' + q),
+            ].join('\n'),
+            schema: REPORT_ANSWERS_SCHEMA,
+            maxTokens: 1200,
+            temperature: 0.3,
+            fresh: false,
+            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+        })) as { answers?: unknown };
+        const answers = (Array.isArray(out.answers) ? out.answers : []).map((x) => (typeof x === 'string' ? x.slice(0, 400) : ''));
+        return json({ answers: qs.map((_, i) => answers[i] || '') });
+    } catch (e) {
+        return failure(e, 'report-out answers');
     }
 }
 

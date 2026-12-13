@@ -264,7 +264,8 @@ export async function normalizeGame(raw: unknown, k: number, use: 'main' | 'asse
         goal: str(r.goal, 600),
         intro: str(r.intro, 800),
         items,
-        reportOut: strs(r.reportOut, 300).slice(0, 4),
+        reportOut: strs(r.reportOut, 300).slice(0, 2),
+        reportAnswers: strs(r.reportAnswers, 400).slice(0, 2),
         made: Date.now(),
         wants: wants.slice(0, 8),
     };
@@ -330,6 +331,7 @@ export function gameSummary(g: GroupActivity) {
         use: g.use,
         minutes: g.minutes,
         tasks: g.items.map((it) => '[' + ((AK.TYPES[it.type] || { name: it.type }).name) + '] ' + it.text.slice(0, 180)),
+        reportOut: g.reportOut.slice(0, 2),
     };
 }
 
@@ -440,7 +442,7 @@ export function paperHtml(g: GroupActivity, lessonTitle: string, groups = 6): st
         '<p>Group: ________________ &nbsp; Members: __________________________________________</p>' +
         (g.intro ? '<p class="gp-intro">' + esc(g.intro) + '</p>' : '') + '</div>';
     const tasks = g.items.map((it, i) => '<div class="gp-task">' + AK.printHtml(it, { number: i + 1 }) + '</div>').join('');
-    const report = g.reportOut.length ? '<h3>Report-out</h3><ol>' + g.reportOut.map((q) => '<li>' + esc(q) + '<div class="ak-line"></div></li>').join('') + '</ol>' : '';
+    const report = g.reportOut.length ? '<h3>Report-out</h3><ol>' + g.reportOut.slice(0, 2).map((q) => '<li>' + esc(q) + '<div class="ak-line"></div></li>').join('') + '</ol>' : '';
     const cards =
         '<div class="gp-page"><h2>Role cards</h2><p class="gp-note">Cut out one set for each group. Roles change every session.</p><div class="gp-cards">' +
         Array.from({ length: groups }, () => ROLE_CARDS.map((r) => '<div class="gp-card"><div class="gp-ico">' + r[0] + '</div><b>' + r[1] + '</b><div>' + esc(r[2]) + '</div></div>').join('')).join('') +
