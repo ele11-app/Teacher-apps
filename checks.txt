@@ -1,0 +1,13 @@
+PASS Page loads — {"title":"SKimmy Scanner","rootChildren":1,"textLength":840,"href":"https://appassets.androidplatform.net/www/index.html"}
+PASS Runs as Android app — object / true
+PASS Fonts are inside the APK — DM Sans 400, DM Sans 600, DM Sans 700, DM Sans 800, Manrope 700, Manrope 800
+PASS No outside requests
+PASS Files inside the APK load — icon.svg 200 1190 | manifest.webmanifest 200 493 | form2-new-template.xlsx 200 412832
+PASS Camera opens — ok camera2 0, facing back
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 3352 ms
+FAIL Back button goes back inside the app — the page did not answer in time
+FAIL Saved data survives a restart — the page did not answer in time
+FAIL Screens open — the page did not answer in time
+
+8 passed, 3 failed
