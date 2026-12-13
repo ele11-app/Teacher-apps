@@ -26,54 +26,66 @@ export interface LessonInfo {
     topic: string;
 }
 
-/** The fitting picture for each need that has one (by need id). Never throws. */
-export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, used: Set<string>): Promise<Record<string, FoundPicture>> {
-    const found: Record<string, FoundPicture> = {};
-    // All the searches run at the same time (they used to run one after another, which was slow).
-    const gathered = await Promise.all(
-        needs.map(async (need) => {
-            try {
-                let candidates = await findCandidates(need.search || need.subject, used, need.big ? 10 : 7);
-                // A background must be wide (landscape): leave out tall pictures when the collection says their shape.
-                if (need.big) candidates = candidates.filter((c) => !c.aspect || c.aspect >= 1.2).slice(0, 7);
-                const checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
-                const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
-                return keep.length ? { need, candidates: keep.map((x) => x.c), images: keep.map((x) => x.img as { data: string; mimeType: string }) } : null;
-            } catch {
-                return null;
-            }
-        }),
-    );
-    const lists = gathered.filter((l): l is { need: PictureNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] } => !!l);
-    if (!lists.length) return found;
-    let picks: { item: string; best: number }[] = [];
-    try {
-        const res = await withRetry(() =>
-            post<{ picks: { item: string; best: number }[] }>('/api/pictures/choose', {
-                gradeLevel: lesson.gradeLevel,
-                learningArea: lesson.learningArea,
-                topic: lesson.topic,
-                items: lists.map((l) => ({ id: l.need.id, subject: l.need.subject, context: l.need.context, images: l.images })),
+/**
+ * The fitting picture for each need that has one (by need id). Never throws.
+ * Pictures are added to `into` as soon as each one is ready, so a caller that stops waiting still keeps the ones found
+ * so far. The AI checks them a few at a time (the background and title photos first, in their own small check), so one
+ * slow or failed check costs only its own pictures, not all of them.
+ */
+export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, used: Set<string>, into: Record<string, FoundPicture> = {}): Promise<Record<string, FoundPicture>> {
+    const found = into;
+    type List = { need: PictureNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] };
+    const gather = async (need: PictureNeed): Promise<List | null> => {
+        try {
+            let candidates = await findCandidates(need.search || need.subject, used, need.big ? 10 : 7);
+            // A background must be wide (landscape): leave out tall pictures when the collection says their shape.
+            if (need.big) candidates = candidates.filter((c) => !c.aspect || c.aspect >= 1.2).slice(0, 7);
+            const checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
+            const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
+            return keep.length ? { need, candidates: keep.map((x) => x.c), images: keep.map((x) => x.img as { data: string; mimeType: string }) } : null;
+        } catch {
+            return null;
+        }
+    };
+    const check = async (lists: List[]) => {
+        if (!lists.length) return;
+        let picks: { item: string; best: number }[] = [];
+        try {
+            const res = await withRetry(() =>
+                post<{ picks: { item: string; best: number }[] }>('/api/pictures/choose', {
+                    gradeLevel: lesson.gradeLevel,
+                    learningArea: lesson.learningArea,
+                    topic: lesson.topic,
+                    items: lists.map((l) => ({ id: l.need.id, subject: l.need.subject, context: l.need.context, images: l.images })),
+                }),
+            );
+            picks = Array.isArray(res.picks) ? res.picks : [];
+        } catch {
+            // The check could not run (e.g. today's free limit is used up): no pictures rather than unchecked ones.
+            return;
+        }
+        await Promise.all(
+            picks.map(async (pick) => {
+                const list = lists.find((l) => l.need.id === pick.item);
+                const cand = list && list.candidates[pick.best - 1];
+                if (!list || !cand || used.has(cand.fullUrl)) return;
+                used.add(cand.fullUrl);
+                try {
+                    found[list.need.id] = await downloadCandidate(cand, !!list.need.big);
+                } catch {
+                    // could not download the chosen one: leave it out
+                }
             }),
         );
-        picks = Array.isArray(res.picks) ? res.picks : [];
-    } catch {
-        // The check could not run (e.g. today's free limit is used up): no pictures rather than unchecked ones.
-        return found;
-    }
-    await Promise.all(
-        picks.map(async (pick) => {
-            const list = lists.find((l) => l.need.id === pick.item);
-            const cand = list && list.candidates[pick.best - 1];
-            if (!list || !cand || used.has(cand.fullUrl)) return;
-            used.add(cand.fullUrl);
-            try {
-                found[list.need.id] = await downloadCandidate(cand, !!list.need.big);
-            } catch {
-                // could not download the chosen one: leave it out
-            }
-        }),
-    );
+    };
+    // The background and the title photo carry the design: they are searched and checked on their own, first.
+    const first = needs.filter((n) => n.big || n.id === 'title');
+    const rest = needs.filter((n) => !first.includes(n));
+    const firstDone = Promise.all(first.map(gather)).then((l) => check(l.filter((x): x is List => !!x)));
+    const restLists = (await Promise.all(rest.map(gather))).filter((x): x is List => !!x);
+    const batches: List[][] = [];
+    for (let i = 0; i < restLists.length; i += 4) batches.push(restLists.slice(i, i + 4));
+    await Promise.all([firstDone, ...batches.map(check)]);
     return found;
 }
 

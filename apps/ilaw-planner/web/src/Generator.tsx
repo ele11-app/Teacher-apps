@@ -1163,13 +1163,14 @@ export default function Generator({
                     big: true,
                 }),
             );
-            // At most about a minute for the slide photos; slides without one keep their text.
-            const chosen = needs.length
-                ? await Promise.race([
-                      choosePictures(needs, lesson, usedPictures),
-                      new Promise<Record<string, never>>((resolve) => window.setTimeout(() => resolve({}), 60000)),
-                  ])
-                : {};
+            // At most about a minute and a half for the slide photos. The photos found by then are kept (they arrive one by
+            // one); slides without one keep their text.
+            const chosen: Record<string, FoundPicture> = {};
+            if (needs.length)
+                await Promise.race([
+                    choosePictures(needs, lesson, usedPictures, chosen),
+                    new Promise<void>((resolve) => window.setTimeout(resolve, 90000)),
+                ]);
             for (let j = 0; j < slides.length; j++) {
                 const q = slides[j].pictureSearch;
                 if (!q) continue;

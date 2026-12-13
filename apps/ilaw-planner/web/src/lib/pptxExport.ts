@@ -1208,7 +1208,13 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     let theme = themeById(first ? first.theme : decks[k - 1] ? (decks[k - 1] as { theme: string }).theme : 'classic');
     const footer = d.frame.lessonTitle + ' · ' + (d.form.language === 'Filipino' ? 'Sesyon ' : 'Session ') + k;
     const dk = decks[k - 1];
-    const boardPics = ((dk && dk.boardPictures) || []).filter((p) => !!pics[p.id]);
+    let boardPics = ((dk && dk.boardPictures) || []).filter((p) => !!pics[p.id]);
+    // No background photo was found (e.g. the photo search ran out of time): the widest of the lesson's own photos
+    // (title photo first, then the slides' photos) becomes the background, so the deck keeps its design.
+    if (!boardPics.length) {
+        const own = slides.map((s) => s.picture).filter((p): p is PictureRef => !!p && !!pics[p.id] && isPhoto(p) && (p.width || 0) >= (p.height || 1) * 1.2);
+        if (own.length) boardPics = [own.reduce((a, b) => ((b.width || 1) / (b.height || 1) > (a.width || 1) / (a.height || 1) + 0.15 ? b : a))];
+    }
     // The colors come from the board photo the journey travels over, so the cards belong to the scene.
     const photo = boardPics[0] ? pics[boardPics[0].id] : '';
     const main = photo && style === 'journey' ? await photoMainColor(photo).catch(() => null) : null;
