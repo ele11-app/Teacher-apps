@@ -5,7 +5,7 @@ import type { PictureRef, PlanData } from '../types';
 import { composeDeck, deckGroups, deckSlideCount, deckStops, framesOf, themeById } from './slides';
 import type { Demo } from './slides';
 import { pointFrac } from './diagram';
-import { photoMainColor, themeFromColor } from './palette';
+import { brightOf, photoMainColor, themeFromColor } from './palette';
 import { designOf } from './designs';
 import type { DesignId } from './designs';
 import { saveDeck } from './deckLibrary';
@@ -141,8 +141,6 @@ function addPicture(slide: Slide, pic: PictureRef, data: string, x: number, y: n
  * the right) over a thin line, the title in bold, and the slide number. `right` = where the text column ends (a photo
  * fills the rest of the slide).
  */
-/** Heavy titles like the reference (a bold rounded sans); body text stays in the body font. */
-const HEAD = 'Arial Black';
 
 /** A row of five small dots (and a thin line after it), the reference's little ornament. */
 function dots(slide: Slide, x: number, y: number, color: string, d = 0.12, line = 0) {
@@ -154,13 +152,6 @@ function dots(slide: Slide, x: number, y: number, color: string, d = 0.12, line 
 function circleButton(slide: Slide, theme: SlideTheme, x: number, y: number, d = 0.8) {
     slide.addShape('ellipse', { x, y, w: d, h: d, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.2, blur: 6, offset: 2, angle: 90 } });
     slide.addText('»', { x, y: y - 0.04, w: d, h: d, fontFace: FONT, fontSize: d * 34, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
-}
-
-/** A small rounded square in the main color with a white chevron (or a number): the reference's list marker. */
-function chevron(slide: Slide, theme: SlideTheme, x: number, y: number, sq: number, label = '›', hidden = false) {
-    const t = hidden ? 100 : 0;
-    slide.addShape('roundRect', { x, y, w: sq, h: sq, rectRadius: sq * 0.18, fill: { color: theme.accent, transparency: t }, line: { type: 'none' } });
-    slide.addText(label, { x, y: label === '›' ? y - sq * 0.08 : y, w: sq, h: sq, fontFace: label === '›' ? FONT : HEAD, fontSize: label === '›' ? sq * 58 : sq * 34, bold: true, color: 'FFFFFF', transparency: t, align: 'center', valign: 'middle', margin: 0 });
 }
 
 /** A photo as a block with a soft shadow (it does not bleed off the slide). */
@@ -180,24 +171,679 @@ function circlePhoto(slide: Slide, pic: PictureRef, data: string, cx: number, cy
 }
 
 
+// ---------- Designs (skins) ----------
+// Each design draws the same slides its own way: the page, the little ornament by the title, the title band, the
+// cards, the list markers, the photo frames, the button, the cover and the dividers. Everything else (the layouts,
+// the animations, the simulations, the measured titles, the answers' order) is shared.
+
+/** The designs' artwork (paper, tape, clips, leaves...), as data URLs, for the design being drawn. */
+let ART: Record<string, string> = {};
+/** The artwork files of each design (in public/designs/art). */
+export const DESIGN_ART: Record<DesignId, string[]> = {
+    editorial: [],
+    geometric: [],
+    vintage: ['parchment.jpg', 'maroon.jpg', 'torn-parchment.png', 'torn-beige.png'],
+    papercraft: ['paper-grain.png'],
+    scrapbook: ['kraft.jpg', 'torn-white.png', 'torn-grey.png', 'torn-strip.png', 'tape.png', 'clip.png', 'leaf-green.png', 'leaf-gold.png'],
+    notebook: ['halftone.jpg', 'notebook.png', 'grid.png', 'paperclip.png'],
+};
+/** Marks a picture to be shown in black and white (the finished file gets PowerPoint's grayscale effect). */
+const GRAY_PIC = 'ilaw-gray';
+
+function art(slide: Slide, name: string, x: number, y: number, w: number, h: number, extra: Partial<PptxGenJS.ImageProps> = {}) {
+    const data = ART[name];
+    if (data) slide.addImage({ data, x, y, w, h, ...extra });
+    return !!data;
+}
+
+/** A shape from points (inches, inside its box). */
+function poly(slide: Slide, x: number, y: number, w: number, h: number, pts: [number, number][], fill: string, extra: Record<string, unknown> = {}) {
+    slide.addShape('custGeom' as PptxGenJS.SHAPE_NAME, {
+        x,
+        y,
+        w,
+        h,
+        points: [...pts.map(([px, py]) => ({ x: px, y: py })), { close: true }],
+        fill: { color: fill },
+        line: { type: 'none' },
+        ...extra,
+    } as PptxGenJS.ShapeProps);
+}
+
+interface Skin {
+    id: DesignId;
+    /** Title font, its width against Arial Black's (for measuring), and whether titles are in capitals. */
+    head: string;
+    headScale: number;
+    upper: boolean;
+    italic?: boolean;
+    /** The colors of the design (from the lesson's photo, or the design's own). */
+    theme: (t: SlideTheme) => SlideTheme;
+    /** The page of a content slide. */
+    page: (slide: Slide, t: SlideTheme) => void;
+    /** A paper sheet behind the text column (designs whose page is too busy to read text on), or nothing. */
+    sheet?: (slide: Slide, t: SlideTheme, x: number, y: number, w: number, h: number) => void;
+    /** The title area of a content slide: the part's label, the ornament and the title. */
+    title?: (slide: Slide, t: SlideTheme, s: ComposedSlide, left: number, right: number) => void;
+    /** The little ornament (five dots and a line in Editorial). */
+    ornament: (slide: Slide, t: SlideTheme, x: number, y: number, line: number) => void;
+    /** The bottom band with the lesson's name and the slide number. */
+    band: (slide: Slide, t: SlideTheme, footer: string) => void;
+    /** A card that holds a question, an answer, a term... */
+    card: (slide: Slide, t: SlideTheme, x: number, y: number, w: number, h: number) => void;
+    /** A soft panel behind a big idea (the bold slide). */
+    panel: (slide: Slide, t: SlideTheme, x: number, y: number, w: number, h: number) => void;
+    /** A list marker: a chevron or a number. */
+    marker: (slide: Slide, t: SlideTheme, x: number, y: number, sq: number, label: string, hidden: boolean) => void;
+    /** A badge (the "?" of a question). */
+    badge: (slide: Slide, t: SlideTheme, x: number, y: number, d: number, label: string) => void;
+    photo: (slide: Slide, t: SlideTheme, pic: PictureRef, data: string, x: number, y: number, w: number, h: number, language: string) => void;
+    round: (slide: Slide, t: SlideTheme, pic: PictureRef, data: string, cx: number, cy: number, d: number) => void;
+    button: (slide: Slide, t: SlideTheme, x: number, y: number, d: number) => void;
+    /** The cover; false = the shared cover. */
+    cover?: (slide: Slide, t: SlideTheme, s: ComposedSlide, pics: Record<string, string>, language: string, extra: PictureRef | null) => void;
+    /** The color of titles on the page. */
+    titleColor: (t: SlideTheme) => string;
+    /** Body text color on the page and in cards. */
+    ink: string;
+}
+
+const shadow = (o = 0.22, blur = 10, off = 3) => ({ type: 'outer' as const, color: '000000', opacity: o, blur, offset: off, angle: 90 });
+
+function chevronMarker(slide: Slide, t: SlideTheme, x: number, y: number, sq: number, label: string, hidden: boolean, color = t.accent, text = 'FFFFFF', round = false, radius = 0.18) {
+    const tr = hidden ? 100 : 0;
+    slide.addShape(round ? 'ellipse' : 'roundRect', { x, y, w: sq, h: sq, rectRadius: sq * radius, fill: { color, transparency: tr }, line: { type: 'none' } });
+    slide.addText(label, { x, y: label === '›' ? y - sq * 0.08 : y, w: sq, h: sq, fontFace: label === '›' || label === '✓' ? FONT : SK.head, fontSize: label === '›' ? sq * 58 : label === '✓' ? sq * 40 : sq * 34, bold: true, color: text, transparency: tr, align: 'center', valign: 'middle', margin: 0 });
+}
+
+const EDITORIAL: Skin = {
+    id: 'editorial',
+    head: 'Arial Black',
+    headScale: 1,
+    upper: false,
+    theme: (t) => t,
+    page: (slide, t) => {
+        slide.background = { color: t.bg };
+    },
+    ornament: (slide, t, x, y, line) => dots(slide, x, y, t.accent, 0.11, line),
+    band: (slide, t, footer) => {
+        slide.addShape('rect', { x: 0, y: H - 0.55, w: W, h: 0.55, fill: { color: t.soft }, line: { color: t.soft, width: 0 }, objectName: M.strip });
+        slide.addText(footer, { x: 0.6, y: H - 0.55, w: W * 0.55, h: 0.55, fontFace: FONT, fontSize: 10, color: t.accent, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+        dots(slide, W - 2.6, H - 0.32, 'FFFFFF', 0.08);
+        slide.slideNumber = { x: W - 1.2, y: H - 0.47, w: 0.6, h: 0.4, fontFace: FONT, fontSize: 11, color: t.accent, bold: true, align: 'right' };
+    },
+    card: (slide, _t, x, y, w, h) => {
+        slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.13, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: shadow(0.18, 10, 3), objectName: M.panel });
+    },
+    panel: (slide, t, x, y, w, h) => {
+        slide.addShape('rect', { x, y, w, h, fill: { color: t.soft }, line: { color: t.soft, width: 0 }, objectName: M.panel });
+    },
+    marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label, hidden),
+    badge: (slide, t, x, y, d, label) => {
+        slide.addShape('ellipse', { x, y, w: d, h: d, fill: { color: t.accent }, line: { color: t.accent, width: 0 } });
+        slide.addText(label, { x, y, w: d, h: d, fontFace: SK.head, fontSize: d * 33, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+    },
+    photo: (slide, _t, pic, data, x, y, w, h, language) => photoBlock(slide, pic, data, x, y, w, h, language),
+    round: (slide, _t, pic, data, cx, cy, d) => circlePhoto(slide, pic, data, cx, cy, d),
+    button: (slide, t, x, y, d) => circleButton(slide, t, x, y, d),
+    titleColor: (t) => t.accent,
+    ink: INK,
+};
+
+// Geometric: white pages, a deep angled band behind the title with a bright sliver under it, a deep triangle in the
+// bottom corner, photos cut on a diagonal, round check markers.
+const GEOMETRIC: Skin = {
+    ...EDITORIAL,
+    id: 'geometric',
+    head: 'Arial',
+    headScale: 0.84,
+    theme: (t) => ({ ...t, bg: 'FFFFFF', pop: brightOf(t.accent), highlight: brightOf(t.accent), soft: mix(brightOf(t.accent), 'FFFFFF', 0.82) }),
+    page: (slide, t) => {
+        slide.background = { color: 'FFFFFF' };
+        poly(slide, W - 3.4, H - 1.15, 3.4, 1.15, [[3.4, 0], [3.4, 1.15], [0.9, 1.15]], t.accent);
+        poly(slide, W - 4.3, H - 0.38, 1.6, 0.38, [[0.35, 0], [1.6, 0], [1.25, 0.38], [0, 0.38]], t.pop || t.highlight);
+    },
+    title: (slide, t, s, left, right) => {
+        const cw = right - left;
+        const fs = headFit(s.title, cw - 0.6, 1.2, 32, 18);
+        const lines = headLines(s.title, cw - 0.6, fs);
+        const wTitle = Math.min(cw - 0.6, Math.max(...wrapHead(s.title, cw - 0.6, fs).map((l) => headWidth(l, fs))) / 72);
+        const bw = left + wTitle + 0.9;
+        const bh = Math.max(1.05, (lines * fs * 1.15) / 72 + 0.45);
+        poly(slide, 0, 0.55, bw + 0.5, bh, [[0, 0], [bw + 0.5, 0], [bw, bh], [0, bh]], t.accent, { objectName: M.panel });
+        poly(slide, 0, 0.55 + bh + 0.06, bw - 0.4, 0.12, [[0, 0], [bw - 0.4, 0], [bw - 0.44, 0.12], [0, 0.12]], t.pop || t.highlight);
+        if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.2, w: cw * 0.7, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: t.accent, charSpacing: 2, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        slide.addText(s.title, { x: left, y: 0.55, w: wTitle + 0.3, h: bh, fontFace: SK.head, bold: true, fontSize: fs, color: 'FFFFFF', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
+    },
+    ornament: (slide, t, x, y, line) => {
+        poly(slide, x, y - 0.04, 0.5, 0.2, [[0.12, 0], [0.5, 0], [0.38, 0.2], [0, 0.2]], t.pop || t.highlight);
+        if (line) slide.addShape('rect', { x: x + 0.65, y: y + 0.05, w: line, h: 0.03, fill: { color: t.accent }, line: { type: 'none' } });
+    },
+    band: (slide, _t, footer) => {
+        slide.addText(footer, { x: 0.6, y: H - 0.5, w: W * 0.55, h: 0.4, fontFace: FONT, fontSize: 10, color: GRAY, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+        slide.slideNumber = { x: W - 1.0, y: H - 0.55, w: 0.6, h: 0.45, fontFace: FONT, fontSize: 12, color: 'FFFFFF', bold: true, align: 'right' };
+    },
+    card: (slide, t, x, y, w, h) => {
+        slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF' }, line: { color: 'E5E7EB', width: 0.75 }, shadow: shadow(0.14, 10, 3), objectName: M.panel });
+        slide.addShape('rect', { x, y, w: 0.1, h, fill: { color: t.pop || t.highlight }, line: { type: 'none' } });
+    },
+    panel: (slide, t, x, y, w, h) => {
+        poly(slide, x, y, w, h, [[0.6, 0], [w, 0], [w, h], [0, h]], t.soft, { objectName: M.panel });
+    },
+    marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label === '›' ? '✓' : label, hidden, t.accent, 'FFFFFF', true),
+    photo: (slide, t, pic, data, x, y, w, h, language) => {
+        if (!isPhoto(pic)) return addPicture(slide, pic, data, x, y, w, h, language);
+        coverPhoto(slide, pic, data, x, y, w, h, language);
+        // The photo cut on a diagonal at its top left, a bright sliver along the cut.
+        const c = Math.min(w, h) * 0.42;
+        poly(slide, x - 0.01, y - 0.01, c, c, [[0, 0], [c, 0], [0, c]], 'FFFFFF');
+        poly(slide, x, y, c + 0.3, c + 0.3, [[c, 0], [c + 0.3, 0], [0, c + 0.3], [0, c]], t.pop || t.highlight);
+        poly(slide, x + w - c * 0.7, y + h - c * 0.7, c * 0.7, c * 0.7, [[c * 0.7, 0], [c * 0.7, c * 0.7], [0, c * 0.7]], t.accent);
+    },
+    round: (slide, t, pic, data, cx, cy, d) => {
+        slide.addShape('ellipse', { x: cx - d / 2 - 0.1, y: cy - d / 2 - 0.1, w: d + 0.2, h: d + 0.2, fill: { color: t.pop || t.highlight }, line: { type: 'none' }, shadow: shadow(0.25, 8, 3) });
+        const iw = pic.width || 4;
+        const ih = pic.height || 3;
+        slide.addImage({ data, x: cx - d / 2, y: cy - d / 2, w: iw / ih >= 1 ? d * (iw / ih) : d, h: iw / ih >= 1 ? d : d * (ih / iw), sizing: { type: 'cover', w: d, h: d }, rounding: true, objectName: M.pic } as PptxGenJS.ImageProps);
+    },
+    button: (slide, t, x, y, d) => {
+        poly(slide, x, y, d * 1.4, d * 0.8, [[0, 0], [d * 1.0, 0], [d * 1.4, d * 0.4], [d * 1.0, d * 0.8], [0, d * 0.8], [d * 0.4, d * 0.4]], t.pop || t.highlight);
+    },
+    cover: (slide, t, s, pics, language, extra) => {
+        slide.background = { color: 'FFFFFF' };
+        const pic = s.picture && pics[s.picture.id] ? s.picture : null;
+        // The photo at the right, cut by the deep angled block that holds the title.
+        if (pic) coverPhoto(slide, pic, pics[pic.id], 5.2, 0, W - 5.2, H, language);
+        poly(slide, 0, 0, 7.6, H, [[0, 0], [7.6, 0], [5.6, H], [0, H]], t.accent, { objectName: M.panel });
+        poly(slide, 5.6, 0, 2.6, H, [[2.0, 0], [2.6, 0], [0.6, H], [0, H]], t.pop || t.highlight);
+        poly(slide, W - 3.3, H - 0.75, 3.3, 0.75, [[0.5, 0], [3.3, 0], [3.3, 0.75], [0, 0.75]], t.accent);
+        if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.75, y: 0.75, w: 5.5, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: t.pop || t.highlight, charSpacing: 2, margin: 0, objectName: M.tag });
+        const title = s.title;
+        const fs = headFit(title, 5.1, 3.0, 54, 24);
+        slide.addText(title, { x: 0.75, y: 1.25, w: 5.2, h: 3.2, fontFace: SK.head, bold: true, fontSize: fs, color: 'FFFFFF', valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title });
+        if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.75, y: 4.75, w: 4.6, h: 1.0, fontFace: FONT, fontSize: 18, bold: true, color: 'FFFFFF', valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
+        poly(slide, 0, H - 0.75, 4.9, 0.4, [[0, 0], [4.9, 0], [4.7, 0.4], [0, 0.4]], t.pop || t.highlight);
+        void extra;
+    },
+    titleColor: (t) => t.accent,
+};
+
+// Vintage: aged parchment pages, a deep maroon slab with cream capitals for titles, black-and-white photos, square
+// maroon markers.
+const VINTAGE_THEME = { accent: '6E1A1F', dark: '4A0F13', soft: 'E9D8B4', bg: 'EFE2C4', highlight: 'B08A4E', pop: 'C9A66B', mid: '8A6A3A', text: '2B1B12' };
+const VINTAGE: Skin = {
+    ...EDITORIAL,
+    id: 'vintage',
+    head: 'Arial Black',
+    headScale: 1,
+    upper: true,
+    theme: (t) => ({ ...t, ...VINTAGE_THEME }),
+    page: (slide, t) => {
+        slide.background = { color: t.bg };
+        art(slide, 'parchment.jpg', 0, 0, W, H);
+    },
+    title: (slide, t, s, left, right) => {
+        const cw = right - left;
+        const text = s.title.toUpperCase();
+        const fs = headFit(text, cw - 0.5, 1.15, 30, 16);
+        const wt = Math.min(cw - 0.5, Math.max(...wrapHead(text, cw - 0.5, fs).map((l) => headWidth(l, fs))) / 72);
+        const lines = headLines(text, cw - 0.5, fs);
+        const bh = Math.max(1.0, (lines * fs * 1.12) / 72 + 0.5);
+        const bw = left + wt + 0.55;
+        if (!art(slide, 'maroon.jpg', 0, 0.5, bw, bh, { sizing: { type: 'cover', w: bw, h: bh } } as Partial<PptxGenJS.ImageProps>)) slide.addShape('rect', { x: 0, y: 0.5, w: bw, h: bh, fill: { color: t.accent }, line: { type: 'none' } });
+        slide.addShape('rect', { x: 0, y: 0.5 + bh + 0.08, w: bw - 0.3, h: 0.04, fill: { color: t.accent }, line: { type: 'none' } });
+        if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.16, w: cw * 0.7, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: t.accent, charSpacing: 3, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        slide.addText(text, { x: left, y: 0.5, w: wt + 0.3, h: bh, fontFace: SK.head, fontSize: fs, color: 'F3E6C8', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
+    },
+    ornament: (slide, t, x, y, line) => {
+        slide.addShape('rect', { x, y: y + 0.02, w: line + 1.0, h: 0.03, fill: { color: t.accent }, line: { type: 'none' } });
+        slide.addShape('rect', { x, y: y + 0.1, w: line + 1.0, h: 0.015, fill: { color: t.accent }, line: { type: 'none' } });
+    },
+    band: (slide, t, footer) => {
+        slide.addShape('rect', { x: 0.6, y: H - 0.6, w: W - 1.2, h: 0.03, fill: { color: t.accent }, line: { type: 'none' } });
+        slide.addText(footer.toUpperCase(), { x: 0.6, y: H - 0.52, w: W * 0.6, h: 0.4, fontFace: FONT, fontSize: 9, bold: true, charSpacing: 2, color: t.accent, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+        slide.slideNumber = { x: W - 1.2, y: H - 0.52, w: 0.6, h: 0.4, fontFace: FONT, fontSize: 11, color: t.accent, bold: true, align: 'right' };
+    },
+    card: (slide, t, x, y, w, h) => {
+        if (!art(slide, 'torn-beige.png', x - 0.18, y - 0.16, w + 0.36, h + 0.36)) slide.addShape('rect', { x, y, w, h, fill: { color: 'F6EEDC' }, line: { type: 'none' }, shadow: shadow() });
+        void t;
+    },
+    panel: (slide, t, x, y, w, h) => {
+        if (!art(slide, 'torn-parchment.png', x - 0.2, y - 0.2, w + 0.4, h + 0.4)) slide.addShape('rect', { x, y, w, h, fill: { color: t.soft }, line: { type: 'none' } });
+    },
+    marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label, hidden, t.accent, 'F3E6C8', false, 0),
+    badge: (slide, t, x, y, d, label) => {
+        slide.addShape('rect', { x, y, w: d, h: d, fill: { color: t.accent }, line: { type: 'none' } });
+        slide.addText(label, { x, y, w: d, h: d, fontFace: SK.head, fontSize: d * 33, color: 'F3E6C8', align: 'center', valign: 'middle', margin: 0 });
+    },
+    photo: (slide, t, pic, data, x, y, w, h, language) => {
+        if (!isPhoto(pic)) return addPicture(slide, pic, data, x, y, w, h, language);
+        slide.addShape('rect', { x: x - 0.12, y: y - 0.12, w: w + 0.24, h: h + 0.24, fill: { color: 'F3E6C8' }, line: { type: 'none' }, shadow: shadow(0.4, 14, 5) });
+        const iw = pic.width || 4;
+        const ih = pic.height || 3;
+        slide.addImage({ data, x, y, w: 4, h: (4 * ih) / iw, sizing: { type: 'cover', w, h }, altText: GRAY_PIC, objectName: M.pic });
+        const c = credit(pic, language);
+        if (c) slide.addText(c, { x: x + 0.2, y: y + h - 0.36, w: w - 0.4, h: 0.26, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, shadow: { type: 'outer', color: '000000', opacity: 0.85, blur: 2, offset: 1, angle: 45 }, objectName: M.credit });
+        void t;
+    },
+    round: (slide, t, pic, data, cx, cy, d) => {
+        slide.addShape('ellipse', { x: cx - d / 2 - 0.1, y: cy - d / 2 - 0.1, w: d + 0.2, h: d + 0.2, fill: { color: t.accent }, line: { type: 'none' }, shadow: shadow(0.3, 8, 3) });
+        const iw = pic.width || 4;
+        const ih = pic.height || 3;
+        slide.addImage({ data, x: cx - d / 2, y: cy - d / 2, w: iw / ih >= 1 ? d * (iw / ih) : d, h: iw / ih >= 1 ? d : d * (ih / iw), sizing: { type: 'cover', w: d, h: d }, rounding: true, altText: GRAY_PIC, objectName: M.pic } as PptxGenJS.ImageProps);
+    },
+    button: (slide, t, x, y, d) => {
+        slide.addShape('rect', { x, y, w: d, h: d, fill: { color: t.accent }, line: { type: 'none' } });
+        slide.addText('»', { x, y: y - 0.04, w: d, h: d, fontFace: FONT, fontSize: d * 34, bold: true, color: 'F3E6C8', align: 'center', valign: 'middle', margin: 0 });
+    },
+    cover: (slide, t, s, pics, language, extra) => {
+        slide.background = { color: t.accent };
+        art(slide, 'maroon.jpg', 0, 0, W, H);
+        const pic = s.picture && pics[s.picture.id] ? s.picture : null;
+        if (pic) {
+            if (!art(slide, 'torn-parchment.png', 7.55, 0.55, 5.5, 6.4)) slide.addShape('rect', { x: 7.75, y: 0.75, w: 5.1, h: 6.0, fill: { color: t.bg }, line: { type: 'none' } });
+            const iw = pic.width || 4;
+            const ih = pic.height || 3;
+            slide.addImage({ data: pics[pic.id], x: 8.05, y: 1.05, w: 4, h: (4 * ih) / iw, sizing: { type: 'cover', w: 4.5, h: 5.4 }, altText: GRAY_PIC, objectName: M.pic });
+        }
+        if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 0.8, y: 0.8, w: 6.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 3, color: t.pop, margin: 0, objectName: M.tag });
+        slide.addShape('rect', { x: 0.8, y: 1.25, w: 2.2, h: 0.04, fill: { color: t.pop }, line: { type: 'none' } });
+        const title = layoutCoverTitle(s.title.toUpperCase(), 6.4, 3.6);
+        slide.addText(
+            title.parts.map((p, i) => ({ text: p.text, options: { fontSize: p.size, color: p.big ? 'F3E6C8' : t.pop, breakLine: i < title.parts.length - 1 } })),
+            { x: 0.8, y: 1.45, w: 6.4, h: 3.6, fontFace: SK.head, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title },
+        );
+        if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 5.35, w: 6.2, h: 1.0, fontFace: FONT, fontSize: 18, color: 'F3E6C8', valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
+        void extra;
+        void language;
+    },
+    titleColor: (t) => t.accent,
+};
+
+// Papercraft: layered cut-paper hills along the bottom with soft shadows, a cut-paper cloud and sun, rounded paper
+// cards, a storybook title font.
+const PAPER_THEME = { accent: '2E6A50', dark: '1F4C39', soft: 'D6EBD0', bg: 'DCEEF2', highlight: 'F2B84B', pop: 'F2B84B', mid: '4F7F95', text: '1F2A24' };
+const HILLS = ['B9D98F', '8CC06E', '67A65C', '4A8A50', '2E6A50'];
+function paperHills(slide: Slide, t: SlideTheme, top: number, layers: number, seed = 1) {
+    void t;
+    const cols = HILLS.slice(HILLS.length - Math.min(layers, HILLS.length));
+    const n = Math.min(layers, cols.length);
+    const span = H - top;
+    for (let i = 0; i < n; i++) {
+        const y0 = top + (span * i) / (n + 0.4);
+        const h = H - y0;
+        const amp = Math.min(0.5, h * 0.4);
+        const pts: [number, number][] = [[0, h]];
+        const steps = 14;
+        for (let k = 0; k <= steps; k++) {
+            const x = (W * k) / steps;
+            const yy = amp * (0.5 + 0.5 * Math.sin(k * 0.9 + i * 1.7 + seed) * Math.cos(k * 0.37 + i));
+            pts.push([x, Math.max(0, yy)]);
+        }
+        pts.push([W, h]);
+        poly(slide, 0, y0, W, h, pts, cols[i], { shadow: { type: 'outer', color: '000000', opacity: 0.28, blur: 7, offset: 2, angle: 270 } });
+    }
+    art(slide, 'paper-grain.png', 0, top, W, H - top);
+}
+/** A cut-paper mountain with a snow cap. */
+function paperMountain(slide: Slide, x: number, y: number, w: number, h: number, color: string) {
+    poly(slide, x, y, w, h, [[w / 2, 0], [w, h], [0, h]], color, { shadow: { type: 'outer', color: '000000', opacity: 0.25, blur: 6, offset: 2, angle: 315 } });
+    const c = h * 0.28;
+    const k = (w / 2) * (c / h);
+    poly(slide, x + w / 2 - k, y, k * 2, c, [[k, 0], [k * 2, c], [k * 1.55, c * 0.72], [k * 1.15, c * 0.95], [k * 0.8, c * 0.7], [k * 0.4, c * 0.9], [0, c]], 'FBFBF7');
+}
+/** A cut-paper pine tree. */
+function paperTree(slide: Slide, x: number, y: number, h: number, color: string) {
+    const w = h * 0.55;
+    slide.addShape('rect', { x: x + w / 2 - h * 0.04, y: y + h * 0.78, w: h * 0.08, h: h * 0.22, fill: { color: '7A5233' }, line: { type: 'none' } });
+    [0, 0.25, 0.5].forEach((f, i) => {
+        const tw = w * (1 - i * 0.18);
+        poly(slide, x + (w - tw) / 2, y + h * f * 0.6, tw, h * 0.5, [[tw / 2, 0], [tw, h * 0.5], [0, h * 0.5]], color, { shadow: { type: 'outer', color: '000000', opacity: 0.22, blur: 4, offset: 1.5, angle: 315 } });
+    });
+}
+function paperCloud(slide: Slide, x: number, y: number, s: number) {
+    const sh = { type: 'outer' as const, color: '000000', opacity: 0.18, blur: 5, offset: 2, angle: 90 };
+    slide.addShape('ellipse', { x, y: y + 0.25 * s, w: 1.6 * s, h: 0.6 * s, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: sh });
+    slide.addShape('ellipse', { x: x + 0.3 * s, y, w: 0.7 * s, h: 0.65 * s, fill: { color: 'FFFFFF' }, line: { type: 'none' } });
+    slide.addShape('ellipse', { x: x + 0.75 * s, y: y + 0.08 * s, w: 0.6 * s, h: 0.55 * s, fill: { color: 'FFFFFF' }, line: { type: 'none' } });
+}
+const PAPERCRAFT: Skin = {
+    ...EDITORIAL,
+    id: 'papercraft',
+    head: 'Georgia',
+    headScale: 0.92,
+    theme: (t) => ({ ...t, ...PAPER_THEME }),
+    page: (slide, t) => {
+        slide.background = { color: t.bg };
+        paperHills(slide, t, H - 0.78, 4);
+        paperCloud(slide, W - 2.3, 0.28, 0.8);
+    },
+    ornament: (slide, t, x, y, line) => {
+        [t.accent, mix(t.soft, t.accent, 0.5), t.soft].forEach((c, i) => slide.addShape('ellipse', { x: x + i * 0.26, y: y - 0.03, w: 0.18, h: 0.18, fill: { color: c }, line: { type: 'none' }, shadow: shadow(0.2, 3, 1) }));
+        if (line) slide.addShape('rect', { x: x + 0.9, y: y + 0.05, w: line, h: 0.03, fill: { color: mix(t.soft, t.accent, 0.5) }, line: { type: 'none' } });
+    },
+    band: (slide, t, footer) => {
+        slide.addText(footer, { x: 0.6, y: H - 0.45, w: W * 0.55, h: 0.35, fontFace: FONT, fontSize: 10, color: 'FFFFFF', bold: true, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+        slide.slideNumber = { x: W - 1.2, y: H - 0.47, w: 0.6, h: 0.4, fontFace: FONT, fontSize: 12, color: 'FFFFFF', bold: true, align: 'right' };
+        void t;
+    },
+    card: (slide, _t, x, y, w, h) => {
+        slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.2, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.26, 7, 4), objectName: M.panel });
+        art(slide, 'paper-grain.png', x, y, w, h);
+    },
+    panel: (slide, t, x, y, w, h) => {
+        slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.3, fill: { color: t.soft }, line: { type: 'none' }, shadow: shadow(0.2, 6, 3), objectName: M.panel });
+    },
+    marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label, hidden, t.accent, 'FFFFFF', true),
+    photo: (slide, _t, pic, data, x, y, w, h, language) => {
+        if (!isPhoto(pic)) return addPicture(slide, pic, data, x, y, w, h, language);
+        slide.addShape('roundRect', { x: x - 0.14, y: y - 0.14, w: w + 0.28, h: h + 0.28, rectRadius: 0.22, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 5) });
+        coverPhoto(slide, pic, data, x, y, w, h, language);
+    },
+    cover: (slide, t, s, pics, language, extra) => {
+        slide.background = { color: t.bg };
+        const pic = s.picture && pics[s.picture.id] ? s.picture : null;
+        // Paper sun and clouds, the photo on a paper card, and hills rising in five layers.
+        slide.addShape('ellipse', { x: 10.6, y: 0.35, w: 1.7, h: 1.7, fill: { color: 'F6C445' }, line: { type: 'none' }, shadow: shadow(0.25, 6, 3) });
+        slide.addShape('ellipse', { x: 10.85, y: 0.6, w: 1.2, h: 1.2, fill: { color: 'F9D86F' }, line: { type: 'none' } });
+        paperCloud(slide, 8.9, 0.55, 1.1);
+        paperCloud(slide, 0.6, 0.35, 0.8);
+        const pic0 = pic;
+        paperMountain(slide, 6.2, 2.6, 4.2, 2.6, '8FA9BF');
+        paperMountain(slide, 9.0, 2.2, 4.6, 3.0, '6F8FAA');
+        paperMountain(slide, 7.6, 3.2, 3.2, 2.0, 'A9C0D0');
+        paperHills(slide, t, 4.55, 5, 2);
+        paperTree(slide, 11.9, 4.6, 1.5, '2E6A50');
+        paperTree(slide, 12.5, 5.0, 1.2, '3F7F55');
+        paperTree(slide, 0.35, 5.2, 1.3, '3F7F55');
+        if (pic0) {
+            slide.addShape('roundRect', { x: 0.75, y: 4.15, w: 3.3, h: 2.45, rectRadius: 0.22, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 5), rotate: -3 });
+            coverPhoto(slide, pic0, pics[pic0.id], 0.9, 4.3, 3.0, 2.15, language);
+        }
+        const title = layoutCoverTitle(s.title, 6.4, 2.6);
+        slide.addText(
+            title.parts.map((p, i) => ({ text: p.text, options: { fontSize: p.size, color: p.big ? t.accent : t.mid || t.accent, breakLine: i < title.parts.length - 1 } })),
+            { x: 0.8, y: 0.75, w: 6.4, h: 2.6, fontFace: SK.head, bold: true, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title },
+        );
+        if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.8, y: 3.45, w: 5.6, h: 0.7, fontFace: FONT, fontSize: 18, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
+        if (s.tag) slide.addText(s.tag.toUpperCase(), { x: 4.4, y: 6.85, w: 7, h: 0.4, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2, color: 'FFFFFF', margin: 0, objectName: M.tag });
+        void extra;
+    },
+    titleColor: (t) => t.accent,
+};
+
+// Scrapbook: kraft paper, the title on a torn grey strip held by a binder clip, text on a torn white sheet, sticky
+// notes with tape, polaroid photos, pressed leaves at the edges.
+const SCRAP_THEME = { accent: 'B5533A', dark: '7A3B2A', soft: 'E9DCC6', bg: 'C9A57C', highlight: '8C9BAA', pop: 'E2B13C', mid: '6B7C8C', text: '3A2E28' };
+function tape(slide: Slide, x: number, y: number, w = 1.3, rot = -4) {
+    art(slide, 'tape.png', x, y, w, w * 0.29, { rotate: rot });
+}
+function polaroid(slide: Slide, pic: PictureRef, data: string, x: number, y: number, w: number, h: number, language: string) {
+    slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.35, 9, 4) });
+    const m = Math.min(w, h) * 0.06;
+    coverPhoto(slide, pic, data, x + m, y + m, w - 2 * m, h - m - m * 3.2, language);
+    tape(slide, x + w / 2 - 0.65, y - 0.18, 1.3, -3);
+}
+const SCRAPBOOK: Skin = {
+    ...EDITORIAL,
+    id: 'scrapbook',
+    head: 'Georgia',
+    headScale: 0.92,
+    upper: false,
+    italic: true,
+    theme: (t) => ({ ...t, ...SCRAP_THEME }),
+    page: (slide, t) => {
+        slide.background = { color: t.bg };
+        art(slide, 'kraft.jpg', 0, 0, W, H);
+        art(slide, 'leaf-green.png', -0.35, H - 3.3, 1.15, 2.9, { rotate: 18 });
+        art(slide, 'leaf-gold.png', W - 0.75, -0.55, 0.95, 2.4, { rotate: 200 });
+    },
+    sheet: (slide, _t, x, y, w, h) => {
+        if (!art(slide, 'torn-white.png', x, y, w, h)) slide.addShape('rect', { x, y, w, h, fill: { color: 'FAF8F2' }, line: { type: 'none' }, shadow: shadow() });
+        tape(slide, x + w * 0.1, y - 0.1, 1.2, -6);
+        tape(slide, x + w * 0.9 - 1.2, y - 0.1, 1.2, 5);
+    },
+    title: (slide, t, s, left, right) => {
+        const cw = right - left;
+        const fs = headFit(s.title, cw - 0.8, 1.05, 34, 18);
+        const wt = Math.min(cw - 0.8, Math.max(...wrapHead(s.title, cw - 0.8, fs).map((l) => headWidth(l, fs))) / 72);
+        const lines = headLines(s.title, cw - 0.8, fs);
+        const bh = Math.max(1.05, (lines * fs * 1.15) / 72 + 0.5);
+        const bw = wt + 1.4;
+        if (!art(slide, 'torn-grey.png', left - 0.45, 0.45, bw, bh + 0.2)) slide.addShape('rect', { x: left - 0.3, y: 0.5, w: bw - 0.3, h: bh, fill: { color: '9AA7B4' }, line: { type: 'none' } });
+        art(slide, 'clip.png', left - 0.55, 0.12, 0.55, 0.62, { rotate: -8 });
+        if (s.tag) slide.addText(s.tag, { x: left + bw - 0.2, y: 0.62, w: Math.max(1.5, cw - bw + 0.1), h: 0.4, fontFace: SK.head, italic: true, bold: true, fontSize: 13, color: '3A2E28', margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        slide.addText(s.title, { x: left + 0.15, y: 0.55, w: wt + 0.4, h: bh, fontFace: SK.head, italic: true, bold: true, fontSize: fs, color: '2F2A26', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
+        void t;
+    },
+    ornament: (slide, t, x, y, line) => {
+        tape(slide, x, y - 0.12, Math.max(1.0, line * 0.8), -3);
+        void t;
+    },
+    band: (slide, t, footer) => {
+        slide.addText(footer, { x: 0.6, y: H - 0.42, w: W * 0.55, h: 0.32, fontFace: SK.head, italic: true, fontSize: 10, color: 'FFFFFF', margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+        slide.addShape('ellipse', { x: W - 1.0, y: H - 0.52, w: 0.42, h: 0.42, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.25, 4, 2) });
+        slide.slideNumber = { x: W - 1.0, y: H - 0.52, w: 0.42, h: 0.42, fontFace: FONT, fontSize: 11, color: t.accent, bold: true, align: 'center' };
+    },
+    card: (slide, _t, x, y, w, h) => {
+        // A sticky note with a strip of tape.
+        slide.addShape('rect', { x, y, w, h, fill: { color: 'F7EFC6' }, line: { type: 'none' }, shadow: shadow(0.25, 6, 3), objectName: M.panel });
+        tape(slide, x + w / 2 - 0.6, y - 0.16, 1.2, -2);
+    },
+    panel: (slide, t, x, y, w, h) => {
+        if (!art(slide, 'torn-strip.png', x - 0.2, y - 0.1, w + 0.4, h + 0.2)) slide.addShape('rect', { x, y, w, h, fill: { color: t.soft }, line: { type: 'none' } });
+    },
+    marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label, hidden, t.accent, 'FFFFFF', true),
+    photo: (slide, _t, pic, data, x, y, w, h, language) => {
+        if (!isPhoto(pic)) return addPicture(slide, pic, data, x, y, w, h, language);
+        polaroid(slide, pic, data, x, y, w, h, language);
+    },
+    round: (slide, _t, pic, data, cx, cy, d) => {
+        polaroid(slide, pic, data, cx - d / 2, cy - d / 2, d, d * 1.12, 'English');
+    },
+    button: (slide, t, x, y, d) => {
+        slide.addShape('ellipse', { x, y, w: d, h: d, fill: { color: t.accent }, line: { type: 'none' }, shadow: shadow(0.25, 4, 2) });
+        slide.addText('»', { x, y: y - 0.04, w: d, h: d, fontFace: FONT, fontSize: d * 34, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+    },
+    cover: (slide, t, s, pics, language, extra) => {
+        slide.background = { color: t.bg };
+        art(slide, 'kraft.jpg', 0, 0, W, H);
+        art(slide, 'leaf-gold.png', -0.35, 3.9, 1.15, 2.95, { rotate: 24 });
+        art(slide, 'leaf-green.png', W - 1.05, -0.35, 1.1, 2.8, { rotate: 196 });
+        const pic = s.picture && pics[s.picture.id] ? s.picture : null;
+        const second = extra && pics[extra.id] && extra.id !== (pic && pic.id) && isPhoto(extra) ? extra : null;
+        if (pic) polaroid(slide, pic, pics[pic.id], 0.75, 0.6, 3.0, 3.25, language);
+        if (second) polaroid(slide, second, pics[second.id], 9.55, 5.0, 2.7, 2.2, language);
+        // The title on a torn grey strip, held by a binder clip.
+        const tx = pic ? 4.25 : 1.2;
+        const tw = W - tx - 0.9;
+        const title = layoutCoverTitle(s.title, tw - 0.9, 1.75);
+        if (!art(slide, 'torn-grey.png', tx - 0.3, 1.75, tw + 0.6, 2.75)) slide.addShape('rect', { x: tx, y: 1.9, w: tw, h: 2.4, fill: { color: '9AA7B4' }, line: { type: 'none' } });
+        art(slide, 'clip.png', tx - 0.35, 1.25, 0.62, 0.7, { rotate: -8 });
+        slide.addText(
+            title.parts.map((p, i) => ({ text: p.text, options: { fontSize: p.size, color: '2F2A26', breakLine: i < title.parts.length - 1 } })),
+            { x: tx + 0.45, y: 2.1, w: tw - 0.9, h: 2.0, fontFace: SK.head, italic: true, bold: true, align: 'left', valign: 'middle', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title },
+        );
+        if (s.tag) slide.addText(s.tag, { x: tx + 0.4, y: 1.2, w: 6, h: 0.45, fontFace: SK.head, italic: true, bold: true, fontSize: 16, color: '3A2E28', margin: 0, objectName: M.tag });
+        if (s.bullets[0]) {
+            slide.addShape('rect', { x: tx + 0.2, y: 4.85, w: 4.4, h: 1.75, fill: { color: 'F7EFC6' }, line: { type: 'none' }, shadow: shadow(0.3, 6, 3), rotate: -2 });
+            tape(slide, tx + 1.8, 4.68, 1.3, 3);
+            slide.addText(s.bullets[0], { x: tx + 0.45, y: 5.0, w: 3.9, h: 1.45, fontFace: FONT, fontSize: 17, bold: true, color: '3A2E28', align: 'center', valign: 'middle', margin: 0, fit: 'shrink', rotate: -2, objectName: M.subtitle });
+        }
+    },
+    titleColor: () => '2F2A26',
+    ink: '2F2A26',
+};
+
+// Notebook: a blue halftone page, text on lined notebook paper held by a paper clip, yellow labels and markers,
+// photos in black and white with a blue tint, heavy capitals.
+const NOTE_THEME = { accent: '1F4E79', dark: '163A5C', soft: 'DCEBF7', bg: '7FB6DA', highlight: 'F2C230', pop: 'F2C230', mid: '2F5F8A', text: '1E2A36' };
+const NOTEBOOK: Skin = {
+    ...EDITORIAL,
+    id: 'notebook',
+    head: 'Arial Black',
+    headScale: 1,
+    upper: true,
+    theme: (t) => ({ ...t, ...NOTE_THEME }),
+    page: (slide, t) => {
+        slide.background = { color: t.bg };
+        art(slide, 'halftone.jpg', 0, 0, W, H);
+    },
+    sheet: (slide, _t, x, y, w, h) => {
+        // The paper's red margin sits just left of the text.
+        const sx = x - 0.5;
+        const sw = w + 0.5;
+        if (!art(slide, 'notebook.png', sx, y, sw, h)) slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow() });
+        art(slide, 'paperclip.png', sx + sw - 1.1, y - 0.42, 0.32, 0.88, { rotate: 6 });
+    },
+    title: (slide, t, s, left, right) => {
+        const cw = right - left;
+        const text = s.title.toUpperCase();
+        const fs = headFit(text, cw, 1.15, 32, 16);
+        if (s.tag) {
+            const tw = Math.min(cw * 0.7, (s.tag.length * 11 * 0.62) / 72 + 0.6);
+            slide.addShape('rect', { x: left, y: 0.38, w: tw, h: 0.36, fill: { color: t.pop }, line: { type: 'none' }, shadow: shadow(0.2, 3, 2) });
+            slide.addText(s.tag.toUpperCase(), { x: left + 0.15, y: 0.38, w: tw - 0.3, h: 0.36, fontFace: FONT, fontSize: 11, bold: true, color: t.dark, charSpacing: 1, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        }
+        slide.addText(text, { x: left, y: 0.85, w: cw, h: 1.25, fontFace: SK.head, fontSize: fs, color: t.dark, margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
+    },
+    ornament: (slide, t, x, y, line) => {
+        slide.addShape('rect', { x, y: y - 0.04, w: Math.max(1.2, line), h: 0.16, fill: { color: t.pop }, line: { type: 'none' } });
+    },
+    band: (slide, t, footer) => {
+        slide.addText(footer, { x: 0.6, y: H - 0.42, w: W * 0.55, h: 0.32, fontFace: FONT, fontSize: 10, bold: true, color: t.dark, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
+        slide.addShape('rect', { x: W - 1.05, y: H - 0.52, w: 0.5, h: 0.4, fill: { color: t.pop }, line: { type: 'none' } });
+        slide.slideNumber = { x: W - 1.05, y: H - 0.52, w: 0.5, h: 0.4, fontFace: FONT, fontSize: 11, color: t.dark, bold: true, align: 'center' };
+    },
+    card: (slide, _t, x, y, w, h) => {
+        if (!art(slide, 'grid.png', x - 0.15, y - 0.12, w + 0.3, h + 0.3)) slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(), objectName: M.panel });
+    },
+    panel: (slide, t, x, y, w, h) => {
+        slide.addShape('rect', { x, y, w, h, fill: { color: 'FFFFFF', transparency: 15 }, line: { type: 'none' }, shadow: shadow(0.2, 6, 3), objectName: M.panel });
+        void t;
+    },
+    marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label, hidden, t.pop, t.dark, false, 0.08),
+    badge: (slide, t, x, y, d, label) => {
+        slide.addShape('rect', { x, y, w: d, h: d, fill: { color: t.pop }, line: { type: 'none' }, shadow: shadow(0.2, 3, 2) });
+        slide.addText(label, { x, y, w: d, h: d, fontFace: SK.head, fontSize: d * 33, color: t.dark, align: 'center', valign: 'middle', margin: 0 });
+    },
+    photo: (slide, t, pic, data, x, y, w, h, language) => {
+        if (!isPhoto(pic)) return addPicture(slide, pic, data, x, y, w, h, language);
+        slide.addShape('rect', { x: x - 0.12, y: y - 0.12, w: w + 0.24, h: h + 0.24, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 4) });
+        const iw = pic.width || 4;
+        const ih = pic.height || 3;
+        slide.addImage({ data, x, y, w: 4, h: (4 * ih) / iw, sizing: { type: 'cover', w, h }, altText: GRAY_PIC, objectName: M.pic });
+        slide.addShape('rect', { x, y, w, h, fill: { color: '2F7FC0', transparency: 72 }, line: { type: 'none' } });
+        art(slide, 'paperclip.png', x + w - 0.8, y - 0.4, 0.32, 0.88, { rotate: -6 });
+        const c = credit(pic, language);
+        if (c) slide.addText(c, { x: x + 0.2, y: y + h - 0.36, w: w - 0.4, h: 0.26, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, objectName: M.credit });
+        void t;
+    },
+    round: (slide, _t, pic, data, cx, cy, d) => {
+        slide.addShape('ellipse', { x: cx - d / 2 - 0.1, y: cy - d / 2 - 0.1, w: d + 0.2, h: d + 0.2, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 3) });
+        const iw = pic.width || 4;
+        const ih = pic.height || 3;
+        slide.addImage({ data, x: cx - d / 2, y: cy - d / 2, w: iw / ih >= 1 ? d * (iw / ih) : d, h: iw / ih >= 1 ? d : d * (ih / iw), sizing: { type: 'cover', w: d, h: d }, rounding: true, altText: GRAY_PIC, objectName: M.pic } as PptxGenJS.ImageProps);
+    },
+    button: (slide, t, x, y, d) => {
+        slide.addShape('rect', { x, y, w: d, h: d, fill: { color: t.pop }, line: { type: 'none' }, shadow: shadow(0.2, 3, 2) });
+        slide.addText('»', { x, y: y - 0.04, w: d, h: d, fontFace: FONT, fontSize: d * 34, bold: true, color: t.dark, align: 'center', valign: 'middle', margin: 0 });
+    },
+    cover: (slide, t, s, pics, language, extra) => {
+        slide.background = { color: t.bg };
+        art(slide, 'halftone.jpg', 0, 0, W, H);
+        const pic = s.picture && pics[s.picture.id] ? s.picture : null;
+        if (pic) NOTEBOOK.photo(slide, t, pic, pics[pic.id], 0.75, 0.75, 5.2, 6.0, language);
+        const x0 = pic ? 6.6 : 1.0;
+        const tw = W - x0 - 0.7;
+        if (s.tag) {
+            slide.addShape('rect', { x: x0, y: 0.8, w: 3.6, h: 0.45, fill: { color: t.pop }, line: { type: 'none' }, shadow: shadow(0.2, 3, 2) });
+            slide.addText(s.tag.toUpperCase(), { x: x0 + 0.15, y: 0.8, w: 3.3, h: 0.45, fontFace: FONT, fontSize: 13, bold: true, color: t.dark, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        }
+        const title = layoutCoverTitle(s.title.toUpperCase(), tw, 3.0);
+        slide.addText(
+            title.parts.map((p, i) => ({ text: p.text, options: { fontSize: p.size, color: p.big ? t.dark : 'FFFFFF', breakLine: i < title.parts.length - 1 } })),
+            { x: x0, y: 1.45, w: tw, h: 3.0, fontFace: SK.head, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title },
+        );
+        if (s.bullets[0]) {
+            if (!art(slide, 'notebook.png', x0 - 0.2, 4.75, tw + 0.3, 1.75)) slide.addShape('rect', { x: x0, y: 4.85, w: tw, h: 1.5, fill: { color: 'FFFFFF' }, line: { type: 'none' } });
+            slide.addText(s.bullets[0], { x: x0 + 0.75, y: 4.95, w: tw - 1.0, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: t.dark, valign: 'middle', margin: 0, fit: 'shrink', objectName: M.subtitle });
+        }
+        void extra;
+    },
+    titleColor: (t) => t.dark,
+};
+
+const SKINS: Record<DesignId, Skin> = { editorial: EDITORIAL, geometric: GEOMETRIC, vintage: VINTAGE, papercraft: PAPERCRAFT, scrapbook: SCRAPBOOK, notebook: NOTEBOOK };
+/** The design being drawn (set for each deck). */
+let SK: Skin = EDITORIAL;
+/** Sets the design (and its artwork) for the deck about to be drawn; returns its colors. */
+function useDesign(design: DesignId, artwork: Record<string, string>, theme: SlideTheme): SlideTheme {
+    SK = SKINS[design] || EDITORIAL;
+    ART = artwork;
+    return SK.theme(theme);
+}
+
+/** The artwork of a design, read from the app's files (in the app; tests pass their own). */
+export async function loadDesignArt(design: DesignId): Promise<Record<string, string>> {
+    const out: Record<string, string> = {};
+    await Promise.all(
+        (DESIGN_ART[design] || []).map(async (name) => {
+            try {
+                const r = await fetch('./designs/art/' + name);
+                if (!r.ok) return;
+                const b = await r.blob();
+                out[name] = await new Promise<string>((res, rej) => {
+                    const fr = new FileReader();
+                    fr.onload = () => res(String(fr.result));
+                    fr.onerror = () => rej(fr.error);
+                    fr.readAsDataURL(b);
+                });
+            } catch {
+                // the design draws without this piece
+            }
+        }),
+    );
+    return out;
+}
+
+/** The lines a heavy title wraps into (for measuring the widest one). */
+function wrapHead(text: string, wIn: number, fs: number): string[] {
+    const max = wIn * 72 - 2;
+    const out: string[] = [];
+    let cur = '';
+    for (const w of text.split(/\s+/).filter(Boolean)) {
+        const next = cur ? cur + ' ' + w : w;
+        if (cur && headWidth(next, fs) > max) {
+            out.push(cur);
+            cur = w;
+        } else cur = next;
+    }
+    if (cur) out.push(cur);
+    return out.length ? out : [''];
+}
+
+
 /**
  * A content slide in the reference's style: an off-white page; the part of the lesson as a small label, five dots and
  * a thin line; the title in a heavy font in the deep main color; a soft band along the bottom with the lesson's name
  * and the slide number. `left`/`right` = the text column (a photo block takes the rest). The body starts at y 2.45.
  */
 function frame(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, right = W - 0.6, left = 0.6): Slide {
-    slide.background = { color: theme.bg };
+    SK.page(slide, theme);
     const mid = theme.mid || theme.highlight;
     const cw = right - left;
-    // The band along the bottom of the whole slide, with the lesson's name and faint dots.
-    slide.addShape('rect', { x: 0, y: H - 0.55, w: W, h: 0.55, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, objectName: M.strip });
-    slide.addText(footer, { x: 0.6, y: H - 0.55, w: W * 0.55, h: 0.55, fontFace: FONT, fontSize: 10, color: theme.accent, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.footer });
-    dots(slide, W - 2.6, H - 0.32, 'FFFFFF', 0.08);
-    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.42, w: cw * 0.6, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: mid, charSpacing: 2, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
-    dots(slide, right - 2.35, 0.51, theme.accent, 0.11, 1.05);
-    const tSize = headFit(s.title, cw, 1.35, 36, 18);
-    slide.addText(s.title, { x: left, y: 0.85, w: cw, h: 1.4, fontFace: HEAD, fontSize: tSize, color: theme.accent, margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, fit: 'shrink', objectName: M.title });
-    slide.slideNumber = { x: W - 1.2, y: H - 0.47, w: 0.6, h: 0.4, fontFace: FONT, fontSize: 11, color: theme.accent, bold: true, align: 'right' };
+    SK.band(slide, theme, footer);
+    // A paper sheet behind the text column (Scrapbook, Notebook).
+    if (SK.sheet) SK.sheet(slide, theme, left - 0.4, 2.1, cw + 0.8, H - 2.1 - 0.62);
+    if (SK.title) SK.title(slide, theme, s, left, right);
+    else {
+        if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.42, w: cw * 0.6, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: mid, charSpacing: 2, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        SK.ornament(slide, theme, right - 2.35, 0.51, 1.05);
+        const text = SK.upper ? s.title.toUpperCase() : s.title;
+        const tSize = headFit(text, cw, 1.35, 36, 18);
+        slide.addText(text, { x: left, y: 0.85, w: cw, h: 1.4, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, fontSize: tSize, color: SK.titleColor(theme), margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
+    }
     if (s.notes) slide.addNotes(s.notes);
     return slide;
 }
@@ -216,7 +862,7 @@ const HEAD_W: Record<string, number> = {
 function headWidth(t: string, fs: number): number {
     let u = 0;
     for (const ch of t) u += HEAD_W[ch] ?? (/[0-9]/.test(ch) ? 667 : /[A-ZÀ-Þ]/.test(ch) ? 778 : 667);
-    return (u / 1000) * fs * 1.04;
+    return (u / 1000) * fs * 1.04 * SK.headScale;
 }
 /** Lines a heavy title takes at a size in a box wIn wide; Infinity when one word alone is wider than the box. */
 function headLines(text: string, wIn: number, fs: number): number {
@@ -285,8 +931,8 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
                 const ix = x + c * (cw + colGap);
                 const i = r * cols + c;
                 const hide = i >= shown;
-                chevron(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + 1) : '›', hide);
-                slide.addText(t, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: INK, transparency: hide ? 100 : 0, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
+                SK.marker(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + 1) : '›', hide);
+                slide.addText(t, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: SK.ink, transparency: hide ? 100 : 0, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
             });
             iy += hs[r] + gap;
         }
@@ -299,7 +945,7 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
             bullet: plain ? false : numbered ? { type: 'number' as const } : { code: '25A0' },
             breakLine: i < items.length - 1,
             fontSize: fs,
-            color: INK,
+            color: SK.ink,
             paraSpaceAfter: Math.round(fs * 0.55),
         },
     }));
@@ -324,7 +970,7 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
         let y = top;
         const per = bodyH / s.pairs.length;
         s.pairs.forEach((p) => {
-            chevron(slide, theme, left, y + 0.04, 0.4);
+            SK.marker(slide, theme, left, y + 0.04, 0.4, '›', false);
             slide.addText(
                 [
                     { text: p.q, options: { color: GRAY, fontSize: fs * 0.85, breakLine: true, paraSpaceAfter: 2 } },
@@ -344,9 +990,9 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
     }
     const h = top + bodyH - y;
     // The answer on a white card with a shadow, a chevron at its side.
-    slide.addShape('roundRect', { x: left, y, w: textW, h, rectRadius: 0.12, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.18, blur: 10, offset: 3, angle: 90 }, objectName: M.panel });
+    SK.card(slide, theme, left, y, textW, h);
     if (s.bullets.length === 1) {
-        chevron(slide, theme, left + 0.35, y + h / 2 - 0.25, 0.5);
+        SK.marker(slide, theme, left + 0.35, y + h / 2 - 0.25, 0.5, '›', false);
         const fs = fitSize(s.bullets, textW - 1.5, h - 0.4, 34, 18, 0);
         slide.addText(s.bullets[0], { x: left + 1.1, y: y + 0.2, w: textW - 1.4, h: h - 0.4, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, valign: 'middle', margin: 0, objectName: ANIM_SHAPE });
     } else {
@@ -359,20 +1005,21 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
  * behind the headline, five dots, the idea in a heavy font in the main color, and the round chevron button.
  */
 function boldSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, headline: string, rest: string[], pic: PictureRef | null, data: string, language: string) {
-    slide.background = { color: theme.bg };
+    SK.page(slide, theme);
     const x0 = pic ? 6.9 : 1.2;
     const textW = W - x0 - 0.8;
-    slide.addShape('rect', { x: pic ? 4.6 : 0, y: 0.75, w: W - (pic ? 4.6 : 0), h: 3.4, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, objectName: M.panel });
-    if (pic) photoBlock(slide, pic, data, 0.7, 0.55, 5.6, H - 1.45, language);
-    dots(slide, x0, 1.15, theme.accent, 0.12, 1.2);
+    SK.panel(slide, theme, pic ? 4.6 : 0, 0.75, W - (pic ? 4.6 : 0) - (SK.id === 'editorial' ? 0 : 0.5), 3.4);
+    if (pic) SK.photo(slide, theme, pic, data, 0.7, 0.55, 5.6, H - 1.45, language);
+    SK.ornament(slide, theme, x0, 1.15, 1.2);
     if (s.tag) slide.addText(s.tag.toUpperCase(), { x: x0, y: 1.45, w: textW, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: theme.mid || theme.highlight, charSpacing: 2, margin: 0, valign: 'middle', objectName: M.tag });
+    if (SK.upper) headline = headline.toUpperCase();
     const fs = headFit(headline, textW, 2.2, headline.length <= 50 ? 40 : 30, 16, 0.98);
-    slide.addText(headline, { x: x0, y: 1.8, w: textW, h: 2.25, fontFace: HEAD, fontSize: fs, color: theme.accent, valign: 'middle', margin: 0, lineSpacingMultiple: 0.98, fit: 'shrink', objectName: M.q });
+    slide.addText(headline, { x: x0, y: 1.8, w: textW, h: 2.25, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, fontSize: fs, color: SK.titleColor(theme), valign: 'middle', margin: 0, lineSpacingMultiple: 0.98, fit: 'shrink', objectName: M.q });
     if (rest.length) {
         const rf = fitSize(rest, textW, 2.1, 20, 13, 6);
-        slide.addText(rest.join('\n'), { x: x0, y: 4.45, w: textW, h: 2.1, fontFace: FONT, fontSize: rf, color: INK, valign: 'top', margin: 0, objectName: ANIM_LINES });
+        slide.addText(rest.join('\n'), { x: x0, y: 4.45, w: textW, h: 2.1, fontFace: FONT, fontSize: rf, color: SK.ink, valign: 'top', margin: 0, objectName: ANIM_LINES });
     }
-    circleButton(slide, theme, W - 1.55, H - 1.45, 0.8);
+    SK.button(slide, theme, W - 1.55, H - 1.45, 0.8);
     slide.addText(footer, { x: x0, y: H - 0.55, w: textW - 1.2, h: 0.4, fontFace: FONT, fontSize: 10, color: theme.accent, margin: 0, valign: 'middle', objectName: M.footer });
     if (s.notes) slide.addNotes(s.notes);
 }
@@ -526,10 +1173,10 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     if (pic) {
         const py = 0.55;
         const ph = H - 1.5;
-        slide.addShape('rect', { x: big ? px - 0.25 : px + 0.3, y: py + 0.35, w: pw, h: ph, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 } });
-        photoBlock(slide, pic, data, px, py, pw, ph, language);
+        if (SK.id === 'editorial') slide.addShape('rect', { x: big ? px - 0.25 : px + 0.3, y: py + 0.35, w: pw, h: ph, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 } });
+        SK.photo(slide, theme, pic, data, px, py, pw, ph, language);
         const round = extra && pics[extra.id] && extra.id !== pic.id && isPhoto(extra) ? extra : null;
-        if (round && !big) circlePhoto(slide, round, pics[round.id], px, py + ph - 0.95, 1.45);
+        if (round && !big) SK.round(slide, theme, round, pics[round.id], px, py + ph - 0.95, 1.45);
     }
     const top = 2.45;
     const bodyH = H - top - 0.85;
@@ -545,7 +1192,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         const rest = s.question ? s.bullets : s.bullets.slice(1);
         const panelH = rest.length ? 2.8 : bodyH - 0.1;
         // The question on a white card with a shadow; a round badge with "?" (or a TRUE or FALSE pill) at its left.
-        slide.addShape('roundRect', { x: left, y: top, w: textW, h: panelH, rectRadius: 0.14, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.18, blur: 10, offset: 3, angle: 90 }, objectName: M.panel });
+        SK.card(slide, theme, left, top, textW, panelH);
         let qx = left + 1.55;
         let qy = top + 0.25;
         if (layout === 'truefalse') {
@@ -555,26 +1202,25 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
             qx = left + 0.45;
             qy = top + 0.95;
         } else {
-            slide.addShape('ellipse', { x: left + 0.4, y: top + panelH / 2 - 0.45, w: 0.9, h: 0.9, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
-            slide.addText('?', { x: left + 0.4, y: top + panelH / 2 - 0.45, w: 0.9, h: 0.9, fontFace: HEAD, fontSize: 30, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+            SK.badge(slide, theme, left + 0.4, top + panelH / 2 - 0.45, 0.9, '?');
         }
         const qh = panelH - (qy - top) - 0.25;
         const qw = left + textW - 0.4 - qx;
         const qs = fitSize([q], qw, qh, 36, 20, 0);
-        slide.addText(q, { x: qx, y: qy, w: qw, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: INK, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
+        slide.addText(q, { x: qx, y: qy, w: qw, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: SK.ink, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
         if (rest.length) addList(slide, rest, left, top + panelH + 0.25, textW, bodyH - panelH - 0.25, theme, false, 22);
         return;
     }
     if (layout === 'problem') {
         // A worked example's problem (the solution is on the next slide).
         const panelH = bodyH - 0.1;
-        slide.addShape('roundRect', { x: left, y: top, w: textW, h: panelH, rectRadius: 0.14, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.18, blur: 10, offset: 3, angle: 90 }, objectName: M.panel });
+        SK.card(slide, theme, left, top, textW, panelH);
         const tag = language === 'Filipino' ? 'HALIMBAWA' : 'EXAMPLE';
         slide.addShape('roundRect', { x: left + 0.4, y: top + 0.3, w: 2.3, h: 0.5, rectRadius: 0.25, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
         slide.addText(tag, { x: left + 0.4, y: top + 0.3, w: 2.3, h: 0.5, fontFace: FONT, fontSize: 14, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: M.badge });
         const qh = panelH - 1.05;
         const qs = fitSize([s.question], textW - 0.8, qh, 34, 18, 0);
-        slide.addText(s.question, { x: left + 0.4, y: top + 0.85, w: textW - 0.8, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: INK, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
+        slide.addText(s.question, { x: left + 0.4, y: top + 0.85, w: textW - 0.8, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: SK.ink, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
         return;
     }
     if (layout === 'answer') {
@@ -593,14 +1239,13 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
             const x = left + (i % cols) * (cw + gap);
             const y = top + Math.floor(i / cols) * (ch + gap);
             // A white card with a shadow; a round badge in the main color at its top left; the term heavy, the meaning below.
-            slide.addShape('roundRect', { x, y, w: cw, h: ch, rectRadius: 0.12, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.16, blur: 9, offset: 3, angle: 90 } });
-            slide.addShape('ellipse', { x: x + 0.25, y: y + 0.22, w: 0.5, h: 0.5, fill: { color: theme.accent }, line: { color: theme.accent, width: 0 } });
-            slide.addText('›', { x: x + 0.25, y: y + 0.18, w: 0.5, h: 0.5, fontFace: FONT, fontSize: 26, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 });
+            SK.card(slide, theme, x, y, cw, ch);
+            SK.marker(slide, theme, x + 0.25, y + 0.22, 0.5, '›', false);
             const fs = fitSize([term, meaning], cw - 1.3, ch - 0.35, 22, 12, 6);
             slide.addText(
                 [
-                    { text: term, options: { fontFace: HEAD, color: theme.accent, fontSize: fs + 1, breakLine: !!meaning } },
-                    ...(meaning ? [{ text: meaning, options: { color: INK, fontSize: fs } }] : []),
+                    { text: term, options: { fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, color: SK.titleColor(theme), fontSize: fs + 1, breakLine: !!meaning } },
+                    ...(meaning ? [{ text: meaning, options: { color: SK.ink, fontSize: fs } }] : []),
                 ],
                 { x: x + 0.95, y: y + 0.18, w: cw - 1.2, h: ch - 0.36, fontFace: FONT, valign: 'top', margin: 0, paraSpaceAfter: 6, objectName: ANIM_SHAPE },
             );
@@ -620,11 +1265,11 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     // A text-only slide gets a round cut-out of a lesson photo at the right (the reference's circle), the text beside it.
     let tw = textW;
     if (!pic && extra && pics[extra.id] && isPhoto(extra) && (layout === 'bullets' || layout === 'steps') && items.length <= 5 && textW > 9) {
-        circlePhoto(slide, extra, pics[extra.id], W - 2.75, 4.35, 3.1);
+        SK.round(slide, theme, extra, pics[extra.id], W - 2.75, 4.35, 3.1);
         tw = textW - 4.2;
     }
     if (layout === 'example') {
-        slide.addShape('roundRect', { x: left, y: y - 0.05, w: tw, h: h + 0.1, rectRadius: 0.12, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF', width: 0 }, shadow: { type: 'outer', color: '000000', opacity: 0.16, blur: 9, offset: 3, angle: 90 }, objectName: M.panel });
+        SK.card(slide, theme, left, y - 0.05, tw, h + 0.1);
         addList(slide, items, left + 0.25, y + 0.15, tw - 0.5, h - 0.3, theme, true, 28, shownLines);
         return;
     }
@@ -637,6 +1282,11 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
  * second part), a soft band with the session's focus, and the round chevron button.
  */
 function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Record<string, string>, language: string, extra: PictureRef | null = null) {
+    if (SK.cover) {
+        SK.cover(slide, theme, s, pics, language, extra);
+        if (s.notes) slide.addNotes(s.notes);
+        return;
+    }
     slide.background = { color: theme.bg };
     const pic = s.picture && pics[s.picture.id] ? s.picture : null;
     const px = pic ? 5.6 : 0;
@@ -657,7 +1307,7 @@ function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Rec
         text: p.text,
         options: { fontSize: p.size, color: p.big ? theme.accent : theme.mid || theme.highlight, breakLine: i < title.parts.length - 1 },
     }));
-    slide.addText(runs, { x: x0, y: 1.5, w: tw, h: 2.8, fontFace: HEAD, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title });
+    slide.addText(runs, { x: x0, y: 1.5, w: tw, h: 2.8, fontFace: SK.head, valign: 'bottom', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title });
     if (s.bullets[0]) {
         slide.addShape('rect', { x: x0 - 0.45, y: 4.6, w: W - x0 + 0.45, h: 1.55, fill: { color: theme.soft }, line: { color: theme.soft, width: 0 }, objectName: M.panel });
         slide.addText(s.bullets[0], { x: x0, y: 4.7, w: tw - 1.3, h: 1.35, fontFace: FONT, fontSize: 22, bold: true, color: INK, valign: 'middle', margin: 0, fit: 'shrink', objectName: M.subtitle });
@@ -701,7 +1351,7 @@ function layoutCoverTitle(text: string, wIn: number, hIn: number): { parts: { te
             return;
         }
     };
-    const small = (w: string) => SMALL_WORD.test(w);
+    const small = (w: string) => SMALL_WORD.test(w.toUpperCase().replace(/[,.:;]$/, ''));
     if (words.length <= 2) consider(words.join(' '), '', true);
     for (let cut = 1; cut < words.length; cut++) {
         const a = words.slice(0, cut);
@@ -719,11 +1369,14 @@ function layoutCoverTitle(text: string, wIn: number, hIn: number): { parts: { te
 
 /** A divider (e.g. the test's answer key): the soft band color, five dots, the name in a heavy font, a note under it. */
 function dividerSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide) {
-    slide.background = { color: theme.soft };
-    dots(slide, 0.9, 2.3, theme.accent, 0.14, 2.2);
-    slide.addText(s.title, { x: 0.9, y: 2.6, w: W - 1.8, h: 1.8, fontFace: HEAD, fontSize: headFit(s.title, W - 1.8, 1.8, 60, 24), color: theme.accent, align: 'left', valign: 'middle', margin: 0, fit: 'shrink', objectName: M.title });
-    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.9, y: 4.45, w: W - 1.8, h: 0.7, fontFace: FONT, fontSize: 22, color: INK, align: 'left', valign: 'top', margin: 0, objectName: M.subtitle });
-    circleButton(slide, theme, W - 1.7, H - 1.6, 0.85);
+    if (SK.id === 'editorial') slide.background = { color: theme.soft };
+    else SK.page(slide, theme);
+    if (SK.id !== 'editorial') SK.panel(slide, theme, 0.5, 2.0, W - 1.0, 3.5);
+    SK.ornament(slide, theme, 0.9, 2.3, 2.2);
+    const text = SK.upper ? s.title.toUpperCase() : s.title;
+    slide.addText(text, { x: 0.9, y: 2.6, w: W - 1.8, h: 1.8, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, fontSize: headFit(text, W - 1.8, 1.8, 60, 24), color: SK.titleColor(theme), align: 'left', valign: 'middle', margin: 0, objectName: M.title });
+    if (s.bullets[0]) slide.addText(s.bullets[0], { x: 0.9, y: 4.45, w: W - 1.8, h: 0.7, fontFace: FONT, fontSize: 22, color: SK.ink, align: 'left', valign: 'top', margin: 0, objectName: M.subtitle });
+    SK.button(slide, theme, W - 1.7, H - 1.6, 0.85);
 }
 
 function tableSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string) {
@@ -972,6 +1625,15 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
         if (line && typeof line.width === 'number') r.line = { ...line, width: line.width * k };
         const shadow = o.shadow as { blur?: number; offset?: number } | undefined;
         if (shadow) r.shadow = { ...shadow, blur: (shadow.blur || 0) * k, offset: (shadow.offset || 0) * k };
+        if (Array.isArray(o.points)) {
+            const m = (v: unknown) => (typeof v === 'number' ? v * k : v);
+            r.points = (o.points as Record<string, unknown>[]).map((pt) => {
+                const q: Record<string, unknown> = { ...pt, x: m(pt.x), y: m(pt.y) };
+                const c = pt.curve as Record<string, unknown> | undefined;
+                if (c) q.curve = { ...c, x1: m(c.x1), y1: m(c.y1), x2: m(c.x2), y2: m(c.y2), hR: m(c.hR), wR: m(c.wR) };
+                return q;
+            });
+        }
         if (o.bullet) r.bullet = o.bullet === true ? { indent: 27 * k } : { ...(o.bullet as object), indent: (((o.bullet as { indent?: number }).indent ?? 27) as number) * k };
         return r;
     };
@@ -1182,10 +1844,11 @@ function journeyDeck(
         // A thin line between the part's number and its name.
         slide.addShape('rect', { ...box(0, -POST_H / 2 + 1.3, 1.6, 0.06), fill: { color: theme.accent }, line: { color: theme.accent, width: 0 }, objectName: name + 3 });
         const pt = Math.min(64, ((w - 1.4) * 140) / Math.max(1, g.label.length));
-        slide.addText(g.label, {
+        slide.addText(SK.upper ? g.label.toUpperCase() : g.label, {
             ...box(0, 0.45, w - 1.2, POST_H - 1.7),
-            fontFace: FONT,
-            fontSize: pt * k,
+            fontFace: SK.id === 'editorial' ? FONT : SK.head,
+            italic: !!SK.italic,
+            fontSize: (SK.upper ? pt * 0.8 : pt) * k,
             bold: true,
             color: theme.accent,
             align: 'center',
@@ -1280,7 +1943,6 @@ function journeyDeck(
 
 /** The .pptx of session k (null when the session has no slides yet). `pics` holds the image data of the pictures. */
 export async function buildDeck(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey', design: DesignId = designOf(d.form.design).id): Promise<PptxGenJS | null> {
-    void design;
     const slides = composeDeck(d, k);
     if (!slides || !slides.length) return null;
     const mod = await import('pptxgenjs');
@@ -1309,7 +1971,7 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     const photo = boardPics[0] ? pics[boardPics[0].id] : '';
     const main = photo && style === 'journey' ? await photoMainColor(photo).catch(() => null) : null;
     if (main) theme = themeFromColor(main, theme);
-    deckFromSlides(pptx, slides, theme, footer, pics, d.form.language, style, 0, boardPics);
+    deckFromSlides(pptx, slides, theme, footer, pics, d.form.language, style, 0, boardPics, design, await loadDesignArt(design));
     return pptx;
 }
 
@@ -1324,7 +1986,10 @@ export function deckFromSlides(
     style: DeckStyle,
     tween = 0,
     boardPics: PictureRef[] = [],
+    design: DesignId = 'editorial',
+    artwork: Record<string, string> = {},
 ) {
+    theme = useDesign(design, artwork, theme);
     // The lesson's own photos (title and background) for the bold slides that have none of their own, taking turns.
     const lessonPhotos = [slides[0] && slides[0].picture, ...boardPics].filter((p): p is PictureRef => !!p && !!pics[p.id] && isPhoto(p));
     const extraOf = new Map<ComposedSlide, PictureRef>();
@@ -1495,13 +2160,28 @@ function fingerprint(b64: string): string {
  * Adds the transitions and animations to a written .pptx and keeps each picture once (a journey deck shows the same
  * picture on several slides; PowerPoint can point them all to one copy).
  */
+/** Pictures marked for black and white (Vintage, Notebook) get PowerPoint's grayscale effect; the mark is removed. */
+export function grayPictures(xml: string): string {
+    if (!xml.includes(GRAY_PIC)) return xml;
+    return xml
+        .split('<p:pic>')
+        .map((part, i) => {
+            if (i === 0 || !part.includes('descr="' + GRAY_PIC + '"')) return part;
+            let out = part.replace('descr="' + GRAY_PIC + '"', 'descr=""');
+            if (/<a:blip ([^>]*?)\/>/.test(out)) out = out.replace(/<a:blip ([^>]*?)\/>/, '<a:blip $1><a:grayscl/></a:blip>');
+            else out = out.replace(/<a:blip ([^>]*?)>/, '<a:blip $1><a:grayscl/>');
+            return out;
+        })
+        .join('<p:pic>');
+}
+
 export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<ArrayBuffer> {
     try {
         const zip = await JSZip.loadAsync(data);
         const names = Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
         for (const n of names) {
             const xml = await zip.file(n)!.async('string');
-            zip.file(n, animateSlideXml(fixTablePositions(xml), style === 'journey' ? 1300 : 1000));
+            zip.file(n, animateSlideXml(grayPictures(fixTablePositions(xml)), style === 'journey' ? 1300 : 1000));
         }
         try {
             const media = Object.keys(zip.files).filter((n) => /^ppt\/media\/[^/]+$/.test(n));

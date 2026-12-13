@@ -12,11 +12,11 @@ export interface Design {
 
 export const DESIGNS: Design[] = [
     { id: 'editorial', name: 'Editorial', about: 'Off-white pages, five dots and a line, heavy titles, chevron lists, circle photos', ready: true },
-    { id: 'geometric', name: 'Geometric', about: 'Angled colour blocks, diagonal photo cuts, chevron arrows, round icon badges', ready: false },
-    { id: 'vintage', name: 'Vintage', about: 'Deep maroon and aged paper, black-and-white cut-out photos, heavy capitals', ready: false },
-    { id: 'papercraft', name: 'Papercraft', about: 'Layered cut-paper hills and shapes with soft shadows, storybook feel', ready: false },
-    { id: 'scrapbook', name: 'Scrapbook', about: 'Kraft paper, torn strips, tape and clips, polaroid photos, sticky notes', ready: false },
-    { id: 'notebook', name: 'Notebook', about: 'Notebook and grid paper, halftone photo cut-outs, clips, yellow labels', ready: false },
+    { id: 'geometric', name: 'Geometric', about: 'Angled colour blocks, diagonal photo cuts, chevron arrows, round icon badges', ready: true },
+    { id: 'vintage', name: 'Vintage', about: 'Deep maroon and aged paper, black-and-white cut-out photos, heavy capitals', ready: true },
+    { id: 'papercraft', name: 'Papercraft', about: 'Layered cut-paper hills and shapes with soft shadows, storybook feel', ready: true },
+    { id: 'scrapbook', name: 'Scrapbook', about: 'Kraft paper, torn strips, tape and clips, polaroid photos, sticky notes', ready: true },
+    { id: 'notebook', name: 'Notebook', about: 'Notebook and grid paper, halftone photo cut-outs, clips, yellow labels', ready: true },
 ];
 
 export const DEFAULT_DESIGN: DesignId = 'editorial';

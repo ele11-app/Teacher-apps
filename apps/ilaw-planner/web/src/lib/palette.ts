@@ -149,3 +149,11 @@ export function photoMainColor(dataUrl: string): Promise<string | null> {
         img.src = dataUrl;
     });
 }
+
+/** A brighter companion of a deep color, in the same family (deep green -> lime, deep blue -> sky): Geometric's sliver. */
+export function brightOf(color: string): string {
+    const [h, s] = toHsl(fromHex(color));
+    // Greens lean toward lime, teals toward green, blues toward sky; reds and browns toward warm orange. Vivid, light.
+    const h2 = h > 80 && h <= 190 ? h - Math.min(55, (h - 80) * 0.6) : h > 190 && h <= 260 ? h - 15 : h <= 40 || h > 330 ? h + 18 : h;
+    return hex(fromHsl(h2, Math.max(0.55, Math.min(0.85, s + 0.25)), 0.55));
+}
