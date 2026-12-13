@@ -11,7 +11,7 @@ import type { DesignId } from './designs';
 import { saveDeck } from './deckLibrary';
 import { subjectOf } from './library';
 import { termOf } from './bowWeek';
-import type { ComposedSlide, DeckGroup, DeckStop, SlideTheme } from './slides';
+import type { ComposedSlide, SlideTheme } from './slides';
 
 const W = 13.333;
 /** Shape names the animation step looks for: text that appears line by line, or a whole shape that fades in. */
@@ -190,16 +190,131 @@ export const DESIGN_ART: Record<DesignId, string[]> = {
 /** Marks a picture to be shown in black and white (the finished file gets PowerPoint's grayscale effect). */
 const GRAY_PIC = 'ilaw-gray';
 
-/** How far a move zooms out: the slides shrink to this share of the screen. */
-const MOVE_ZOOM = 0.7;
-
 /** Marks a design's decoration (paper, tape, clips...): a card on the move shows its photos but not these. */
 const ART_PIC = 'ilaw-art';
 
+/** The design's pictures, decoded (in the app only), so that a slide's decorations can be drawn into one picture. */
+const ART_IMG = new Map<string, HTMLImageElement>();
+type Box = { x: number; y: number; w: number; h: number };
+interface ArtPiece { name: string; x: number; y: number; w: number; h: number; extra: Partial<PptxGenJS.ImageProps> }
+type SlideObjects = { _slideObjects: { options?: Record<string, unknown> }[] };
+interface ArtLayer { real: SlideObjects; slot: number; drawnAt: number; pieces: ArtPiece[] }
+/** The decorations of the slide (or card) being drawn, waiting to become one picture. */
+const ART_LAYERS = new Map<object, ArtLayer>();
+
+/** The box around a box turned by rot degrees (about its middle). */
+function turnedBox(x: number, y: number, w: number, h: number, rot = 0): Box {
+    if (!rot) return { x, y, w, h };
+    const a = (rot * Math.PI) / 180;
+    const bw = Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a));
+    const bh = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+    return { x: x + w / 2 - bw / 2, y: y + h / 2 - bh / 2, w: bw, h: bh };
+}
+/** Whether two boxes overlap by more than a sliver (a text box's edge is not ink). */
+const overlaps = (a: Box, b: Box, t = 0.1) => a.x + t < b.x + b.w && b.x + t < a.x + a.w && a.y + t < b.y + b.h && b.y + t < a.y + a.h;
+/** Where a drawing call puts its box (on the card), from its options. */
+function boxOf(o: Record<string, unknown> | undefined): Box | null {
+    if (!o) return null;
+    const sz = o.sizing as { w?: number; h?: number } | undefined;
+    const x = typeof o.x === 'number' ? o.x : o.x === undefined ? 0 : NaN;
+    const y = typeof o.y === 'number' ? o.y : o.y === undefined ? 0 : NaN;
+    const w = sz && typeof sz.w === 'number' ? sz.w : typeof o.w === 'number' ? o.w : o.w === undefined ? W : NaN;
+    const h = sz && typeof sz.h === 'number' ? sz.h : typeof o.h === 'number' ? o.h : o.h === undefined ? H : NaN;
+    if ([x, y, w, h].some((v) => !Number.isFinite(v))) return null;
+    return turnedBox(x, y, w, h, typeof o.rotate === 'number' ? o.rotate : 0);
+}
+
+/**
+ * Draws a design's decoration (paper, leaves, torn edges...). In the app, a slide's decorations are kept and drawn
+ * as ONE picture when the slide is done (flushArt), in the place of the first: PowerPoint on phones cannot open decks
+ * with many pictures on every slide. A decoration that something drawn since would cover is drawn where it is.
+ */
 function art(slide: Slide, name: string, x: number, y: number, w: number, h: number, extra: Partial<PptxGenJS.ImageProps> = {}) {
     const data = ART[name];
-    if (data) slide.addImage({ data, x, y, w, h, altText: ART_PIC, ...extra });
-    return !!data;
+    if (!data) return false;
+    const s = slide as unknown as { __real?: SlideObjects; __drawn?: (Box | null)[] } & Partial<SlideObjects>;
+    const real = s.__real || (s as SlideObjects);
+    const odd = Object.keys(extra).some((k) => k !== 'rotate' && k !== 'sizing');
+    if (!ART_IMG.get(data) || odd || !real || !Array.isArray(real._slideObjects)) {
+        slide.addImage({ data, x, y, w, h, altText: ART_PIC, ...extra });
+        return true;
+    }
+    const drawn = () => s.__drawn || real._slideObjects.map((o) => boxOf(o.options));
+    let layer = ART_LAYERS.get(slide);
+    if (!layer) {
+        layer = { real, slot: real._slideObjects.length, drawnAt: drawn().length, pieces: [] };
+        ART_LAYERS.set(slide, layer);
+    }
+    const box = boxOf({ x, y, w, h, ...extra } as Record<string, unknown>)!;
+    const blocked = drawn().slice(layer.drawnAt).find((b) => !b || overlaps(b, box));
+    if (blocked !== undefined) {
+        slide.addImage({ data, x, y, w, h, altText: ART_PIC, ...extra });
+        return true;
+    }
+    layer.pieces.push({ name, x, y, w, h, extra });
+    return true;
+}
+
+/** The decorations as one picture (on the slide's area), or null when they cannot be drawn here. */
+function composeArt(pieces: ArtPiece[]): { data: string; x: number; y: number; w: number; h: number } | null {
+    try {
+        const dims = pieces.map((p) => {
+            const sz = p.extra.sizing as { type?: string; w?: number; h?: number } | undefined;
+            const cover = !!sz && sz.type === 'cover' && typeof sz.w === 'number' && typeof sz.h === 'number';
+            return { p, cover, w: cover ? sz!.w! : p.w, h: cover ? sz!.h! : p.h, rot: typeof p.extra.rotate === 'number' ? p.extra.rotate : 0 };
+        });
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (const d of dims) {
+            const b = turnedBox(d.p.x, d.p.y, d.w, d.h, d.rot);
+            x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
+        }
+        x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
+        if (x1 - x0 < 0.05 || y1 - y0 < 0.05) return null;
+        const DPI = 100;
+        const c = document.createElement('canvas');
+        c.width = Math.round((x1 - x0) * DPI);
+        c.height = Math.round((y1 - y0) * DPI);
+        const g = c.getContext('2d');
+        if (!g) return null;
+        g.imageSmoothingQuality = 'high';
+        for (const d of dims) {
+            const img = ART_IMG.get(ART[d.p.name]);
+            if (!img) return null;
+            const iw = img.naturalWidth;
+            const ih = img.naturalHeight;
+            let sx = 0, sy = 0, sw = iw, sh = ih;
+            if (d.cover) {
+                const r = d.w / d.h;
+                if (iw / ih > r) { sw = ih * r; sx = (iw - sw) / 2; } else { sh = iw / r; sy = (ih - sh) / 2; }
+            }
+            g.save();
+            g.translate((d.p.x + d.w / 2 - x0) * DPI, (d.p.y + d.h / 2 - y0) * DPI);
+            if (d.rot) g.rotate((d.rot * Math.PI) / 180);
+            g.drawImage(img, sx, sy, sw, sh, (-d.w * DPI) / 2, (-d.h * DPI) / 2, d.w * DPI, d.h * DPI);
+            g.restore();
+        }
+        const f = dims[0];
+        const opaque = /\.jpe?g$/.test(f.p.name) && !f.rot && f.p.x <= x0 + 0.01 && f.p.y <= y0 + 0.01 && f.p.x + f.w >= x1 - 0.01 && f.p.y + f.h >= y1 - 0.01;
+        return { data: opaque ? c.toDataURL('image/jpeg', 0.86) : c.toDataURL('image/png'), x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    } catch {
+        return null;
+    }
+}
+
+/** The slide (or card) is done: its waiting decorations go in as one picture, in the place of the first. */
+function flushArt(slide: Slide) {
+    const layer = ART_LAYERS.get(slide);
+    if (!layer) return;
+    ART_LAYERS.delete(slide);
+    if (!layer.pieces.length) return;
+    const objs = layer.real._slideObjects;
+    const before = objs.length;
+    const one = (p: ArtPiece) => slide.addImage({ data: ART[p.name], x: p.x, y: p.y, w: p.w, h: p.h, altText: ART_PIC, ...p.extra });
+    const all = layer.pieces.length > 1 ? composeArt(layer.pieces) : null;
+    if (all) slide.addImage({ data: all.data, x: all.x, y: all.y, w: all.w, h: all.h, altText: ART_PIC });
+    else layer.pieces.forEach(one);
+    const added = objs.splice(before);
+    objs.splice(layer.slot, 0, ...added);
 }
 
 /**
@@ -401,8 +516,8 @@ const VINTAGE: Skin = {
         const lines = headLines(text, cw - 0.5, fs);
         const bh = Math.max(1.0, (lines * fs * 1.12) / 72 + 0.5);
         const bw = left + wt + 0.55;
-        slide.addShape('rect', { x: 0, y: 0.5, w: bw, h: bh, fill: { color: t.accent }, line: { type: 'none' } });
-        art(slide, 'maroon.jpg', 0, 0.5, bw, bh, { sizing: { type: 'cover', w: bw, h: bh } } as Partial<PptxGenJS.ImageProps>);
+        if (!art(slide, 'maroon.jpg', 0, 0.5, bw, bh, { sizing: { type: 'cover', w: bw, h: bh } } as Partial<PptxGenJS.ImageProps>))
+            slide.addShape('rect', { x: 0, y: 0.5, w: bw, h: bh, fill: { color: t.accent }, line: { type: 'none' } });
         slide.addShape('rect', { x: 0, y: 0.5 + bh + 0.08, w: bw - 0.3, h: 0.04, fill: { color: t.accent }, line: { type: 'none' } });
         if (s.tag) slide.addText(s.tag.toUpperCase(), { x: left, y: 0.16, w: cw * 0.7, h: 0.3, fontFace: FONT, fontSize: 11, bold: true, color: t.accent, charSpacing: 3, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
         slide.addText(text, { x: left, y: 0.5, w: wt + 0.3, h: bh, fontFace: SK.head, fontSize: fs, color: 'F3E6C8', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
@@ -762,6 +877,22 @@ export async function loadDesignArt(design: DesignId): Promise<Record<string, st
             }
         }),
     );
+    if (typeof Image !== 'undefined' && typeof document !== 'undefined')
+        await Promise.all(
+            Object.values(out).map(
+                (url) =>
+                    new Promise<void>((res) => {
+                        if (ART_IMG.has(url)) return res();
+                        const im = new Image();
+                        im.onload = () => {
+                            ART_IMG.set(url, im);
+                            res();
+                        };
+                        im.onerror = () => res();
+                        im.src = url;
+                    }),
+            ),
+        );
     return out;
 }
 
@@ -1421,8 +1552,6 @@ function itemsSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: s
 
 // ---------- Journey: the slides as cards along a route across one picture ----------
 
-/** Half the diagonal of a slide, in inches. */
-const HALF_DIAG = Math.hypot(W / 2, H / 2);
 
 /** A card's place on the board: center (inches), turn (degrees, clockwise) and size (1 = a slide). */
 interface Pose {
@@ -1499,52 +1628,6 @@ function cellLines(text: string, widthIn: number, pt: number): number {
     return Math.max(1, text.split('\n').reduce((n, part) => n + Math.max(1, Math.ceil(part.length / perLine)), 0));
 }
 
-/** One stop of the journey on the board: where it is (center, turn), and its size (a card's k; a signpost's width). */
-interface StopPose extends Pose {
-    /** Signpost width in inches (signposts only). */
-    w?: number;
-}
-
-/**
- * The cards along a winding route on the board, far enough apart that a card filling the screen hides all others.
- * Each card has its own slight turn and size. A move stop sits halfway between the two cards it joins; a new part of
- * the lesson gets a little more room on the route for its name.
- */
-function layoutJourney(slides: ComposedSlide[], _groups: DeckGroup[], stops: DeckStop[]) {
-    const cardR = slides.map((_, j) => (j === 0 ? 0 : Math.max(-12, Math.min(12, 9 * Math.sin(j * 2.3) + 4 * Math.sin(j * 0.9 + 1)))));
-    const cardK = slides.map((_, j) => (j === 0 ? 1 : 1 + 0.12 * Math.sin(j * 1.9 + 0.3)));
-    const at = new Map<number, Pose>();
-    let prev: Pose | null = null;
-    let step = 0;
-    stops.forEach((st) => {
-        if (!('card' in st) || at.has(st.card)) return;
-        const r = cardR[st.card];
-        const k = cardK[st.card];
-        if (!prev) {
-            prev = { x: 0, y: 0, r, k };
-        } else {
-            const newPart = stops.some((m) => 'move' in m && m.to === st.card && slides[m.from] && deckGroupKey(slides, m.from) !== deckGroupKey(slides, st.card));
-            const d = HALF_DIAG * (prev.k + k) + 1.8 + (newPart ? 3.2 : 0);
-            const dir = 14 * Math.sin(step * 1.1 + 0.4);
-            const t = turn(d, 0, dir);
-            prev = { x: prev.x + t.x, y: prev.y + t.y, r, k };
-        }
-        step++;
-        at.set(st.card, prev);
-    });
-    return stops.map((st) => {
-        if ('card' in st) return { ...at.get(st.card)! } as StopPose;
-        const a = at.get(st.from)!;
-        const b = at.get(st.to)!;
-        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: (a.r + b.r) / 2, k: 1 } as StopPose;
-    });
-}
-
-/** The part of the lesson a card belongs to (its group key), to know where a new part starts. */
-function deckGroupKey(slides: ComposedSlide[], card: number): string {
-    const g = deckGroups(slides).find((x) => x.cards.includes(card));
-    return g ? g.key : '';
-}
 
 /**
  * Draws one card's slide (made by the normal slide functions) onto a board slide: every position, size and turn goes
@@ -1586,8 +1669,13 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
         return r;
     };
     const runs = (t: unknown) => (Array.isArray(t) ? (t as { text: string; options?: Record<string, unknown> }[]).map((x) => ({ text: x.text, options: x.options ? sc(x.options, false) : undefined })) : t);
+    // Where each thing goes on the card (the same for this card on every slide), for art().
+    const drawn: (Box | null)[] = [];
     const target = {
+        __real: real,
+        __drawn: drawn,
         set background(b: { color: string }) {
+            drawn.push({ x: 0, y: 0, w: W, h: H });
             real.addShape('rect', {
                 ...place({ x: 0, y: 0, w: W, h: H }),
                 fill: { color: b.color || cardColor },
@@ -1597,20 +1685,24 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             });
         },
         set slideNumber(o: Record<string, unknown>) {
+            drawn.push(boxOf(o));
             real.addText(String(slideNo), { ...(sc(o, true) as PptxGenJS.TextPropsOptions), margin: 0, objectName: name() });
         },
         addShape(shape: PptxGenJS.SHAPE_NAME, o: Record<string, unknown>) {
+            drawn.push(boxOf(o));
             real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: name() });
             return target;
         },
         addText(t: unknown, o: Record<string, unknown>) {
+            drawn.push(boxOf(o));
             real.addText(runs(t) as PptxGenJS.TextProps[], { ...(sc(o, true) as PptxGenJS.TextPropsOptions), objectName: name() });
             return target;
         },
         addImage(o: Record<string, unknown>) {
-            // A card on the move (zoomed out) shows its photos and maps, but not the design's decorations: they come in
-            // as it lands. PowerPoint on phones cannot open decks with many pictures on every slide.
-            if (!primary && o.altText === ART_PIC) {
+            drawn.push(boxOf(o));
+            // A card waiting off the screen has no pictures (they come in as it lands): PowerPoint on phones cannot
+            // open decks with many pictures on every slide.
+            if (!primary) {
                 name();
                 return target;
             }
@@ -1626,6 +1718,7 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             return target;
         },
         addTable(rows: PptxGenJS.TableRow[], o: Record<string, unknown>) {
+            drawn.push(null);
             // Cells as boxes with text, placed like the table would be.
             const x0 = typeof o.x === 'number' ? o.x : 0.5;
             const y0 = typeof o.y === 'number' ? o.y : 1;
@@ -1697,112 +1790,123 @@ function journeyDeck(
 ) {
     const groups = deckGroups(slides);
     const stops = deckStops(slides);
-    const poses = layoutJourney(slides, groups, stops);
     const boardColor = mix(theme.soft, theme.accent, 0.14);
     const cardColor = (s: ComposedSlide) => (s.layout === 'divider' ? theme.soft : theme.bg);
     const fil = language === 'Filipino';
     const groupOf = (card: number) => groups.findIndex((g) => g.cards.includes(card));
     const partGroups = groups.map((g, gi) => (g.key !== 'intro' && g.key !== 'key' && g.label ? gi : -1)).filter((gi) => gi >= 0);
-    const cardPose = (card: number) => poses[stops.findIndex((st) => 'card' in st && st.card === card)];
-
-    // The cameras: on a card, the card fills the screen exactly (a hair more, so no edge shows); on a move, both
-    // cards fit on the screen with the background around them, as in a zoom-out.
-    const cams: Cam[] = stops.map((st, i) => {
-        const p = poses[i];
-        if ('card' in st) return { x: p.x, y: p.y, r: p.r, s: 1.003 / p.k };
-        // Zoomed out only a little: the slides at about 70% of the screen, the two side by side, each partly at an edge.
-        const a = cardPose(st.from);
-        const b = cardPose(st.to);
-        return { x: p.x, y: p.y, r: p.r, s: MOVE_ZOOM / Math.max(a.k, b.k) };
+    // The cards in order (each once), and where each one sits.
+    const order: number[] = [];
+    stops.forEach((st) => {
+        if (order[order.length - 1] !== st.card) order.push(st.card);
     });
+    const at = (card: number) => order.indexOf(card);
+    // The move from the card before (a) to this card (b): the camera travels one screen and a bit to the right, a
+    // little up or down. On the slide of a, card b waits there, shrunk and tilted; on the slide of b, card a waits at
+    // the opposite place. Morph flies both in one continuous move: a shrinks as it leaves, b grows as it lands.
+    const stepTo = (b: number) => ({ x: W * 1.3, y: H * 0.32 * Math.sin(at(b) * 1.7 + 0.6) });
+    const tilt = (card: number) => (card === order[0] ? 0 : 9 * Math.sin(card * 2.3) + 3 * Math.sin(card * 0.9 + 1));
+    // Halfway, both slides are at (1 + AWAY) / 2 = 70% of the screen, with an open stretch of route between them.
+    const AWAY = 0.4;
+    const cam: Cam = { x: 0, y: 0, r: 0, s: 1.003 };
+    const own: Pose = { x: 0, y: 0, r: 0, k: 1 };
 
-    // The background picture on a move: bigger than the screen, turned with the camera.
+    // The background picture: on every slide, behind everything (hidden while a slide fills the screen), panning a
+    // little further at each slide, so it moves with every transition. It wraps around every few slides (fading then).
     const photo = photos[0] || null;
-    const aspect = photo ? Math.max(0.3, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1;
+    const aspect = photo ? Math.max(0.6, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1.5;
+    const bgW = Math.max(W * 2.6, H * 2 * aspect);
+    const bgH = bgW / aspect;
+    const range = bgW - W * 1.15;
+    const pan = W * 0.25;
+    const bgAt = (idx: number) => {
+        const travelled = idx * pan;
+        const lap = Math.floor(travelled / range);
+        const off = travelled - lap * range;
+        return { lap, x: (W - bgW) / 2 + range / 2 - off, y: (H - bgH) / 2 + H * 0.12 * Math.sin(idx * 0.8) };
+    };
     const photoCredit = photo ? credit(photo.ref, language) : '';
-    const bgBox = (c: Cam, i: number) => {
-        // Big enough to cover the turned screen, drifting a little from move to move.
-        const r = -c.r;
-        const need = Math.hypot(W, H) * 1.08;
-        const w = Math.max(need, need * aspect) * 1.25;
-        const h = w / aspect < need ? need : w / aspect;
-        const drift = turn((Math.sin(i * 0.7) * (w - need)) / 3, (Math.cos(i * 0.5) * (h - need)) / 3, r);
-        return { cx: W / 2 + drift.x, cy: H / 2 + drift.y, w: Math.max(w, h * aspect), h, r };
-    };
 
-    /** A rest slide: one card fills the screen; nothing else (the background shows only while moving). */
-    const rest = (i: number, st: { card: number; frame: number }) => {
-        const slide = pptx.addSlide();
-        slide.background = { color: cardColor(slides[st.card]) };
-        draw(cardOnBoard(slide, cams[i], poses[i], st.card, true, cardColor(slides[st.card]), i + 1), slides[st.card], st.frame);
+    /**
+     * The name of a new part of the lesson, big, on the route halfway between the two slides, in front. At rest it
+     * waits just off the screen; during the move it travels through the open stretch between the slide leaving and
+     * the slide arriving, crossing the middle of the screen at the halfway point (as in a zooming presentation).
+     */
+    const pill = (slide: Slide, gi: number, side: 1 | -1, step: { x: number; y: number }) => {
+        const g = groups[gi];
+        const first = slides[g.cards[0]];
+        const label = SK.upper ? g.label.toUpperCase() : g.label;
+        const top = (fil ? 'BAHAGI ' : 'PART ') + (partGroups.indexOf(gi) + 1) + (fil ? ' NG ' : ' OF ') + partGroups.length + (first.minutes ? ' · ' + first.minutes + (fil ? ' MINUTO' : ' MINUTES') : '');
+        const face = SK.id === 'editorial' ? 'Arial Black' : SK.head;
+        const MAXW = 6.4;
+        let fs = 36;
+        let lines = 1;
+        while (fs > 24 && headWidth(label, fs) / 72 > MAXW - 1) fs -= 2;
+        if (headWidth(label, fs) / 72 > MAXW - 1) {
+            lines = 2;
+            fs = 30;
+            while (fs > 16 && (headWidth(label, fs) / 72) * 0.62 > MAXW - 1) fs -= 2;
+        }
+        const lw = Math.min(MAXW, Math.max(4.4, (lines === 1 ? headWidth(label, fs) / 72 : (headWidth(label, fs) / 72) * 0.62) + 1.4));
+        const th = lines * fs * 1.25 / 72 + 0.1;
+        const lh = 0.62 + th + 0.22;
+        // Where the open stretch of route is at rest: halfway between this slide's right edge and the next slide's
+        // left edge (or the mirror of that for the slide before).
+        const gx = (W / 2 + step.x - (AWAY * W) / 2) / 2;
+        const cxp = W / 2 + side * gx;
+        const cyp = H / 2 + side * step.y * (gx / step.x);
+        const lx = cxp - lw / 2;
+        const ly = cyp - lh / 2;
+        slide.addShape('roundRect', { x: lx, y: ly, w: lw, h: lh, rectRadius: Math.min(lh / 2, 0.9), fill: { color: theme.dark }, line: { color: 'FFFFFF', width: 3 }, shadow: { type: 'outer', color: '000000', opacity: 0.5, blur: 14, offset: 5, angle: 90 }, objectName: '!!pill' + gi });
+        slide.addText(top, { x: lx + 0.35, y: ly + 0.2, w: lw - 0.7, h: 0.4, fontFace: FONT, fontSize: 15, bold: true, charSpacing: 2, color: theme.pop || theme.highlight || 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltop' + gi });
+        slide.addText(label, { x: lx + 0.35, y: ly + 0.62, w: lw - 0.7, h: th, fontFace: face, italic: !!SK.italic, bold: face !== 'Arial Black', fontSize: fs, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, lineSpacingMultiple: 0.95, objectName: '!!pilltxt' + gi });
     };
-
-    /** A move slide: zoomed out over the background, the route between the two cards, the next part's name. */
-    const move = (i: number, st: { move: number; from: number; to: number }) => {
-        const slide = pptx.addSlide();
-        const cam = cams[i];
-        slide.background = { color: photo ? theme.dark : boardColor };
-        // Marks the slide so the finished file plays it by itself (see finishDeck).
-        slide.addShape('rect', { x: 0, y: 0, w: 0.02, h: 0.02, fill: { color: 'FFFFFF', transparency: 100 }, line: { type: 'none' }, objectName: '!!move' });
-        if (photo) {
-            const b = bgBox(cam, i);
-            slide.addImage({ data: photo.data, x: inch(b.cx - b.w / 2), y: inch(b.cy - b.h / 2), w: inch(b.w), h: inch(b.h), rotate: angle(b.r), objectName: '!!bg' });
-        }
-        // The route: a dark line through the cards, on from the card before and to the card after.
-        const a = cardPose(st.from);
-        const b = cardPose(st.to);
-        const ia = stops.findIndex((x) => 'card' in x && x.card === st.from);
-        const ib = stops.findIndex((x) => 'card' in x && x.card === st.to);
-        const before = stops.slice(0, ia).reverse().find((x) => 'card' in x) as { card: number } | undefined;
-        const after = stops.slice(ib + 1).find((x) => 'card' in x && x.card !== st.to) as { card: number } | undefined;
-        const route = [before ? cardPose(before.card) : null, a, b, after ? cardPose(after.card) : null].filter((x): x is StopPose => !!x);
-        for (let q = 0; q + 1 < route.length; q++) {
-            const p1 = toScreen(cam, route[q].x, route[q].y);
-            const p2 = toScreen(cam, route[q + 1].x, route[q + 1].y);
-            slide.addShape('line', {
-                x: inch(Math.min(p1.x, p2.x)),
-                y: inch(Math.min(p1.y, p2.y)),
-                w: inch(Math.max(0.01, Math.abs(p2.x - p1.x))),
-                h: inch(Math.max(0.01, Math.abs(p2.y - p1.y))),
-                flipH: p2.x < p1.x !== p2.y < p1.y,
-                line: { color: theme.dark, width: 5 },
-                objectName: '!!route' + i + '-' + q,
-            } as PptxGenJS.ShapeProps);
-        }
-        // The two cards (their pictures come in when the camera lands on them).
-        // The card before shows the frame it was on (its last step).
-        const prevStop = stops[i - 1] as { card: number; frame: number };
-        draw(cardOnBoard(slide, cam, a, st.from, false, cardColor(slides[st.from]), i + 1), slides[st.from], prevStop.frame);
-        draw(cardOnBoard(slide, cam, b, st.to, false, cardColor(slides[st.to]), i + 1), slides[st.to], 0);
-        if (photoCredit) {
-            slide.addText(photoCredit, { x: 0.25, y: H - 0.27, w: W - 0.5, h: 0.24, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, shadow: { type: 'outer', color: '000000', opacity: 0.8, blur: 2, offset: 1, angle: 45 }, objectName: '!!bgcredit' });
-        }
-        // A new part of the lesson: its name on a dark label in the middle of the screen, on top of the cards, at a size
-        // the class can read (it does not shrink with the zoom).
-        const gi = groupOf(st.to);
-        if (gi >= 0 && groups[gi].cards[0] === st.to && groupOf(st.from) !== gi && partGroups.includes(gi)) {
-            const g = groups[gi];
-            const first = slides[g.cards[0]];
-            const label = SK.upper ? g.label.toUpperCase() : g.label;
-            const top = (fil ? 'BAHAGI ' : 'PART ') + (partGroups.indexOf(gi) + 1) + (fil ? ' NG ' : ' OF ') + partGroups.length + (first.minutes ? ' · ' + first.minutes + (fil ? ' MINUTO' : ' MINUTES') : '');
-            const face = SK.id === 'editorial' ? 'Arial Black' : SK.head;
-            const fs = 30;
-            // Width from the real letter widths (Arial Black's table, a little wider for safety), at most 11 inches.
-            const tw = Math.min(10, (headWidth(label, fs) * (face === 'Arial Black' ? 1 : 0.95)) / 72);
-            const lw = Math.max(5, tw + 1.4);
-            const lh = 1.55;
-            const lx = (W - lw) / 2;
-            const ly = (H - lh) / 2;
-            slide.addShape('roundRect', { x: lx, y: ly, w: lw, h: lh, rectRadius: lh / 2, fill: { color: theme.dark }, line: { color: 'FFFFFF', width: 2 }, shadow: { type: 'outer', color: '000000', opacity: 0.45, blur: 12, offset: 4, angle: 90 }, objectName: '!!pill' + i });
-            slide.addText(top, { x: lx + 0.4, y: ly + 0.18, w: lw - 0.8, h: 0.36, fontFace: FONT, fontSize: 14, bold: true, charSpacing: 2, color: theme.pop || theme.highlight || 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltop' + i });
-            slide.addText(label, { x: lx + 0.4, y: ly + 0.56, w: lw - 0.8, h: 0.82, fontFace: face, italic: !!SK.italic, bold: face !== 'Arial Black', fontSize: tw >= 10 ? Math.max(18, Math.floor((fs * 10) / ((headWidth(label, fs) * 1.0) / 72))) : fs, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltxt' + i });
-            slide.addNotes(g.label + (first.minutes ? ' (' + first.minutes + ' min)' : ''));
-        }
+    const startsPart = (card: number) => {
+        const gi = groupOf(card);
+        return gi >= 0 && groups[gi].cards[0] === card && partGroups.includes(gi) ? gi : -1;
     };
 
     stops.forEach((st, i) => {
-        if ('card' in st) rest(i, st);
-        else move(i, st);
+        const slide = pptx.addSlide();
+        slide.background = { color: photo ? theme.dark : boardColor };
+        const idx = at(st.card);
+        const prev = idx > 0 ? order[idx - 1] : -1;
+        const next = idx + 1 < order.length ? order[idx + 1] : -1;
+        // The background.
+        if (photo) {
+            const b = bgAt(idx);
+            slide.addImage({ data: photo.data, x: b.x, y: b.y, w: bgW, h: bgH, objectName: '!!bg' + b.lap });
+            if (photoCredit) slide.addText(photoCredit, { x: 0.25, y: H - 0.27, w: W - 0.5, h: 0.24, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, objectName: '!!bgcredit' });
+        }
+        // Where the cards before and after wait (centers, from the middle of the screen).
+        const vNext = next >= 0 ? stepTo(next) : null;
+        const vPrev = prev >= 0 ? stepTo(st.card) : null;
+        const pPrev = vPrev ? { x: -vPrev.x, y: -vPrev.y } : null;
+        // The route through them: a dark line from card to card.
+        const route = (from: { x: number; y: number }, to: { x: number; y: number }, name: string) => {
+            const x1 = W / 2 + from.x;
+            const y1 = H / 2 + from.y;
+            const x2 = W / 2 + to.x;
+            const y2 = H / 2 + to.y;
+            slide.addShape('line', { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.max(0.01, Math.abs(x2 - x1)), h: Math.max(0.01, Math.abs(y2 - y1)), flipH: x2 < x1 !== y2 < y1, line: { color: theme.dark, width: 5 }, objectName: name } as PptxGenJS.ShapeProps);
+        };
+        if (pPrev) route(pPrev, { x: 0, y: 0 }, '!!route' + prev + '-' + st.card);
+        if (vNext) route({ x: 0, y: 0 }, vNext, '!!route' + st.card + '-' + next);
+        // The name of the part this card opens (on the way in) and of the part the next card opens (on the way out).
+        const gIn = startsPart(st.card);
+        const gOut = next >= 0 ? startsPart(next) : -1;
+        if (gIn >= 0 && st.frame === 0) slide.addShape('rect', { x: 0, y: 0, w: 0.02, h: 0.02, fill: { color: 'FFFFFF', transparency: 100 }, line: { type: 'none' }, objectName: '!!partstart' });
+        // The cards before and after, shrunk and tilted just off the screen (their photos, not the decorations).
+        if (pPrev) {
+            const last = [...stops.slice(0, i)].reverse().find((x) => x.card === prev);
+            draw(cardOnBoard(slide, cam, { x: pPrev.x, y: pPrev.y, r: tilt(prev), k: AWAY }, prev, false, cardColor(slides[prev]), i + 1), slides[prev], last ? last.frame : 0);
+        }
+        if (vNext) draw(cardOnBoard(slide, cam, { x: vNext.x, y: vNext.y, r: tilt(next), k: AWAY }, next, false, cardColor(slides[next]), i + 1), slides[next], 0);
+        // This slide's card, filling the screen.
+        draw(cardOnBoard(slide, cam, own, st.card, true, cardColor(slides[st.card]), i + 1), slides[st.card], st.frame);
+        // The part names, in front of everything (off the screen until the move).
+        if (gIn >= 0 && vPrev) pill(slide, gIn, -1, vPrev);
+        if (gOut >= 0 && vNext) pill(slide, gOut, 1, vNext);
     });
 }
 
@@ -1876,6 +1980,7 @@ export function deckFromSlides(
                 : textOnly && lessonPhotos.length ? lessonPhotos[idx % lessonPhotos.length] : null;
             lessonSlide(slide, theme, s, footer, pics, lang, extraOf.get(s) || roundPic, frame);
         }
+        flushArt(slide);
     };
     // A slide with a simulation is shown once per frame (one click each); Morph animates the changes.
     if (style === 'classic') slides.forEach((s) => {
@@ -1986,9 +2091,8 @@ export function animateSlideXml(xml: string, morphMs = 1000): string {
             (builds.length ? '<p:bldLst>' + builds.join('') + '</p:bldLst>' : '') +
             '</p:timing>';
     }
-    // A move slide (the zoom-out between two slides) plays by itself, quickly, and has no animations of its own.
-    const isMove = xml.includes('name="!!move"');
-    const add = isMove ? morph(600, true) : morph(morphMs) + timing;
+    // Into the first slide of a new part of the lesson the move is slower, so the class can read the part's name.
+    const add = morph(xml.includes('name="!!partstart"') ? 1200 : morphMs) + timing;
     const at = xml.indexOf('</p:clrMapOvr>');
     if (at >= 0) return xml.slice(0, at + 14) + add + xml.slice(at + 14);
     return xml.replace('</p:sld>', add + '</p:sld>');
@@ -2068,7 +2172,7 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
         const names = Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
         for (const n of names) {
             const xml = await zip.file(n)!.async('string');
-            zip.file(n, animateSlideXml(grayPictures(fixTablePositions(cleanShapes(cleanXml(xml)))), style === 'journey' ? 700 : 1000));
+            zip.file(n, animateSlideXml(grayPictures(fixTablePositions(cleanShapes(cleanXml(xml)))), style === 'journey' ? 900 : 1000));
         }
         // The package index lists only parts that are in the file (pptxgenjs adds entries for masters it never writes).
         const ct = zip.file('[Content_Types].xml');
@@ -2144,7 +2248,7 @@ export async function downloadDeck(d: PlanData, k: number, pics: Record<string, 
  * The pictures as big as a slide needs (at most 2000 px on their long side): PowerPoint on phones runs out of memory
  * on very large pictures (a map drawn for print is 3200 px). Only in the browser; elsewhere they stay as they are.
  */
-export async function slidePictures(pics: Record<string, string>, max = 2000): Promise<Record<string, string>> {
+export async function slidePictures(pics: Record<string, string>, max = 1600): Promise<Record<string, string>> {
     if (typeof document === 'undefined' || typeof Image === 'undefined') return pics;
     const out: Record<string, string> = {};
     await Promise.all(

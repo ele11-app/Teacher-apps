@@ -1394,21 +1394,17 @@ export function deckGroups(slides: ComposedSlide[]): DeckGroup[] {
 }
 
 /**
- * The deck as it is shown, slide by slide: each of composeDeck's slides fills the screen (a slide with a simulation
- * once per frame); between two different slides, a "move" slide where the camera zooms out over the background, the
- * route and the next part's name, then flies to the next slide (it plays by itself).
+ * The deck as it is shown, slide by slide: each of composeDeck's slides fills the screen, a slide with a simulation
+ * once per frame. One click = one continuous Morph to the next slide (no slides in between).
  */
-export type DeckStop = { card: number; group: number; frame: number } | { move: number; from: number; to: number };
+export type DeckStop = { card: number; group: number; frame: number };
 
 /** Every PowerPoint slide of the deck in order. */
 export function deckStops(slides: ComposedSlide[]): DeckStop[] {
     const out: DeckStop[] = [];
-    let last = -1;
     deckGroups(slides).forEach((g, gi) => {
         g.cards.forEach((c) => {
-            if (last >= 0) out.push({ move: gi, from: last, to: c });
             for (let f = 0; f < framesOf(slides[c]); f++) out.push({ card: c, group: gi, frame: f });
-            last = c;
         });
     });
     return out;
@@ -1428,7 +1424,7 @@ export function flowSlideLabels(d: PlanData, k: number): string[] {
     return sp.flow.map((_, p) => {
         const nums: number[] = [];
         stops.forEach((st, i) => {
-            const phase = 'card' in st ? slides[st.card].phase : slides[st.to].phase;
+            const phase = slides[st.card].phase;
             if (phase === p) nums.push(i + 1);
         });
         if (!nums.length) return '';
