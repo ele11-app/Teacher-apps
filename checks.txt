@@ -1,0 +1,17 @@
+First start did not answer (The app did not start), trying once more
+PASS Page loads — {"title":"Kimistry","rootChildren":7,"textLength":415,"href":"https://appassets.androidplatform.net/www/index.html#home"}
+PASS Runs as Android app — object / true
+PASS No outside requests
+PASS Files inside the APK load — icon.svg 200 1867 | manifest.webmanifest 200 531 | three.min.js 200 603445 | OrbitControls.js 200 26375 | bohr.html 200 22647 | quantum.html 200 32181 | history-dmitri-mendeleev.svg 200 4086 | creator-kim-amor.jpg 200 42420 | android-bridge.js 200 2379
+PASS Camera opens — ok camera2 0, facing back
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 5340 ms
+PASS Back button goes back inside the app — before #back-check, after #home, app open true
+PASS History and creator pictures show — 10 of 10
+PASS 3D models can draw offline (three.js r128) — r128 pixel 51,153,255,255
+PASS Periodic table shows all elements — 144
+PASS Saved data survives a restart — kept
+Tabs: []
+PASS Screens open — 0 tabs
+
+13 passed, 0 failed
