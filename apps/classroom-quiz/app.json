@@ -16,7 +16,8 @@
     "./icon.svg",
     "./activity-kit.js",
     "./geo-land.js",
-    "./tv.html"
+    "./tv.html",
+    "./paper.png"
   ],
   "extraChecks": [
     {

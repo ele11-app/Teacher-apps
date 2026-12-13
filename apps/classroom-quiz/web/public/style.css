@@ -2,19 +2,19 @@
    below them, each casting a soft shadow; buttons are thick paper that presses down. */
 :root{--bg:#efe6d4;--card:#fffdf7;--ink:#1f2328;--muted:#6b6f76;--line:#e4dccb;--brand:#2f6f4f;--brand2:#e2eee5;--warn:#b54708;--bad:#b42318;--good:#1d7a46;--r:16px;
   --sheet1:#cfe2d3;--sheet2:#8db898;--shade:rgba(80,55,25,.18);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
-  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .22' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .46 0 0 0 0 .34 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grain:url(paper.png);
+  --fibre:linear-gradient(transparent,transparent);
   --paper:var(--grain),var(--fibre),linear-gradient(170deg,#fffefa,#fbf5ea);
   --stack:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(120,90,50,.06),4px 5px 0 -1px var(--sheet1),4px 6px 3px -1px var(--shade),8px 10px 0 -2px var(--sheet2),8px 11px 4px -2px var(--shade),0 18px 26px -14px rgba(60,40,15,.5)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--grain),var(--fibre),var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 /* layered paper hills along the bottom of the screen, behind everything */
 body::before{content:'';position:fixed;left:0;right:0;bottom:0;height:64px;z-index:-1;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='64' viewBox='0 0 400 64'%3E%3Cfilter id='s'%3E%3CfeDropShadow dx='0' dy='-2' stdDeviation='2.5' flood-color='%23402a10' flood-opacity='.25'/%3E%3C/filter%3E%3Cpath filter='url(%23s)' fill='%23cfe2d3' d='M0 22C60 6 120 6 200 20S340 36 400 22V64H0Z'/%3E%3Cpath filter='url(%23s)' fill='%238db898' d='M0 40C70 26 140 30 200 40S330 52 400 40V64H0Z'/%3E%3Cpath filter='url(%23s)' fill='%232f6f4f' d='M0 54C80 46 150 48 200 54S330 62 400 54V64H0Z'/%3E%3C/svg%3E") repeat-x bottom/400px 64px}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='64' viewBox='0 0 400 64'%3E%3Cpath fill='%23402a10' fill-opacity='.12' d='M0 19C60 3 120 3 200 17S340 33 400 19V64H0Z'/%3E%3Cpath fill='%23cfe2d3' d='M0 22C60 6 120 6 200 20S340 36 400 22V64H0Z'/%3E%3Cpath fill='%23402a10' fill-opacity='.16' d='M0 37C70 23 140 27 200 37S330 49 400 37V64H0Z'/%3E%3Cpath fill='%238db898' d='M0 40C70 26 140 30 200 40S330 52 400 40V64H0Z'/%3E%3Cpath fill='%23402a10' fill-opacity='.18' d='M0 51C80 43 150 45 200 51S330 59 400 51V64H0Z'/%3E%3Cpath fill='%232f6f4f' d='M0 54C80 46 150 48 200 54S330 62 400 54V64H0Z'/%3E%3C/svg%3E") repeat-x bottom/400px 64px}
 header.top{background:var(--grain),linear-gradient(#3a7f5c,#2f6f4f);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 6px 12px -4px rgba(30,50,35,.35)}
 /* the header's lower edge: cut paper waves, a lighter sheet peeking out below */
-header.top::after{content:'';position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(30,40,20,.22));
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='16' viewBox='0 0 200 16'%3E%3Cpath fill='%238db898' d='M0 0H200V10C170 16 140 16 100 10S30 4 0 10Z'/%3E%3Cpath fill='%232f6f4f' d='M0 0H200V5C170 11 130 11 100 5S30 -1 0 5Z'/%3E%3C/svg%3E") repeat-x top/200px 16px}
+header.top::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='18' viewBox='0 0 200 18'%3E%3Cpath fill='%23302010' fill-opacity='.14' d='M0 0H200V13C170 19 140 19 100 13S30 7 0 13Z'/%3E%3Cpath fill='%238db898' d='M0 0H200V10C170 16 140 16 100 10S30 4 0 10Z'/%3E%3Cpath fill='%23302010' fill-opacity='.16' d='M0 0H200V7C170 13 130 13 100 7S30 1 0 7Z'/%3E%3Cpath fill='%232f6f4f' d='M0 0H200V5C170 11 130 11 100 5S30 -1 0 5Z'/%3E%3C/svg%3E") repeat-x top/200px 18px}
 header.top h1{font-size:18px;margin:0;font-weight:700;flex:1;text-shadow:0 1px 0 rgba(0,0,0,.2)}
 header.top .who{font-size:14px;opacity:.92}
 main{max-width:860px;margin:0 auto;padding:26px 16px 90px}
