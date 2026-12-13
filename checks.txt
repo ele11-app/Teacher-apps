@@ -1,0 +1,24 @@
+PASS Page loads — {"title":"DepEd Rubric Maker","rootChildren":1,"textLength":1431,"href":"https://appassets.androidplatform.net/www/index.html"}
+PASS Runs as Android app — object / true
+PASS No outside requests
+PASS Files inside the APK load — icon.svg 200 1508 | manifest.json 200 447 | icon.svg 200 1508 | manifest.json 200 447 | android-bridge.js 200 2379
+PASS Camera opens — ok camera2 0, facing back
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 3583 ms
+PASS Back button goes back inside the app — before #back-check, after (none), app open true
+PASS Google Gemini can be reached from the app — 400 {
+  "error": {
+    "code": 400,
+    "message": "API key not valid. Please pass a valid API key.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+   
+PASS Gemini key panel shows when no key is saved — shown
+PASS The app can read web pages for fact checks (Wikipedia) — 200 text/html; charset=UTF-8
+PASS Making a rubric asks for the key first (no key saved) — asks for key
+PASS Saved data survives a restart — kept
+Tabs: ["Create","My Rubrics (0)","Grade outputs"]
+PASS Screens open — 3 tabs
+
+14 passed, 0 failed
