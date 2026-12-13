@@ -1,0 +1,42 @@
+PASS Page loads — {"title":"ILAW Lesson Plan Generator","rootChildren":1,"textLength":173,"href":"https://appassets.androidplatform.net/www/index.html"}
+PASS Runs as Android app — object / true
+PASS No outside requests
+PASS Files inside the APK load — favicon.svg 200 1291 | +gFWakDHsd5AAQAAAABJRU5ErkJggg== 200 703 | manifest.webmanifest 200 495
+PASS Camera opens — ok camera2 0, facing back
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 3431 ms
+PASS Back button goes back inside the app — before #back-check, after (none), app open true
+PASS The app opens on the ILAW sign-in screen — send deped
+PASS ILAW accounts: only DepEd emails can sign up (other emails are refused) — 403 {"code":403,"error_code":"unknown","msg":"Use your DepEd email (ending in @deped.gov.ph)."}
+PASS ILAW accounts: teachers' data is closed to anyone not signed in — function 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function ilaw_ | table 401 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role w
+PASS Signing in with a code opens the app (practice run, stand-in server) — home admin
+PASS Google Gemini can be reached from the app — 400 {
+  "error": {
+    "code": 400,
+    "message": "API key not valid. Please pass a valid API key.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+   
+PASS Gemini's streamed answers can be reached from the app — 400 {
+  "error": {
+    "code": 400,
+    "message": "API key not valid. Please pass a valid API key.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+   
+PASS Claude can be reached from the app — 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChzVeb7QvFLd1otdZgfkE"}
+PASS App pictures load from inside the APK — ./icons/mugnai.svg 200 | ./icons/plans.svg 200 | ./icons/creator.svg 200 | ./android-bridge.js 200
+PASS Choice lists open (position of school head) — 14 choices: Principal I, Principal II, Principal III
+PASS Step 5 has the five teaching strategies — Experiment | Use of localized materials | Deductive approach | Inductive approach | Group activity in learning stations
+PASS The app's own downloader reaches Pixabay — 400 text/plain
+PASS Diagrams can be drawn into pictures — png 7338
+PASS Creator page opens with Kim's photo — Kim A. Amor photo 480
+PASS Group activity kit is inside the app — goal true bridge function
+PASS Print screen opens — mCurrentFocus=Window{449c0c2 u0 com.android.printspooler/com.android.printspooler.ui.PrintActivity}   mFocusedApp=ActivityRecord{6fa7ed4 u0 com.android.printspooler/.ui.PrintActivity t8}
+PASS Saved data survives a restart — kept
+Tabs: ["Sign in","Create account"]
+PASS Screens open — 2 tabs
+
+25 passed, 0 failed
