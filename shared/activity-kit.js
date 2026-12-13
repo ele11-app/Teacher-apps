@@ -741,6 +741,8 @@
         pub.labels = it.marks.map(function (p) { return p.label || ''; });
       }
       key = { slots: [{ id: 'pts', kind: 'pts', tx: it.tol.x, ty: it.tol.y, pts: it.marks.map(function (p) { return it.geo ? [p.x, p.y, p.tol, p.tol] : [p.x, p.y]; }) }] };
+      // A shape or track on a map: the group connects the points themselves with the Connect button.
+      if (it.geo && (it.join === 'closed' || it.join === 'path')) key.slots.push({ id: 'join', kind: 'eq', accept: ['yes'] });
     }
     return { pub: pub, key: key };
   };
@@ -975,6 +977,10 @@
     '.ak-geo-btns{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}',
     '.ak-geo-btns button{width:44px;height:44px;border-radius:10px;border:1px solid #9aa7b8;background:#fff;font-size:22px;font-weight:700;color:#14213d;box-shadow:0 1px 3px rgba(0,0,0,.2)}',
     '.ak-geo-read{min-height:1.4em;text-align:center}',
+    '.ak-geo-join{text-align:center;margin:6px 0}',
+    '.ak-geo-join button{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid #2e86ab;background:#fff;color:#1b4f72;font-size:16px;font-weight:700}',
+    '.ak-geo-join button.ak-geo-joined{background:#2e86ab;color:#fff}',
+    '.ak-geo-join button:disabled{opacity:.45}',
     '.ak-hint{margin-top:10px}.ak-hint button{font:600 14px system-ui;border:1px dashed var(--ak-warn);background:#fff7ed;color:var(--ak-warn);border-radius:10px;padding:8px 12px;cursor:pointer}',
     '.ak-hint .txt{background:#fff7ed;border-left:4px solid var(--ak-warn);padding:8px 10px;border-radius:8px;font-size:15px}',
     '.ak-mark{font-weight:800}.ak-mark.good{color:var(--ak-good)}.ak-mark.bad{color:var(--ak-bad)}',
@@ -1733,7 +1739,11 @@
   }
   /** The map on the phone: pinch or the buttons to zoom, drag to move, tap to plot (tap a dot again to remove it). */
   function renderGeo(body, pub, opts, emit) {
-    var pts = (parseValue(opts.value).pts || []).filter(function (p) { return Array.isArray(p); }).map(function (p) { return [num(p[0], 0), num(p[1], 0)]; });
+    var v0 = parseValue(opts.value);
+    var pts = (v0.pts || []).filter(function (p) { return Array.isArray(p); }).map(function (p) { return [num(p[0], 0), num(p[1], 0)]; });
+    // Dots are never joined by themselves: the Connect button joins them in the order plotted (and closes a shape).
+    var canJoin = pub.join === 'closed' || pub.join === 'path';
+    var joined = canJoin && v0.join === 'yes';
     var span = pub.x.max - pub.x.min, k = 1000 / span;
     var W = 1000, H = (pub.y.max - pub.y.min) * k;
     var sx = function (x) { return (x - pub.x.min) * k; };
@@ -1746,7 +1756,8 @@
       '<div class="ak-geo-wrap"><svg class="ak-geo-live" viewBox="0 0 ' + W + ' ' + round(H, 1) + '" style="aspect-ratio:' + W + ' / ' + round(H, 1) + '" xmlns="http://www.w3.org/2000/svg">' +
       '<g>' + geoMap(pub, sx, sy, W, H, 0, 0) + '</g><g data-geo-labels></g><g data-geo-pts></g></svg>' +
       '<div class="ak-geo-btns"><button type="button" data-z="in" aria-label="Zoom in">＋</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Show the whole map">⤢</button></div></div>' +
-      '<div class="ak-help ak-geo-read" data-geo-read></div>';
+      '<div class="ak-help ak-geo-read" data-geo-read></div>' +
+      (canJoin ? '<p class="ak-geo-join"><button type="button" data-geo-join></button></p>' : '');
     var svg = body.querySelector('svg'), gl = body.querySelector('[data-geo-labels]'), gp = body.querySelector('[data-geo-pts]');
     function upp() { var r = svg.getBoundingClientRect(); return r.width ? view.w / r.width : 1; }
     function setView() {
@@ -1768,7 +1779,7 @@
     }
     function drawPts() {
       var u = upp(), s = '';
-      if ((pub.join === 'path' || pub.join === 'closed') && pts.length > 1)
+      if (joined && pts.length > 1)
         s += '<' + (pub.join === 'closed' ? 'polygon' : 'polyline') + ' points="' + pts.map(function (p) { return round(sx(p[0]), 2) + ',' + round(sy(p[1]), 2); }).join(' ') + '" fill="' + (pub.join === 'closed' ? '#2e86ab' : 'none') + '" fill-opacity="0.12" stroke="#2e86ab" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
       pts.forEach(function (p, i) {
         s += '<circle cx="' + round(sx(p[0]), 2) + '" cy="' + round(sy(p[1]), 2) + '" r="' + round(7 * u, 2) + '" fill="#2e86ab" stroke="#fff" stroke-width="' + round(2 * u, 2) + '"/>';
@@ -1779,7 +1790,14 @@
       var next = pts.length < pub.count ? (labels[pts.length] ? 'Next: <b>' + esc(labels[pts.length]) + '</b>. ' : '') : '';
       body.querySelector('[data-geo-help]').innerHTML = 'Pinch or use ＋ − to zoom, drag to move. Tap where a point goes; tap a dot to remove it. ' + next + 'Points: <b>' + pts.length + '</b> of ' + pub.count;
       body.querySelector('[data-geo-read]').innerHTML = last;
+      var jb = body.querySelector('[data-geo-join]');
+      if (jb) {
+        jb.disabled = !!opts.disabled || pts.length < 2;
+        jb.textContent = joined ? '✂️ Disconnect the points' : pub.join === 'closed' ? '🔗 Connect the points (first to last, then close the shape)' : '🔗 Connect the points (first to last)';
+        jb.className = joined ? 'ak-geo-joined' : '';
+      }
     }
+    function value() { var v = pts.length ? { pts: pts.slice() } : {}; if (joined && pts.length > 1) v.join = 'yes'; return v; }
     function toMap(cx, cy) {
       var r = svg.getBoundingClientRect();
       return { x: view.x + (cx - r.left) / r.width * view.w, y: view.y + (cy - r.top) / r.height * view.h };
@@ -1796,7 +1814,7 @@
       var m = toMap(cx, cy), u = upp(), i;
       for (i = 0; i < pts.length; i++) {
         var dx = sx(pts[i][0]) - m.x, dy = sy(pts[i][1]) - m.y;
-        if (Math.sqrt(dx * dx + dy * dy) < 16 * u) { pts.splice(i, 1); last = ''; drawPts(); emit({ pts: pts.slice() }); return; }
+        if (Math.sqrt(dx * dx + dy * dy) < 16 * u) { pts.splice(i, 1); joined = false; last = ''; drawPts(); emit(value()); return; }
       }
       if (pts.length >= pub.count + 3) return;
       var lon = pub.x.min + m.x / k, lat = pub.y.max - m.y / k;
@@ -1808,14 +1826,22 @@
       lon = clamp(lon, pub.x.min, pub.x.max);
       lat = clamp(lat, pub.y.min, pub.y.max);
       pts.push([lon, lat]);
+      joined = false;
       last = 'You plotted <b>' + esc(labels[pts.length - 1] || 'point ' + pts.length) + '</b> at <b>' + latText(lat) + ', ' + lonText(lon) + '</b>';
       drawPts();
-      emit({ pts: pts.slice() });
+      emit(value());
     }
     setView();
     // Size-dependent labels: draw again once the map has its size on screen.
     if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(function () { setView(); });
     body.addEventListener('click', function (e) {
+      if (e.target.closest('[data-geo-join]')) {
+        if (opts.disabled || pts.length < 2) return;
+        joined = !joined;
+        drawPts();
+        emit(value());
+        return;
+      }
       var b = e.target.closest('[data-z]');
       if (!b) return;
       var c = { x: view.x + view.w / 2, y: view.y + view.h / 2 };
@@ -1875,7 +1901,7 @@
       var m = toMap(e.clientX, e.clientY);
       zoomAt(e.deltaY < 0 ? 1.25 : 0.8, m.x, m.y);
     }, { passive: false });
-    return { value: function () { return pts.length ? { pts: pts.slice() } : {}; }, answered: function () { return pts.length > 0; } };
+    return { value: value, answered: function () { return pts.length > 0; } };
   }
 
 
@@ -2080,7 +2106,7 @@
     } else if (t === 'plot') {
       var f = it.geo ? geoFrame(it) : plotFrame(it), mine2 = (v.pts || []).map(function (p) { return [num(p[0], 0), num(p[1], 0)]; });
       var rlabels = it.geo ? it.marks.map(function (p) { return p.label || ''; }) : null;
-      h += f.open + plotPoints(f, it.marks.map(function (p) { return [p.x, p.y]; }), '#1d7a46', true, it.geo ? it.join : false, rlabels) + plotPoints(f, mine2, '#2e86ab', false, it.geo ? it.join : it.line) + '</svg>';
+      h += f.open + plotPoints(f, it.marks.map(function (p) { return [p.x, p.y]; }), '#1d7a46', true, it.geo ? it.join : false, rlabels) + plotPoints(f, mine2, '#2e86ab', false, it.geo ? (v.join === 'yes' ? it.join : false) : it.line) + '</svg>';
       h += '<div class="ak-help">Blue dots = the answer given · green circles = the correct points: ' + it.marks.map(function (p) { return it.geo ? (p.label ? esc(p.label) + ' ' : '') + K.geoText(p.x, p.y) : '(' + fmtNum(p.x, 4) + (it.y ? ', ' + fmtNum(p.y, 4) : '') + ')'; }).join(it.geo ? ' · ' : ' ') + '</div>' + (g.correct ? '' : whyHtml(it.why));
     }
     if (it.explain) h += '<div class="ak-fb info">💬 ' + esc(it.explain) + '</div>';

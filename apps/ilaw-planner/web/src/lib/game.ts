@@ -229,8 +229,8 @@ export function mapTasks(mats: SessionMaterials | null, fil: boolean): ActivityI
             map: 'geo',
             join: m.closed ? 'closed' : 'path',
             text: fil
-                ? 'I-tap sa mapa ang mga sulok ng ' + name + ' ayon sa pagkakasunod: ' + list(m.shape) + '. Pagdudugtungin ng app ang mga ito.'
-                : 'Tap the corners of the ' + name + ' on the map, in order: ' + list(m.shape) + '. The app joins them into the ' + (m.shapeName ? m.shapeName + ' boundary' : 'shape') + '.',
+                ? 'I-tap sa mapa ang mga sulok ng ' + name + ' ayon sa pagkakasunod: ' + list(m.shape) + '. Pagkatapos, pindutin ang Connect para pagdugtungin ang mga ito.'
+                : 'Tap the corners of the ' + name + ' on the map, in order: ' + list(m.shape) + '. Then press Connect to join them into the ' + (m.shapeName ? m.shapeName + ' boundary' : 'shape') + '.',
             points: Math.min(4, Math.max(2, Math.round(m.shape.length / 2))),
             hint: fil ? 'Hanapin muna ang longhitud sa itaas o ibaba, saka ang latitud sa gilid. Mag-zoom para tumpak.' : 'Find the longitude along the top or bottom first, then the latitude along the side. Zoom in to tap exactly on the crossing.',
             explain: fil ? 'Ang mga sulok ay nasa eksaktong tagpuan ng mga linya ng latitud at longhitud.' : 'Each corner is exactly where its latitude and longitude lines cross.',
