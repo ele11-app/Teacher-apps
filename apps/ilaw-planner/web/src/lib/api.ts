@@ -190,7 +190,7 @@ export function partOf(url: string, body?: unknown): KeyPart | null {
     if (url === '/api/plan/session') return body && typeof body === 'object' && (body as { step?: unknown }).step === 'support' ? 'checks' : 'flow';
     if (url === '/api/plan/assessment' || url === '/api/plan/ptask') return 'test';
     if (url === '/api/plan/review') return 'review';
-    if (url === '/api/plan/slides') return 'slides';
+    if (url === '/api/plan/slides' || url === '/api/deck/art') return 'slides';
     if (url === '/api/plan/materials' || url === '/api/plan/differentiate' || url === '/api/pictures/choose') return 'ims';
     if (url === '/api/plan/game' || url === '/api/plan/locate') return 'activity';
     return null;

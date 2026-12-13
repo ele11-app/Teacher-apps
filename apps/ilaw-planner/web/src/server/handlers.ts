@@ -1,7 +1,7 @@
 // Runs inside the app (see src/lib/api.ts): the AI requests go straight from
 // the phone to Google Gemini with the teacher's own free key.
 import { json, error } from './sdk';
-import { AiBusyError, AiQuotaError, AiSetupError, aiClaudeStatus, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
+import { AiBusyError, AiQuotaError, AiSetupError, aiClaudeStatus, aiImage, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
 import type { JsonOpts } from './llm';
 import type { RouterContext, RouterResponse } from './sdk';
 import {
@@ -685,5 +685,45 @@ export async function handleLocate(ctx: RouterContext): Promise<RouterResponse> 
         return json({ located: out });
     } catch (e) {
         return failure(e, 'finding parts on a photo');
+    }
+}
+
+/** How each design draws a lesson's picture (the same subject, in the design's own art style). */
+const ART_STYLES: Record<string, string> = {
+    editorial: 'a striking, high-quality documentary photograph with natural light and rich colour, like a magazine feature',
+    geometric: 'a bold flat geometric illustration built from triangles and angular facets, clean vector shapes with subtle gradients',
+    vintage: 'a vintage hand-coloured engraving, like a plate from a 19th-century science book: fine line hatching on aged parchment, muted sepia, deep maroon and ochre tones',
+    papercraft: 'a layered paper-cut diorama: many stacked layers of handmade textured paper, each layer casting a soft shadow on the one behind it, visible paper fibres, slightly irregular hand-cut edges, real 3D depth like a shadow box, soft natural light',
+    scrapbook: 'a warm scrapbook collage photographed from above: printed photographs, torn paper pieces, washi tape and pressed leaves on kraft paper, with soft natural shadows',
+    notebook: 'a lively hand-drawn illustration in ink and coloured markers on lined notebook paper, doodle style with cross-hatching and highlighter accents',
+};
+
+/** The picture of a lesson's topic for its PowerPoint, drawn in the chosen design's style (needs a paid Gemini key). */
+export async function handleDeckArt(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const str = (v: unknown, n: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
+    const title = str(body.title, 200);
+    if (title.length < 3) return error('The lesson has no title to draw.', 400);
+    const design = str(body.design, 20);
+    const style = ART_STYLES[design] || ART_STYLES.editorial;
+    const wide = body.kind === 'wide';
+    const subject = str(body.subject, 80);
+    const grade = str(body.grade, 40);
+    const prompt =
+        'Create ' + style + '.\n' +
+        'Subject: the topic of a ' + [grade, subject].filter(Boolean).join(' ') + ' lesson titled "' + title + '". ' +
+        'Show that topic itself, clearly and accurately, as one scene (for example, a lesson on typhoons shows a typhoon swirling over the sea near islands; a lesson on cells shows cells). ' +
+        (wide
+            ? 'Composition: a very wide panoramic scene with the subject spread across the whole width and calm, simple areas throughout (it moves slowly behind slides). '
+            : 'Composition: the main subject on the right half; the left half calm and simple (a title panel will cover it). ') +
+        'Absolutely no text, letters, numbers, labels, captions, maps with names, logos, signatures or watermarks. Suitable for a school classroom.';
+    try {
+        const img = await aiImage({ key: keyOf(body), prompt, aspect: wide ? '21:9' : '16:9' });
+        return json({ image: 'data:' + img.mimeType + ';base64,' + img.data });
+    } catch (e) {
+        // Quietly: the deck simply uses the lesson's photo (e.g. a free key, which cannot draw).
+        if (e instanceof AiSetupError) return json({ error: e.message, setup: true }, 400);
+        if (e instanceof AiQuotaError) return json({ error: e.message, retryAfter: e.retryAfter, daily: e.daily }, 429);
+        return json({ error: (e as Error).message || 'The picture could not be drawn.' }, 502);
     }
 }

@@ -1026,3 +1026,83 @@ export async function aiClaudeStatus(claudeKey: string): Promise<{ provider: str
         return { provider: 'claude', source: 'teacher', model: '', ok: false, message: (e as Error).message === 'TIMEOUT' ? 'Claude did not answer in time.' : (e as Error).message };
     }
 }
+
+// ---------- Pictures drawn by Gemini (paid keys only: Google's free tier cannot draw) ----------
+
+/** Models that draw, the good low-cost ones first. */
+const IMAGE_PREFERRED = ['gemini-nano-banana-2.1', 'gemini-3.1-flash-lite-image', 'gemini-nano-banana-3', 'gemini-3.1-flash-image', 'gemini-2.5-flash-image'];
+const imageModelCache = new Map<string, { models: string[]; at: number }>();
+
+/** The drawing models this key can use (cached 30 minutes; the preferred list when the key's list cannot be read). */
+async function imageModelsFor(key: string, deadline: number): Promise<string[]> {
+    const tag = keyTag(key);
+    const hit = imageModelCache.get(tag);
+    if (hit && Date.now() - hit.at < 30 * 60 * 1000) return hit.models;
+    let names: string[] = [];
+    try {
+        const res = await fetchTimeout(BASE + 'models?pageSize=1000', { headers: { 'x-goog-api-key': key } }, Math.max(5000, deadline - Date.now()));
+        if (!res.ok) throw await geminiError(res);
+        const data = (await res.json()) as { models?: { name?: string; supportedGenerationMethods?: string[] }[] };
+        names = (data.models || [])
+            .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+            .map((m) => String(m.name || '').replace(/^models\//, ''))
+            .filter((n) => /image|banana/i.test(n) && !/(pro|edit|preview|exp)/i.test(n));
+    } catch (e) {
+        if (e instanceof AiSetupError) throw e;
+    }
+    const listed = IMAGE_PREFERRED.filter((m) => names.includes(m));
+    const models = names.length ? [...listed, ...names.filter((n) => !listed.includes(n))] : IMAGE_PREFERRED;
+    imageModelCache.set(tag, { models, at: Date.now() });
+    return models;
+}
+
+/** One picture drawn from a description, in the given shape ('16:9', '21:9'...). */
+export async function aiImage(o: { key: string; prompt: string; aspect: string }): Promise<Img> {
+    const key = (o.key || '').trim();
+    if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
+    const deadline = Date.now() + 150000;
+    const models = await imageModelsFor(key, deadline);
+    let last: Error | null = null;
+    for (const m of models) {
+        // The shape is asked for in the current way first, then the older way, then not at all (cropped later).
+        for (const cfg of [{ responseFormat: { image: { aspectRatio: o.aspect, imageSize: '1K' } } }, { imageConfig: { aspectRatio: o.aspect, imageSize: '1K' } }, {}] as Record<string, unknown>[]) {
+            if (Date.now() > deadline - 5000) throw last || new Error('TIMEOUT');
+            const res = await fetchTimeout(
+                BASE + 'models/' + m + ':generateContent',
+                {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+                    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: o.prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'], ...cfg } }),
+                },
+                Math.min(90000, deadline - Date.now()),
+            );
+            let body: Record<string, unknown> = {};
+            try {
+                body = (await res.json()) as Record<string, unknown>;
+            } catch {
+                // no body
+            }
+            if (res.ok) {
+                const cands = (body.candidates as { content?: { parts?: Record<string, unknown>[] } }[]) || [];
+                for (const c of cands) {
+                    for (const p of (c.content && c.content.parts) || []) {
+                        const inline = p.inlineData as { mimeType?: string; data?: string } | undefined;
+                        if (inline && inline.data && !p.thought && /^image\//.test(inline.mimeType || 'image/png')) return { data: inline.data, mimeType: inline.mimeType || 'image/png' };
+                    }
+                }
+                last = new Error('Gemini answered without a picture.');
+                break;
+            }
+            const raw = JSON.stringify(body);
+            // The request's way of asking for the shape is not known to this model: ask the next way.
+            if (res.status === 400 && Object.keys(cfg).length && /Unknown name|Invalid JSON payload|imageConfig|responseFormat|aspect|imageSize/i.test(raw)) continue;
+            // A free key: Google's free tier cannot draw (limit 0). No model will.
+            if (res.status === 429 && /limit: 0|free_tier/i.test(raw)) throw new AiSetupError('Drawing pictures needs a paid Gemini key (Google’s free tier cannot draw pictures).');
+            const err = geminiErrorOf({ status: res.status }, body as { error?: { message?: string; status?: string; details?: Record<string, unknown>[] } });
+            if (err instanceof AiSetupError) throw err;
+            last = err;
+            break;
+        }
+    }
+    throw last || new Error('No Gemini model could draw the picture.');
+}

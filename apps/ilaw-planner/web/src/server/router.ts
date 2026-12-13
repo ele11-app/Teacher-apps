@@ -17,6 +17,7 @@ import {
     handleGame,
     handleReportAnswers,
     handleFreeDeck,
+    handleDeckArt,
     handleLocate,
     handleSession,
     handleSlides,
@@ -42,6 +43,7 @@ const routes: Record<string, (ctx: RouterContext) => Promise<RouterResponse>> = 
     '/api/plan/game': handleGame,
     '/api/plan/report-answers': handleReportAnswers,
     '/api/deck/free': handleFreeDeck,
+    '/api/deck/art': handleDeckArt,
     '/api/plan/locate': handleLocate,
 };
 

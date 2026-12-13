@@ -2,13 +2,15 @@
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
-import { composeDeck, deckGroups, deckSlideCount, deckStops, framesOf, themeById } from './slides';
+import { composeDeck, deckSlideCount, deckStops, framesOf, themeById } from './slides';
 import type { Demo } from './slides';
 import { pointFrac } from './diagram';
 import { brightOf, photoMainColor, themeFromColor } from './palette';
 import { designOf } from './designs';
 import type { DesignId } from './designs';
 import { saveDeck } from './deckLibrary';
+import { lessonArt } from './lessonArt';
+import type { LessonArt } from './lessonArt';
 import { subjectOf } from './library';
 import { termOf } from './bowWeek';
 import type { ComposedSlide, SlideTheme } from './slides';
@@ -183,7 +185,7 @@ export const DESIGN_ART: Record<DesignId, string[]> = {
     editorial: [],
     geometric: [],
     vintage: ['parchment.jpg', 'maroon.jpg', 'torn-parchment.png', 'torn-beige.png'],
-    papercraft: ['paper-hills.png', 'paper-cloud.png', 'paper-cover.jpg'],
+    papercraft: ['paper-hills.png'],
     scrapbook: ['kraft.jpg', 'torn-white.png', 'torn-grey.png', 'torn-strip.png', 'tape.png', 'clip.png', 'leaf-green.png', 'leaf-gold.png'],
     notebook: ['halftone.jpg', 'notebook.png', 'grid.png', 'paperclip.png'],
 };
@@ -193,14 +195,31 @@ const GRAY_PIC = 'ilaw-gray';
 /** Marks a design's decoration (paper, tape, clips...): a card on the move shows its photos but not these. */
 const ART_PIC = 'ilaw-art';
 
-/** The design's pictures, decoded (in the app only), so that a slide's decorations can be drawn into one picture. */
-const ART_IMG = new Map<string, HTMLImageElement>();
+/** Pictures decoded (in the app only), so a slide's picture layer can be drawn on a canvas. */
+const PIC_IMG = new Map<string, HTMLImageElement>();
+/** Decodes pictures (data URLs) for flatSlide; in the app only. */
+export async function decodePictures(urls: string[]): Promise<void> {
+    if (typeof Image === 'undefined' || typeof document === 'undefined') return;
+    await Promise.all(
+        Array.from(new Set(urls.filter((u) => typeof u === 'string' && u.startsWith('data:image/'))))
+            .filter((u) => !PIC_IMG.has(u))
+            .map(
+                (url) =>
+                    new Promise<void>((res) => {
+                        const im = new Image();
+                        im.onload = () => {
+                            PIC_IMG.set(url, im);
+                            res();
+                        };
+                        im.onerror = () => res();
+                        im.src = url;
+                    }),
+            ),
+    );
+}
+
 type Box = { x: number; y: number; w: number; h: number };
-interface ArtPiece { name: string; x: number; y: number; w: number; h: number; extra: Partial<PptxGenJS.ImageProps> }
 type SlideObjects = { _slideObjects: { options?: Record<string, unknown> }[] };
-interface ArtLayer { real: SlideObjects; slot: number; drawnAt: number; pieces: ArtPiece[] }
-/** The decorations of the slide (or card) being drawn, waiting to become one picture. */
-const ART_LAYERS = new Map<object, ArtLayer>();
 
 /** The box around a box turned by rot degrees (about its middle). */
 function turnedBox(x: number, y: number, w: number, h: number, rot = 0): Box {
@@ -212,7 +231,7 @@ function turnedBox(x: number, y: number, w: number, h: number, rot = 0): Box {
 }
 /** Whether two boxes overlap by more than a sliver (a text box's edge is not ink). */
 const overlaps = (a: Box, b: Box, t = 0.1) => a.x + t < b.x + b.w && b.x + t < a.x + a.w && a.y + t < b.y + b.h && b.y + t < a.y + a.h;
-/** Where a drawing call puts its box (on the card), from its options. */
+/** Where a drawing call puts its box (on the card), from its options (a cropped picture: its crop area). */
 function boxOf(o: Record<string, unknown> | undefined): Box | null {
     if (!o) return null;
     const sz = o.sizing as { w?: number; h?: number } | undefined;
@@ -224,97 +243,251 @@ function boxOf(o: Record<string, unknown> | undefined): Box | null {
     return turnedBox(x, y, w, h, typeof o.rotate === 'number' ? o.rotate : 0);
 }
 
+/** One thing drawn into a slide's picture layer: a picture, a plain shape, or a painting (e.g. cut paper). */
+type FlatPiece =
+    | { kind: 'img'; o: Record<string, unknown> }
+    | { kind: 'shape'; shape: 'rect' | 'roundRect' | 'ellipse'; o: Record<string, unknown> }
+    | { kind: 'paint'; key: string; paint: (g: CanvasRenderingContext2D, D: number) => void };
+
+const FLAT_DPI = 100;
+const FLAT_OK = new Set(['data', 'x', 'y', 'w', 'h', 'sizing', 'rounding', 'rotate', 'altText', 'objectName', 'flipH', 'flipV']);
+const SHAPE_OK = new Set(['x', 'y', 'w', 'h', 'fill', 'line', 'shadow', 'rectRadius', 'rotate', 'objectName', 'flipH', 'flipV']);
+/** Pictures that are the same layer every time (cached by what is in them). */
+const FLAT_CACHE = new Map<string, string>();
+const PIC_IDS = new Map<string, number>();
+const picId = (d: string) => {
+    let n = PIC_IDS.get(d);
+    if (n === undefined) PIC_IDS.set(d, (n = PIC_IDS.size));
+    return n;
+};
+const rgba = (hex: string, a: number) => {
+    const n = parseInt((hex || '000000').replace('#', '').slice(0, 6), 16) || 0;
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
+};
+/** Whether a drawing call can go into the picture layer (and how). */
+function flatPiece(kind: 'img' | 'shape', shape: string, o: Record<string, unknown>, live: boolean): FlatPiece | null {
+    if (typeof document === 'undefined') return null;
+    const name = String(o.objectName || '');
+    if (name === ANIM_LINES || name === ANIM_SHAPE) return null;
+    if (kind === 'img') {
+        // A slide with a simulation keeps its pictures (the simulation moves them); only its decorations go in.
+        if (live && o.altText !== ART_PIC) return null;
+        if (!PIC_IMG.get(String(o.data || ''))) return null;
+        if (Object.keys(o).some((k) => !FLAT_OK.has(k))) return null;
+        const sz = o.sizing as { type?: string } | undefined;
+        if (sz && sz.type !== 'cover') return null;
+        return { kind: 'img', o };
+    }
+    if (live) return null;
+    if (shape !== 'rect' && shape !== 'roundRect' && shape !== 'ellipse') return null;
+    if (Object.keys(o).some((k) => !SHAPE_OK.has(k))) return null;
+    const fill = o.fill as Record<string, unknown> | undefined;
+    if (fill && Object.keys(fill).some((k) => k !== 'color' && k !== 'transparency' && !(k === 'type' && fill.type === 'solid'))) return null;
+    const line = o.line as Record<string, unknown> | undefined;
+    if (line && Object.keys(line).some((k) => k !== 'color' && k !== 'width' && !(k === 'type' && line.type === 'none'))) return null;
+    const sh = o.shadow as Record<string, unknown> | undefined;
+    if (sh && sh.type !== 'outer') return null;
+    return { kind: 'shape', shape, o };
+}
+
+/** Paints one piece on the layer's canvas (inches → pixels). */
+function paintPiece(g: CanvasRenderingContext2D, p: FlatPiece, D: number) {
+    if (p.kind === 'paint') {
+        g.save();
+        g.scale(D, D);
+        p.paint(g, D);
+        g.restore();
+        return;
+    }
+    const o = p.o;
+    const b = boxOf({ ...o, rotate: 0 })!;
+    const rot = typeof o.rotate === 'number' ? o.rotate : 0;
+    g.save();
+    g.translate((b.x + b.w / 2) * D, (b.y + b.h / 2) * D);
+    if (rot) g.rotate((rot * Math.PI) / 180);
+    g.scale(o.flipH ? -1 : 1, o.flipV ? -1 : 1);
+    const w = b.w * D;
+    const h = b.h * D;
+    if (p.kind === 'img') {
+        const img = PIC_IMG.get(String(o.data))!;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (o.sizing) {
+            const r = w / h;
+            if (iw / ih > r) { sw = ih * r; sx = (iw - sw) / 2; } else { sh = iw / r; sy = (ih - sh) / 2; }
+        }
+        if (o.rounding) {
+            g.beginPath();
+            g.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+            g.clip();
+        }
+        if (o.altText === GRAY_PIC) g.filter = 'grayscale(1)';
+        g.drawImage(img, sx, sy, sw, sh, -w / 2, -h / 2, w, h);
+        g.restore();
+        return;
+    }
+    const path = () => {
+        g.beginPath();
+        if (p.shape === 'ellipse') g.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+        else {
+            const r = p.shape === 'roundRect' ? Math.min(((typeof o.rectRadius === 'number' ? o.rectRadius : 0.1) as number) * D, w / 2, h / 2) : 0;
+            g.moveTo(-w / 2 + r, -h / 2);
+            g.arcTo(w / 2, -h / 2, w / 2, h / 2, r);
+            g.arcTo(w / 2, h / 2, -w / 2, h / 2, r);
+            g.arcTo(-w / 2, h / 2, -w / 2, -h / 2, r);
+            g.arcTo(-w / 2, -h / 2, w / 2, -h / 2, r);
+            g.closePath();
+        }
+    };
+    const fill = o.fill as { color?: string; transparency?: number } | undefined;
+    const line = o.line as { color?: string; width?: number; type?: string } | undefined;
+    const sh = o.shadow as { color?: string; opacity?: number; blur?: number; offset?: number; angle?: number } | undefined;
+    if (fill && fill.color) {
+        if (sh) {
+            const a = ((sh.angle ?? 90) * Math.PI) / 180;
+            const off = ((sh.offset ?? 2) / 72) * D;
+            g.shadowColor = rgba(sh.color || '000000', sh.opacity ?? 0.3);
+            g.shadowBlur = ((sh.blur ?? 4) / 72) * D;
+            g.shadowOffsetX = Math.cos(a) * off;
+            g.shadowOffsetY = Math.sin(a) * off;
+        }
+        g.fillStyle = rgba(fill.color, 1 - (fill.transparency || 0) / 100);
+        path();
+        g.fill();
+        g.shadowColor = 'transparent';
+    }
+    if (line && line.type !== 'none' && line.color && (line.width ?? 1) > 0) {
+        g.strokeStyle = rgba(line.color, 1);
+        g.lineWidth = ((line.width ?? 1) / 72) * D;
+        path();
+        g.stroke();
+    }
+    g.restore();
+}
+
 /**
- * Draws a design's decoration (paper, leaves, torn edges...). In the app, a slide's decorations are kept and drawn
- * as ONE picture when the slide is done (flushArt), in the place of the first: PowerPoint on phones cannot open decks
- * with many pictures on every slide. A decoration that something drawn since would cover is drawn where it is.
+ * The slide (or card) as it is drawn, with its picture layer flattened: the page, panels, frames, photos and the
+ * design's decorations (everything that is not text and that nothing drawn before it would have covered) are painted
+ * into ONE picture at the bottom of the slide; text and everything else stay as they are, on top. A card then flies
+ * as one piece (photos glued to it), and every slide has a picture or two, not ten: PowerPoint on phones cannot open
+ * decks with many pictures on every slide. Outside the app (no canvas) everything is drawn as it is.
  */
+function flatSlide(target: Slide, live: boolean): Slide & { __flush: () => void; __paint: (box: Box, key: string, paint: (g: CanvasRenderingContext2D, D: number) => void) => boolean } {
+    const t = target as unknown as { __real?: SlideObjects; __primary?: boolean } & SlideObjects;
+    // A card waiting off the screen is only ever seen small: its picture layer is drawn at half the detail.
+    const dpi = t.__primary === false ? FLAT_DPI / 2 : FLAT_DPI;
+    const real = t.__real || t;
+    const objs = real && Array.isArray(real._slideObjects) ? real._slideObjects : null;
+    let slot = objs ? objs.length : 0;
+    let bg = '';
+    const pieces: FlatPiece[] = [];
+    const kept: (Box | null)[] = [];
+    const on = !!objs && typeof document !== 'undefined';
+    const take = (p: FlatPiece | null, box: Box | null) => {
+        if (!on || !p || !box) return false;
+        if (kept.some((b) => !b || overlaps(b, box))) return false;
+        pieces.push(p);
+        return true;
+    };
+    const flat = {
+        set background(b: { color: string }) {
+            bg = (b && b.color) || bg;
+            (target as unknown as { background: unknown }).background = b;
+            // On a board the card's own sheet is drawn now: the picture layer goes right above it.
+            if (objs && t.__real) slot = objs.length;
+        },
+        set slideNumber(o: Record<string, unknown>) {
+            kept.push(boxOf(o));
+            (target as unknown as { slideNumber: unknown }).slideNumber = o;
+        },
+        addShape(shape: PptxGenJS.SHAPE_NAME, o: Record<string, unknown>) {
+            if (!take(flatPiece('shape', String(shape), o || {}, live), boxOf(o))) {
+                kept.push(boxOf(o));
+                target.addShape(shape, o as PptxGenJS.ShapeProps);
+            }
+            return flat;
+        },
+        addImage(o: Record<string, unknown>) {
+            if (!take(flatPiece('img', '', o || {}, live), boxOf(o))) {
+                kept.push(boxOf(o));
+                target.addImage(o as PptxGenJS.ImageProps);
+            }
+            return flat;
+        },
+        addText(text: unknown, o: Record<string, unknown>) {
+            kept.push(boxOf(o));
+            target.addText(text as string, o as PptxGenJS.TextPropsOptions);
+            return flat;
+        },
+        addTable(rows: unknown, o: Record<string, unknown>) {
+            kept.push(null);
+            target.addTable(rows as PptxGenJS.TableRow[], o as PptxGenJS.TableProps);
+            return flat;
+        },
+        addNotes(n: string) {
+            target.addNotes(n);
+            return flat;
+        },
+        __paint(box: Box, key: string, paint: (g: CanvasRenderingContext2D, D: number) => void) {
+            return take({ kind: 'paint', key, paint }, box);
+        },
+        __flush() {
+            if (!on || !pieces.length) return;
+            // One piece alone stays as it is (a picture is shared by every slide that shows it).
+            if (pieces.length === 1 && pieces[0].kind !== 'paint') {
+                const p = pieces[0];
+                const before = objs!.length;
+                if (p.kind === 'img') target.addImage(p.o as PptxGenJS.ImageProps);
+                else target.addShape(p.shape as PptxGenJS.SHAPE_NAME, p.o as PptxGenJS.ShapeProps);
+                objs!.splice(slot, 0, ...objs!.splice(before));
+                return;
+            }
+            const key = dpi + (bg || '-') + JSON.stringify(pieces.map((p) => (p.kind === 'paint' ? p.key : { ...p, o: { ...p.o, data: p.kind === 'img' ? picId(String(p.o.data)) : undefined } })));
+            let data = FLAT_CACHE.get(key) || '';
+            if (!data) {
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(W * dpi);
+                    c.height = Math.round(H * dpi);
+                    const g = c.getContext('2d');
+                    if (!g) throw new Error('canvas');
+                    g.imageSmoothingQuality = 'high';
+                    if (bg) {
+                        g.fillStyle = '#' + bg;
+                        g.fillRect(0, 0, c.width, c.height);
+                    }
+                    pieces.forEach((p) => paintPiece(g, p, dpi));
+                    data = bg ? c.toDataURL('image/jpeg', 0.8) : c.toDataURL('image/png');
+                    FLAT_CACHE.set(key, data);
+                } catch {
+                    data = '';
+                }
+            }
+            const before = objs!.length;
+            if (data) target.addImage({ data, x: 0, y: 0, w: W, h: H, altText: ART_PIC });
+            else pieces.forEach((p) => (p.kind === 'img' ? target.addImage(p.o as PptxGenJS.ImageProps) : p.kind === 'shape' ? target.addShape(p.shape as PptxGenJS.SHAPE_NAME, p.o as PptxGenJS.ShapeProps) : null));
+            objs!.splice(slot, 0, ...objs!.splice(before));
+        },
+    };
+    return flat as unknown as Slide & { __flush: () => void; __paint: (box: Box, key: string, paint: (g: CanvasRenderingContext2D, D: number) => void) => boolean };
+}
+
+/**
+ * A painting (cut paper and the like) into the slide's picture layer; where it cannot be painted (outside the app, or
+ * something drawn before it would cover it), `fallback` draws it with shapes.
+ */
+function painted(slide: Slide, box: Box, key: string, paint: (g: CanvasRenderingContext2D, D: number) => void, fallback: () => void) {
+    const f = slide as unknown as { __paint?: (box: Box, key: string, paint: (g: CanvasRenderingContext2D, D: number) => void) => boolean };
+    if (!f.__paint || !f.__paint(box, key, paint)) fallback();
+}
+
+/** Draws a design's decoration (paper, leaves, torn edges...); the picture layer takes it in (flatSlide). */
 function art(slide: Slide, name: string, x: number, y: number, w: number, h: number, extra: Partial<PptxGenJS.ImageProps> = {}) {
     const data = ART[name];
     if (!data) return false;
-    const s = slide as unknown as { __real?: SlideObjects; __drawn?: (Box | null)[] } & Partial<SlideObjects>;
-    const real = s.__real || (s as SlideObjects);
-    const odd = Object.keys(extra).some((k) => k !== 'rotate' && k !== 'sizing');
-    if (!ART_IMG.get(data) || odd || !real || !Array.isArray(real._slideObjects)) {
-        slide.addImage({ data, x, y, w, h, altText: ART_PIC, ...extra });
-        return true;
-    }
-    const drawn = () => s.__drawn || real._slideObjects.map((o) => boxOf(o.options));
-    let layer = ART_LAYERS.get(slide);
-    if (!layer) {
-        layer = { real, slot: real._slideObjects.length, drawnAt: drawn().length, pieces: [] };
-        ART_LAYERS.set(slide, layer);
-    }
-    const box = boxOf({ x, y, w, h, ...extra } as Record<string, unknown>)!;
-    const blocked = drawn().slice(layer.drawnAt).find((b) => !b || overlaps(b, box));
-    if (blocked !== undefined) {
-        slide.addImage({ data, x, y, w, h, altText: ART_PIC, ...extra });
-        return true;
-    }
-    layer.pieces.push({ name, x, y, w, h, extra });
+    slide.addImage({ data, x, y, w, h, altText: ART_PIC, ...extra });
     return true;
-}
-
-/** The decorations as one picture (on the slide's area), or null when they cannot be drawn here. */
-function composeArt(pieces: ArtPiece[]): { data: string; x: number; y: number; w: number; h: number } | null {
-    try {
-        const dims = pieces.map((p) => {
-            const sz = p.extra.sizing as { type?: string; w?: number; h?: number } | undefined;
-            const cover = !!sz && sz.type === 'cover' && typeof sz.w === 'number' && typeof sz.h === 'number';
-            return { p, cover, w: cover ? sz!.w! : p.w, h: cover ? sz!.h! : p.h, rot: typeof p.extra.rotate === 'number' ? p.extra.rotate : 0 };
-        });
-        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-        for (const d of dims) {
-            const b = turnedBox(d.p.x, d.p.y, d.w, d.h, d.rot);
-            x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
-        }
-        x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(W, x1); y1 = Math.min(H, y1);
-        if (x1 - x0 < 0.05 || y1 - y0 < 0.05) return null;
-        const DPI = 100;
-        const c = document.createElement('canvas');
-        c.width = Math.round((x1 - x0) * DPI);
-        c.height = Math.round((y1 - y0) * DPI);
-        const g = c.getContext('2d');
-        if (!g) return null;
-        g.imageSmoothingQuality = 'high';
-        for (const d of dims) {
-            const img = ART_IMG.get(ART[d.p.name]);
-            if (!img) return null;
-            const iw = img.naturalWidth;
-            const ih = img.naturalHeight;
-            let sx = 0, sy = 0, sw = iw, sh = ih;
-            if (d.cover) {
-                const r = d.w / d.h;
-                if (iw / ih > r) { sw = ih * r; sx = (iw - sw) / 2; } else { sh = iw / r; sy = (ih - sh) / 2; }
-            }
-            g.save();
-            g.translate((d.p.x + d.w / 2 - x0) * DPI, (d.p.y + d.h / 2 - y0) * DPI);
-            if (d.rot) g.rotate((d.rot * Math.PI) / 180);
-            g.drawImage(img, sx, sy, sw, sh, (-d.w * DPI) / 2, (-d.h * DPI) / 2, d.w * DPI, d.h * DPI);
-            g.restore();
-        }
-        const f = dims[0];
-        const opaque = /\.jpe?g$/.test(f.p.name) && !f.rot && f.p.x <= x0 + 0.01 && f.p.y <= y0 + 0.01 && f.p.x + f.w >= x1 - 0.01 && f.p.y + f.h >= y1 - 0.01;
-        return { data: opaque ? c.toDataURL('image/jpeg', 0.86) : c.toDataURL('image/png'), x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-    } catch {
-        return null;
-    }
-}
-
-/** The slide (or card) is done: its waiting decorations go in as one picture, in the place of the first. */
-function flushArt(slide: Slide) {
-    const layer = ART_LAYERS.get(slide);
-    if (!layer) return;
-    ART_LAYERS.delete(slide);
-    if (!layer.pieces.length) return;
-    const objs = layer.real._slideObjects;
-    const before = objs.length;
-    const one = (p: ArtPiece) => slide.addImage({ data: ART[p.name], x: p.x, y: p.y, w: p.w, h: p.h, altText: ART_PIC, ...p.extra });
-    const all = layer.pieces.length > 1 ? composeArt(layer.pieces) : null;
-    if (all) slide.addImage({ data: all.data, x: all.x, y: all.y, w: all.w, h: all.h, altText: ART_PIC });
-    else layer.pieces.forEach(one);
-    const added = objs.splice(before);
-    objs.splice(layer.slot, 0, ...added);
 }
 
 /**
@@ -589,6 +762,183 @@ const VINTAGE: Skin = {
 
 // Papercraft: layered cut-paper hills along the bottom with soft shadows, a cut-paper cloud and sun, rounded paper
 // cards, a storybook title font.
+// ---------- Cut paper (painted into the slide's picture layer) ----------
+
+let GRAIN: HTMLCanvasElement | null = null;
+/** A tile of paper texture: speckles and short fibres. */
+function paperGrain(): HTMLCanvasElement {
+    if (GRAIN) return GRAIN;
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d')!;
+    const rnd = seeded(11);
+    const im = g.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) {
+        const v = 214 + rnd() * 41;
+        im.data[i] = im.data[i + 1] = im.data[i + 2] = v;
+        im.data[i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+    g.lineCap = 'round';
+    for (let i = 0; i < 90; i++) {
+        const x = rnd() * 256;
+        const y = rnd() * 256;
+        const a = rnd() * Math.PI * 2;
+        const l = 5 + rnd() * 16;
+        g.strokeStyle = rnd() < 0.5 ? 'rgba(120,110,100,0.22)' : 'rgba(255,255,255,0.5)';
+        g.lineWidth = 0.6 + rnd() * 0.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + (rnd() - 0.5) * 5, y + Math.sin(a) * l * 0.5 + (rnd() - 0.5) * 5, x + Math.cos(a) * l, y + Math.sin(a) * l);
+        g.stroke();
+    }
+    GRAIN = c;
+    return c;
+}
+function seeded(n: number): () => number {
+    let s = Math.abs(Math.round(n * 7919)) % 2147483646 || 1;
+    return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+const seedOf = (...v: number[]) => v.reduce((a, b) => a * 31 + Math.round(b * 100), 7);
+
+/** The outline of a box cut by hand from paper (inches): rounded corners, small wobbles along the edges. */
+function cutOutline(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, seed: number) {
+    const rnd = seeded(seed);
+    r = Math.max(0.02, Math.min(r, w / 2, h / 2));
+    const pts: [number, number][] = [];
+    const arc = (cx: number, cy: number, a0: number) => {
+        for (let k = 0; k <= 4; k++) {
+            const a = a0 + (k / 4) * (Math.PI / 2);
+            pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+    };
+    const edge = (x0: number, y0: number, x1: number, y1: number) => {
+        const len = Math.hypot(x1 - x0, y1 - y0);
+        const n = Math.max(1, Math.round(len / 0.16));
+        const nx = -(y1 - y0) / (len || 1);
+        const ny = (x1 - x0) / (len || 1);
+        for (let k = 1; k < n; k++) {
+            const j = (rnd() - 0.5) * 0.026;
+            pts.push([x0 + ((x1 - x0) * k) / n + nx * j, y0 + ((y1 - y0) * k) / n + ny * j]);
+        }
+    };
+    arc(x + w - r, y + r, -Math.PI / 2);
+    edge(x + w, y + r, x + w, y + h - r);
+    arc(x + w - r, y + h - r, 0);
+    edge(x + w - r, y + h, x + r, y + h);
+    arc(x + r, y + h - r, Math.PI / 2);
+    edge(x, y + h - r, x, y + r);
+    arc(x + r, y + r, Math.PI);
+    edge(x + r, y, x + w - r, y);
+    g.beginPath();
+    pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
+    g.closePath();
+}
+
+/** Fills the current path with paper: its colour, a soft shadow on what is under it, texture, a lit cut edge. */
+function paperFill(g: CanvasRenderingContext2D, D: number, color: string, shadow: { blur: number; dx: number; dy: number; a: number }, outline: () => void) {
+    g.save();
+    g.shadowColor = 'rgba(30,25,20,' + shadow.a + ')';
+    g.shadowBlur = shadow.blur * D;
+    g.shadowOffsetX = shadow.dx * D;
+    g.shadowOffsetY = shadow.dy * D;
+    outline();
+    g.fillStyle = '#' + color;
+    g.fill();
+    g.restore();
+    g.save();
+    outline();
+    g.clip();
+    const m = g.getTransform();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'multiply';
+    g.globalAlpha = 0.55;
+    g.fillStyle = g.createPattern(paperGrain(), 'repeat')!;
+    g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+    g.setTransform(m);
+    g.restore();
+    g.save();
+    outline();
+    g.strokeStyle = 'rgba(255,255,255,0.6)';
+    g.lineWidth = 0.016;
+    g.stroke();
+    g.restore();
+}
+
+/**
+ * A sheet of cut paper (the design's cards, panels and photo mounts), with sheets of deeper colours under it that
+ * peek out at the bottom right: layers you can see, each casting a soft shadow on the one below.
+ */
+function paperSheet(slide: Slide, x: number, y: number, w: number, h: number, color: string, under: string[] = [], r = 0.14, extra: Record<string, unknown> = {}) {
+    const seed = seedOf(x, y, w, h);
+    const step = 0.075;
+    const pad = step * under.length + 0.25;
+    painted(
+        slide,
+        { x: x - 0.12, y: y - 0.12, w: w + pad + 0.12, h: h + pad + 0.12 },
+        'sheet' + [x, y, w, h, r].map((v) => v.toFixed(3)).join(',') + color + under.join(','),
+        (g, D) => {
+            under
+                .map((c, i) => ({ c, k: i + 1 }))
+                .reverse()
+                .forEach(({ c, k }) => paperFill(g, D, c, { blur: 0.08, dx: 0.015, dy: 0.035, a: 0.32 }, () => cutOutline(g, x + k * step, y + k * step * 1.15, w, h, r, seed + k)));
+            paperFill(g, D, color, { blur: 0.12, dx: 0.02, dy: 0.05, a: 0.34 }, () => cutOutline(g, x, y, w, h, r, seed));
+        },
+        () => {
+            under.forEach((_c, i) => slide.addShape('roundRect', { x: x + (under.length - i) * step, y: y + (under.length - i) * step * 1.15, w, h, rectRadius: r, fill: { color: under[under.length - 1 - i] }, line: { type: 'none' }, shadow: shadow(0.25, 5, 2) }));
+            slide.addShape('roundRect', { x, y, w, h, rectRadius: r, fill: { color }, line: { type: 'none' }, shadow: shadow(0.28, 7, 3), ...extra });
+        },
+    );
+}
+
+/** The page's own paper: its colour with paper texture. */
+function paperGround(slide: Slide, color: string) {
+    painted(slide, { x: 0, y: 0, w: W, h: H }, 'ground' + color, (g) => {
+        g.save();
+        g.fillStyle = '#' + color;
+        g.fillRect(0, 0, W, H);
+        const m = g.getTransform();
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalCompositeOperation = 'multiply';
+        g.globalAlpha = 0.45;
+        g.fillStyle = g.createPattern(paperGrain(), 'repeat')!;
+        g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+        g.setTransform(m);
+        g.restore();
+    }, () => undefined);
+}
+
+/**
+ * Layers of cut paper along the bottom of the page, in the deck's colours (lighter at the back, deeper at the front),
+ * each casting a shadow on the one behind: depth that fits any topic.
+ */
+function paperWaves(slide: Slide, t: SlideTheme, top = H - 1.2, layers = 4) {
+    const colors = [mix(t.bg, t.accent, 0.2), mix(t.soft, t.accent, 0.38), mix(t.soft, t.accent, 0.66), t.accent, t.dark].slice(0, layers);
+    const gap = (H - top - 0.38) / Math.max(1, layers - 1);
+    painted(
+        slide,
+        { x: 0, y: top - 0.35, w: W, h: H - top + 0.35 },
+        'waves' + colors.join(',') + top.toFixed(3),
+        (g, D) => {
+            colors.forEach((c, i) => {
+                const base = top + i * gap;
+                const amp = 0.17 - i * 0.025;
+                const ph = 1.3 + i * 2.1;
+                const f = 0.5 + i * 0.13;
+                const outline = () => {
+                    g.beginPath();
+                    g.moveTo(-0.2, H + 0.2);
+                    for (let x = -0.2; x <= W + 0.2; x += 0.08) g.lineTo(x, base + amp * Math.sin(x * f + ph) + amp * 0.4 * Math.sin(x * 2.3 + ph * 1.7));
+                    g.lineTo(W + 0.2, H + 0.2);
+                    g.closePath();
+                };
+                paperFill(g, D, c, { blur: 0.14, dx: 0, dy: -0.035, a: 0.38 }, outline);
+            });
+        },
+        () => paperHills(slide),
+    );
+}
+
 const PAPER_THEME = { accent: '2E6A50', dark: '1F4C39', soft: 'D6EBD0', bg: 'DCEEF2', highlight: 'F2B84B', pop: 'F2B84B', mid: '4F7F95', text: '1F2A24' };
 /** Cut-paper hills along the bottom of a page (drawn artwork). */
 function paperHills(slide: Slide) {
@@ -602,8 +952,8 @@ const PAPERCRAFT: Skin = {
     theme: (t) => ({ ...t, ...PAPER_THEME }),
     page: (slide, t) => {
         slide.background = { color: t.bg };
-        paperHills(slide);
-        art(slide, 'paper-cloud.png', W - 2.35, 0.22, 1.5, 0.71);
+        paperGround(slide, t.bg);
+        paperWaves(slide, t, H - 1.05, 4);
     },
     ornament: (slide, t, x, y, line) => {
         [t.accent, mix(t.soft, t.accent, 0.5), t.soft].forEach((c, i) => slide.addShape('ellipse', { x: x + i * 0.26, y: y - 0.03, w: 0.18, h: 0.18, fill: { color: c }, line: { type: 'none' }, shadow: shadow(0.2, 3, 1) }));
@@ -614,27 +964,25 @@ const PAPERCRAFT: Skin = {
         slide.slideNumber = { x: W - 1.2, y: H - 0.47, w: 0.6, h: 0.4, fontFace: FONT, fontSize: 12, color: 'FFFFFF', bold: true, align: 'right' };
         void t;
     },
-    card: (slide, _t, x, y, w, h) => {
-        slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.2, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.26, 7, 4), objectName: M.panel });
-    },
-    panel: (slide, t, x, y, w, h) => {
-        slide.addShape('roundRect', { x, y, w, h, rectRadius: 0.3, fill: { color: t.soft }, line: { type: 'none' }, shadow: shadow(0.2, 6, 3), objectName: M.panel });
-    },
+    card: (slide, t, x, y, w, h) => paperSheet(slide, x, y, w, h, 'FFFFFF', [mix(t.soft, t.accent, 0.25), mix(t.soft, t.accent, 0.6)], 0.16, { objectName: M.panel }),
+    panel: (slide, t, x, y, w, h) => paperSheet(slide, x, y, w, h, t.soft, [mix(t.soft, t.accent, 0.45)], 0.2, { objectName: M.panel }),
     marker: (slide, t, x, y, sq, label, hidden) => chevronMarker(slide, t, x, y, sq, label, hidden, t.accent, 'FFFFFF', true),
-    photo: (slide, _t, pic, data, x, y, w, h, language) => {
+    photo: (slide, t, pic, data, x, y, w, h, language) => {
         if (!isPhoto(pic)) return addPicture(slide, pic, data, x, y, w, h, language);
-        slide.addShape('roundRect', { x: x - 0.14, y: y - 0.14, w: w + 0.28, h: h + 0.28, rectRadius: 0.22, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 5) });
+        paperSheet(slide, x - 0.16, y - 0.16, w + 0.32, h + 0.32, 'FFFFFF', [mix(t.soft, t.accent, 0.35)], 0.18);
         coverPhoto(slide, pic, data, x, y, w, h, language);
     },
     cover: (slide, t, s, pics, language, extra) => {
         slide.background = { color: t.bg };
         const pic = s.picture && pics[s.picture.id] ? s.picture : null;
-        // The paper landscape (sky, sun, clouds, mountains, hills, trees), the photo on a paper card over it.
-        art(slide, 'paper-cover.jpg', 0, 0, W, H);
+        // Layers of cut paper (no scenery of its own: the lesson's drawn picture is the cover when there is one), the
+        // photo mounted on paper.
+        paperGround(slide, t.bg);
+        paperWaves(slide, t, H - 2.3, 5);
         const pic0 = pic;
         if (pic0) {
-            slide.addShape('roundRect', { x: 0.75, y: 4.15, w: 3.3, h: 2.45, rectRadius: 0.22, fill: { color: 'FFFFFF' }, line: { type: 'none' }, shadow: shadow(0.3, 8, 5), rotate: -3 });
-            coverPhoto(slide, pic0, pics[pic0.id], 0.9, 4.3, 3.0, 2.15, language);
+            paperSheet(slide, 8.2, 1.0, 4.45, 3.2, 'FFFFFF', [mix(t.soft, t.accent, 0.35), mix(t.soft, t.accent, 0.7)], 0.2);
+            coverPhoto(slide, pic0, pics[pic0.id], 8.38, 1.18, 4.09, 2.84, language);
         }
         const title = layoutCoverTitle(s.title, 6.4, 2.6);
         slide.addText(
@@ -877,22 +1225,7 @@ export async function loadDesignArt(design: DesignId): Promise<Record<string, st
             }
         }),
     );
-    if (typeof Image !== 'undefined' && typeof document !== 'undefined')
-        await Promise.all(
-            Object.values(out).map(
-                (url) =>
-                    new Promise<void>((res) => {
-                        if (ART_IMG.has(url)) return res();
-                        const im = new Image();
-                        im.onload = () => {
-                            ART_IMG.set(url, im);
-                            res();
-                        };
-                        im.onerror = () => res();
-                        im.src = url;
-                    }),
-            ),
-        );
+    await decodePictures(Object.values(out));
     return out;
 }
 
@@ -1468,6 +1801,48 @@ function dividerSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide) {
     SK.button(slide, theme, W - 1.7, H - 1.6, 0.85);
 }
 
+/** The cover on the lesson's drawn picture: the title on the design's own card at the left. */
+function artCover(slide: Slide, theme: SlideTheme, s: ComposedSlide, picture: string) {
+    slide.background = { color: theme.dark };
+    slide.addImage({ data: picture, x: 0, y: 0, w: W, h: H, objectName: M.pic });
+    const x = 0.55;
+    const y = 0.75;
+    const w = 6.5;
+    const h = 5.9;
+    SK.card(slide, theme, x, y, w, h);
+    const inner = w - 1.0;
+    if (s.tag) slide.addText(s.tag.toUpperCase(), { x: x + 0.5, y: y + 0.4, w: inner, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2, color: theme.accent, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+    const title = layoutCoverTitle(s.title, inner, 3.0);
+    slide.addText(
+        title.parts.map((p, i) => ({ text: SK.upper ? p.text.toUpperCase() : p.text, options: { fontSize: p.size, color: p.big ? SK.titleColor(theme) : theme.mid || theme.accent, breakLine: i < title.parts.length - 1 } })),
+        { x: x + 0.5, y: y + 0.85, w: inner, h: 3.0, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, valign: 'middle', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title },
+    );
+    SK.ornament(slide, theme, x + 0.5, y + 4.05, 1.6);
+    if (s.bullets[0]) slide.addText(s.bullets[0], { x: x + 0.5, y: y + 4.35, w: inner, h: 1.1, fontFace: FONT, fontSize: 18, bold: true, color: SK.ink, valign: 'top', margin: 0, fit: 'shrink', objectName: M.subtitle });
+    if (s.notes) slide.addNotes(s.notes);
+}
+
+/** A part of the lesson opens: its name, big, on the design's card over a window of the lesson's drawn scene. */
+function partTitleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, picture: string) {
+    if (!picture) {
+        dividerSlide(slide, theme, s);
+        return;
+    }
+    slide.background = { color: theme.dark };
+    slide.addImage({ data: picture, x: 0, y: 0, w: W, h: H, objectName: M.pic });
+    const w = 7.8;
+    const h = 3.6;
+    const x = 0.7;
+    const y = (H - h) / 2;
+    SK.card(slide, theme, x, y, w, h);
+    const inner = w - 1.1;
+    if (s.bullets[0]) slide.addText(s.bullets[0].toUpperCase(), { x: x + 0.55, y: y + 0.45, w: inner, h: 0.4, fontFace: FONT, fontSize: 15, bold: true, charSpacing: 3, color: theme.accent, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+    const text = SK.upper ? s.title.toUpperCase() : s.title;
+    slide.addText(text, { x: x + 0.55, y: y + 0.95, w: inner, h: 1.9, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, fontSize: headFit(text, inner, 1.9, 56, 26), color: SK.titleColor(theme), valign: 'middle', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title });
+    SK.ornament(slide, theme, x + 0.55, y + h - 0.6, 2.2);
+    if (s.notes) slide.addNotes(s.notes);
+}
+
 function tableSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string) {
     frame(slide, theme, s, footer);
     let y = 2.45;
@@ -1669,13 +2044,10 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
         return r;
     };
     const runs = (t: unknown) => (Array.isArray(t) ? (t as { text: string; options?: Record<string, unknown> }[]).map((x) => ({ text: x.text, options: x.options ? sc(x.options, false) : undefined })) : t);
-    // Where each thing goes on the card (the same for this card on every slide), for art().
-    const drawn: (Box | null)[] = [];
     const target = {
         __real: real,
-        __drawn: drawn,
+        __primary: primary,
         set background(b: { color: string }) {
-            drawn.push({ x: 0, y: 0, w: W, h: H });
             real.addShape('rect', {
                 ...place({ x: 0, y: 0, w: W, h: H }),
                 fill: { color: b.color || cardColor },
@@ -1685,27 +2057,17 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             });
         },
         set slideNumber(o: Record<string, unknown>) {
-            drawn.push(boxOf(o));
             real.addText(String(slideNo), { ...(sc(o, true) as PptxGenJS.TextPropsOptions), margin: 0, objectName: name() });
         },
         addShape(shape: PptxGenJS.SHAPE_NAME, o: Record<string, unknown>) {
-            drawn.push(boxOf(o));
             real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: name() });
             return target;
         },
         addText(t: unknown, o: Record<string, unknown>) {
-            drawn.push(boxOf(o));
             real.addText(runs(t) as PptxGenJS.TextProps[], { ...(sc(o, true) as PptxGenJS.TextPropsOptions), objectName: name() });
             return target;
         },
         addImage(o: Record<string, unknown>) {
-            drawn.push(boxOf(o));
-            // A card waiting off the screen has no pictures (they come in as it lands): PowerPoint on phones cannot
-            // open decks with many pictures on every slide.
-            if (!primary) {
-                name();
-                return target;
-            }
             const sizing = o.sizing as { type: string; w: number; h: number } | undefined;
             if (sizing) {
                 // A cropped photo: the box is the sizing area; w and h only give the photo's shape.
@@ -1718,7 +2080,6 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             return target;
         },
         addTable(rows: PptxGenJS.TableRow[], o: Record<string, unknown>) {
-            drawn.push(null);
             // Cells as boxes with text, placed like the table would be.
             const x0 = typeof o.x === 'number' ? o.x : 0.5;
             const y0 = typeof o.y === 'number' ? o.y : 1;
@@ -1787,14 +2148,11 @@ function journeyDeck(
     language: string,
     _tween = 0,
     photos: { ref: PictureRef; data: string }[] = [],
+    scene = '',
 ) {
-    const groups = deckGroups(slides);
     const stops = deckStops(slides);
     const boardColor = mix(theme.soft, theme.accent, 0.14);
     const cardColor = (s: ComposedSlide) => (s.layout === 'divider' ? theme.soft : theme.bg);
-    const fil = language === 'Filipino';
-    const groupOf = (card: number) => groups.findIndex((g) => g.cards.includes(card));
-    const partGroups = groups.map((g, gi) => (g.key !== 'intro' && g.key !== 'key' && g.label ? gi : -1)).filter((gi) => gi >= 0);
     // The cards in order (each once), and where each one sits.
     const order: number[] = [];
     stops.forEach((st) => {
@@ -1813,8 +2171,9 @@ function journeyDeck(
 
     // The background picture: on every slide, behind everything (hidden while a slide fills the screen), panning a
     // little further at each slide, so it moves with every transition. It wraps around every few slides (fading then).
-    const photo = photos[0] || null;
-    const aspect = photo ? Math.max(0.6, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1.5;
+    // The lesson's drawn scene when there is one (no credit: drawn for this lesson), else its widest photo.
+    const photo = scene ? { ref: null, data: scene } : photos[0] || null;
+    const aspect = scene ? 21 / 9 : photo && photo.ref ? Math.max(0.6, (photo.ref.width || 4) / (photo.ref.height || 3)) : 1.5;
     const bgW = Math.max(W * 2.6, H * 2 * aspect);
     const bgH = bgW / aspect;
     const range = bgW - W * 1.15;
@@ -1825,46 +2184,7 @@ function journeyDeck(
         const off = travelled - lap * range;
         return { lap, x: (W - bgW) / 2 + range / 2 - off, y: (H - bgH) / 2 + H * 0.12 * Math.sin(idx * 0.8) };
     };
-    const photoCredit = photo ? credit(photo.ref, language) : '';
-
-    /**
-     * The name of a new part of the lesson, big, on the route halfway between the two slides, in front. At rest it
-     * waits just off the screen; during the move it travels through the open stretch between the slide leaving and
-     * the slide arriving, crossing the middle of the screen at the halfway point (as in a zooming presentation).
-     */
-    const pill = (slide: Slide, gi: number, side: 1 | -1, step: { x: number; y: number }) => {
-        const g = groups[gi];
-        const first = slides[g.cards[0]];
-        const label = SK.upper ? g.label.toUpperCase() : g.label;
-        const top = (fil ? 'BAHAGI ' : 'PART ') + (partGroups.indexOf(gi) + 1) + (fil ? ' NG ' : ' OF ') + partGroups.length + (first.minutes ? ' · ' + first.minutes + (fil ? ' MINUTO' : ' MINUTES') : '');
-        const face = SK.id === 'editorial' ? 'Arial Black' : SK.head;
-        const MAXW = 6.4;
-        let fs = 36;
-        let lines = 1;
-        while (fs > 24 && headWidth(label, fs) / 72 > MAXW - 1) fs -= 2;
-        if (headWidth(label, fs) / 72 > MAXW - 1) {
-            lines = 2;
-            fs = 30;
-            while (fs > 16 && (headWidth(label, fs) / 72) * 0.62 > MAXW - 1) fs -= 2;
-        }
-        const lw = Math.min(MAXW, Math.max(4.4, (lines === 1 ? headWidth(label, fs) / 72 : (headWidth(label, fs) / 72) * 0.62) + 1.4));
-        const th = lines * fs * 1.25 / 72 + 0.1;
-        const lh = 0.62 + th + 0.22;
-        // Where the open stretch of route is at rest: halfway between this slide's right edge and the next slide's
-        // left edge (or the mirror of that for the slide before).
-        const gx = (W / 2 + step.x - (AWAY * W) / 2) / 2;
-        const cxp = W / 2 + side * gx;
-        const cyp = H / 2 + side * step.y * (gx / step.x);
-        const lx = cxp - lw / 2;
-        const ly = cyp - lh / 2;
-        slide.addShape('roundRect', { x: lx, y: ly, w: lw, h: lh, rectRadius: Math.min(lh / 2, 0.9), fill: { color: theme.dark }, line: { color: 'FFFFFF', width: 3 }, shadow: { type: 'outer', color: '000000', opacity: 0.5, blur: 14, offset: 5, angle: 90 }, objectName: '!!pill' + gi });
-        slide.addText(top, { x: lx + 0.35, y: ly + 0.2, w: lw - 0.7, h: 0.4, fontFace: FONT, fontSize: 15, bold: true, charSpacing: 2, color: theme.pop || theme.highlight || 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltop' + gi });
-        slide.addText(label, { x: lx + 0.35, y: ly + 0.62, w: lw - 0.7, h: th, fontFace: face, italic: !!SK.italic, bold: face !== 'Arial Black', fontSize: fs, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, lineSpacingMultiple: 0.95, objectName: '!!pilltxt' + gi });
-    };
-    const startsPart = (card: number) => {
-        const gi = groupOf(card);
-        return gi >= 0 && groups[gi].cards[0] === card && partGroups.includes(gi) ? gi : -1;
-    };
+    const photoCredit = photo && photo.ref ? credit(photo.ref, language) : '';
 
     stops.forEach((st, i) => {
         const slide = pptx.addSlide();
@@ -1892,10 +2212,6 @@ function journeyDeck(
         };
         if (pPrev) route(pPrev, { x: 0, y: 0 }, '!!route' + prev + '-' + st.card);
         if (vNext) route({ x: 0, y: 0 }, vNext, '!!route' + st.card + '-' + next);
-        // The name of the part this card opens (on the way in) and of the part the next card opens (on the way out).
-        const gIn = startsPart(st.card);
-        const gOut = next >= 0 ? startsPart(next) : -1;
-        if (gIn >= 0 && st.frame === 0) slide.addShape('rect', { x: 0, y: 0, w: 0.02, h: 0.02, fill: { color: 'FFFFFF', transparency: 100 }, line: { type: 'none' }, objectName: '!!partstart' });
         // The cards before and after, shrunk and tilted just off the screen (their photos, not the decorations).
         if (pPrev) {
             const last = [...stops.slice(0, i)].reverse().find((x) => x.card === prev);
@@ -1904,9 +2220,6 @@ function journeyDeck(
         if (vNext) draw(cardOnBoard(slide, cam, { x: vNext.x, y: vNext.y, r: tilt(next), k: AWAY }, next, false, cardColor(slides[next]), i + 1), slides[next], 0);
         // This slide's card, filling the screen.
         draw(cardOnBoard(slide, cam, own, st.card, true, cardColor(slides[st.card]), i + 1), slides[st.card], st.frame);
-        // The part names, in front of everything (off the screen until the move).
-        if (gIn >= 0 && vPrev) pill(slide, gIn, -1, vPrev);
-        if (gOut >= 0 && vNext) pill(slide, gOut, 1, vNext);
     });
 }
 
@@ -1940,7 +2253,14 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     const photo = boardPics[0] ? pics[boardPics[0].id] : '';
     const main = photo && style === 'journey' ? await photoMainColor(photo).catch(() => null) : null;
     if (main) theme = themeFromColor(main, theme);
-    deckFromSlides(pptx, slides, theme, footer, await slidePictures(pics), d.form.language, style, 0, boardPics, design, await loadDesignArt(design));
+    const small = await slidePictures(pics);
+    // The lesson's topic, drawn in the design's style (a paid Gemini key; kept on the phone after the first time).
+    const [designArt, lesson] = await Promise.all([
+        loadDesignArt(design),
+        lessonArt({ design, title: d.frame.lessonTitle + (slides[0] && slides[0].bullets[0] ? ' (' + slides[0].bullets[0] + ')' : ''), subject: d.form.learningArea || '', grade: d.form.gradeLevel || '', session: k }),
+    ]);
+    await decodePictures([...Object.values(small), lesson.cover || '', lesson.wide || '', ...(lesson.parts || [])]);
+    deckFromSlides(pptx, slides, theme, footer, small, d.form.language, style, 0, boardPics, design, designArt, lesson);
     return pptx;
 }
 
@@ -1957,8 +2277,10 @@ export function deckFromSlides(
     boardPics: PictureRef[] = [],
     design: DesignId = 'editorial',
     artwork: Record<string, string> = {},
+    lesson: LessonArt = {},
 ) {
     theme = useDesign(design, artwork, theme);
+    let partNo = 0;
     // The lesson's own photos (title and background) for the bold slides that have none of their own, taking turns.
     const lessonPhotos = [slides[0] && slides[0].picture, ...boardPics].filter((p): p is PictureRef => !!p && !!pics[p.id] && isPhoto(p));
     const extraOf = new Map<ComposedSlide, PictureRef>();
@@ -1966,8 +2288,11 @@ export function deckFromSlides(
     slides.forEach((x) => {
         if (x.layout === 'statement' && lessonPhotos.length) extraOf.set(x, lessonPhotos[bold++ % lessonPhotos.length]);
     });
-    const draw = (slide: Slide, s: ComposedSlide, frame = 0) => {
-        if (s.layout === 'title') titleSlide(slide, theme, s, pics, lang, lessonPhotos.find((x) => !s.picture || x.id !== s.picture.id) || null);
+    const draw = (target: Slide, s: ComposedSlide, frame = 0) => {
+        const slide = flatSlide(target, !!s.demo);
+        if (s.layout === 'title' && lesson.cover) artCover(slide, theme, s, lesson.cover);
+        else if (s.layout === 'title') titleSlide(slide, theme, s, pics, lang, lessonPhotos.find((x) => !s.picture || x.id !== s.picture.id) || null);
+        else if (s.kind === 'partTitle') partTitleSlide(slide, theme, s, lesson.parts && lesson.parts.length ? lesson.parts[partNo++ % lesson.parts.length] : lesson.wide || '');
         else if (s.layout === 'divider') dividerSlide(slide, theme, s);
         else if (s.layout === 'table' || s.layout === 'matching') tableSlide(slide, theme, s, footer);
         else if (s.items) itemsSlide(slide, theme, s, footer, lang);
@@ -1980,13 +2305,13 @@ export function deckFromSlides(
                 : textOnly && lessonPhotos.length ? lessonPhotos[idx % lessonPhotos.length] : null;
             lessonSlide(slide, theme, s, footer, pics, lang, extraOf.get(s) || roundPic, frame);
         }
-        flushArt(slide);
+        slide.__flush();
     };
     // A slide with a simulation is shown once per frame (one click each); Morph animates the changes.
     if (style === 'classic') slides.forEach((s) => {
         for (let f = 0; f < framesOf(s); f++) draw(pptx.addSlide(), s, f);
     });
-    else journeyDeck(pptx, slides, theme, draw, lang, tween, boardPics.map((p) => ({ ref: p, data: pics[p.id] })).filter((p) => !!p.data));
+    else journeyDeck(pptx, slides, theme, draw, lang, tween, boardPics.map((p) => ({ ref: p, data: pics[p.id] })).filter((p) => !!p.data), lesson.wide || '');
 }
 
 export function deckFileName(d: PlanData, k: number): string {
@@ -2091,8 +2416,7 @@ export function animateSlideXml(xml: string, morphMs = 1000): string {
             (builds.length ? '<p:bldLst>' + builds.join('') + '</p:bldLst>' : '') +
             '</p:timing>';
     }
-    // Into the first slide of a new part of the lesson the move is slower, so the class can read the part's name.
-    const add = morph(xml.includes('name="!!partstart"') ? 1200 : morphMs) + timing;
+    const add = morph(morphMs) + timing;
     const at = xml.indexOf('</p:clrMapOvr>');
     if (at >= 0) return xml.slice(0, at + 14) + add + xml.slice(at + 14);
     return xml.replace('</p:sld>', add + '</p:sld>');

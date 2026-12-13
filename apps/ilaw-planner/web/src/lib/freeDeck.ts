@@ -4,9 +4,10 @@
 // examples step by step, signposts between the parts).
 import PptxGenJS from 'pptxgenjs';
 import type { PictureRef } from '../types';
-import { SLIDE_LAYOUTS, answerLines, guessTheme, splitAnswer, themeById } from './slides';
+import { SLIDE_LAYOUTS, answerLines, guessTheme, splitAnswer, themeById, withPartTitles } from './slides';
 import type { ComposedSlide, SlideLayout } from './slides';
-import { deckFromSlides, finishDeck, loadDesignArt, slidePictures } from './pptxExport';
+import { decodePictures, deckFromSlides, finishDeck, loadDesignArt, slidePictures } from './pptxExport';
+import { lessonArt } from './lessonArt';
 import { photoMainColor, themeFromColor } from './palette';
 import type { DesignId } from './designs';
 
@@ -118,7 +119,7 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
             out.push({ ...base, minutes: undefined, kind: 'answer', layout: 'answer', title: lines.length > 1 ? (fil ? 'Mga Sagot' : 'Answers') : fil ? 'Sagot' : 'Answer', bullets: lines, question: '', notes: '', prompt: inQ.question || x.title });
         }
     });
-    return out;
+    return withPartTitles(out, language);
 }
 
 /** The finished .pptx of a free deck, in a design and style, with its photos (data URLs by picture id). */
@@ -140,7 +141,10 @@ export async function freeDeckFile(
     const main = photo ? await photoMainColor(photo).catch(() => null) : null;
     if (main) theme = themeFromColor(main, theme);
     const footer = fd.title + (fd.subtitle ? ' · ' + fd.subtitle : '');
-    deckFromSlides(pptx, slides, theme, footer.slice(0, 90), await slidePictures(pics), language, style, 0, board, design, await loadDesignArt(design));
+    const small = await slidePictures(pics);
+    const [designArt, lesson] = await Promise.all([loadDesignArt(design), lessonArt({ design, title: fd.title + (fd.subtitle ? ' (' + fd.subtitle + ')' : ''), subject: fd.subject || '', grade: fd.gradeLevel || '' })]);
+    await decodePictures([...Object.values(small), lesson.cover || '', lesson.wide || '', ...(lesson.parts || [])]);
+    deckFromSlides(pptx, slides, theme, footer.slice(0, 90), small, language, style, 0, board, design, designArt, lesson);
     const data = (await pptx.write({ outputType: 'arraybuffer' })) as ArrayBuffer;
     return finishDeck(data, style);
 }

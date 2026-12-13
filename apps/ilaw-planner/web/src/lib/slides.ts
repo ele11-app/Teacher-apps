@@ -463,7 +463,7 @@ function separateAnswer(s: AiSlide, language: string): AiSlide {
 
 // ---------- The full deck ----------
 
-export type SlideKind = 'title' | 'objectives' | 'lesson' | 'answer' | 'check' | 'exit' | 'testIntro' | 'test' | 'ptask' | 'keyDivider' | 'key';
+export type SlideKind = 'title' | 'objectives' | 'lesson' | 'answer' | 'check' | 'exit' | 'testIntro' | 'test' | 'ptask' | 'keyDivider' | 'key' | 'partTitle';
 
 export interface ComposedSlide {
     kind: SlideKind;
@@ -1362,6 +1362,27 @@ export function composeDeck(d: PlanData, k: number): ComposedSlide[] | null {
     out.forEach((x) => {
         const ph = x.phase >= 0 ? sp.flow[x.phase] : null;
         if (ph && x.tag === ph.phase && x.kind !== 'title') x.minutes = ph.minutes;
+    });
+    return withPartTitles(out, d.form.language);
+}
+
+/**
+ * A title slide opens each part of the lesson ("Part 2 of 4 · 10 minutes", the part's name, big): the class sees
+ * where the lesson is going, for as long as the teacher wants (not a name flying by between slides).
+ */
+export function withPartTitles(slides: ComposedSlide[], language: string): ComposedSlide[] {
+    const fil = language === 'Filipino';
+    const groups = deckGroups(slides).filter((g) => g.key !== 'intro' && g.key !== 'key' && !!g.label);
+    if (groups.length < 2) return slides;
+    const starts = new Map(groups.map((g, i) => [g.cards[0], i]));
+    const out: ComposedSlide[] = [];
+    slides.forEach((x, i) => {
+        const gi = starts.get(i);
+        if (gi !== undefined && x.kind !== 'partTitle') {
+            const part = (fil ? 'Bahagi ' : 'Part ') + (gi + 1) + (fil ? ' ng ' : ' of ') + groups.length + (x.minutes ? ' · ' + x.minutes + (fil ? ' minuto' : ' minutes') : '');
+            out.push({ kind: 'partTitle', phase: x.phase, layout: 'divider', tag: x.tag, title: groups[gi].label, bullets: [part], question: '', notes: '', minutes: x.minutes });
+        }
+        out.push(x);
     });
     return out;
 }
