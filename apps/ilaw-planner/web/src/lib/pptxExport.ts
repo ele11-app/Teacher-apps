@@ -190,6 +190,9 @@ export const DESIGN_ART: Record<DesignId, string[]> = {
 /** Marks a picture to be shown in black and white (the finished file gets PowerPoint's grayscale effect). */
 const GRAY_PIC = 'ilaw-gray';
 
+/** How far a move zooms out: the slides shrink to this share of the screen. */
+const MOVE_ZOOM = 0.7;
+
 /** Marks a design's decoration (paper, tape, clips...): a card on the move shows its photos but not these. */
 const ART_PIC = 'ilaw-art';
 
@@ -1485,12 +1488,6 @@ function onCard(cam: Cam, card: Pose, x: number, y: number, w: number, h: number
     return { x: c.x - (w * f) / 2, y: c.y - (h * f) / 2, w: w * f, h: h * f, rotate: angle(rot + card.r - cam.r) };
 }
 
-/** A box on the board (its center, size and turn) placed on the screen. */
-function onBoard(cam: Cam, cx: number, cy: number, w: number, h: number, rot = 0): Placed {
-    const c = toScreen(cam, cx, cy);
-    return { x: c.x - (w * cam.s) / 2, y: c.y - (h * cam.s) / 2, w: w * cam.s, h: h * cam.s, rotate: angle(rot - cam.r) };
-}
-
 /** For pptxgenjs: inches (EMU when far) and the turn. */
 function pos(p: Placed) {
     return { x: inch(p.x), y: inch(p.y), w: inch(p.w), h: inch(p.h), rotate: p.rotate };
@@ -1713,24 +1710,10 @@ function journeyDeck(
     const cams: Cam[] = stops.map((st, i) => {
         const p = poses[i];
         if ('card' in st) return { x: p.x, y: p.y, r: p.r, s: 1.003 / p.k };
+        // Zoomed out only a little: the slides at about 70% of the screen, the two side by side, each partly at an edge.
         const a = cardPose(st.from);
         const b = cardPose(st.to);
-        const pts: { x: number; y: number }[] = [];
-        [a, b].forEach((c) =>
-            [
-                [-W / 2, -H / 2],
-                [W / 2, -H / 2],
-                [-W / 2, H / 2],
-                [W / 2, H / 2],
-            ].forEach(([u, v]) => {
-                const q = turn(u * c.k, v * c.k, c.r);
-                const sp = turn(c.x + q.x - p.x, c.y + q.y - p.y, -p.r);
-                pts.push(sp);
-            }),
-        );
-        const bw = Math.max(...pts.map((q) => Math.abs(q.x))) * 2;
-        const bh = Math.max(...pts.map((q) => Math.abs(q.y))) * 2;
-        return { x: p.x, y: p.y, r: p.r, s: Math.min((W * 0.9) / bw, (H * 0.9) / bh) };
+        return { x: p.x, y: p.y, r: p.r, s: MOVE_ZOOM / Math.max(a.k, b.k) };
     });
 
     // The background picture on a move: bigger than the screen, turned with the camera.
@@ -1791,23 +1774,29 @@ function journeyDeck(
         const prevStop = stops[i - 1] as { card: number; frame: number };
         draw(cardOnBoard(slide, cam, a, st.from, false, cardColor(slides[st.from]), i + 1), slides[st.from], prevStop.frame);
         draw(cardOnBoard(slide, cam, b, st.to, false, cardColor(slides[st.to]), i + 1), slides[st.to], 0);
-        // A new part of the lesson: its name on a dark label on the route, between the two cards.
+        if (photoCredit) {
+            slide.addText(photoCredit, { x: 0.25, y: H - 0.27, w: W - 0.5, h: 0.24, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, shadow: { type: 'outer', color: '000000', opacity: 0.8, blur: 2, offset: 1, angle: 45 }, objectName: '!!bgcredit' });
+        }
+        // A new part of the lesson: its name on a dark label in the middle of the screen, on top of the cards, at a size
+        // the class can read (it does not shrink with the zoom).
         const gi = groupOf(st.to);
         if (gi >= 0 && groups[gi].cards[0] === st.to && groupOf(st.from) !== gi && partGroups.includes(gi)) {
             const g = groups[gi];
             const first = slides[g.cards[0]];
             const label = SK.upper ? g.label.toUpperCase() : g.label;
-            const top = (fil ? 'BAHAGI ' : 'PART ') + (partGroups.indexOf(gi) + 1) + (fil ? ' NG ' : ' OF ') + partGroups.length + (first.minutes ? ' · ' + first.minutes + (fil ? ' MIN' : ' MIN') : '');
-            const lw = Math.min(11, Math.max(5.5, label.length * 0.36 + 2));
-            const c = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-            const box = (dy: number, bw: number, bh: number) => pos(onBoard(cam, c.x + turn(0, dy, (a.r + b.r) / 2).x, c.y + turn(0, dy, (a.r + b.r) / 2).y, bw, bh, (a.r + b.r) / 2));
-            slide.addShape('roundRect', { ...box(0, lw, 2.2), rectRadius: 1.1 * cam.s, fill: { color: theme.dark }, line: { type: 'none' }, shadow: { type: 'outer', color: '000000', opacity: 0.35, blur: 10 * cam.s, offset: 4 * cam.s, angle: 90 }, objectName: '!!pill' + i });
-            slide.addText(top, { ...box(-0.55, lw - 0.8, 0.5), fontFace: FONT, fontSize: 15 * cam.s, bold: true, charSpacing: 2 * cam.s, color: theme.pop || theme.highlight, align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltop' + i });
-            slide.addText(label, { ...box(0.3, lw - 0.8, 1.1), fontFace: SK.id === 'editorial' ? FONT : SK.head, italic: !!SK.italic, bold: true, fontSize: Math.min(44, ((lw - 1) * 120) / Math.max(1, label.length)) * cam.s, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, fit: 'shrink', objectName: '!!pilltxt' + i });
+            const top = (fil ? 'BAHAGI ' : 'PART ') + (partGroups.indexOf(gi) + 1) + (fil ? ' NG ' : ' OF ') + partGroups.length + (first.minutes ? ' · ' + first.minutes + (fil ? ' MINUTO' : ' MINUTES') : '');
+            const face = SK.id === 'editorial' ? 'Arial Black' : SK.head;
+            const fs = 30;
+            // Width from the real letter widths (Arial Black's table, a little wider for safety), at most 11 inches.
+            const tw = Math.min(10, (headWidth(label, fs) * (face === 'Arial Black' ? 1 : 0.95)) / 72);
+            const lw = Math.max(5, tw + 1.4);
+            const lh = 1.55;
+            const lx = (W - lw) / 2;
+            const ly = (H - lh) / 2;
+            slide.addShape('roundRect', { x: lx, y: ly, w: lw, h: lh, rectRadius: lh / 2, fill: { color: theme.dark }, line: { color: 'FFFFFF', width: 2 }, shadow: { type: 'outer', color: '000000', opacity: 0.45, blur: 12, offset: 4, angle: 90 }, objectName: '!!pill' + i });
+            slide.addText(top, { x: lx + 0.4, y: ly + 0.18, w: lw - 0.8, h: 0.36, fontFace: FONT, fontSize: 14, bold: true, charSpacing: 2, color: theme.pop || theme.highlight || 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltop' + i });
+            slide.addText(label, { x: lx + 0.4, y: ly + 0.56, w: lw - 0.8, h: 0.82, fontFace: face, italic: !!SK.italic, bold: face !== 'Arial Black', fontSize: tw >= 10 ? Math.max(18, Math.floor((fs * 10) / ((headWidth(label, fs) * 1.0) / 72))) : fs, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, objectName: '!!pilltxt' + i });
             slide.addNotes(g.label + (first.minutes ? ' (' + first.minutes + ' min)' : ''));
-        }
-        if (photoCredit) {
-            slide.addText(photoCredit, { x: 0.25, y: H - 0.27, w: W - 0.5, h: 0.24, fontFace: FONT, fontSize: 8, color: 'FFFFFF', align: 'right', valign: 'middle', margin: 0, shadow: { type: 'outer', color: '000000', opacity: 0.8, blur: 2, offset: 1, angle: 45 }, objectName: '!!bgcredit' });
         }
     };
 
