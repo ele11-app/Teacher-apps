@@ -1,0 +1,16 @@
+PASS Page loads — {"title":"Tectokimic","rootChildren":2,"textLength":322,"href":"https://appassets.androidplatform.net/www/index.html"}
+PASS Runs as Android app — object / true
+PASS No outside requests
+PASS Files inside the APK load — icon.svg 200 1695 | manifest.json 200 433 | icon.svg 200 1695 | manifest.json 200 433 | android-bridge.js 200 2379 | earth-blue-marble.jpg 200 1461877 | earth-water.png 200 430200
+PASS Camera opens — ok camera2 0, facing back
+PASS Download is saved to Downloads — app-download-test.txt
+PASS Pop-up messages show — closed after 3487 ms
+PASS Back button goes back inside the app — before #back-check, after (none), app open true
+PASS Earth pictures for the globes are inside the app — earth-blue-marble.jpg 200 1461877 | earth-topology.png 200 378243 | earth-night.jpg 200 715000 | earth-water.png 200 430200
+PASS 3D globe draws on the home screen — webgl 906x906 lost=false
+PASS Lessons open (Earth's Layers) — Lesson 2 · Earth's Layers
+PASS Saved data survives a restart — kept
+Tabs: ["Satellite","Relief","Night lights","Land vs water","Textbook","Chemical","Mechanical","Continental","Oceanic","Subduction","Collision","Divergent","Transform"]
+PASS Screens open — 13 tabs
+
+13 passed, 0 failed
