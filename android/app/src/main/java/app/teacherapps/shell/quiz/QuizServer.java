@@ -418,7 +418,7 @@ public final class QuizServer {
         return obj("id", a.get("id"), "title", a.get("title"),
                 "instructions", a.containsKey("instructions") ? a.get("instructions") : "",
                 "questions", qs, "showScore", bool(a.get("showScore"), true),
-                "showFeedback", bool(a.get("showFeedback"), false), "minutes", a.get("minutes"));
+                "showFeedback", bool(a.get("showFeedback"), false), "minutes", a.get("minutes"), "timeLimit", a.get("timeLimit"));
     }
 
     // ---------- network addresses ----------
@@ -829,7 +829,28 @@ public final class QuizServer {
             synchronized (lock) {
                 Map<String, Object> a = find(col("activities"), param(req.query, "id"));
                 if (a == null || !bool(a.get("open"), false)) return error("This activity is not open.", 404);
-                return json(publicActivity(a));
+                Map<String, Object> out = publicActivity(a);
+                // A time limit for each learner: the clock starts the first time the learner opens the activity and
+                // is kept here, so reloading the page (or another phone) does not start it again.
+                double limit = num(a.get("timeLimit"), 0);
+                String sid = param(req.query, "student");
+                Map<String, Object> st = sid.isEmpty() ? null : findStudentIgnoreCase(sid);
+                if (limit > 0 && st != null) {
+                    Map<String, Object> starts = map(db.get("starts"));
+                    if (starts == null) {
+                        starts = new LinkedHashMap<>();
+                        db.put("starts", starts);
+                    }
+                    String key = str(st.get("id")) + "|" + str(a.get("id"));
+                    double nowMs = (double) System.currentTimeMillis();
+                    if (!(starts.get(key) instanceof Number)) {
+                        starts.put(key, nowMs);
+                        save();
+                    }
+                    out.put("endsAt", num(starts.get(key), nowMs) + limit * 60000);
+                    out.put("now", nowMs);
+                }
+                return json(out);
             }
         }
         if (p.startsWith("/api/teacher/")) {
@@ -985,6 +1006,9 @@ public final class QuizServer {
             sub.putAll(grade(a, answers, null));
             if (prev != null) col("submissions").remove(prev);
             col("submissions").add(sub);
+            // the learner's clock is done (a retake, when allowed, starts a new one)
+            Map<String, Object> starts = map(db.get("starts"));
+            if (starts != null) starts.remove(str(st.get("id")) + "|" + str(a.get("id")));
             save();
             SubmitListener listener = submitListener;
             if (listener != null) {

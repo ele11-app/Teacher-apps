@@ -221,7 +221,10 @@ Answer: photosynthesis | photo synthesis
       <button class="ghost" id="btnEdBack">&larr; Back</button>
       <label>Title</label><input id="edTitle" placeholder="e.g. Science Quiz 1: Plant Parts">
       <label>Instructions (optional)</label><textarea id="edInstr" placeholder="e.g. Read each question carefully."></textarea>
+      <label>Time limit for each learner (minutes, optional)</label><input id="edLimit" type="number" min="1" max="180" placeholder="No limit" style="max-width:140px">
+      <div class="small muted">Each learner's clock starts when they open the quiz. When time runs out, their answers are submitted automatically.</div>
       <label>Minutes for group play (optional)</label><input id="edMin" type="number" min="1" max="120" placeholder="10" style="max-width:140px">
+      <div class="small muted">When a group's time runs out, the group's answers are submitted automatically.</div>
     </div>
     <div class="card">
       <h2>Questions</h2>
@@ -524,7 +527,7 @@ function renderActs(){
   $('#actList').innerHTML=S.activities.length?S.activities.map(a=>{
     const n=S.submissions.filter(s=>s.activityId===a.id).length;
     const ix=a.questions.filter(q=>K.isInteractive(q.type)).length;
-    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+' · '+n+' submitted</div>'+
+    return '<div class="list-item" style="flex-wrap:wrap"><div class="grow" style="min-width:180px"><b>'+esc(a.title)+'</b> <span class="pill '+(a.open?'open':'closed')+'">'+(a.open?'Open':'Closed')+'</span>'+(a.source&&a.source.app==='ilaw'?' <span class="pill">from ILAW</span>':'')+'<div class="small muted">'+a.questions.length+' questions'+(ix?' ('+ix+' interactive)':'')+(a.timeLimit?' · ⏱ '+a.timeLimit+' min each':'')+' · '+n+' submitted</div>'+
       '<div class="small" style="margin-top:6px"><label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showScore" data-id="'+a.id+'"'+(a.showScore!==false?' checked':'')+'> Show score to students</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="allowRetake" data-id="'+a.id+'"'+(a.allowRetake?' checked':'')+'> Allow retake</label> &nbsp; <label style="display:inline;font-weight:400"><input type="checkbox" style="width:auto" data-tg="showFeedback" data-id="'+a.id+'"'+(a.showFeedback?' checked':'')+'> 📖 Learners can review their answers with corrections</label></div></div>'+
       '<div class="row"><button data-open="'+a.id+'" class="'+(a.open?'secondary':'')+'">'+(a.open?'Close':'Open')+'</button><button class="secondary" data-pv="'+a.id+'">👀 Preview</button><button class="secondary" data-grp="'+a.id+'">👥 Group play</button><button class="ghost" data-ed="'+a.id+'">Edit</button>'+(n?'<button class="ghost" data-res="'+a.id+'">'+(a.source&&a.source.app==='ilaw'?'⇢ Results to ILAW':'⬇ Results file')+'</button>':'')+'<button class="danger" data-del="'+a.id+'" data-arm="act:'+a.id+'">Delete</button>'+(n?'<button class="secondary" data-see="'+a.id+'">✅ See work ('+countWork(a.id)+')</button>':'')+'</div></div>'}).join(''):'<p class="muted">No activities yet. Tap “New activity”, or Import one from ILAW Planner.</p>';
   $('#actList').querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{GR_PICK=b.dataset.grp;tab('groups')});
@@ -544,7 +547,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 function editAct(a){
   if(topScreen().v!=='edit')push({v:'edit'});
   EDIT=a?JSON.parse(JSON.stringify(a)):{title:'',instructions:'',questions:[],open:false,showScore:true};
-  $('#edTitle').value=EDIT.title;$('#edInstr').value=EDIT.instructions||'';$('#edMin').value=EDIT.minutes||'';msg('#edMsg','');
+  $('#edTitle').value=EDIT.title;$('#edInstr').value=EDIT.instructions||'';$('#edMin').value=EDIT.minutes||'';$('#edLimit').value=EDIT.timeLimit||'';msg('#edMsg','');
   $('#actListView').classList.add('hide');$('#actEditView').classList.remove('hide');drawQs();window.scrollTo(0,0);
 }
 // text forms of the simple interactive items (ids are kept for lines that did not change, so scores stay)
@@ -834,7 +837,7 @@ $('#btnImpSave').onclick=async()=>{
 };
 $('#btnEdBack').onclick=()=>goBack();
 $('#btnSaveAct').onclick=async()=>{
-  EDIT.title=$('#edTitle').value.trim();EDIT.instructions=$('#edInstr').value.trim();EDIT.minutes=parseFloat($('#edMin').value)||undefined;
+  EDIT.title=$('#edTitle').value.trim();EDIT.instructions=$('#edInstr').value.trim();EDIT.minutes=parseFloat($('#edMin').value)||undefined;EDIT.timeLimit=parseFloat($('#edLimit').value)||undefined;
   if(!EDIT.title) return msg('#edMsg','Please add a title.','err');
   if(!EDIT.questions.length) return msg('#edMsg','Please add at least one question.','err');
   for(const [i,q] of EDIT.questions.entries()){

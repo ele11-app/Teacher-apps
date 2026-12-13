@@ -10,25 +10,44 @@
 <script src="/geo-land.js"></script>
 <script src="/activity-kit.js"></script>
 <style>
-.timer{position:sticky;top:52px;z-index:4;background:#1f2a37;color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 12px;display:flex;align-items:center;gap:10px;font-weight:700}
-.timer .bar{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}.timer .bar i{display:block;height:100%;background:#f3c623}
-.timer.late{background:#b42318}
-.team{border-radius:14px;color:#fff;padding:14px 16px;margin-bottom:14px}
+.timer{position:sticky;top:64px;z-index:4;background:var(--grain),linear-gradient(#2c3b4c,#1f2a37);color:#fff;border-radius:14px 12px 15px 13px;padding:9px 14px;margin:0 10px 16px 0;display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),4px 5px 0 -1px #a9b7c8,4px 6px 3px -1px rgba(0,0,0,.18),0 10px 16px -8px rgba(0,0,0,.45)}
+.timer .bar{flex:1;height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}.timer .bar i{display:block;height:100%;background:var(--grain),#f3c623;transition:width 1s linear}
+.timer.late{background:var(--grain),linear-gradient(#c8402e,#a52418);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),4px 5px 0 -1px #f3aea4,4px 6px 3px -1px rgba(0,0,0,.18),0 10px 16px -8px rgba(0,0,0,.45);animation:tPulse 1s ease-in-out infinite}
+@keyframes tPulse{50%{transform:scale(1.015)}}
+/* one item per page */
+.take-head .prog-n{font-weight:800;color:var(--brand);font-size:15px;background:var(--brand2);border-radius:99px;padding:4px 12px;box-shadow:0 2px 0 var(--sheet1)}
+.prog{height:9px;border-radius:5px;background:#ece3d2;box-shadow:inset 0 1px 2px rgba(80,55,25,.2);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--grain),linear-gradient(90deg,#5aa27a,#2f6f4f);transition:width .3s}
+.pager{position:sticky;bottom:0;z-index:4;display:flex;gap:12px;justify-content:space-between;padding:12px 4px calc(12px + env(safe-area-inset-bottom));margin:0 -4px}
+.pager::before{content:'';position:absolute;inset:0 -12px;z-index:-1;background:var(--grain),rgba(239,230,212,.94);box-shadow:0 -6px 12px -6px rgba(60,40,15,.35);border-radius:16px 16px 0 0}
+.pager button{flex:1;max-width:48%;padding:14px;font-size:17px}
+.pager #btnNext:only-child{max-width:none}
+#tQs.locked{pointer-events:none;opacity:.6}
+.qcard.in-next{animation:inNext .28s ease-out}.qcard.in-prev{animation:inPrev .28s ease-out}
+@keyframes inNext{from{opacity:0;transform:translateX(28px) rotate(.6deg)}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-28px) rotate(-.6deg)}}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px;margin:12px 6px 4px 0}
+.sum-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;font-size:13px}
+.sum-item b{font-size:22px}
+.sum-item.done{background:var(--grain),linear-gradient(#ebf4ed,#dceadf);color:var(--good);box-shadow:inset 0 1px 0 #fff,0 3px 0 #b5d0bd,0 6px 9px -3px rgba(30,50,35,.25)}
+.sum-item.blank{background:var(--grain),#fff4e5;color:var(--warn);box-shadow:inset 0 1px 0 #fff,0 3px 0 #f0cf9e,0 6px 9px -3px rgba(120,60,10,.25)}
+.team{border-radius:18px 15px 19px 14px/15px 19px 14px 18px;color:#fff;padding:16px 18px;margin:0 10px 24px 0;background-image:var(--grain)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),4px 5px 0 -1px rgba(255,255,255,.55),4px 6px 3px -1px var(--shade),8px 10px 0 -2px var(--sheet2),0 18px 26px -14px rgba(60,40,15,.5)}
 .team h2{margin:0;font-size:22px}
 .roles{display:grid;gap:6px;margin-top:10px}
 .role{background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px;font-size:14px}
 .role b{font-size:15px}
-.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.qcard{background:var(--paper);border:0;border-radius:18px 15px 19px 14px/15px 19px 14px 18px;padding:18px;margin:0 10px 24px 0;box-shadow:var(--stack)}
 .wait{font-size:42px;text-align:center;margin:6px 0}
 /* review: a learner's own answers with corrections and feedback */
-.rv-strip{position:sticky;top:52px;z-index:4;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:6px 0 8px;margin:0 0 6px;scrollbar-width:none}
+.rv-strip{position:sticky;top:64px;z-index:4;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:6px 0 8px;margin:0 0 6px;scrollbar-width:none}
 .rv-strip button{flex:0 0 auto;min-width:46px;padding:8px 10px;border-radius:12px;font-size:16px;background:#f1eeea;color:var(--ink)}
 .rv-strip button.good,.rv-mark.good{background:#dcf2e4;color:#1d7a46}.rv-strip button.bad,.rv-mark.bad{background:#fde8e6;color:#b42318}
 .rv-strip button.part,.rv-mark.part{background:#fff1e0;color:#b54708}.rv-strip button.todo,.rv-mark.todo{background:#eef3fb;color:#24456e}
 .rv-filter{display:flex;gap:8px;margin-top:12px}
 .rv-filter button{flex:1;padding:10px;font-size:15px;background:#f1eeea;color:var(--ink)}
 .rv-filter button.on{background:var(--brand);color:#fff}
-.rvq{border-left:6px solid var(--line);scroll-margin-top:118px}
+.rvq{border-left:6px solid var(--line);scroll-margin-top:130px}
 .rvq.good{border-left-color:#2b8a3e}.rvq.bad{border-left-color:#c92a2a}.rvq.part{border-left-color:#e8590c}.rvq.todo{border-left-color:#4a6fa5}
 .rvq .ak-item{font-size:17px;line-height:1.45}
 .rv-mark{display:inline-block;border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;margin-bottom:8px}
@@ -39,7 +58,7 @@
 .top-refresh{background:#fff;color:var(--brand);font-weight:800;font-size:15px;padding:8px 14px;border-radius:20px;flex:0 0 auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .top-refresh.busy{opacity:.6}
 header.top .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:20;background:#1f2a37;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:132px;transform:translateX(-50%);z-index:20;background:#1f2a37;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 /* preview: the teacher shows the class what the activity looks like; nothing is saved */
 .pv-bar{background:#fff4d6;border:2px solid #f0c94d;color:#5c4400;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14.5px;line-height:1.35}
 body:not(.preview) .pv-bar{display:none}
@@ -89,16 +108,19 @@ body:not(.preview) .pv-bar{display:none}
   <!-- Take activity -->
   <section id="vTake" class="hide">
     <div id="timer" class="timer hide"><span id="timerTxt"></span><div class="bar"><i id="timerBar"></i></div></div>
-    <div class="card">
-      <button class="ghost" id="btnBack">&larr; Back</button>
-      <h2 id="tTitle" style="margin-top:12px"></h2>
-      <p id="tInstr" class="muted"></p>
+    <div class="card take-head">
+      <div class="row"><button class="ghost" id="btnBack">&larr; My activities</button><span class="grow"></span><span class="prog-n" id="progN"></span></div>
+      <h2 id="tTitle" style="margin:12px 0 6px"></h2>
+      <p id="tInstr" class="muted" style="margin:0 0 6px"></p>
+      <div class="prog"><i id="progBar"></i></div>
     </div>
     <div id="tQs"></div>
-    <div class="card">
+    <div class="card hide" id="tSummary"></div>
+    <div class="card hide" id="submitCard">
       <div id="takeMsg"></div>
       <button class="big" id="btnSubmit">Submit my answers</button>
     </div>
+    <div class="pager" id="pager"><button class="secondary" id="btnPrev">&larr; Back</button><button id="btnNext">Next &rarr;</button></div>
   </section>
 
   <!-- Result -->
@@ -135,7 +157,7 @@ const K=window.ActivityKit;
 const ROLE_INFO={'Phone handler':['📱','Holds the phone and taps the answers the group agrees on.'],'Reader':['📖','Reads each task aloud to the group.'],
   'Reporter':['🎤','Shares the group\'s answers with the class at the end.'],'Checker':['✅','Makes sure everyone agrees before the group moves on.'],
   'Recorder':['✍️','Writes the group\'s answers on paper.'],'Member':['🙋','Gives ideas and helps solve each task.']};
-let ME=null, TEAM=null, ACT=null, answers={}, hints=[], CTRL=[], draftKey='', poller=0, timerTick=0, SESSION=null;
+let ME=null, TEAM=null, ACT=null, answers={}, hints=[], CTRL=[], draftKey='', poller=0, timerTick=0, SESSION=null, CUR=0, AUTO=false, WARNED=false;
 const VIEWS=['vLogin','vList','vTeam','vTake','vDone','vReview'];
 function show(v){VIEWS.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0);topRefreshShown()}
 /** The Refresh button at the top: after the learner (or group) has submitted. */
@@ -240,8 +262,11 @@ function renderList(d,quiet){
 }
 async function openAct(id){
   stopTimers();
-  let a;try{a=await api('/api/activity?id='+encodeURIComponent(id))}catch(e){alertMsg(e.message);return}
+  let a;try{a=await api('/api/activity?id='+encodeURIComponent(id)+'&student='+encodeURIComponent(ME.id))}catch(e){alertMsg(e.message);return}
   take(a,'cq_draft_'+ME.id+'_'+a.id);
+  // a time limit for each learner: the clock was started by the teacher's phone the first time this learner opened it
+  SESSION=a.endsAt?{endsAt:a.endsAt,skew:Date.now()-a.now,minutes:a.timeLimit}:null;
+  startClock();
 }
 function alertMsg(m){if(ME&&!poller)poller=setInterval(refreshList,6000);$('#actList').insertAdjacentHTML('afterbegin','<div class="msg err">'+esc(m)+'</div>')}
 
@@ -251,6 +276,8 @@ function take(a,key){
   let saved={};try{saved=JSON.parse(store.get(key)||'{}')}catch(e){}
   answers=saved.answers||saved;hints=saved.hints||[];
   if(typeof answers!=='object'||!answers) answers={};
+  const at=typeof saved.at==='number'?saved.at:0;
+  AUTO=false;WARNED=false;$('#tQs').classList.remove('locked');
   $('#tTitle').textContent=ACT.title;
   $('#tInstr').textContent=ACT.instructions||'';
   CTRL.forEach(c=>c&&c.destroy&&c.destroy());CTRL=[];
@@ -258,14 +285,48 @@ function take(a,key){
   ACT.questions.forEach((q,i)=>{
     const card=document.createElement('div');card.className='qcard';card.dataset.q=q.id;box.appendChild(card);
     CTRL[i]=K.render(card,q,{number:i+1,value:answers[q.id],hintUsed:hints.includes(q.id),
-      onChange:v=>{answers[q.id]=v;saveDraft();sendProgress()},
+      onChange:v=>{answers[q.id]=v;saveDraft();sendProgress();progress()},
       onHint:id=>{if(!hints.includes(id))hints.push(id);saveDraft()}});
   });
   $('#takeMsg').innerHTML='';$('#btnSubmit').textContent=TEAM?'Submit our group\'s answers':'Submit my answers';$('#btnSubmit').dataset.confirm='';
   $('#btnBack').classList.toggle('hide',!!TEAM);
+  if(!TEAM)SESSION=null;
   show('vTake');
+  go(Math.min(at,CTRL.length),0);
 }
-function saveDraft(){if(draftKey)store.set(draftKey,JSON.stringify({answers,hints}))}
+function saveDraft(){if(draftKey)store.set(draftKey,JSON.stringify({answers,hints,at:CUR}))}
+// ---------- one item per page ----------
+function progress(){
+  const n=CTRL.length||1;
+  $('#progBar').style.width=Math.round(answeredCount()/n*100)+'%';
+}
+/** Shows item i (0..n-1), or the page to check and submit (n). dir: 1 forward, -1 back (the slide-in side). */
+function go(i,dir){
+  const n=CTRL.length;
+  CUR=Math.max(0,Math.min(n,i));
+  const cards=document.querySelectorAll('#tQs .qcard');
+  cards.forEach((c,k)=>{c.classList.toggle('hide',k!==CUR);c.classList.remove('in-next','in-prev')});
+  if(cards[CUR]&&dir){void cards[CUR].offsetWidth;cards[CUR].classList.add(dir>0?'in-next':'in-prev')}
+  const end=CUR===n;
+  $('#tSummary').classList.toggle('hide',!end);$('#submitCard').classList.toggle('hide',!end);
+  $('#tInstr').classList.toggle('hide',CUR!==0||!ACT.instructions);
+  $('#progN').textContent=end?'Check and submit':'Item '+(CUR+1)+' of '+n;
+  $('#btnPrev').style.visibility=CUR===0?'hidden':'';
+  $('#btnNext').classList.toggle('hide',end);
+  $('#btnNext').innerHTML=CUR===n-1?'Finish &#10003;':'Next &rarr;';
+  if(end)summary();
+  progress();saveDraft();
+  window.scrollTo(0,0);
+  setTimeout(()=>{if(window.ActivityKit)ActivityKit.fit(document.body);fitPreview()},40);
+}
+function summary(){
+  const n=CTRL.length,done=answeredCount(),who=TEAM?'Your group':'You';
+  $('#tSummary').innerHTML='<h2 style="margin-top:0">Check before you submit</h2><p class="muted" style="margin-top:0">'+who+' answered <b>'+done+' of '+n+'</b>.'+(done<n?' Tap a blank item to go back to it.':' Tap any item to look at it again.')+'</p>'+
+    '<div class="sum-grid">'+ACT.questions.map((q,i)=>{const ok=CTRL[i]&&CTRL[i].answered();return '<button class="sum-item '+(ok?'done':'blank')+'" data-go="'+i+'"><b>'+(i+1)+'</b><span>'+(ok?'&#10003; answered':'blank')+'</span></button>'}).join('')+'</div>';
+  $('#tSummary').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go,-1));
+}
+$('#btnNext').onclick=()=>go(CUR+1,1);
+$('#btnPrev').onclick=()=>go(CUR-1,-1);
 const answeredCount=()=>CTRL.filter(c=>c&&c.answered()).length;
 let progTimer=0;
 function sendProgress(){
@@ -300,18 +361,35 @@ $('#btnSubmit').onclick=async()=>{
     b.disabled=false;return;
   }
   try{
-    const r=TEAM?await api('/api/group/submit',{token:TEAM.token,answers:packed()}):await api('/api/submit',{activityId:ACT.id,studentId:ME.id,answers:packed()});
+    const r=await send();
     store.del(draftKey);
     showDone(r,ACT.showFeedback);
   }catch(e){$('#takeMsg').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';b.dataset.confirm='';b.textContent='Submit'}
   b.disabled=false;
 };
-function showDone(r,fb){
+const send=()=>TEAM?api('/api/group/submit',{token:TEAM.token,answers:packed()}):api('/api/submit',{activityId:ACT.id,studentId:ME.id,answers:packed()});
+/** Time is up: the answers so far are submitted by themselves (tried again until the teacher's phone answers). */
+function autoSubmit(){
+  if(AUTO||PREVIEW||shown()!=='vTake')return;
+  AUTO=true;
+  $('#tQs').classList.add('locked');$('#pager').classList.add('hide');$('#submitCard').classList.add('hide');
+  $('#timerTxt').textContent='⏰ Time\'s up! Sending '+(TEAM?'your group\'s':'your')+' answers…';
+  const tryIt=async()=>{
+    if(shown()!=='vTake')return;
+    try{const r=await send();store.del(draftKey);showDone(r,ACT.showFeedback,true)}
+    catch(e){
+      if(/already submitted|ended|closed|not open/i.test(e.message)){stopTimers();$('#doneBody').innerHTML='<div class="msg info">'+esc(e.message)+'</div>';$('#doneNote').innerHTML='';$('#doneFb').classList.add('hide');show('vDone')}
+      else setTimeout(tryIt,4000);
+    }
+  };
+  tryIt();
+}
+function showDone(r,fb,timeUp){
   $('#doneBody').innerHTML=r&&r.score!=null?
     '<p class="muted">'+(TEAM?'Your group\'s score':'Your score')+'</p><div class="score">'+r.score+' / '+r.max+'</div>'+(r.pending?'<p class="muted">Some answers will be checked by your teacher.</p>':''):
     '<p class="muted">Your teacher will share the score later.</p>';
   $('#doneFb').classList.toggle('hide',!fb);$('#btnFeedback').classList.remove('rv-new');
-  $('#doneNote').innerHTML=fb?'':'<p class="small muted">When your teacher opens the review, a button to see your answers with corrections appears here and in your list of activities.</p>';
+  $('#doneNote').innerHTML=(timeUp?'<div class="msg info">⏰ Time ran out, so '+(TEAM?'your group\'s':'your')+' answers were submitted automatically.</div>':'')+(fb?'':'<p class="small muted">When your teacher opens the review, a button to see your answers with corrections appears here and in your list of activities.</p>');
   $('#btnDoneBack').textContent=PREVIEW?'↺ Try again':TEAM?'Back to our group':'Back to activities';
   stopTimers();
   if(PREVIEW){$('#doneNote').innerHTML='<p class="small muted">Learners see this screen after they submit. The button below appears for them only when you let them review their answers.</p>';show('vDone');return}
@@ -445,9 +523,11 @@ function startClock(){
   const tick=()=>{
     const left=SESSION.endsAt-(Date.now()-SESSION.skew);
     const s=Math.max(0,Math.round(left/1000));
-    $('#timerTxt').textContent=left>0?'⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'⏰ Time\'s up! Submit now.';
+    if(!AUTO)$('#timerTxt').textContent=left>0?'⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left':'⏰ Time\'s up!';
     $('#timerBar').style.width=Math.max(0,Math.min(100,left/total*100))+'%';
     el.classList.toggle('late',left<=60000);
+    if(left<=60000&&left>0&&!WARNED&&shown()==='vTake'){WARNED=true;toast('⏰ 1 minute left! Your answers will be submitted when time runs out.')}
+    if(left<=0)autoSubmit();
   };
   tick();timerTick=setInterval(tick,1000);
 }
