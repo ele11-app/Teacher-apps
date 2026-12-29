@@ -1,4 +1,6 @@
 // Builds the PowerPoint (.pptx) of one session in the browser from composeDeck (no AI, nothing sent anywhere).
+import { mathDeep, mathLinear } from './mathText';
+import { mathSlideXml } from './mathRender';
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
@@ -2441,7 +2443,7 @@ export function animateSlideXml(xml: string, morphMs = 1000): string {
 
 /** The finished .pptx of session k (with transitions and animations), or null when it has no slides yet. */
 export async function deckFile(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey', design?: DesignId): Promise<ArrayBuffer | null> {
-    const pptx = await buildDeck(d, k, pics, style, design || designOf(d.form.design).id);
+    const pptx = await buildDeck(mathDeep(d), k, pics, style, design || designOf(d.form.design).id);
     if (!pptx) return null;
     return finishDeck((await pptx.write({ outputType: 'arraybuffer' })) as ArrayBuffer, style);
 }
@@ -2513,7 +2515,7 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
         const names = Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
         for (const n of names) {
             const xml = await zip.file(n)!.async('string');
-            zip.file(n, animateSlideXml(grayPictures(fixTablePositions(cleanShapes(cleanXml(xml)))), style === 'journey' ? 900 : 1000));
+            zip.file(n, mathSlideXml(animateSlideXml(grayPictures(fixTablePositions(cleanShapes(cleanXml(xml)))), style === 'journey' ? 900 : 1000)));
         }
         // The package index lists only parts that are in the file (pptxgenjs adds entries for masters it never writes).
         const ct = zip.file('[Content_Types].xml');
@@ -2523,7 +2525,7 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
         }
         // Speaker notes and the presentation's own details are cleaned too.
         for (const n of Object.keys(zip.files).filter((x) => /^(ppt\/notesSlides\/notesSlide\d+|docProps\/(core|app))\.xml$/.test(x))) {
-            zip.file(n, cleanXml(await zip.file(n)!.async('string')));
+            zip.file(n, cleanXml(await zip.file(n)!.async('string')).replace(/>[^<]*[{√][^<]*</g, (x) => '>' + mathLinear(x.slice(1, -1)) + '<'));
         }
         try {
             const media = Object.keys(zip.files).filter((n) => /^ppt\/media\/[^/]+$/.test(n));

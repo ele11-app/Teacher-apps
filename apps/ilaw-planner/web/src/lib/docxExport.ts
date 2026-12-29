@@ -1,6 +1,8 @@
 // Converts the on-screen plan (including the teacher's edits) into a real Word (.docx) file.
-import type { IRunOptions, Paragraph, ParagraphChild, Table, TableCell, TableRow } from 'docx';
+import type { IRunOptions, MathComponent, Paragraph, ParagraphChild, Table, TableCell, TableRow } from 'docx';
 import type { PaperKey } from './exportDoc';
+import { parseMath } from './mathRender';
+import type { MathNode } from './mathRender';
 
 type Docx = typeof import('docx');
 type Block = Paragraph | Table;
@@ -52,6 +54,11 @@ class Converter {
             out.push(new d.TextRun({ text: '', break: 1 }));
             return;
         }
+        const formula = node.classList.contains('mx') ? node.getAttribute('data-m') : null;
+        if (formula) {
+            out.push(new d.Math({ children: this.math(parseMath(formula)) }));
+            return;
+        }
         const next: RunStyle = { ...style };
         if (tag === 'b' || tag === 'strong' || node.classList.contains('lbl')) next.bold = true;
         if (tag === 'i' || tag === 'em' || node.classList.contains('muted')) next.italics = true;
@@ -62,6 +69,25 @@ class Converter {
         }
         node.childNodes.forEach((c) => this.runs(c, next, out));
         if (node.classList.contains('ltr')) out.push(new d.TextRun({ text: '   ' }));
+    }
+
+    /** A formula as a Word equation the teacher can edit. */
+    private math(n: MathNode[]): MathComponent[] {
+        const d = this.d;
+        const out: MathComponent[] = [];
+        n.forEach((x, i) => {
+            const next = n[i + 1];
+            if (x.t === 'text') {
+                // an exponent goes on the last letter, number or bracket before it
+                const m = next && next.t === 'sup' ? x.v.match(/^([\s\S]*?)(\([^()]*\)|\S)$/) : null;
+                if (m ? m[1] : x.v) out.push(new d.MathRun(m ? m[1] : x.v));
+                if (m && next.t === 'sup') out.push(new d.MathSuperScript({ children: [new d.MathRun(m[2])], superScript: this.math(next.a) }));
+            }
+            else if (x.t === 'frac') out.push(new d.MathFraction({ numerator: this.math(x.a), denominator: this.math(x.b) }));
+            else if (x.t === 'root') out.push(new d.MathRadical({ children: this.math(x.a), degree: x.n ? [new d.MathRun(x.n.normalize('NFKC'))] : undefined }));
+            else if (!i || n[i - 1].t !== 'text') out.push(new d.MathSuperScript({ children: [new d.MathRun('')], superScript: this.math(x.a) }));
+        });
+        return out;
     }
 
     private runOpts(style: RunStyle): IRunOptions {

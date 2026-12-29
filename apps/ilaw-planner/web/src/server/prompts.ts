@@ -295,6 +295,10 @@ export function readFrame(raw: unknown): FrameIn {
 
 // ---------- prompt builders ----------
 
+/** How formulas are written everywhere. */
+export const MATH_RULE =
+    'MATH AND SCIENCE NOTATION: Write formulas the way they appear in a textbook, with real characters: x², 10⁻³, m/s², v₀, H₂O, √, ×, ÷, ½, ≤, π. Write every fraction with a numerator and a denominator as {top}/{bottom}, which the app draws stacked, e.g. {3}/{4}, v = {d}/{t}, x = {−b ± √(b² − 4ac)}/{2a}; keep units on one line (m/s, kg/m³) and put everything under a root sign in round brackets: √(x + 1), ³√(27). An exponent that is a fraction or a longer expression: x^{2/3}. Never use *, _ or LaTeX in any text (only a "formula" field that the app calculates keeps ^ and *).';
+
 export function systemPrompt(language: string): string {
     const lang = language === 'Filipino'
         ? 'Filipino (use correct, grade-appropriate Filipino; keep technical terms that are commonly taught in English when needed)'
@@ -316,6 +320,7 @@ export function systemPrompt(language: string): string {
         '8. ONE CONSISTENT SET: the lesson plan, learning materials, pictures, slides, sheets and test are one set. Use the same facts, numbers, units, terms, names, categories and examples everywhere, and refer to a material or picture only for what it really contains. Every answer key must match its own question and be correct.',
         '9. TEACHING QUALITY: write like a careful, well-trained teacher. Teach explicitly (explain, model with a worked example, then guided practice, then independent practice); ask questions that move from recall to reasoning; check understanding before moving on and give the expected answers; use realistic timing; and connect the lesson to the learners\' lives. When you list categories, stages or levels that an official body defines (e.g., PAGASA tropical cyclone categories, PHIVOLCS alert levels), use their exact names and values and do not leave any out unless you say that only some are shown.',
         '10. CHECK BEFORE YOU ANSWER: reread your draft against these rules and the task, solve every question you wrote, and fix anything wrong, missing or inconsistent before returning it.',
+        MATH_RULE,
         'Return only JSON that matches the schema. Never leave a required field empty; write "None" if truly not applicable.',
     ].join('\n');
 }
@@ -946,7 +951,8 @@ export function freeDeckPrompt(o: { mode: 'plan' | 'prompt'; text: string; reque
         '- QUESTIONS AND ANSWERS ARE ON SEPARATE SLIDES: a slide that asks something never shows its answer; write the answer in "answer".',
         '- PHOTOS: pictureSearch (2-5 English words) only for slides where a real photo helps (about one slide in three); never for question, steps or example slides.',
         '- Write everything on the slides in ' + (fil ? 'Filipino' : 'English') + '; notes in the same language.',
-        '- Accurate facts only. Never invent names, numbers, dates or quotes.',
+        '- Accurate facts only. Never invent names, numbers, dates or quotes. Solve every problem again before you answer; each step of a solution must follow from the one before, with its units.',
+        '- ' + MATH_RULE,
     ];
     if (o.mode === 'plan')
         return [

@@ -1,5 +1,6 @@
 // The AI behind the app: Google Gemini (free tier), called straight from the phone
 // with the teacher's own free key (saved only on this phone).
+import { mathDeep } from '../lib/mathText';
 
 /** How long one AI request may take (phones on mobile data can be slow). Longer answers get more time (see timeLimit). */
 export const AI_TIME_LIMIT_MS = 45000;
@@ -896,8 +897,9 @@ function readJson(text: string): object {
 }
 
 /** Puts back fixed-choice spellings after Claude (harmless for Gemini answers). */
-function cleanParsed(parsed: unknown, schema: Record<string, unknown> | undefined): unknown {
-    return fixEnums(parsed, schema);
+function cleanParsed(parsed: unknown, schema: Record<string, unknown> | undefined, stack = false): unknown {
+    // Formulas with real characters (mv², not mv^2), for everything the AI writes.
+    return mathDeep(fixEnums(parsed, schema), stack);
 }
 
 // ---------- What the handlers call ----------
@@ -925,6 +927,8 @@ function parseJson(text: string): unknown {
 }
 
 export interface JsonOpts {
+    /** The answer is shown on slides or in the plan, where fractions are drawn stacked (else they stay on one line). */
+    stack?: boolean;
     system: string;
     prompt: string;
     /** A document to read (sent after the prompt). */
@@ -961,7 +965,7 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
         },
         readJson,
     );
-    return cleanParsed(parsed, o.schema);
+    return cleanParsed(parsed, o.schema, o.stack);
 }
 
 /** A structured (JSON) answer about text and pictures sent together (e.g. which photo fits a slide). */

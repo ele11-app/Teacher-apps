@@ -81,12 +81,30 @@ function parseXml(xml: string): Document {
     return new DOMParser().parseFromString(xml, 'application/xml');
 }
 
+/** '^' for a superscript run, '_' for a subscript one, else ''. */
+function raisedOf(run: Element): string {
+    const pr = Array.from(run.children).find((c) => c.localName === 'rPr');
+    const v = pr && Array.from(pr.children).find((c) => c.localName === 'vertAlign');
+    const how = v ? Array.from(v.attributes).map((a) => a.value).join() : '';
+    return how === 'superscript' ? '^' : how === 'subscript' ? '_' : '';
+}
+
 function nodeText(el: Element): string {
     let out = '';
     const walk = (node: Element) => {
         for (const child of Array.from(node.children)) {
             const tag = child.localName;
-            if (tag === 't') {
+            const part = (name: string) => {
+                const x = Array.from(child.children).find((c) => c.localName === name);
+                return x ? nodeText(x) : '';
+            };
+            // Word equations and raised or lowered text, so "mv²" is not read as "mv2"
+            if (tag === 'sSup') out += part('e') + '^(' + part('sup') + ')';
+            else if (tag === 'sSub') out += part('e') + '_{' + part('sub') + '}';
+            else if (tag === 'f' && part('num')) out += '(' + part('num') + ')/(' + part('den') + ')';
+            else if (tag === 'rad') out += 'sqrt(' + part('e') + ')';
+            else if (tag === 'r' && /^[+\-−–]?[\dn]+$/.test(nodeText(child)) && raisedOf(child)) out += raisedOf(child) + '{' + nodeText(child) + '}';
+            else if (tag === 't') {
                 out += child.textContent || '';
             } else if (tag === 'tab' || tag === 'br' || tag === 'cr') {
                 out += ' ';
