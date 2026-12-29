@@ -22,6 +22,7 @@ import {
     GAME_SCHEMA,
     REPORT_ANSWERS_SCHEMA,
     FREE_DECK_SCHEMA,
+    PLAN_SCAN_SCHEMA,
     LOCATE_SCHEMA,
 } from './schemas';
 import {
@@ -29,6 +30,7 @@ import {
     frameCorePrompt,
     frameExtrasPrompt,
     materialsPrompt,
+    scanPrompt,
     pacePrompt,
     ptaskPrompt,
     readFlowSummary,
@@ -290,13 +292,16 @@ export async function handleMaterials(ctx: RouterContext): Promise<RouterRespons
     if (!frame.sessions.length) return error('The lesson frame is missing. Generate the intentions first.', 400);
     const k = Math.round(Number(body.session));
     if (!Number.isFinite(k) || k < 1 || k > frame.sessions.length) return error('Invalid session number.', 400);
+    // A plan that is already written (uploaded, or made in ILAW): the materials follow it.
+    const planText = typeof body.planText === 'string' ? body.planText.trim().slice(0, 60000) : '';
+    const given = planText.length >= 80 ? { text: planText, label: s(body.planLabel, 40), request: s(body.planRequest, 1000) } : null;
     try {
         const materials = await generateJson({
             system: systemPrompt(input.language),
-            prompt: materialsPrompt(input, frame, k, refsOf(body), fixOf(body)),
+            prompt: materialsPrompt(input, frame, k, refsOf(body), fixOf(body), given),
             schema: materialsSchema(sessionStrategies(input, frame, k)),
             stack: true,
-            maxTokens: sessionStrategies(input, frame, k).some((id) => id === 'stations' || id === 'experiment') ? 6500 : 4500,
+            maxTokens: sessionStrategies(input, frame, k).some((id) => id === 'stations' || id === 'experiment') || given ? 6500 : 4500,
             temperature: 0.4,
             fresh: body.fresh === true,
             key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
@@ -644,6 +649,27 @@ export async function handleReportAnswers(ctx: RouterContext): Promise<RouterRes
     }
 }
 
+/** The sessions of an uploaded lesson plan, for the teacher to choose from. */
+export async function handlePlanScan(ctx: RouterContext): Promise<RouterResponse> {
+    const body = bodyOf(ctx);
+    const text = typeof body.text === 'string' ? body.text.trim().slice(0, 60000) : '';
+    if (text.length < 80) return error('The lesson plan has too little text to read. Upload a clearer file or photos.', 400);
+    try {
+        const scan = await generateJson({
+            system: 'You read lesson plans of Filipino teachers in any format and report exactly what they contain. Return only JSON that matches the schema.',
+            prompt: scanPrompt(text),
+            schema: PLAN_SCAN_SCHEMA,
+            maxTokens: 4000,
+            temperature: 0,
+            fresh: body.fresh === true,
+            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+        });
+        return json({ scan });
+    } catch (e) {
+        return failure(e, 'plan scan');
+    }
+}
+
 /** PanindutAi: a presentation from any uploaded lesson plan (its text) or from the teacher's own request. */
 export async function handleFreeDeck(ctx: RouterContext): Promise<RouterResponse> {
     const body = bodyOf(ctx);
@@ -653,10 +679,12 @@ export async function handleFreeDeck(ctx: RouterContext): Promise<RouterResponse
     if (mode === 'plan' && text.trim().length < 80) return error('The lesson plan has too little text to read. Upload a clearer file or photos.', 400);
     if (mode === 'prompt' && request.trim().length < 5) return error('Write what the presentation is about.', 400);
     const str = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
+    const x = body.session && typeof body.session === 'object' ? (body.session as Record<string, unknown>) : null;
+    const session = x && Number(x.number) >= 1 ? { number: Math.round(Number(x.number)), count: Math.round(Number(x.count)) || 1, label: s(x.label, 40), title: s(x.title, 160), objectives: sa(x.objectives, 5, 300) } : null;
     try {
         const deck = await generateJson({
             system: 'You are an expert Filipino teacher and presentation designer. You turn lesson plans and requests into clear, accurate classroom slides.',
-            prompt: freeDeckPrompt({ mode, text, request, language: str(body.language, 20), grade: str(body.gradeLevel, 40), subject: str(body.subject, 80), slides: typeof body.slides === 'number' ? body.slides : 0 }),
+            prompt: freeDeckPrompt({ mode, text, request, language: str(body.language, 20), grade: str(body.gradeLevel, 40), subject: str(body.subject, 80), slides: typeof body.slides === 'number' ? body.slides : 0, session }),
             schema: FREE_DECK_SCHEMA,
             stack: true,
             maxTokens: 16000,

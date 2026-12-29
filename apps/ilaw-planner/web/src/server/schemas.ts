@@ -420,6 +420,29 @@ export const SLIDES_SCHEMA: Schema = obj({
 });
 
 /** A presentation written from any lesson plan (uploaded) or from the teacher's own request (PanindutAi). */
+/** The sessions found in an uploaded lesson plan. */
+export const PLAN_SCAN_SCHEMA: Schema = obj({
+    isLessonPlan: { type: 'boolean', description: 'false only when the text is clearly not a lesson plan' },
+    title: str('The lesson title or topic of the whole plan'),
+    subject: str('The learning area, e.g. "Science"'),
+    gradeLevel: str('e.g. "Grade 8"'),
+    term: str('The quarter or term as written, e.g. "Quarter 2", or ""'),
+    week: str('The week as written, or ""'),
+    language: { type: 'string', enum: ['English', 'Filipino'] },
+    competency: str('The learning competency or competencies, word for word, or ""'),
+    code: str('The competency code(s), or ""'),
+    sessions: {
+        type: 'array',
+        items: obj({
+            label: str('What the plan calls this session, e.g. "Day 1", "Monday"'),
+            title: str('Its topic'),
+            objectives: strArr('Its objectives'),
+            activity: str('Its main learner activity in short, or ""'),
+            minutes: int('Its minutes, 0 if not stated'),
+        }),
+    },
+});
+
 export const FREE_DECK_SCHEMA: Schema = obj({
     title: str('The presentation title (the lesson title, or a fitting title for the request)'),
     subtitle: str('One short line under the title, e.g. "Session 1: Defining and Plotting the PAR Boundary" or the purpose of the presentation'),

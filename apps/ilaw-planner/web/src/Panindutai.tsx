@@ -5,7 +5,9 @@ import { Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderIn
 import DesignGallery from './components/DesignGallery';
 import { coverOf, termName, useLongPress } from './Plans';
 import { loadForm, loadPlans } from './lib/storage';
-import { REF_ACCEPTED_FILES, REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from './lib/fileText';
+import PlanUpload, { sessionName } from './components/PlanUpload';
+import type { ReadPlan } from './components/PlanUpload';
+import { sessionBrief } from './lib/planScan';
 import { post, withRetry } from './lib/api';
 import { choosePictures } from './lib/choosePictures';
 import type { PictureNeed } from './lib/choosePictures';
@@ -323,10 +325,7 @@ const SLIDE_COUNTS = [
 
 function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => void }) {
     const fil0 = (loadForm() || {}).language === 'Filipino';
-    const [files, setFiles] = useState<File[]>([]);
-    const [text, setText] = useState('');
-    const [readInfo, setReadInfo] = useState('');
-    const [reading, setReading] = useState('');
+    const [plan, setPlan] = useState<ReadPlan | null>(null);
     const [request, setRequest] = useState('');
     const [subject, setSubject] = useState('');
     const [grade, setGrade] = useState('');
@@ -336,56 +335,28 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     const [design, setDesign] = useState<DesignId>('editorial');
     const [busy, setBusy] = useState('');
     const [error, setError] = useState('');
-    const [made, setMade] = useState<DeckEntry | null>(null);
+    const [made, setMade] = useState<DeckEntry[]>([]);
     const top = useRef<HTMLDivElement>(null);
     const upload = props.mode === 'upload';
 
-    const read = async (list: FileList | null) => {
-        const fs = Array.from(list || []);
-        if (!fs.length) return;
-        setFiles(fs);
-        setError('');
-        setText('');
-        setReadInfo('');
-        try {
-            const photos = fs.filter(isImageFile);
-            const docs = fs.filter((f) => !isImageFile(f));
-            const parts: string[] = [];
-            let pages = 0;
-            for (const f of docs) {
-                const r = await extractReferenceText(f, setReading);
-                parts.push(r.text);
-                pages += r.pages || 0;
-            }
-            if (photos.length) {
-                const r = await extractReferencePhotos(photos, setReading);
-                parts.push(r.text);
-                pages += r.pages || 0;
-            }
-            const all = parts.join('\n\n').trim();
-            if (all.length < 80) throw new Error('Very little text could be read. Upload a clearer file, or photos of each page taken straight on, in good light.');
-            setText(all);
-            setReadInfo((pages ? plural(pages, 'page', 'pages') + ' · ' : '') + all.length.toLocaleString() + ' characters read');
-        } catch (e) {
-            setError((e as Error).message || 'The file could not be read.');
-        } finally {
-            setReading('');
-        }
-    };
-
-    const generate = async () => {
-        setError('');
-        setMade(null);
-        try {
-            setBusy(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…');
+    /** One PowerPoint: of the whole request (k = 0), or of session k of the uploaded plan. */
+    const makeOne = async (k: number, prefix: string): Promise<DeckEntry> => {
+            const say = (m: string) => prefix + m;
+            const text = plan ? plan.text : '';
+            const lang = plan ? plan.scan.language : language;
+            const gr = plan ? plan.scan.gradeLevel : grade;
+            const sub0 = plan ? plan.scan.subject : subject;
+            const planTerm = plan ? plan.scan.term : '';
+            const tagOf = k && plan && plan.scan.sessions.length > 1 ? 'S' + k + ' ' : '';
+            setBusy(say(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…'));
             const r = await withRetry(() =>
-                post<{ deck: unknown }>('/api/deck/free', { mode: upload ? 'plan' : 'prompt', text, request, language, gradeLevel: grade, subject, slides: count || 0 }),
+                post<{ deck: unknown }>('/api/deck/free', { mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
             );
             const fd = readFreeDeck(r.deck);
-            if (subject.trim()) fd.subject = subject.trim();
-            if (grade.trim()) fd.gradeLevel = grade.trim();
+            if (sub0.trim()) fd.subject = sub0.trim();
+            if (gr.trim()) fd.gradeLevel = gr.trim();
             // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
-            setBusy('Finding photos for the slides…');
+            setBusy(say('Finding photos for the slides…'));
             const needs: PictureNeed[] = [];
             if (fd.titlePictureSearch) needs.push({ id: 'title', subject: fd.titlePictureSearch + ' (title slide photo for "' + fd.title + '"; no text)', search: fd.titlePictureSearch, context: 'title slide' });
             fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
@@ -405,65 +376,83 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             searches.forEach((q, i) => {
                 if (chosen['s' + i]) bySearch[q] = ref('free-s' + i, q, chosen['s' + i]);
             });
-            setBusy('Drawing the PowerPoint in ' + designName(design) + '…');
-            const slides = composeFree(fd, { title, bySearch }, language);
-            const data = await freeDeckFile(fd, slides, pics, board, design, language);
+            setBusy(say('Drawing the PowerPoint in ' + designName(design) + '…'));
+            const slides = composeFree(fd, { title, bySearch }, lang);
+            const data = await freeDeckFile(fd, slides, pics, board, design, lang);
             const sub = subjectOf(fd.subject || 'Other');
-            const n = termOf(term || fd.term) || (/^\s*(\d)\s*$/.test(term || fd.term) ? Number((term || fd.term).trim()) : null);
+            const n = termOf(term || planTerm || fd.term) || (/^\s*(\d)\s*$/.test(term || planTerm || fd.term) ? Number((term || planTerm || fd.term).trim()) : null);
             const entry = await saveDeck(
                 {
-                    name: 'ILAW - ' + fd.title.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70) + '.pptx',
+                    name: 'ILAW - ' + tagOf + fd.title.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70) + '.pptx',
                     subjectKey: sub.key,
                     subject: sub.name,
                     termKey: n ? String(n) : 'none',
                     grade: fd.gradeLevel,
                     planId: '',
                     planTitle: fd.title,
-                    session: 0,
+                    session: k,
                     design,
                     slides: deckStops(slides).length,
                 },
                 data,
             );
             if (!entry) {
-                downloadFile(data, 'ILAW - ' + fd.title + '.pptx');
+                downloadFile(data, 'ILAW - ' + tagOf + fd.title + '.pptx');
                 throw new Error('The PowerPoint was made and downloaded, but the storage on this device is full: it was not kept in My PowerPoints.');
             }
-            setMade(entry);
-            window.setTimeout(() => top.current && top.current.scrollIntoView({ behavior: 'smooth' }), 50);
-        } catch (e) {
-            setError((e as Error).message || 'Could not make the PowerPoint. Please try again.');
-        } finally {
-            setBusy('');
-        }
+            return entry;
     };
 
-    const ready = upload ? text.length >= 80 : request.trim().length >= 5;
+    const generate = async () => {
+        setError('');
+        setMade([]);
+        const out: DeckEntry[] = [];
+        const bad: string[] = [];
+        const list = upload && plan ? plan.sessions : [0];
+        for (const k of list) {
+            const label = k && plan ? sessionName(plan.scan, k) : '';
+            try {
+                out.push(await makeOne(k, list.length > 1 ? label + ' (' + (list.indexOf(k) + 1) + ' of ' + list.length + '): ' : ''));
+                setMade(out.slice());
+            } catch (e) {
+                bad.push((list.length > 1 ? label + ': ' : '') + ((e as Error).message || 'Could not make the PowerPoint. Please try again.'));
+                // A missing key or today's limit stops the other sessions too.
+                if ((e as { setup?: boolean }).setup || (e as { daily?: boolean }).daily) break;
+            }
+        }
+        setBusy('');
+        setError(bad.join(' '));
+        window.setTimeout(() => top.current && top.current.scrollIntoView({ behavior: 'smooth' }), 50);
+    };
+
+    const ready = upload ? !!plan && plan.sessions.length > 0 : request.trim().length >= 5;
     const field = 'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/20';
     return (
         <div ref={top} className="space-y-6">
-            {made && (
+            {made.length > 0 && (
                 <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
                     <h2 className="flex items-center gap-2 text-base font-bold text-emerald-900">
-                        <Check className="h-5 w-5" /> Your PowerPoint is ready
+                        <Check className="h-5 w-5" /> {made.length > 1 ? 'Your ' + made.length + ' PowerPoints are ready' : 'Your PowerPoint is ready'}
                     </h2>
-                    <div className="mt-3 flex items-center gap-3 rounded-xl bg-white px-3 py-2.5">
+                    {made.map((m) => (
+                    <div key={m.id} className="mt-3 flex items-center gap-3 rounded-xl bg-white px-3 py-2.5">
                         <Presentation className="h-5 w-5 shrink-0 text-emerald-700" />
                         <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold text-navy">{made.name}</span>
-                            <span className="block text-xs text-stone-600">{plural(made.slides, 'slide', 'slides') + ' · ' + designName(made.design) + ' · ' + sizeText(made.size)}</span>
+                            <span className="block truncate text-sm font-semibold text-navy">{m.name}</span>
+                            <span className="block text-xs text-stone-600">{plural(m.slides, 'slide', 'slides') + ' · ' + designName(m.design) + ' · ' + sizeText(m.size)}</span>
                         </span>
                         <button
                             type="button"
                             onClick={async () => {
-                                const d = await deckData(made.id);
-                                if (d) downloadFile(d, made.name);
+                                const d = await deckData(m.id);
+                                if (d) downloadFile(d, m.name);
                             }}
                             className="inline-flex items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white"
                         >
                             <Download className="h-4 w-4" /> Open
                         </button>
                     </div>
+                    ))}
                     <button type="button" onClick={props.openLibrary} className="mt-3 text-sm font-semibold text-emerald-900 underline">
                         See it in My PowerPoints
                     </button>
@@ -472,30 +461,15 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             {error && <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">{error}</p>}
 
             {upload ? (
-                <section>
-                    <h2 className="step-title">1. Upload your lesson plan</h2>
-                    <p className="mt-1 text-xs text-stone-600">Any format: DLL, DLP, detailed or semi-detailed, 4As, 5Es, 7Es, MATATAG… as Word (.docx), PDF, or photos of the printed pages.</p>
-                    <label className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-stone-300 bg-white px-4 py-6 text-center hover:border-navy">
-                        <Upload className="h-7 w-7 text-navy" />
-                        <span className="text-sm font-semibold text-navy">{files.length ? files.map((f) => f.name).join(', ') : 'Choose a file or photos'}</span>
-                        <span className="text-xs text-stone-500">Word, PDF, text, or up to {REF_MAX_OCR} photos</span>
-                        <input type="file" multiple accept={REF_ACCEPTED_FILES} className="sr-only" onChange={(e) => void read(e.target.files)} />
-                    </label>
-                    {reading && (
-                        <p className="mt-2 flex items-center gap-2 text-sm text-stone-700">
-                            <Loader2 className="h-4 w-4 animate-spin" /> {reading}
-                        </p>
+                <>
+                    <PlanUpload value={plan} disabled={!!busy} onChange={setPlan} makes="Each one you tick becomes its own PowerPoint." />
+                    {plan && (
+                        <label className="block text-sm font-semibold text-stone-800">
+                            Anything to add? <span className="font-normal text-stone-500">(optional)</span>
+                            <textarea value={request} onChange={(e) => setRequest(e.target.value)} rows={2} placeholder="e.g. Add more practice examples; make it fun for Grade 4" className={field + ' mt-1'} />
+                        </label>
                     )}
-                    {readInfo && (
-                        <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
-                            <Check className="h-4 w-4" /> {readInfo}
-                        </p>
-                    )}
-                    <label className="mt-4 block text-sm font-semibold text-stone-800">
-                        Anything to add? <span className="font-normal text-stone-500">(optional)</span>
-                        <textarea value={request} onChange={(e) => setRequest(e.target.value)} rows={2} placeholder="e.g. Session 2 only; add more practice examples; make it fun for Grade 4" className={field + ' mt-1'} />
-                    </label>
-                </section>
+                </>
             ) : (
                 <section>
                     <h2 className="step-title">1. Describe your presentation</h2>
@@ -514,8 +488,9 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             )}
 
             <section>
-                <h2 className="step-title">2. Options</h2>
+                <h2 className="step-title">{upload ? 4 : 2}. Options</h2>
                 <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    {!upload && (
                     <label className="text-sm font-semibold text-stone-800">
                         Language
                         <select value={language} onChange={(e) => setLanguage(e.target.value)} className={field + ' mt-1'}>
@@ -523,6 +498,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                             <option>Filipino</option>
                         </select>
                     </label>
+                    )}
                     <label className="text-sm font-semibold text-stone-800">
                         Number of slides
                         <select value={count} onChange={(e) => setCount(Number(e.target.value))} className={field + ' mt-1'}>
@@ -546,7 +522,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             </section>
 
             <section>
-                <h2 className="step-title">3. Choose the design</h2>
+                <h2 className="step-title">{upload ? 5 : 3}. Choose the design</h2>
                 <div className="mt-2">
                     <DesignGallery value={design} onChange={setDesign} />
                 </div>
@@ -555,14 +531,14 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             <div className="sticky bottom-0 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
                 <button
                     type="button"
-                    disabled={!ready || !!busy || !!reading}
+                    disabled={!ready || !!busy}
                     onClick={generate}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50"
                 >
                     {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
-                    {busy || (ready ? 'Generate the PowerPoint' : upload ? 'Upload a lesson plan first' : 'Describe your presentation first')}
+                    {busy || (ready ? (upload && plan && plan.sessions.length > 1 ? 'Generate ' + plan.sessions.length + ' PowerPoints' : 'Generate the PowerPoint') : upload ? (plan ? 'Choose a session' : 'Upload a lesson plan first') : 'Describe your presentation first')}
                 </button>
-                {busy && <p className="mt-1.5 text-center text-xs text-stone-600">This takes 1-3 minutes. Keep the app open.</p>}
+                {busy && <p className="mt-1.5 text-center text-xs text-stone-600">This takes 1-3 minutes{upload && plan && plan.sessions.length > 1 ? ' for each PowerPoint' : ''}. Keep the app open.</p>}
             </div>
         </div>
     );

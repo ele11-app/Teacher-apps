@@ -1209,6 +1209,14 @@ function signatures(d: PlanData, L: Labels): string {
     );
 }
 
+/** Only the learning materials of a plan (those made from an uploaded lesson plan). */
+export function renderMaterials(d: PlanData, pics: Record<string, string> = {}): string {
+    const L = d.form.language === 'Filipino' ? FIL : EN;
+    const f = d.form;
+    const sub = [f.learningArea, f.gradeLevel, f.term, f.week ? (/\D/.test(f.week) ? f.week : L.week + ' ' + f.week) : ''].filter(Boolean).join(' · ');
+    return mathHtml('<h1>' + esc(f.lessonTitle || L.appendix) + '</h1><p class="subtitle">' + esc(sub) + '</p>' + materialsAppendix(mathDeep(d), L, {}, pics).replace(/^<h2 class="page-break">.*?<\/p>/, ''));
+}
+
 export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics: Record<string, string> = {}): string {
     // Few questions, none asked twice (plans made before this rule too).
     d = mathDeep(tidyPlan(d));

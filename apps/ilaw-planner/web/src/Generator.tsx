@@ -57,6 +57,7 @@ import type { FoundPicture } from './lib/pictures';
 import { choosePictures, recheckPictures } from './lib/choosePictures';
 import { diagramPng, isPhilippineGrid } from './lib/diagram';
 import type { DiagramSpec } from './lib/diagram';
+import { imPictureIds, loadImSets } from './lib/planIms';
 
 /** Marks plotting grids drawn with the current map, so older drawings are redrawn. */
 const GRID_DRAWING = 'map-3';
@@ -366,6 +367,7 @@ export default function Generator({
             (p.html.match(/data-pic-id="[^"]+"/g) || []).forEach((a) => keep.add(a.slice(13, -1)));
             ((p.data && p.data.games) || []).forEach((g) => gameMediaIds(g).forEach((id) => keep.add(id)));
         });
+        loadImSets().forEach((x) => imPictureIds(x).forEach((id) => keep.add(id)));
         prunePictures(keep, 3 * 24 * 3600 * 1000);
     }, []);
 
