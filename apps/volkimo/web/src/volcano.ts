@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, createPuffs, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, waterWaves, swellSide, SWELL_GLSL, WAVE_T, seaDepth, SEA_GLSL } from './look';
+import { LX, LuxFx, STEPS, softShadows, makeSky, mistFloor, skyLight, groundMat, lavaMat, translucent, grassMesh } from './lux';
+import { bevelBox, hardMat, chiselGeo, VEHICLES, BOATS, roofModel, personModel, headModel, umbrellaModel, frondModel, trunkModel, pineModel, billboardModel, crustModel } from './hardsurface';
 
 // Merge non-indexed geometries that share position/normal/color attributes.
 function mergeBufferGeometries(list) {
@@ -105,14 +107,15 @@ const INFO = {
 };
 
 // rg: how rugged/rocky the slopes are (1 = the Vulcanian diorama look)
+// hs: how much of the volcano is modelled as hard, sharp-edged slabs of rock
 const SHAPES = {
-  hawaiian: { R: 6.5, H: 2.1, cr: 0.9, fl: 1.9, a: 1.6, b: 1, rg: 0 },
-  strombolian: { R: 3.2, H: 3, cr: 0.7, fl: 2.55, a: 1, b: 1, rg: 0 },
-  vulcanian: { R: 5.2, H: 4.6, cr: 0.55, fl: 4.3, a: 1, b: 1.8, rg: 1 },
-  pelean: { R: 5.2, H: 4.4, cr: 0.6, fl: 4.1, a: 1, b: 1.7, rg: 0 },
-  plinian: { R: 6.2, H: 5.4, cr: 0.8, fl: 4.9, a: 1, b: 1.9, rg: 0 },
-  phreatic: { R: 4.8, H: 1.3, cr: 2, fl: 0.3, a: 1, b: 1.3, rg: 0 },
-  phreatomagmatic: { R: 3.8, H: 1.7, cr: 1.25, fl: 0.02, a: 1, b: 1.25, rg: 0 },
+  hawaiian: { R: 6.5, H: 2.1, cr: 0.9, fl: 1.9, a: 1.6, b: 1, rg: 0, hs: 1 },
+  strombolian: { R: 3.2, H: 3, cr: 0.7, fl: 2.55, a: 1, b: 1, rg: 0, hs: 0 },
+  vulcanian: { R: 5.2, H: 4.6, cr: 0.55, fl: 4.3, a: 1, b: 1.8, rg: 1, hs: 0 },
+  pelean: { R: 5.2, H: 4.4, cr: 0.6, fl: 4.1, a: 1, b: 1.7, rg: 0, hs: 0 },
+  plinian: { R: 6.2, H: 5.4, cr: 0.8, fl: 4.9, a: 1, b: 1.9, rg: 0, hs: 0 },
+  phreatic: { R: 4.8, H: 1.3, cr: 2, fl: 0.3, a: 1, b: 1.3, rg: 0, hs: 0 },
+  phreatomagmatic: { R: 3.8, H: 1.7, cr: 1.25, fl: 0.02, a: 1, b: 1.25, rg: 0, hs: 0 },
 };
 
 const LOOK = {
@@ -1053,6 +1056,59 @@ export function mountHero(wrap, m, focus) {
 }
 
 // hero: the home page's island (see mountHero)
+// Thin cracks in cooled lava, to the scale of the island: the plates are
+// smaller than a car's length across and the cracks are hairlines. Some areas
+// are smooth, others broken up. Far away the cracks fade instead of getting
+// thicker.
+const CRACK_GLSL = `varying vec2 vCrack;
+varying vec2 vCrP;
+vec2 crH(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.xx + q.yz) * q.zy);
+}
+// xy: direction to the nearest crack, z: distance to it, w: the plate's number
+vec4 crackAt(vec2 x) {
+  vec2 n = floor(x), f = fract(x), mg = vec2(0.0), mr = vec2(0.0), dir = vec2(1.0, 0.0);
+  float md = 8.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = vec2(float(i), float(j)), r = g + 0.1 + 0.8 * crH(n + g) - f;
+    float d = dot(r, r);
+    if (d < md) { md = d; mr = r; mg = g; }
+  }
+  md = 8.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 g = mg + vec2(float(i), float(j)), r = g + 0.1 + 0.8 * crH(n + g) - f, e = r - mr;
+    if (dot(e, e) > 0.0001) {
+      e = normalize(e);
+      float d = dot(0.5 * (mr + r), e);
+      if (d < md) { md = d; dir = e; }
+    }
+  }
+  return vec4(dir, md, crH(n + mg + 5.0).x);
+}
+`;
+const CRACK_COL = `  float crLine = 0.0, crSide = 0.0;
+  vec2 crDir = vec2(0.0);
+  if (vCrack.x > 0.01) {
+    const float SZ = 0.075;
+    vec2 cq = vCrP + 0.012 * vec2(sin(vCrP.y * 43.0 + vCrP.x * 19.0), sin(vCrP.x * 41.0 - vCrP.y * 17.0));
+    // patches: 0 smooth lava .. 1 broken up
+    float cpt = 0.5 + 0.5 * sin(vCrP.x * 2.9 + 1.7 * sin(vCrP.y * 2.3)) * sin(vCrP.y * 3.3 + 1.3 * sin(vCrP.x * 1.9 + 2.0));
+    cpt = 0.12 + 0.88 * smoothstep(0.3, 0.7, cpt);
+    float cpx = length(fwidth(vCrP)) * 0.7;
+    vec4 ck = crackAt(cq / SZ);
+    float cd = ck.z * SZ, see = min(1.0, 0.006 / max(cpx, 0.0001)) * vCrack.x * cpt, cw = max(0.0018, cpx * 0.6);
+    crLine = (1.0 - smoothstep(cw * 0.5, cw * 1.5, cd)) * see;
+    crSide = (1.0 - smoothstep(cw, cw + 0.007, cd)) * see;
+    crDir = ck.xy;
+    diffuseColor.rgb *= mix(1.0, 0.86 + 0.28 * ck.w, vCrack.x * cpt);
+    diffuseColor.rgb *= (1.0 + 0.18 * crSide) * (1.0 - 0.75 * crLine);
+  }`;
+const CRACK_LIT = `  // bevelled plate edges, and a glow in the cracks near the crater
+  normal = normalize(normal + 0.55 * crSide * (viewMatrix * vec4(crDir.x, 0.0, crDir.y, 0.0)).xyz);
+  totalEmissiveRadiance += crLine * vCrack.y * vec3(1.0, 0.36, 0.06) * 0.6;`;
+
 function createScene(wrap, getMode, hero) {
   const V = Object.assign({}, SHAPES[getMode()] || SHAPES.hawaiian);
   let T = SHAPES[getMode()] || SHAPES.hawaiian;
@@ -1066,6 +1122,10 @@ function createScene(wrap, getMode, hero) {
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: !!hero });
   R.setPixelRatio(Math.min(window.devicePixelRatio, hero ? 1.5 : 2));
   R.setSize(W, CH);
+  // the rich rendering in lux.ts (not on the home page)
+  const lux = !hero && R.capabilities.isWebGL2;
+  LX.sss.value = 0;
+  if (lux) softShadows();
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.domElement.style.touchAction = 'none';
@@ -1158,7 +1218,8 @@ function createScene(wrap, getMode, hero) {
 
   // Studio lighting for a miniature-model look: soft sky light, a warm key
   // light with crisp shadows, plus a cool fill and a rim light
-  S.add(new THREE.HemisphereLight(0xd6ecf0, 0x3a4a2c, 0.58));
+  const hemi = new THREE.HemisphereLight(0xd6ecf0, 0x3a4a2c, 0.58);
+  S.add(hemi);
   const studio = addStudioLights(S, DIO_AZ);
   // the lamp: at the right of the screen (it turns with the view, see relight)
   const dl = new THREE.DirectionalLight(0xffe8c8, 1.35);
@@ -1301,16 +1362,21 @@ function createScene(wrap, getMode, hero) {
   // Per-vertex glow so lava rivers shine (emissive) instead of just being orange
   const tglow = new Float32Array(NV);
   tg.setAttribute('glow', new THREE.BufferAttribute(tglow, 1));
+  // where cooled lava is cracked (Hawaiian), and how hot the cracks are
+  const tcrack = new Float32Array(NV * 2);
+  tg.setAttribute('crack', new THREE.BufferAttribute(tcrack, 2));
   const terrainMat = std(0xffffff, { vertexColors: true, roughness: 0.95 });
+  terrainMat.extensions = { derivatives: true };
   terrainMat.onBeforeCompile = (sh) => {
     sh.vertexShader =
-      'attribute float glow;\nvarying float vGlow;\n' +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vGlow = glow;');
+      'attribute float glow;\nvarying float vGlow;\nattribute vec2 crack;\nvarying vec2 vCrack;\nvarying vec2 vCrP;\n' +
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vGlow = glow;\n  vCrack = crack;\n  vCrP = position.xz;');
     sh.fragmentShader =
       'varying float vGlow;\n' +
-      sh.fragmentShader.replace(
+      CRACK_GLSL +
+      sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + CRACK_COL).replace(
         '#include <emissivemap_fragment>',
-        '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vGlow * vec3(1.0, 0.45, 0.08) * 1.1;'
+        '#include <emissivemap_fragment>\n' + CRACK_LIT + '\n  totalEmissiveRadiance += vGlow * vec3(1.0, 0.45, 0.08) * 1.1;'
       );
   };
   terrainMat.customProgramCacheKey = () => 'terrain-glow';
@@ -1355,7 +1421,8 @@ function createScene(wrap, getMode, hero) {
   function terr(r, a, n1, hn, gn, cn, rd, en, cf, ch, sr, lr) {
     const Rr = V.R * (1 + 0.14 * (cn - 0.5)),
       c = V.cr * cf,
-      c2 = c * 0.85,
+      // (the Hawaiian crater has a wider, stepped wall)
+      c2 = c * (0.85 - 0.17 * V.hs),
       // uneven rim: a few high points and a low notch (never down to the floor)
       top = Math.max(V.fl + 0.08, V.H + ch * (0.05 * V.H + 0.25 * (V.H - V.fl))),
       dTop = top - V.H;
@@ -1365,14 +1432,32 @@ function createScene(wrap, getMode, hero) {
     // toward the summit like real erosion (en: 0 in a gully .. 1 on a crest)
     const gul = sm(cl((0.42 - en) / 0.32));
     if (r < c2) hv = V.fl;
-    else if (r < c) hv = V.fl + (top - V.fl) * sm((r - c2) / (c - c2));
+    else if (r < c) {
+      const t = (r - c2) / (c - c2);
+      let w = sm(t);
+      if (V.hs > 0) {
+        // straight cliffs with a flat ledge between them, like a caldera
+        const step = t < 0.3 ? t * 1.6 : t < 0.62 ? 0.48 + (t - 0.3) * 0.1 : 0.512 + (t - 0.62) * 1.284;
+        w += (step - w) * V.hs;
+      }
+      hv = V.fl + (top - V.fl) * w;
+    }
     else {
       x = (r - c) / (Rr - c);
       if (x < 1) {
         const base = V.H * Math.pow(Math.max(0, 1 - Math.pow(x, V.a)), V.b) + dTop * Math.exp(-x / 0.12),
           s = Math.sin(Math.PI * x);
         const ss = sm(cl(x / 0.06)) * sm(cl((1 - x) / 0.3));
-        hv = base + (n1 - 0.5) * 0.18 * s + (en - 0.33) * (0.15 + 0.08 * V.rg) * V.H * ss * (0.5 + (0.5 * base) / V.H);
+        hv = base + (n1 - 0.5) * 0.18 * s + (en - 0.33) * (0.15 + 0.08 * V.rg - 0.095 * V.hs) * V.H * ss * (0.5 + (0.5 * base) / V.H);
+        if (V.hs > 0.001) {
+          // lava channels cut between raised banks (the fine cracks in the
+          // cooled lava are drawn by the shader, see terrainMat)
+          const g2 = gul * gul,
+            ch = sm(cl((g2 - 0.5) / 0.2)),
+            bank = Math.exp(-Math.pow((g2 - 0.4) / 0.14, 2)),
+            k = V.hs * sm(cl((r - c) / 1.1)) * sm(cl((1 - x) / 0.12));
+          hv += k * (0.05 * bank - 0.08 * ch * (0.6 + 0.4 * s));
+        }
         if (V.rg > 0.001) {
           // rugged rocky ridges and deep gullies (Vulcanian diorama look)
           const rock = 1 - Math.abs(Math.sin(gn * 17 + n1 * 11 + a * 3));
@@ -1445,6 +1530,11 @@ function createScene(wrap, getMode, hero) {
   );
   lake.rotation.x = -Math.PI / 2;
   G.add(lake);
+  // slabs of cooled crust floating on the Hawaiian lava lake
+  const crust = new THREE.Mesh(crustModel(), hardMat());
+  crust.receiveShadow = true;
+  crust.visible = false;
+  G.add(crust);
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(0.55, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2),
     std(0x3a3238, { emissive: 0x7a2200, roughness: 1 })
@@ -1761,6 +1851,31 @@ function createScene(wrap, getMode, hero) {
         bl(x < 0.3 ? LY : LO, st);
       }
       let gw = 0;
+      tcrack[k * 2] = 0;
+      if (mode === 'hawaiian') {
+        // slate-grey cooled lava, with lava glowing in the channels
+        const g2 = O.gul * O.gul,
+          on = x > 0 && x < 1 ? 1 : 0,
+          v = 0.2 + 0.13 * n1;
+        cr_ = v * 1.02;
+        cg_ = v;
+        cb_ = v * 1.07;
+        const ch = on * sm(cl((g2 - 0.5) / 0.14)) * sm(cl((lk.L - x + (n1 - 0.5) * 0.15) / 0.1)),
+          core = sm(cl((g2 - 0.68) / 0.22));
+        bl([0.62, 0.1, 0.03], ch);
+        bl(x < 0.3 ? LY : LO, ch * core);
+        // where the shader draws cracks, and how hot they are
+        tcrack[k * 2] = on * (1 - ch) * sm(cl((O.hv - O.hl) / 0.3)) * sm(cl((r - V.cr * crF[k]) / 0.12));
+        tcrack[k * 2 + 1] = sm(cl((0.22 - x) / 0.2)) * sm(cl((n1 - 0.4) / 0.25));
+        gw = Math.max(gw, ch * (0.18 + 0.6 * core) * (1 - 0.45 * x));
+        // the crater wall is lit by the lava lake
+        const c0 = V.cr * crF[k],
+          t = sm(cl((c0 * 0.9 - r) / (c0 * 0.22)));
+        if (r < c0) {
+          bl([0.85, 0.26, 0.06], t * 0.85);
+          gw = Math.max(gw, 0.5 * t * t);
+        }
+      }
       if (mode === 'vulcanian') {
         // Diorama look: dark slate rock, pale ridge crests, deep crevices,
         // glowing lava rivers down the gullies and moss creeping up the base
@@ -1821,11 +1936,14 @@ function createScene(wrap, getMode, hero) {
     tg.attributes.position.needsUpdate = true;
     tg.attributes.color.needsUpdate = true;
     tg.attributes.glow.needsUpdate = true;
+    tg.attributes.crack.needsUpdate = true;
     tg.computeVertexNormals();
     // the sea is darker where it is deeper
     seaD.update(tp, NR, NS, 14.5, 1.5);
     lake.scale.setScalar(V.cr * 0.98);
     lake.position.y = V.fl + 0.03;
+    crust.scale.setScalar(V.cr * 0.98);
+    crust.position.y = V.fl + 0.03;
     dome.scale.setScalar(V.cr * 1.25);
     dome.position.y = V.fl;
     PL.position.set(0, V.fl + 0.8, 0);
@@ -1898,6 +2016,35 @@ function createScene(wrap, getMode, hero) {
     const h = terr(Math.hypot(x, z), a, n[0], n[1], n[2], n[3], rdist(x, z), erosion(a, Math.hypot(x, z)), crShape(a)[0], CRS[1], seaRel(x, z), landRel(x, z));
     Object.assign(V, SV);
     return h;
+  }
+
+  // Hard-surface models (see hardsurface.ts): while the Hawaiian volcano is
+  // shown, the plain shapes are swapped for detailed ones with crisp edges
+  let hard = false;
+  const HARD = [];
+  const hardFor = (m, geo, mat) => {
+    HARD.push({ m, g: [m.geometry, geo], t: [m.material, mat] });
+    return m;
+  };
+  const hardKit = hardMat(),
+    hardKit2 = hardMat({ side: THREE.DoubleSide });
+  function setHard(on) {
+    if (on === hard) return;
+    hard = on;
+    for (const h of HARD) {
+      const old = h.m.material;
+      h.m.geometry = h.g[+on];
+      h.m.material = h.t[+on];
+      // (keep the cut of the cross-section view)
+      h.m.material.clippingPlanes = old.clippingPlanes;
+      h.m.material.clipShadows = old.clipShadows;
+    }
+    if (lux) setLux(on);
+    bbHard.visible = crust.visible = on;
+    for (const m of bbSoft) m.visible = !on;
+    for (const m of [vehBody, vehTop, hullM, cabM, mastM]) m.visible = !on;
+    for (const k in vehH) vehH[k].visible = on;
+    for (const k in boatH) boatH[k].visible = on;
   }
 
   // Instanced scenery
@@ -2043,16 +2190,76 @@ function createScene(wrap, getMode, hero) {
   const detM = im(
     new THREE.BoxGeometry(1, 1, 1),
     std(0xffffff, { roughness: 0.5 }),
-    2600
+    5600
   );
   const rockM = im(
     new THREE.DodecahedronGeometry(0.18, 1),
     std(0x45444b, { roughness: 1 }),
-    60
+    170
   );
+  // leaves let some light through
+  const leafKit = translucent(hardMat(), 0.55, [0.95, 1.05, 0.35]),
+    leafKit2 = translucent(hardMat({ side: THREE.DoubleSide }), 0.7, [0.95, 1.05, 0.35]);
+  hardFor(trunkM, trunkModel(), hardKit);
+  hardFor(leafM, frondModel(), leafKit2);
+  hardFor(blobA, chiselGeo(0.37, 0.16, 0.2, 1.3, 0.72), leafKit);
+  hardFor(blobB, chiselGeo(0.37, 0.2, 0.17, 4.7, 0.72), leafKit);
+  hardFor(pineM, pineModel(), leafKit);
+  hardFor(wallM, bevelBox(0.7), hardMat({ bevel: 0.008, seams: true }));
+  hardFor(roofM, roofModel(), hardKit);
+  hardFor(detM, bevelBox(0.5), hardMat({ bevel: 0.007 }));
+  hardFor(rockM, chiselGeo(0.19, 0.3, 0.14, 8.1, 0.8, 0.7), hardMat({ color: 0x47464e }));
+
+  const GRN = 32000,
+    grass = lux ? grassMesh(GRN) : null;
+  let grassN = 0,
+    taken = () => false;
+  if (lux) {
+    hardFor(terrain, tg, groundMat({ glsl: CRACK_GLSL, col: CRACK_COL, lit: CRACK_LIT }));
+    hardFor(lake, lake.geometry, lavaMat());
+    G.add(grass);
+  }
+  // tufts of grass all over the meadows, standing on the finished ground and
+  // taking its colour; none on roads, houses, rock or sand (y, c: heights and
+  // colours of the ground)
+  function growGrass(y, c) {
+    grassN = 0;
+    if (!hard) return;
+    for (let t = 0; t < GRN * 4 && grassN < GRN; t++) {
+      const r0 = Math.sqrt(12 + Math.random() * 170),
+        fi = NR * Math.pow(r0 / 14.5, 2 / 3),
+        i = Math.floor(fi),
+        fj = Math.random() * NS,
+        j = Math.floor(fj),
+        u = fi - i,
+        v = fj - j,
+        k = [i * NS + j, i * NS + ((j + 1) % NS), (i + 1) * NS + j, (i + 1) * NS + ((j + 1) % NS)],
+        w = [(1 - u) * (1 - v), (1 - u) * v, u * (1 - v), u * v],
+        mix = (f) => f(k[0]) * w[0] + f(k[1]) * w[1] + f(k[2]) * w[2] + f(k[3]) * w[3];
+      const cr = mix((q) => c[q * 3]),
+        cg = mix((q) => c[q * 3 + 1]),
+        cb = mix((q) => c[q * 3 + 2]),
+        h = mix((q) => y(q));
+      if (h < 0.13 || cg < 1.3 * cr || cg < 1.3 * cb) continue;
+      const x = mix((q) => tp[q * 3]),
+        z = mix((q) => tp[q * 3 + 2]);
+      // thicker in patches
+      if (fbm(x * 1.7 + 9, z * 1.7 - 4) < 0.27 + Math.random() * 0.14 || taken(x, z)) continue;
+      const s = 1 + Math.random() * 0.8,
+        q = 0.8 + Math.random() * 0.4,
+        dry = Math.random() < 0.08 ? 0.18 : 0;
+      put(grass, grassN, x, h - 0.004, z, Math.random() * 6.283, s, s * (0.75 + Math.random() * 0.6), s);
+      CL.setRGB(cr * q * (1 + dry * 2), cg * q * (1 + dry * 0.4), cb * q);
+      grass.setColorAt(grassN++, CL);
+    }
+    grass.instanceMatrix.needsUpdate = true;
+    grass.instanceColor.needsUpdate = true;
+  }
 
   // Signature billboard reading AMOR (about as tall as a 30-storey building)
-  const billboard = new THREE.Group();
+  const billboard = new THREE.Group(),
+    bbSoft = [];
+  let bbHard = null;
   {
     const cv = document.createElement('canvas');
     cv.width = 1024;
@@ -2103,6 +2310,7 @@ function createScene(wrap, getMode, hero) {
       m.castShadow = true;
       m.receiveShadow = true;
       billboard.add(m);
+      if (mat === steelMat || mat === frameMat) bbSoft.push(m);
       return m;
     };
     for (const sx of [-0.5, 0.5]) {
@@ -2118,6 +2326,10 @@ function createScene(wrap, getMode, hero) {
       add(new THREE.BoxGeometry(0.012, 0.012, 0.12), steelMat, lx, POLE + H2 + 0.05, 0.05);
       add(new THREE.BoxGeometry(0.06, 0.03, 0.04), std(0xfff2c8, { emissive: 0xffe9a8, emissiveIntensity: 0.6 }), lx, POLE + H2 + 0.05, 0.12);
     }
+    bbHard = new THREE.Mesh(billboardModel(W2, H2, POLE), hardKit);
+    bbHard.castShadow = bbHard.receiveShadow = true;
+    bbHard.visible = false;
+    billboard.add(bbHard);
   }
   G.add(billboard);
 
@@ -2281,12 +2493,12 @@ function createScene(wrap, getMode, hero) {
           r = Rv * (0.88 + rnd() * 0.2),
           x = Math.cos(a) * r,
           z = Math.sin(a) * r,
-          s = 0.5 + rnd() * 0.8;
+          s = hard ? 0.18 + rnd() * 0.28 : 0.5 + rnd() * 0.8;
         put(
           rockM,
           nr++,
           x,
-          hgtT(x, z) - 0.05,
+          hgtT(x, z) - (hard ? 0.01 : 0.05),
           z,
           rnd() * 3,
           s * (1 + rnd() * 0.5),
@@ -2295,16 +2507,34 @@ function createScene(wrap, getMode, hero) {
         );
       }
     }
+    // boulders lying on the slopes of the Hawaiian volcano, clear of the lava
+    if (hard) {
+      for (let t = 0; t < 900 && nr < 165; t++) {
+        const a = rnd() * 6.283,
+          r = V.cr * 1.35 + rnd() * (Rv * 0.92 - V.cr * 1.35),
+          x = Math.cos(a) * r,
+          z = Math.sin(a) * r,
+          h = hgtT(x, z);
+        if (O.gul > 0.45) continue;
+        const s = 0.08 + Math.pow(rnd(), 3) * 0.22;
+        put(rockM, nr++, x, h + 0.02 * s, z, rnd() * 6.283, s * (0.9 + rnd() * 0.5), s * (0.6 + rnd() * 0.5), s * (0.9 + rnd() * 0.4), (rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5);
+      }
+    }
     rockM.count = nr;
 
     // Settlements: village centres joined by roads (with bridges over the
     // river), houses lining the streets and a town of 5-10 storey buildings.
     let nw = 0,
       nd = 0;
-    const DCAP = 2560,
+    const DCAP = hard ? 5560 : 2560,
       WCAP = 88,
       RW = 0.11,
-      RM = 5;
+      // across the road: [how far from the middle, height]. The Hawaiian
+      // island's roads have raised kerbs with sharp edges
+      RP = hard
+        ? [[-1.16, -0.03], [-1.13, 0.012], [-0.9, 0.012], [-0.87, 0], [-0.08, 0], [-0.06, 0], [0.06, 0], [0.08, 0], [0.87, 0], [0.9, 0.012], [1.13, 0.012], [1.16, -0.03]]
+        : [[-1, 0], [-0.5, 0], [0, 0], [0.5, 0], [1, 0]],
+      RM = RP.length;
     const centers = [];
     for (let t = 0; t < 500 && centers.length < 4; t++) {
       const a = rnd() * 6.283,
@@ -2437,15 +2667,19 @@ function createScene(wrap, getMode, hero) {
           nx = -dz / l,
           nzv = dx / l;
         for (let j = 0; j < RM; j++) {
-          const s = (j / (RM - 1)) * 2 - 1,
+          const s = RP[j][0],
             x = p[0] + nx * s * RW,
             z = p[1] + nzv * s * RW;
           const onDeck = deck[k] !== null;
-          const y = onDeck ? deck[k] + 0.012 : Math.max(hgtT(x, z), ys[k]) + 0.022;
+          // (no kerb where another road joins)
+          const kerb = RP[j][1] > 0 && roadPaths.some((q) => q !== pts && q.some((e) => Math.abs(e[0] - x) < RW * 1.25 && Math.abs(e[1] - z) < RW * 1.25)) ? 0 : RP[j][1];
+          const y = (onDeck ? deck[k] + 0.012 : Math.max(hgtT(x, z), ys[k]) + 0.022) + kerb;
           rv.push(x, y, z);
-          const edge = Math.abs(s) > 0.75,
-            dash = j === 2 && Math.floor(k / 2) % 2 === 0;
-          const c = onDeck
+          const edge = Math.abs(s) > (hard ? 0.885 : 0.75),
+            dash = (hard ? j === 5 || j === 6 : j === 2) && Math.floor(k / 2) % 2 === 0;
+          const c = hard && edge
+            ? [0.74, 0.72, 0.67]
+            : onDeck
             ? edge
               ? [0.66, 0.63, 0.58]
               : [0.46, 0.45, 0.44]
@@ -2476,6 +2710,7 @@ function createScene(wrap, getMode, hero) {
       std(0xffffff, {
         vertexColors: true,
         roughness: 0.95,
+        flatShading: hard,
         side: THREE.DoubleSide,
         polygonOffset: true,
         polygonOffsetFactor: -1,
@@ -2533,7 +2768,7 @@ function createScene(wrap, getMode, hero) {
         const q = PP(r, la);
         put(detM, nd++, q[0], y, q[1], pry, l, hh, w, 0, 0, c);
       };
-      box(rc - 0.35, 0, 0, 1.5, 0.24, 1.7, 0xb9b2a5);
+      box(rc - 0.35, 0, 0, 1.5, 0.24, 1.7, hard ? 0x8b867c : 0xb9b2a5);
       box(rc + 0.42, 0, 0.115, 0.06, 0.02, 1.7, 0xe0b33a);
       box(rc + 1.45, 0, 0.07, 2.1, 0.035, 0.24, 0x8a6a48);
       for (let r = rc + 0.5; r <= rc + 2.45; r += 0.4) {
@@ -2554,6 +2789,28 @@ function createScene(wrap, getMode, hero) {
       box(rc + 0.2, -0.65, 0.42, 0.04, 0.6, 0.04, 0xe0b33a);
       box(rc + 0.45, -0.65, 0.7, 0.6, 0.03, 0.03, 0xe0b33a);
       box(rc + 0.7, -0.65, 0.58, 0.006, 0.22, 0.006, 0x333333);
+      if (hard) {
+        // built detail: container ribs, warehouse wall ribs and roof vents,
+        // tyres along the quay, a crane with a base, cab, counterweight and
+        // bracing, and a hook
+        for (let i = 0; i < 3; i++)
+          for (let j = 0; j < 2; j++)
+            for (let k = 0; k < 1 + ((i + j) % 2); k++)
+              for (let m = 0; m < 5; m++) box(rc - 0.83 + i * 0.22 + m * 0.04, -0.35 - j * 0.11, 0.16 + k * 0.08, 0.008, 0.068, 0.096, CC[(i * 2 + j + k) % 5]);
+        for (let i = 0; i < 6; i++) box(rc - 0.7 + i * 0.08, 0.48, 0.255, 0.014, 0.27, 0.514, 0xb0452f);
+        for (let i = 0; i < 3; i++) box(rc - 0.64 + i * 0.14, 0.48, 0.435, 0.05, 0.03, 0.05, 0xd9d4c8);
+        box(rc - 0.262, 0.48, 0.24, 0.01, 0.014, 0.2, 0xe0b33a);
+        for (let i = 0; i < 9; i++) box(rc + 0.405, -0.76 + i * 0.19, 0.04, 0.03, 0.07, 0.07, 0x222222);
+        for (let i = 0; i < 14; i++) box(rc + 0.5 + i * 0.146, 0, 0.09, 0.012, 0.006, 0.25, 0x6f5338);
+        box(rc + 0.2, -0.65, 0.15, 0.16, 0.06, 0.16, 0x4a4f55);
+        box(rc + 0.23, -0.65, 0.66, 0.08, 0.07, 0.07, 0xf1ebdc);
+        box(rc + 0.272, -0.65, 0.665, 0.006, 0.04, 0.055, 0x2e4a63);
+        box(rc + 0.08, -0.65, 0.7, 0.09, 0.06, 0.06, 0x4a4f55);
+        box(rc + 0.45, -0.65, 0.745, 0.6, 0.01, 0.01, 0xe0b33a);
+        for (let i = 0; i < 9; i++) box(rc + 0.18 + i * 0.067, -0.65, 0.725, 0.008, 0.04, 0.012, 0xe0b33a);
+        for (let i = 0; i < 6; i++) box(rc + 0.2, -0.65, 0.22 + i * 0.075, 0.056, 0.01, 0.056, 0xc99a28);
+        box(rc + 0.7, -0.65, 0.46, 0.03, 0.03, 0.02, 0xd8392b);
+      }
       const m0 = PP(rc - 0.4, 0),
         m1 = PP(rc - 0.4, 0.6),
         m2 = PP(rc - 0.4, -0.6);
@@ -2589,6 +2846,29 @@ function createScene(wrap, getMode, hero) {
         part(detM, nd++, bw / 2 + 0.003, y, 0, 0.006, fh * 0.5, bd * 0.8, lit());
         part(detM, nd++, -bw / 2 - 0.003, y, 0, 0.006, fh * 0.5, bd * 0.8, lit());
       }
+      if (hard) {
+        const tr = 0xd6d2c6;
+        // plinth, a ledge at every floor, corner posts, upright fins between
+        // the windows, a raised roof edge, an entrance canopy and roof gear
+        part(detM, nd++, 0, -0.053, 0, bw + 0.034, 0.2, bd + 0.034, 0x8f8a80);
+        for (let i = 1; i < f; i++) part(detM, nd++, 0, 0.042 + i * fh, 0, bw + 0.018, 0.013, bd + 0.018, tr);
+        for (const sx of [-1, 1]) {
+          for (const sz of [-1, 1]) part(detM, nd++, (sx * bw) / 2, H / 2, (sz * bd) / 2, 0.026, H - 0.01, 0.026, tr);
+          for (const u of [-0.16, 0.16]) {
+            part(detM, nd++, u * bw, (H + 0.1) / 2, (sx * (bd + 0.008)) / 2, 0.01, H - 0.12, 0.014, tr);
+            part(detM, nd++, (sx * (bw + 0.008)) / 2, (H + 0.1) / 2, u * bd, 0.014, H - 0.12, 0.01, tr);
+          }
+          part(detM, nd++, 0, H + 0.036, (sx * bd) / 2, bw + 0.026, 0.034, 0.014, tr);
+          part(detM, nd++, (sx * bw) / 2, H + 0.036, 0, 0.014, 0.034, bd + 0.026, tr);
+          part(detM, nd++, sx * 0.055, 0.075, bd / 2 + 0.05, 0.008, 0.07, 0.008, 0x8f979c);
+        }
+        part(detM, nd++, 0, 0.116, bd / 2 + 0.035, 0.15, 0.012, 0.075, 0xe0b33a);
+        part(detM, nd++, -bw * 0.22, H + 0.045, bd * 0.18, 0.06, 0.044, 0.05, 0xaab0b4);
+        part(detM, nd++, -bw * 0.22, H + 0.07, bd * 0.18, 0.04, 0.008, 0.034, 0x33383c);
+        part(detM, nd++, bw * 0.2, H + 0.086, -bd * 0.15, 0.094, 0.012, 0.084, 0x8f979c);
+        part(detM, nd++, bw * 0.28, H + 0.15, -bd * 0.2, 0.007, 0.13, 0.007, 0x8f979c);
+        part(detM, nd++, bw * 0.28, H + 0.215, -bd * 0.2, 0.013, 0.013, 0.013, 0xd8392b);
+      }
       mark(x, z, 0.32);
       nw++;
     };
@@ -2605,13 +2885,39 @@ function createScene(wrap, getMode, hero) {
         MH.copy(D.matrix);
         part(wallM, nw, 0, (hh - 0.08) / 2, 0, w, hh + 0.08, d, ri(WALLS));
         part(roofM, nw, 0, hh, 0, w + 0.07, 0.15, d + 0.08, ri(ROOFS));
+        if (hard) {
+          const tr = 0xe6e1d5,
+            dx = w > 0.31 ? 0 : -0.07;
+          // stone plinth, corner boards, a belt between floors, window sills
+          // and heads, a porch with posts and steps, and a chimney cap
+          part(detM, nd++, 0, -0.056, 0, w + 0.022, 0.17, d + 0.022, 0x8f8a80);
+          for (const sx of [-1, 1]) {
+            for (const sz of [-1, 1]) part(detM, nd++, (sx * w) / 2, hh / 2 + 0.012, (sz * d) / 2, 0.018, hh - 0.028, 0.018, tr);
+            if (two) part(detM, nd++, 0, 0.182, (sx * d) / 2, w + 0.012, 0.014, 0.012, tr);
+            part(detM, nd++, dx + sx * 0.05, 0.062, d / 2 + 0.06, 0.01, 0.1, 0.01, tr);
+          }
+          for (const y of two ? [0.1, 0.26] : [0.11])
+            for (const sz of [-1, 1])
+              for (const sx of w > 0.31 ? [-0.085, 0.085] : [0]) {
+                if (sz > 0 && !sx && y < 0.2) continue;
+                part(detM, nd++, sx, y - 0.041, (sz * d) / 2 + sz * 0.007, 0.084, 0.009, 0.016, tr);
+                part(detM, nd++, sx, y + 0.042, (sz * d) / 2 + sz * 0.006, 0.08, 0.009, 0.013, tr);
+              }
+          part(detM, nd++, dx, 0.118, d / 2 + 0.036, 0.13, 0.012, 0.075, 0x6a7076);
+          part(detM, nd++, dx, 0.006, d / 2 + 0.036, 0.125, 0.018, 0.07, 0xb9b2a5);
+          part(detM, nd++, dx, -0.004, d / 2 + 0.082, 0.08, 0.018, 0.026, 0xb9b2a5);
+          part(detM, nd++, dx, 0.052, d / 2 + 0.003, 0.082, 0.118, 0.008, tr);
+          part(detM, nd++, dx + 0.022, 0.05, d / 2 + 0.012, 0.007, 0.007, 0.007, 0xe0b33a);
+          part(detM, nd++, w * 0.28, hh + 0.16, -d * 0.15, 0.058, 0.012, 0.058, 0xb9b2a5);
+          part(detM, nd++, w * 0.28, hh + 0.174, -d * 0.15, 0.022, 0.02, 0.022, 0x33302e);
+        }
         const rows = two ? [0.1, 0.26] : [0.11],
           fz = d / 2 + 0.004,
           fx = w / 2 + 0.004;
         for (const y of rows) {
           for (const sx of w > 0.31 ? [-0.085, 0.085] : [0]) {
             for (const zz of [fz, -fz]) {
-              if (nd > 1080) break;
+              if (nd > (hard ? 5000 : 1080)) break;
               if (y === rows[0] && zz > 0 && Math.abs(sx) < 0.01) continue;
               part(detM, nd++, sx, y, zz, 0.07, 0.075, 0.008, 0xfaf6ee);
               part(
@@ -2693,10 +2999,10 @@ function createScene(wrap, getMode, hero) {
           if (!okLand(x, z)) continue;
           const h = hgtT(x, z);
           const ry = Math.atan2(-side * nx, -side * nzv);
-          if (inTown && nw < WCAP && nd < DCAP - 60) {
+          if (inTown && nw < WCAP && nd < DCAP - (hard ? 110 : 60)) {
             makeTower(x, z, h, ry);
             homes.push([x, z]);
-          } else if (nw < WCAP && nd < DCAP - 30) {
+          } else if (nw < WCAP && nd < DCAP - (hard ? 80 : 30)) {
             makeHouse(x, z, h, ry);
             homes.push([x, z]);
           }
@@ -2855,6 +3161,7 @@ function createScene(wrap, getMode, hero) {
         }
       }
     }
+    taken = (x, z) => occ.has(key(x, z));
     setupActors(port, homes, roadData);
     trunkM.count = np;
     leafM.count = nl;
@@ -3049,6 +3356,22 @@ function createScene(wrap, getMode, hero) {
   ringM.castShadow = false;
   const splashM = actM(new THREE.SphereGeometry(1, 10, 8), std(0xffffff, { emissive: 0x9fd0e0, emissiveIntensity: 0.3 }), 270);
   splashM.castShadow = false;
+  // hard-surface vehicles and boats: one model for each kind
+  const vehH = {},
+    boatH = {};
+  for (const [set, src, n] of [
+    [vehH, VEHICLES, 44],
+    [boatH, BOATS, 12],
+  ])
+    for (const k in src) {
+      set[k] = actM(src[k](), hardKit, n);
+      set[k].visible = false;
+    }
+  hardFor(pBody, personModel(), hardKit);
+  hardFor(pHead, headModel(), hardKit);
+  hardFor(umbTop, umbrellaModel(), hardKit2);
+  hardFor(towelM, bevelBox(0.9), HARD.find((h) => h.m === detM).t[1]);
+  hardFor(sharkM, sharkM.geometry, std(0xffffff, { vertexColors: true, roughness: 0.4, flatShading: true }));
   const hideAt = (m, i) => put(m, i, 0, -20, 0, 0, 0.0001, 0.0001, 0.0001);
 
   function track(pts3) {
@@ -3152,7 +3475,7 @@ function createScene(wrap, getMode, hero) {
       for (let i = 0; i < n && vehicles.length < 44; i++) {
         const kind = pick(kinds),
           VT = VTYPES[kind];
-        vehicles.push({ tr, d: R1() * tr.L * 2, sp: VT.sp[0] + R1() * (VT.sp[1] - VT.sp[0]), VT, c: pick(VT.cols) });
+        vehicles.push({ tr, d: R1() * tr.L * 2, sp: VT.sp[0] + R1() * (VT.sp[1] - VT.sp[0]), VT, kind, c: pick(VT.cols) });
       }
     }
     vehicles.forEach((v, i) => {
@@ -3162,6 +3485,14 @@ function createScene(wrap, getMode, hero) {
       vehTop.setColorAt(i, CL);
     });
     vehBody.count = vehTop.count = vehicles.length;
+    // (each vehicle and boat also has a place in the detailed model of its kind)
+    for (const k in vehH) vehH[k].count = 0;
+    for (const v of vehicles) {
+      v.hm = vehH[v.kind];
+      v.hi = v.hm.count++;
+      setC(v.hm, v.hi, v.c);
+    }
+    for (const k in vehH) vehH[k].instanceColor.needsUpdate = true;
 
     // Boats: two moored at the pier, a ferry shuttling out to sea, others circling the island
     if (port) {
@@ -3194,6 +3525,13 @@ function createScene(wrap, getMode, hero) {
       mastM.setColorAt(i, CL);
     });
     hullM.count = cabM.count = mastM.count = boats.length;
+    for (const k in boatH) boatH[k].count = 0;
+    for (const b of boats) {
+      b.hm = boatH[b.kind === 'ferry' ? 'ferry' : 'boat'];
+      b.hi = b.hm.count++;
+      setC(b.hm, b.hi, b.c);
+    }
+    for (const k in boatH) boatH[k].instanceColor.needsUpdate = true;
 
     // Beach-goers: some stroll back and forth, others relax under umbrellas
     let nu = 0;
@@ -3292,6 +3630,10 @@ function createScene(wrap, getMode, hero) {
       const x = P.x - fz * lane,
         z = P.z + fx * lane,
         ry = -Math.atan2(fz, fx);
+      if (hard) {
+        put(v.hm, v.hi, x, P.y, z, ry, 1, 1, 1);
+        continue;
+      }
       const b = v.VT.body,
         tp = v.VT.top;
       put(vehBody, i, x + fx * b[3], P.y + b[4], z + fz * b[3], ry, b[0], b[1], b[2]);
@@ -3325,6 +3667,10 @@ function createScene(wrap, getMode, hero) {
         y = 0.01 + Math.sin(actT * 1.6 + b.ph) * 0.012,
         ry = -Math.atan2(fz, fx),
         pitch = Math.sin(actT * 1.3 + b.ph) * 0.04;
+      if (hard) {
+        put(b.hm, b.hi, x, y - 0.012 * s, z, ry, s, s, s, 0, pitch);
+        continue;
+      }
       put(hullM, i, x, y + 0.03 * s, z, ry, 0.34 * s, 0.07 * s, 0.12 * s, 0, pitch);
       put(cabM, i, x - fx * 0.05 * s, y + 0.085 * s, z - fz * 0.05 * s, ry, (b.kind === 'ferry' ? 0.17 : 0.11) * s, 0.06 * s, 0.08 * s, 0, pitch);
       put(mastM, i, x + fx * 0.03 * s, y + (b.kind === 'ferry' ? 0.13 : 0.17) * s, z + fz * 0.03 * s, ry, 0.012 * s, (b.kind === 'ferry' ? 0.05 : 0.2) * s, 0.012 * s);
@@ -3489,7 +3835,7 @@ function createScene(wrap, getMode, hero) {
         put(pHead, i, x - Math.cos(ry) * 0.042, y + 0.014, z + Math.sin(ry) * 0.042, 0, 0.013, 0.013, 0.013);
       } else {
         put(pBody, i, x, y + 0.035 + bounce, z, ry, 0.02, 0.06, 0.02);
-        put(pHead, i, x, y + 0.078 + bounce, z, 0, 0.013, 0.013, 0.013);
+        put(pHead, i, x, y + 0.078 + bounce, z, ry, 0.013, 0.013, 0.013);
       }
       if (p.kind !== 'run') continue;
       if (ringOn) {
@@ -3652,6 +3998,12 @@ function createScene(wrap, getMode, hero) {
       put(sharkM, j, s.x, s.y, s.z, ry, SHARK_S, SHARK_S, SHARK_S, 0, s.pitch);
     }
     for (const m of [vehBody, vehTop, hullM, cabM, mastM, pBody, pHead, finM, sharkM, ringM, splashM]) m.instanceMatrix.needsUpdate = true;
+    if (hard) {
+      for (const k in vehH) vehH[k].instanceMatrix.needsUpdate = true;
+      for (const k in boatH) boatH[k].instanceMatrix.needsUpdate = true;
+      // the crust turns slowly on the lava lake
+      crust.rotation.y += dt * 0.03;
+    }
   }
 
   let cloudT = 0;
@@ -5212,6 +5564,113 @@ function createScene(wrap, getMode, hero) {
   const table = hero
     ? { uL: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector2() }, uB: { value: new THREE.Vector2() }, prep() {} }
     : dioramaTable(S, BHW, BOT, LD);
+  // Rich rendering (see lux.ts), used while the Hawaiian volcano is shown
+  const FX = lux ? new LuxFx(R) : null,
+    dome2 = lux ? makeSky() : null,
+    floor = S.children.find((o) => o.renderOrder === -2),
+    fxFix = /[?&]fx=(\d)/.exec(location.search);
+  let luxOn = false,
+    luxBad = false,
+    skyRT = null,
+    fxStep = 0,
+    fxT = 0,
+    fxN = 0,
+    fxSum = 0,
+    fxChecks = 0;
+  if (lux) {
+    try {
+      fxStep = Math.min(STEPS.length - 1, Math.max(0, +localStorage.getItem('volkimo-fx') || 0));
+    } catch (e) {}
+    if (fxFix) fxStep = Math.min(STEPS.length - 1, +fxFix[1]);
+    dome2.visible = false;
+    S.add(dome2);
+    translucent(SP3.mesh.material, 0.5, [1.0, 0.92, 0.8]);
+    floor.userData.mats = [floor.material, mistFloor()];
+    grass.visible = false;
+  }
+  function luxStep() {
+    const q = STEPS[fxStep];
+    R.setPixelRatio(Math.min(window.devicePixelRatio, luxOn ? q.pr : 2));
+    if (W && CH) R.setSize(W, CH);
+    dl.shadow.radius = luxOn ? q.soft : 1;
+  }
+  function setLux(on) {
+    if (luxBad) on = false;
+    if (on === luxOn) return;
+    luxOn = on;
+    if (on && !skyRT) {
+      LX.sun.value.copy(LD);
+      skyRT = skyLight(R);
+    }
+    S.environment = on ? skyRT.texture : null;
+    hemi.intensity = on ? 0.12 : 0.58;
+    dome2.visible = on;
+    if (!on) grass.visible = false;
+    // (the sky's light adds to the lamp's glare on the sea)
+    water.material.roughness = on ? 0.42 : 0.25;
+    floor.material = floor.userData.mats[+on];
+    LX.sss.value = on ? 1 : 0;
+    // drops of lava glow too: they lower alpha instead of raising it
+    F.m.blending = on ? THREE.CustomBlending : THREE.NormalBlending;
+    F.m.blendSrc = THREE.SrcAlphaFactor;
+    F.m.blendDst = THREE.OneMinusSrcAlphaFactor;
+    F.m.blendSrcAlpha = THREE.ZeroFactor;
+    F.m.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+    F.m.color.setScalar(on ? 1.5 : 1);
+    // PCF stands for the soft shadows here (see softShadows)
+    R.shadowMap.type = on ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    dl.shadow.normalBias = on ? 0.03 : 0.02;
+    S.traverse((o) => {
+      if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) m.needsUpdate = true;
+    });
+    fxT = performance.now();
+    fxN = fxSum = 0;
+    fxChecks = 0;
+    luxStep();
+  }
+  // Draw the scene. If frames take too long, quality goes down a step; if a
+  // device cannot run one of the shaders, the plain look is used.
+  let fxLast = 0;
+  function draw() {
+    const now = performance.now(),
+      gap = now - fxLast;
+    fxLast = now;
+    if (!luxOn) {
+      R.render(S, C);
+      return;
+    }
+    LX.t.value = (LX.t.value + Math.min(0.05, gap / 1000)) % 3600;
+    LX.sun.value.copy(dl.position).normalize();
+    LX.sunV.value.copy(LX.sun.value).transformDirection(C.matrixWorldInverse);
+    const q = STEPS[fxStep],
+      camD = C.position.distanceTo(CT.target);
+    grass.count = Math.floor(grassN * q.grass);
+    grass.visible = grass.count > 0 && camD < 44;
+    if (q.fx) FX.render(S, C, dl, { taps: q.ao, rays: !xsOn, fog: xsOn ? 0 : 0.11, mid: camD });
+    else R.render(S, C);
+    if (++fxChecks < 240 && fxChecks % 20 === 5)
+      for (const p of R.info.programs || [])
+        if (p.diagnostics && p.diagnostics.runnable === false) {
+          console.warn('Rich rendering is not supported on this device; using the plain look.', p.diagnostics.programLog);
+          setLux(false);
+          luxBad = true;
+          for (const h of HARD) if (h.m === terrain || h.m === lake) h.m.material = h.t[1] = h.t[0];
+          return;
+        }
+    if (fxFix || fxStep >= STEPS.length - 1 || now - fxT < 3000 || gap > 4000 || document.hidden) return;
+    fxSum += gap;
+    if (++fxN < 40 && fxSum < 3000) return;
+    if (fxSum / fxN > 42) {
+      fxStep++;
+      fxT = now;
+      luxStep();
+      try {
+        localStorage.setItem('volkimo-fx', fxStep);
+      } catch (e) {}
+    }
+    fxN = fxSum = 0;
+  }
+
   // The lamp turns with the view: it stays at the right of the screen, so
   // the block's shadow always falls to the left, however it is turned
   const YAX = new THREE.Vector3(0, 1, 0);
@@ -5699,6 +6158,8 @@ function createScene(wrap, getMode, hero) {
     for (const nm of ['position', 'color', 'glow', 'normal']) tg.attributes[nm].needsUpdate = true;
     lake.scale.setScalar(V.cr * 0.98);
     lake.position.y = V.fl + 0.03;
+    crust.scale.setScalar(V.cr * 0.98);
+    crust.position.y = V.fl + 0.03;
     dome.scale.setScalar(V.cr * 1.25);
     dome.position.y = V.fl;
     PL.position.set(0, V.fl + 0.8, 0);
@@ -5747,6 +6208,7 @@ function createScene(wrap, getMode, hero) {
       hidePlin();
       SP3.clear();
       spAcc = 0;
+      setHard(m === 'hawaiian');
       lake.visible = m !== 'pelean';
       lake.material.color.set(
         m === 'phreatic'
@@ -5778,6 +6240,7 @@ function createScene(wrap, getMode, hero) {
         MO.on = false;
         build();
       }
+      if (lux) growGrass(MO.on ? (q) => MO.y1[q] : (q) => tp[q * 3 + 1], MO.on ? MO.c1 : tc);
       xsConfig(m);
       // the new roads and river are cut in the cut view too
       if (xsOn) xsClip(true);
@@ -5830,13 +6293,22 @@ function createScene(wrap, getMode, hero) {
       SP3.update(dt, 0.45, 0, spGround);
       xsFrame(dt);
       table.prep(R, dl);
-      R.render(S, C);
+      draw();
       rockWatch(R);
       ashWatch();
     },
     dispose() {
       ro.disconnect();
       CT.dispose();
+      if (lux) {
+        FX.dispose();
+        if (skyRT) skyRT.dispose();
+        floor.userData.mats.forEach((m) => m.dispose());
+      }
+      for (const h of HARD) {
+        h.g.forEach((g) => g.dispose());
+        h.t.forEach((t) => t.dispose());
+      }
       S.traverse(o => {
         if (o.geometry) o.geometry.dispose();
         if (o.material) {
