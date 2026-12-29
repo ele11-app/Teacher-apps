@@ -476,12 +476,12 @@ export default function BowPanel(props: Props) {
                     )}
                     {settled && props.saved === 'slim' && (
                         <Notice tone="warn">
-                            Your phone's storage for this app is almost full, so only the list of competencies was kept. Delete some old saved plans if you want the full BoW text kept too.
+                            This device's storage for this app is almost full, so only the list of competencies was kept. Delete some old saved plans if you want the full BoW text kept too.
                         </Notice>
                     )}
                     {settled && props.saved === 'fail' && (
                         <Notice tone="warn">
-                            Your phone's storage for this app is full, so this BoW will be lost when you close the app. Delete some old saved plans, then upload the BoW again.
+                            This device's storage for this app is full, so this BoW will be lost when you close the app. Delete some old saved plans, then upload the BoW again.
                         </Notice>
                     )}
                 </div>

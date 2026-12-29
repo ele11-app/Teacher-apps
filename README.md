@@ -24,6 +24,13 @@ runs, Android shows a "Classroom Quiz is running" notification; tap **Stop** the
 to end it. Data from the older Termux version can be brought over in
 **Settings > Backup & restore**.
 
+## ILAW Planner on the web
+
+ILAW Planner also runs in a browser at https://ele11-app.github.io/Teacher-apps/ilaw/.
+`.github/workflows/ilaw-web.yml` publishes it from the same code as the Android app
+whenever that code changes on `main`. Saved plans stay in the browser where they
+were made; they do not sync with the phone app.
+
 ## How it is built
 
 Every push to `main` runs `.github/workflows/build-apks.yml`, which:

@@ -37,7 +37,7 @@ export default function PhotoKeysPanel() {
             <p className="font-semibold text-stone-800">More photo sources (optional)</p>
             <p className="text-xs text-stone-600">
                 Pictures come from Wikimedia Commons and Openverse. Add free keys for Pixabay and Pexels to give the AI more photos to choose from. The keys are
-                kept only on this phone.
+                kept only on this device.
             </p>
             <ul className="space-y-2">
                 {SITES.map((site) => (

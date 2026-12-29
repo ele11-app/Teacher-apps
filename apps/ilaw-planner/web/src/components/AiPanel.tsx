@@ -125,7 +125,7 @@ export default function AiPanel() {
                 </p>
             ) : !editing ? (
                 <p className="text-xs text-stone-600">
-                    {own ? 'Your own Gemini key (…' + own.slice(-4) + ') is saved on this phone. ' : 'This app needs your own free Gemini key to write plans. '}
+                    {own ? 'Your own Gemini key (…' + own.slice(-4) + ') is saved on this device. ' : 'This app needs your own free Gemini key to write plans. '}
                     <button type="button" className="font-semibold text-navy underline underline-offset-2" onClick={() => setEditing(true)}>
                         {own ? 'Change or remove it' : 'Add my own key'}
                     </button>
@@ -137,7 +137,7 @@ export default function AiPanel() {
                         <a className="font-semibold text-navy underline underline-offset-2" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">
                             aistudio.google.com/apikey
                         </a>
-                        , sign in with your Google account, tap <b>Create API key</b>, copy it, and paste it here. It is kept only on this phone and sent only to Google
+                        , sign in with your Google account, tap <b>Create API key</b>, copy it, and paste it here. It is kept only on this device and sent only to Google
                         Gemini.
                     </p>
                     <input
@@ -269,7 +269,7 @@ function ClaudeKey(props: { onChange: (key: string) => void }) {
                         <a className="font-semibold text-navy underline underline-offset-2" href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noreferrer">
                             platform.claude.com
                         </a>{' '}
-                        (Claude Console), buy credits, then tap <b>Create key</b> and copy it. It is kept only on this phone and sent only to Claude.
+                        (Claude Console), buy credits, then tap <b>Create key</b> and copy it. It is kept only on this device and sent only to Claude.
                     </p>
                     <input
                         type="password"

@@ -75,7 +75,7 @@ export function PrivacyNotice() {
             </p>
             ILAW Planner keeps your name, DepEd email, school, division, region, position, grade levels and subjects to make your account, and it counts how many
             lesson plans, sessions, group activities and AI requests you make. Only you and the ILAW admin can see them. They are used only to run ILAW and to manage its
-            AI keys and daily limits; they are not shared or sold. Your lesson plans stay on your phone. You can ask the ILAW admin to correct or delete your account at any
+            AI keys and daily limits; they are not shared or sold. Your lesson plans stay on the device where you made them. You can ask the ILAW admin to correct or delete your account at any
             time (Data Privacy Act of 2012, RA 10173).
         </div>
     );

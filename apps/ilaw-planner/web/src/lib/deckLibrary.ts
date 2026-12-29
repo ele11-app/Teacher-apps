@@ -72,7 +72,7 @@ function tx<T>(stores: string[], mode: IDBTransactionMode, fn: (s: Record<string
                 const req = fn(map);
                 t.oncomplete = () => resolve(req ? req.result : (undefined as T));
                 t.onerror = () => reject(t.error || new Error('Storage error.'));
-                t.onabort = () => reject(t.error || new Error('The phone storage is full.'));
+                t.onabort = () => reject(t.error || new Error('The storage on this device is full.'));
             }),
     );
 }

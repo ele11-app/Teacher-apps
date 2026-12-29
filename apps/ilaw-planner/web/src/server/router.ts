@@ -50,7 +50,7 @@ const routes: Record<string, (ctx: RouterContext) => Promise<RouterResponse>> = 
 /** Runs one request and returns { status, data } like a web server would. */
 export async function route(url: string, body: unknown): Promise<{ status: number; data: unknown }> {
     const handler = routes[url];
-    if (!handler) return { status: 404, data: { error: 'This feature is not available in the phone version.' } };
+    if (!handler) return { status: 404, data: { error: 'This feature is not available in this version.' } };
     // A copy, like a request sent over the network, so the handlers never change the app's own data.
     const ctx: RouterContext = { body: body === undefined ? {} : JSON.parse(JSON.stringify(body)) };
     const res = await handler(ctx);

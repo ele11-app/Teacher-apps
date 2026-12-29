@@ -161,7 +161,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                 if (!data) throw new Error('This session has no slides yet.');
                 await keepInLibrary(d, k, data, plan.id, design);
                 const entry = (await listDecks()).find((x) => x.planId === plan.id && x.session === k && x.design === design) || null;
-                out.push({ session: k, entry, error: entry ? undefined : 'Made, but the phone storage is full: it was not kept in My PowerPoints.' });
+                out.push({ session: k, entry, error: entry ? undefined : 'Made, but the storage on this device is full: it was not kept in My PowerPoints.' });
                 if (!entry) downloadFile(data, deckFileName(d, k));
             } catch (e) {
                 out.push({ session: k, entry: null, error: (e as Error).message || 'Could not make it.' });
@@ -427,7 +427,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             );
             if (!entry) {
                 downloadFile(data, 'ILAW - ' + fd.title + '.pptx');
-                throw new Error('The PowerPoint was made and downloaded, but the phone storage is full: it was not kept in My PowerPoints.');
+                throw new Error('The PowerPoint was made and downloaded, but the storage on this device is full: it was not kept in My PowerPoints.');
             }
             setMade(entry);
             window.setTimeout(() => top.current && top.current.scrollIntoView({ behavior: 'smooth' }), 50);
@@ -805,7 +805,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                     <p className="text-sm text-stone-600">{[sheet.deck.subject, termName(sheet.deck.termKey), designName(sheet.deck.design), plural(sheet.deck.slides, 'slide', 'slides'), sizeText(sheet.deck.size)].join(' · ')}</p>
                     {confirm ? (
                         <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3">
-                            <p className="text-sm text-red-900">Delete this PowerPoint from the phone? This cannot be undone. (The lesson plan stays; you can make the PowerPoint again.)</p>
+                            <p className="text-sm text-red-900">Delete this PowerPoint from this device? This cannot be undone. (The lesson plan stays; you can make the PowerPoint again.)</p>
                             <div className="mt-3 grid grid-cols-2 gap-2">
                                 <button type="button" onClick={() => setConfirm(false)} className="rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm font-semibold">
                                     Cancel
