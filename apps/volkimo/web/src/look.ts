@@ -1,5 +1,6 @@
 // @ts-nocheck
 import * as THREE from 'three';
+import { LX } from './lux';
 
 // Shared realistic-miniature look for the volcano scenes: sculpted rock
 // texture on the terrain, studio lighting and crisper shadows.
@@ -72,6 +73,18 @@ float rockPixel(vec3 p) {
   return length(abs(rockDx(p)) + abs(rockDy(p)));
 }`;
 
+// The same detail from the ready-made picture of noise (see noiseTile in lux.ts):
+// much quicker, and smooth in the distance
+const TILE_ROCK = (() => {
+  const a = ROCK_GLSL.indexOf('float rockNoise('),
+    b = ROCK_GLSL.indexOf('\n}', a) + 2;
+  return (
+    ROCK_GLSL.slice(0, a) +
+    'uniform sampler2D uTile;\nfloat rockNoise(vec3 p) {\n  return clamp((texture2D(uTile, (p.xy + p.z * vec2(0.41, 0.73)) * 0.125).r - 0.5) * 1.9 + 0.5, 0.0, 1.0);\n}' +
+    ROCK_GLSL.slice(b)
+  );
+})();
+
 // Adds fine rock detail to a terrain material: craggy ridges and grit that
 // catch the light (bump) and darker hollows / lighter ridges (colour), like a
 // painted miniature. Devices that cannot run it get the texture backup below.
@@ -87,11 +100,12 @@ export function applyRockDetail(mat, R, amp, geo) {
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
     sh.uniforms.uRock = { value: amp };
+    sh.uniforms.uTile = LX.tile;
     sh.vertexShader =
       'varying vec3 vRockP;\n' +
       sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vRockP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader =
-      ROCK_GLSL +
+      (LX.tile.value ? TILE_ROCK : ROCK_GLSL) +
       '\n' +
       sh.fragmentShader
         .replace(
@@ -412,13 +426,13 @@ export function createPuffs(R, parent, n, o) {
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader =
       'attribute float aFade;\nattribute float aHot;\nvarying float vFade;\nvarying float vHot;\n' +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vFade = aFade;\n  vHot = aHot;');
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  // (old puffs shrink away smoothly)\n  transformed *= sqrt(clamp(aFade, 0.0, 1.0));\n  vFade = aFade;\n  vHot = aHot;');
     sh.fragmentShader =
       'varying float vFade;\nvarying float vHot;\n' +
       sh.fragmentShader
         .replace(
           '#include <clipping_planes_fragment>',
-          '#include <clipping_planes_fragment>\n  if (vFade < fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;'
+          '#include <clipping_planes_fragment>\n  if (vFade < 0.01) discard;'
         )
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vHot * vec3(1.0, 0.42, 0.1);');
   };
@@ -609,13 +623,13 @@ export function createPlinian(R, parent, o) {
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader =
       'attribute float aFade;\nattribute float aHot;\nvarying float vFade;\nvarying float vHot;\n' +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vFade = aFade;\n  vHot = aHot;');
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  // (old puffs shrink away smoothly)\n  transformed *= sqrt(clamp(aFade, 0.0, 1.0));\n  vFade = aFade;\n  vHot = aHot;');
     sh.fragmentShader =
       'varying float vFade;\nvarying float vHot;\n' +
       sh.fragmentShader
         .replace(
           '#include <clipping_planes_fragment>',
-          '#include <clipping_planes_fragment>\n  if (vFade < fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;'
+          '#include <clipping_planes_fragment>\n  if (vFade < 0.01) discard;'
         )
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vHot * vec3(1.0, 0.42, 0.1);');
   };
@@ -901,10 +915,11 @@ export function mottle(tp, tc, amt) {
   }
 }
 
-// Sharper shadows on tablets and computers; phones keep 2048 to save memory
+// Size of the shadow picture: finer on tablets and computers
 export function shadowSize(R) {
+  // (softer edges and half the work compared with sharper maps)
   const big = R.capabilities.maxTextureSize >= 8192 && Math.min(window.screen.width, window.screen.height) >= 700;
-  return big ? 4096 : 2048;
+  return big ? 2048 : 1024;
 }
 
 // ---------------------------------------------------------------------------
@@ -1420,6 +1435,25 @@ vec3 waves(vec2 p, float t) {
   return vec3(g * m, h * m);
 }
 `;
+// The same waves from a ready-made picture of noise (see noiseTile in lux.ts):
+// quicker, and far waves blur together smoothly instead of sparkling
+const TILE_WAVES = `uniform sampler2D uTile;
+vec3 wvTile(vec2 p) {
+  vec4 t = texture2D(uTile, p * 0.125);
+  return vec3((t.r - 0.5) * 2.0, (t.gb - 0.5) * 6.0);
+}
+vec3 waves(vec2 p, float t) {
+  vec2 pw = p + 1.6 * (texture2D(uTile, p * 0.012 + t * 0.002).rb - 0.5);
+  const vec2 ca = vec2(0.92, 0.39), cb = vec2(-0.69, 0.72);
+  vec2 sa = vec2(0.5, 0.8), sb = vec2(1.15, 1.5);
+  vec3 a = wvTile(vec2(ca.x * pw.x - ca.y * pw.y, ca.y * pw.x + ca.x * pw.y) * sa + vec2(0.23, 0.1) * t);
+  vec3 b = wvTile(vec2(cb.x * pw.x - cb.y * pw.y, cb.y * pw.x + cb.x * pw.y) * sb + vec2(-0.16, 0.3) * t + 3.7);
+  vec2 da = a.yz * sa, db = b.yz * sb;
+  vec2 g = vec2(ca.x * da.x + ca.y * da.y, -ca.y * da.x + ca.x * da.y) + 0.42 * vec2(cb.x * db.x + cb.y * db.y, -cb.y * db.x + cb.x * db.y);
+  float m = 0.35 + 0.95 * smoothstep(0.35, 0.65, texture2D(uTile, p * 0.009 + t * 0.0015 + 0.4).r);
+  return vec3(g * m * 0.9, (a.x + 0.4 * b.x) * m);
+}
+`;
 // The island's shore, for waves breaking on it (see waterWaves)
 const SHORE_GLSL = `uniform sampler2D uShore;
 // Waves rolling in to the island's shore. The shore is split into stretches,
@@ -1568,6 +1602,7 @@ export function waterWaves(mesh, shore, depth) {
   mat.onBeforeCompile = (sh, r) => {
     if (prev) prev.call(mat, sh, r);
     sh.uniforms.uWT = WAVE_T;
+    sh.uniforms.uTile = LX.tile;
     if (shore) sh.uniforms.uShore = { value: shore };
     if (depth) {
       sh.uniforms.uDepth = { value: depth.tex };
@@ -1596,7 +1631,7 @@ export function waterWaves(mesh, shore, depth) {
       'uniform float uWT;\nvarying vec3 vWaterP;\n' +
       (depth ? 'uniform sampler2D uDepth;\nuniform float uDepthS;\n' + SEA_GLSL : '') +
       SWELL_GLSL +
-      WAVE_GLSL +
+      (LX.tile.value ? TILE_WAVES : WAVE_GLSL) +
       (shore ? SHORE_GLSL : '') +
       sh.fragmentShader
         .replace(
@@ -1810,4 +1845,43 @@ export function dioramaTable(S, hw, bot, L) {
     blM.dispose();
   });
   return { uL, uC, uB, prep };
+}
+
+// Leaves out the unused copies at the end of a smoke cloud's list (and the whole
+// cloud when none is in use): they cannot be seen, but cost as much to draw
+export function trimPuffs(m) {
+  const e = m.instanceMatrix.array;
+  let n = e.length / 16;
+  while (n > 0 && e[(n - 1) * 16 + 5] === 0 && e[(n - 1) * 16] === 0) n--;
+  m.count = n;
+  m.visible = n > 0;
+}
+
+// Pace of the home page's volcano. Gives the seconds to move on by, or 0 to skip
+// this moment. 30 pictures a second are plenty for a slow turn. On a slow phone
+// the picture gets less sharp, and if that is not enough it nearly stands still,
+// so the page itself always answers at once.
+export function heroPace(R) {
+  const t0 = performance.now();
+  let last = t0,
+    wait = 30,
+    n = 0,
+    sum = 0;
+  return (now) => {
+    const gap = now - last;
+    if (gap < wait) return 0;
+    last = now;
+    // (the first moments, a hidden page and long breaks do not count)
+    if (now - t0 > 1500 && gap < 3000 && wait < 100) {
+      n++;
+      sum += gap;
+      if (n >= 6 && sum > 600) {
+        const slow = sum / n > 70;
+        n = sum = 0;
+        if (slow && R.getPixelRatio() > 1) R.setPixelRatio(1);
+        else if (slow) wait = 2000;
+      }
+    }
+    return Math.min(0.05, gap / 1000);
+  };
 }

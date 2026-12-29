@@ -50,7 +50,8 @@ const CBOX = (() => {
         const s = [x, y, z];
         tri(vert(s, 0), vert(s, 1), vert(s, 2), s.map((v) => v / Math.sqrt(3)), 2);
       }
-  return out;
+  // (faces first, so the chamfers can be left out from far away)
+  return out.sort((a, b) => a.e - b.e);
 })();
 
 // Unit box for instancing. The shader (see hardMat) works the chamfer out in

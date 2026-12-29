@@ -3,7 +3,7 @@
 // volcano scene. Every scene (the eruption island in volcano.ts and the real
 // volcanoes in activity.ts and eruptstyle.ts) makes one of these.
 import * as THREE from 'three';
-import { LX, LuxFx, STEPS, softShadows, makeSky, mistFloor, skyLight, translucent } from './lux';
+import { LX, LuxFx, STEPS, makeSky, mistFloor, skyLight, translucent } from './lux';
 
 export const canRich = (R, hero) => !hero && R.capabilities.isWebGL2;
 
@@ -36,7 +36,6 @@ export function goldenLamps(dl, hemi, studio) {
 // (its material), onStep(step), onFail()
 export function createRich(o) {
   const { R, S, C, CT, dl, hemi, studio } = o;
-  softShadows();
   const FX = new LuxFx(R),
     sky = makeSky(),
     sky0 = LX.sun.value.copy(goldenLight(0.7)),
@@ -64,11 +63,15 @@ export function createRich(o) {
     m.color.setScalar(1.5);
   }
   LX.sss.value = 1;
-  R.shadowMap.type = THREE.PCFShadowMap; // stands for the soft shadows
-  dl.shadow.normalBias = 0.04;
-  dl.shadow.bias = -0.0009;
+  dl.shadow.normalBias = 0.05;
+  dl.shadow.bias = -0.0012;
+  R.shadowMap.autoUpdate = false;
 
-  let step = 0,
+  // phones start at the second step, which has no slow, noisy effects
+  let step = Math.min(window.screen.width, window.screen.height) < 700 ? 1 : 0,
+    frames = 0,
+    before = 0,
+    lock = false,
     bad = false,
     last = 0,
     t0 = performance.now(),
@@ -76,7 +79,7 @@ export function createRich(o) {
     sum = 0,
     checks = 0;
   try {
-    step = Math.min(STEPS.length - 1, Math.max(0, +localStorage.getItem('volkimo-fx') || 0));
+    step = Math.min(STEPS.length - 1, Math.max(step, +localStorage.getItem('volkimo-quality') || 0));
   } catch (e) {}
   if (fix) step = Math.min(STEPS.length - 1, +fix[1]);
   function apply() {
@@ -84,24 +87,19 @@ export function createRich(o) {
       [w, h] = o.size();
     R.setPixelRatio(Math.min(window.devicePixelRatio, q.pr));
     if (w && h) R.setSize(w, h);
-    dl.shadow.radius = q.soft;
-    // the last step also goes back to plainer shadows
-    const type = q.fx ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
-    if (R.shadowMap.type !== type) {
-      R.shadowMap.type = type;
-      S.traverse((m) => {
-        if (m.material) for (const k of Array.isArray(m.material) ? m.material : [m.material]) k.needsUpdate = true;
-      });
-    }
+    // (without the effects, the browser softens the colours instead)
+    R.domElement.style.filter = q.fx ? '' : 'saturate(0.82)';
     if (o.onStep) o.onStep(q);
   }
   apply();
+  const fresh = () => frames % STEPS[step].sh === 0;
   // cut: the cross-section is open (no fog over it)
   function draw(cut) {
     const now = performance.now(),
       gap = now - last;
     last = now;
     if (bad) {
+      R.shadowMap.needsUpdate = true;
       R.render(S, C);
       return;
     }
@@ -109,6 +107,8 @@ export function createRich(o) {
     LX.sss.value = 1;
     LX.sun.value.copy(dl.position).normalize();
     LX.sunV.value.copy(LX.sun.value).transformDirection(C.matrixWorldInverse);
+    // shadows move slowly, so they need not be drawn in every frame
+    R.shadowMap.needsUpdate = fresh();
     const q = STEPS[step],
       mid = C.position.distanceTo(CT.target);
     if (q.fx) FX.render(S, C, dl, { taps: q.ao, rays: false, fog: cut || q.fog ? 0 : 0.07, vol: cut ? 0 : 0.6, steps: q.fog, box: o.half, mid });
@@ -124,22 +124,37 @@ export function createRich(o) {
           if (o.onFail) o.onFail();
           return;
         }
-    // if frames take too long, quality goes down a step
-    if (fix || step >= STEPS.length - 1 || now - t0 < 3000 || gap > 4000 || document.hidden) return;
+    frames++;
+    // if frames take too long, quality goes down a step; if that did not help,
+    // it goes back up and stays there
+    if (fix || lock || now - t0 < 1500 || gap > 4000 || document.hidden) return;
     sum += gap;
-    if (++n < 40 && sum < 3000) return;
-    if (sum / n > 42) {
-      step++;
-      t0 = now;
-      apply();
-      try {
-        localStorage.setItem('volkimo-fx', step);
-      } catch (e) {}
-    }
+    if (++n < 45 && sum < 2500) return;
+    const ms = sum / n;
     n = sum = 0;
+    if (before && ms > before * 0.94 && ms < 45) {
+      step--;
+      lock = true;
+    } else if (ms > 24 && step < STEPS.length - 1) {
+      step++;
+      before = ms;
+    } else {
+      before = 0;
+      if (ms <= 24) return;
+      lock = true;
+    }
+    t0 = now;
+    apply();
+    try {
+      localStorage.setItem('volkimo-quality', step);
+    } catch (e) {}
   }
   return {
     draw,
+    // whether the shadows are drawn anew in this frame
+    get fresh() {
+      return bad || fresh();
+    },
     get q() {
       return STEPS[step];
     },

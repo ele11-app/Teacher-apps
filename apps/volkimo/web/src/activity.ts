@@ -1,10 +1,10 @@
 // @ts-nocheck
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { groundMat, glowing } from './lux';
+import { LX, useTile, groundMat, glowing } from './lux';
 import { canRich, createRich, goldenLight, goldenLamps } from './rich';
 import { Forest } from './forest';
-import { applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, erodeSlopes, createPuffs, createPlinian, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, LAND_FRAG, waterWaves, swellSide, seaDepth } from './look';
+import { heroPace, trimPuffs, applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, erodeSlopes, createPuffs, createPlinian, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, LAND_FRAG, waterWaves, swellSide, seaDepth } from './look';
 
 // ---------------------------------------------------------------------------
 // Volcano activity: active, potentially active and inactive volcanoes, each
@@ -833,11 +833,14 @@ export function mountActHero(wrap, DEFS, id, mode, focus) {
   try {
     sc = createScene(wrap, DEFS, { focus });
     sc.show(id, mode);
-    let last = performance.now();
+    const pace = heroPace(sc.R);
     const loop = (n) => {
       if (!alive) return;
-      const dt = Math.min(0.05, (n - last) / 1000);
-      last = n;
+      const dt = pace(n);
+      if (!dt) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       sc.frame(dt);
       raf = requestAnimationFrame(loop);
     };
@@ -860,6 +863,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   // (on the home page the page shows through around the volcano)
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: !!hero });
   R.setPixelRatio(Math.min(window.devicePixelRatio, hero ? 1.5 : 2));
+  const freeTile = useTile(R);
   R.setSize(W, CH);
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1562,7 +1566,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
         size: () => [W, CH],
         onStep(q) {
           forest.level(q);
-          terrain.material = q.fx ? richGround : plainGround;
+          terrain.material = q.plain ? plainGround : richGround;
         },
         onFail() {
           terrain.material = plainGround;
@@ -1579,6 +1583,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
       L = goldenLight(az),
       lh = Math.hypot(L.x, L.z) || 1;
     dl.position.copy(L).multiplyScalar(19);
+    LX.sun.value.copy(L);
     for (const l of studio) l.position.copy(l.userData.base).applyAxisAngle(YAX, az);
     table.uL.value.copy(L);
     for (const b of blkSides) b.rock.material.uniforms.uShade.value = 0.58 + 0.5 * Math.max(0, (b.nx * L.x + b.nz * L.z) / lh);
@@ -1801,8 +1806,10 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   });
   ro.observe(wrap);
 
+  let turn = 0;
   const rr = (a) => a[0] + Math.random() * (a[1] - a[0]);
   return {
+    R,
     show,
     frame(dt) {
       T += dt;
@@ -1902,10 +1909,17 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
         PL.position.set(glow.x, glow.y, glow.z);
         PL.intensity = glow.i * (1 + 0.2 * Math.sin(T * 7));
       }
-      table.prep(R, dl);
+      if (!rich || rich.fresh) table.prep(R, dl);
+      trimPuffs(SP3.mesh);
+      trimPuffs(PLI.mesh);
       if (forest) forest.update(C.position);
       if (rich) rich.draw(false);
-      else R.render(S, C);
+      else {
+        // (on the home page the shadows are drawn anew in every third frame)
+        R.shadowMap.autoUpdate = false;
+        R.shadowMap.needsUpdate = turn++ % 3 === 0;
+        R.render(S, C);
+      }
       rockWatch(R);
     },
     dispose() {
@@ -1922,6 +1936,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
           });
         }
       });
+      freeTile();
       R.dispose();
       // free the graphics memory now, not whenever the browser gets round to it
       try {

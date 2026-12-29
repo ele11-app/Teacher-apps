@@ -1,8 +1,8 @@
 // @ts-nocheck
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, createPuffs, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, waterWaves, swellSide, SWELL_GLSL, WAVE_T, seaDepth, SEA_GLSL } from './look';
-import { groundMat, lavaMat, translucent, grassMesh, glowing } from './lux';
+import { heroPace, trimPuffs, applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, createPuffs, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, waterWaves, swellSide, SWELL_GLSL, WAVE_T, seaDepth, SEA_GLSL } from './look';
+import { LX, useTile, groundMat, lavaMat, translucent, grassMesh, glowing } from './lux';
 import { canRich, createRich, goldenLight, goldenLamps } from './rich';
 import { Forest } from './forest';
 import { bevelBox, hardMat, chiselGeo, VEHICLES, BOATS, roofModel, personModel, headModel, umbrellaModel, frondModel, trunkModel, pineModel, billboardModel, crustModel } from './hardsurface';
@@ -1037,11 +1037,14 @@ export function mountHero(wrap, m, focus) {
   try {
     sc = createScene(wrap, () => mode, { focus });
     sc.setMode(mode);
-    let last = performance.now();
+    const pace = heroPace(sc.R);
     const loop = (n) => {
       if (!alive) return;
-      const dt = Math.min(0.05, (n - last) / 1000);
-      last = n;
+      const dt = pace(n);
+      if (!dt) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       sc.frame(dt);
       raf = requestAnimationFrame(loop);
     };
@@ -1123,6 +1126,7 @@ function createScene(wrap, getMode, hero) {
   // (on the home page the page shows through around the island)
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: !!hero });
   R.setPixelRatio(Math.min(window.devicePixelRatio, hero ? 1.5 : 2));
+  const freeTile = useTile(R);
   R.setSize(W, CH);
   // the rich rendering (see rich.ts; not on the home page, which stays light),
   // and the real-looking trees
@@ -4423,13 +4427,13 @@ function createScene(wrap, getMode, hero) {
   pyMat.onBeforeCompile = (sh) => {
     sh.vertexShader =
       'attribute float aFade;\nattribute float aHot;\nvarying float vFade;\nvarying float vHot;\n' +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vFade = aFade;\n  vHot = aHot;');
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed *= sqrt(clamp(aFade, 0.0, 1.0));\n  vFade = aFade;\n  vHot = aHot;');
     sh.fragmentShader =
       'varying float vFade;\nvarying float vHot;\n' +
       sh.fragmentShader
         .replace(
           '#include <clipping_planes_fragment>',
-          '#include <clipping_planes_fragment>\n  if (vFade < fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;'
+          '#include <clipping_planes_fragment>\n  if (vFade < 0.01) discard;'
         )
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vHot * vec3(1.0, 0.42, 0.1);');
   };
@@ -5659,7 +5663,7 @@ function createScene(wrap, getMode, hero) {
           for (const h of HARD) if (h.m === terrain) {
             const old = terrain.material;
             if (!h.lux) h.lux = h.t[1];
-            h.t[1] = q.fx ? h.lux : h.t[0];
+            h.t[1] = q.plain ? h.t[0] : h.lux;
             if (hard) {
               terrain.material = h.t[1];
               terrain.material.clippingPlanes = old.clippingPlanes;
@@ -5680,14 +5684,22 @@ function createScene(wrap, getMode, hero) {
         },
       })
     : null;
+  let turn = 0;
   function draw() {
     if (forest) forest.update(C.position);
+    for (const m of [SP3.mesh, plM, pyM]) trimPuffs(m);
     if (!rich) {
+      // (on the home page the shadows are drawn anew in every third frame)
+      R.shadowMap.autoUpdate = false;
+      R.shadowMap.needsUpdate = turn++ % 3 === 0;
       R.render(S, C);
       return;
     }
     grass.count = lux ? Math.floor(grassN * rich.q.grass) : 0;
-    grass.visible = grass.count > 0 && C.position.distanceTo(CT.target) < 44;
+    grass.visible = grass.count > 0 && C.position.distanceTo(CT.target) < 20;
+    // from far away the small chamfers on boxes cannot be seen
+    const away = C.position.distanceTo(CT.target) > 24;
+    for (const m of [detM, wallM]) if (hard) m.geometry.setDrawRange(0, away ? 36 : Infinity);
     rich.draw(xsOn);
   }
 
@@ -5699,6 +5711,7 @@ function createScene(wrap, getMode, hero) {
       L = goldenLight(az),
       lh = Math.hypot(L.x, L.z) || 1;
     dl.position.copy(L).multiplyScalar(19);
+    LX.sun.value.copy(L);
     for (const l of studio) l.position.copy(l.userData.base).applyAxisAngle(YAX, az);
     table.uL.value.copy(L);
     for (const m of blkRock) m.material.uniforms.uShade.value = 0.58 + 0.5 * Math.max(0, (m.userData.n[0] * L.x + m.userData.n[1] * L.z) / lh);
@@ -6210,6 +6223,7 @@ function createScene(wrap, getMode, hero) {
   ro.observe(wrap);
 
   return {
+    R,
     setMode(m) {
       mode = m;
       T = SHAPES[m];
@@ -6321,7 +6335,7 @@ function createScene(wrap, getMode, hero) {
       updPlin(dt);
       SP3.update(dt, 0.45, 0, spGround);
       xsFrame(dt);
-      table.prep(R, dl);
+      if (!rich || rich.fresh) table.prep(R, dl);
       draw();
       rockWatch(R);
       ashWatch();
@@ -6350,6 +6364,7 @@ function createScene(wrap, getMode, hero) {
       xsBtn.remove();
       xsLay.remove();
       xsCapEl.remove();
+      freeTile();
       R.dispose();
       // free the graphics memory now, not whenever the browser gets round to it
       try {

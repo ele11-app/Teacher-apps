@@ -44,6 +44,69 @@ vec3 lxFbm(vec2 p, float fr, float px, int n) {
 }
 `;
 
+// A picture of noise that repeats without seams: five layers, with the height in
+// red and its slope in green and blue. Reading it is much quicker than working
+// noise out for every pixel, and it blurs correctly in the distance, so nothing
+// far away flickers or looks grainy.
+function noiseTile(R) {
+  const rt = new THREE.WebGLRenderTarget(512, 512, { format: THREE.RGBAFormat, type: THREE.UnsignedByteType, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, depthBuffer: false, stencilBuffer: false });
+  const S = new THREE.Scene(),
+    m = new THREE.Mesh(
+      new THREE.PlaneGeometry(2, 2),
+      new THREE.ShaderMaterial({
+        vertexShader: 'varying vec2 vUv;\nvoid main() {\n  vUv = uv;\n  gl_Position = vec4(position.xy, 0.0, 1.0);\n}',
+        fragmentShader:
+          NOISE.replace('vec3 lxN(vec2 p) {', 'vec3 lxP(vec2 p, float per) {')
+            .replace('lxH(i), gb = lxH(i + vec2(1.0, 0.0)), gc = lxH(i + vec2(0.0, 1.0)), gd = lxH(i + vec2(1.0, 1.0))', 'lxH(mod(i, per) + per), gb = lxH(mod(i + vec2(1.0, 0.0), per) + per), gc = lxH(mod(i + vec2(0.0, 1.0), per) + per), gd = lxH(mod(i + vec2(1.0, 1.0), per) + per)')
+            .split('const mat2 LXR')[0] +
+          `varying vec2 vUv;
+void main() {
+  vec3 s = vec3(0.0);
+  float a = 0.5, f = 1.0;
+  for (int i = 0; i < 5; i++) {
+    vec3 q = lxP(vUv * 8.0 * f, 8.0 * f);
+    s += vec3(q.x, q.yz * f) * a;
+    a *= 0.5;
+    f *= 2.0;
+  }
+  gl_FragColor = vec4(s.x * 0.5 + 0.5, s.yz / 6.0 + 0.5, 1.0);
+}`,
+        depthTest: false,
+        depthWrite: false,
+      })
+    );
+  m.frustumCulled = false;
+  S.add(m);
+  const old = R.getRenderTarget();
+  R.setRenderTarget(rt);
+  R.render(S, new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1));
+  R.setRenderTarget(old);
+  m.geometry.dispose();
+  m.material.dispose();
+  return rt;
+}
+// Gives a 3D view its noise picture; returns what frees it again
+export function useTile(R) {
+  if (!R.capabilities.isWebGL2) {
+    LX.tile.value = null;
+    return () => {};
+  }
+  const rt = noiseTile(R);
+  LX.tile.value = rt.texture;
+  return () => {
+    rt.dispose();
+    if (LX.tile.value === rt.texture) LX.tile.value = null;
+  };
+}
+// p: place, f: how fine, c: turned by this cosine and sine
+const TILE = `
+uniform sampler2D uTile;
+vec3 tl(vec2 p, float f, vec2 c) {
+  vec4 t = texture2D(uTile, vec2(c.x * p.x - c.y * p.y, c.y * p.x + c.x * p.y) * f * 0.125);
+  vec2 g = (t.gb - 0.5) * 6.0 * f;
+  return vec3((t.r - 0.5) * 2.0, c.x * g.x + c.y * g.y, -c.y * g.x + c.x * g.y);
+}
+`;
 // ------------------------------------------------------------------ sky ---
 // The lamp lights the scene from uSun. uHz lowers the horizon, so the sky and
 // its clouds show behind the block even though it is seen from above.
@@ -80,6 +143,7 @@ export const LX = {
   sunV: { value: new THREE.Vector3(0, 1, 0) }, // and as the camera sees it
   t: { value: 0 },
   sss: { value: 0 },
+  tile: { value: null }, // see noiseTile
 };
 
 function skyMat(hz, clouds) {
@@ -137,43 +201,6 @@ export function skyLight(R) {
   return rt;
 }
 
-// -------------------------------------------------------- soft shadows ---
-// Shadows that are sharp where things touch and softer with distance, like a
-// real lamp's (PCSS). It takes the place of three.js's plain PCF kind, which
-// nothing else in the app uses.
-let PCSS = false;
-export function softShadows() {
-  if (PCSS) return;
-  const c = THREE.ShaderChunk.shadowmap_pars_fragment,
-    a = c.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'),
-    b = c.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )');
-  if (a < 0 || b < 0) return;
-  PCSS = true;
-  THREE.ShaderChunk.shadowmap_pars_fragment =
-    c.slice(0, a) +
-    `#if defined( SHADOWMAP_TYPE_PCF )
-      // (the lamp's map covers 42 units across and 79 in depth)
-      float ssA = 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-      float ssZ = shadowCoord.z, ssB = 0.0, ssN = 0.0;
-      int ssM = shadowRadius > 1.5 ? 16 : 8;
-      for (int i = 0; i < 8; i++) {
-        float r = sqrt((float(i) + 0.5) / 8.0), t = float(i) * 2.39996 + ssA;
-        float z = unpackRGBAToDepth(texture2D(shadowMap, shadowCoord.xy + vec2(cos(t), sin(t)) * r * 0.007));
-        if (z < ssZ - 0.0005) { ssB += z; ssN += 1.0; }
-      }
-      float ssR = 0.0006;
-      if (ssN > 0.0) ssR = clamp((ssZ - ssB / ssN) * 79.0 * 0.075 / 42.0, 0.0006, 0.008);
-      shadow = 0.0;
-      for (int i = 0; i < 16; i++) {
-        if (i >= ssM) break;
-        float r = sqrt((float(i) + 0.5) / float(ssM)), t = float(i) * 2.39996 + ssA;
-        shadow += texture2DCompare(shadowMap, shadowCoord.xy + vec2(cos(t), sin(t)) * r * ssR, ssZ - ssR * r * 0.12);
-      }
-      shadow /= float(ssM);
-      ` +
-    c.slice(b);
-}
-
 // --------------------------------------------------------------- ground ---
 // crack: the shader pieces for cracks (volcano.ts). The vertex colours say
 // what each place is made of (rock, grass or sand).
@@ -187,7 +214,7 @@ export function groundMat(CR) {
     sh.fragmentShader =
       'varying float vGlow;\nvarying float vGY;\nvarying vec3 vGN;\n' +
       CR.glsl +
-      NOISE +
+      TILE +
       sh.fragmentShader
         .replace(
           '#include <color_fragment>',
@@ -202,16 +229,16 @@ export function groundMat(CR) {
   float gRock = (1.0 - gGrass) * (1.0 - gSand) * (1.0 - gLava) * (1.0 - gSnow);
   // light rock (tuff, ash) is darkened less than fresh black lava
   float gPale = smoothstep(0.3, 0.6, dot(gC, vec3(0.333)));
-  vec3 gBig = lxFbm(vCrP, 0.9, gPx, 3), gFine = lxFbm(vCrP + 11.0, 26.0, gPx, 4);
+  vec3 gBig = tl(vCrP, 0.9, vec2(0.8, 0.6)), gFine = tl(vCrP, 23.0, vec2(0.96, 0.28));
   vec2 gS = vec2(0.0);
   float gCav = 1.0;
   // rock: lumps and grit, and in places the wrinkled "ropes" of runny lava,
   // curving across the way it flowed
   {
-    vec3 m = lxFbm(vCrP * 1.0 + 5.0, 6.5, gPx, 4);
+    vec3 m = tl(vCrP, 6.1, vec2(0.6, -0.8));
     float rr = length(vCrP) + 0.001;
     vec2 rd = vCrP / rr;
-    vec3 wv = lxFbm(vCrP + 31.0, 2.6, gPx, 3);
+    vec3 wv = tl(vCrP, 2.6, vec2(0.28, 0.96));
     float ph = rr * 95.0 + wv.x * 90.0, rope = smoothstep(0.1, 0.3, gBig.x + 0.02) * smoothstep(-0.05, 0.25, m.x) * (1.0 - smoothstep(0.12, 0.4, gPx * 15.0));
     gS += gRock * (m.yz * 0.055 + gFine.yz * 0.02 + (rd * 95.0 + wv.yz * 90.0) * cos(ph) * 0.0024 * rope);
     gCav *= mix(1.0, clamp(0.95 + m.x * 0.75 + gFine.x * 0.5 + 0.1 * sin(ph) * rope, 0.5, 1.35), gRock);
@@ -230,7 +257,7 @@ export function groundMat(CR) {
   gCav *= mix(1.0, 0.84 + 0.6 * gFine.x + 0.3 * gBig.x, gGrass);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * (vec3(0.82, 0.86, 0.72) + vec3(0.5, 0.16, 0.05) * max(gBig.x, 0.0)), gGrass);
   // lava: streaks of thin dark skin on the bright flow
-  vec3 gFl = lxFbm(vec2(atan(vCrP.y, vCrP.x) * 9.0, length(vCrP) * 1.4 - uLxT * 0.16), 3.0, gPx * 2.0, 4);
+  vec3 gFl = tl(vCrP - normalize(vCrP + 1e-4) * uLxT * 0.1, 5.0, vec2(1.0, 0.0));
   float gSkin = gLava * smoothstep(0.0, 0.28, gFl.x + 0.06);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.36, 0.2, 0.16), gSkin * 0.85);
   diffuseColor.rgb *= gCav;
@@ -253,6 +280,7 @@ export function groundMat(CR) {
   totalEmissiveRadiance += gHeat * vec3(1.0, 0.3, 0.03) * 0.95 + pow(clamp(gHeat, 0.0, 1.0), 3.0) * vec3(0.5, 0.36, 0.08);`
         )
         .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  // alpha tells the glow effect how much of this is light given off\n  gl_FragColor.a = 1.0 - clamp(gHeat * 1.1 + crLine * vCrack.y * 0.5, 0.0, 1.0);');
+    sh.uniforms.uTile = LX.tile;
     sh.uniforms.uLxT = LX.t;
     sh.fragmentShader = 'uniform float uLxT;\n' + sh.fragmentShader;
   };
@@ -369,7 +397,7 @@ export function grassMesh(n) {
     float gust = 0.5 + 0.5 * sin(o.x * 1.3 + o.z * 0.9 - uLxT * 1.7 + sin(o.z * 1.7 + uLxT * 0.6));
     float sw = aTip * aTip * (0.004 + 0.016 * gust) * (0.7 + 0.3 * sin(uLxT * 6.0 + o.x * 31.0 + o.z * 17.0));
     transformed.xz += vec2(sw, sw * 0.4);
-    transformed *= 1.0 - smoothstep(30.0, 42.0, distance(cameraPosition, o));
+    transformed *= 1.0 - smoothstep(11.0, 17.0, distance(cameraPosition, o));
   }`
       )
       // both sides of a blade are lit alike
@@ -567,7 +595,7 @@ void main() {
   gl_FragColor = vec4(texture2D(uB, vUv).rgb + c / 16.0 * uK, 1.0);
 }`;
 const JOIN =
-  NOISE +
+  TILE +
   IGN +
   `uniform sampler2D uS, uD, uA, uB, uV;
 uniform float uGrade, uFogged, uBox;
@@ -604,7 +632,7 @@ void main() {
     float L = length(v), dy = max(-v.y / L, 0.24);
     // height fog: thick at sea level and thinner upward, in drifting banks,
     // and thicker further from the viewer
-    float y = max(W.y, 0.0), bank = lxFbm(W.xz + vec2(uT * 0.12, uT * 0.05), 0.16, 0.0, 3).x;
+    float y = max(W.y, 0.0), bank = tl(W.xz + vec2(uT * 0.12, uT * 0.05), 0.16, vec2(0.8, 0.6)).x;
     vec2 e = smoothstep(uBox, uBox * 0.75, abs(W.xz));
     float f = uFog * exp(-y * 1.7) / (1.7 * dy) * (0.55 + 1.5 * smoothstep(-0.12, 0.3, bank)) * (0.35 + 1.1 * smoothstep(-9.0, 16.0, L - uMid));
     f = (1.0 - exp(-f)) * e.x * e.y * smoothstep(-0.35, 0.0, W.y) * (1.0 - 0.8 * em);
@@ -654,13 +682,14 @@ void main() {
 
 // Quality steps: a slow device moves down one at a time (see frame)
 export const STEPS = [
-  // (near, mid, low: how many trees may use the detailed models; trees: how
-  // many of all the trees are shown)
-  { pr: 2, fx: 1, ao: 12, grass: 1, soft: 2, fog: 28, near: 4, mid: 12, low: 90, trees: 1 },
-  { pr: 1.5, fx: 1, ao: 8, grass: 0.7, soft: 2, fog: 18, near: 3, mid: 9, low: 70, trees: 1 },
-  { pr: 1.25, fx: 1, ao: 6, grass: 0.45, soft: 1, fog: 11, near: 1, mid: 6, low: 45, trees: 0.85 },
-  { pr: 1, fx: 1, ao: 0, grass: 0.25, soft: 1, fog: 0, near: 0, mid: 3, low: 25, trees: 0.65 },
-  { pr: 1, fx: 0, ao: 0, grass: 0, soft: 1, fog: 0, near: 0, mid: 0, low: 12, trees: 0.5 },
+  // pr: sharpness, fx: full-screen effects, ao: ambient occlusion, fog: 3D fog,
+  // near, mid, low: how many trees may use each 3D model (the others are
+  // pictures), sh: shadows are redrawn every so many frames
+  { pr: 2, fx: 1, ao: 12, fog: 22, grass: 1, near: 4, mid: 10, low: 40, sh: 2 },
+  { pr: 2, fx: 1, ao: 0, fog: 0, grass: 0.6, near: 2, mid: 6, low: 22, sh: 3 },
+  { pr: 1.6, fx: 1, ao: 0, fog: 0, grass: 0.4, near: 1, mid: 4, low: 12, sh: 3 },
+  { pr: 1.6, fx: 0, ao: 0, fog: 0, grass: 0.25, near: 0, mid: 3, low: 8, sh: 4 },
+  { pr: 1.3, fx: 0, ao: 0, fog: 0, grass: 0, near: 0, mid: 0, low: 5, sh: 5, plain: 1 },
 ];
 export class LuxFx {
   constructor(R) {
@@ -687,6 +716,7 @@ export class LuxFx {
     this.mDn = mk(DOWN, { uT: null, uPx: V2() });
     this.mUp = mk(UP, { uT: null, uB: null, uPx: V2(), uK: 1 });
     this.mJoin = mk(JOIN, { uS: null, uD: null, uA: null, uB: null, uV: null, uGrade: 1, uFogged: 0, uBox: 20, uIP: this.ip, uCam: M4(), uSun: V3(), uEye: V3(), uT: 0, uAO: 1, uFog: 0.16, uMid: 40 });
+    this.mJoin.uniforms.uTile = LX.tile;
     this.mats = [this.mFog, this.mFb, this.mAO, this.mBl, this.mPick, this.mDn, this.mUp, this.mJoin];
     this.size = new THREE.Vector2();
     this.w = this.h = 0;
