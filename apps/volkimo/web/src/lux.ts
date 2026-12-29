@@ -1,8 +1,8 @@
 // @ts-nocheck
-// Rich rendering for the Hawaiian eruption (see volcano.ts): a procedural sky
+// Rich rendering for the 3D volcanoes (see rich.ts): a procedural sky
 // that also lights the scene, soft shadows, detailed ground, light shining
 // through leaves and smoke, instanced grass, and full-screen effects (ambient
-// occlusion, height fog, god rays and the glow of lava).
+// occlusion, volumetric fog, the glow of lava and a natural colour grade).
 import * as THREE from 'three';
 
 // ---------------------------------------------------------------- noise ---
@@ -55,11 +55,12 @@ uniform float uHz;
 vec3 skyCol(vec3 d, float clouds) {
   float e = asin(clamp(d.y, -1.0, 1.0)) + uHz, az = atan(d.z, d.x);
   float h = clamp(e, 0.0, 1.5);
-  vec3 c = mix(vec3(0.80, 0.90, 0.95), vec3(0.13, 0.42, 0.84), 1.0 - exp(-h * 4.2));
-  c = mix(c, vec3(1.0, 0.91, 0.78), 0.4 * exp(-abs(e) * 9.0));
+  vec3 c = mix(vec3(0.93, 0.77, 0.59), vec3(0.74, 0.70, 0.68), 1.0 - exp(-h * 7.0));
+  c = mix(c, vec3(0.31, 0.46, 0.64), 1.0 - exp(-h * h * 12.0));
+  
   vec3 q = normalize(vec3(cos(az) * cos(e), sin(e), sin(az) * cos(e)));
   float mu = max(dot(q, uSun), 0.0);
-  c += vec3(1.0, 0.86, 0.62) * (0.16 * pow(mu, 6.0) + 0.35 * pow(mu, 60.0) + 2.5 * smoothstep(0.9990, 0.9996, mu));
+  c += vec3(1.0, 0.72, 0.42) * (0.16 * pow(mu, 5.0) + 0.35 * pow(mu, 40.0)) + vec3(1.0, 0.9, 0.72) * (0.9 * pow(mu, 300.0) + 5.0 * smoothstep(0.99935, 0.99975, mu));
   if (clouds > 0.0 && e > 0.0) {
     // fair-weather clouds on a high flat layer, lit from the lamp's side
     vec2 p = q.xz / (q.y + 0.16) * 1.1 + vec2(uSkyT * 0.006, uSkyT * 0.002);
@@ -67,10 +68,10 @@ vec3 skyCol(vec3 d, float clouds) {
     float n0 = lxFbm(p + w.yz * 0.25, 1.5, 0.0, 5).x, n1 = lxFbm(p + w.yz * 0.25 + uSun.xz * 0.14, 1.5, 0.0, 3).x;
     float k = smoothstep(0.02, 0.26, n0 + 0.03) * smoothstep(0.02, 0.14, e);
     float lit = clamp(0.62 + (n0 - n1) * 2.4, 0.0, 1.0);
-    vec3 cc = mix(vec3(0.66, 0.73, 0.82), vec3(1.0, 0.985, 0.95), lit) + vec3(0.5, 0.42, 0.3) * pow(mu, 8.0) * (1.0 - k * 0.6);
-    c = mix(c, cc, k * 0.92 * clouds);
+    vec3 cc = mix(vec3(0.56, 0.55, 0.59), vec3(0.98, 0.88, 0.76), lit) + vec3(0.5, 0.34, 0.18) * pow(mu, 6.0) * (1.0 - k * 0.6);
+    c = mix(c, cc, k * 0.92 * clouds * (1.0 - 0.8 * smoothstep(0.997, 0.9992, mu)));
   }
-  return mix(c, vec3(0.86, 0.92, 0.94), 1.0 - smoothstep(-0.12, 0.05, e));
+  return mix(c, vec3(0.88, 0.75, 0.60) + vec3(0.12, 0.07, 0.02) * pow(mu, 5.0), 1.0 - smoothstep(-0.12, 0.05, e));
 }
 `;
 
@@ -125,7 +126,7 @@ export function skyLight(R) {
     '  #include <encodings_fragment>',
     `  // green and sand light bounced up from the ground, and a little less light
   // over all, because the lamps already fill the scene
-  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.26, 0.29, 0.21), 1.0 - smoothstep(-0.12, 0.04, normalize(vD).y)) * 0.62;
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.27, 0.23, 0.12), 1.0 - smoothstep(-0.12, 0.04, normalize(vD).y)) * 0.72;
   #include <encodings_fragment>`
   );
   s.add(m);
@@ -196,7 +197,11 @@ export function groundMat(CR) {
   float gLava = smoothstep(0.02, 0.2, vGlow);
   float gGrass = smoothstep(1.12, 1.4, gC.g / max(max(gC.r, gC.b), 0.01));
   float gSand = (1.0 - gGrass) * smoothstep(1.35, 1.8, gC.r / max(gC.b, 0.01)) * (1.0 - gLava) * step(gC.r, 1.6) * smoothstep(0.3, 0.5, gC.r);
-  float gRock = (1.0 - gGrass) * (1.0 - gSand) * (1.0 - gLava);
+  float gSnow = smoothstep(0.74, 0.9, min(gC.r, min(gC.g, gC.b)));
+  gSand *= 1.0 - gSnow;
+  float gRock = (1.0 - gGrass) * (1.0 - gSand) * (1.0 - gLava) * (1.0 - gSnow);
+  // light rock (tuff, ash) is darkened less than fresh black lava
+  float gPale = smoothstep(0.3, 0.6, dot(gC, vec3(0.333)));
   vec3 gBig = lxFbm(vCrP, 0.9, gPx, 3), gFine = lxFbm(vCrP + 11.0, 26.0, gPx, 4);
   vec2 gS = vec2(0.0);
   float gCav = 1.0;
@@ -210,7 +215,7 @@ export function groundMat(CR) {
     float ph = rr * 95.0 + wv.x * 90.0, rope = smoothstep(0.1, 0.3, gBig.x + 0.02) * smoothstep(-0.05, 0.25, m.x) * (1.0 - smoothstep(0.12, 0.4, gPx * 15.0));
     gS += gRock * (m.yz * 0.055 + gFine.yz * 0.02 + (rd * 95.0 + wv.yz * 90.0) * cos(ph) * 0.0024 * rope);
     gCav *= mix(1.0, clamp(0.95 + m.x * 0.75 + gFine.x * 0.5 + 0.1 * sin(ph) * rope, 0.5, 1.35), gRock);
-    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.78, 0.75, 0.74) + vec3(0.12, 0.02, -0.06) * gBig.x * 2.0, gRock);
+    diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.78, 0.75, 0.74), vec3(0.96, 0.94, 0.92), gPale) + vec3(0.12, 0.02, -0.06) * gBig.x * 2.0, gRock);
   }
   // sand: wind ripples and grains; wet and dark at the water's edge
   float gWet = gSand * (1.0 - smoothstep(0.015, 0.075, vGY + 0.03 * gBig.x));
@@ -300,7 +305,7 @@ export function translucent(mat, k, tint) {
     float back = pow(clamp(dot(sV, -normalize(uSunV + normal * 0.45)), 0.0, 1.0), 2.5),
       thru = clamp(0.35 - dot(normal, uSunV) * 0.65, 0.0, 1.0) * 0.4,
       rim = pow(1.0 - clamp(dot(sV, normal), 0.0, 1.0), 3.0) * 0.25;
-    totalEmissiveRadiance += uSSS * ${k.toFixed(3)} * (back + thru + rim) * diffuseColor.rgb * vec3(${tint.map((v) => v.toFixed(3)).join(', ')});
+    totalEmissiveRadiance += uSSS * ${k.toFixed(3)} * (back * 2.2 + thru + rim) * vec3(0.8, 0.62, 0.42) * diffuseColor.rgb * vec3(${tint.map((v) => v.toFixed(3)).join(', ')});
   }
   #include <lights_fragment_begin>`
       );
@@ -466,6 +471,75 @@ void main() {
   }
   gl_FragColor = vec4(a.x / w, a.y / ws, 0.0, 1.0);
 }`;
+// Volumetric fog: the air is walked through in steps from the eye. Mist is thick
+// near the ground and drifts in banks; at every step the lamp's shadow map says
+// whether sunlight gets there, so trees and houses cast real shafts of shade.
+// rgb: light scattered toward the eye, a: how much of the scene still shows
+const FOG_FRAG = `#include <packing>
+uniform sampler2D uD, uMap;
+uniform mat4 uIP, uCam, uSM;
+uniform vec3 uSun, uEye, uWarm, uCool;
+uniform float uT, uDens, uFall, uBox, uN;
+varying vec2 vUv;
+` + IGN + `
+float h3(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+float n3(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+void main() {
+  float z = texture2D(uD, vUv).x;
+  vec4 q = uIP * vec4(vec3(vUv, z) * 2.0 - 1.0, 1.0);
+  vec3 W = (uCam * vec4(q.xyz / q.w, 1.0)).xyz, d = W - uEye;
+  float far = length(d);
+  d = normalize(d);
+  // only the layer of air that holds mist, over the block
+  vec3 iv = 1.0 / (d + vec3(1e-5)), a0 = (vec3(-uBox, -0.05, -uBox) - uEye) * iv, a1 = (vec3(uBox, 1.6, uBox) - uEye) * iv, lo = min(a0, a1), hi = max(a0, a1);
+  float t0 = max(max(lo.x, lo.y), max(lo.z, 0.0)), t1 = min(min(hi.x, min(hi.y, hi.z)), far);
+  vec3 L = vec3(0.0);
+  float T = 1.0;
+  if (t1 > t0) {
+    float mu = dot(d, uSun), g = 0.72, hg = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5) * 0.25, j = ign(gl_FragCoord.xy), prev = t0;
+    for (int i = 0; i < 40; i++) {
+      if (float(i) >= uN) break;
+      // steps get longer with distance
+      float u = (float(i) + 1.0) / uN, t = mix(t0, t1, u * mix(u, 1.0, 0.45)), st = t - prev;
+      vec3 p = uEye + d * (prev + st * j);
+      prev = t;
+      vec3 w = p * vec3(0.8, 2.2, 0.8) + vec3(uT * 0.06, 0.0, uT * 0.03);
+      float bank = n3(w) * 0.65 + n3(w * 2.7 + 9.0) * 0.35;
+      float den = uDens * exp(-max(p.y, 0.0) * uFall) * (0.2 + 2.1 * smoothstep(0.3, 0.75, bank));
+      vec2 eg = smoothstep(uBox, uBox * 0.8, abs(p.xz));
+      den *= eg.x * eg.y * smoothstep(1.6, 0.9, p.y);
+      vec4 s = uSM * vec4(p, 1.0);
+      vec2 e = step(abs(s.xy - 0.5), vec2(0.498));
+      float lit = mix(1.0, step(s.z - 0.0012, unpackRGBAToDepth(texture2D(uMap, s.xy))), e.x * e.y);
+      vec3 c = uWarm * lit * (0.2 + min(hg, 2.2) * 0.62) + uCool * (0.7 + 0.5 * lit);
+      float k = exp(-den * st);
+      L += T * (1.0 - k) * c;
+      T *= k;
+    }
+  }
+  gl_FragColor = vec4(L, T);
+}`;
+const FOGBLUR = `uniform sampler2D uT, uD;
+uniform vec2 uDir, uNF;
+varying vec2 vUv;
+float ld(vec2 u) { float z = texture2D(uD, u).x; return uNF.x * uNF.y / (uNF.y - z * (uNF.y - uNF.x)); }
+void main() {
+  float c = ld(vUv), w = 1.0;
+  vec4 a = texture2D(uT, vUv);
+  for (int i = -4; i <= 4; i++) {
+    if (i == 0) continue;
+    vec2 u = vUv + uDir * float(i);
+    float k = exp(-float(i * i) * 0.09) * exp(-abs(ld(u) - c) * 7.0 / c);
+    a += texture2D(uT, u) * k;
+    w += k;
+  }
+  gl_FragColor = a / w;
+}`;
 const PICK = `uniform sampler2D uT;
 varying vec2 vUv;
 void main() {
@@ -495,7 +569,8 @@ void main() {
 const JOIN =
   NOISE +
   IGN +
-  `uniform sampler2D uS, uD, uA, uB;
+  `uniform sampler2D uS, uD, uA, uB, uV;
+uniform float uGrade, uFogged, uBox;
 uniform mat4 uIP, uCam;
 uniform vec3 uSun, uEye;
 uniform float uT, uAO, uFog, uMid;
@@ -530,31 +605,62 @@ void main() {
     // height fog: thick at sea level and thinner upward, in drifting banks,
     // and thicker further from the viewer
     float y = max(W.y, 0.0), bank = lxFbm(W.xz + vec2(uT * 0.12, uT * 0.05), 0.16, 0.0, 3).x;
-    vec2 e = smoothstep(20.0, 15.0, abs(W.xz));
+    vec2 e = smoothstep(uBox, uBox * 0.75, abs(W.xz));
     float f = uFog * exp(-y * 1.7) / (1.7 * dy) * (0.55 + 1.5 * smoothstep(-0.12, 0.3, bank)) * (0.35 + 1.1 * smoothstep(-9.0, 16.0, L - uMid));
     f = (1.0 - exp(-f)) * e.x * e.y * smoothstep(-0.35, 0.0, W.y) * (1.0 - 0.8 * em);
     float mu = max(dot(v / L, uSun), 0.0);
-    c = mix(c, vec3(0.83, 0.89, 0.93) + vec3(0.3, 0.2, 0.08) * mu * mu, f);
+    c = mix(c, vec3(0.86, 0.66, 0.46) + vec3(0.35, 0.18, 0.02) * mu * mu, f);
   }
-  c += vec3(1.0, 0.84, 0.55) * a.y * 0.4;
+  c += vec3(1.0, 0.62, 0.28) * a.y * 0.3;
+  vec4 vf = uFogged > 0.5 ? texture2D(uV, vUv) : vec4(0.0, 0.0, 0.0, 1.0);
+  c = c * vf.a + vf.rgb;
   c += texture2D(uB, vUv).rgb * vec3(0.30, 0.21, 0.13);
   // very bright colours ease toward white instead of clipping
+  // (by brightness rather than channel by channel, which would turn orange
+  // light yellow)
+  float pk = max(c.r, max(c.g, c.b)), pn = pk < 0.7 ? pk : 0.7 + 0.3 * (1.0 - exp(-(pk - 0.7) / 0.5));
   if (!back) {
-    vec3 k = max(c - 0.8, 0.0);
-    c = min(c, 0.8) + 0.2 * (1.0 - exp(-k / 0.26));
+    // (lava heats from orange to yellow, other things to a warm white)
+    vec3 hot = mix(vec3(1.0, 0.97, 0.9), vec3(1.0, 0.68, 0.16), em);
+    c = mix(c * pn / max(pk, 1e-4), pn * hot, mix(0.85, 0.55, em) * smoothstep(1.05, 2.4, pk));
   }
-  float g = dot(c, vec3(0.3, 0.59, 0.11));
-  c = clamp(mix(vec3(g), c, 1.06), 0.0, 1.0);
+  // Colour grade, like a photograph: colours kept natural and a little muted
+  // (plants lean olive, not neon), shadows slightly cool, highlights slightly
+  // warm, and a soft film curve for contrast
+  {
+    float l = dot(c, vec3(0.3, 0.59, 0.11)), sh = 1.0 - smoothstep(0.02, 0.42, l), hi = smoothstep(0.38, 0.92, l);
+    // how green, or how vivid, this colour is: the most vivid lose the most
+    float mxc = max(c.r, max(c.g, c.b)), mnc = min(c.r, min(c.g, c.b)), sat = (mxc - mnc) / max(mxc, 1e-3);
+    float leafy = smoothstep(0.02, 0.25, (c.g - c.b) / max(mxc, 1e-3)) * smoothstep(-0.12, 0.12, (c.g - c.r) / max(mxc, 1e-3) + 0.06);
+    // (sea and lakes: less turquoise)
+    float aqua = smoothstep(0.1, 0.45, (min(c.g, c.b) - c.r) / max(mxc, 1e-3));
+    vec3 g = mix(vec3(l), c, 0.94 - 0.16 * aqua - 0.27 * smoothstep(0.4, 0.95, sat) - 0.17 * leafy - 0.05 * sh);
+    g = mix(g, vec3(g.r * 1.03 + 0.03 * g.g, g.g * 0.96, g.b * 1.02), leafy);
+    g *= mix(vec3(1.0), vec3(0.86, 0.98, 1.17), sh * 0.8);
+    g += vec3(0.012, 0.02, 0.032) * sh;
+    g *= mix(vec3(1.0), vec3(1.035, 0.995, 0.925), hi * 0.8);
+    g = clamp(g, 0.0, 1.0);
+    g = mix(g, g * g * (3.0 - 2.0 * g), 0.26);
+    float l2 = dot(g, vec3(0.3, 0.59, 0.11));
+    g = mix(vec3(l2), g, 1.02);
+    // corners a touch darker, to hold the eye in the middle
+    vec2 v = (vUv - 0.5) * vec2(1.0, 0.85);
+    g *= 1.0 - 0.24 * smoothstep(0.3, 1.1, dot(v, v) * 2.4);
+    // (lava keeps its colour, and the white table and the sky are left alone)
+    c = mix(c, clamp(g, 0.0, 1.0), back ? 0.0 : uGrade * (1.0 - 0.75 * em));
+  }
   gl_FragColor = vec4(c + (ign(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }`;
 
 // Quality steps: a slow device moves down one at a time (see frame)
 export const STEPS = [
-  { pr: 2, fx: 1, ao: 12, grass: 1, soft: 2 },
-  { pr: 1.5, fx: 1, ao: 8, grass: 0.7, soft: 2 },
-  { pr: 1.25, fx: 1, ao: 6, grass: 0.45, soft: 1 },
-  { pr: 1, fx: 1, ao: 0, grass: 0.25, soft: 1 },
-  { pr: 1, fx: 0, ao: 0, grass: 0, soft: 1 },
+  // (near, mid, low: how many trees may use the detailed models; trees: how
+  // many of all the trees are shown)
+  { pr: 2, fx: 1, ao: 12, grass: 1, soft: 2, fog: 28, near: 4, mid: 12, low: 90, trees: 1 },
+  { pr: 1.5, fx: 1, ao: 8, grass: 0.7, soft: 2, fog: 18, near: 3, mid: 9, low: 70, trees: 1 },
+  { pr: 1.25, fx: 1, ao: 6, grass: 0.45, soft: 1, fog: 11, near: 1, mid: 6, low: 45, trees: 0.85 },
+  { pr: 1, fx: 1, ao: 0, grass: 0.25, soft: 1, fog: 0, near: 0, mid: 3, low: 25, trees: 0.65 },
+  { pr: 1, fx: 0, ao: 0, grass: 0, soft: 1, fog: 0, near: 0, mid: 0, low: 12, trees: 0.5 },
 ];
 export class LuxFx {
   constructor(R) {
@@ -575,11 +681,13 @@ export class LuxFx {
     this.ip = M4();
     this.mAO = mk(AO_FRAG, { uD: null, uMap: null, uIP: this.ip, uCam: M4(), uSM: M4(), uPx: V2(), uSun: V3(), uEye: V3(), uOn: 1, uT: 0, uScale: 1, uTaps: 12 });
     this.mBl = mk(AOBLUR, { uT: null, uD: null, uDir: V2(), uNF: V2() });
+    this.mFog = mk(FOG_FRAG, { uD: null, uMap: null, uIP: this.ip, uCam: M4(), uSM: M4(), uSun: V3(), uEye: V3(), uWarm: new THREE.Vector3(1.0, 0.72, 0.46), uCool: new THREE.Vector3(0.15, 0.2, 0.27), uT: 0, uDens: 0.5, uFall: 3.4, uBox: 20, uN: 24 });
+    this.mFb = mk(FOGBLUR, { uT: null, uD: null, uDir: V2(), uNF: V2() });
     this.mPick = mk(PICK, { uT: null });
     this.mDn = mk(DOWN, { uT: null, uPx: V2() });
     this.mUp = mk(UP, { uT: null, uB: null, uPx: V2(), uK: 1 });
-    this.mJoin = mk(JOIN, { uS: null, uD: null, uA: null, uB: null, uIP: this.ip, uCam: M4(), uSun: V3(), uEye: V3(), uT: 0, uAO: 1, uFog: 0.16, uMid: 40 });
-    this.mats = [this.mAO, this.mBl, this.mPick, this.mDn, this.mUp, this.mJoin];
+    this.mJoin = mk(JOIN, { uS: null, uD: null, uA: null, uB: null, uV: null, uGrade: 1, uFogged: 0, uBox: 20, uIP: this.ip, uCam: M4(), uSun: V3(), uEye: V3(), uT: 0, uAO: 1, uFog: 0.16, uMid: 40 });
+    this.mats = [this.mFog, this.mFb, this.mAO, this.mBl, this.mPick, this.mDn, this.mUp, this.mJoin];
     this.size = new THREE.Vector2();
     this.w = this.h = 0;
   }
@@ -610,11 +718,13 @@ export class LuxFx {
       hh = Math.max(1, h >> 1);
     this.a = this._rt(hw, hh, THREE.UnsignedByteType);
     this.b = this._rt(hw, hh, THREE.UnsignedByteType);
+    this.fa = this._rt(hw, hh, this.type);
+    this.fb = this._rt(hw, hh, this.type);
     this.dn = [];
     this.up = [];
     for (let i = 0; i < 6; i++) this.dn.push(this._rt(Math.max(1, hw >> i), Math.max(1, hh >> i), this.type));
     for (let i = 0; i < 5; i++) this.up.push(this._rt(Math.max(1, hw >> i), Math.max(1, hh >> i), this.type));
-    this.all = [m, this.a, this.b, ...this.dn, ...this.up];
+    this.all = [m, this.a, this.b, this.fa, this.fb, ...this.dn, ...this.up];
   }
   _go(mat, to) {
     this.quad.material = mat;
@@ -659,6 +769,15 @@ export class LuxFx {
       b.uDir.value.set(0, 1 / this.a.height);
       this._go(this.mBl, this.a);
     }
+    const fogged = o.vol > 0 && o.steps > 0 && dl.shadow.map;
+    if (fogged) {
+      const u = this.mFog.uniforms, b = this.mFb.uniforms;
+      u.uD.value = D; u.uMap.value = dl.shadow.map.texture; u.uCam.value.copy(C.matrixWorld); u.uSM.value.copy(dl.shadow.matrix);
+      u.uSun.value.copy(LX.sun.value); u.uEye.value.setFromMatrixPosition(C.matrixWorld); u.uT.value = LX.t.value; u.uDens.value = o.vol; u.uBox.value = o.box; u.uN.value = o.steps;
+      this._go(this.mFog, this.fa);
+      b.uD.value = D; b.uNF.value.set(C.near, C.far);
+      for (const [src, dst, x, y] of [[this.fa, this.fb, 1, 0], [this.fb, this.fa, 0, 1]]) { b.uT.value = src.texture; b.uDir.value.set(x / this.fa.width, y / this.fa.height); this._go(this.mFb, dst); }
+    }
     this.mPick.uniforms.uT.value = this.main.texture;
     this._go(this.mPick, this.dn[0]);
     for (let i = 1; i < 6; i++) {
@@ -682,6 +801,10 @@ export class LuxFx {
     j.uD.value = D;
     j.uA.value = this.a.texture;
     j.uB.value = this.up[0].texture;
+    j.uV.value = this.fa.texture;
+    j.uGrade.value = 1;
+    j.uFogged.value = fogged ? 1 : 0;
+    j.uBox.value = o.box;
     j.uCam.value.copy(C.matrixWorld);
     j.uSun.value.copy(LX.sun.value);
     j.uEye.value.setFromMatrixPosition(C.matrixWorld);
@@ -697,4 +820,17 @@ export class LuxFx {
     this.quad.geometry.dispose();
     for (const m of this.mats) m.dispose();
   }
+}
+// Marks a glowing material (a lava lake, a hot dome), so its light blooms
+export function glowing(mat, k) {
+  const prev = mat.onBeforeCompile,
+    key = mat.customProgramCacheKey;
+  mat.onBeforeCompile = (sh, r) => {
+    prev.call(mat, sh, r);
+    sh.uniforms.uGlowOn = LX.sss;
+    sh.fragmentShader =
+      'uniform float uGlowOn;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>\n  if (uGlowOn > 0.0) gl_FragColor.a = 1.0 - clamp(${k.toFixed(2)} * max(totalEmissiveRadiance.r - totalEmissiveRadiance.b, 0.0), 0.0, 0.8);`);
+  };
+  mat.customProgramCacheKey = () => key.call(mat) + '-glow' + k;
+  return mat;
 }

@@ -2,7 +2,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, createPuffs, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, waterWaves, swellSide, SWELL_GLSL, WAVE_T, seaDepth, SEA_GLSL } from './look';
-import { LX, LuxFx, STEPS, softShadows, makeSky, mistFloor, skyLight, groundMat, lavaMat, translucent, grassMesh } from './lux';
+import { groundMat, lavaMat, translucent, grassMesh, glowing } from './lux';
+import { canRich, createRich, goldenLight, goldenLamps } from './rich';
+import { Forest } from './forest';
 import { bevelBox, hardMat, chiselGeo, VEHICLES, BOATS, roofModel, personModel, headModel, umbrellaModel, frondModel, trunkModel, pineModel, billboardModel, crustModel } from './hardsurface';
 
 // Merge non-indexed geometries that share position/normal/color attributes.
@@ -1122,10 +1124,11 @@ function createScene(wrap, getMode, hero) {
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: !!hero });
   R.setPixelRatio(Math.min(window.devicePixelRatio, hero ? 1.5 : 2));
   R.setSize(W, CH);
-  // the rich rendering in lux.ts (not on the home page)
-  const lux = !hero && R.capabilities.isWebGL2;
-  LX.sss.value = 0;
-  if (lux) softShadows();
+  // the rich rendering (see rich.ts; not on the home page, which stays light),
+  // and the real-looking trees
+  let lux = canRich(R, hero),
+    leafy = R.capabilities.isWebGL2;
+  if (hero) R.domElement.style.filter = 'saturate(0.84)';
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.domElement.style.touchAction = 'none';
@@ -1136,7 +1139,7 @@ function createScene(wrap, getMode, hero) {
   const SKY = 0xf3f2ef;
   const S = new THREE.Scene();
   S.background = hero ? null : new THREE.Color(SKY);
-  const LD = dioramaLight(DIO_AZ);
+  const LD = goldenLight(DIO_AZ);
   // (the home page's island is seen close up and a little higher, so the
   // island fills most of the width of the panel; the edges of the block go
   // past the edges of the panel)
@@ -1239,6 +1242,7 @@ function createScene(wrap, getMode, hero) {
   dl.shadow.bias = -0.0006;
   dl.shadow.normalBias = 0.02;
   S.add(dl);
+  goldenLamps(dl, hemi, studio);
   const PL = new THREE.PointLight(0xff7a20, 2, 12);
   S.add(PL);
   const G = new THREE.Group();
@@ -1539,6 +1543,7 @@ function createScene(wrap, getMode, hero) {
     new THREE.SphereGeometry(0.55, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2),
     std(0x3a3238, { emissive: 0x7a2200, roughness: 1 })
   );
+  glowing(dome.material, 0.5);
   dome.castShadow = true;
   G.add(dome);
 
@@ -1843,16 +1848,19 @@ function createScene(wrap, getMode, hero) {
         s = Math.sin(Math.PI * cl(x));
       bl(DK, O.gul * O.gul * O.gul * 0.4 * s);
       bl(GA, sm(cl((x - lk.gr + (n1 - 0.5) * 0.3) / 0.12)));
+      let gw = 0;
+      if (lava && r < V.cr * crF[k] * 1.08) gw = 0.45 * sm(cl((V.cr * crF[k] * 1.02 - r) / 0.3));
       if (lava && r < V.cr * crF[k] * 1.08) bl(GLOW, sm(cl((V.cr * crF[k] * 1.08 - r) / 0.25)));
       if (lava && x > 0) {
         const st =
           sm(cl((O.gul * O.gul - 0.55) / 0.3)) *
           sm(cl((lk.L - x + (n1 - 0.5) * 0.15) / 0.1));
         bl(x < 0.3 ? LY : LO, st);
+        gw = Math.max(gw, st * (0.85 - 0.35 * x));
       }
-      let gw = 0;
       tcrack[k * 2] = 0;
       if (mode === 'hawaiian') {
+        gw = 0;
         // slate-grey cooled lava, with lava glowing in the channels
         const g2 = O.gul * O.gul,
           on = x > 0 && x < 1 ? 1 : 0,
@@ -1882,6 +1890,7 @@ function createScene(wrap, getMode, hero) {
         const g3 = O.gul * O.gul * O.gul,
           crest = Math.pow(1 - O.gul, 4),
           grit = h2(Math.floor(tp[k * 3] * 9), Math.floor(tp[k * 3 + 2] * 9));
+        gw = 0;
         cr_ = 0.26;
         cg_ = 0.27;
         cb_ = 0.29;
@@ -2018,8 +2027,8 @@ function createScene(wrap, getMode, hero) {
     return h;
   }
 
-  // Hard-surface models (see hardsurface.ts): while the Hawaiian volcano is
-  // shown, the plain shapes are swapped for detailed ones with crisp edges
+  // Hard-surface models (see hardsurface.ts): the plain shapes are swapped for
+  // detailed ones with crisp edges, except on the home page and old devices
   let hard = false;
   const HARD = [];
   const hardFor = (m, geo, mat) => {
@@ -2039,8 +2048,7 @@ function createScene(wrap, getMode, hero) {
       h.m.material.clippingPlanes = old.clippingPlanes;
       h.m.material.clipShadows = old.clipShadows;
     }
-    if (lux) setLux(on);
-    bbHard.visible = crust.visible = on;
+    bbHard.visible = on;
     for (const m of bbSoft) m.visible = !on;
     for (const m of [vehBody, vehTop, hullM, cabM, mastM]) m.visible = !on;
     for (const k in vehH) vehH[k].visible = on;
@@ -2216,9 +2224,13 @@ function createScene(wrap, getMode, hero) {
     taken = () => false;
   if (lux) {
     hardFor(terrain, tg, groundMat({ glsl: CRACK_GLSL, col: CRACK_COL, lit: CRACK_LIT }));
-    hardFor(lake, lake.geometry, lavaMat());
     G.add(grass);
   }
+  // the lake in the crater: churning lava, or water that mirrors the sky
+  const lakeLava = lux ? lavaMat() : null,
+    lakeWater = std(0x3fb8c4, { roughness: 0.12, metalness: 0.1 }),
+    lakePlain = lake.material;
+  const forest = leafy ? new Forest(G, hero ? 260 : 640, null, hero) : null;
   // tufts of grass all over the meadows, standing on the finished ground and
   // taking its colour; none on roads, houses, rock or sand (y, c: heights and
   // colours of the ground)
@@ -2508,7 +2520,7 @@ function createScene(wrap, getMode, hero) {
       }
     }
     // boulders lying on the slopes of the Hawaiian volcano, clear of the lava
-    if (hard) {
+    if (hard && mode === 'hawaiian') {
       for (let t = 0; t < 900 && nr < 165; t++) {
         const a = rnd() * 6.283,
           r = V.cr * 1.35 + rnd() * (Rv * 0.92 - V.cr * 1.35),
@@ -3093,7 +3105,41 @@ function createScene(wrap, getMode, hero) {
 
     // Forest patches
     const lk = LOOK[mode];
-    for (let t = 0; t < 6000 && np < 1350; t++) {
+    if (leafy) {
+      // real-looking trees: wide acacias, round mangoes, and on the Hawaiian
+      // island ohia trees with red flowers; conifers up on the slopes
+      const list = [],
+        room = new Map(),
+        SP = 0.215,
+        mix = mode === 'hawaiian' ? ['mango', 'acacia', 'ohia', 'mango', 'acacia'] : ['mango', 'acacia', 'mango'];
+      for (let t = 0; t < 7000 && list.length < forest.cap; t++) {
+        const a = rnd() * 6.283,
+          r = Math.sqrt(rnd()) * 12.6,
+          x = Math.cos(a) * r,
+          z = Math.sin(a) * r;
+        if (r < Rv * 0.4 || occ.has(key(x, z)) || rdist(x, z) < 0.36) continue;
+        const den = fbm(x * 0.32 + so + 80, z * 0.32 + 20);
+        if (den < 0.46 && rnd() > 0.05) continue;
+        const gx = Math.floor(x / SP),
+          gz = Math.floor(z / SP);
+        let free = true;
+        for (let i = -1; i <= 1 && free; i++) for (let j = -1; j <= 1 && free; j++) {
+          const q = room.get(gx + i + ',' + (gz + j));
+          if (q && Math.hypot(q[0] - x, q[1] - z) < SP) free = false;
+        }
+        if (!free) continue;
+        const h = hgtT(x, z);
+        if (h < 0.12 || r > O.Rc - 0.45) continue;
+        const onV = O.hv > O.hl - 0.02;
+        if (onV && (mode === 'hawaiian' || O.x < lk.gr + 0.08)) continue;
+        // (the wide crowns keep off the roofs)
+        const by = occ.has(key(x + 0.19, z)) || occ.has(key(x - 0.19, z)) || occ.has(key(x, z + 0.19)) || occ.has(key(x, z - 0.19));
+        room.set(gx + ',' + gz, [x, z]);
+        const kind = onV ? 'pine' : by ? 'mango' : mix[Math.floor(rnd() * mix.length)];
+        list.push({ kind, x, y: h, z, s: (0.72 + rnd() * 0.42) * (by ? 0.62 : 1) * (onV ? 0.8 : 1) });
+      }
+      forest.set(list);
+    } else for (let t = 0; t < 6000 && np < 1350; t++) {
       const a = rnd() * 6.283,
         r = Math.sqrt(rnd()) * 12.6,
         x = Math.cos(a) * r,
@@ -3173,6 +3219,10 @@ function createScene(wrap, getMode, hero) {
       if (m.instanceColor) m.instanceColor.needsUpdate = true;
     }
     burnSetup();
+    if (forest) {
+      treeK = forest.trees.map((t) => vIndex(t.x, t.z));
+      treeB = new Float32Array(treeK.length);
+    }
     shoreUpdate();
   }
 
@@ -4415,6 +4465,9 @@ function createScene(wrap, getMode, hero) {
     CHARH = [0.14, 0.12, 0.11];
   let ashList = [],
     ashShow = 0;
+  // for each tree of the forest: the ground point it stands on, how burnt it is
+  let treeK = [],
+    treeB = new Float32Array(0);
   const ashOn = new Uint8Array(NV),
     ashT = new Float32Array(NV),
     BURN = [],
@@ -4501,6 +4554,13 @@ function createScene(wrap, getMode, hero) {
     }
   }
   function burnUpdate() {
+    for (let i = 0; i < treeK.length; i++) {
+      const kk = treeK[i],
+        b = ashA[kk] > 0 ? Math.min(1, ashA[kk] * 1.5) * restoreF(pyT - ashT[kk]) : 0;
+      if (Math.abs(b - treeB[i]) < 0.03 && !(b === 0 && treeB[i] !== 0)) continue;
+      treeB[i] = b;
+      forest.tint(i, 1 - 0.8 * b, 1 - 0.86 * b, 1 - 0.84 * b, 1 - 0.22 * b);
+    }
     for (const B of BURN) {
       if (B.m.count !== B.n) continue;
       const c = B.m.instanceColor.array,
@@ -4541,6 +4601,14 @@ function createScene(wrap, getMode, hero) {
   // thin smoke rising from scorched trees
   function smolder() {
     if (!BURN.length) return;
+    for (let t = 0; t < 4 && treeK.length; t++) {
+      const i = Math.floor(Math.random() * treeK.length);
+      if (treeB[i] < 0.5) continue;
+      const g = rnd(0.32, 0.42),
+        q = forest.trees[i];
+      smoke(q.x, q.y + 0.2, q.z, rnd(-0.05, 0.05), rnd(0.2, 0.4), rnd(-0.05, 0.05), rnd(2.5, 3.5), rnd(0.25, 0.4), rnd(0.3, 0.5), g, g * 0.97, g * 0.95);
+      return;
+    }
     for (let t = 0; t < 4; t++) {
       const B = BURN[Math.floor(Math.random() * BURN.length)];
       if (B.kind !== 1) continue;
@@ -5121,6 +5189,10 @@ function createScene(wrap, getMode, hero) {
     }
     tg.attributes.color.needsUpdate = true;
     if (!plObj) plinObjects();
+    for (let i = 0; i < treeK.length; i++) {
+      const a = 1 - 0.35 * plCov[treeK[i]];
+      forest.tint(i, a, a, a);
+    }
     for (const B of plObj) {
       if (B.m.count !== B.n) continue;
       const c = B.m.instanceColor.array;
@@ -5193,6 +5265,13 @@ function createScene(wrap, getMode, hero) {
   }
   for (const m of instanced) ashPatch(m.material);
   for (const m of [vehBody, vehTop, hullM, cabM, mastM, pBody, pHead, umbTop, towelM]) ashPatch(m.material);
+  // (and the detailed models and trees)
+  for (const h of HARD) if (h.m !== terrain) ashPatch(h.t[1]);
+  ashPatch(hardKit);
+  if (forest) {
+    ashPatch(forest.rich);
+    ashPatch(forest.plain);
+  }
   // if this device cannot build the ash shader, go back to plain materials
   let ashChecks = 0;
   function ashWatch() {
@@ -5214,6 +5293,7 @@ function createScene(wrap, getMode, hero) {
     plT = 0;
     plPaintF = 0;
     ASHU.value = 0;
+    if (forest && plObj) forest.trees.forEach((t, i) => forest.tint(i, 1, 1, 1));
     if (plObj) {
       for (const B of plObj) {
         if (B.m.count !== B.n) continue;
@@ -5564,111 +5644,51 @@ function createScene(wrap, getMode, hero) {
   const table = hero
     ? { uL: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector2() }, uB: { value: new THREE.Vector2() }, prep() {} }
     : dioramaTable(S, BHW, BOT, LD);
-  // Rich rendering (see lux.ts), used while the Hawaiian volcano is shown
-  const FX = lux ? new LuxFx(R) : null,
-    dome2 = lux ? makeSky() : null,
-    floor = S.children.find((o) => o.renderOrder === -2),
-    fxFix = /[?&]fx=(\d)/.exec(location.search);
-  let luxOn = false,
-    luxBad = false,
-    skyRT = null,
-    fxStep = 0,
-    fxT = 0,
-    fxN = 0,
-    fxSum = 0,
-    fxChecks = 0;
-  if (lux) {
-    try {
-      fxStep = Math.min(STEPS.length - 1, Math.max(0, +localStorage.getItem('volkimo-fx') || 0));
-    } catch (e) {}
-    if (fxFix) fxStep = Math.min(STEPS.length - 1, +fxFix[1]);
-    dome2.visible = false;
-    S.add(dome2);
-    translucent(SP3.mesh.material, 0.5, [1.0, 0.92, 0.8]);
-    floor.userData.mats = [floor.material, mistFloor()];
-    grass.visible = false;
-  }
-  function luxStep() {
-    const q = STEPS[fxStep];
-    R.setPixelRatio(Math.min(window.devicePixelRatio, luxOn ? q.pr : 2));
-    if (W && CH) R.setSize(W, CH);
-    dl.shadow.radius = luxOn ? q.soft : 1;
-  }
-  function setLux(on) {
-    if (luxBad) on = false;
-    if (on === luxOn) return;
-    luxOn = on;
-    if (on && !skyRT) {
-      LX.sun.value.copy(LD);
-      skyRT = skyLight(R);
-    }
-    S.environment = on ? skyRT.texture : null;
-    hemi.intensity = on ? 0.12 : 0.58;
-    dome2.visible = on;
-    if (!on) grass.visible = false;
-    // (the sky's light adds to the lamp's glare on the sea)
-    water.material.roughness = on ? 0.42 : 0.25;
-    floor.material = floor.userData.mats[+on];
-    LX.sss.value = on ? 1 : 0;
-    // drops of lava glow too: they lower alpha instead of raising it
-    F.m.blending = on ? THREE.CustomBlending : THREE.NormalBlending;
-    F.m.blendSrc = THREE.SrcAlphaFactor;
-    F.m.blendDst = THREE.OneMinusSrcAlphaFactor;
-    F.m.blendSrcAlpha = THREE.ZeroFactor;
-    F.m.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
-    F.m.color.setScalar(on ? 1.5 : 1);
-    // PCF stands for the soft shadows here (see softShadows)
-    R.shadowMap.type = on ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
-    dl.shadow.normalBias = on ? 0.03 : 0.02;
-    S.traverse((o) => {
-      if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) m.needsUpdate = true;
-    });
-    fxT = performance.now();
-    fxN = fxSum = 0;
-    fxChecks = 0;
-    luxStep();
-  }
-  // Draw the scene. If frames take too long, quality goes down a step; if a
-  // device cannot run one of the shaders, the plain look is used.
-  let fxLast = 0;
+  // Golden-hour light, sky, fog and quality steps (see rich.ts)
+  const rich = lux
+    ? createRich({
+        R, S, C, CT, dl, hemi, studio,
+        half: BHW,
+        water: water.material,
+        drops: [F.m],
+        smoke: SP3.mesh.material,
+        size: () => [W, CH],
+        onStep(q) {
+          forest.level(q);
+          // the last step has the plain ground too
+          for (const h of HARD) if (h.m === terrain) {
+            const old = terrain.material;
+            if (!h.lux) h.lux = h.t[1];
+            h.t[1] = q.fx ? h.lux : h.t[0];
+            if (hard) {
+              terrain.material = h.t[1];
+              terrain.material.clippingPlanes = old.clippingPlanes;
+              terrain.material.clipShadows = old.clipShadows;
+            }
+          }
+        },
+        onFail() {
+          // plain ground, lake and objects
+          lux = false;
+          grass.visible = false;
+          for (const h of HARD) if (h.m === terrain) h.m.material = h.t[1] = h.t[0];
+          lake.material = lakePlain;
+          for (const m of [F.m]) {
+            m.blending = THREE.NormalBlending;
+            m.color.setScalar(1);
+          }
+        },
+      })
+    : null;
   function draw() {
-    const now = performance.now(),
-      gap = now - fxLast;
-    fxLast = now;
-    if (!luxOn) {
+    if (forest) forest.update(C.position);
+    if (!rich) {
       R.render(S, C);
       return;
     }
-    LX.t.value = (LX.t.value + Math.min(0.05, gap / 1000)) % 3600;
-    LX.sun.value.copy(dl.position).normalize();
-    LX.sunV.value.copy(LX.sun.value).transformDirection(C.matrixWorldInverse);
-    const q = STEPS[fxStep],
-      camD = C.position.distanceTo(CT.target);
-    grass.count = Math.floor(grassN * q.grass);
-    grass.visible = grass.count > 0 && camD < 44;
-    if (q.fx) FX.render(S, C, dl, { taps: q.ao, rays: !xsOn, fog: xsOn ? 0 : 0.11, mid: camD });
-    else R.render(S, C);
-    if (++fxChecks < 240 && fxChecks % 20 === 5)
-      for (const p of R.info.programs || [])
-        if (p.diagnostics && p.diagnostics.runnable === false) {
-          console.warn('Rich rendering is not supported on this device; using the plain look.', p.diagnostics.programLog);
-          setLux(false);
-          luxBad = true;
-          for (const h of HARD) if (h.m === terrain || h.m === lake) h.m.material = h.t[1] = h.t[0];
-          return;
-        }
-    if (fxFix || fxStep >= STEPS.length - 1 || now - fxT < 3000 || gap > 4000 || document.hidden) return;
-    fxSum += gap;
-    if (++fxN < 40 && fxSum < 3000) return;
-    if (fxSum / fxN > 42) {
-      fxStep++;
-      fxT = now;
-      luxStep();
-      try {
-        localStorage.setItem('volkimo-fx', fxStep);
-      } catch (e) {}
-    }
-    fxN = fxSum = 0;
+    grass.count = lux ? Math.floor(grassN * rich.q.grass) : 0;
+    grass.visible = grass.count > 0 && C.position.distanceTo(CT.target) < 44;
+    rich.draw(xsOn);
   }
 
   // The lamp turns with the view: it stays at the right of the screen, so
@@ -5676,12 +5696,12 @@ function createScene(wrap, getMode, hero) {
   const YAX = new THREE.Vector3(0, 1, 0);
   function relight() {
     const az = Math.atan2(C.position.x - CT.target.x, C.position.z - CT.target.z),
-      L = dioramaLight(az),
+      L = goldenLight(az),
       lh = Math.hypot(L.x, L.z) || 1;
     dl.position.copy(L).multiplyScalar(19);
     for (const l of studio) l.position.copy(l.userData.base).applyAxisAngle(YAX, az);
     table.uL.value.copy(L);
-    for (const m of blkRock) m.material.uniforms.uShade.value = 0.42 + 0.6 * Math.max(0, (m.userData.n[0] * L.x + m.userData.n[1] * L.z) / lh);
+    for (const m of blkRock) m.material.uniforms.uShade.value = 0.58 + 0.5 * Math.max(0, (m.userData.n[0] * L.x + m.userData.n[1] * L.z) / lh);
   }
   // fit the top of the cut face to the ground along the cut
   function xsUpdate() {
@@ -6208,13 +6228,21 @@ function createScene(wrap, getMode, hero) {
       hidePlin();
       SP3.clear();
       spAcc = 0;
-      setHard(m === 'hawaiian');
+      setHard(lux);
       lake.visible = m !== 'pelean';
+      {
+        const wet = m === 'phreatic' || m === 'phreatomagmatic',
+          old = lake.material;
+        lake.material = !hard ? lakePlain : wet ? lakeWater : m === 'vulcanian' ? lakePlain : lakeLava;
+        lake.material.clippingPlanes = old.clippingPlanes;
+        lake.material.clipShadows = old.clipShadows;
+        crust.visible = hard && m === 'hawaiian';
+      }
       lake.material.color.set(
         m === 'phreatic'
-          ? 0x3fb8c4
+          ? (hard ? 0x2b7f84 : 0x3fb8c4)
           : m === 'phreatomagmatic'
-            ? 0x4f8fa3
+            ? (hard ? 0x3a6f7e : 0x4f8fa3)
             : m === 'vulcanian'
               ? 0xb83a12
               : 0xffa62b
@@ -6240,7 +6268,8 @@ function createScene(wrap, getMode, hero) {
         MO.on = false;
         build();
       }
-      if (lux) growGrass(MO.on ? (q) => MO.y1[q] : (q) => tp[q * 3 + 1], MO.on ? MO.c1 : tc);
+      if (rich) rich.rest();
+      if (lux && rich.q.grass) growGrass(MO.on ? (q) => MO.y1[q] : (q) => tp[q * 3 + 1], MO.on ? MO.c1 : tc);
       xsConfig(m);
       // the new roads and river are cut in the cut view too
       if (xsOn) xsClip(true);
@@ -6300,14 +6329,13 @@ function createScene(wrap, getMode, hero) {
     dispose() {
       ro.disconnect();
       CT.dispose();
-      if (lux) {
-        FX.dispose();
-        if (skyRT) skyRT.dispose();
-        floor.userData.mats.forEach((m) => m.dispose());
-      }
+      if (rich) rich.dispose();
+      lakeWater.dispose();
+      lakePlain.dispose();
+      if (lakeLava) lakeLava.dispose();
       for (const h of HARD) {
         h.g.forEach((g) => g.dispose());
-        h.t.forEach((t) => t.dispose());
+        h.t.concat(h.lux || []).forEach((t) => t.dispose());
       }
       S.traverse(o => {
         if (o.geometry) o.geometry.dispose();

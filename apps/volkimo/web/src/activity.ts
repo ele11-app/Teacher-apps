@@ -1,6 +1,9 @@
 // @ts-nocheck
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { groundMat, glowing } from './lux';
+import { canRich, createRich, goldenLight, goldenLamps } from './rich';
+import { Forest } from './forest';
 import { applyRockDetail, cavity, addStudioLights, shadowSize, rockWatch, mottle, erosion, erodeSlopes, createPuffs, createPlinian, dioramaLight, fitDiorama, dioramaTable, LAND_VERT, LAND_FRAG, waterWaves, swellSide, seaDepth } from './look';
 
 // ---------------------------------------------------------------------------
@@ -861,6 +864,9 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.domElement.style.touchAction = 'none';
+  // the rich rendering (see rich.ts; not on the home page, which stays light)
+  const lux = canRich(R, hero);
+  if (hero) R.domElement.style.filter = 'saturate(0.84)';
   wrap.appendChild(R.domElement);
 
   // Diorama look: the land sits on a block of the Earth on a white table,
@@ -875,9 +881,9 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   // in pixels), and seen even closer
   const heroLeft = () => (hero && hero.focus && W && CH ? Math.max(0, Math.min(W * 0.6, hero.focus() || 0)) : 0);
   const fitFor = (az) => {
-    if (!hero) return fitDiorama(W && CH ? W / CH : 0.7, 30, BHA, BOTA, 6, az, DIO_EL, dioramaLight(az));
+    if (!hero) return fitDiorama(W && CH ? W / CH : 0.7, 30, BHA, BOTA, 6, az, DIO_EL, goldenLight(az));
     const L = heroLeft(),
-      v = fitDiorama(W && CH ? (W - L) / CH : 0.7, 30, BHA, BOTA, 4, az, HERO_EL, dioramaLight(az));
+      v = fitDiorama(W && CH ? (W - L) / CH : 0.7, 30, BHA, BOTA, 4, az, HERO_EL, goldenLight(az));
     v.D *= L > 0 ? 0.45 : 0.66;
     v.target.set(0, 0.5, 0);
     v.pos
@@ -958,17 +964,19 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
 
   // Studio lighting for a miniature-model look: soft sky light, a warm key
   // light with crisp shadows, plus a cool fill and a rim light
-  S.add(new THREE.HemisphereLight(0xd6ecf0, 0x3a4a2c, 0.58));
+  const hemi = new THREE.HemisphereLight(0xd6ecf0, 0x3a4a2c, 0.58);
+  S.add(hemi);
   const studio = addStudioLights(S, DIO_AZ);
   // the lamp: at the right of the screen (it turns with the view, see relight)
   const dl = new THREE.DirectionalLight(0xffe8c8, 1.35);
-  dl.position.copy(dioramaLight(DIO_AZ)).multiplyScalar(19);
+  dl.position.copy(goldenLight(DIO_AZ)).multiplyScalar(19);
   dl.castShadow = true;
   dl.shadow.mapSize.set(shadowSize(R), shadowSize(R));
   Object.assign(dl.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 70 });
   dl.shadow.bias = -0.0006;
   dl.shadow.normalBias = 0.02;
   S.add(dl);
+  goldenLamps(dl, hemi, studio);
   const PL = new THREE.PointLight(0xff7a20, 0, 10);
   S.add(PL);
   const PL2 = new THREE.PointLight(0xdfe8ff, 0, 40);
@@ -1030,7 +1038,13 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   tg.setAttribute('position', new THREE.BufferAttribute(tp, 3));
   tg.setAttribute('color', new THREE.BufferAttribute(tc, 3));
   tg.setIndex(new THREE.BufferAttribute(idx, 1));
-  const terrain = new THREE.Mesh(tg, clip(applyRockDetail(std(0xffffff, { vertexColors: true, roughness: 0.95 }), R, 0.045, tg)));
+  // where lava glows (worked out from the painted colours, see show)
+  const tglow = new Float32Array(NV);
+  tg.setAttribute('glow', new THREE.BufferAttribute(tglow, 1));
+  tg.setAttribute('crack', new THREE.BufferAttribute(new Float32Array(NV * 2), 2));
+  const plainGround = clip(applyRockDetail(std(0xffffff, { vertexColors: true, roughness: 0.95 }), R, 0.045, tg)),
+    richGround = lux ? clip(groundMat({ glsl: 'varying vec2 vCrack;\nvarying vec2 vCrP;\n', col: '  float crLine = 0.0;\n', lit: '' })) : plainGround,
+    terrain = new THREE.Mesh(tg, richGround);
   terrain.castShadow = terrain.receiveShadow = true;
   terrain.frustumCulled = false;
   G.add(terrain);
@@ -1091,6 +1105,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   const canM = im(canopyGeo(1.3), std(0xffffff, { vertexColors: true, flatShading: true, roughness: 0.85 }), 1000);
   const pineM = im(pineGeo(), std(0xffffff, { vertexColors: true, flatShading: true, roughness: 0.85 }), 1000);
   const trunkM = im(new THREE.CylinderGeometry(0.04, 0.07, 1, 7), std(0x6e4526), 2000);
+  const forest = R.capabilities.isWebGL2 ? new Forest(G, hero ? 260 : 640, clip, hero) : null;
   const LEAF = [0x2d6e30, 0x3a8a3a, 0x245e2c, 0x4d9a40, 0x356f2a, 0x5aa548, 0x1f5528];
   const D = new THREE.Object3D(),
     CL = new THREE.Color();
@@ -1132,6 +1147,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
     G.add(pts);
     return {
       N,
+      mat: pts.material,
       geo,
       pos,
       col,
@@ -1535,18 +1551,37 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
   // (no table under the volcano on the home page)
   const table = hero
     ? { uL: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector2() }, uB: { value: new THREE.Vector2() }, prep() {} }
-    : dioramaTable(S, BHA, BOTA, dioramaLight(DIO_AZ));
+    : dioramaTable(S, BHA, BOTA, goldenLight(DIO_AZ));
+  const rich = lux
+    ? createRich({
+        R, S, C, CT, dl, hemi, studio,
+        half: BHA,
+        water: water.material,
+        drops: [PF.mat],
+        smoke: SP3.mesh.material,
+        size: () => [W, CH],
+        onStep(q) {
+          forest.level(q);
+          terrain.material = q.fx ? richGround : plainGround;
+        },
+        onFail() {
+          terrain.material = plainGround;
+          PF.mat.blending = THREE.NormalBlending;
+          PF.mat.color.setScalar(1);
+        },
+      })
+    : null;
   // The lamp turns with the view: it stays at the right of the screen, so
   // the block's shadow always falls to the left, however it is turned
   const YAX = new THREE.Vector3(0, 1, 0);
   function relight() {
     const az = Math.atan2(C.position.x - CT.target.x, C.position.z - CT.target.z),
-      L = dioramaLight(az),
+      L = goldenLight(az),
       lh = Math.hypot(L.x, L.z) || 1;
     dl.position.copy(L).multiplyScalar(19);
     for (const l of studio) l.position.copy(l.userData.base).applyAxisAngle(YAX, az);
     table.uL.value.copy(L);
-    for (const b of blkSides) b.rock.material.uniforms.uShade.value = 0.42 + 0.6 * Math.max(0, (b.nx * L.x + b.nz * L.z) / lh);
+    for (const b of blkSides) b.rock.material.uniforms.uShade.value = 0.58 + 0.5 * Math.max(0, (b.nx * L.x + b.nz * L.z) / lh);
   }
 
   // The finished ground (heights, slopes, and colours before any lava is
@@ -1624,16 +1659,28 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
     }
     if (!kept) keep(id);
     if (flowPaths.length) paintFlows(mode !== 'quiet');
+    // bright orange ground is lava, and gives off light
+    for (let k = 0; k < NV; k++) {
+      const cr = tc[k * 3],
+        cb = tc[k * 3 + 2];
+      tglow[k] = sm((cr - 0.55) / 0.35) * sm((cr - 2.6 * cb) / 0.35) * (1 - sm((tc[k * 3 + 1] - 0.82 * cr) / 0.1)) * 0.8;
+    }
+    tg.attributes.glow.needsUpdate = true;
     cavity(tp, tc, cR, NR, NS, 0.9);
     mottle(tp, tc, 0.35);
     tg.attributes.color.needsUpdate = true;
+    if (rich) rich.rest();
 
     // trees
     let nb = 0,
       np = 0,
       nt = 0;
     const want = cur.trees.n,
-      e = 0.06;
+      e = 0.06,
+      list = [],
+      // which broad-leaved trees grow here
+      place = cur.place || '',
+      broad = /Hawai/.test(place) ? ['mango', 'acacia', 'ohia'] : /Philippines|Indonesia|Tanzania|Africa/.test(place) ? ['mango', 'acacia', 'mango'] : ['mango'];
     for (let t = 0; t < want * 10 && nb + np < want; t++) {
       const x = (Math.random() * 2 - 1) * (BHA - 0.3),
         z = (Math.random() * 2 - 1) * (BHA - 0.3),
@@ -1646,6 +1693,12 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
       const ny = 1 / Math.sqrt(1 + gx * gx + gz * gz);
       const kind = cur.trees.ok(x, z, h, ny, r, a);
       if (!kind) continue;
+      if (forest) {
+        if (list.some((q) => Math.abs(q.x - x) < 0.17 && Math.abs(q.z - z) < 0.17)) continue;
+        list.push({ kind: kind === 'p' ? 'pine' : broad[Math.floor(Math.random() * broad.length)], x, y: h, z, s: 0.55 + Math.random() * 0.33 });
+        nb++;
+        continue;
+      }
       const s = 0.75 + Math.random() * 0.5,
         leaf = LEAF[Math.floor(Math.random() * LEAF.length)];
       if (kind === 'p' && np < 1000) {
@@ -1655,6 +1708,10 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
         put(canM, nb++, x, h + 0.16 * s, z, 0.4 * s, 0.36 * s, leaf);
         put(trunkM, nt++, x, h + 0.05 * s, z, 0.5 * s, 0.12 * s);
       }
+    }
+    if (forest) {
+      forest.set(list);
+      nb = 0;
     }
     canM.count = nb;
     pineM.count = np;
@@ -1698,6 +1755,7 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
       if (up) updaters.push(up);
     }
     extras.traverse((o) => {
+      if (rich && o.material && o.material.emissiveMap) glowing(o.material, 0.7);
       if (o.material && !o.isPoints && !o.isSprite) for (const mm of Array.isArray(o.material) ? o.material : [o.material]) clip(mm);
     });
 
@@ -1845,12 +1903,15 @@ export function createScene(wrap, DEFS = VOLC, hero = false) {
         PL.intensity = glow.i * (1 + 0.2 * Math.sin(T * 7));
       }
       table.prep(R, dl);
-      R.render(S, C);
+      if (forest) forest.update(C.position);
+      if (rich) rich.draw(false);
+      else R.render(S, C);
       rockWatch(R);
     },
     dispose() {
       ro.disconnect();
       CT.dispose();
+      if (rich) rich.dispose();
       S.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         if (o.material) {
