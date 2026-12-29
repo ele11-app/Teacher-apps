@@ -53,14 +53,17 @@ const GRAY = '64748B';
 type Slide = PptxGenJS.Slide;
 type TextRun = PptxGenJS.TextProps;
 
+/** Extra lines a stacked fraction needs (a fraction inside a fraction needs more). */
+const tall = (t: string) => (/\}\s*\/\s*\{/.test(t) ? (/\{[^{}]*\{|\}\s*\}/.test(t) ? 1.6 : 0.9) : 0);
+
 /** Largest font size (pt) at which the paragraphs fit the box (estimated: wrapped lines x line height). */
 function fitSize(paras: string[], wIn: number, hIn: number, max: number, min: number, spaceAfter = 8): number {
     for (let fs = max; fs > min; fs -= 2) {
         const perLine = Math.max(8, Math.floor((wIn * 72 - 24) / (fs * 0.53)));
         let pt = 0;
         paras.forEach((p) => {
-            const words = p.split(/\s+/);
-            let lines = 1;
+            const words = mathLinear(p).split(/\s+/);
+            let lines = 1 + tall(p);
             let len = 0;
             words.forEach((w) => {
                 if (len && len + 1 + w.length > perLine) {
@@ -1314,9 +1317,9 @@ function headFit(text: string, wIn: number, hIn: number, max: number, min: numbe
 
 function linesOf(text: string, wIn: number, fs: number, widthFactor = 0.53): number {
     const perLine = Math.max(6, Math.floor((wIn * 72 - 10) / (fs * widthFactor)));
-    let lines = 1;
+    let lines = 1 + tall(text);
     let len = 0;
-    text.split(/\s+/).forEach((w) => {
+    mathLinear(text).split(/\s+/).forEach((w) => {
         if (len && len + 1 + w.length > perLine) {
             lines += 1;
             len = w.length;
