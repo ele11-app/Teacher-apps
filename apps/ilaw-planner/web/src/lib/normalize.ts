@@ -62,6 +62,7 @@ export function normalizeFrame(raw: unknown, count: number, form: FormState): Fr
         performanceStandard: wholeText(form.performanceStandard.trim() || str(r.performanceStandard)),
         scopeIn: strs(r.scopeIn),
         scopeOut: strs(r.scopeOut),
+        factSheet: strs(r.factSheet).slice(0, 16),
         sessions: withStrategies,
         learnerContext: {
             strengths: str(lc.strengths),

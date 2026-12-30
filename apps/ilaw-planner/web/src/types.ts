@@ -265,6 +265,8 @@ export interface Frame {
     performanceStandard: string;
     scopeIn: string[];
     scopeOut: string[];
+    /** The lesson's checked facts, used by every part (absent in older plans). */
+    factSheet?: string[];
     sessions: FrameSession[];
     learnerContext: { strengths: string; interests: string; barriers: string; accommodations: string };
     preLesson: string[];

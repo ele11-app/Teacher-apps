@@ -80,6 +80,8 @@ export interface PlanInput {
     includePictures: boolean;
     /** Interactive group activities on phones (Classroom Quiz) are planned. */
     includeGames: boolean;
+    /** The lesson's checked facts, written once with the intentions and used by every part. */
+    factSheet: string[];
     bow: {
         selected: BowEntryIn[];
         previous: BowEntryIn[];
@@ -242,6 +244,7 @@ export function readInput(raw: unknown): PlanInput {
         includeMaterials: p.includeMaterials === true,
         includePictures: p.includePictures === true && p.includeMaterials === true,
         includeGames: p.includeGames !== false,
+        factSheet: sa(p.factSheet, 16, 400),
         bow: {
             selected: readEntries(b.selected, 6),
             previous: readEntries(b.previous, 3),
@@ -304,6 +307,18 @@ export const MATH_RULE = [
     '(d) CORRECT: substitute the given values, compute every step again, keep the units through each step, round only at the end and say so (≈), and balance every chemical equation (same number of each atom and same total charge on both sides).',
 ].join(' ');
 
+/** One accuracy rule for every subject and topic: how mistakes are avoided, not what one topic says. */
+const ACCURACY_RULE = [
+    'ACCURACY METHOD, for every subject and topic:',
+    '(a) SURE OR OUT: state only facts you are certain of, as in the DepEd textbook. When unsure of a date, number, name or quotation, leave it out or teach the idea without it; a simpler correct lesson is better than a detailed wrong one.',
+    '(b) REAL OR SAMPLE: real people, places, events, laws and works carry only their true data. All made-up data is titled "sample data" and uses neutral names (Typhoon X, Town A, Student 1), never a real name and never the word "historical" or "actual".',
+    '(c) CAUSES: give the real cause and the right direction of cause and effect; do not mix up a cause with a condition, a result or an example. No "always", "never", "only" or "exactly" unless it is truly so. A limit is written exactly (at least, more than, up to).',
+    '(d) COMPLETE: learners and teacher have only what you write. Any rule, scale, range, boundary, formula, definition, map point or key that a task compares with is given before or in that task. A grid, map or number line covers every point used.',
+    '(e) SOLVE FIRST: work out each answer from the given values before writing it, and choose values that give one clear answer, away from borderline cases. A question that asks for one thing has one correct answer. Its answer answers that very question.',
+    '(f) NOT GIVEN AWAY: what learners must find (order, match, group, rule, answer) is not shown to them in any title, label, list or earlier line.',
+    '(g) FITS: each table cell is the kind of thing its heading names; each item measures the objective it is labelled with; a recall names the session that taught it.',
+].join(' ');
+
 export function systemPrompt(language: string): string {
     const lang = language === 'Filipino'
         ? 'Filipino (use correct, grade-appropriate Filipino; keep technical terms that are commonly taught in English when needed)'
@@ -326,6 +341,7 @@ export function systemPrompt(language: string): string {
         '9. TEACHING QUALITY: write like a careful, well-trained teacher. Teach explicitly (explain, model with a worked example, then guided practice, then independent practice); ask questions that move from recall to reasoning; check understanding before moving on and give the expected answers; use realistic timing; and connect the lesson to the learners\' lives. When you list categories, stages or levels that an official body defines (e.g., PAGASA tropical cyclone categories, PHIVOLCS alert levels), use their exact names and values and do not leave any out unless you say that only some are shown.',
         '10. READY TO USE: the teacher uses the plan as it is, with no editing. Everything a step needs (data, cards, questions, answers) is written in full; every number word equals what is really there; no unfinished sentence or placeholder; a table cell learners fill in is an empty string, never "[Write Yes or No]". When a group gets roles, name exactly one role for each member (a group of 5 has 5 roles), each with something to do in this activity. For weather, earthquakes, volcanoes, health and electricity, learners rely on the official source (PAGASA, PHIVOLCS, DOH, a trained adult), never on folk signs.',
         '11. CHECK BEFORE YOU ANSWER: reread your draft against these rules and the task, solve every question you wrote, and fix anything wrong, missing or inconsistent before returning it.',
+        ACCURACY_RULE,
         MATH_RULE,
         'Return only JSON that matches the schema. Never leave a required field empty; write "None" if truly not applicable.',
     ].join('\n');
@@ -380,6 +396,7 @@ export function contextBlock(p: PlanInput): string {
     L.push('- Language of the plan and of instruction: ' + p.language);
     const facts = topicFacts([p.topic, p.competency, p.lessonTitle].join(' '), p.learningArea);
     if (facts) L.push(facts);
+    if (p.factSheet.length) L.push('- FACT SHEET OF THIS LESSON (use these facts, limits and terms exactly; nothing may contradict them):', ...p.factSheet.map((x) => '    * ' + x));
     L.push('- Number of sessions: ' + p.sessions + ' (' + p.minutes + ' minutes each)');
     L.push('- Class size: ' + (p.classSize ? p.classSize + ' learners' : 'not stated (assume about 40)'));
     if (p.learnerProfile.length) L.push('- Learner profile: ' + p.learnerProfile.join('; '));
@@ -591,6 +608,7 @@ export function frameCorePrompt(p: PlanInput, refs = ''): string {
         '- learningCompetency and competencyCode: copy exactly as given (empty string if no code).',
         '- contentStandard and performanceStandard: copy them if given. If not given, state them as written in the DepEd curriculum guide for this grade and learning area if you know them; otherwise write a faithful statement and end it with " (verify with CG)".',
         '- scopeIn: the specific content covered by this competency. scopeOut: content of the OUT OF SCOPE competencies (or, if none given, the natural next topics) that must not be taught yet. Keep each list to 2-6 short items.',
+        '- factSheet: 8-14 short lines that all sessions, activities, answers and the test will copy from, so think carefully here. Include, as far as the competency needs them: the exact definition of each key term; each rule, law or formula with its symbols and units, or the grammar or literary rule with one correct example; the true cause-and-effect chain in order; COMPLETE official lists, stages, categories or ranges with their exact limits; key dates, persons and places you are certain of; and 2-3 mistakes teachers and learners often make in this topic, each written as "Not ...; correct: ...". Nothing out of scope, nothing you are not certain of.',
         '- sessions: exactly ' + p.sessions + ' item(s), numbered 1 to ' + p.sessions + '. Unpack the competency: each session has a focus and EXACTLY THREE objectives, each specific, observable, and achievable within that one session: objectiveKnowledge (cognitive: what learners will know or understand), objectiveSkills (psychomotor/process: what learners will be able to do or perform), and objectiveAffective (an attitude or value learners will show, connected to the session content or its real-life use and observable in class; not a generic line). Start each with an action verb suited to its domain. The knowledge and skills objectives come from the competency and, across all sessions, cover it fully without going beyond it. Sequence from concrete to abstract and from guided to independent.',
         p.bow.selected.some((e) => e.activities)
             ? '- bowActivity: for each session, the BoW suggested activity (or the part of it) that will be that session\'s main activity, copied briefly from the BUDGET OF WORK section of the competency that session teaches. Spread the BoW activities across the sessions in a sensible teaching order (e.g., gathering information before comparing and explaining); a long activity may span two sessions. Use "" for a session where none fits. Never use the performance task as a session activity.'
@@ -1647,9 +1665,10 @@ export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
     L.push(
         '',
         topicFacts(x.focus + ' ' + p.topic + ' ' + p.competency, p.learningArea),
+        p.factSheet.length ? 'FACT SHEET OF THIS LESSON (the texts must agree with it; if a line of it is itself wrong, use the correct fact):\n' + p.factSheet.map((f) => '* ' + f).join('\n') : '',
         'The labels in [ ] and ( ) only tell you what a text is. Never copy them into a corrected text, and never add a number in front of it.',
         x.quick
-            ? 'HOW TO WORK: read everything once. Work out every activity answer, quick check and exit ticket yourself and compare; look for facts, numbers and names that do not agree (group roles must have the same names everywhere; what the teacher shows must be in the materials; a comparison must use only what the table gives; each table cell must fit its column heading and be true for a real place; values the teacher presents must be written out; invented data must not carry a real event\'s name; ranges or boundaries learners compare with must be given to them; every point must fit on the grid; a question that asks for ONE thing must not have several correct answers; learners must not be shown the order or match they have to find). Report only real mistakes.'
+            ? 'HOW TO WORK: read everything once, as a strict subject expert. Do the main activity with only what learners are given and solve every question and exit ticket BEFORE you look at its answer; then test each text against points (a) to (g) of the ACCURACY METHOD and the fact sheet. Also: group roles have the same names everywhere, what the teacher shows is in the materials, and values the teacher presents are written out. When you change one text, change every other text that depends on it. Report only real mistakes, never style.'
             : x.what === 'whole'
               ? 'HOW TO WORK: solve each test item once, briefly, before you look at its answer; then compare. When they agree and only one choice is correct, go to the next item: do not go over a correct item again and do not weigh its wording.'
               : 'HOW TO WORK: do each step below in your thinking, one text at a time. Do the activity yourself as a learner who has only what is written here; answer every question yourself before you look at its answer; then compare.',

@@ -37,6 +37,7 @@ export const FRAME_CORE_SCHEMA: Schema = obj({
     performanceStandard: str('Performance standard'),
     scopeIn: strArr('Specific content covered by this competency in these sessions'),
     scopeOut: strArr('Content from later competencies that must NOT be taught yet'),
+    factSheet: strArr('8-14 lines: the correct facts of this lesson that every session, answer and test item must use (see the instructions)'),
     sessions: {
         type: 'array',
         items: obj({
@@ -106,7 +107,8 @@ export function sessionFlowSchema(ids: StrategyId[] = []): Schema {
                     headers: strArr('Column headings of the data table (empty when there is no table)'),
                     rows: { type: 'array', items: obj({ cells: strArr('One cell for each heading') }), description: 'The rows of the data table' },
                     texts: strArr('The text cards or short passages, complete, one per item (empty when there are none)'),
-                    answers: strArr('For the teacher: the correct answers or the completed output of the activity, one line each'),
+                    working: str('Not shown to anyone. Do the activity now as a learner who has ONLY the table and texts above: solve each row, card or problem step by step from its values and give its result. If something needed is missing above, say so and use only what is there'),
+                    answers: strArr('For the teacher: the correct answers or the completed output of the activity, one line each, exactly as worked out in working'),
                 },
                 'The exact content the groups read or use in the activity, ready to copy. All empty only when Learning Materials with an activity sheet are given',
             ),
@@ -195,7 +197,8 @@ export const TEST_PART_SCHEMA: Schema = obj({
                     question: str('Question or stem'),
                     choices: strArr('Options without letters, for multiple choice; otherwise empty'),
                     statements: strArr('Statements for complex multiple choice (Yes/No or True/False); otherwise empty'),
-                    answer: str('Correct answer'),
+                    working: str('Not shown to anyone. Solve the item step by step from its own text and table, then say for each choice or statement why it is right or wrong (at most 60 words)'),
+                    answer: str('Correct answer, exactly as worked out in working'),
                     scoring: str('Scoring guide: full/partial/no credit, or rubric, or rationale'),
                     objective: str('Label of the objective measured, e.g. S1.2'),
                     level: str('Cognitive level, or PISA process and proficiency level'),

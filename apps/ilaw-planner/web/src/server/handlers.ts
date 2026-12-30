@@ -184,8 +184,8 @@ export async function handleFrame(ctx: RouterContext): Promise<RouterResponse> {
             system: systemPrompt(input.language),
             prompt: frameCorePrompt(input, refsOf(body)),
             schema: frameCoreSchema(input.strategies.filter((id) => PLACED.includes(id))),
-            maxTokens: 3500,
-            temperature: 0.4,
+            maxTokens: 4500,
+            temperature: 0.2,
             fresh: body.fresh === true,
             ...aiOf(body),
         });
@@ -234,8 +234,8 @@ export async function handleSession(ctx: RouterContext): Promise<RouterResponse>
                 : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body), readGameSummary(body.game), fixOf(body)),
             schema: support ? SESSION_SUPPORT_SCHEMA : sessionFlowSchema(sessionStrategies(input, frame, k)),
             stack: true,
-            maxTokens: support ? 2500 : (sessionStrategies(input, frame, k).length ? 4800 : 4000) + (readMaterialsSummary(body.materials) ? 0 : 1500),
-            temperature: 0.6,
+            maxTokens: support ? 2500 : (sessionStrategies(input, frame, k).length ? 4800 : 4000) + (readMaterialsSummary(body.materials) ? 0 : 2200),
+            temperature: 0.35,
             fresh: body.fresh === true,
             ...aiOf(body),
         });
@@ -448,8 +448,8 @@ export async function handleAssessment(ctx: RouterContext): Promise<RouterRespon
             prompt: testPartPrompt(input, frame, part, s(body.taught, 4000)),
             schema: TEST_PART_SCHEMA,
             stack: true,
-            maxTokens: 3500,
-            temperature: 0.4,
+            maxTokens: 5000,
+            temperature: 0.2,
             fresh: body.fresh === true,
             ...aiOf(body),
         })) as Record<string, unknown>;

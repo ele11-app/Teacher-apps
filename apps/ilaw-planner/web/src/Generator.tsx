@@ -1084,7 +1084,7 @@ export default function Generator({
             if (run.includes('test')) setAssessment(null);
             if (run.includes('pt')) setPtasks(null);
         }
-        const input = buildInput(snap.form, snap.bow, snap.refTitles);
+        const input = { ...buildInput(snap.form, snap.bow, snap.refTitles), factSheet: fr.factSheet || [] };
 
         // Each session's materials are written first; the test waits for all of them so it assesses what they teach.
         const matResolvers: ((m: SessionMaterials | null) => void)[] = [];
