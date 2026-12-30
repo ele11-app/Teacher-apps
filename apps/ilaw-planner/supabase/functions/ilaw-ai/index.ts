@@ -4840,6 +4840,23 @@ async function tellAdmin(req) {
 	else await db("ilaw_tell_undo", { p_id: p.id });
 	return answer({ told });
 }
+/** Gemini money is nearly used up: one message after each reload. Never in the way of a lesson. */
+async function tellLow(req) {
+	if (!env("TELEGRAM_BOT_TOKEN")) return;
+	try {
+		const d = await db("ilaw_low_claim", {});
+		if (d && d.chat) await telegram("sendMessage", {
+			chat_id: d.chat,
+			text: "Time to reload Gemini\nAbout $" + Number(d.left).toFixed(2) + " is left. Open ILAW Admin to see how much to reload.",
+			reply_markup: { inline_keyboard: [[{
+				text: "Open ILAW Admin",
+				url: adminPage(req)
+			}]] }
+		});
+	} catch (e) {
+		console.error(e.message);
+	}
+}
 /** Connecting: the admin opens the bot with a one-time code; the chat that sent this code is the admin's. */
 async function telegramSetup(action, code) {
 	if (action === "telegram-off") {
@@ -4953,6 +4970,7 @@ async function handle(req) {
 				console.error(e.message);
 				await new Promise((r) => setTimeout(r, 500 * (i + 1)));
 			}
+			if (url.startsWith("/api/plan/frame")) await tellLow(req);
 			return {
 				status: res.status,
 				data: res.status >= 200 && res.status < 300 ? res.data : forTeacher(res.data, admin, key || "\0"),

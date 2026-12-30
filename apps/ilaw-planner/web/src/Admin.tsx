@@ -1,6 +1,7 @@
 // The ILAW admin page (only for the emails in the admins table): how many teachers use ILAW,
 // who they are, how much they generate, and per teacher: AI on/off, lesson plans per day,
 // an AI key the admin gives, and whether they may use their own key.
+import { AdminMoney } from './components/AdminMoney';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, Download, KeyRound, RefreshCw, Search } from 'lucide-react';
 import { Notice, Spinner, inputCls } from './components/ui';
@@ -403,6 +404,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
             <main className="mx-auto max-w-3xl space-y-4 px-4 pb-16 pt-5">
                 {error && <Notice tone="error">{error}</Notice>}
                 <AdminStorePanel version={version} onStore={setStore} />
+                <AdminMoney version={version} />
                 {over && (
                     <section className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Totals">
                         <Stat label="Teachers" value={over.teachers} note={over.new_7d + ' new this week'} />
