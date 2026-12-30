@@ -1,3 +1,4 @@
+import SEAL from './assets/deped-seal.png?inline';
 import type { Assessment, DiffSheets, Experiment, GroupActivity, PlanData, PictureRef, SessionMaterials, SessionPlan, Station, StrategyId, TaskStatus, TestItem, TestSection } from './types';
 import { mathDeep } from './lib/mathText';
 import { mathHtml } from './lib/mathDraw';
@@ -9,6 +10,9 @@ import { STRATEGY_NAME, STRATEGY_NAME_FIL } from './server/strategies';
 
 export const DOC_CSS = `
 .ilaw-doc { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; color: #111111; line-height: 1.35; }
+.ilaw-doc .lh { text-align: center; font-size: 11pt; margin: 0; }
+.ilaw-doc figure.seal { margin: 0 0 4pt 0; text-align: center; }
+.ilaw-doc figure.seal img { width: 1.05in; height: auto; border: 0; display: inline-block; }
 .ilaw-doc .kicker { text-align: center; font-size: 9pt; color: #444444; margin: 0; }
 .ilaw-doc .school { text-align: center; font-size: 11pt; font-weight: bold; margin: 2pt 0 0 0; }
 .ilaw-doc h1 { font-size: 15pt; text-align: center; margin: 6pt 0 2pt 0; letter-spacing: 1px; }
@@ -1250,6 +1254,18 @@ export function renderMaterials(d: PlanData, pics: Record<string, string> = {}):
     return mathHtml('<h1>' + esc(f.lessonTitle || L.appendix) + '</h1><p class="subtitle">' + esc(sub) + '</p>' + materialsAppendix(mathDeep(d), L, {}, pics).replace(/^<h2 class="page-break">.*?<\/p>/, ''));
 }
 
+/** The official top of a DepEd plan: seal, republic, department, region, division (each line only when known). */
+function letterhead(f: PlanData['form'], L: Labels): string {
+    const m = (f.region || '').trim().match(/^(.*?)\s*\((.+)\)$/);
+    const region = (m ? m[1] + ' - ' + m[2] : (f.region || '').trim()).toUpperCase();
+    const dv = (f.division || '').trim();
+    const division = (dv && !/division|sangay|\bSDO\b/i.test(dv) ? 'Schools Division of ' + dv : dv).toUpperCase();
+    return (
+        (f.hideSeal ? '' : '<figure class="seal"><img src="' + SEAL + '" alt="DepEd seal" data-w="101" data-h="93"></figure>') +
+        [L === FIL ? 'Republika ng Pilipinas' : 'Republic of the Philippines', L.kicker, region, division].filter(Boolean).map((t) => '<p class="lh">' + esc(t) + '</p>').join('')
+    );
+}
+
 export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics: Record<string, string> = {}): string {
     // Few questions, none asked twice (plans made before this rule too).
     d = mathDeep(tidyPlan(d));
@@ -1257,7 +1273,7 @@ export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics
     const f = d.form;
     const sub = [f.learningArea, f.gradeLevel, f.term, f.week ? L.week + ' ' + f.week : ''].filter(Boolean).join(' · ');
     return mathHtml(
-        '<p class="kicker">' + L.kicker + '</p>' +
+        letterhead(f, L) +
         (f.school ? '<p class="school">' + esc(f.school) + '</p>' : '') +
         '<h1>' + L.docTitle + '</h1>' +
         '<p class="subtitle">' + esc(sub) + '</p>' +

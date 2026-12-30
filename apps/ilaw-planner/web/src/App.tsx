@@ -64,12 +64,23 @@ function routeOf(hash: string): Route | null {
 function fillForm(a: Account) {
     const f = loadForm();
     if (f && (f.teacher || f.school)) return;
-    saveForm({ ...DEFAULT_FORM, ...(f || {}), teacher: a.full_name, school: a.school });
+    saveForm({ ...DEFAULT_FORM, ...(f || {}), teacher: a.full_name, school: a.school, region: a.region, division: a.division });
+}
+
+/** Region and division for the top of the plan, from the account, only while the teacher has never set them. */
+function fillPlace(a: Account | null) {
+    const f = loadForm();
+    if (!a || !a.exists || !f || (f.region !== undefined && f.division !== undefined)) return;
+    saveForm({ ...DEFAULT_FORM, ...f, region: f.region ?? a.region ?? '', division: f.division ?? a.division ?? '' });
 }
 
 function App() {
     // ILAW accounts (when this copy uses them): the app opens only for a signed-in teacher with details.
-    const [account, setAccount] = useState<Account | null>(() => (accountsOn() ? cachedAccount() : null));
+    const [account, setAccount] = useState<Account | null>(() => {
+        const a = accountsOn() ? cachedAccount() : null;
+        fillPlace(a);
+        return a;
+    });
     const [gate, setGate] = useState<'' | 'signin' | 'details'>(() => (accountsOn() && !signedIn() ? 'signin' : ''));
     useEffect(() => {
         if (!accountsOn() || !signedIn()) return;

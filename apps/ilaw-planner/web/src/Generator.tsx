@@ -1739,7 +1739,7 @@ export default function Generator({
             // The price first; nothing is made or paid without a yes.
             try {
                 // Only what the AI writes from: another section, teacher name or slide design is not a new lesson.
-                const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, ...asked } = form;
+                const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, region: _rg, division: _dv, hideSeal: _hs, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, ...asked } = form;
                 const paid = await lessonFor('p', [asked, bowCtx.selected.map((e) => e.code + e.competency), refs.filter((r) => r.use).map((r) => r.id)]);
                 const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfPlan(sessionCountOf(form)) });
                 if (!ok) return;

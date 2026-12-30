@@ -130,7 +130,7 @@ class Converter {
         const d = this.d;
         const tag = el.tagName.toLowerCase();
         const cls = el.classList;
-        const center = cls.contains('kicker') || cls.contains('school') || cls.contains('subtitle');
+        const center = cls.contains('kicker') || cls.contains('lh') || cls.contains('school') || cls.contains('subtitle');
         const result: Block[] = [];
 
         if (cls.contains('page-break')) {
@@ -239,6 +239,7 @@ class Converter {
                 s.size = 18;
                 s.color = '444444';
             }
+            if (cls.contains('lh')) s.size = 22;
             if (cls.contains('school')) {
                 s.bold = true;
                 s.size = 22;

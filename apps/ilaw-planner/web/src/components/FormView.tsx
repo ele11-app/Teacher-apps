@@ -230,6 +230,16 @@ export default function FormView(props: Props) {
                     <Field label="School">
                         <input className={inputCls} value={form.school} onChange={(e) => set('school', e.target.value)} placeholder="e.g., Sto. Niño Elementary School" />
                     </Field>
+                    <Field label="Schools division">
+                        <input className={inputCls} value={form.division || ''} onChange={(e) => set('division', e.target.value)} placeholder="e.g., Bayawan City" />
+                    </Field>
+                    <Field label="Region">
+                        <input className={inputCls} value={form.region || ''} onChange={(e) => set('region', e.target.value)} placeholder="e.g., Region VII (Central Visayas)" />
+                    </Field>
+                    <label className="flex items-center gap-2 self-end pb-2 text-sm">
+                        <input type="checkbox" checked={!form.hideSeal} onChange={(e) => set('hideSeal', !e.target.checked)} />
+                        DepEd seal at the top of the plan (for DepEd schools)
+                    </label>
                     <Field label="Name of teacher">
                         <input className={inputCls} value={form.teacher} onChange={(e) => set('teacher', e.target.value)} placeholder="e.g., Maria Santos" />
                     </Field>

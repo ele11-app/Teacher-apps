@@ -18,6 +18,10 @@ export interface FormState {
     teacher: string;
     schoolHead: string;
     schoolHeadPosition: string;
+    /** The top of the plan: region, schools division, and the DepEd seal (absent in older plans). */
+    region?: string;
+    division?: string;
+    hideSeal?: boolean;
     gradeLevel: string;
     section: string;
     learningArea: string;
