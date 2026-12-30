@@ -107,6 +107,10 @@ create table if not exists public.topups (
 -- a GCash reference number is good for one top-up only
 create unique index if not exists topups_reference on public.topups (reference) where status in ('pending', 'approved');
 
+-- Telegram messages to the admin: where they go (set with Connect on the admin page), and which payments were told.
+alter table public.ilaw_settings add column if not exists telegram_chat text not null default '';
+alter table public.topups add column if not exists told_at timestamptz;
+
 alter table public.ilaw_settings enable row level security;
 alter table public.credit_log enable row level security;
 alter table public.credit_jobs enable row level security;
@@ -267,7 +271,7 @@ begin
             where j.teacher_id = uid and j.status = 'open' and not u.done group by j.id having sum(u.credits) > 0) x), '[]'::jsonb),
         'packs', s.packs, 'gcash_name', s.gcash_name, 'gcash_number', s.gcash_number, 'gcash_qr', s.gcash_qr, 'note', s.store_note,
         'topups', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
-            select id, pesos, credits, reference, status, reason, created_at from public.topups where teacher_id = uid order by id desc limit 10) x), '[]'::jsonb),
+            select id, pesos, credits, reference, status, reason, created_at, told_at is not null as told from public.topups where teacher_id = uid order by id desc limit 10) x), '[]'::jsonb),
         'log', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
             select id, at, change, balance, kind, note from public.credit_log where teacher_id = uid order by id desc limit 40) x), '[]'::jsonb));
 end
@@ -362,6 +366,7 @@ begin
     if pack is null then raise exception 'Choose one of the packs.'; end if;
     if ref !~ '^[0-9A-Z]{8,20}$' then raise exception 'Type the reference number exactly as GCash shows it (usually 13 digits).'; end if;
     if (select count(*) from public.topups where teacher_id = uid and status = 'pending') >= 3 then raise exception 'You already have 3 payments waiting to be checked.'; end if;
+    if (select count(*) from public.topups where teacher_id = uid and created_at > now() - interval '24 hours') >= 10 then raise exception 'You reported many payments today. Please try again tomorrow, or tell your ILAW admin.'; end if;
     if exists (select 1 from public.topups where reference = ref and status in ('pending', 'approved')) then raise exception 'That reference number was already used.'; end if;
     insert into public.topups (teacher_id, pesos, credits, reference) values (uid, p_pesos, (pack ->> 'credits')::integer, ref);
     return public.ilaw_credit_state();
@@ -461,6 +466,30 @@ begin
     end if;
 end
 $$;
+
+-- Payments the admin was not told about yet; they are marked as told (ilaw_tell_undo when the message could not be sent).
+create or replace function public.ilaw_tell_claim() returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    chat text := (select telegram_chat from public.ilaw_settings where id = 1);
+    list jsonb;
+begin
+    if chat = '' then return jsonb_build_object('chat', '', 'payments', '[]'::jsonb); end if;
+    with c as (update public.topups set told_at = now() where id in (
+        select id from public.topups where status = 'pending' and told_at is null order by id limit 10 for update skip locked) returning *)
+    select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'pesos', c.pesos, 'credits', c.credits, 'reference', c.reference, 'name', t.full_name, 'email', t.email, 'school', t.school) order by c.id), '[]'::jsonb)
+        into list from c join public.teachers t on t.id = c.teacher_id;
+    return jsonb_build_object('chat', chat, 'payments', list);
+end
+$$;
+create or replace function public.ilaw_tell_undo(p_id bigint) returns void
+language sql security definer set search_path = public as $$ update public.topups set told_at = null where id = p_id $$;
+create or replace function public.ilaw_server_admin(p_teacher uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+    select exists (select 1 from public.teachers t join public.admins a on lower(a.email) = lower(t.email) where t.id = p_teacher)
+$$;
+create or replace function public.ilaw_telegram_set(p_chat text) returns void
+language sql security definer set search_path = public as $$ update public.ilaw_settings set telegram_chat = left(coalesce(p_chat, ''), 40) where id = 1 $$;
 
 -- ---------- for the admin ----------
 
@@ -582,6 +611,7 @@ revoke execute on function
     public.ilaw_credit_change(uuid, integer, text, text, text), public.ilaw_credits_active(), public.ilaw_price_units(jsonb), public.ilaw_uncovered(uuid, text, jsonb),
     public.ilaw_check_units(text, jsonb), public.ilaw_give_back(uuid, boolean), public.ilaw_route_rules(), public.ilaw_unit_left(uuid, text, integer), public.ilaw_close_old(uuid),
     public.ilaw_ai_begin(uuid, text, text, integer), public.ilaw_ai_end(bigint, boolean, integer, integer, numeric, boolean),
+    public.ilaw_tell_claim(), public.ilaw_tell_undo(bigint), public.ilaw_server_admin(uuid), public.ilaw_telegram_set(text),
     public.ilaw_credit_state(), public.ilaw_quote(text, jsonb), public.ilaw_buy(text, text, jsonb, integer), public.ilaw_return(text),
     public.ilaw_topup(integer, text), public.ilaw_topup_cancel(bigint),
     public.ilaw_admin_store(), public.ilaw_admin_store_save(jsonb), public.ilaw_admin_topup(bigint, boolean, text), public.ilaw_admin_credits(uuid, integer, text),
@@ -593,4 +623,5 @@ grant execute on function
     public.ilaw_admin_store(), public.ilaw_admin_store_save(jsonb), public.ilaw_admin_topup(bigint, boolean, text), public.ilaw_admin_credits(uuid, integer, text),
     public.ilaw_admin_credit_log(uuid), public.ilaw_admin_clear_keys()
     to authenticated;
+grant execute on function public.ilaw_tell_claim(), public.ilaw_tell_undo(bigint), public.ilaw_server_admin(uuid), public.ilaw_telegram_set(text) to service_role;
 grant execute on function public.ilaw_ai_begin(uuid, text, text, integer), public.ilaw_ai_end(bigint, boolean, integer, integer, numeric, boolean) to service_role;

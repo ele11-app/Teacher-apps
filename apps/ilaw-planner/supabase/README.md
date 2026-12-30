@@ -16,6 +16,8 @@ Both SQL files can be run again at any time: accounts, balances, purchases and s
    sign-in itself).
 3. **Edge Functions > Secrets**: add `GEMINI_API_KEY`. The key goes only here: never in this repository, the app or the
    admin page. On a paid Supabase plan also add `ILAW_MAX_SECONDS` = `390`.
+   For payment messages on your phone, also add `TELEGRAM_BOT_TOKEN` (from @BotFather in Telegram), then tap
+   **Connect Telegram** on the admin page.
 4. In ILAW: **Admin > Credits and store**. It says when the server is ready. Choose **Only me** and make a real lesson,
    then fill in GCash and the prices, then choose **Everyone**. **Off** brings the old way back; balances are kept.
 

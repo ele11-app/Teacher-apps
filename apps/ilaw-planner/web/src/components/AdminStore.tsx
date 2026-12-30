@@ -2,7 +2,7 @@
 // adding or taking credits and their history.
 import { useCallback, useEffect, useState } from 'react';
 import { Check, ChevronDown, ExternalLink, X } from 'lucide-react';
-import { serverReady } from '../lib/account';
+import { serverAction, serverReady } from '../lib/account';
 import { type AdminStore, type CreditLine, type StoreSettings, adminClearKeys, adminCreditLog, adminCredits, adminStore, adminStoreSave, adminTopup, credits, refreshCredits } from '../lib/credits';
 import { AI_MODELS } from '../lib/models';
 import { PESO_PER_USD } from '../lib/speed';
@@ -280,6 +280,75 @@ function Pending({ p, busy, onDecide }: { p: AdminStore['pending'][number]; busy
     );
 }
 
+/** Messages on the admin's phone when a teacher reports a payment. */
+function Telegram({ on, onChanged }: { on: boolean; onChanged: () => void }) {
+    const [link, setLink] = useState('');
+    const [code, setCode] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [msg, setMsg] = useState<Msg>(null);
+    const run = async (fn: () => Promise<void>) => {
+        setBusy(true);
+        setMsg(null);
+        try {
+            await fn();
+        } catch (e) {
+            setMsg({ tone: 'error', text: (e as Error).message });
+        } finally {
+            setBusy(false);
+        }
+    };
+    const start = () =>
+        run(async () => {
+            const c = Array.from(crypto.getRandomValues(new Uint8Array(20)), (x) => (x % 36).toString(36)).join('');
+            const d = await serverAction('telegram-start');
+            setCode(c);
+            setLink('https://t.me/' + String(d.bot) + '?start=' + c);
+        });
+    const check = () =>
+        run(async () => {
+            await serverAction('telegram-check', code);
+            setLink('');
+            setMsg({ tone: 'info', text: 'Connected. Telegram just sent you a message.' });
+            onChanged();
+        });
+    const btn = 'rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-60 ';
+    return (
+        <div className="space-y-2">
+            <h3 className="text-sm font-semibold text-navy">Messages on your phone (Telegram)</h3>
+            <p className="text-sm text-stone-700">{on ? 'On. You get a message for every new payment.' : 'Off. Connect to get a message for every new payment.'}</p>
+            {link ? (
+                <div className="space-y-2 rounded-xl bg-stone-50 p-3 text-sm text-stone-800">
+                    <a href={link} target="_blank" rel="noreferrer" className={btn + 'block bg-navy text-center text-white'}>
+                        1. Open the bot, then tap Start
+                    </a>
+                    <button type="button" disabled={busy} onClick={check} className={btn + 'w-full border border-stone-300 bg-white text-stone-800'}>
+                        {busy ? <Spinner /> : '2. I tapped Start'}
+                    </button>
+                </div>
+            ) : on ? (
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                        run(async () => {
+                            await serverAction('telegram-off');
+                            onChanged();
+                        })
+                    }
+                    className={btn + 'border border-stone-300 bg-white text-stone-800'}
+                >
+                    {busy ? <Spinner /> : 'Turn off'}
+                </button>
+            ) : (
+                <button type="button" disabled={busy} onClick={start} className={btn + 'bg-navy text-white'}>
+                    {busy ? <Spinner /> : 'Connect Telegram'}
+                </button>
+            )}
+            {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
+        </div>
+    );
+}
+
 const MODES: { id: StoreSettings['mode']; name: string; note: string }[] = [
     { id: 'off', name: 'Off', note: 'ILAW works as before, with AI keys.' },
     { id: 'admin', name: 'Only me', note: 'You try credits first. Nothing changes for teachers.' },
@@ -396,6 +465,8 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                     </div>
                 )}
             </div>
+
+            {serverOk && <Telegram on={!!s.telegram_chat} onChanged={() => void adminStore().then(got, () => undefined)} />}
 
             <dl className="grid grid-cols-2 gap-2 text-sm">
                 {(

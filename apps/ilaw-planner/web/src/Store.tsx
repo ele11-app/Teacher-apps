@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, Clock, Coins, Copy } from 'lucide-react';
 import { Notice, Spinner, inputCls } from './components/ui';
-import { type CreditState, type Pack, cancelTopup, credits, refreshCredits, reportTopup, returnCredits, useCredits } from './lib/credits';
+import { type CreditState, type Pack, cancelTopup, credits, refreshCredits, reportTopup, returnCredits, tellAdmin, useCredits } from './lib/credits';
 
 const when = (t: string) => {
     try {
@@ -144,7 +144,8 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
     const [error, setError] = useState('');
     const [all, setAll] = useState(false);
     useEffect(() => {
-        void refreshCredits();
+        // A message to the admin that did not go out (no signal) is tried again.
+        void refreshCredits().then((c) => c && c.topups.some((t) => t.status === 'pending' && !t.told) && tellAdmin());
         // While a payment is being checked, the page looks again by itself.
         const t = window.setInterval(() => document.visibilityState === 'visible' && void refreshCredits(), 60000);
         return () => window.clearInterval(t);

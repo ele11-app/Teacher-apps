@@ -2,7 +2,7 @@
 // (supabase/credits.sql); this file only asks it. While credits are off (or credits.sql is not installed yet),
 // creditsOn() is false and ILAW works as before, with the teacher's own or given key.
 import { useSyncExternalStore } from 'react';
-import { type AccountError, accountsOn, rpc, signedIn, signedInEmail } from './account';
+import { type AccountError, accountsOn, rpc, serverAction, signedIn, signedInEmail } from './account';
 import type { FormState } from '../types';
 
 export type UnitKind = 'plan' | 'ppt' | 'ims';
@@ -30,6 +30,8 @@ export interface Topup {
     status: 'pending' | 'approved' | 'rejected' | 'cancelled';
     reason: string;
     created_at: string;
+    /** The admin got a message about it. */
+    told?: boolean;
 }
 export interface CreditLine {
     id: number;
@@ -171,7 +173,15 @@ export async function returnCredits(lesson: string): Promise<number> {
     return r.returned;
 }
 
-export const reportTopup = async (pesos: number, reference: string) => keep(await rpc<CreditState>('ilaw_topup', { p_pesos: pesos, p_reference: reference }));
+export async function reportTopup(pesos: number, reference: string): Promise<CreditState> {
+    const s = keep(await rpc<CreditState>('ilaw_topup', { p_pesos: pesos, p_reference: reference }));
+    tellAdmin();
+    return s;
+}
+/** Asks the server to message the admin about payments not told yet. The payment is on the admin page either way. */
+export function tellAdmin(): void {
+    void serverAction('tell').catch(() => undefined);
+}
 export const cancelTopup = async (id: number) => keep(await rpc<CreditState>('ilaw_topup_cancel', { p_id: id }));
 
 // ---------- which purchase a lesson belongs to ----------
@@ -250,6 +260,7 @@ export interface StoreSettings {
     free_reads: number;
     art_per_ppt: number;
     monthly_usd: number | null;
+    telegram_chat?: string;
 }
 interface Payment {
     id: number;

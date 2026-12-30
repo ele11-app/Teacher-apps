@@ -79,7 +79,7 @@ export function PrivacyNotice() {
             lesson plans, sessions, group activities and AI requests you make. Only you and the ILAW admin can see them. They are used only to run ILAW and to manage its
             AI and daily limits; they are not shared or sold. Your lesson plans stay on the device where you made them. To write a part, what you typed and uploaded for it
             is sent to the AI (Google Gemini). When you use ILAW credits, it passes through ILAW&apos;s server, which does not keep it; ILAW then keeps your balance, the titles
-            of the lessons you paid for, and the GCash reference numbers you send. Please do not put learners&apos; names or grades in your lessons. You can ask the ILAW admin to correct or delete your account at any
+            of the lessons you paid for, and the GCash reference numbers you send. When you report a payment, your name, school and reference number are sent to the ILAW admin through Telegram. Please do not put learners&apos; names or grades in your lessons. You can ask the ILAW admin to correct or delete your account at any
             time (Data Privacy Act of 2012, RA 10173).
         </div>
     );

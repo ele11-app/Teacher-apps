@@ -260,6 +260,19 @@ export async function callServer(route: string, lesson: string, body: unknown): 
     return r.status === 401 ? once(await token(true)) : r;
 }
 
+/** Something other than an AI request on ILAW's server: telling the admin about a payment, connecting Telegram. */
+export async function serverAction(action: string, code = ''): Promise<Record<string, unknown>> {
+    let res: Response;
+    try {
+        res = await fetch(ACCOUNT_URL + '/functions/v1/ilaw-ai', { method: 'POST', headers: { apikey: ACCOUNT_KEY, Authorization: 'Bearer ' + (await token()), 'Content-Type': 'application/json' }, body: JSON.stringify({ action, code }) });
+    } catch {
+        throw new AccountError(OFFLINE, 0, true);
+    }
+    const d = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok) throw new AccountError(String(d.error || "ILAW's server had a problem. Please try again."), res.status);
+    return d;
+}
+
 /** Is ILAW's server there, and does it have its key? For the admin page. */
 export async function serverReady(): Promise<'ready' | 'nokey' | 'locked' | 'missing' | 'offline'> {
     try {

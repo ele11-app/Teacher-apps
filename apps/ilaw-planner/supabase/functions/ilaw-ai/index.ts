@@ -4647,6 +4647,79 @@ function forTeacher(data, admin, key) {
 	if (admin && d.error !== real) d.error = String(d.error) + " [For the admin: " + real + "]";
 	return d;
 }
+async function telegram(method, args) {
+	const ctl = new AbortController();
+	const t = setTimeout(() => ctl.abort(), 1e4);
+	try {
+		return await (await fetch("https://api.telegram.org/bot" + env("TELEGRAM_BOT_TOKEN") + "/" + method, {
+			method: "POST",
+			signal: ctl.signal,
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(args)
+		})).json();
+	} catch {
+		return {
+			ok: false,
+			description: "Telegram did not answer."
+		};
+	} finally {
+		clearTimeout(t);
+	}
+}
+/** The admin page of the ILAW the request came from (the live site, or its test link). */
+function adminPage(req) {
+	const o = req.headers.get("origin") || "";
+	return (/^https:\/\/([a-z0-9-]+\.)?ilaw-planner\.pages\.dev$/.test(o) ? o : "https://ilaw-planner.pages.dev") + "/#/admin";
+}
+async function tellAdmin(req) {
+	if (!env("TELEGRAM_BOT_TOKEN")) return answer({ told: 0 });
+	const d = await db("ilaw_tell_claim", {});
+	let told = 0;
+	for (const p of d.payments) if ((await telegram("sendMessage", {
+		chat_id: d.chat,
+		text: [
+			"New payment to check",
+			p.name || p.email,
+			p.school,
+			"₱" + p.pesos + " for " + p.credits + " credits",
+			"Ref. " + p.reference,
+			"",
+			"Check it in your GCash first, then approve it in ILAW."
+		].filter((x, i) => x || i === 5).join("\n"),
+		reply_markup: { inline_keyboard: [[{
+			text: "Open ILAW Admin",
+			url: adminPage(req)
+		}]] }
+	})).ok) told += 1;
+	else await db("ilaw_tell_undo", { p_id: p.id });
+	return answer({ told });
+}
+/** Connecting: the admin opens the bot with a one-time code; the chat that sent this code is the admin's. */
+async function telegramSetup(action, code) {
+	if (action === "telegram-off") {
+		await db("ilaw_telegram_set", { p_chat: "" });
+		return answer({ ok: true });
+	}
+	if (!env("TELEGRAM_BOT_TOKEN")) return answer({ error: "Add the secret TELEGRAM_BOT_TOKEN in Supabase first (Edge Functions → Secrets)." }, 400);
+	if (action === "telegram-start") {
+		const me = await telegram("getMe", {});
+		const name = me.ok ? me.result.username : "";
+		return name ? answer({ bot: name }) : answer({ error: "Telegram does not know this bot code. Copy it again from BotFather into Supabase." }, 400);
+	}
+	if (!/^[a-z0-9]{12,40}$/.test(code)) return answer({ error: "Please start again." }, 400);
+	const hit = ((await telegram("getUpdates", {
+		limit: 100,
+		allowed_updates: ["message"]
+	})).result || []).find((x) => x.message?.text === "/start " + code && x.message.chat?.type === "private");
+	if (!hit) return answer({ error: "Your message has not arrived yet. In Telegram, tap Start in the bot, then try again." }, 400);
+	const chat = String(hit.message.chat.id);
+	if (!(await telegram("sendMessage", {
+		chat_id: chat,
+		text: "ILAW is connected. New payments will be sent here."
+	})).ok) return answer({ error: "Telegram could not send to you. Please try again." }, 400);
+	await db("ilaw_telegram_set", { p_chat: chat });
+	return answer({ ok: true });
+}
 async function handle(req) {
 	if (req.method === "OPTIONS") return new Response(null, {
 		status: 204,
@@ -4673,6 +4746,11 @@ async function handle(req) {
 			sent = JSON.parse(text);
 		} catch {
 			return answer({ error: "The request could not be read. Please try again." }, 400);
+		}
+		if (sent.action === "tell") return await tellAdmin(req);
+		if (typeof sent.action === "string") {
+			if (!await db("ilaw_server_admin", { p_teacher: teacher })) return answer({ error: "Only the ILAW admin can do this." }, 403);
+			return await telegramSetup(sent.action, String(sent.code || ""));
 		}
 		const url = typeof sent.route === "string" ? sent.route.slice(0, 60) : "";
 		const body = {};

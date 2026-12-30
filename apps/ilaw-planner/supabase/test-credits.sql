@@ -115,6 +115,15 @@ select pg_temp.fails('the same reference again is refused', $q$select public.ila
 select pg_temp.fails('a made-up pack is refused', $q$select public.ilaw_topup(1, '9999999999999')$q$);
 select pg_temp.fails('a short reference is refused', $q$select public.ilaw_topup(100, '123')$q$);
 select pg_temp.check('nothing added before approval', (public.ilaw_credit_state() ->> 'credits')::int = 4);
+select pg_temp.fails('teacher cannot see whom to tell', $q$select public.ilaw_tell_claim()$q$);
+select pg_temp.fails('teacher cannot redirect the messages', $q$select public.ilaw_telegram_set('999')$q$);
+reset role; set role service_role;
+select pg_temp.check('no Telegram yet: nothing is marked as told', jsonb_array_length(public.ilaw_tell_claim() -> 'payments') = 0);
+select public.ilaw_telegram_set('555');
+select pg_temp.check('the payment is told', public.ilaw_tell_claim() #>> '{payments,0,reference}' = '1234567890123');
+select pg_temp.check('only once', jsonb_array_length(public.ilaw_tell_claim() -> 'payments') = 0);
+select pg_temp.check('who is admin', public.ilaw_server_admin(:kim) and not public.ilaw_server_admin(:ana));
+reset role; set role authenticated;
 select pg_temp.fails('teacher cannot approve', $q$select public.ilaw_admin_topup(1, true, '')$q$);
 select pg_temp.as_user(:kim, 'kim.amor@deped.gov.ph');
 select pg_temp.fails('the reference is used up for everyone', $q$select public.ilaw_topup(100, '1234567890123')$q$);

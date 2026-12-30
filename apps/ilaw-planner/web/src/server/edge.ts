@@ -115,6 +115,67 @@ function forTeacher(data: unknown, admin: boolean, key: string): unknown {
     return d;
 }
 
+// ---------- Telegram messages to the admin (secret TELEGRAM_BOT_TOKEN) ----------
+
+async function telegram(method: string, args: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 10000);
+    try {
+        const res = await fetch('https://api.telegram.org/bot' + env('TELEGRAM_BOT_TOKEN') + '/' + method, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+        return (await res.json()) as Record<string, unknown>;
+    } catch {
+        // Never the address: it holds the token.
+        return { ok: false, description: 'Telegram did not answer.' };
+    } finally {
+        clearTimeout(t);
+    }
+}
+
+/** The admin page of the ILAW the request came from (the live site, or its test link). */
+function adminPage(req: Request): string {
+    const o = req.headers.get('origin') || '';
+    return (/^https:\/\/([a-z0-9-]+\.)?ilaw-planner\.pages\.dev$/.test(o) ? o : 'https://ilaw-planner.pages.dev') + '/#/admin';
+}
+
+async function tellAdmin(req: Request): Promise<Response> {
+    if (!env('TELEGRAM_BOT_TOKEN')) return answer({ told: 0 });
+    const d = (await db('ilaw_tell_claim', {})) as { chat: string; payments: { id: number; pesos: number; credits: number; reference: string; name: string; email: string; school: string }[] };
+    let told = 0;
+    for (const p of d.payments) {
+        const r = await telegram('sendMessage', {
+            chat_id: d.chat,
+            text: ['New payment to check', p.name || p.email, p.school, '₱' + p.pesos + ' for ' + p.credits + ' credits', 'Ref. ' + p.reference, '', 'Check it in your GCash first, then approve it in ILAW.'].filter((x, i) => x || i === 5).join('\n'),
+            reply_markup: { inline_keyboard: [[{ text: 'Open ILAW Admin', url: adminPage(req) }]] },
+        });
+        if (r.ok) told += 1;
+        else await db('ilaw_tell_undo', { p_id: p.id });
+    }
+    return answer({ told });
+}
+
+/** Connecting: the admin opens the bot with a one-time code; the chat that sent this code is the admin's. */
+async function telegramSetup(action: string, code: string): Promise<Response> {
+    if (action === 'telegram-off') {
+        await db('ilaw_telegram_set', { p_chat: '' });
+        return answer({ ok: true });
+    }
+    if (!env('TELEGRAM_BOT_TOKEN')) return answer({ error: 'Add the secret TELEGRAM_BOT_TOKEN in Supabase first (Edge Functions → Secrets).' }, 400);
+    if (action === 'telegram-start') {
+        const me = await telegram('getMe', {});
+        const name = me.ok ? (me.result as { username?: string }).username : '';
+        return name ? answer({ bot: name }) : answer({ error: 'Telegram does not know this bot code. Copy it again from BotFather into Supabase.' }, 400);
+    }
+    if (!/^[a-z0-9]{12,40}$/.test(code)) return answer({ error: 'Please start again.' }, 400);
+    const u = await telegram('getUpdates', { limit: 100, allowed_updates: ['message'] });
+    const hit = ((u.result as { message?: { text?: string; chat?: { id?: number; type?: string } } }[]) || []).find((x) => x.message?.text === '/start ' + code && x.message.chat?.type === 'private');
+    if (!hit) return answer({ error: 'Your message has not arrived yet. In Telegram, tap Start in the bot, then try again.' }, 400);
+    const chat = String(hit.message!.chat!.id);
+    const r = await telegram('sendMessage', { chat_id: chat, text: 'ILAW is connected. New payments will be sent here.' });
+    if (!r.ok) return answer({ error: 'Telegram could not send to you. Please try again.' }, 400);
+    await db('ilaw_telegram_set', { p_chat: chat });
+    return answer({ ok: true });
+}
+
 export async function handle(req: Request): Promise<Response> {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     const key = env('GEMINI_API_KEY');
@@ -128,11 +189,16 @@ export async function handle(req: Request): Promise<Response> {
         if (Number(req.headers.get('content-length') || 0) > MAX_BYTES) return answer({ error: 'The pages are too large to read at once. Upload fewer pages.' }, 413);
         const text = await req.text();
         if (text.length > MAX_BYTES) return answer({ error: 'The pages are too large to read at once. Upload fewer pages.' }, 413);
-        let sent: { route?: unknown; lesson?: unknown; body?: unknown };
+        let sent: { action?: unknown; code?: unknown; route?: unknown; lesson?: unknown; body?: unknown };
         try {
             sent = JSON.parse(text);
         } catch {
             return answer({ error: 'The request could not be read. Please try again.' }, 400);
+        }
+        if (sent.action === 'tell') return await tellAdmin(req);
+        if (typeof sent.action === 'string') {
+            if (!(await db('ilaw_server_admin', { p_teacher: teacher }))) return answer({ error: 'Only the ILAW admin can do this.' }, 403);
+            return await telegramSetup(sent.action, String(sent.code || ''));
         }
         const url = typeof sent.route === 'string' ? sent.route.slice(0, 60) : '';
         const body: Record<string, unknown> = {};
