@@ -136,7 +136,7 @@ async function addPictures(m: SessionMaterials, c: PlanScan, used: Set<string>):
 }
 
 /** The learning materials of session k, written from the plan's own text. */
-export async function makeSessionIms(text: string, c: PlanScan, k: number, request: string, used: Set<string>): Promise<SessionMaterials> {
+export async function makeSessionIms(text: string, c: PlanScan, k: number, request: string, used: Set<string>, lesson = ''): Promise<SessionMaterials> {
     const x = c.sessions[k - 1];
     const input = {
         gradeLevel: c.gradeLevel,
@@ -158,7 +158,7 @@ export async function makeSessionIms(text: string, c: PlanScan, k: number, reque
         includeGames: false,
     };
     const r = await withRetry(() =>
-        post<{ materials: unknown }>('/api/plan/materials', { input, frame: frameOf(c), session: k, planText: text.slice(0, PLAN_MAX_CHARS), planLabel: x.label, planRequest: request }),
+        post<{ materials: unknown }>('/api/plan/materials', { lesson, input, frame: frameOf(c), session: k, planText: text.slice(0, PLAN_MAX_CHARS), planLabel: x.label, planRequest: request }),
     );
     const m = normalizeMaterials(r.materials, k);
     if (!m.activitySheet.tasks.length && !m.activitySheet.instructions.length && !m.reading.text) throw new Error('The materials came back empty. Please try again.');

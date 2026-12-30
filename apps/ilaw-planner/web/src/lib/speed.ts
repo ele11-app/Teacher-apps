@@ -2,6 +2,7 @@
 import { aiCallsSince } from '../server/llm';
 import { priceOf } from '../server/prices';
 import { geminiPaid, waitsSince } from './api';
+import { creditsOn } from './credits';
 
 export interface SpeedReport {
     /** Drafting the intentions (0 when the plan was not started from the form). */
@@ -32,7 +33,7 @@ export interface SpeedReport {
 }
 
 /** About how many pesos a dollar buys (for a rough peso figure only). */
-const PESO_PER_USD = 58;
+export const PESO_PER_USD = 65;
 
 /** "$0.05 (about ₱3)" */
 export function money(usd: number): string {
@@ -81,7 +82,7 @@ export function speedReport(runStart: number, intentionsMs: number, intentionsSt
             }
             return sum;
         })(),
-        geminiPaid: geminiPaid(),
+        geminiPaid: geminiPaid() || creditsOn(),
         errors: Array.from(
             calls
                 .filter((c) => !c.ok && (c.why === 'other' || c.why === 'network'))

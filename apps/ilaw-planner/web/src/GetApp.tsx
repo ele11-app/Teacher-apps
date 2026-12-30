@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, Download, Share, Smartphone } from 'lucide-react';
 import qrcode from 'qrcode-generator';
+import { creditsOn } from './lib/credits';
 
 /** The Android app shows the same screens: there is nothing to download there. */
 export const onWeb = () => typeof window !== 'undefined' && !(window as unknown as { AndroidBridge?: unknown }).AndroidBridge;
@@ -155,7 +156,7 @@ export default function GetApp(props: { onBack: () => void }) {
                                 <b>To update:</b> download again and install over the old app. Do not uninstall it first, because that deletes your saved plans.
                             </p>
                             <p>
-                                <b>Saved plans and AI keys</b> stay where they were made: the app and this website do not share them. Your account works on both.
+                                <b>Saved plans{creditsOn() ? '' : ' and AI keys'}</b> stay where they were made: the app and this website do not share them. Your account {creditsOn() ? 'and credits work' : 'works'} on both.
                             </p>
                             <p>Download ILAW only from this website. Needs Android 7 or newer.</p>
                         </div>

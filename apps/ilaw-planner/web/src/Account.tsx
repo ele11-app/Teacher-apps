@@ -20,6 +20,7 @@ import {
     signedInEmail,
     verifyCode,
 } from './lib/account';
+import { credits as creditText, useCredits } from './lib/credits';
 
 export const REGIONS = [
     'NCR (National Capital Region)',
@@ -76,7 +77,9 @@ export function PrivacyNotice() {
             </p>
             ILAW Planner keeps your name, DepEd email, school, division, region, position, grade levels and subjects to make your account, and it counts how many
             lesson plans, sessions, group activities and AI requests you make. Only you and the ILAW admin can see them. They are used only to run ILAW and to manage its
-            AI keys and daily limits; they are not shared or sold. Your lesson plans stay on the device where you made them. You can ask the ILAW admin to correct or delete your account at any
+            AI and daily limits; they are not shared or sold. Your lesson plans stay on the device where you made them. To write a part, what you typed and uploaded for it
+            is sent to the AI (Google Gemini). When you use ILAW credits, it passes through ILAW&apos;s server, which does not keep it; ILAW then keeps your balance, the titles
+            of the lessons you paid for, and the GCash reference numbers you send. Please do not put learners&apos; names or grades in your lessons. You can ask the ILAW admin to correct or delete your account at any
             time (Data Privacy Act of 2012, RA 10173).
         </div>
     );
@@ -423,10 +426,13 @@ export function AccountPage({ onBack, onSignedOut, onAdmin }: { onBack: () => vo
         }
     };
 
+    const credit = useCredits();
     const keyText = !account
         ? ''
         : !account.ai_enabled
           ? 'Paused by your ILAW admin. Please contact your admin.'
+          : credit
+            ? 'On. You have ' + creditText(credit.credits) + '.'
           : account.assigned_key
             ? 'On, with an AI key your ILAW admin gave you.'
             : account.own_key_allowed
@@ -458,6 +464,11 @@ export function AccountPage({ onBack, onSignedOut, onAdmin }: { onBack: () => vo
                             <b>Lesson plans today:</b> {account.plans_today}
                             {account.daily_plan_limit != null ? ' of ' + account.daily_plan_limit + ' allowed per day' : ''}
                         </p>
+                    )}
+                    {credit && (
+                        <a href="#/store" className="mt-1 mr-2 inline-block rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white">
+                            See my credits
+                        </a>
                     )}
                     {account && account.is_admin && (
                         <button type="button" onClick={onAdmin} className="mt-1 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-navy">

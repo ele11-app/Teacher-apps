@@ -1,5 +1,8 @@
 import { route } from '../server/router';
-import { accountsOn, aiKey, cachedAccount, countUse } from './account';
+import { accountsOn, aiKey, cachedAccount, callServer, countUse } from './account';
+import { creditsReady } from './credits';
+import { noteCalls } from '../server/llm';
+import type { AiCall } from '../server/llm';
 import { AI_MODELS, DEFAULT_GEMINI, readAllowed } from './models';
 
 export function errorMessage(err: unknown): string {
@@ -231,6 +234,40 @@ export function setRetryListener(fn: ((message: string) => void) | null): void {
 /** A stand-in for "no Gemini key, but Claude is chosen", so the account check lets the request through. */
 const CLAUDE_ONLY = '\u0000claude-only';
 
+/** What was made, for the admin's counts. */
+function countMade(url: string, body: unknown): void {
+    if (url === '/api/plan/session' && (body as { step?: string } | null)?.step === 'flow') countUse('session');
+    if (url === '/api/plan/game') countUse('activity');
+}
+
+function failed(status: number, data: Record<string, unknown>, message: string): ApiError {
+    const e = new Error(message) as ApiError;
+    e.status = status;
+    if (typeof data.retryAfter === 'number') e.retryAfter = data.retryAfter;
+    if (data.daily === true) e.daily = true;
+    if (data.setup === true) e.setup = true;
+    return e;
+}
+
+async function viaServer<T>(url: string, body: unknown): Promise<T> {
+    const { lesson, ...rest } = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+    countUse('request');
+    let res: { status: number; data: unknown; calls?: unknown[] };
+    try {
+        res = await callServer(url, typeof lesson === 'string' ? lesson : '', rest);
+    } catch (e) {
+        throw failed(0, { setup: true }, (e as Error).message);
+    }
+    if (res.calls) noteCalls(res.calls as AiCall[]);
+    if (res.status >= 200 && res.status < 300) {
+        countMade(url, body);
+        return res.data as T;
+    }
+    const data = res.data && typeof res.data === 'object' ? (res.data as Record<string, unknown>) : {};
+    throw failed(res.status, data, errorMessage({ response: { status: res.status, data: res.data } }));
+}
+
+/** One AI request. body.lesson: the purchase it belongs to (with credits; see credits.ts). */
 export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Promise<T> {
     // The teacher's own Gemini key goes with each request, so their own free limit is used.
     // PowerPoint, learning materials and group activities use their own key when the teacher saved one for them.
@@ -244,6 +281,8 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
         offline.setup = true;
         throw offline;
     }
+    // With credits: made on ILAW's server, with ILAW's key. Nothing about keys leaves (or is on) this device.
+    if (await creditsReady()) return viaServer<T>(url, body);
     // Claude, when the teacher chose it (their own key, so only where the ILAW admin allows own keys).
     let claude = claudeOn() ? loadClaudeKey() : '';
     if (accountsOn() && claude) {
@@ -280,20 +319,13 @@ export async function post<T>(url: string, body: unknown, keyPart?: KeyPart): Pr
         throw new Error(errorMessage(err)) as ApiError;
     }
     if (res.status >= 200 && res.status < 300) {
-        // what was made, for the admin's counts
-        if (url === '/api/plan/session' && (body as { step?: string } | null)?.step === 'flow') countUse('session');
-        if (url === '/api/plan/game') countUse('activity');
+        countMade(url, body);
         return res.data as T;
     }
     const data = res.data && typeof res.data === 'object' ? (res.data as Record<string, unknown>) : {};
     // Say which key it was, so the teacher knows which project's limit or key to look at.
     const whose = partKey && key === partKey ? (KEY_PARTS.find((x) => x.id === part) as { label: string }).label + ' key: ' : '';
-    const e = new Error(whose + errorMessage({ response: { status: res.status, data: res.data } })) as ApiError;
-    e.status = res.status;
-    if (typeof data.retryAfter === 'number') e.retryAfter = data.retryAfter;
-    if (data.daily === true) e.daily = true;
-    if (data.setup === true) e.setup = true;
-    throw e;
+    throw failed(res.status, data, whose + errorMessage({ response: { status: res.status, data: res.data } }));
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

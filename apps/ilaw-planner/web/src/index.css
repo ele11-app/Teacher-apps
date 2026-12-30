@@ -74,6 +74,21 @@ body {
     color: rgba(250, 246, 238, 0.72);
 }
 
+.home-credits {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    margin-top: 14px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 179, 71, 0.16);
+    border: 1px solid rgba(255, 199, 115, 0.45);
+    color: #ffe3b0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 .home-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

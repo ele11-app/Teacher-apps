@@ -11,11 +11,13 @@ import { receiveResults } from './lib/game';
 import { AccountGate, AccountPage } from './Account';
 import AdminPage from './Admin';
 import GetApp, { onWeb } from './GetApp';
+import Store from './Store';
+import { refreshCredits, useCredits } from './lib/credits';
 import { type Account, accountsOn, cachedAccount, myAccount, signedIn } from './lib/account';
 import { loadForm, saveForm } from './lib/storage';
 import { DEFAULT_FORM } from './options';
 
-type View = 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app';
+type View = 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app' | 'store';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -51,6 +53,7 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'creator') return { view: 'creator', path: [] };
     if (parts[0] === 'account') return { view: 'account', path: [] };
     if (parts[0] === 'app' && onWeb()) return { view: 'app', path: [] };
+    if (parts[0] === 'store') return { view: 'store', path: [] };
     if (parts[0] === 'admin') return { view: 'admin', path: [] };
     return { view: 'home', path: [] };
 }
@@ -78,6 +81,20 @@ function App() {
                 if ((e as { status?: number }).status === 401) setGate('signin');
             });
     }, []);
+    // Credits (when they are on): read at the start, after signing in, and when the teacher comes back to the app.
+    const credit = useCredits();
+    useEffect(() => {
+        if (gate) return;
+        void refreshCredits();
+        let last = Date.now();
+        const on = () => {
+            if (document.visibilityState !== 'visible' || Date.now() - last < 15000) return;
+            last = Date.now();
+            void refreshCredits();
+        };
+        document.addEventListener('visibilitychange', on);
+        return () => document.removeEventListener('visibilitychange', on);
+    }, [gate]);
     const [route, setRoute] = useState<Route>(() => routeOf(window.location.hash) || { view: 'home', path: [] });
     const view = route.view;
     // MugnAi stays open in the background once started, so a plan being made keeps going on the other screens.
@@ -187,6 +204,8 @@ function App() {
             go('#/account');
         } else if (id === 'admin') {
             go('#/admin');
+        } else if (id === 'store') {
+            go('#/store');
         } else if (id === 'app') {
             go('#/app');
         }
@@ -227,6 +246,7 @@ function App() {
             <style>{DOC_CSS}</style>
             {view === 'home' && (
                 <Home
+                    credits={credit ? credit.credits : undefined}
                     name={account && account.full_name ? account.full_name : undefined}
                     apps={[
                         {
@@ -257,6 +277,9 @@ function App() {
                             about: 'The lesson plans you made, by subject and term',
                             status: 'idle',
                         },
+                        ...(credit
+                            ? [{ id: 'store', name: 'Credits', icon: './icons/store.svg', about: 'Your credits: what things cost, buying more with GCash, and your history', status: 'idle' as AppStatus }]
+                            : []),
                         {
                             id: 'creator',
                             name: 'Creator',
@@ -271,7 +294,7 @@ function App() {
                             ? [{ id: 'account', name: 'Account', icon: './icons/account.svg', about: 'Your ILAW account: your details, today’s lesson plans, sign out', status: 'idle' as AppStatus }]
                             : []),
                         ...(account && account.is_admin
-                            ? [{ id: 'admin', name: 'Admin', icon: './icons/admin.svg', about: 'ILAW teachers, how much they generate, and their AI keys', status: 'idle' as AppStatus }]
+                            ? [{ id: 'admin', name: 'Admin', icon: './icons/admin.svg', about: 'ILAW teachers, how much they generate, credits and payments', status: 'idle' as AppStatus }]
                             : []),
                     ]}
                     onOpen={open}
@@ -290,6 +313,7 @@ function App() {
                 />
             )}
             {view === 'panindutai' && <Panindutai path={route.path} go={go} up={up} openPlan={openPlan} backLabel="Home" />}
+            {view === 'store' && <Store onBack={() => up('')} backLabel="Home" />}
             {view === 'app' && <GetApp onBack={() => up('')} />}
             {view === 'ims' && <Ims path={route.path} go={go} up={up} />}
             {view === 'creator' && <Creator onBack={() => up('')} backLabel="Home" />}

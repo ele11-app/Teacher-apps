@@ -240,7 +240,7 @@ export default function PlanView(props: Props) {
 
                 {panel === 'checks' && !props.building && <ChecksPanel slots={props.checkSlots} disabled={props.building} onCheck={props.onCheckSession} />}
 
-                {!props.building && props.speed && (
+                {!props.building && props.speed && props.speed.requests > 0 && (
                     // Opened by itself when a part failed, so the reason (which AI, what happened) is in view.
                     <details open={failed.length > 0} className="mt-3 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700">
                         <summary className="cursor-pointer font-semibold text-stone-800">

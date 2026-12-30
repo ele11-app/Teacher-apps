@@ -1,5 +1,6 @@
 // The home screen: an app gallery like a phone's. Each tool of the app is an icon (MugnAi, Lesson Plans).
 import { useEffect, useState } from 'react';
+import { Coins } from 'lucide-react';
 import { loadForm } from './lib/storage';
 
 /** idle = nothing to show; busy = still working; review / ready = objectives or a plan finished while the teacher was here. */
@@ -41,7 +42,7 @@ export function callName(full: string): string {
     return name;
 }
 
-export default function Home({ apps, onOpen, name: accountName }: { apps: HomeApp[]; onOpen: (id: string, from: DOMRect) => void; name?: string }) {
+export default function Home({ apps, onOpen, name: accountName, credits }: { apps: HomeApp[]; onOpen: (id: string, from: DOMRect) => void; name?: string; credits?: number }) {
     const [now, setNow] = useState(() => new Date());
     useEffect(() => {
         const t = window.setInterval(() => setNow(new Date()), 30000);
@@ -57,6 +58,11 @@ export default function Home({ apps, onOpen, name: accountName }: { apps: HomeAp
                         {greeting(now)}, {name}!
                     </h1>
                     <p className="home-date">{dateText(now)}</p>
+                    {credits !== undefined && (
+                        <button type="button" className="home-credits" onClick={(e) => onOpen('store', e.currentTarget.getBoundingClientRect())}>
+                            <Coins className="h-4 w-4" aria-hidden="true" /> {credits} {credits === 1 ? 'credit' : 'credits'}
+                        </button>
+                    )}
                 </header>
 
                 <nav className="home-grid" aria-label="Apps">

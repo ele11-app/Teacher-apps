@@ -28,6 +28,9 @@ import { readStrategies } from './server/strategies';
 import { flowGaps, gapNames, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
 import type { Gap } from './lib/strategies';
 import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
+import { creditsOn, creditsReady, lessonFor, newLesson, refreshCredits, unitsOfForm } from './lib/credits';
+import type { Unit } from './lib/credits';
+import { useSpend } from './components/Spend';
 import { speedReport } from './lib/speed';
 import type { SpeedReport } from './lib/speed';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems, upgradeMapTasks } from './lib/game';
@@ -273,6 +276,27 @@ const ptGivenSession = (bow: BowContext, e: BowEntry): number | null => {
 
 /** Selected BoW competencies whose BoW gives a performance task. */
 const ptaskEntries = (bow: BowContext) => bow.selected.filter((e) => e.details && e.details.performanceTask);
+
+/** What parts of a plan belong to ("s1" session, "p1" PowerPoint, "d1" sheets; the others come with any session of the plan). */
+function unitsOfParts(parts: string[], form: FormState): Unit[] {
+    const out: Unit[] = [];
+    parts.forEach((x) => {
+        const k = Number(x.slice(1));
+        if (/^s\d+$/.test(x)) {
+            out.push({ kind: 'plan', session: k });
+            if (form.includeMaterials !== false) out.push({ kind: 'ims', session: k });
+        }
+        if (/^p\d+$/.test(x)) out.push({ kind: 'ppt', session: k });
+        if (/^d\d+$/.test(x)) out.push({ kind: 'ims', session: k });
+        // The test and performance task; a group activity or check made alone. A check comes free with what it checks.
+        if (/^(test|pt|g\d+)$/.test(x) || (/^r\d+$/.test(x) && parts.length === 1)) out.push({ kind: 'plan', session: 0 });
+    });
+    return out.some((u) => u.kind === 'plan' && u.session > 0) ? out.filter((u) => !(u.kind === 'plan' && u.session === 0)) : out.filter((u, i) => out.findIndex((v) => v.kind === u.kind && v.session === u.session) === i);
+}
+
+function lessonLabel(form: FormState, competency: string): string {
+    return (form.lessonTitle || form.topic || competency || form.competency || form.learningArea || 'Lesson plan').trim().slice(0, 100);
+}
 
 export default function Generator({
     onHome,
@@ -985,12 +1009,20 @@ export default function Generator({
         setBowFocus((n) => n + 1);
     };
 
-    const updateTask = (key: string, patch: Partial<BuildTask>) =>
+    // With credits: what this plan was bought with, and whether a part failed (then trying again is not a new purchase).
+    const spend = useSpend();
+    const paidFor = useRef<{ lesson: string; start: () => void; finish: () => void } | null>(null);
+    const taskErrors = useRef(false);
+
+    const updateTask = (key: string, patch: Partial<BuildTask>) => {
+        if (patch.status === 'error') taskErrors.current = true;
         setTasks((list) => list.map((t) => (t.key === key ? { ...t, ...patch } : t)));
+    };
 
     const buildPlan = async (fr: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
         const runStart = Date.now();
         setSpeed(null);
+        taskErrors.current = false;
         const n = fr.sessions.length;
         const ptRows = ptaskEntries(snap.bow);
         const slidesOn = snap.form.includeSlides !== false;
@@ -1243,6 +1275,7 @@ export default function Generator({
                 const fs = fr.sessions[i - 1];
                 const r = await withRetry(() =>
                     post<{ sheets: unknown }>('/api/plan/differentiate', {
+                        lesson: snap.lesson,
                         input,
                         source: diffSource(fr.lessonTitle, sp, mats, fs ? fs.focus : '', fs ? fs.objectives : [], snap.form.minutes),
                         fresh,
@@ -1275,6 +1308,7 @@ export default function Generator({
                     parts.map((part) =>
                         withRetry(() =>
                             post<{ deck: unknown }>('/api/plan/slides', {
+                                lesson: snap.lesson,
                                 input,
                                 source: slideSource({ form: snap.form, frame: fr }, i, sp, mats, ins, part, hasPic, usePics),
                                 fresh,
@@ -1323,7 +1357,7 @@ export default function Generator({
             let lastError = '';
             for (let attempt = 0; attempt < 2; attempt++) {
                 try {
-                    const r = await withRetry(() => post<{ game: unknown }>('/api/plan/game', { input, source, fresh: fresh || attempt > 0 }));
+                    const r = await withRetry(() => post<{ game: unknown }>('/api/plan/game', { lesson: snap.lesson, input, source, fresh: fresh || attempt > 0 }));
                     let g = await normalizeGame(r.game, i, use, mats, form.language === 'Filipino');
                     if (keepTitle) g.title = keepTitle;
                     g = (await withReportAnswers(g, { topic: frame ? frame.lessonTitle : form.topic, gradeLevel: form.gradeLevel, learningArea: form.learningArea, language: form.language })) || g;
@@ -1349,7 +1383,7 @@ export default function Generator({
             try {
                 const fs = fr.sessions[i - 1];
                 const source = reviewSource(parts, fs ? fs.focus : '', fs ? fs.objectives : [], strategiesFor(fr, snap.form, i));
-                const r = await withRetry(() => post<{ review: unknown }>('/api/plan/review', { input, source, fresh }));
+                const r = await withRetry(() => post<{ review: unknown }>('/api/plan/review', { lesson: snap.lesson, input, source, fresh }));
                 const rv = r.review && typeof r.review === 'object' ? (r.review as Record<string, unknown>) : {};
                 const fixes: ReviewFix[] = (Array.isArray(rv.fixes) ? rv.fixes : [])
                     .map((x) => (x && typeof x === 'object' ? (x as Record<string, unknown>) : {}))
@@ -1407,7 +1441,7 @@ export default function Generator({
                         if (useMats) {
                             const askMats = (fix: string[] = []) =>
                                 withRetry(() =>
-                                    post<{ materials: unknown }>('/api/plan/materials', { input, frame: fr, session: i, refs: sessionRefs, fresh: fresh || fix.length > 0, fix }),
+                                    post<{ materials: unknown }>('/api/plan/materials', { lesson: snap.lesson, input, frame: fr, session: i, refs: sessionRefs, fresh: fresh || fix.length > 0, fix }),
                                 );
                             doing('writing the learning materials');
                             let draft = normalizeMaterials((await askMats()).materials, i);
@@ -1456,6 +1490,7 @@ export default function Generator({
                     const askFlow = (fix: string[] = []) =>
                         withRetry(() =>
                             post<{ session: unknown }>('/api/plan/session', {
+                                lesson: snap.lesson,
                                 input,
                                 frame: fr,
                                 session: i,
@@ -1490,6 +1525,7 @@ export default function Generator({
                     doing('writing the checks and ways forward');
                     const supportRes = await withRetry(() =>
                         post<{ session: unknown }>('/api/plan/session', {
+                            lesson: snap.lesson,
                             input,
                             frame: fr,
                             session: i,
@@ -1569,7 +1605,7 @@ export default function Generator({
                 const results: unknown[][] = parts.map(() => []);
                 await runPool(
                     parts.map((part, idx) => async () => {
-                        const r = await withRetry(() => post<{ sections: unknown[] }>('/api/plan/assessment', { input, frame: fr, part, taught, fresh }));
+                        const r = await withRetry(() => post<{ sections: unknown[] }>('/api/plan/assessment', { lesson: snap.lesson, input, frame: fr, part, taught, fresh }));
                         results[idx] = Array.isArray(r.sections) ? r.sections : [];
                     }),
                     2,
@@ -1599,6 +1635,7 @@ export default function Generator({
                         (due ? 'due after Session ' + due + ' of this plan' : 'due after the next part of this competency');
                     const r = await withRetry(() =>
                         post<{ ptask: unknown }>('/api/plan/ptask', {
+                            lesson: snap.lesson,
                             input,
                             frame: fr,
                             code: e.code,
@@ -1620,9 +1657,14 @@ export default function Generator({
         // With separate keys for the parts (each project has its own per-minute limit), or with Claude (high limits on a
         // paid key), every session can be made at once.
         // A paid Gemini key: every session at once.
-        const pool = geminiPaid() ? Math.max(5, sessionJobs.length + keptJobs.length) : claudeOn() || Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
+        const pool = geminiPaid() && !creditsOn() ? Math.max(5, sessionJobs.length + keptJobs.length) : creditsOn() || claudeOn() || Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
         await Promise.all([runPool([...sessionJobs, ...keptJobs], pool), testJob(), ptJob()]);
         setStage('done');
+        if (creditsOn()) {
+            // Made in full: the same form again is a new plan. With parts that failed it is still the same purchase.
+            if (!only && paidFor.current && !taskErrors.current) paidFor.current.finish();
+            void refreshCredits();
+        }
         // The time on the review screen is the teacher's, so it is not counted.
         setSpeed(speedReport(runStart, intentionsMs.current, intentionsStart.current));
         intentionsMs.current = 0;
@@ -1636,6 +1678,23 @@ export default function Generator({
             return;
         }
         setFormError('');
+        let lesson = '';
+        if (await creditsReady()) {
+            // The price first; nothing is made or paid without a yes.
+            try {
+                // Only what the AI writes from: another section, teacher name or slide design is not a new lesson.
+                const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, ...asked } = form;
+                const paid = await lessonFor('p', [asked, bowCtx.selected.map((e) => e.code + e.competency), refs.filter((r) => r.use).map((r) => r.id)]);
+                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfForm(form, sessionCountOf(form)) });
+                if (!ok) return;
+                paid.start();
+                paidFor.current = paid;
+                lesson = paid.lesson;
+            } catch (e) {
+                setFormError((e as Error).message);
+                return;
+            }
+        }
         // The week printed in the plan: from the chosen competency's pacing, or the week typed when planning by week.
         const usedRefs = refs.filter((r) => r.use && r.text.trim());
         let snap: Snapshot = {
@@ -1643,6 +1702,7 @@ export default function Generator({
             bow: bowCtx,
             refIds: usedRefs.map((r) => r.id),
             refTitles: usedRefs.map((r) => r.title.trim() || titleFromFile(r.fileName)),
+            ...(lesson ? { lesson } : {}),
         };
         setSnapshot(snap);
         setFrame(null);
@@ -1671,12 +1731,13 @@ export default function Generator({
             }
             // With ILAW accounts: counted as one lesson plan, or stopped (AI paused, today's limit reached).
             const t0 = Date.now();
-            await startPlan();
+            // (With credits, buying it already checked and counted it.)
+            if (!lesson) await startPlan();
             const input = buildInput(snap.form, snap.bow, snap.refTitles);
             const lessonRefs = refExcerpt(snap, lessonQuery(snap), 5000, snap.form.contentStandard);
             const [core, extras] = await Promise.all([
-                withRetry(() => post<{ frame: unknown }>('/api/plan/frame', { input, refs: lessonRefs, fresh })),
-                withRetry(() => post<{ extras: unknown }>('/api/plan/frame-extras', { input, refs: refExcerpt(snap, lessonQuery(snap), 2500), fresh })).catch(() => ({ extras: {} })),
+                withRetry(() => post<{ frame: unknown }>('/api/plan/frame', { lesson: snap.lesson, input, refs: lessonRefs, fresh })),
+                withRetry(() => post<{ extras: unknown }>('/api/plan/frame-extras', { lesson: snap.lesson, input, refs: refExcerpt(snap, lessonQuery(snap), 2500), fresh })).catch(() => ({ extras: {} })),
             ]);
             const coreObj = core.frame && typeof core.frame === 'object' ? (core.frame as Record<string, unknown>) : {};
             const extrasObj = extras.extras && typeof extras.extras === 'object' ? (extras.extras as Record<string, unknown>) : {};
@@ -1971,7 +2032,27 @@ export default function Generator({
     const retryFailed = () => {
         if (!frame || !snapshot) return;
         const failed = tasks.filter((t) => t.status === 'error').map((t) => t.key);
-        if (failed.length) buildPlan(frame, snapshot, false, failed);
+        if (failed.length) void makeParts(false, failed);
+    };
+
+    /** Makes parts of the open plan (again). With credits: included for 24 hours after the purchase; after that, its price is asked first. */
+    const makeParts = async (fresh: boolean, parts: string[]) => {
+        if (!frame || !snapshot) return;
+        let snap = snapshot;
+        if (await creditsReady()) {
+            if (!snap.lesson) {
+                // A plan from before credits.
+                snap = { ...snap, lesson: newLesson('p') };
+                setSnapshot(snap);
+            }
+            try {
+                if (!(await spend.ask({ lesson: snap.lesson!, label: frame.lessonTitle || lessonLabel(snap.form, ''), units: unitsOfParts(parts, snap.form) }))) return;
+            } catch (e) {
+                setToast((e as Error).message);
+                return;
+            }
+        }
+        await buildPlan(frame, snap, fresh, parts);
     };
 
     const regeneratePart = (key: string) => {
@@ -1984,7 +2065,7 @@ export default function Generator({
         if (/^s\d+$/.test(key) && snapshot.form.includeGames !== false && fsk && fsk.groupGame) parts.push('g' + k);
         // Anything made again is checked again with the rest of its session.
         if (/^[spdg]\d+$/.test(key)) parts.push('r' + k);
-        buildPlan(frame, snapshot, true, parts);
+        void makeParts(true, parts);
     };
 
     /** The PowerPoints of this plan, for the PowerPoint panel. */
@@ -2161,7 +2242,7 @@ export default function Generator({
         setLoadedHtml(p.html);
         autoSaved.current = true;
         if (p.data) {
-            setSnapshot({ form: p.data.form, bow: p.data.bow, refIds: p.data.refIds, refTitles: p.data.refTitles });
+            setSnapshot({ form: p.data.form, bow: p.data.bow, refIds: p.data.refIds, refTitles: p.data.refTitles, ...(p.data.lesson ? { lesson: p.data.lesson } : {}) });
             setFrame(p.data.frame);
             setMaterials(p.data.materials || []);
             setSessions(p.data.sessions);
@@ -2398,6 +2479,7 @@ export default function Generator({
                 )}
             </main>
 
+            {spend.dialog}
             {showSaved && <SavedDrawer plans={plans} onOpen={openSaved} onDelete={removeSaved} onClose={() => setShowSaved(false)} />}
 
             {toast && (

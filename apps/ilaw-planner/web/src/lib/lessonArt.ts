@@ -1,6 +1,7 @@
 // The lesson's own pictures for its PowerPoint: the topic drawn by Gemini in the chosen design's style (a paid Gemini
 // key draws; Google's free tier cannot). Drawn once per lesson, session and design, then kept on this phone.
 import { post } from './api';
+import { creditState } from './credits';
 import type { DesignId } from './designs';
 
 export interface LessonArt {
@@ -119,7 +120,10 @@ export async function lessonArt(o: { design: DesignId; title: string; subject: s
             return '';
         }
     };
-    const [cover, wide] = await Promise.all([one('cover'), one('wide')]);
+    // With credits, the admin decides how many pictures the AI draws for a PowerPoint (they cost much more than text).
+    const credit = creditState();
+    const most = credit ? credit.art : 2;
+    const [cover, wide] = await Promise.all([most >= 1 ? one('cover') : '', most >= 2 ? one('wide') : '']);
     const out: LessonArt = {};
     if (cover) out.cover = cover;
     if (wide) {

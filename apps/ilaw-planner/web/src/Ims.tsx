@@ -11,6 +11,8 @@ import type { PaperKey } from './lib/exportDoc';
 import { downloadIms, findIms } from './lib/ims';
 import { drawMath } from './lib/mathDraw';
 import type { ImItem } from './lib/ims';
+import { credits, creditsReady, lessonFor, priceOf, refreshCredits, useCredits } from './lib/credits';
+import { useSpend } from './components/Spend';
 import { loadPictures } from './lib/pictures';
 import { IMS_EVENT, deleteImSet, imPictureIds, loadImSets, makeSessionIms, planDataOf, saveImSet } from './lib/planIms';
 import type { ImSet } from './lib/planIms';
@@ -116,6 +118,8 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
     const [errors, setErrors] = useState<string[]>([]);
     const [made, setMade] = useState<ImSet | null>(null);
     const [sets, setSets] = useState<ImSet[]>(loadImSets);
+    const credit = useCredits();
+    const spend = useSpend();
     const top = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const f = () => setSets(loadImSets());
@@ -134,6 +138,17 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
     const generate = async () => {
         if (!plan || missing) return;
         setErrors([]);
+        let paid: Awaited<ReturnType<typeof lessonFor>> | null = null;
+        if (await creditsReady()) {
+            try {
+                paid = await lessonFor('m', [plan.text, plan.scan, plan.sessions, request]);
+                if (!(await spend.ask({ lesson: paid.lesson, label: plan.scan.title || 'Learning materials', units: plan.sessions.map((session) => ({ kind: 'ims', session })) }))) return;
+                paid.start();
+            } catch (e) {
+                setErrors([(e as Error).message]);
+                return;
+            }
+        }
         setMade(null);
         const set: ImSet = { id: newId(), madeAt: Date.now(), scan: plan.scan, made: [] };
         const bad: string[] = [];
@@ -141,7 +156,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
         for (const k of plan.sessions) {
             setBusy('Making ' + sessionName(plan.scan, k) + (plan.sessions.length > 1 ? ' (' + (plan.sessions.indexOf(k) + 1) + ' of ' + plan.sessions.length + ')' : '') + '…');
             try {
-                set.made.push({ session: k, materials: await makeSessionIms(plan.text, plan.scan, k, request, used) });
+                set.made.push({ session: k, materials: await makeSessionIms(plan.text, plan.scan, k, request, used, paid ? paid.lesson : '') });
                 // Kept after every session, so closing the app does not lose the ones already made.
                 if (!saveImSet({ ...set, made: set.made.slice() }) && !bad.some((x) => x.startsWith('This device'))) bad.push("This device's storage is full, so these materials are not kept in the list below. Download them now.");
             } catch (e) {
@@ -149,6 +164,10 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                 // A missing key or today's limit stops the other sessions too.
                 if ((e as { setup?: boolean; daily?: boolean }).setup || (e as { daily?: boolean }).daily) break;
             }
+        }
+        if (paid) {
+            if (set.made.length === plan.sessions.length) paid.finish();
+            void refreshCredits();
         }
         setBusy('');
         setErrors(bad);
@@ -189,6 +208,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                     </div>
                 </div>
             </header>
+            {spend.dialog}
             <main ref={top} className="mx-auto max-w-3xl space-y-6 px-4 pb-16 pt-5 sm:px-6">
                 {props.path[0] &&
                     (opened ? (
@@ -266,7 +286,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                     <div className="sticky bottom-0 z-10 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
                         <button type="button" disabled={!!missing || !!busy} onClick={generate} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50">
                             {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
-                            {busy || missing || 'Generate IMs for ' + plan!.sessions.length + (plan!.sessions.length === 1 ? ' session' : ' sessions')}
+                            {busy || missing || 'Generate IMs for ' + plan!.sessions.length + (plan!.sessions.length === 1 ? ' session' : ' sessions') + (credit ? ' · ' + credits(priceOf(plan!.sessions.map((session) => ({ kind: 'ims', session })), credit.prices)) : '')}
                         </button>
                         {busy && <p className="mt-1.5 text-center text-xs text-stone-600">Each session takes 1-2 minutes. Keep this page open.</p>}
                     </div>

@@ -23,6 +23,7 @@ import type { BowLibraryView, Planner, PlannerActions } from './BowPanel';
 import BowPanel from './BowPanel';
 import RefsPanel from './RefsPanel';
 import AiPanel from './AiPanel';
+import { credits, priceOf, unitsOfForm, useCredits } from '../lib/credits';
 import PhotoKeysPanel from './PhotoKeysPanel';
 import ComboBox from './ComboBox';
 
@@ -173,7 +174,18 @@ function WeekNote(props: { match: WeekMatch | null; term: string; selectedIds: s
     );
 }
 
+/** What a tick box adds, for each session. */
+function Cost({ n, together }: { n: number; together?: number }) {
+    return (
+        <span className="ml-1.5 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
+            +{credits(together ?? n)} a session
+        </span>
+    );
+}
+
 export default function FormView(props: Props) {
+    // With credits on: prices are shown, and there is no AI service or key to set up.
+    const credit = useCredits();
     const { form, setForm, sessionCount } = props;
     const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
     // Teaching strategies (step 5): the inductive and deductive approaches exclude each other.
@@ -480,7 +492,7 @@ export default function FormView(props: Props) {
                         onChange={(e) => set('includeMaterials', e.target.checked)}
                     />
                     <span>
-                        <b>Also create the learning materials</b> for every session: teacher's content notes, a learner reading, an activity sheet with answer key, and a board / manila paper visual. The lesson flow and test are built from them, so no textbook or other source is needed.
+                        <b>Also create the learning materials</b>{credit && <Cost n={credit.prices.ims} />} for every session: teacher's content notes, a learner reading, an activity sheet with answer key, and a board / manila paper visual. The lesson flow and test are built from them, so no textbook or other source is needed.
                     </span>
                 </label>
                 {form.includeMaterials !== false && (
@@ -493,8 +505,7 @@ export default function FormView(props: Props) {
                         />
                         <span>
                             <b>Add a picture to each visual aid:</b> maps on a grid, graphs, cycles, processes and timelines are drawn by the app from the lesson's exact
-                            facts; other pictures are free-to-use photos found online (Wikimedia Commons, Openverse, and Pixabay or Pexels if you add their free keys in
-                            step 7), with credit, and the AI checks that each one fits the lesson. When none fits, the visual aid keeps its drawing description, and you can
+                            facts; other pictures are free-to-use photos found online (Wikimedia Commons, Openverse{credit ? '' : ', and Pixabay or Pexels if you add their free keys in step 7'}), with credit, and the AI checks that each one fits the lesson. When none fits, the visual aid keeps its drawing description, and you can
                             add your own picture later. Needs internet. Check each picture before class.
                         </span>
                     </label>
@@ -507,7 +518,7 @@ export default function FormView(props: Props) {
                         onChange={(e) => set('includeSlides', e.target.checked)}
                     />
                     <span>
-                        <b>Make a PowerPoint for each session</b> (.pptx, up to 25 lesson slides): it follows the lesson flow step by step, with colors that match the
+                        <b>Make a PowerPoint for each session</b>{credit && <Cost n={credit.prices.ppt} together={form.includeMaterials !== false ? credit.prices.all - credit.prices.plan - credit.prices.ims : undefined} />} (.pptx, up to 25 lesson slides): it follows the lesson flow step by step, with colors that match the
                         topic, free photos, the check, exit ticket, test and answer key, and speaker notes. The lesson flow shows which slide to use, e.g. "(Slide 3)".
                     </span>
                 </label>
@@ -701,8 +712,8 @@ export default function FormView(props: Props) {
                 <Field label="Declaration of AI use" hint="Required in ILAW plans (DO 003, s. 2026). Edit to match how you used AI.">
                     <textarea className={inputCls + ' min-h-[80px]'} value={form.aiDeclaration} onChange={(e) => set('aiDeclaration', e.target.value)} />
                 </Field>
-                <AiPanel />
-                {form.includeMaterials !== false && form.includePictures !== false && <PhotoKeysPanel />}
+                {!credit && <AiPanel />}
+                {!credit && form.includeMaterials !== false && form.includePictures !== false && <PhotoKeysPanel />}
                 <label className="flex items-start gap-2 text-sm text-stone-700">
                     <input type="checkbox" className="mt-0.5 h-4 w-4 accent-amber-600" checked={form.reviewFirst} onChange={(e) => set('reviewFirst', e.target.checked)} />
                     <span>
@@ -721,7 +732,7 @@ export default function FormView(props: Props) {
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-4 text-base font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-[#16294a] disabled:opacity-70"
                 >
                     {props.busy ? <Spinner /> : <Sparkles className="h-5 w-5 text-amber-300" />}
-                    {props.busy ? 'Drafting the Intentions...' : 'Generate ILAW Lesson Plan'}
+                    {props.busy ? 'Drafting the Intentions...' : credit ? 'Generate lesson plan · ' + credits(priceOf(unitsOfForm(form, props.sessionCount), credit.prices)) : 'Generate ILAW Lesson Plan'}
                 </button>
             </div>
         </div>

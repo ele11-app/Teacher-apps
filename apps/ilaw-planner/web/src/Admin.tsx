@@ -6,6 +6,8 @@ import { ChevronDown, ChevronLeft, Download, KeyRound, RefreshCw, Search } from 
 import { Notice, Spinner, inputCls } from './components/ui';
 import { type Day, type Overview, type TeacherRow, adminDaily, adminOverview, adminTeachers, adminUpdate } from './lib/account';
 import { AI_MODELS, DEFAULT_ALLOWED, readAllowed } from './lib/models';
+import AdminStorePanel, { TeacherCredits } from './components/AdminStore';
+import type { AdminStore } from './lib/credits';
 
 /**
  * Which AI models a teacher (or every teacher) may choose. Saved as "id,id,…" (empty = ILAW's default list).
@@ -106,7 +108,9 @@ function Toggle({ on, label, onChange, busy }: { on: boolean; label: string; onC
 }
 
 /** One teacher, opened: details, counts, the last 14 days, and the controls. */
-function TeacherDetail({ t, onChanged }: { t: TeacherRow; onChanged: (row: TeacherRow) => void }) {
+function TeacherDetail({ t, onChanged, store, onBalance }: { t: TeacherRow; onChanged: (row: TeacherRow) => void; store: AdminStore | null; onBalance: (n: number) => void }) {
+    // With credits on for everyone, teachers have no AI keys or models of their own to set.
+    const keys = !store || store.settings.mode !== 'on';
     const [days, setDays] = useState<Day[] | null>(null);
     const [limit, setLimit] = useState(t.daily_plan_limit == null ? '' : String(t.daily_plan_limit));
     const [note, setNote] = useState(t.note || '');
@@ -181,12 +185,16 @@ function TeacherDetail({ t, onChanged }: { t: TeacherRow; onChanged: (row: Teach
                     label={t.ai_enabled ? 'AI is on' : 'AI is paused'}
                     onChange={(v) => change('ai', { ai_enabled: v }, v ? 'AI is on again for ' + t.full_name + '.' : 'AI is paused for ' + t.full_name + '.')}
                 />
+                {store && store.settings.mode !== 'off' && <TeacherCredits id={t.id} name={t.full_name || t.email} balance={store.balances[t.id] || 0} onBalance={onBalance} />}
+                {keys && (
                 <Toggle
                     on={t.own_key_allowed}
                     busy={busy === 'own'}
                     label="May use their own Gemini key"
                     onChange={(v) => change('own', { own_key_allowed: v }, v ? 'They may use their own key.' : 'They can use only the key you give them.')}
                 />
+                )}
+                {keys && (
                 <div className="rounded-xl border border-stone-200 bg-white px-3 py-2.5">
                     <p className="mb-1.5 text-sm font-medium text-stone-800">AI models they may choose</p>
                     {t.allowed_models === undefined ? (
@@ -206,6 +214,7 @@ function TeacherDetail({ t, onChanged }: { t: TeacherRow; onChanged: (row: Teach
                         />
                     )}
                 </div>
+                )}
                 <div className="rounded-xl border border-stone-200 bg-white px-3 py-2.5">
                     <label htmlFor={'lim-' + t.id} className="text-sm font-medium text-stone-800">
                         Lesson plans per day
@@ -230,6 +239,7 @@ function TeacherDetail({ t, onChanged }: { t: TeacherRow; onChanged: (row: Teach
                     </div>
                     <p className="mt-1 text-[12px] text-stone-500">Leave it empty for no limit. Today: {t.plans_today}.</p>
                 </div>
+                {keys && (
                 <div className="rounded-xl border border-stone-200 bg-white px-3 py-2.5">
                     <p className="flex items-center gap-1.5 text-sm font-medium text-stone-800">
                         <KeyRound className="h-4 w-4 text-amber-600" /> AI key from you
@@ -265,6 +275,7 @@ function TeacherDetail({ t, onChanged }: { t: TeacherRow; onChanged: (row: Teach
                         </button>
                     )}
                 </div>
+                )}
                 <div className="rounded-xl border border-stone-200 bg-white px-3 py-2.5">
                     <label htmlFor={'note-' + t.id} className="text-sm font-medium text-stone-800">
                         Note (only you see it)
@@ -297,6 +308,9 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
     const [query, setQuery] = useState('');
     const [filter, setFilter] = useState<'all' | 'today' | 'paused' | 'key'>('all');
     const [open, setOpen] = useState('');
+    const [store, setStore] = useState<AdminStore | null>(null);
+    const [version, setVersion] = useState(0);
+    const creditsAll = !!store && store.settings.mode === 'on';
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -351,15 +365,20 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                     <img src="./icons/admin.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
                     <div className="ml-1.5 min-w-0 flex-1">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Admin</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">ILAW teachers, use and AI keys</p>
+                        <p className="truncate text-[11px] text-amber-200/90">ILAW teachers, use{creditsAll ? ', credits and payments' : ' and AI keys'}</p>
                     </div>
-                    <button type="button" onClick={() => void load()} aria-label="Refresh" className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10">
+                    <button type="button" onClick={() => {
+                            setVersion((v) => v + 1);
+                            void load();
+                        }}
+                        aria-label="Refresh" className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10">
                         {loading ? <Spinner /> : <RefreshCw className="h-5 w-5" />}
                     </button>
                 </div>
             </header>
             <main className="mx-auto max-w-3xl space-y-4 px-4 pb-16 pt-5">
                 {error && <Notice tone="error">{error}</Notice>}
+                <AdminStorePanel version={version} onStore={setStore} />
                 {over && (
                     <section className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Totals">
                         <Stat label="Teachers" value={over.teachers} note={over.new_7d + ' new this week'} />
@@ -376,7 +395,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                         <Bars days={days} label="Lesson plans per day, all teachers" />
                     </section>
                 )}
-                {list && list.length > 0 && <AllModels list={list} onDone={() => void load()} />}
+                {!creditsAll && list && list.length > 0 && <AllModels list={list} onDone={() => void load()} />}
                 <section className="space-y-3" aria-label="Teachers">
                     <div className="flex items-center gap-2">
                         <h2 className="flex-1 text-lg font-semibold text-navy">Teachers {list ? '(' + list.length + ')' : ''}</h2>
@@ -396,7 +415,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                                 ['paused', 'AI paused'],
                                 ['key', 'Has your key'],
                             ] as const
-                        ).map(([k, label]) => (
+                        ).filter(([k]) => k !== 'key' || !creditsAll).map(([k, label]) => (
                             <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={'rounded-full border px-3 py-1.5 text-sm ' + (filter === k ? 'border-navy bg-navy text-white' : 'border-stone-300 bg-white text-stone-700')}>
                                 {label}
                             </button>
@@ -412,16 +431,17 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                                     <p className="truncate text-[12px] text-stone-500">{[t.division, t.region].filter(Boolean).join(' · ')}</p>
                                     <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
                                         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">{t.plans} plans</span>
+                                        {store && store.settings.mode !== 'off' && <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">{store.balances[t.id] || 0} credits</span>}
                                         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">active {ago(t.last_seen)}</span>
                                         {!t.ai_enabled && <span className="rounded-full bg-red-100 px-2 py-0.5 font-semibold text-red-800">AI paused</span>}
                                         {t.daily_plan_limit != null && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">{t.daily_plan_limit}/day</span>}
-                                        {t.key_hint && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-800">your key</span>}
-                                        {!t.own_key_allowed && <span className="rounded-full bg-stone-200 px-2 py-0.5 text-stone-700">own key off</span>}
+                                        {!creditsAll && t.key_hint && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-800">your key</span>}
+                                        {!creditsAll && !t.own_key_allowed && <span className="rounded-full bg-stone-200 px-2 py-0.5 text-stone-700">own key off</span>}
                                     </div>
                                 </div>
                                 <ChevronDown className={'mt-1 h-5 w-5 shrink-0 text-stone-400 transition ' + (open === t.id ? 'rotate-180' : '')} />
                             </button>
-                            {open === t.id && <TeacherDetail t={t} onChanged={(row) => setList((l) => (l ? l.map((x) => (x.id === row.id ? row : x)) : l))} />}
+                            {open === t.id && <TeacherDetail t={t} store={store} onBalance={(n) => setStore((d) => (d ? { ...d, balances: { ...d.balances, [t.id]: n } } : d))} onChanged={(row) => setList((l) => (l ? l.map((x) => (x.id === row.id ? row : x)) : l))} />}
                         </article>
                     ))}
                 </section>

@@ -9,6 +9,8 @@ import PlanUpload, { sessionName } from './components/PlanUpload';
 import type { ReadPlan } from './components/PlanUpload';
 import { sessionBrief } from './lib/planScan';
 import { post, withRetry } from './lib/api';
+import { credits, creditsReady, lessonFor, priceOf, refreshCredits, useCredits } from './lib/credits';
+import { useSpend } from './components/Spend';
 import { choosePictures } from './lib/choosePictures';
 import type { PictureNeed } from './lib/choosePictures';
 import type { FoundPicture } from './lib/pictures';
@@ -338,9 +340,11 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     const [made, setMade] = useState<DeckEntry[]>([]);
     const top = useRef<HTMLDivElement>(null);
     const upload = props.mode === 'upload';
+    const credit = useCredits();
+    const spend = useSpend();
 
     /** One PowerPoint: of the whole request (k = 0), or of session k of the uploaded plan. */
-    const makeOne = async (k: number, prefix: string): Promise<DeckEntry> => {
+    const makeOne = async (k: number, prefix: string, lesson: string): Promise<DeckEntry> => {
             const say = (m: string) => prefix + m;
             const text = plan ? plan.text : '';
             const lang = plan ? plan.scan.language : language;
@@ -350,7 +354,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             const tagOf = k && plan && plan.scan.sessions.length > 1 ? 'S' + k + ' ' : '';
             setBusy(say(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…'));
             const r = await withRetry(() =>
-                post<{ deck: unknown }>('/api/deck/free', { mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
+                post<{ deck: unknown }>('/api/deck/free', { lesson, mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
             );
             const fd = readFreeDeck(r.deck);
             if (sub0.trim()) fd.subject = sub0.trim();
@@ -405,20 +409,35 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
 
     const generate = async () => {
         setError('');
+        const list = upload && plan ? plan.sessions : [0];
+        let paid: Awaited<ReturnType<typeof lessonFor>> | null = null;
+        if (await creditsReady()) {
+            try {
+                paid = await lessonFor('t', [props.mode, plan && [plan.text, plan.scan], list, request, subject, grade, language, count]);
+                if (!(await spend.ask({ lesson: paid.lesson, label: (plan ? plan.scan.title : request).trim().slice(0, 100) || 'PowerPoint', units: list.map((session) => ({ kind: 'ppt', session })) }))) return;
+                paid.start();
+            } catch (e) {
+                setError((e as Error).message);
+                return;
+            }
+        }
         setMade([]);
         const out: DeckEntry[] = [];
         const bad: string[] = [];
-        const list = upload && plan ? plan.sessions : [0];
         for (const k of list) {
             const label = k && plan ? sessionName(plan.scan, k) : '';
             try {
-                out.push(await makeOne(k, list.length > 1 ? label + ' (' + (list.indexOf(k) + 1) + ' of ' + list.length + '): ' : ''));
+                out.push(await makeOne(k, list.length > 1 ? label + ' (' + (list.indexOf(k) + 1) + ' of ' + list.length + '): ' : '', paid ? paid.lesson : ''));
                 setMade(out.slice());
             } catch (e) {
                 bad.push((list.length > 1 ? label + ': ' : '') + ((e as Error).message || 'Could not make the PowerPoint. Please try again.'));
                 // A missing key or today's limit stops the other sessions too.
                 if ((e as { setup?: boolean }).setup || (e as { daily?: boolean }).daily) break;
             }
+        }
+        if (paid) {
+            if (out.length === list.length) paid.finish();
+            void refreshCredits();
         }
         setBusy('');
         setError(bad.join(' '));
@@ -429,6 +448,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     const field = 'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-navy focus:ring-2 focus:ring-navy/20';
     return (
         <div ref={top} className="space-y-6">
+            {spend.dialog}
             {made.length > 0 && (
                 <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
                     <h2 className="flex items-center gap-2 text-base font-bold text-emerald-900">
@@ -536,7 +556,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50"
                 >
                     {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
-                    {busy || (ready ? (upload && plan && plan.sessions.length > 1 ? 'Generate ' + plan.sessions.length + ' PowerPoints' : 'Generate the PowerPoint') : upload ? (plan ? 'Choose a session' : 'Upload a lesson plan first') : 'Describe your presentation first')}
+                    {busy || (ready ? (upload && plan && plan.sessions.length > 1 ? 'Generate ' + plan.sessions.length + ' PowerPoints' : 'Generate the PowerPoint') + (credit ? ' · ' + credits(priceOf((upload && plan ? plan.sessions : [0]).map((session) => ({ kind: 'ppt', session })), credit.prices)) : '') : upload ? (plan ? 'Choose a session' : 'Upload a lesson plan first') : 'Describe your presentation first')}
                 </button>
                 {busy && <p className="mt-1.5 text-center text-xs text-stone-600">This takes 1-3 minutes{upload && plan && plan.sessions.length > 1 ? ' for each PowerPoint' : ''}. Keep the app open.</p>}
             </div>

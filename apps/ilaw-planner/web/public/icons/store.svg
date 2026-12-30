@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Credits</title>
+  <defs>
+    <linearGradient id="st-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbbf24"/><stop offset="0.55" stop-color="#d97706"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+    <linearGradient id="st-coin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fde68a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#st-bg)"/>
+  <g stroke="#7c2d12" stroke-width="12">
+    <ellipse cx="256" cy="368" rx="136" ry="50" fill="#f59e0b"/>
+    <ellipse cx="256" cy="324" rx="136" ry="50" fill="#fbbf24"/>
+    <ellipse cx="256" cy="280" rx="136" ry="50" fill="#fcd34d"/>
+    <circle cx="256" cy="190" r="104" fill="url(#st-coin)"/>
+  </g>
+  <path d="M256 126 L274 171 L322 174 L285 205 L297 252 L256 226 L215 252 L227 205 L190 174 L238 171 Z" fill="#d97706"/>
+</svg>

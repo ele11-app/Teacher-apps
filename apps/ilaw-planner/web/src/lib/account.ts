@@ -206,6 +206,74 @@ export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Pr
     }
 }
 
+/** How long ILAW's server may be silent (it sends an empty line every 8 seconds while the AI writes). */
+const SILENT_MS = 40000;
+
+/** One AI request on ILAW's server (supabase/functions/ilaw-ai), which has ILAW's key and checks what was bought. */
+export async function callServer(route: string, lesson: string, body: unknown): Promise<{ status: number; data: unknown; calls?: unknown[] }> {
+    const once = async (tok: string): Promise<{ status: number; data: unknown; calls?: unknown[] }> => {
+        const ctl = new AbortController();
+        let timer = window.setTimeout(() => ctl.abort(), SILENT_MS);
+        const lost = { status: 504, data: { error: 'The connection was lost while the AI was working. Check your internet; ILAW will try again.' } };
+        let http = 0;
+        let text = '';
+        try {
+            const res = await fetch(ACCOUNT_URL + '/functions/v1/ilaw-ai', {
+                method: 'POST',
+                signal: ctl.signal,
+                headers: { apikey: ACCOUNT_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ route, lesson, body }),
+            });
+            http = res.status;
+            if (res.body && res.body.getReader) {
+                const reader = res.body.getReader();
+                const dec = new TextDecoder();
+                for (;;) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    window.clearTimeout(timer);
+                    timer = window.setTimeout(() => ctl.abort(), SILENT_MS);
+                    text += dec.decode(value, { stream: true });
+                }
+                text += dec.decode();
+            } else text = await res.text();
+        } catch {
+            return lost;
+        } finally {
+            window.clearTimeout(timer);
+        }
+        let d: unknown = null;
+        try {
+            d = JSON.parse(text.trim());
+        } catch {
+            // The server was stopped in the middle (too long), or did not answer at all.
+            return http >= 200 && http < 300 ? lost : { status: http || 503, data: { error: 'ILAW\'s server did not answer (' + http + '). Please try again in a minute.', retryAfter: 8 } };
+        }
+        if (http >= 200 && http < 300 && d && typeof d === 'object' && typeof (d as { status?: unknown }).status === 'number') return d as { status: number; data: unknown };
+        // Refused before the AI was asked (ILAW's own words), or an answer of Supabase itself.
+        const o = (d && typeof d === 'object' ? d : {}) as Record<string, unknown>;
+        if (typeof o.error === 'string') return { status: http, data: o };
+        if (http === 404) return { status: 404, data: { error: 'ILAW\'s server is not set up yet. Please tell your ILAW admin.', setup: true } };
+        return { status: http, data: { error: 'ILAW\'s server had a problem (' + http + '). Please try again in a minute.', retryAfter: 8 } };
+    };
+    const r = await once(await token());
+    return r.status === 401 ? once(await token(true)) : r;
+}
+
+/** Is ILAW's server there, and does it have its key? For the admin page. */
+export async function serverReady(): Promise<'ready' | 'nokey' | 'locked' | 'missing' | 'offline'> {
+    try {
+        const res = await fetch(ACCOUNT_URL + '/functions/v1/ilaw-ai', { headers: { apikey: ACCOUNT_KEY } });
+        const d = (await res.json().catch(() => ({}))) as { server?: string; ready?: boolean };
+        // Supabase's own sign-in check is still on for the function, and it turns everyone away.
+        if (res.status === 401) return 'locked';
+        if (d.server !== 'ilaw-ai') return 'missing';
+        return d.ready ? 'ready' : 'nokey';
+    } catch {
+        return 'offline';
+    }
+}
+
 export async function signOut(): Promise<void> {
     try {
         const s = read<Session>(SESSION_KEY);

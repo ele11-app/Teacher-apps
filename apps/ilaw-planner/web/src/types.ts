@@ -456,6 +456,8 @@ export interface Snapshot {
     /** The uploaded references used for this plan (ids and titles only; the text stays in the reference store). */
     refIds?: string[];
     refTitles?: string[];
+    /** The purchase this plan belongs to, when credits are on (see lib/credits.ts). */
+    lesson?: string;
 }
 
 /** The differentiated instruction's learner sheets of one session: support (kE) and extension (kF), and the teacher's answer guide. */
