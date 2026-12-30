@@ -129,6 +129,26 @@ function fitMinutes(mins: number[], total: number): number[] {
     return scaled;
 }
 
+/** The synthesis phase needs this long for its sharing and exit ticket, also on the day of the test. */
+const SYNTHESIS_MIN = 6;
+
+/** Gives a too short synthesis phase its time, a minute at a time from the longest other phase (never from the test). */
+export function roomForSynthesis<T extends { phase: string; minutes: number }>(flow: T[], testIdx: number): T[] {
+    const at = flow.findIndex((p, i) => i !== testIdx && /synthes|sintesis|paglalahat|pagbubuod/i.test(p.phase));
+    if (at < 0) return flow;
+    const m = flow.map((p) => p.minutes);
+    while (m[at] < SYNTHESIS_MIN) {
+        let from = -1;
+        m.forEach((v, i) => {
+            if (i !== at && i !== testIdx && v > 5 && (from < 0 || v > m[from])) from = i;
+        });
+        if (from < 0) break;
+        m[from] -= 1;
+        m[at] += 1;
+    }
+    return flow.map((p, i) => ({ ...p, minutes: m[i] }));
+}
+
 /** A standard that stops in the middle of a sentence (the BoW continued it on its next page). */
 export const isCutText = (t: string): boolean => t.trim().length > 60 && /(?:[,;:\u2014-]|\b(?:and|or|the|of|to|in|for|with|by|a|an|at|ng|sa|mga))$/i.test(t.trim());
 /** Such a text without its unfinished last sentence. */
@@ -197,6 +217,7 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
             const fitted = fitMinutes(flow.map((p) => p.minutes), minutes);
             flow = flow.map((p, i) => ({ ...p, minutes: fitted[i] }));
         }
+        flow = roomForSynthesis(flow, testIdx);
     }
     return {
         session: k,

@@ -128,8 +128,14 @@ export function choiceOf(it: Pick<TestItem, 'choices' | 'answer'>): number {
 }
 /** How many Yes/No or True/False answers an item gives. */
 const verdicts = (t: string) => (t.match(/\b(?:yes|no|true|false|oo|hindi|tama|mali)\b/gi) || []).length;
-/** An item that can be marked: its answer is one of its choices, or has one verdict for each statement. */
-const sound = (it: TestItem) => (it.choices.length ? choiceOf(it) >= 0 : it.statements.length ? verdicts(it.answer) === it.statements.length : !!it.answer.trim());
+/** An item that asks for an explanation or a description, answered with only a word or two ("PAGASA"). */
+const tooShort = (it: TestItem) =>
+    !it.choices.length &&
+    !it.statements.length &&
+    /\b(?:describe|explain|why|how do(?:es)?|step[- ]by[- ]step|discuss|justify|compare|ilarawan|ipaliwanag|bakit|paano|talakayin|ihambing)\b/i.test(it.question) &&
+    it.answer.trim().split(/\s+/).filter(Boolean).length < 6;
+/** An item that can be marked: its answer is one of its choices, has one verdict for each statement, or really answers it. */
+const sound = (it: TestItem) => (it.choices.length ? choiceOf(it) >= 0 : it.statements.length ? verdicts(it.answer) === it.statements.length : !!it.answer.trim() && !tooShort(it));
 
 export interface WholePlan {
     frame: Frame;
@@ -249,6 +255,7 @@ export function testFindings(a: Assessment | null): string[] {
             : sec.items.flatMap((it) => [
                   ...(it.choices.length && choiceOf(it) < 0 ? ['Test item ' + it.number + ': the answer is not one of the choices.'] : []),
                   ...(!it.choices.length && it.statements.length && verdicts(it.answer) !== it.statements.length ? ['Test item ' + it.number + ': ' + it.statements.length + ' statements need ' + it.statements.length + ' answers.'] : []),
+                  ...(tooShort(it) ? ['Test item ' + it.number + ': the question asks for an explanation, but its ANSWER is only "' + it.answer.trim().slice(0, 60) + '". Write the complete model answer, in 1-4 sentences that fit the scoring guide.'] : []),
                   ...(new Set(it.choices.map(norm)).size < it.choices.length ? ['Test item ' + it.number + ': two choices are the same.'] : []),
               ]),
     );
@@ -321,7 +328,9 @@ export async function solveWhole(p: WholePlan, sessions: (SessionPlan | null)[],
 export async function finishWhole(p: WholePlan, sessions: (SessionPlan | null)[], changed: string[], o: WholeAsk): Promise<{ value: WholePlan; applied: Fixed[] }> {
     const list = [...changed.slice(0, 24), 'The sessions were checked after the test was written: the intentions, the preparation, the exit ticket and every test item must agree with them as they are now.'];
     const r = readFixes(await askReview(o.lesson, o.input, wholeSource(p, wholeBlocks(p), sessionsDigest(p.frame, sessions), testFindings(p.assessment), list), o.fresh));
-    return applyLines(p, wholeBlocks, r.fixes, tidyTest);
+    // Each answer was already solved carefully: this quick look may repair one that cannot be marked, never replace a good one.
+    const solved = new Set((p.assessment ? p.assessment.sections : []).flatMap((x, i) => x.items.filter(sound).flatMap((it) => ['a', 'r'].map((k) => 'T' + (i + 1) + '.i' + it.number + k))));
+    return applyLines(p, wholeBlocks, r.fixes.filter((f) => !solved.has(f.id)), tidyTest);
 }
 
 // ---------- Made from a finished plan: PowerPoint, IMs, group activity ----------
