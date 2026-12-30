@@ -1,5 +1,6 @@
 // ILAW accounts on the teacher's side: creating an account with a DepEd email and a 6-digit code,
 // signing in, and the Account screen (details, today's use, sign out).
+import { onWeb } from './GetApp';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, LogOut, Mail, ShieldCheck } from 'lucide-react';
 import { GRADE_LEVELS } from './options';
@@ -378,6 +379,11 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
                         </>
                     )}
                 </section>
+                {onWeb() && step === 'start' && (
+                    <a href="#/app" className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-navy shadow-sm hover:border-navy">
+                        <img src="./icons/getapp.svg" alt="" width={28} height={28} className="h-7 w-7" /> Get the Android app
+                    </a>
+                )}
             </main>
         </div>
     );

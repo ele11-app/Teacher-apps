@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Get the app</title>
+  <defs>
+    <linearGradient id="ga-bg" x1="64" y1="24" x2="448" y2="488" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4ade80"/><stop offset="0.55" stop-color="#16a34a"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+    <linearGradient id="ga-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcfce7"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#ga-bg)"/>
+  <rect x="150" y="76" width="212" height="360" rx="38" fill="#052e16"/>
+  <rect x="166" y="108" width="180" height="288" rx="14" fill="url(#ga-screen)"/>
+  <rect x="226" y="88" width="60" height="9" rx="4.5" fill="#4ade80" opacity="0.7"/>
+  <rect x="222" y="410" width="68" height="9" rx="4.5" fill="#4ade80" opacity="0.7"/>
+  <path d="M256 164 V282" stroke="#16a34a" stroke-width="30" stroke-linecap="round"/>
+  <path d="M206 238 L256 290 L306 238" fill="none" stroke="#16a34a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M202 338 H310" stroke="#14532d" stroke-width="24" stroke-linecap="round"/>
+</svg>

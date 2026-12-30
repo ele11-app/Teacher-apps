@@ -9,11 +9,12 @@ import { DOC_CSS } from './renderPlan';
 import { receiveResults } from './lib/game';
 import { AccountGate, AccountPage } from './Account';
 import AdminPage from './Admin';
+import GetApp, { onWeb } from './GetApp';
 import { type Account, accountsOn, cachedAccount, myAccount, signedIn } from './lib/account';
 import { loadForm, saveForm } from './lib/storage';
 import { DEFAULT_FORM } from './options';
 
-type View = 'home' | 'mugnai' | 'panindutai' | 'plans' | 'creator' | 'account' | 'admin';
+type View = 'home' | 'mugnai' | 'panindutai' | 'plans' | 'creator' | 'account' | 'admin' | 'app';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -47,6 +48,7 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'panindutai') return { view: 'panindutai', path: parts.slice(1, 5) };
     if (parts[0] === 'creator') return { view: 'creator', path: [] };
     if (parts[0] === 'account') return { view: 'account', path: [] };
+    if (parts[0] === 'app' && onWeb()) return { view: 'app', path: [] };
     if (parts[0] === 'admin') return { view: 'admin', path: [] };
     return { view: 'home', path: [] };
 }
@@ -181,6 +183,8 @@ function App() {
             go('#/account');
         } else if (id === 'admin') {
             go('#/admin');
+        } else if (id === 'app') {
+            go('#/app');
         }
     };
 
@@ -198,6 +202,9 @@ function App() {
     const from = trail.current.length > 1 ? trail.current[trail.current.length - 2] : '';
     const mugnaiBack = useCallback(() => up(trail.current.length > 1 ? trail.current[trail.current.length - 2] : ''), [up]);
     const status: AppStatus = stage === 'framing' || stage === 'building' ? 'busy' : ready || 'idle';
+
+    // Anyone may get the Android app, before signing in too.
+    if (view === 'app' && !started) return <GetApp onBack={() => up('')} />;
 
     if (gate)
         return (
@@ -246,6 +253,9 @@ function App() {
                             about: 'About the teacher who made this app',
                             status: 'idle',
                         },
+                        ...(onWeb()
+                            ? [{ id: 'app', name: 'Get the app', icon: './icons/getapp.svg', about: 'Download ILAW Planner for your Android phone', status: 'idle' as AppStatus }]
+                            : []),
                         ...(accountsOn()
                             ? [{ id: 'account', name: 'Account', icon: './icons/account.svg', about: 'Your ILAW account: your details, today’s lesson plans, sign out', status: 'idle' as AppStatus }]
                             : []),
@@ -269,6 +279,7 @@ function App() {
                 />
             )}
             {view === 'panindutai' && <Panindutai path={route.path} go={go} up={up} openPlan={openPlan} backLabel="Home" />}
+            {view === 'app' && <GetApp onBack={() => up('')} />}
             {view === 'creator' && <Creator onBack={() => up('')} backLabel="Home" />}
             {view === 'account' && accountsOn() && (
                 <AccountPage
