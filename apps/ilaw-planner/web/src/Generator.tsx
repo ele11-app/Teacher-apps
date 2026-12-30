@@ -292,9 +292,11 @@ function unitsOfParts(parts: string[], form: FormState): Unit[] {
         }
         if (/^p\d+$/.test(x)) out.push({ kind: 'ppt', session: k });
         if (/^d\d+$/.test(x)) out.push({ kind: 'ims', session: k });
-        // The test and performance task; a group activity or check made alone. A check comes free with what it checks.
-        if (/^(test|pt|g\d+)$/.test(x) || (/^r\d+$/.test(x) && parts.length === 1)) out.push({ kind: 'plan', session: 0 });
+        // The test and performance task; a group activity made alone.
+        if (/^(test|pt|g\d+)$/.test(x)) out.push({ kind: 'plan', session: 0 });
     });
+    // Checks alone (of sessions, of the whole plan) belong to the plan; with something else, they come free with it.
+    if (!out.length) out.push({ kind: 'plan', session: 0 });
     return out.some((u) => u.kind === 'plan' && u.session > 0) ? out.filter((u) => !(u.kind === 'plan' && u.session === 0)) : out.filter((u, i) => out.findIndex((v) => v.kind === u.kind && v.session === u.session) === i);
 }
 
