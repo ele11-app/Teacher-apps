@@ -117,10 +117,13 @@ class Converter {
         return out;
     }
 
+    /** While a test item is written: its question, choices and answer lines stay on one page. */
+    private keep = false;
+
     private para(el: HTMLElement, style: RunStyle, extra: Record<string, unknown> = {}): Paragraph {
         const kids: ParagraphChild[] = [];
         el.childNodes.forEach((c) => this.runs(c, style, kids));
-        return new this.d.Paragraph({ children: kids, ...extra });
+        return new this.d.Paragraph({ children: kids, ...extra, ...(this.keep ? { keepNext: true } : {}) });
     }
 
     private block(el: HTMLElement, style: RunStyle): Block[] {
@@ -131,7 +134,8 @@ class Converter {
         const result: Block[] = [];
 
         if (cls.contains('page-break')) {
-            result.push(new d.Paragraph({ children: [new d.PageBreak()] }));
+            // A thin line that itself starts the new page: a break written after a full page left a blank page.
+            result.push(new d.Paragraph({ children: [], pageBreakBefore: true, spacing: { before: 0, after: 0, line: 20, lineRule: d.LineRuleType.EXACT } }));
         }
 
         if (tag === 'h1') {
@@ -203,8 +207,18 @@ class Converter {
                     children: [],
                     border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: this.lineCount % 2 ? '999999' : '9A9A9A', space: 1 } },
                     spacing: { before: 120, after: 60 },
+                    ...(this.keep ? { keepNext: true } : {}),
                 }),
             );
+            return result;
+        }
+        if (tag === 'div' && cls.contains('item') && el.children.length > 1 && !el.querySelector('table, figure') && Array.from(el.childNodes).every((c) => c instanceof HTMLElement && BLOCK_TAGS.has(c.tagName.toLowerCase()))) {
+            const parts = Array.from(el.children) as HTMLElement[];
+            parts.forEach((c, i) => {
+                this.keep = i < parts.length - 1;
+                result.push(...this.block(c, style));
+            });
+            this.keep = false;
             return result;
         }
         if (tag === 'div' && cls.contains('choice')) {

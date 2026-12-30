@@ -846,7 +846,8 @@ function renderItem(item: TestItem, L: Labels): string {
             item.statements.map((st) => '<tr><td>' + txt(st) + '</td><td></td><td></td></tr>').join('') +
             '</tbody></table>';
     } else if (isOpen(item)) {
-        body += '<div class="line"></div><div class="line"></div><div class="line"></div>';
+        // One line for a short answer ("Typhoon"), three for an explanation.
+        body += '<div class="line"></div>'.repeat(item.answer.trim() && item.answer.trim().split(/\s+/).length <= 4 ? 1 : 3);
     } else {
         body += '<div class="line" style="width:60%"></div>';
     }

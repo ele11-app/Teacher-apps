@@ -8,7 +8,7 @@ import type { DiffSheets, GroupActivity, SessionMaterials, SessionPlan } from '.
 import { AK } from './activityKit';
 import type { ActivityItem } from './activityKit';
 import type { SlideDeck } from './slides';
-import { blankCell, plainLine, visualAidPictureText } from './normalize';
+import { blankCell, plainLine, sameRoles, visualAidPictureText } from './normalize';
 
 export interface ReviewParts {
     sp: SessionPlan;
@@ -452,5 +452,6 @@ export function applyReview(parts: ReviewParts, fixes: ReviewFix[]): ReviewResul
             return fixed;
         });
     }
+    draft.sp = sameRoles(draft.sp);
     return { parts: draft, applied };
 }

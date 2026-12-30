@@ -134,7 +134,7 @@ const SYNTHESIS_MIN = 6;
 
 /** Gives a too short synthesis phase its time, a minute at a time from the longest other phase (never from the test). */
 export function roomForSynthesis<T extends { phase: string; minutes: number }>(flow: T[], testIdx: number): T[] {
-    const at = flow.findIndex((p, i) => i !== testIdx && /synthes|sintesis|paglalahat|pagbubuod/i.test(p.phase));
+    const at = flow.findIndex((p, i) => i !== testIdx && isSynthesis(p.phase));
     if (at < 0) return flow;
     const m = flow.map((p) => p.minutes);
     while (m[at] < SYNTHESIS_MIN) {
@@ -147,6 +147,62 @@ export function roomForSynthesis<T extends { phase: string; minutes: number }>(f
         m[at] += 1;
     }
     return flow.map((p, i) => ({ ...p, minutes: m[i] }));
+}
+
+const isSynthesis = (phase: string) => /synthes|sintesis|paglalahat|pagbubuod/i.test(phase);
+type FlowPhase = SessionPlan['flow'][number];
+
+/** The day of the test always has its test phase, also when the AI forgot it (then its time had gone to the synthesis). */
+export function withTestPhase(flow: FlowPhase[]): FlowPhase[] {
+    const fil = (flow.flatMap((p) => p.teacher).join(' ').match(/\b(?:ang|mga|ng|sa)\b/gi) || []).length > 12;
+    return [
+        ...flow.map((p) => (isSynthesis(p.phase) && p.minutes > 7 ? { ...p, minutes: 7 } : p)),
+        fil
+            ? {
+                  phase: 'Pangwakas na Pagtataya',
+                  minutes: 0,
+                  teacher: ['Ipamahagi ang Pangwakas na Pagtataya, o isulat ito sa pisara.', 'Basahin nang malakas ang panuto nang isang beses at ipaalala na sumagot nang mag-isa.', 'Umikot habang sumasagot ang mga mag-aaral; kolektahin ang mga papel kapag tapos na ang oras.'],
+                  students: ['Isulat ang pangalan at seksiyon sa sagutang papel.', 'Sagutin nang mag-isa ang pagsusulit.', 'Suriing muli ang mga sagot at ipasa ang papel.'],
+                  questions: [],
+              }
+            : {
+                  phase: 'End-of-Lesson Assessment',
+                  minutes: 0,
+                  teacher: ['Distribute the End-of-Lesson Assessment, or write it on the board.', 'Read the directions aloud once and remind learners to work alone.', 'Walk around while learners answer; collect the papers when the time is up.'],
+                  students: ['Write their name and section on the answer sheet.', 'Answer the test individually.', 'Review their answers and submit the paper.'],
+                  questions: [],
+              },
+    ];
+}
+
+const ROLE = /^(?:leader|facilitator|time ?keeper|recorder|scribe|writer|secretary|reporter|presenter|speaker|(?:\w+ )?reader|(?:\w+ )?manager|(?:\w+ )?checker|observer|illustrator|artist|encourager|lider|tagapag\w+|tagasulat|tagatala|tagaulat|tagabasa|tagaguhit|tagatipon)$/i;
+/** A list of group roles ("Leader, Reader, Writer, Timekeeper, and Reporter") inside a text. */
+const ROLE_LIST = /[A-Z][\w-]+(?: [A-Z][\w-]+)?(?:, (?:(?:and|at) )?[A-Z][\w-]+(?: [A-Z][\w-]+)?){2,}(?:,? (?:and|at) [A-Z][\w-]+(?: [A-Z][\w-]+)?)?/g;
+const rolesIn = (list: string) => list.split(/,? (?:and|at) |, (?:(?:and|at) )?/).map((x) => x.trim()).filter(Boolean);
+
+/** The groups keep the role names of the main activity in every phase of the flow. */
+export function sameRoles<T extends Pick<SessionPlan, 'mainActivity' | 'flow'>>(sp: T): T {
+    const named = (t: string) => (t.match(ROLE_LIST) || []).filter((l) => rolesIn(l).filter((r) => ROLE.test(r)).length >= 3);
+    const main = named(sp.mainActivity.grouping)[0];
+    if (!main) return sp;
+    const roles = rolesIn(main);
+    const key = (l: string[]) => l.map((r) => r.toLowerCase()).sort().join();
+    const fix = (t: string) =>
+        named(t).reduce((now, l) => {
+            if (key(rolesIn(l)) === key(roles)) return now;
+            const and = (l.match(/ (and|at) /) || [])[1];
+            return now.replace(l, and ? roles.slice(0, -1).join(', ') + ', ' + and + ' ' + roles[roles.length - 1] : roles.join(', '));
+        }, t);
+    return { ...sp, flow: sp.flow.map((p) => ({ ...p, teacher: p.teacher.map(fix), students: p.students.map(fix) })) };
+}
+
+/** When learners must find the order themselves, the texts they read must not be numbered in that order ("Stage A: ... Stage D: ..."). */
+export function hideOrder(procedure: string[], texts: string[], answers: string[]): string[] {
+    const label = /^(?:stage|step|phase|yugto|hakbang)\s*(?:\d+|[A-H])\s*[:.)-]\s*/i;
+    const asksOrder = procedure.some((t) => /\b(?:order|sequence|arrange|pagsunud\w*|ayusin|isaayos)\b/i.test(t));
+    if (!asksOrder || texts.length < 3 || !texts.every((t) => label.test(t)) || answers.some((a) => /\b(?:stage|phase|yugto)\s*[A-H]\b/.test(a) || /\b(?:Stage|Phase|Yugto) [A-H]\b/.test(a))) return texts;
+    const bare = texts.map((t) => t.replace(label, ''));
+    return [...bare.filter((_, i) => i % 2 === 1), ...bare.filter((_, i) => i % 2 === 0)];
 }
 
 /** A standard that stops in the middle of a sentence (the BoW continued it on its next page). */
@@ -202,7 +258,12 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
     });
     if (flow.length) {
         // Keep the reserved test time fixed when present; fit the other phases around it.
-        const testIdx = testMinutes > 0 ? flow.findIndex((p) => /assess|pagtataya|test|pagsusulit/i.test(p.phase)) : -1;
+        const testAt = () => flow.reduce((at, p, i) => (/assess|pagtataya|\btest|pagsusulit/i.test(p.phase) && !isSynthesis(p.phase) ? i : at), -1);
+        let testIdx = testMinutes > 0 ? testAt() : -1;
+        if (testMinutes > 0 && testMinutes < minutes && testIdx < 0) {
+            flow = withTestPhase(flow);
+            testIdx = flow.length - 1;
+        }
         if (testIdx >= 0 && testMinutes < minutes) {
             const others = flow.filter((_, i) => i !== testIdx).map((p) => p.minutes);
             const fitted = fitMinutes(others, minutes - testMinutes);
@@ -219,15 +280,18 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
         }
         flow = roomForSynthesis(flow, testIdx);
     }
-    return {
+    const procedure = strs(ma.procedure).map((t) => plainLine(t)).filter(Boolean);
+    const res = resourceOf(ma.resource);
+    if (res.resource) res.resource.texts = hideOrder(procedure, res.resource.texts, res.resource.answers);
+    return sameRoles({
         session: k,
         materials: strs(r.materials),
         mainActivity: {
             title: str(ma.title),
             grouping: str(ma.grouping),
-            procedure: strs(ma.procedure).map((t) => plainLine(t)).filter(Boolean),
+            procedure,
             expectedOutput: plainLine(str(ma.expectedOutput)),
-            ...resourceOf(ma.resource),
+            ...res,
         },
         flow,
         examples: strs(r.examples),
@@ -248,7 +312,7 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
             family: str(wf.family),
         },
         ...strategyParts(r, flow.length),
-    };
+    });
 }
 
 /** How the session uses the teacher's strategies (only present when strategies were chosen). */
