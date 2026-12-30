@@ -512,7 +512,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                 ))}
             </dl>
             <p className="text-xs text-stone-600">
-                Sales and AI cost are under The AI cost is ILAW&apos;s own count. The real bill is inquot;Profit and capitalThe AI cost is ILAW&apos;s own count. The real bill is inquot; below. The real bill is in{' '}
+                Sales, AI cost and profit are under Profit and capital, below. The real bill is in{' '}
                 <a className="inline-flex items-center gap-0.5 underline" href="https://aistudio.google.com/" target="_blank" rel="noreferrer">
                     Google AI Studio <ExternalLink className="h-3 w-3" />
                 </a>
