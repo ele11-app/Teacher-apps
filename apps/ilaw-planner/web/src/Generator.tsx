@@ -11,6 +11,7 @@ import type {
     FormState,
     Frame,
     PlanData,
+    PlanExtras,
     SavedPlan,
     SessionMaterials,
     PerformanceTask,
@@ -28,7 +29,14 @@ import { readStrategies } from './server/strategies';
 import { flowGaps, gapNames, isOrderNote, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
 import type { Gap } from './lib/strategies';
 import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
-import { creditsOn, creditsReady, lessonFor, newLesson, refreshCredits, unitsOfPlan } from './lib/credits';
+import { creditsOn, creditsReady, lessonFor, newLesson, notePaid, refreshCredits, unitsOfPlan } from './lib/credits';
+import type { ExtraSlot } from './components/ExtrasPanel';
+import { deckData, downloadFile, listDecks } from './lib/deckLibrary';
+import { makeFreeDeck } from './lib/makeFreeDeck';
+import { makeSessionIms, saveImSet } from './lib/planIms';
+import { designOf } from './lib/designs';
+import type { ImSet } from './lib/planIms';
+import { scanOfSaved, textOfSaved } from './lib/planScan';
 import type { Unit } from './lib/credits';
 import { useSpend } from './components/Spend';
 import { withReportAnswers } from './lib/planActivities';
@@ -303,6 +311,8 @@ function unitsOfParts(parts: string[], form: FormState): Unit[] {
 function lessonLabel(form: FormState, competency: string): string {
     return (form.lessonTitle || form.topic || competency || form.competency || form.learningArea || 'Lesson plan').trim().slice(0, 100);
 }
+
+type ExtraNow = { status: 'waiting' | 'making' | 'failed'; note: string };
 
 export default function Generator({
     onHome,
@@ -1025,6 +1035,14 @@ export default function Generator({
         setTasks((list) => list.map((t) => (t.key === key ? { ...t, ...patch } : t)));
     };
 
+    // The PowerPoints and materials asked for together with the plan: made by themselves once the plan is finished and saved.
+    const [extras, setExtras] = useState<PlanExtras | null>(null);
+    const [extraNow, setExtraNow] = useState<Record<string, ExtraNow>>({});
+    /** The plan on the screen (a run that belongs to another plan only saves its results), and what is going on for each plan. */
+    const extrasOf = useRef('');
+    const extraLive = useRef<Record<string, Record<string, ExtraNow>>>({});
+    const autoExtras = useRef(false);
+
     const buildPlan = async (fr: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
         const runStart = Date.now();
         setSpeed(null);
@@ -1739,9 +1757,9 @@ export default function Generator({
             // The price first; nothing is made or paid without a yes.
             try {
                 // Only what the AI writes from: another section, teacher name or slide design is not a new lesson.
-                const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, region: _rg, division: _dv, hideSeal: _hs, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, ...asked } = form;
+                const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, region: _rg, division: _dv, hideSeal: _hs, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, withSlides: _ws, withIms: _wi, slidesDesign: _sd, ...asked } = form;
                 const paid = await lessonFor('p', [asked, bowCtx.selected.map((e) => e.code + e.competency), refs.filter((r) => r.use).map((r) => r.id)]);
-                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfPlan(sessionCountOf(form)) });
+                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfPlan(sessionCountOf(form), !!form.withSlides, !!form.withIms) });
                 if (!ok) return;
                 paid.start();
                 paidFor.current = paid;
@@ -1772,6 +1790,10 @@ export default function Generator({
         setTasks([]);
         setLoadedHtml(null);
         setPlanId('');
+        extrasOf.current = '';
+        autoExtras.current = true;
+        setExtras(form.withSlides || form.withIms ? { slides: !!form.withSlides, ims: !!form.withIms, design: form.slidesDesign || 'editorial', made: {}, imSet: '' } : null);
+        setExtraNow({});
         setStage('framing');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         try {
@@ -1812,7 +1834,7 @@ export default function Generator({
 
     const planData: PlanData | null =
         frame && snapshot
-            ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[], games: games as (GroupActivity | null)[], gameResults }
+            ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[], games: games as (GroupActivity | null)[], gameResults, ...(extras ? { extras } : {}) }
             : null;
 
     const planHtml = useMemo(() => {
@@ -1851,6 +1873,106 @@ export default function Generator({
         persist(planHtml, true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stage, planHtml]);
+
+    /** Makes these PowerPoints ("ppt1") and materials ("ims1") from the finished plan, as PanindutAi and Materials do. */
+    const makeExtras = async (keys: string[]) => {
+        if (!snapshot || !frame || !planData || !extras || !keys.length) return;
+        const id = planId;
+        const rec = loadPlans().find((p) => p.id === id);
+        const scan = scanOfSaved(planData);
+        const text = textOfSaved(rec ? rec.html : stripPictureData(planHtml));
+        const lesson = snapshot.lesson || '';
+        const design = designOf(extras.design).id;
+        extrasOf.current = id;
+        const tell = (key: string, now: ExtraNow | null) => {
+            const next = { ...(extraLive.current[id] || {}) };
+            if (now) next[key] = now;
+            else delete next[key];
+            extraLive.current[id] = next;
+            if (extrasOf.current === id) setExtraNow(next);
+        };
+        // Kept with the saved plan at once, so closing the app loses nothing that was made.
+        const kept: PlanExtras = { ...extras, made: { ...extras.made } };
+        const keep = (key: string, madeId: string) => {
+            kept.made[key] = madeId;
+            const now = { ...kept, made: { ...kept.made } };
+            if (extrasOf.current === id) setExtras(now);
+            const p = loadPlans().find((x) => x.id === id);
+            if (p && p.data) setPlans(savePlan({ ...p, data: { ...p.data, extras: now } }).plans);
+        };
+        const old = kept.imSet ? loadImSets().find((x) => x.id === kept.imSet) : undefined;
+        const set: ImSet = old ? { ...old, made: old.made.slice() } : { id: newId(), madeAt: Date.now(), scan, made: [] };
+        const used = new Set<string>();
+        keys.forEach((key) => tell(key, { status: 'waiting', note: '' }));
+        await runPool(
+            keys.map((key) => async () => {
+                const k = Number(key.slice(3));
+                tell(key, { status: 'making', note: '' });
+                try {
+                    if (key.startsWith('ppt')) {
+                        const d = await makeFreeDeck({ k, lesson, plan: { text, scan }, mode: 'upload', request: '', language: scan.language, grade: scan.gradeLevel, subject: scan.subject, term: '', count: 0, design, planId: id, say: (note) => tell(key, { status: 'making', note }) });
+                        if (lesson) notePaid('t', ['upload', text, scan], lesson, k);
+                        keep(key, d.id);
+                    } else {
+                        const m = await makeSessionIms(text, scan, k, '', used, lesson);
+                        set.made = [...set.made.filter((x) => x.session !== k), { session: k, materials: m }].sort((a, b) => a.session - b.session);
+                        if (!saveImSet({ ...set, made: set.made.slice() })) throw new Error("This device's storage is full, so the materials could not be kept. Delete old ones in Materials, then try again.");
+                        if (lesson) notePaid('m', [text, scan], lesson, k);
+                        kept.imSet = set.id;
+                        keep(key, set.id);
+                    }
+                    tell(key, null);
+                } catch (e) {
+                    tell(key, { status: 'failed', note: (e as Error).message || 'Could not be made. Please try again.' });
+                }
+            }),
+            creditsOn() || geminiPaid() ? 4 : 1,
+        );
+        if (lesson) void refreshCredits();
+    };
+
+    /** Asked again by the teacher: free within the day of the purchase, else its price is shown first. */
+    const retryExtras = async (keys: string[]) => {
+        if (!snapshot || !frame) return;
+        if (await creditsReady()) {
+            try {
+                let lesson = snapshot.lesson;
+                if (!lesson) {
+                    lesson = newLesson('p');
+                    snapshot.lesson = lesson;
+                }
+                if (!(await spend.ask({ lesson, label: frame.lessonTitle || lessonLabel(snapshot.form, ''), units: keys.map((x) => ({ kind: x.slice(0, 3) as 'ppt' | 'ims', session: Number(x.slice(3)) })) }))) return;
+            } catch (e) {
+                setToast((e as Error).message);
+                return;
+            }
+        }
+        await makeExtras(keys);
+    };
+
+    const extraKeys = !extras || !frame ? [] : frame.sessions.flatMap((fs) => [...(extras.slides ? ['ppt' + fs.session] : []), ...(extras.ims ? ['ims' + fs.session] : [])]);
+    const extraSlots: ExtraSlot[] = extraKeys.map((key) => {
+        const k = Number(key.slice(3));
+        const now = extraNow[key];
+        const fs = frame!.sessions.find((x) => x.session === k);
+        return { key, kind: key.slice(0, 3) as 'ppt' | 'ims', session: k, focus: fs ? fs.focus : '', status: now ? now.status : extras!.made[key] ? 'ready' : 'none', note: now ? now.note : '' };
+    });
+
+    // A plan just finished (and saved by the effect above): what was asked for with it starts by itself.
+    useEffect(() => {
+        if (stage !== 'done' || !planId || !autoExtras.current || loadedHtml !== null || !frame) return;
+        const todo = extraKeys.filter((key) => !extras!.made[key] && !extraNow[key] && !!sessions[Number(key.slice(3)) - 1]);
+        if (todo.length) void makeExtras(todo);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [stage, planId]);
+
+    const openExtra = async (key: string) => {
+        const list = extras ? await listDecks() : [];
+        const entry = list.find((x) => x.id === extras!.made[key]);
+        const data = entry && (await deckData(entry.id));
+        if (entry && data) downloadFile(data, entry.name);
+        else setToast('That PowerPoint is no longer on this device.');
+    };
 
     const saveNow = () => {
         const html = docRef.current ? docRef.current.innerHTML : planHtml;
@@ -2274,6 +2396,11 @@ export default function Generator({
     const openSaved = (p: SavedPlan) => {
         setShowSaved(false);
         setPlanId(p.id);
+        autoExtras.current = false;
+        // What is still being made for this plan keeps showing.
+        extrasOf.current = p.id;
+        setExtraNow(extraLive.current[p.id] || {});
+        setExtras((p.data && p.data.extras) || null);
         setLoadedHtml(withLetterhead(p.html, { region: form.region, division: form.division, hideSeal: form.hideSeal }));
         autoSaved.current = true;
         if (p.data) {
@@ -2503,6 +2630,10 @@ export default function Generator({
                         pictureSlots={pictureSlots}
                         onChangePicture={changePicture}
                         onCheckPictures={checkAllPictures}
+                        extraSlots={extraSlots}
+                        extraSet={extras ? extras.imSet : ''}
+                        onOpenExtra={(key) => void openExtra(key)}
+                        onMakeExtras={(keys) => void retryExtras(keys)}
                         slideSlots={slideSlots}
                         onDownloadSlides={downloadSlides}
                         onMakeSlides={(k) => regeneratePart('p' + k)}

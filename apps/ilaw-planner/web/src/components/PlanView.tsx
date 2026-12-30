@@ -14,6 +14,8 @@ import ImsPanel from './ImsPanel';
 import PicturesPanel from './PicturesPanel';
 import type { PictureSlot } from './PicturesPanel';
 import SlidesPanel from './SlidesPanel';
+import ExtrasPanel from './ExtrasPanel';
+import type { ExtraSlot } from './ExtrasPanel';
 import ChecksPanel from './ChecksPanel';
 import { duration, money } from '../lib/speed';
 import type { SpeedReport } from '../lib/speed';
@@ -45,6 +47,11 @@ interface Props {
     pictureSlots: PictureSlot[];
     onChangePicture: (k: number, file: File | null) => Promise<void>;
     onCheckPictures: () => Promise<void>;
+    /** The PowerPoints and materials asked for together with this plan. */
+    extraSlots: ExtraSlot[];
+    extraSet: string;
+    onOpenExtra: (key: string) => void;
+    onMakeExtras: (keys: string[]) => void;
     /** Each session's PowerPoint. */
     slideSlots: SlideSlot[];
     onDownloadSlides: (k: number) => Promise<void>;
@@ -126,6 +133,7 @@ export default function PlanView(props: Props) {
         }
     };
 
+    const has = (kind: 'ppt' | 'ims') => props.extraSlots.some((x) => x.kind === kind);
     const tiles = 1 + (props.slideSlots.length ? 1 : 0) + (ims.length ? 1 : 0) + (props.gameSlots.length ? 1 : 0);
 
     return (
@@ -174,16 +182,18 @@ export default function PlanView(props: Props) {
                     )}
                 </div>
 
+                {props.extraSlots.length > 0 && <ExtrasPanel slots={props.extraSlots} building={props.building} imSet={props.extraSet} onOpen={props.onOpenExtra} onMake={props.onMakeExtras} />}
+
                 {!props.building && !props.slideSlots.length && !props.hasMaterials && (
                     <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3">
                         <p className="text-sm font-semibold text-navy">Next, from this lesson plan:</p>
                         <div className="mt-2 grid grid-cols-2 gap-2">
-                            <a href="#/panindutai/create" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
+                            {!has('ppt') && <a href="#/panindutai/create" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
                                 <Presentation className="h-4 w-4 shrink-0" /> Make PowerPoint
-                            </a>
-                            <a href="#/ims" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
+                            </a>}
+                            {!has('ims') && <a href="#/ims" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
                                 <BookOpen className="h-4 w-4 shrink-0" /> Make IMs
-                            </a>
+                            </a>}
                             <a href="#/activities" onClick={props.onSave} className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2 py-2.5 text-center text-sm font-semibold text-navy">
                                 <Users className="h-4 w-4 shrink-0" /> Group activity on phones (needs Classroom Quiz)
                             </a>

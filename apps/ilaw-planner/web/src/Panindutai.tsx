@@ -7,18 +7,10 @@ import { coverOf, termName, useLongPress } from './Plans';
 import { loadForm, loadPlans } from './lib/storage';
 import PlanUpload, { SessionPicker, sessionName } from './components/PlanUpload';
 import type { ReadPlan } from './components/PlanUpload';
-import { scanOfSaved, sessionBrief, textOfSaved } from './lib/planScan';
-import { post, withRetry } from './lib/api';
+import { scanOfSaved, textOfSaved } from './lib/planScan';
 import { costNote, creditsReady, lessonFor, refreshCredits, useCredits } from './lib/credits';
 import { useSpend } from './components/Spend';
-import { choosePictures } from './lib/choosePictures';
-import type { PictureNeed } from './lib/choosePictures';
-import type { FoundPicture } from './lib/pictures';
-import { composeFree, freeDeckFile, readFreeDeck } from './lib/freeDeck';
-import { deckStops } from './lib/slides';
-import { checkDeck } from './lib/checkWork';
-import { saveDeck } from './lib/deckLibrary';
-import { termOf } from './lib/bowWeek';
+import { makeFreeDeck } from './lib/makeFreeDeck';
 import { loadPictures } from './lib/pictures';
 import { deckFile, deckFileName, deckPictureIds, keepInLibrary } from './lib/pptxExport';
 import { deckSlideCount } from './lib/slides';
@@ -29,7 +21,7 @@ import type { DeckPage } from './lib/readDeck';
 import { DESIGNS, designOf } from './lib/designs';
 import type { DesignId } from './lib/designs';
 import { subjectOf } from './lib/library';
-import type { PictureRef, SavedPlan } from './types';
+import type { SavedPlan } from './types';
 
 const plural = (n: number, one: string, many: string) => n + ' ' + (n === 1 ? one : many);
 const designName = (id: string) => (DESIGNS.find((d) => d.id === id) || DESIGNS[0]).name;
@@ -413,69 +405,8 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     const spend = useSpend();
 
     /** One PowerPoint: of the whole request (k = 0), or of session k of the uploaded plan. */
-    const makeOne = async (k: number, prefix: string, lesson: string): Promise<DeckEntry> => {
-            const say = (m: string) => prefix + m;
-            const text = plan ? plan.text : '';
-            const lang = plan ? plan.scan.language : language;
-            const gr = plan ? plan.scan.gradeLevel : grade;
-            const sub0 = plan ? plan.scan.subject : subject;
-            const planTerm = plan ? plan.scan.term : '';
-            const tagOf = k && plan && plan.scan.sessions.length > 1 ? 'S' + k + ' ' : '';
-            setBusy(say(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…'));
-            const r = await withRetry(() =>
-                post<{ deck: unknown }>('/api/deck/free', { lesson, mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
-            );
-            setBusy(say('Checking every fact and answer…'));
-            const fd = (await checkDeck(readFreeDeck(r.deck), { lesson, reference: text || request, language: lang, gradeLevel: gr, subject: sub0, session: k, focus: k && plan ? sessionBrief(plan.scan, k).title : '' })).value;
-            if (sub0.trim()) fd.subject = sub0.trim();
-            if (gr.trim()) fd.gradeLevel = gr.trim();
-            // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
-            setBusy(say('Finding photos for the slides…'));
-            const needs: PictureNeed[] = [];
-            if (fd.titlePictureSearch) needs.push({ id: 'title', subject: fd.titlePictureSearch + ' (title slide photo for "' + fd.title + '"; no text)', search: fd.titlePictureSearch, context: 'title slide' });
-            fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
-            const searches = Array.from(new Set(fd.slides.map((x) => x.pictureSearch).filter(Boolean))).slice(0, 12);
-            searches.forEach((q, i) => needs.push({ id: 's' + i, subject: q, search: q, context: 'slide photo' }));
-            const chosen: Record<string, FoundPicture> = {};
-            await Promise.race([choosePictures(needs, { gradeLevel: fd.gradeLevel, learningArea: fd.subject, topic: fd.title }, new Set(), chosen), new Promise<void>((res) => window.setTimeout(res, 90000))]);
-            const pics: Record<string, string> = {};
-            const ref = (id: string, q: string, f: FoundPicture): PictureRef => {
-                pics[id] = f.dataUrl;
-                return { id, subject: q, caption: '', source: f.source, creator: f.creator, license: f.license, link: f.link, width: f.width, height: f.height };
-            };
-            const title = chosen.title ? ref('free-title', fd.titlePictureSearch, chosen.title) : null;
-            const bi = fd.boardPictureSearches.findIndex((_, b) => !!chosen['board' + b]);
-            const board = bi >= 0 ? [ref('free-board', fd.boardPictureSearches[bi], chosen['board' + bi])] : [];
-            const bySearch: Record<string, PictureRef> = {};
-            searches.forEach((q, i) => {
-                if (chosen['s' + i]) bySearch[q] = ref('free-s' + i, q, chosen['s' + i]);
-            });
-            setBusy(say('Drawing the PowerPoint in ' + designName(design) + '…'));
-            const slides = composeFree(fd, { title, bySearch }, lang);
-            const data = await freeDeckFile(fd, slides, pics, board, design, lang);
-            const sub = subjectOf(fd.subject || 'Other');
-            const n = termOf(term || planTerm || fd.term) || (/^\s*(\d)\s*$/.test(term || planTerm || fd.term) ? Number((term || planTerm || fd.term).trim()) : null);
-            const entry = await saveDeck(
-                {
-                    name: 'ILAW - ' + tagOf + fd.title.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70) + '.pptx',
-                    subjectKey: sub.key,
-                    subject: sub.name,
-                    termKey: n ? String(n) : 'none',
-                    grade: fd.gradeLevel,
-                    planId: '',
-                    planTitle: fd.title,
-                    session: k,
-                    design,
-                    slides: deckStops(slides).length,
-                },
-                data,
-            );
-            if (!entry) {
-                downloadFile(data, 'ILAW - ' + tagOf + fd.title + '.pptx');
-                throw new Error('The PowerPoint was made and downloaded, but the storage on this device is full: it was not kept in My PowerPoints.');
-            }
-            return entry;
-    };
+    const makeOne = (k: number, prefix: string, lesson: string): Promise<DeckEntry> =>
+        makeFreeDeck({ k, lesson, plan, mode: props.mode, request, language, grade, subject, term, count, design, say: (m) => setBusy(prefix + m) });
 
     // The plan, or the topic described: what a purchase is for.
     const asked = upload && plan ? [props.mode, plan.text, plan.scan] : [props.mode, request.trim(), subject, grade, language];

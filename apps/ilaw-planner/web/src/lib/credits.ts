@@ -150,8 +150,13 @@ export function priceLines(units: Unit[], p: Prices): { kind: UnitKind; count: n
 export const priceOf = (units: Unit[], p: Prices) => priceLines(units, p).reduce((a, x) => a + x.credits, 0);
 export const credits = (n: number) => n + (n === 1 ? ' credit' : ' credits');
 
-/** What a new plan buys: each session's lesson plan. Its PowerPoint and materials are made, and paid, in their own apps. */
-export const unitsOfPlan = (sessions: number): Unit[] => Array.from({ length: sessions }, (_, i) => ({ kind: 'plan' as const, session: i + 1 }));
+/** What a new plan buys: each session's lesson plan, with its PowerPoint and materials when the teacher asks for them too. */
+export const unitsOfPlan = (sessions: number, slides = false, ims = false): Unit[] =>
+    Array.from({ length: sessions }, (_, i) => i + 1).flatMap((session) => [
+        { kind: 'plan' as const, session },
+        ...(slides ? [{ kind: 'ppt' as const, session }] : []),
+        ...(ims ? [{ kind: 'ims' as const, session }] : []),
+    ]);
 
 /** What must still be bought of these units (the rest is covered by a purchase of the last 24 hours), and its price. */
 export const quote = (lesson: string, units: Unit[]) => rpc<{ need: Unit[]; price: number; credits: number }>('ilaw_quote', { p_lesson: lesson, p_units: units });
@@ -264,12 +269,24 @@ export async function lessonFor(kind: 'p' | 't' | 'm' | 'g', asked: unknown): Pr
             const old = paidFor(kind, print);
             const entry: Paid = { kind, print, lesson, at, sessions: Array.from(new Set([...(old && old.lesson === lesson ? old.sessions : []), ...made])) };
             try {
-                localStorage.setItem(PAID, JSON.stringify([entry, ...paidList().filter((x) => x.lesson !== lesson)].slice(0, 12)));
+                localStorage.setItem(PAID, JSON.stringify([entry, ...paidList().filter((x) => x.lesson !== lesson || x.kind !== kind)].slice(0, 12)));
             } catch {
                 // only means that making it again is a new purchase
             }
         },
     };
+}
+
+/** Made with a plan: the same PowerPoint or materials made again today, in their own app, belong to the plan's purchase. */
+export function notePaid(kind: 't' | 'm', asked: unknown, lesson: string, session: number): void {
+    const print = printOf(asked);
+    const old = paidFor(kind, print);
+    const entry: Paid = { kind, print, lesson, at: old ? old.at : Date.now(), sessions: Array.from(new Set([...(old && old.lesson === lesson ? old.sessions : []), session])) };
+    try {
+        localStorage.setItem(PAID, JSON.stringify([entry, ...paidList().filter((x) => x.lesson !== lesson || x.kind !== kind)].slice(0, 12)));
+    } catch {
+        // only means that making it again is a new purchase
+    }
 }
 
 /** What the button says it costs: sessions already paid for today are made again for free. */

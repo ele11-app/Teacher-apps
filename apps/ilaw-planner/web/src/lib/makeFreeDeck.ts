@@ -1,0 +1,106 @@
+// One PowerPoint in a chosen design: of a lesson plan's session, or of a topic described. Used by PanindutAi, and by MugnAi
+// when the PowerPoint is asked for together with the lesson plan.
+import { post, withRetry } from './api';
+import { termOf } from './bowWeek';
+import { checkDeck } from './checkWork';
+import { choosePictures } from './choosePictures';
+import type { PictureNeed } from './choosePictures';
+import { downloadFile, saveDeck } from './deckLibrary';
+import type { DeckEntry } from './deckLibrary';
+import { DESIGNS } from './designs';
+import type { DesignId } from './designs';
+import { composeFree, freeDeckFile, readFreeDeck } from './freeDeck';
+import { subjectOf } from './library';
+import type { FoundPicture } from './pictures';
+import { sessionBrief } from './planScan';
+import type { PlanScan } from './planScan';
+import { deckStops } from './slides';
+import type { PictureRef } from '../types';
+
+const designName = (id: string) => (DESIGNS.find((d) => d.id === id) || DESIGNS[0]).name;
+
+export interface DeckAsk {
+    /** Session of the plan; 0: the whole request. */
+    k: number;
+    /** The purchase it belongs to ('' without credits). */
+    lesson: string;
+    plan: { text: string; scan: PlanScan } | null;
+    mode: 'upload' | 'prompt';
+    request: string;
+    language: string;
+    grade: string;
+    subject: string;
+    term: string;
+    /** 0: as many slides as the lesson needs. */
+    count: number;
+    design: DesignId;
+    /** The saved plan it was made with, so making it again replaces it. */
+    planId?: string;
+    say: (m: string) => void;
+}
+
+/** Writes, checks, illustrates and draws one PowerPoint, and keeps it in My PowerPoints. */
+export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
+    const { k, lesson, plan, request, language, grade, subject, term, count, design, say } = a;
+    const upload = a.mode === 'upload';
+    const text = plan ? plan.text : '';
+    const lang = plan ? plan.scan.language : language;
+    const gr = plan ? plan.scan.gradeLevel : grade;
+    const sub0 = plan ? plan.scan.subject : subject;
+    const planTerm = plan ? plan.scan.term : '';
+    const tagOf = k && plan && plan.scan.sessions.length > 1 ? 'S' + k + ' ' : '';
+    say(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…');
+    const r = await withRetry(() =>
+        post<{ deck: unknown }>('/api/deck/free', { lesson, mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
+    );
+    say('Checking every fact and answer…');
+    const fd = (await checkDeck(readFreeDeck(r.deck), { lesson, reference: text || request, language: lang, gradeLevel: gr, subject: sub0, session: k, focus: k && plan ? sessionBrief(plan.scan, k).title : '' })).value;
+    if (sub0.trim()) fd.subject = sub0.trim();
+    if (gr.trim()) fd.gradeLevel = gr.trim();
+    // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
+    say('Finding photos for the slides…');
+    const needs: PictureNeed[] = [];
+    if (fd.titlePictureSearch) needs.push({ id: 'title', subject: fd.titlePictureSearch + ' (title slide photo for "' + fd.title + '"; no text)', search: fd.titlePictureSearch, context: 'title slide' });
+    fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
+    const searches = Array.from(new Set(fd.slides.map((x) => x.pictureSearch).filter(Boolean))).slice(0, 12);
+    searches.forEach((q, i) => needs.push({ id: 's' + i, subject: q, search: q, context: 'slide photo' }));
+    const chosen: Record<string, FoundPicture> = {};
+    await Promise.race([choosePictures(needs, { gradeLevel: fd.gradeLevel, learningArea: fd.subject, topic: fd.title }, new Set(), chosen), new Promise<void>((res) => window.setTimeout(res, 90000))]);
+    const pics: Record<string, string> = {};
+    const ref = (id: string, q: string, f: FoundPicture): PictureRef => {
+        pics[id] = f.dataUrl;
+        return { id, subject: q, caption: '', source: f.source, creator: f.creator, license: f.license, link: f.link, width: f.width, height: f.height };
+    };
+    const title = chosen.title ? ref('free-title', fd.titlePictureSearch, chosen.title) : null;
+    const bi = fd.boardPictureSearches.findIndex((_, b) => !!chosen['board' + b]);
+    const board = bi >= 0 ? [ref('free-board', fd.boardPictureSearches[bi], chosen['board' + bi])] : [];
+    const bySearch: Record<string, PictureRef> = {};
+    searches.forEach((q, i) => {
+        if (chosen['s' + i]) bySearch[q] = ref('free-s' + i, q, chosen['s' + i]);
+    });
+    say('Drawing the PowerPoint in ' + designName(design) + '…');
+    const slides = composeFree(fd, { title, bySearch }, lang);
+    const data = await freeDeckFile(fd, slides, pics, board, design, lang);
+    const sub = subjectOf(fd.subject || 'Other');
+    const n = termOf(term || planTerm || fd.term) || (/^\s*(\d)\s*$/.test(term || planTerm || fd.term) ? Number((term || planTerm || fd.term).trim()) : null);
+    const entry = await saveDeck(
+        {
+            name: 'ILAW - ' + tagOf + fd.title.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70) + '.pptx',
+            subjectKey: sub.key,
+            subject: sub.name,
+            termKey: n ? String(n) : 'none',
+            grade: fd.gradeLevel,
+            planId: a.planId || '',
+            planTitle: fd.title,
+            session: k,
+            design,
+            slides: deckStops(slides).length,
+        },
+        data,
+    );
+    if (!entry) {
+        downloadFile(data, 'ILAW - ' + tagOf + fd.title + '.pptx');
+        throw new Error('The PowerPoint was made and downloaded, but the storage on this device is full: it was not kept in My PowerPoints.');
+    }
+    return entry;
+}

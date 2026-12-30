@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { BookOpen, Check, Presentation, Sparkles } from 'lucide-react';
 import type { BowState, FormState, PlanMode, RefDoc, StdStatus } from '../types';
 import {
     ACTIVITY_STYLES,
@@ -20,6 +20,7 @@ import type { WeekMatch } from '../lib/bowWeek';
 import type { PacingView } from '../lib/bowPacing';
 import type { BowLibraryView, Planner, PlannerActions } from './BowPanel';
 import BowPanel from './BowPanel';
+import DesignGallery from './DesignGallery';
 import RefsPanel from './RefsPanel';
 import AiPanel from './AiPanel';
 import { credits, priceOf, unitsOfPlan, useCredits } from '../lib/credits';
@@ -301,6 +302,37 @@ export default function FormView(props: Props) {
                         <input className={inputCls} value={form.dates} onChange={(e) => set('dates', e.target.value)} placeholder="e.g., Dec 1-5, 2026" />
                     </Field>
                 </div>
+            </Card>
+
+            <Card title="Also make with this plan" subtitle="Optional. Made by themselves right after the lesson plan, from the finished plan.">
+                <div className="grid gap-3 sm:grid-cols-2">
+                    {(
+                        [
+                            ['withSlides', Presentation, 'PowerPoint', 'One for each session, with the answers and solutions', 'ppt'],
+                            ['withIms', BookOpen, 'Learning materials (IMs)', 'Activity sheets, reading and visual aid for each session', 'ims'],
+                        ] as const
+                    ).map(([key, Icon, name, about, kind]) => {
+                        const on = !!form[key];
+                        return (
+                            <label key={key} className={'flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3.5 transition ' + (on ? 'border-navy bg-amber-50' : 'border-stone-200 bg-white hover:border-stone-400')}>
+                                <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-amber-600" checked={on} onChange={(e) => set(key, e.target.checked)} />
+                                <span className="min-w-0">
+                                    <span className="flex items-center gap-1.5 text-sm font-bold text-navy">
+                                        <Icon className="h-4 w-4 shrink-0" /> {name}
+                                    </span>
+                                    <span className="mt-0.5 block text-xs leading-snug text-stone-600">{about}</span>
+                                    {credit && <span className="mt-1 block text-xs font-semibold text-amber-800">+ {credits(credit.prices[kind])} for each session</span>}
+                                </span>
+                            </label>
+                        );
+                    })}
+                </div>
+                {form.withSlides && (
+                    <div className="mt-4">
+                        <p className="mb-2 text-sm font-semibold text-stone-800">PowerPoint design</p>
+                        <DesignGallery compact value={form.slidesDesign || 'editorial'} onChange={(id) => set('slidesDesign', id)} />
+                    </div>
+                )}
             </Card>
 
             <Card
@@ -676,7 +708,7 @@ export default function FormView(props: Props) {
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-4 text-base font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-[#16294a] disabled:opacity-70"
                 >
                     {props.busy ? <Spinner /> : <Sparkles className="h-5 w-5 text-amber-300" />}
-                    {props.busy ? 'Drafting the Intentions...' : credit ? 'Generate lesson plan · ' + credits(priceOf(unitsOfPlan(props.sessionCount), credit.prices)) : 'Generate ILAW Lesson Plan'}
+                    {props.busy ? 'Drafting the Intentions...' : 'Generate ' + [credit ? 'lesson plan' : 'ILAW Lesson Plan', form.withSlides && 'PowerPoint', form.withIms && 'IMs'].filter(Boolean).join(' + ') + (credit ? ' · ' + credits(priceOf(unitsOfPlan(props.sessionCount, !!form.withSlides, !!form.withIms), credit.prices)) : '')}
                 </button>
             </div>
         </div>

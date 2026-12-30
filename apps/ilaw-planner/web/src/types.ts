@@ -64,6 +64,10 @@ export interface FormState {
     includePictures?: boolean;
     /** Make a PowerPoint for each session (absent = on). */
     includeSlides?: boolean;
+    /** Right after the plan, also make its PowerPoints (PanindutAi) and learning materials (Materials) (absent = off). */
+    withSlides?: boolean;
+    withIms?: boolean;
+    slidesDesign?: string;
     /** Plan interactive group activities on phones for Classroom Quiz (absent = on). */
     includeGames?: boolean;
     aiDeclaration: string;
@@ -497,7 +501,17 @@ export interface DiffSheets {
     answerGuide: string[];
 }
 
+/** What was made together with a plan: "ppt1" → its id in My PowerPoints; imSet → the materials' id. */
+export interface PlanExtras {
+    slides: boolean;
+    ims: boolean;
+    design: string;
+    made: Record<string, string>;
+    imSet: string;
+}
+
 export interface PlanData extends Snapshot {
+    extras?: PlanExtras | null;
     frame: Frame;
     ptasks?: PerformanceTask[] | null;
     materials?: (SessionMaterials | null)[];
