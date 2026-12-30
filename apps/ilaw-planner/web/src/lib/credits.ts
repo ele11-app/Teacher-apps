@@ -107,7 +107,8 @@ export function refreshCredits(): Promise<CreditState | null> {
     if (!reading)
         reading = rpc<CreditState>('ilaw_credit_state')
             .then((s) => {
-                keep(s);
+                // An empty answer must never blank the app.
+                keep(s || ({ active: false } as CreditState));
                 return creditState();
             })
             .catch((e) => {
