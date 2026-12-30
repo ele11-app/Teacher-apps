@@ -5,7 +5,6 @@ import { Check, ChevronDown, ExternalLink, X } from 'lucide-react';
 import { serverAction, serverReady } from '../lib/account';
 import { type AdminStore, type CreditLine, type StoreSettings, type UnitKind, adminClearKeys, adminCreditLog, adminCredits, adminStore, adminStoreSave, adminTopup, credits, refreshCredits } from '../lib/credits';
 import { AI_MODELS } from '../lib/models';
-import { PESO_PER_USD } from '../lib/speed';
 import { Notice, Spinner, inputCls } from './ui';
 
 const peso = (n: number) => '₱' + Number(n).toLocaleString('en-PH');
@@ -405,7 +404,6 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
     const s = d.settings;
     const [serverOk, serverText] = SERVER[server] || [false, 'Checking the server…'];
     const gcash = !!(s.gcash_number || s.gcash_qr);
-    const usd = Number(d.ai_month_usd) || 0;
     return (
         <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm" aria-label="Credits and store">
             <h2 className="text-lg font-semibold text-navy">Credits and store</h2>
@@ -502,8 +500,6 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
             <dl className="grid grid-cols-2 gap-2 text-sm">
                 {(
                     [
-                        ['Sold this month', peso(d.sold_month), peso(d.sold_total) + ' in all'],
-                        ['AI cost this month', 'about ' + peso(Math.round(usd * PESO_PER_USD)), '$' + usd.toFixed(2) + (s.monthly_usd != null ? ' · stops at $' + s.monthly_usd : ' · no monthly stop set')],
                         ['Made this month', d.made_month.plan + ' plans', d.made_month.ppt + ' PowerPoints · ' + d.made_month.ims + ' IMs · ' + (d.made_month.act || 0) + ' group activities'],
                         ['Unused credits', String(d.unused), 'all teachers together'],
                     ] as [string, string, string][]
@@ -516,7 +512,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                 ))}
             </dl>
             <p className="text-xs text-stone-600">
-                The AI cost is ILAW&apos;s own count. The real bill is in{' '}
+                Sales and AI cost are under The AI cost is ILAW&apos;s own count. The real bill is inquot;Profit and capitalThe AI cost is ILAW&apos;s own count. The real bill is inquot; below. The real bill is in{' '}
                 <a className="inline-flex items-center gap-0.5 underline" href="https://aistudio.google.com/" target="_blank" rel="noreferrer">
                     Google AI Studio <ExternalLink className="h-3 w-3" />
                 </a>

@@ -10,6 +10,8 @@ create table if not exists public.gemini_money (
 alter table public.gemini_money enable row level security;
 revoke all on public.gemini_money from public, anon, authenticated;
 alter table public.ilaw_settings add column if not exists low_told_at timestamptz;
+-- Sales, costs and credits before this moment were tests: they stay in the database but are not counted.
+alter table public.ilaw_settings add column if not exists money_from timestamptz not null default '2000-01-01';
 
 -- About how much is left at Google (null until a reload or a balance is recorded).
 create or replace function public.ilaw_gemini_left() returns numeric
@@ -28,17 +30,19 @@ declare
     month_start timestamptz := date_trunc('month', now() at time zone 'Asia/Manila') at time zone 'Asia/Manila';
     -- Google's price doubles on this day, so older costs count double when the next ones are estimated.
     doubles timestamptz := '2027-01-01 00:00+00';
+    from_at timestamptz := (select money_from from public.ilaw_settings where id = 1);
     recent_usd numeric;
     recent_credits numeric;
 begin
     perform public.ilaw_need_admin();
-    select coalesce(sum(case when at < doubles then usd * 2 else usd end), 0) into recent_usd from public.ai_calls where at >= now() - interval '30 days';
-    select coalesce(-sum(change), 0) into recent_credits from public.credit_log where kind in ('spend', 'return') and at >= now() - interval '30 days';
+    month_start := greatest(month_start, from_at);
+    select coalesce(sum(case when at < doubles then usd * 2 else usd end), 0) into recent_usd from public.ai_calls where at >= greatest(now() - interval '30 days', from_at);
+    select coalesce(-sum(change), 0) into recent_credits from public.credit_log where kind in ('spend', 'return') and at >= greatest(now() - interval '30 days', from_at);
     return jsonb_build_object(
         'sold_month', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved' and decided_at >= month_start),
-        'sold_total', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved'),
+        'sold_total', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved' and decided_at >= from_at),
         'usd_month', (select coalesce(sum(usd), 0) from public.ai_calls where at >= month_start),
-        'usd_total', (select coalesce(sum(usd), 0) from public.ai_calls),
+        'usd_total', (select coalesce(sum(usd), 0) from public.ai_calls where at >= from_at),
         'unused', (select coalesce(sum(credits), 0) from public.teachers),
         'recent_usd', recent_usd, 'recent_credits', recent_credits,
         'left_usd', public.ilaw_gemini_left(),
@@ -46,8 +50,8 @@ begin
         'reloads', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (select id, at, kind, usd, pesos from public.gemini_money order by id desc limit 20) x), '[]'::jsonb),
         'teachers', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.paid desc, x.usd desc) from (
             select t.id, t.full_name, t.email, t.credits,
-                (select coalesce(sum(p.pesos), 0) from public.topups p where p.teacher_id = t.id and p.status = 'approved') as paid,
-                (select coalesce(sum(c.usd), 0) from public.ai_calls c where c.teacher_id = t.id) as usd
+                (select coalesce(sum(p.pesos), 0) from public.topups p where p.teacher_id = t.id and p.status = 'approved' and p.decided_at >= from_at) as paid,
+                (select coalesce(sum(c.usd), 0) from public.ai_calls c where c.teacher_id = t.id and c.at >= from_at) as usd
             from public.teachers t) x where x.paid > 0 or x.usd > 0), '[]'::jsonb));
 end
 $$;

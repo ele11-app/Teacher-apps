@@ -26,3 +26,7 @@ set role authenticated;
 select pg_temp.check('a balance starts the count again', (public.ilaw_admin_money_add('balance', 8.2, null) ->> 'left_usd')::numeric = 8.2);
 select pg_temp.check('a reload after it is added', (public.ilaw_admin_money_add('reload', 5, 0) ->> 'left_usd')::numeric = 13.2);
 reset role;
+update public.ilaw_settings set money_from = now() + interval '1 minute';
+set role authenticated;
+select pg_temp.check('tests are not counted', (m ->> 'sold_total')::int = 0 and (m ->> 'usd_total')::numeric = 0 and (m ->> 'recent_credits')::int = 0 and jsonb_array_length(m -> 'teachers') = 0 and (m ->> 'left_usd')::numeric = 13.2) from (select public.ilaw_admin_money() m) x;
+reset role;
