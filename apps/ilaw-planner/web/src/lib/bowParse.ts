@@ -369,6 +369,6 @@ export async function lookupStandards(chunks: string[], entry: BowEntry, source?
         resources: t(r.resources),
         assessment: t(r.assessment),
         performanceTask: t(r.performanceTask),
-        v: 4,
+        v: 5,
     };
 }

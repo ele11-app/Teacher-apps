@@ -251,7 +251,10 @@ const refPlaces = (excerpt: string) =>
 
 /** BoW details read with the current reader (performance task kept apart from the assessment). */
 // v4: standards looked up with the competency's term and topic, and checked against it.
-const isCurrentDetails = (e: BowEntry) => !!e.details && (e.details.v || 0) >= 4;
+/** A standard that stops in the middle of a sentence (the BoW continued it on its next page). */
+const isCutStandard = (t: string) => t.trim().length > 60 && /(?:[,;:\u2014-]|\b(?:and|or|the|of|to|in|for|with|by|a|an|at|ng|sa|mga))$/i.test(t.trim());
+// Read again only once more when a standard was cut (v: 5 is the reader that joins the pages).
+const isCurrentDetails = (e: BowEntry) => !!e.details && ((e.details.v || 0) >= 5 || ((e.details.v || 0) === 4 && !isCutStandard(e.details.contentStandard || '') && !isCutStandard(e.details.performanceStandard || '')));
 
 const taskLabel = (key: string) =>
     key === 'test'
@@ -567,7 +570,7 @@ export default function Generator({
 
     /**
      * What the BoW gives for these rows (standards, suggested activities, resources, assessment, performance task).
-     * Rows already read with the current reader (v: 4) are not read again; others are looked up and saved with the BoW.
+     * Rows already read with the current reader are not read again; others are looked up and saved with the BoW.
      * Returns each row's details (the older ones when a lookup fails; null when there are none).
      */
     const refreshDetails = async (rows: BowEntry[]): Promise<(BowDetails | null)[]> => {

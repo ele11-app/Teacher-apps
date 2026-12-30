@@ -621,7 +621,7 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         (ma.resource && (ma.resource.rows.length || ma.resource.texts.length)
             ? '<p><b>' + txt(ma.resource.title || ma.title) + '</b></p>' +
               (ma.resource.rows.length ? '<table><tr>' + ma.resource.headers.map((h) => '<th>' + txt(h) + '</th>').join('') + '</tr>' + ma.resource.rows.map((r) => '<tr>' + r.map((c) => '<td>' + txt(c) + '</td>').join('') + '</tr>').join('') + '</table>' : '') +
-              (ma.resource.texts.length ? list_(ma.resource.texts, true) : '')
+              (ma.resource.texts.length ? list_(ma.resource.texts, !ma.resource.texts.some((t) => /^(?:card|text|passage|problem|kard|teksto)\s*[A-Z0-9]+\b/i.test(t))) : '')
             : '') +
         (ma.resource && ma.resource.answers.length ? '<p><span class="lbl">' + L.activityAnswers + ':</span></p>' + list_(ma.resource.answers, false) : '') +
         (ma.expectedOutput ? '<p><span class="lbl">' + L.expectedOutput + ':</span> ' + txt(ma.expectedOutput) + '</p>' : '') +
