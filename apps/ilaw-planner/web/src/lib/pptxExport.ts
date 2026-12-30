@@ -1045,7 +1045,9 @@ const SCRAPBOOK: Skin = {
         const bw = wt + 1.4;
         if (!art(slide, 'torn-grey.png', left - 0.45, 0.45, bw, bh + 0.2)) slide.addShape('rect', { x: left - 0.3, y: 0.5, w: bw - 0.3, h: bh, fill: { color: '9AA7B4' }, line: { type: 'none' } });
         art(slide, 'clip.png', left - 0.55, 0.12, 0.55, 0.62, { rotate: -8 });
-        if (s.tag) slide.addText(s.tag, { x: left + bw - 0.2, y: 0.62, w: Math.max(1.5, cw - bw + 0.1), h: 0.4, fontFace: SK.head, italic: true, bold: true, fontSize: 13, color: '3A2E28', margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
+        // Beside the title when there is room, else above it (never past the edge of the slide).
+        const beside = cw - bw + 0.1;
+        if (s.tag) slide.addText(s.tag, { ...(beside >= 1.8 ? { x: left + bw - 0.2, y: 0.62, w: beside, h: 0.4 } : { x: left + 0.15, y: 0.14, w: cw - 0.3, h: 0.3 }), fontFace: SK.head, italic: true, bold: true, fontSize: 13, color: '3A2E28', margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
         slide.addText(s.title, { x: left + 0.15, y: 0.55, w: wt + 0.4, h: bh, fontFace: SK.head, italic: true, bold: true, fontSize: fs, color: '2F2A26', margin: 0, valign: 'middle', lineSpacingMultiple: 0.95, objectName: M.title });
         void t;
     },
@@ -1291,10 +1293,13 @@ const HEAD_W: Record<string, number> = {
     a: 667, b: 667, c: 667, d: 667, e: 667, f: 389, g: 667, h: 667, i: 333, j: 333, k: 667, l: 333, m: 1000, n: 667, o: 667, p: 667, q: 667, r: 444, s: 611, t: 444, u: 667, v: 611, w: 944, x: 667, y: 611, z: 556,
     ' ': 333, '-': 333, ':': 333, ',': 333, '.': 333, "'": 278, '?': 611, '!': 333, '(': 389, ')': 389, '&': 833, '/': 278,
 };
+/** Georgia's thin letters are wider than Arial Black's. */
+const SERIF_W: Record<string, number> = { i: 410, l: 400, j: 400, t: 460, f: 420, r: 530, I: 500, J: 680 };
 /** Width of a text in the heavy title font, in points. */
 function headWidth(t: string, fs: number): number {
     let u = 0;
-    for (const ch of t) u += HEAD_W[ch] ?? (/[0-9]/.test(ch) ? 667 : /[A-ZÀ-Þ]/.test(ch) ? 778 : 667);
+    const serif = SK.head === 'Georgia';
+    for (const ch of t) u += (serif && SERIF_W[ch]) || (HEAD_W[ch] ?? (/[0-9]/.test(ch) ? 667 : /[A-ZÀ-Þ]/.test(ch) ? 778 : 667));
     return (u / 1000) * fs * 1.04 * SK.headScale;
 }
 /** Lines a heavy title takes at a size in a box wIn wide; Infinity when one word alone is wider than the box. */
@@ -1840,9 +1845,10 @@ function artCover(slide: Slide, theme: SlideTheme, s: ComposedSlide, picture: st
     SK.card(slide, theme, x, y, w, h);
     const inner = w - 1.0;
     if (s.tag) slide.addText(s.tag.toUpperCase(), { x: x + 0.5, y: y + 0.4, w: inner, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, charSpacing: 2, color: theme.accent, margin: 0, valign: 'middle', fit: 'shrink', objectName: M.tag });
-    const title = layoutCoverTitle(s.title, inner, 3.0);
+    // Measured in the letters it is printed in: capitals are wider.
+    const title = layoutCoverTitle(SK.upper ? s.title.toUpperCase() : s.title, inner, 3.0);
     slide.addText(
-        title.parts.map((p, i) => ({ text: SK.upper ? p.text.toUpperCase() : p.text, options: { fontSize: p.size, color: p.big ? SK.titleColor(theme) : theme.mid || theme.accent, breakLine: i < title.parts.length - 1 } })),
+        title.parts.map((p, i) => ({ text: p.text, options: { fontSize: p.size, color: p.big ? SK.titleColor(theme) : theme.mid || theme.accent, breakLine: i < title.parts.length - 1 } })),
         { x: x + 0.5, y: y + 0.85, w: inner, h: 3.0, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, valign: 'middle', margin: 0, lineSpacingMultiple: 0.95, objectName: M.title },
     );
     SK.ornament(slide, theme, x + 0.5, y + 4.05, 1.6);

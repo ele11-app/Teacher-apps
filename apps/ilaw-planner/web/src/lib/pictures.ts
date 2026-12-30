@@ -318,6 +318,14 @@ export interface PictureCandidate {
     link: string;
 }
 
+const LANGS = 'Tamil|Hindi|Bengali|Telugu|Kannada|Malayalam|Marathi|Gujarati|Punjabi|Urdu|Nepali|Sinhala|Arabic|Persian|Hebrew|Turkish|Russian|Ukrainian|Greek|Chinese|Japanese|Korean|Thai|Lao|Khmer|Burmese|Vietnamese|Indonesian|Malay|German|French|Spanish|Portuguese|Italian|Dutch|Polish|Czech|Slovak|Hungarian|Romanian|Bulgarian|Serbian|Croatian|Slovenian|Swedish|Norwegian|Danish|Finnish|Estonian|Latvian|Lithuanian|Catalan|Basque|Galician|Esperanto|Swahili|Afrikaans|Macedonian|Armenian|Georgian|Kazakh';
+const OTHER_LANGUAGE = new RegExp('\\b(?:' + LANGS + ')[- ]language\\b|\\b(?:in|SVG|diagrams?|version|labels?)[ :(]+(?:' + LANGS + ')\\b|\\((?:' + LANGS + ')\\)', 'i');
+const LANGUAGE_FILE = /[-_ .(](?:ta|hi|bn|te|kn|ml|mr|gu|pa|ur|ne|si|ar|fa|he|tr|ru|uk|el|zh|ja|ko|th|lo|km|vi|id|ms|de|fr|es|pt|it|nl|pl|cs|sk|hu|ro|bg|sr|hr|sl|sv|nb|fi|et|lv|lt|ca|eu|gl|eo|mk|hy|ka|kk)\)?\.(?:svg|png|jpe?g|gif|webp)$/;
+/** A picture whose name says that its labels are in another language ("Cyclone-ta.svg", "Water cycle in German", a Tamil title). */
+export function otherLanguage(name: string, categories = ''): boolean {
+    return /[\u0370-\u1cff\u2e80-\ud7ff\uf900-\ufdff\ufe70-\ufeff]{2,}/.test(name) || LANGUAGE_FILE.test(name.trim()) || OTHER_LANGUAGE.test(name) || OTHER_LANGUAGE.test(categories);
+}
+
 /** Up to `max` usable Wikimedia Commons results (pictures only, at least 300 px wide). */
 async function commonsCandidates(query: string, max: number): Promise<PictureCandidate[]> {
     const url =
@@ -328,7 +336,7 @@ async function commonsCandidates(query: string, max: number): Promise<PictureCan
         MAX_SIDE;
     const res = await fetchWithTimeout(url, 12000);
     if (!res.ok) return [];
-    const data = (await res.json()) as { query?: { pages?: Record<string, { index?: number; imageinfo?: Record<string, unknown>[] }> } };
+    const data = (await res.json()) as { query?: { pages?: Record<string, { index?: number; title?: string; imageinfo?: Record<string, unknown>[] }> } };
     const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
     const out: PictureCandidate[] = [];
     for (const pg of pages) {
@@ -342,6 +350,7 @@ async function commonsCandidates(query: string, max: number): Promise<PictureCan
         const oh = Number(ii.height || 0);
         const meta = (ii.extmetadata || {}) as Record<string, { value?: string }>;
         const v = (k: string) => (meta[k] && meta[k].value ? String(meta[k].value) : '');
+        if (otherLanguage(String(pg.title || ''), v('Categories'))) continue;
         out.push({
             // Commons makes any width on request: a small one is enough for the check.
             thumbUrl: full.replace('/' + MAX_SIDE + 'px-', '/330px-'),
@@ -368,7 +377,7 @@ async function openverseCandidates(query: string, max: number): Promise<PictureC
         if (out.length >= max) break;
         const thumb = String(r.thumbnail || '');
         const full = String(r.url || '');
-        if (!thumb && !full) continue;
+        if ((!thumb && !full) || otherLanguage(String(r.title || ''))) continue;
         const lic = String(r.license || '');
         const licLabel = lic ? (lic === 'cc0' || lic === 'pdm' ? lic.toUpperCase() : 'CC ' + lic.toUpperCase() + (r.license_version ? ' ' + r.license_version : '')) : '';
         const ow = Number(r.width || 0);

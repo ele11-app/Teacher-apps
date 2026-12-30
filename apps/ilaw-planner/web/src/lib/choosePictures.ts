@@ -20,6 +20,10 @@ export interface PictureNeed {
     big?: boolean;
 }
 
+/** Said with every picture the AI checks: a diagram labeled in Tamil or German teaches our learners nothing. */
+const READABLE = 'any words in the picture must be in English or Filipino: answer 0 for a picture with labels or titles in another language or script';
+const whereUsed = (context: string) => context.slice(0, 120) + '; ' + READABLE;
+
 export interface LessonInfo {
     gradeLevel: string;
     learningArea: string;
@@ -56,7 +60,7 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
                     gradeLevel: lesson.gradeLevel,
                     learningArea: lesson.learningArea,
                     topic: lesson.topic,
-                    items: lists.map((l) => ({ id: l.need.id, subject: l.need.subject, context: l.need.context, images: l.images })),
+                    items: lists.map((l) => ({ id: l.need.id, subject: l.need.subject, context: whereUsed(l.need.context), images: l.images })),
                 }),
             );
             picks = Array.isArray(res.picks) ? res.picks : [];
@@ -128,7 +132,7 @@ export async function recheckPictures(needs: RecheckNeed[], lesson: LessonInfo, 
                 gradeLevel: lesson.gradeLevel,
                 learningArea: lesson.learningArea,
                 topic: lesson.topic,
-                items: batch.map((l) => ({ id: l.need.id, subject: l.need.subject, context: l.need.context, images: l.images })),
+                items: batch.map((l) => ({ id: l.need.id, subject: l.need.subject, context: whereUsed(l.need.context), images: l.images })),
             }),
         );
         const picks = Array.isArray(res.picks) ? res.picks : [];

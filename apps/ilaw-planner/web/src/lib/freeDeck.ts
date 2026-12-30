@@ -8,6 +8,7 @@ import { SLIDE_LAYOUTS, answerLines, guessTheme, splitAnswer, themeById, withPar
 import type { ComposedSlide, SlideLayout } from './slides';
 import { decodePictures, deckFromSlides, finishDeck, loadDesignArt, slidePictures } from './pptxExport';
 import { lessonArt } from './lessonArt';
+import { mathDeep } from './mathText';
 import { photoMainColor, themeFromColor } from './palette';
 import type { DesignId } from './designs';
 
@@ -59,7 +60,8 @@ export function readFreeDeck(raw: unknown): FreeDeck {
         .filter((x) => x.title || x.question || x.bullets.length)
         .slice(0, 60);
     if (slides.length < 3) throw new Error('The presentation came back nearly empty. Please try again.');
-    return {
+    // Formulas as a textbook prints them, also when the AI typed m^2.
+    return mathDeep<FreeDeck>({
         title: s(o.title, 160) || 'Presentation',
         subtitle: s(o.subtitle, 200),
         subject: s(o.subject, 80),
@@ -69,7 +71,7 @@ export function readFreeDeck(raw: unknown): FreeDeck {
         boardPictureSearches: sa(o.boardPictureSearches, 3, 80),
         parts: parts.length ? parts : [{ name: 'Presentation', minutes: 0 }],
         slides,
-    };
+    });
 }
 
 /** Parts where the teacher explains or models (their step lists appear one step per click). */
