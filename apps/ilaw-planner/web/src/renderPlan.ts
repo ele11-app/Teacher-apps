@@ -847,7 +847,7 @@ function renderItem(item: TestItem, L: Labels): string {
             '</tbody></table>';
     } else if (isOpen(item)) {
         // One line for a short answer ("Typhoon"), three for an explanation.
-        body += '<div class="line"></div>'.repeat(item.answer.trim() && item.answer.trim().split(/\s+/).length <= 4 ? 1 : 3);
+        body += '<div class="line"></div>'.repeat(item.answer.trim() && item.answer.replace(/\(.*?\)/g, '').trim().split(/\s+/).length <= 4 ? 1 : 3);
     } else {
         body += '<div class="line" style="width:60%"></div>';
     }
