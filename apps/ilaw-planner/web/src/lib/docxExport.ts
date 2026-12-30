@@ -1,8 +1,9 @@
 // Converts the on-screen plan (including the teacher's edits) into a real Word (.docx) file.
-import type { IRunOptions, MathComponent, Paragraph, ParagraphChild, Table, TableCell, TableRow } from 'docx';
+import type { IRunOptions, Paragraph, ParagraphChild, Table, TableCell, TableRow } from 'docx';
 import type { PaperKey } from './exportDoc';
-import { parseMath } from './mathRender';
-import type { MathNode } from './mathRender';
+import { WORD_MARK, lowerWordMath, mathPngs } from './mathDraw';
+import type { MathPng } from './mathDraw';
+import { mathLinear } from './mathText';
 
 type Docx = typeof import('docx');
 type Block = Paragraph | Table;
@@ -34,7 +35,7 @@ class Converter {
     private contentWidth: number;
     private lineCount = 0;
 
-    constructor(d: Docx, contentWidth: number) {
+    constructor(d: Docx, contentWidth: number, private formulas: Map<string, MathPng>) {
         this.d = d;
         this.contentWidth = contentWidth;
     }
@@ -56,7 +57,12 @@ class Converter {
         }
         const formula = node.classList.contains('mx') ? node.getAttribute('data-m') : null;
         if (formula) {
-            out.push(new d.Math({ children: this.math(parseMath(formula)) }));
+            const pic = this.formulas.get(formula);
+            const pt = (style.size || BODY_SIZE) / 2;
+            const words = mathLinear(formula);
+            // a drawn picture on the line of the text (Word's own equations need a font that phones do not have)
+            if (pic) out.push(new d.ImageRun({ type: 'png', data: pic.data, transformation: { width: (pic.w * pt * 96) / 72, height: ((pic.h + pic.d) * pt * 96) / 72 }, altText: { name: 'Formula', title: 'Formula', description: WORD_MARK + Math.round(pic.d * pt * 2) + '|' + words } }));
+            else out.push(new d.TextRun({ text: words, ...this.runOpts(style) }));
             return;
         }
         const next: RunStyle = { ...style };
@@ -69,25 +75,6 @@ class Converter {
         }
         node.childNodes.forEach((c) => this.runs(c, next, out));
         if (node.classList.contains('ltr')) out.push(new d.TextRun({ text: '   ' }));
-    }
-
-    /** A formula as a Word equation the teacher can edit. */
-    private math(n: MathNode[]): MathComponent[] {
-        const d = this.d;
-        const out: MathComponent[] = [];
-        n.forEach((x, i) => {
-            const next = n[i + 1];
-            if (x.t === 'text') {
-                // an exponent goes on the last letter, number or bracket before it
-                const m = next && next.t === 'sup' ? x.v.match(/^([\s\S]*?)(\([^()]*\)|\S)$/) : null;
-                if (m ? m[1] : x.v) out.push(new d.MathRun(m ? m[1] : x.v));
-                if (m && next.t === 'sup') out.push(new d.MathSuperScript({ children: [new d.MathRun(m[2])], superScript: this.math(next.a) }));
-            }
-            else if (x.t === 'frac') out.push(new d.MathFraction({ numerator: this.math(x.a), denominator: this.math(x.b) }));
-            else if (x.t === 'root') out.push(new d.MathRadical({ children: this.math(x.a), degree: x.n ? [new d.MathRun(x.n.normalize('NFKC'))] : undefined }));
-            else if (!i || n[i - 1].t !== 'text') out.push(new d.MathSuperScript({ children: [new d.MathRun('')], superScript: this.math(x.a) }));
-        });
-        return out;
     }
 
     private runOpts(style: RunStyle): IRunOptions {
@@ -418,7 +405,7 @@ export async function buildDocx(el: HTMLElement, title: string, paper: PaperKey)
     const d = await import('docx');
     const page = PAGE[paper];
     const contentWidth = page.w - 2 * MARGIN;
-    const conv = new Converter(d, contentWidth);
+    const conv = new Converter(d, contentWidth, await mathPngs(el));
     const children = conv.blocks(el);
     const doc = new d.Document({
         creator: 'ILAW Lesson Plan Generator',
@@ -444,7 +431,7 @@ export async function buildDocx(el: HTMLElement, title: string, paper: PaperKey)
             },
         ],
     });
-    return d.Packer.toBlob(doc);
+    return lowerWordMath(await d.Packer.toBlob(doc));
 }
 
 /** Build a .docx from the plan element and download it. */

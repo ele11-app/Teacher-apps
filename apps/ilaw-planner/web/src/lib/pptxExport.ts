@@ -1,6 +1,7 @@
 // Builds the PowerPoint (.pptx) of one session in the browser from composeDeck (no AI, nothing sent anywhere).
 import { mathDeep, mathLinear } from './mathText';
-import { mathSlideXml } from './mathRender';
+import { drawSlidesMath } from './mathDraw';
+import { hasDrawnMath } from './mathTex';
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
@@ -53,8 +54,8 @@ const GRAY = '64748B';
 type Slide = PptxGenJS.Slide;
 type TextRun = PptxGenJS.TextProps;
 
-/** Extra lines a stacked fraction needs (a fraction inside a fraction needs more). */
-const tall = (t: string) => (/\}\s*\/\s*\{/.test(t) ? (/\{[^{}]*\{|\}\s*\}/.test(t) ? 1.6 : 0.9) : 0);
+/** Extra lines a drawn formula needs (a fraction, a sum with limits; more for a fraction in a fraction or a matrix). */
+const tall = (t: string) => (!hasDrawnMath(t) ? 0 : /\\begin|\{[^{}]*\{[^{}]*\}\s*\/|frac[^\\]*\\[dt]?frac\{[^{}]*\\/.test(t) ? 1.8 : /\}\s*\/\s*\{|\\[dt]?frac|\\sum|\\int|\\lim|\\prod|\\[dt]?binom/.test(t) ? 1.3 : 0.2);
 
 /** Largest font size (pt) at which the paragraphs fit the box (estimated: wrapped lines x line height). */
 function fitSize(paras: string[], wIn: number, hIn: number, max: number, min: number, spaceAfter = 8): number {
@@ -2516,9 +2517,11 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
     try {
         const zip = await JSZip.loadAsync(data);
         const names = Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+        for (const n of names) zip.file(n, grayPictures(fixTablePositions(cleanShapes(cleanXml(await zip.file(n)!.async('string'))))));
+        await drawSlidesMath(zip);
         for (const n of names) {
             const xml = await zip.file(n)!.async('string');
-            zip.file(n, mathSlideXml(animateSlideXml(grayPictures(fixTablePositions(cleanShapes(cleanXml(xml)))), style === 'journey' ? 900 : 1000)));
+            zip.file(n, animateSlideXml(xml, style === 'journey' ? 900 : 1000));
         }
         // The package index lists only parts that are in the file (pptxgenjs adds entries for masters it never writes).
         const ct = zip.file('[Content_Types].xml');
@@ -2528,7 +2531,7 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
         }
         // Speaker notes and the presentation's own details are cleaned too.
         for (const n of Object.keys(zip.files).filter((x) => /^(ppt\/notesSlides\/notesSlide\d+|docProps\/(core|app))\.xml$/.test(x))) {
-            zip.file(n, cleanXml(await zip.file(n)!.async('string')).replace(/>[^<]*[{√][^<]*</g, (x) => '>' + mathLinear(x.slice(1, -1)) + '<'));
+            zip.file(n, cleanXml(await zip.file(n)!.async('string')).replace(/>[^<]*[{⟦][^<]*</g, (x) => '>' + mathLinear(x.slice(1, -1)) + '<'));
         }
         try {
             const media = Object.keys(zip.files).filter((n) => /^ppt\/media\/[^/]+$/.test(n));

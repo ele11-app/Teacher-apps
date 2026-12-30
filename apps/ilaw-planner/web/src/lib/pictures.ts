@@ -1,5 +1,7 @@
 // Pictures for the visual aids: found online (free-to-use photos with credit) or drawn by AI, kept on this device.
 
+import { stripMath } from './mathDraw';
+
 // ---------- Device store (IndexedDB; images are too big for the plan list in localStorage) ----------
 
 const DB_NAME = 'ilaw-pictures';
@@ -527,12 +529,13 @@ export async function downloadCandidate(c: PictureCandidate, big = false): Promi
 
 /** Saved plan HTML without the image data (the images stay in the device store and are put back when the plan opens). */
 export function stripPictureData(html: string): string {
-    if (html.indexOf('data-pic-id') < 0) return html;
+    if (html.indexOf('data-pic-id') < 0 && html.indexOf('data-m=') < 0) return html;
     const tpl = document.createElement('template');
     tpl.innerHTML = html;
     tpl.content.querySelectorAll('img[data-pic-id]').forEach((img) => {
         if ((img.getAttribute('src') || '').startsWith('data:')) img.removeAttribute('src');
     });
+    stripMath(tpl.content);
     return tpl.innerHTML;
 }
 

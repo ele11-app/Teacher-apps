@@ -296,8 +296,13 @@ export function readFrame(raw: unknown): FrameIn {
 // ---------- prompt builders ----------
 
 /** How formulas are written everywhere. */
-export const MATH_RULE =
-    'MATH AND SCIENCE NOTATION: Write formulas the way they appear in a textbook, with real characters: x², 10⁻³, m/s², v₀, H₂O, √, ×, ÷, ½, ≤, π. Write every fraction with a numerator and a denominator as {top}/{bottom}, which the app draws stacked, e.g. {3}/{4}, v = {d}/{t}, x = {−b ± √(b² − 4ac)}/{2a}; keep units on one line (m/s, kg/m³) and put everything under a root sign in round brackets: √(x + 1), ³√(27). An exponent that is a fraction or a longer expression: x^{2/3}. Never use *, _ or LaTeX in any text (only a "formula" field that the app calculates keeps ^ and *).';
+export const MATH_RULE = [
+    'MATH AND SCIENCE NOTATION, exactly as in a textbook:',
+    '(a) Simple formulas with real characters: x², 10⁻³, m/s², v₀, H₂O, Fe³⁺, SO₄²⁻, ½, ×, ÷, ±, ≤, ≠, π, θ, °, →, ⇌. Units stay on one line and upright with a space before them (8 m/s, 9.8 m/s², 1000 kg/m³). Isotopes: ¹⁴C.',
+    '(b) A formula with a fraction, a root, a sum, a limit, an integral, a matrix, a system of equations, a bar or an arrow over a letter, or an exponent that is itself an expression: LaTeX between \\( and \\), the WHOLE formula in one pair, e.g. \\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\), \\(KE = \\frac{1}{2}mv^2\\), \\(\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}\\), \\(\\sqrt[3]{27} = 3\\), \\(\\bar{x} = \\frac{\\sum x}{n}\\), \\(\\lim_{x \\to 2} (x + 3) = 5\\), \\(\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}\\); units inside it as \\text{ m/s}. Write each backslash twice in the JSON.',
+    '(c) Never ^, _, * or sqrt() outside LaTeX, never LaTeX in a title or a search phrase; only a "formula" field that the app calculates keeps ^ and *.',
+    '(d) CORRECT: substitute the given values, compute every step again, keep the units through each step, round only at the end and say so (≈), and balance every chemical equation (same number of each atom and same total charge on both sides).',
+].join(' ');
 
 export function systemPrompt(language: string): string {
     const lang = language === 'Filipino'

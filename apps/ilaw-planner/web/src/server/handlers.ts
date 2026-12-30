@@ -1,6 +1,7 @@
 // Runs inside the app (see src/lib/api.ts): the AI requests go straight from
 // the phone to Google Gemini with the teacher's own free key.
 import { json, error } from './sdk';
+import { wrongMath } from '../lib/mathCheck';
 import { AiBusyError, AiQuotaError, AiSetupError, aiClaudeStatus, aiImage, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
 import type { JsonOpts } from './llm';
 import type { RouterContext, RouterResponse } from './sdk';
@@ -109,8 +110,26 @@ function claudeOf(body: Record<string, unknown>): string {
 }
 
 /** A structured answer from the app's AI (Gemini when a key is set; see llm.ts). */
-function generateJson(opts: JsonOpts): Promise<unknown> {
-    return aiJson(opts);
+async function generateJson(opts: JsonOpts): Promise<unknown> {
+    const first = await aiJson(opts);
+    if (!opts.stack) return first;
+    // Lessons with calculations or chemical equations: what does not come out right is solved again, once.
+    const wrong = wrongMath(first);
+    if (!wrong.length) return first;
+    try {
+        const second = await aiJson({
+            ...opts,
+            fresh: true,
+            prompt:
+                opts.prompt +
+                '\n\nCHECK YOUR MATH: your last draft had lines that do not come out right when computed or balanced again:\n' +
+                wrong.map((x) => '- ' + x).join('\n') +
+                '\nSolve every problem again step by step and write the whole answer again with correct values everywhere (question, steps, answer key). Only a line that is wrong on purpose (a misconception, an error to find, an equation learners must balance) stays as it is.',
+        });
+        return wrongMath(second).length < wrong.length ? second : first;
+    } catch {
+        return first;
+    }
 }
 
 function bodyOf(ctx: RouterContext): Record<string, unknown> {
@@ -635,7 +654,7 @@ export async function handleFreeDeck(ctx: RouterContext): Promise<RouterResponse
     if (mode === 'prompt' && request.trim().length < 5) return error('Write what the presentation is about.', 400);
     const str = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
     try {
-        const deck = await aiJson({
+        const deck = await generateJson({
             system: 'You are an expert Filipino teacher and presentation designer. You turn lesson plans and requests into clear, accurate classroom slides.',
             prompt: freeDeckPrompt({ mode, text, request, language: str(body.language, 20), grade: str(body.gradeLevel, 40), subject: str(body.subject, 80), slides: typeof body.slides === 'number' ? body.slides : 0 }),
             schema: FREE_DECK_SCHEMA,

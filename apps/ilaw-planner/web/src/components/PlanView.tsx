@@ -6,6 +6,7 @@ import { PAPERS } from '../lib/exportDoc';
 import { downloadDocx } from '../lib/docxExport';
 import { downloadIms, findIms } from '../lib/ims';
 import type { ImItem } from '../lib/ims';
+import { drawMath } from '../lib/mathDraw';
 import { hydratePictures } from '../lib/pictures';
 import type { PaperKey } from '../lib/exportDoc';
 import { Notice, Spinner } from './ui';
@@ -87,6 +88,7 @@ export default function PlanView(props: Props) {
         docRef.current.innerHTML = html;
         // Saved plans keep only picture ids: put the images back.
         hydratePictures(docRef.current, props.pictures);
+        void drawMath(docRef.current);
         setIms(findIms(docRef.current));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [html, docRef]);

@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   base: './',
+  // MathJax asks for its version this way (else it looks for Node's require).
+  define: { PACKAGE_VERSION: JSON.stringify('3.2.2') },
   build: {
     outDir: 'dist',
     sourcemap: false,
