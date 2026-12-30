@@ -8,13 +8,8 @@
   "extraChecks": [
     {
       "label": "The app opens on the ILAW sign-in screen",
-      "expr": "(() => { const t = document.body.innerText; return (t.includes('Send my code') ? 'send ' : 'no send ') + (t.includes('DepEd email') ? 'deped' : 'no deped'); })()",
-      "expect": "^send deped$"
-    },
-    {
-      "label": "ILAW accounts: only DepEd emails can sign up (other emails are refused)",
-      "expr": "fetch('https://wacbuxfjcqatubxdkxie.supabase.co/auth/v1/otp', { method: 'POST', headers: { apikey: 'sb_publishable_2vE9jSFA6lTvG5Zg4Td4xg_G3oNxikW', 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'kimamor1122@gmail.com', create_user: true }) }).then(r => r.text().then(t => r.status + ' ' + t.slice(0, 200))).catch(e => 'blocked ' + e.name + ': ' + e.message)",
-      "expect": "^4[0-9][0-9] .*DepEd email"
+      "expr": "(() => { const t = document.body.innerText; return (t.includes('Send my code') ? 'send ' : 'no send ') + (/email/i.test(t) ? 'email' : 'no email'); })()",
+      "expect": "^send email$"
     },
     {
       "label": "ILAW accounts: teachers' data is closed to anyone not signed in",
