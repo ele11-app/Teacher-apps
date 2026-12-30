@@ -310,8 +310,9 @@ function feedLines(text: string, onEvent: (d: unknown) => void): void {
  * as long as pieces keep coming: a long answer that is still being written is never cut off by a clock, and one that
  * stalls (nothing for 30 seconds) is noticed at once. An answer sent whole (not streamed) is read too.
  */
-async function postStream(url: string, init: RequestInit, firstMs: number, onEvent: (d: unknown) => void, totalMs = TOTAL_MS): Promise<Response> {
+async function postStream(url: string, init: RequestInit, firstMs: number, onEvent: (d: unknown) => void, totalMs = TOTAL_MS, stop?: AbortSignal): Promise<Response> {
     const ctl = new AbortController();
+    if (stop) stop.addEventListener('abort', () => ctl.abort());
     let timer = setTimeout(() => ctl.abort(), Math.max(1000, firstMs));
     const total = setTimeout(() => ctl.abort(), Math.max(1000, Math.min(TOTAL_MS, totalMs)));
     const arm = () => {
@@ -470,6 +471,12 @@ interface GeminiReq {
     run?: string;
     /** The time (ms) when the answer must be there: ILAW's server is stopped after some minutes. */
     until?: number;
+    /** Two requests race (see raced): told the model being asked, told when its answer starts, and stopped when the other one won. */
+    onModel?: (model: string) => void;
+    onFirst?: () => void;
+    stop?: AbortSignal;
+    /** The second of the two: another full Flash model than this one, never a lighter one. */
+    otherThan?: string;
 }
 
 /** What is left until `until`, or no limit. */
@@ -502,6 +509,10 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     const hit = modelCache.get(tag);
     const chosen = req.model && req.prefer !== 'lite' && hit && hit.names.includes(req.model) && !isBusy(req.model) && !isGone(req.model) ? req.model : '';
     if (chosen) models = [chosen, ...models.filter((m) => m !== chosen)];
+    if (req.otherThan) {
+        models = models.filter((m) => !/lite|latest/.test(m) && m !== req.otherThan && !isBusy(m));
+        if (!models.length) throw new Error('No other model.');
+    }
     // A model that thinks a little (3.8 Flash) gets a little more time.
     const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
     // The stronger Gemini 4 models think longer before they write.
@@ -531,6 +542,8 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         if (tc) generationConfig.thinkingConfig = tc;
         const body: Record<string, unknown> = { contents: [{ role: 'user', parts }], generationConfig };
         if (req.system) body.systemInstruction = { parts: [{ text: req.system }] };
+        if (req.stop && req.stop.aborted) throw new Error('STOPPED');
+        if (req.onModel) req.onModel(models[i]);
         let res: Response;
         const t0 = Date.now();
         const done = (ok: boolean, why?: string, detail?: string, tok?: { inTok: number; outTok: number }) =>
@@ -559,13 +572,20 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
                     const c = (d.candidates || [])[0];
                     if (c) {
                         streamed += ((c.content && c.content.parts) || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+                        if (streamed && req.onFirst) req.onFirst();
                         if (c.finishReason) finish = c.finishReason;
                     }
                     if (d.usageMetadata) usage = d.usageMetadata;
                 },
                 leftOf(req.until),
+                req.stop,
             );
         } catch (e) {
+            // The other request answered first: this model did nothing wrong.
+            if (req.stop && req.stop.aborted) {
+                done(false, 'other', 'another model answered first', { inTok: usage.promptTokenCount || 0, outTok: (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0) });
+                throw new Error('STOPPED');
+            }
             const timedOut = (e as Error).message === 'TIMEOUT';
             // Nothing came at all while a big answer format was in use: the format is the likely cause. Ask the same
             // model again at once with the format as text (remembered for next time).
@@ -651,6 +671,52 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         throw err;
     }
     throw fromAi(lastErr || new Error('TIMEOUT'), 'Gemini');
+}
+
+/** How long the first model may stay silent before another one is asked too; a careful check thinks longer first. */
+const RACE_MS = 9000;
+const RACE_CAREFUL_MS = 35000;
+
+/**
+ * On ILAW's server (a paid key): when the model has not started to answer, another full Flash model is asked the same
+ * thing and the first complete answer is used, so one crowded model does not hold up the whole plan.
+ */
+function raced(key: string, req: GeminiReq): Promise<string> {
+    if (!req.run || req.prefer === 'lite') return gemini(key, req);
+    return new Promise<string>((resolve, reject) => {
+        const a = new AbortController();
+        const b = new AbortController();
+        let model = '';
+        let over = false;
+        let second = false;
+        let failed: unknown = null;
+        const win = (t: string, other: AbortController) => {
+            if (over) return;
+            over = true;
+            clearTimeout(timer);
+            other.abort();
+            resolve(t);
+        };
+        const timer = setTimeout(() => {
+            if (over || !model) return;
+            second = true;
+            gemini(key, { ...req, otherThan: model, stop: b.signal }).then(
+                (t) => win(t, a),
+                () => {
+                    second = false;
+                    if (failed && !over) reject(failed);
+                },
+            );
+        }, req.careful ? RACE_CAREFUL_MS : RACE_MS);
+        gemini(key, { ...req, onModel: (m) => (model = m), onFirst: () => clearTimeout(timer), stop: a.signal }).then(
+            (t) => win(t, b),
+            (e) => {
+                clearTimeout(timer);
+                failed = e;
+                if (!second && !over) reject(e);
+            },
+        );
+    });
 }
 
 // ---------- Claude (optional, paid: the teacher's own key from platform.claude.com) ----------
@@ -914,7 +980,7 @@ async function ask(key: string, claudeKey: string, req: GeminiReq): Promise<stri
 async function askRead<T>(key: string, claudeKey: string, req: GeminiReq, read: (text: string) => T): Promise<T> {
     const viaGemini = async () => {
         try {
-            return read(await gemini(key, req));
+            return read(await raced(key, req));
         } catch (e) {
             throw fromAi(e, 'Gemini');
         }

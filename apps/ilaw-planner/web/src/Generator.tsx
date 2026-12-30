@@ -25,7 +25,7 @@ import type {
 } from './types';
 import { DEFAULT_FORM, MATERIALS, STRATEGY_FROM_STYLE, sessionCountOf, testMinutesOf } from './options';
 import { readStrategies } from './server/strategies';
-import { flowGaps, gapNames, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
+import { flowGaps, gapNames, isOrderNote, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
 import type { Gap } from './lib/strategies';
 import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
 import { creditsOn, creditsReady, lessonFor, newLesson, refreshCredits, unitsOfPlan } from './lib/credits';
@@ -69,7 +69,7 @@ const GRID_DRAWING = 'map-3';
 import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
-import { checkSession, checkWhole } from './lib/checkWork';
+import { checkSession, finishWhole, solveWhole } from './lib/checkWork';
 import type { ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
 import { tidyPlan, tidySession } from './lib/questions';
@@ -1400,10 +1400,11 @@ export default function Generator({
                 // The check may have fixed what the teacher's strategies still lacked: look again.
                 const ids = strategiesFor(fr, snap.form, i);
                 if (ids.length) {
-                    const all = [...materialsGaps(now.mats, ids), ...flowGaps(sp, ids, now.mats)];
+                    const all = [...materialsGaps(now.mats, ids), ...flowGaps(sp, ids, now.mats)].filter((g) => !isOrderNote(g));
                     sp.strategyGaps = majorOf(all);
                     sp.strategyNotes = minorOf(all);
                 }
+                sessionFixes.push(...res.applied.map((a) => 'Session ' + i + ', ' + a.where + ': ' + a.problem));
                 finished[i - 1] = sp;
                 setSessions((prev) => {
                     const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
@@ -1427,6 +1428,12 @@ export default function Generator({
                 updateTask(key, { status: 'error', error: 'Final check of Session ' + i + ': ' + (e as Error).message + ' The session itself is complete; retry to check it.' });
             }
         };
+
+        // The test and the intentions are checked while the sessions are: both need only what is already written.
+        const draftDone: (() => void)[] = [];
+        const drafts = Array.from({ length: n }, (_, j) => new Promise<void>((r) => (run.includes('s' + (j + 1)) ? (draftDone[j] = r) : r())));
+        const wrote = (i: number) => draftDone[i - 1] && draftDone[i - 1]();
+        const sessionFixes: string[] = [];
 
         const sessionJobs = run
             .filter((k) => /^s\d+$/.test(k))
@@ -1553,6 +1560,7 @@ export default function Generator({
                         copy[i - 1] = sp;
                         return copy;
                     });
+                    wrote(i);
                     updateTask(k, { status: 'done', note: undefined });
                     // The PowerPoint follows the finished lesson flow; the support and extension sheets follow its differentiation.
                     const [dk, df] = await Promise.all([
@@ -1563,6 +1571,7 @@ export default function Generator({
                     // Last, the final check of the whole session, so all its parts agree.
                     if (run.includes('r' + i)) await reviewSession(i, { sp, mats, deck: dk || null, diff: df || null, game });
                 } catch (e) {
+                    wrote(i);
                     updateTask(k, { status: 'error', error: (e as Error).message });
                     if (run.includes('g' + i) && !games[i - 1]) updateTask('g' + i, { status: 'error', error: 'The group activity waits for Session ' + i + '. Use "Retry failed parts".' });
                     if (run.includes('p' + i)) {
@@ -1666,7 +1675,17 @@ export default function Generator({
         // paid key), every session can be made at once.
         // A paid Gemini key: every session at once.
         const pool = geminiPaid() && !creditsOn() ? Math.max(5, sessionJobs.length + keptJobs.length) : creditsOn() || claudeOn() || Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
-        await Promise.all([runPool([...sessionJobs, ...keptJobs], pool), testJob(), ptJob()]);
+        const testMade = testJob();
+        const wholeAsk = { lesson: snap.lesson, input, fresh };
+        const solved = (async () => {
+            if (!run.includes('whole')) return null;
+            await Promise.all([...drafts, testMade]);
+            if (finished.some((x) => !x) || (snap.form.includeTest && !test)) return null;
+            updateTask('whole', { status: 'running', error: undefined });
+            return solveWhole({ frame: fr, assessment: test, last: null }, finished.slice(), wholeAsk);
+        })();
+        solved.catch(() => undefined); // told below
+        await Promise.all([runPool([...sessionJobs, ...keptJobs], pool), testMade, ptJob()]);
 
         // Last of all: the intentions, the preparation and the test, against what the finished sessions really teach.
         if (run.includes('whole')) {
@@ -1675,7 +1694,15 @@ export default function Generator({
                 updateTask('whole', { status: 'error', error: 'The last check waits for the parts above. Use "Retry failed parts".' });
             } else {
                 try {
-                    const r = await checkWhole({ frame: fr, assessment: test, last: finished[n - 1] }, finished, { lesson: snap.lesson, input, fresh });
+                    const one = await solved;
+                    const start = { ...(one ? one.value : { frame: fr, assessment: test }), last: finished[n - 1] };
+                    const early = one ? one.applied : [];
+                    // The careful corrections stay even when this short last look cannot be made.
+                    const two = await finishWhole(start, finished, [...early.map((a) => a.where + ': ' + a.problem), ...sessionFixes], wholeAsk).catch((e) => {
+                        if (!early.length) throw e;
+                        return { value: start, applied: [] };
+                    });
+                    const r = { value: two.value, applied: [...early, ...two.applied] };
                     if (r.applied.length) {
                         setFrame(r.value.frame);
                         if (r.value.assessment) setAssessment(r.value.assessment);

@@ -458,8 +458,9 @@ function feedLines(text, onEvent) {
 * as long as pieces keep coming: a long answer that is still being written is never cut off by a clock, and one that
 * stalls (nothing for 30 seconds) is noticed at once. An answer sent whole (not streamed) is read too.
 */
-async function postStream(url, init, firstMs, onEvent, totalMs = TOTAL_MS) {
+async function postStream(url, init, firstMs, onEvent, totalMs = TOTAL_MS, stop) {
 	const ctl = new AbortController();
+	if (stop) stop.addEventListener("abort", () => ctl.abort());
 	let timer = setTimeout(() => ctl.abort(), Math.max(1e3, firstMs));
 	const total = setTimeout(() => ctl.abort(), Math.max(1e3, Math.min(TOTAL_MS, totalMs)));
 	const arm = () => {
@@ -613,6 +614,10 @@ async function gemini(key, req) {
 	const hit = modelCache.get(tag);
 	const chosen = req.model && req.prefer !== "lite" && hit && hit.names.includes(req.model) && !isBusy(req.model) && !isGone(req.model) ? req.model : "";
 	if (chosen) models = [chosen, ...models.filter((m) => m !== chosen)];
+	if (req.otherThan) {
+		models = models.filter((m) => !/lite|latest/.test(m) && m !== req.otherThan && !isBusy(m));
+		if (!models.length) throw new Error("No other model.");
+	}
 	const thinks = models.length > 0 && ["low", "none"].includes(thinkFor(models[0]));
 	const slowThinker = models.length > 0 && /^gemini-4-(neon|carbon|argon)/.test(models[0]);
 	let deadline = capped(start + timeLimit(req.maxTokens) + (req.careful ? 45e3 : thinks ? 15e3 : 0) + (slowThinker ? 6e4 : 0));
@@ -640,6 +645,8 @@ async function gemini(key, req) {
 			generationConfig
 		};
 		if (req.system) body.systemInstruction = { parts: [{ text: req.system }] };
+		if (req.stop && req.stop.aborted) throw new Error("STOPPED");
+		if (req.onModel) req.onModel(models[i]);
 		let res;
 		const t0 = Date.now();
 		const done = (ok, why, detail, tok) => logCall({
@@ -672,11 +679,19 @@ async function gemini(key, req) {
 				const c = (d.candidates || [])[0];
 				if (c) {
 					streamed += (c.content && c.content.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
+					if (streamed && req.onFirst) req.onFirst();
 					if (c.finishReason) finish = c.finishReason;
 				}
 				if (d.usageMetadata) usage = d.usageMetadata;
-			}, leftOf(req.until));
+			}, leftOf(req.until), req.stop);
 		} catch (e) {
+			if (req.stop && req.stop.aborted) {
+				done(false, "other", "another model answered first", {
+					inTok: usage.promptTokenCount || 0,
+					outTok: (usage.candidatesTokenCount || 0) + (usage.thoughtsTokenCount || 0)
+				});
+				throw new Error("STOPPED");
+			}
 			const timedOut = e.message === "TIMEOUT";
 			if (timedOut && useSchema && !streamed && !shaky(models[i]) && budget >= left - 1e3) {
 				done(false, "slow", "answer format too slow to prepare; asked as text");
@@ -753,6 +768,53 @@ async function gemini(key, req) {
 		throw err;
 	}
 	throw fromAi(lastErr || /* @__PURE__ */ new Error("TIMEOUT"), "Gemini");
+}
+/** How long the first model may stay silent before another one is asked too; a careful check thinks longer first. */
+const RACE_MS = 9e3;
+const RACE_CAREFUL_MS = 35e3;
+/**
+* On ILAW's server (a paid key): when the model has not started to answer, another full Flash model is asked the same
+* thing and the first complete answer is used, so one crowded model does not hold up the whole plan.
+*/
+function raced(key, req) {
+	if (!req.run || req.prefer === "lite") return gemini(key, req);
+	return new Promise((resolve, reject) => {
+		const a = new AbortController();
+		const b = new AbortController();
+		let model = "";
+		let over = false;
+		let second = false;
+		let failed = null;
+		const win = (t, other) => {
+			if (over) return;
+			over = true;
+			clearTimeout(timer);
+			other.abort();
+			resolve(t);
+		};
+		const timer = setTimeout(() => {
+			if (over || !model) return;
+			second = true;
+			gemini(key, {
+				...req,
+				otherThan: model,
+				stop: b.signal
+			}).then((t) => win(t, a), () => {
+				second = false;
+				if (failed && !over) reject(failed);
+			});
+		}, req.careful ? RACE_CAREFUL_MS : RACE_MS);
+		gemini(key, {
+			...req,
+			onModel: (m) => model = m,
+			onFirst: () => clearTimeout(timer),
+			stop: a.signal
+		}).then((t) => win(t, b), (e) => {
+			clearTimeout(timer);
+			failed = e;
+			if (!second && !over) reject(e);
+		});
+	});
 }
 /** The Claude model ILAW writes with: Haiku 5.5, fast and the cheapest. */
 const CLAUDE_MODEL = "claude-haiku-5-5";
@@ -1023,7 +1085,7 @@ async function ask(key, claudeKey, req) {
 async function askRead(key, claudeKey, req, read) {
 	const viaGemini = async () => {
 		try {
-			return read(await gemini(key, req));
+			return read(await raced(key, req));
 		} catch (e) {
 			throw fromAi(e, "Gemini");
 		}

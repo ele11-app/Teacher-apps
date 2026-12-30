@@ -47,11 +47,30 @@ async function twoLooks<T>(start: T, ask: (now: T, changed: string[]) => Promise
 const askReview = (lesson: string | undefined, input: unknown, source: ReviewSource & CheckExtra, fresh = false) =>
     withRetry(() => post<{ review: unknown }>('/api/plan/review', { lesson, input, source, fresh })).then((r) => r.review);
 
+const asText = (g: ReviewSource['groups'][number]) => ['== ' + g.title + ' ==', ...g.info, ...g.fields.map((f) => (f.note ? f.note + ': ' : '') + f.text)].join('\n');
+
+/**
+ * The first, careful look at a lesson plan's session, in two halves at the same time (its lesson flow with the main
+ * activity, and its checks and ways forward), each seeing the other half: as careful as one long look, in half the time.
+ */
+async function carefulHalves(lesson: string | undefined, input: unknown, src: ReviewSource & CheckExtra, fresh?: boolean): Promise<unknown> {
+    const second = src.groups.filter((g) => /^DIFFERENTIATION/.test(g.title));
+    const first = src.groups.filter((g) => !second.includes(g));
+    if (!first.length || !second.length) return askReview(lesson, input, src, fresh);
+    const half = (mine: typeof first, other: typeof first) => askReview(lesson, input, { ...src, groups: mine, reference: other.map(asText).join('\n\n').slice(0, 44000) }, fresh).then(readFixes);
+    const [a, b] = await Promise.all([half(first, second), half(second, first)]);
+    return { fixes: [...a.fixes, ...b.fixes], summary: [a.summary, b.summary].filter(Boolean).join(' ') };
+}
+
 /** One session with everything made for it. */
 export async function checkSession(parts: ReviewParts, o: { lesson?: string; input: unknown; focus: string; objectives: string[]; strategies?: Parameters<typeof reviewSource>[3]; extra?: CheckExtra; fresh?: boolean }) {
     return twoLooks(
         parts,
-        (now, changed) => askReview(o.lesson, o.input, { ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed }, o.fresh),
+        (now, changed) => {
+            const src = { ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed };
+            const planOnly = !now.mats && !now.deck && !now.diff && !now.game;
+            return planOnly && !changed.length ? carefulHalves(o.lesson, o.input, src, o.fresh) : askReview(o.lesson, o.input, src, o.fresh);
+        },
         (now, fixes) => {
             const r = applyReview(now, fixes);
             return { value: r.parts, applied: r.applied };
@@ -274,14 +293,52 @@ export function sessionsDigest(frame: Frame, sessions: (SessionPlan | null)[]): 
         .slice(0, 44000);
 }
 
-export const checkWhole = (p: WholePlan, sessions: (SessionPlan | null)[], o: { lesson?: string; input: unknown; fresh?: boolean }) => {
+type WholeAsk = { lesson?: string; input: unknown; fresh?: boolean };
+const wholeSource = (p: WholePlan, blocks: Block[], reference: string, findings: string[], changed: string[]) =>
+    sourceOf(blocks, { session: 1, focus: p.frame.lessonTitle, objectives: [], findings, what: 'whole', reference, changed });
+
+/** The test's texts in parts of about five items, so each part is solved carefully and all at the same time. */
+function testParts(blocks: Block[], a: Assessment): { blocks: Block[]; has: (item: number) => boolean }[] {
+    const nums = a.sections.flatMap((x) => x.items.map((it) => it.number));
+    const parts = Math.min(4, Math.max(1, Math.ceil(nums.length / 6)));
+    const size = Math.ceil(nums.length / parts);
+    return Array.from({ length: parts }, (_, k) => new Set(nums.slice(k * size, (k + 1) * size))).map((mine) => ({
+        has: (item: number) => mine.has(item),
+        blocks: blocks
+            .map((b) => ({
+                ...b,
+                fields: b.fields.filter((f) => {
+                    const m = f.id.match(/^T\d+\.i(\d+)[qcsar]/);
+                    return !m || mine.has(Number(m[1]));
+                }),
+            }))
+            .filter((b) => b.fields.some((f) => /^T\d+\.i\d/.test(f.id))),
+    }));
+}
+
+/**
+ * The careful look at the intentions and at every test item, in parts at the same time. It needs only the written
+ * sessions, so it runs while the sessions themselves are being checked. finishWhole comes after it.
+ */
+export async function solveWhole(p: WholePlan, sessions: (SessionPlan | null)[], o: WholeAsk): Promise<{ value: WholePlan; applied: Fixed[] }> {
     const reference = sessionsDigest(p.frame, sessions);
-    return twoLooks(
-        p,
-        (now, changed) => askReview(o.lesson, o.input, sourceOf(wholeBlocks(now), { session: 1, focus: p.frame.lessonTitle, objectives: [], findings: testFindings(now.assessment), what: 'whole', reference, changed }), o.fresh),
-        (now, fixes) => applyLines(now, wholeBlocks, fixes, tidyTest),
-    );
-};
+    const blocks = wholeBlocks({ ...p, last: null });
+    const found = testFindings(p.assessment);
+    const asks = [{ blocks: blocks.slice(0, 1), findings: [] as string[] }];
+    if (p.assessment)
+        testParts(blocks.slice(1), p.assessment).forEach((x) =>
+            asks.push({ blocks: x.blocks, findings: found.filter((f) => x.has(Number((f.match(/item (\d+)/) || [])[1]))) }),
+        );
+    const answers = await Promise.all(asks.map((x) => askReview(o.lesson, o.input, wholeSource(p, x.blocks, reference, x.findings, []), o.fresh).then(readFixes)));
+    return applyLines(p, wholeBlocks, answers.flatMap((x) => x.fixes), tidyTest);
+}
+
+/** The short last look: everything together, with the sessions as they are after their own checks. */
+export async function finishWhole(p: WholePlan, sessions: (SessionPlan | null)[], changed: string[], o: WholeAsk): Promise<{ value: WholePlan; applied: Fixed[] }> {
+    const list = [...changed.slice(0, 24), 'The sessions were checked after the test was written: the intentions, the preparation, the exit ticket and every test item must agree with them as they are now.'];
+    const r = readFixes(await askReview(o.lesson, o.input, wholeSource(p, wholeBlocks(p), sessionsDigest(p.frame, sessions), testFindings(p.assessment), list), o.fresh));
+    return applyLines(p, wholeBlocks, r.fixes, tidyTest);
+}
 
 // ---------- Made from a finished plan: PowerPoint, IMs, group activity ----------
 

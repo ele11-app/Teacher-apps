@@ -98,9 +98,10 @@ export function flowGaps(sp: SessionPlan, ids: StrategyId[], mats?: SessionMater
         const which = ids.includes('inductive') ? 'Inductive' : 'Deductive';
         if (!valid) minor(which + ' approach: give conceptOrder (the phase where learners first work with the examples and the phase where the rule is first stated) and follow it.');
         else if (ids.includes('inductive') && !(co!.examplesPhase < co!.rulePhase)) {
-            major('Inductive approach: learners must work with the examples (now phase ' + co!.examplesPhase + ') BEFORE the rule is first stated (now phase ' + co!.rulePhase + '). State the generalization in a later phase, from the learners.');
+            // The final check rewrites the lines that are in the wrong order: faster than writing the whole flow again.
+            minor('Inductive approach: learners must work with the examples (now phase ' + co!.examplesPhase + ') BEFORE the rule is first stated (now phase ' + co!.rulePhase + '). State the generalization in a later phase, from the learners.');
         } else if (ids.includes('deductive') && !(co!.rulePhase <= co!.examplesPhase)) {
-            major('Deductive approach: the teacher states the rule (now phase ' + co!.rulePhase + ') before the examples (now phase ' + co!.examplesPhase + ').');
+            minor('Deductive approach: the teacher states the rule (now phase ' + co!.rulePhase + ') before the examples (now phase ' + co!.examplesPhase + ').');
         }
     }
     if (ids.includes('localized')) {
@@ -110,6 +111,9 @@ export function flowGaps(sp: SessionPlan, ids: StrategyId[], mats?: SessionMater
     }
     return g;
 }
+
+/** About the order the draft itself reported: after the final check rewrote its lines this says nothing any more. */
+export const isOrderNote = (g: Gap): boolean => /\(now phase \d+\)/.test(g.text);
 
 /** Gaps that need the AI to write the part again. */
 export const majorOf = (gaps: Gap[]): string[] => gaps.filter((x) => x.major).map((x) => x.text);
