@@ -99,7 +99,7 @@ function flat(t: string): string {
         .replace(new RegExp('([\\^_])' + GROUP, 'g'), (_m, k: string, a: string) => raise(a, k === '^' ? SUP : SUB) ?? (k === '^' ? '^(' + flat(a) + ')' : '(' + flat(a) + ')'))
         .replace(/\^([+\-−]?\w)/g, (m, a: string) => raise(a, SUP) ?? m)
         .replace(/(?<=[\p{L}∑∫∏)])_(\w)/gu, (m, a: string) => raise(a, SUB) ?? m);
-    return t.replace(/[ \t]+/g, ' ').trim();
+    return t.replace(/(?<!\p{L}{2})-(?=[\s\d\p{L}(√])/gu, '−').replace(/[ \t]+/g, ' ').trim();
 }
 
 /** Formulas on one line, for places that show plain text only: {a + b}/{c} is (a + b)/c. */

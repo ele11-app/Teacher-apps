@@ -26,7 +26,7 @@ export const DOC_CSS = `
 .ilaw-doc ul, .ilaw-doc ol { margin: 2pt 0 2pt 16pt; padding: 0; }
 .ilaw-doc li { margin: 1pt 0; }
 .ilaw-doc .mx { white-space: nowrap; }
-.ilaw-doc .mx svg { display: inline; max-width: none; overflow: visible; margin: 2pt 0; }
+.ilaw-doc .mx svg { display: inline; max-width: none; overflow: visible; margin: 0; }
 .ilaw-doc .muted { color: #666666; font-style: italic; }
 .ilaw-doc .lbl { font-weight: bold; }
 .ilaw-doc .pending { color: #7a5b00; background: #fff6dc; padding: 6pt 8pt; border: 1px dashed #d9a400; margin: 6pt 0; }
