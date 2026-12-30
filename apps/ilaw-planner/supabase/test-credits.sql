@@ -1,0 +1,122 @@
+-- Tests for credits.sql, after test-stub.sql, setup.sql and test.sql on a plain PostgreSQL. Each check prints PASS or FAIL.
+\set ON_ERROR_STOP 1
+create or replace function pg_temp.as_user(sub text, mail text) returns void language plpgsql as $$
+begin perform set_config('request.jwt.claims', json_build_object('sub', sub, 'email', mail)::text, false); end $$;
+create or replace function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
+begin raise notice '% %', case when ok then 'PASS' else 'FAIL' end, label; end $$;
+create or replace function pg_temp.fails(label text, q text) returns void language plpgsql as $$
+begin
+    execute q;
+    raise notice 'FAIL %', label;
+exception when others then raise notice 'PASS % (%)', label, sqlerrm; end $$;
+grant execute on all functions in schema pg_temp to public;
+\set ana '\'11111111-1111-1111-1111-111111111111\''
+\set kim '\'22222222-2222-2222-2222-222222222222\''
+update public.teachers set ai_enabled = true, daily_plan_limit = null where id = :ana;
+delete from public.usage;
+
+set role authenticated;
+select pg_temp.as_user(:ana, 'ana.cruz@deped.gov.ph');
+select pg_temp.check('off at first: nothing changes for teachers', (public.ilaw_credit_state() ->> 'active')::boolean = false);
+select pg_temp.fails('cannot buy while off', $q$select public.ilaw_buy('p:abc', 'x', '[{"kind":"plan","session":1}]', 3)$q$);
+select pg_temp.fails('teacher cannot open the store settings', $q$select public.ilaw_admin_store()$q$);
+select pg_temp.fails('teacher cannot turn credits on', $q$select public.ilaw_admin_store_save('{"mode":"on"}')$q$);
+select pg_temp.fails('teacher cannot add credits', $q$select public.ilaw_admin_credits('11111111-1111-1111-1111-111111111111', 100, 'x')$q$);
+select pg_temp.fails('teacher cannot call the inside function', $q$select public.ilaw_credit_change('11111111-1111-1111-1111-111111111111', 100, 'admin', 'x', '')$q$);
+select pg_temp.fails('teacher cannot act as the server (begin)', $q$select public.ilaw_ai_begin('11111111-1111-1111-1111-111111111111', '/api/ocr', '', 0)$q$);
+select pg_temp.fails('teacher cannot act as the server (end)', $q$select public.ilaw_ai_end(1, true, 0, 0, 0, true)$q$);
+select pg_temp.fails('teacher cannot read the tables', $q$select * from public.credit_log$q$);
+select pg_temp.fails('teacher cannot change the balance', $q$update public.teachers set credits = 999$q$);
+
+select pg_temp.as_user(:kim, 'kim.amor@deped.gov.ph');
+select pg_temp.check('admin tries it alone first', (public.ilaw_admin_store_save('{"mode":"admin","gcash_name":"KIM A.","gcash_number":"0917"}') #>> '{settings,mode}') = 'admin');
+select pg_temp.check('admin has credits on', (public.ilaw_credit_state() ->> 'active')::boolean);
+select pg_temp.as_user(:ana, 'ana.cruz@deped.gov.ph');
+select pg_temp.check('teachers still off while the admin tests', (public.ilaw_credit_state() ->> 'active')::boolean = false);
+select pg_temp.as_user(:kim, 'kim.amor@deped.gov.ph');
+select public.ilaw_admin_store_save('{"mode":"on"}');
+
+select pg_temp.as_user(:ana, 'ana.cruz@deped.gov.ph');
+select pg_temp.check('welcome credits', (public.ilaw_credit_state() ->> 'credits')::int = 7);
+select pg_temp.check('welcome only once', (public.ilaw_credit_state() ->> 'credits')::int = 7);
+select pg_temp.check('price: plan 3', (public.ilaw_quote('p:one', '[{"kind":"plan","session":1}]') ->> 'price')::int = 3);
+select pg_temp.check('price: all three 7', (public.ilaw_quote('p:one', '[{"kind":"plan","session":1},{"kind":"ims","session":1},{"kind":"ppt","session":1}]') ->> 'price')::int = 7);
+select pg_temp.check('price: plan and PowerPoint 6', (public.ilaw_quote('p:one', '[{"kind":"plan","session":1},{"kind":"ppt","session":1}]') ->> 'price')::int = 6);
+select pg_temp.check('the same unit twice is priced once', (public.ilaw_quote('p:one', '[{"kind":"plan","session":1},{"kind":"plan","session":1}]') ->> 'price')::int = 3);
+select pg_temp.check('not enough credits is refused', public.ilaw_buy('p:one', 'Two', '[{"kind":"plan","session":1},{"kind":"plan","session":2},{"kind":"plan","session":3}]', 9) ->> 'reason' = 'credits');
+select pg_temp.check('a price other than the one shown is refused', public.ilaw_buy('p:one', 'One', '[{"kind":"plan","session":1}]', 1) ->> 'reason' = 'price');
+select pg_temp.fails('unknown things are refused', $q$select public.ilaw_buy('p:one', 'x', '[{"kind":"car","session":1}]', 0)$q$);
+select pg_temp.check('buys the set', (select (r ->> 'ok')::boolean and (r ->> 'credits')::int = 0 from (select public.ilaw_buy('p:one', 'Typhoons', '[{"kind":"plan","session":1},{"kind":"ims","session":1},{"kind":"ppt","session":1}]', 7) r) x));
+select pg_temp.check('buying the same again is free', (select (r ->> 'ok')::boolean and (r ->> 'price')::int = 0 from (select public.ilaw_buy('p:one', 'Typhoons', '[{"kind":"plan","session":1}]', 0) r) x));
+select pg_temp.check('counted as one plan today', (public.ilaw_my_account() ->> 'plans_today')::int = 1);
+reset role;
+
+set role service_role;
+select pg_temp.check('server: paid part allowed', (public.ilaw_ai_begin(:ana, '/api/plan/session', 'p:one', 1) ->> 'ok')::boolean);
+select pg_temp.check('server: another session is not', public.ilaw_ai_begin(:ana, '/api/plan/session', 'p:one', 2) ->> 'reason' = 'buy');
+select pg_temp.check('server: another lesson is not', public.ilaw_ai_begin(:ana, '/api/plan/session', 'p:two', 1) ->> 'reason' = 'buy');
+select pg_temp.check('server: someone without a purchase is not', public.ilaw_ai_begin(:kim, '/api/plan/session', 'p:one', 1) ->> 'reason' = 'buy');
+select pg_temp.check('server: unknown route is not', public.ilaw_ai_begin(:ana, '/api/anything', 'p:one', 1) ->> 'reason' = 'route');
+select pg_temp.check('server: reading a BoW is free', (public.ilaw_ai_begin(:kim, '/api/bow/parse', '', null) ->> 'ok')::boolean);
+reset role;
+select set_config('t.call', (select max(id)::text from public.ai_calls where teacher_id = :ana), false);
+set role authenticated;
+select pg_temp.fails('no return while the AI is working', $q$select public.ilaw_return('p:one')$q$);
+reset role;
+set role service_role;
+select public.ilaw_ai_end(current_setting('t.call')::bigint, true, 9000, 3000, 0.036, true);
+reset role;
+set role authenticated;
+select pg_temp.check('returns only what was not delivered (IMs 2 + PowerPoint 2)', (select (r ->> 'returned')::int = 4 and (r ->> 'credits')::int = 4 from (select public.ilaw_return('p:one') r) x));
+select pg_temp.check('no second return', (public.ilaw_return('p:one') ->> 'returned')::int = 0);
+reset role; set role service_role;
+select pg_temp.check('a closed purchase makes nothing more', public.ilaw_ai_begin(:ana, '/api/plan/slides', 'p:one', 1) ->> 'reason' = 'buy');
+reset role; set role authenticated;
+
+-- 24 hours later
+select public.ilaw_buy('t:deck', 'Deck', '[{"kind":"ppt","session":0}]', 3);
+reset role;
+update public.credit_jobs set expires_at = now() - interval '1 hour' where lesson = 't:deck';
+set role service_role;
+select pg_temp.check('an old purchase makes nothing more', public.ilaw_ai_begin(:ana, '/api/deck/free', 't:deck', 0) ->> 'reason' = 'buy');
+reset role; set role authenticated;
+select pg_temp.check('its unused credits come back by themselves', (public.ilaw_credit_state() ->> 'credits')::int = 4);
+
+-- top-ups
+select pg_temp.check('payment reported', public.ilaw_topup(100, '1234 567 890 123') #>> '{topups,0,status}' = 'pending');
+select pg_temp.fails('the same reference again is refused', $q$select public.ilaw_topup(100, '1234567890123')$q$);
+select pg_temp.fails('a made-up pack is refused', $q$select public.ilaw_topup(1, '9999999999999')$q$);
+select pg_temp.fails('a short reference is refused', $q$select public.ilaw_topup(100, '123')$q$);
+select pg_temp.check('nothing added before approval', (public.ilaw_credit_state() ->> 'credits')::int = 4);
+select pg_temp.fails('teacher cannot approve', $q$select public.ilaw_admin_topup(1, true, '')$q$);
+select pg_temp.as_user(:kim, 'kim.amor@deped.gov.ph');
+select pg_temp.fails('the reference is used up for everyone', $q$select public.ilaw_topup(100, '1234567890123')$q$);
+select set_config('t.top', public.ilaw_admin_store() #>> '{pending,0,id}', false);
+select pg_temp.check('admin approves', (public.ilaw_admin_topup(current_setting('t.top')::bigint, true, '') ->> 'sold_total')::int = 100);
+select pg_temp.fails('approving twice is refused', format('select public.ilaw_admin_topup(%s, true, %L)', current_setting('t.top'), ''));
+select pg_temp.check('admin takes credits with a reason', public.ilaw_admin_credits(:ana, -4, 'Correction') = 10);
+select pg_temp.fails('a balance never goes below zero', $q$select public.ilaw_admin_credits('11111111-1111-1111-1111-111111111111', -50, 'x')$q$);
+select pg_temp.fails('a reason is needed', $q$select public.ilaw_admin_credits('11111111-1111-1111-1111-111111111111', 5, ' ')$q$);
+select pg_temp.fails('only pictures as QR', $q$select public.ilaw_admin_store_save('{"gcash_qr":"javascript:alert(1)"}')$q$);
+select public.ilaw_admin_update(:ana, '{"assigned_key":"AIzaSyTEST"}');
+select pg_temp.check('admin takes all given keys back', public.ilaw_admin_clear_keys() = 1);
+select pg_temp.check('AI cost is counted', (public.ilaw_admin_store() ->> 'ai_month_usd')::numeric = 0.036);
+select public.ilaw_admin_store_save('{"monthly_usd":0.03,"free_reads":1}');
+reset role; set role service_role;
+select pg_temp.check('the monthly budget stops the AI', public.ilaw_ai_begin(:ana, '/api/bow/parse', '', null) ->> 'reason' = 'budget');
+reset role; set role authenticated;
+select public.ilaw_admin_store_save('{"monthly_usd":""}');
+reset role; set role service_role;
+select pg_temp.check('first free read today', (public.ilaw_ai_begin(:ana, '/api/bow/parse', '', null) ->> 'ok')::boolean);
+select pg_temp.check('then the daily free limit', public.ilaw_ai_begin(:ana, '/api/bow/parse', '', null) ->> 'reason' = 'free_limit');
+reset role;
+select pg_temp.check('every balance equals its history', not exists (select 1 from public.teachers t where t.credits <> coalesce((select sum(change) from public.credit_log l where l.teacher_id = t.id), 0)));
+set role authenticated;
+select public.ilaw_admin_store_save('{"free_reads":60}');
+select public.ilaw_admin_update(:ana, '{"ai_enabled":false}');
+select pg_temp.as_user(:ana, 'ana.cruz@deped.gov.ph');
+select pg_temp.check('a paused teacher cannot buy', public.ilaw_buy('p:z', 'x', '[{"kind":"plan","session":1}]', 3) ->> 'reason' = 'paused');
+reset role;
+set role anon;
+select pg_temp.fails('not signed in: refused', $q$select public.ilaw_credit_state()$q$);
+reset role;

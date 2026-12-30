@@ -1,0 +1,550 @@
+-- ILAW Planner credits and store. Run after setup.sql (the "ILAW server" workflow does it, or paste it in Supabase's SQL
+-- Editor). Running it again is safe: it updates the functions and keeps every balance, purchase and setting.
+--
+-- What it makes:
+--   teachers.credits   each teacher's balance (never below zero)
+--   ilaw_settings      one row: credits off / only the admin / on for everyone, prices, packs, GCash details, AI model, AI budget
+--   credit_log         every change of a balance, with its reason (nothing is ever changed without a line here)
+--   credit_jobs        a purchase for one lesson, open for 24 hours; credit_units: what was bought (a session's plan,
+--                      PowerPoint or IMs) and whether it was delivered. What was not delivered is given back.
+--   ai_calls           each AI request made with ILAW's own key: for which purchase, and what it cost
+--   topups             GCash payments teachers report; the admin approves them
+-- Nobody reads or changes these tables directly. Teachers and the admin use the functions; the two ilaw_ai_ functions
+-- can be called only by ILAW's server (service_role), so credits cannot be skipped from a phone or browser.
+
+alter table public.teachers add column if not exists credits integer not null default 0;
+alter table public.teachers add column if not exists welcome_given boolean not null default false;
+do $$ begin
+    alter table public.teachers add constraint teachers_credits_not_negative check (credits >= 0);
+exception when duplicate_object then null; end $$;
+
+create table if not exists public.ilaw_settings (
+    id integer primary key default 1 check (id = 1),
+    mode text not null default 'off' check (mode in ('off', 'admin', 'on')),
+    price_plan integer not null default 3 check (price_plan between 0 and 1000),
+    price_ppt integer not null default 3 check (price_ppt between 0 and 1000),
+    price_ims integer not null default 2 check (price_ims between 0 and 1000),
+    -- a session's plan, PowerPoint and IMs bought together
+    price_all integer not null default 7 check (price_all between 0 and 3000),
+    welcome integer not null default 7 check (welcome between 0 and 1000),
+    packs jsonb not null default '[{"pesos":100,"credits":10},{"pesos":200,"credits":20},{"pesos":500,"credits":50}]',
+    gcash_name text not null default '',
+    gcash_number text not null default '',
+    gcash_qr text not null default '',
+    store_note text not null default '',
+    ai_model text not null default 'gemini-3.8-flash',
+    -- free AI requests a day per teacher: reading a BoW or an uploaded plan, checking pictures
+    free_reads integer not null default 60 check (free_reads between 0 and 1000),
+    -- ILAW's AI stops for the month when this is reached (null = no limit)
+    monthly_usd numeric check (monthly_usd is null or monthly_usd >= 0)
+);
+insert into public.ilaw_settings (id) values (1) on conflict do nothing;
+
+create table if not exists public.credit_log (
+    id bigint generated always as identity primary key,
+    teacher_id uuid not null references public.teachers (id) on delete cascade,
+    at timestamptz not null default now(),
+    change integer not null,
+    balance integer not null,
+    kind text not null check (kind in ('welcome', 'topup', 'spend', 'return', 'admin')),
+    note text not null default '',
+    by_email text not null default ''
+);
+create index if not exists credit_log_teacher on public.credit_log (teacher_id, id desc);
+
+create table if not exists public.credit_jobs (
+    id uuid primary key default gen_random_uuid(),
+    teacher_id uuid not null references public.teachers (id) on delete cascade,
+    lesson text not null,
+    label text not null default '',
+    status text not null default 'open' check (status in ('open', 'closed')),
+    created_at timestamptz not null default now(),
+    expires_at timestamptz not null default now() + interval '24 hours'
+);
+create index if not exists credit_jobs_open on public.credit_jobs (teacher_id, status, expires_at);
+
+create table if not exists public.credit_units (
+    job_id uuid not null references public.credit_jobs (id) on delete cascade,
+    kind text not null check (kind in ('plan', 'ppt', 'ims')),
+    session integer not null check (session between 0 and 10),
+    credits integer not null check (credits >= 0),
+    done boolean not null default false,
+    primary key (job_id, kind, session)
+);
+
+create table if not exists public.ai_calls (
+    id bigint generated always as identity primary key,
+    teacher_id uuid not null references public.teachers (id) on delete cascade,
+    job_id uuid references public.credit_jobs (id) on delete set null,
+    route text not null,
+    kind text,
+    session integer,
+    at timestamptz not null default now(),
+    -- null while the request is running
+    ok boolean,
+    in_tok integer not null default 0,
+    out_tok integer not null default 0,
+    usd numeric not null default 0
+);
+create index if not exists ai_calls_teacher on public.ai_calls (teacher_id, at);
+create index if not exists ai_calls_job on public.ai_calls (job_id, route);
+create index if not exists ai_calls_at on public.ai_calls (at);
+
+create table if not exists public.topups (
+    id bigint generated always as identity primary key,
+    teacher_id uuid not null references public.teachers (id) on delete cascade,
+    pesos integer not null check (pesos > 0),
+    credits integer not null check (credits > 0),
+    reference text not null,
+    status text not null default 'pending' check (status in ('pending', 'approved', 'rejected', 'cancelled')),
+    reason text not null default '',
+    created_at timestamptz not null default now(),
+    decided_at timestamptz,
+    decided_by text not null default ''
+);
+-- a GCash reference number is good for one top-up only
+create unique index if not exists topups_reference on public.topups (reference) where status in ('pending', 'approved');
+
+alter table public.ilaw_settings enable row level security;
+alter table public.credit_log enable row level security;
+alter table public.credit_jobs enable row level security;
+alter table public.credit_units enable row level security;
+alter table public.ai_calls enable row level security;
+alter table public.topups enable row level security;
+revoke all on public.ilaw_settings, public.credit_log, public.credit_jobs, public.credit_units, public.ai_calls, public.topups from anon, authenticated;
+
+-- ---------- inside use only ----------
+
+-- Changes a balance and writes why. Every change of credits goes through here.
+create or replace function public.ilaw_credit_change(teacher uuid, by_amount integer, why text, what text, who text) returns integer
+language plpgsql security definer set search_path = public as $$
+declare
+    now_has integer;
+begin
+    update public.teachers set credits = credits + by_amount where id = teacher returning credits into now_has;
+    if not found then raise exception 'That teacher was not found.' using errcode = 'P0002'; end if;
+    insert into public.credit_log (teacher_id, change, balance, kind, note, by_email)
+    values (teacher, by_amount, now_has, why, left(coalesce(what, ''), 300), coalesce(who, ''));
+    return now_has;
+end
+$$;
+
+-- Are credits used by this teacher now?
+create or replace function public.ilaw_credits_active() returns boolean
+language sql stable security definer set search_path = public as $$
+    select mode = 'on' or (mode = 'admin' and public.ilaw_is_admin()) from public.ilaw_settings where id = 1
+$$;
+
+-- What the units of a purchase cost: a session bought whole has the lower price (taken off its PowerPoint).
+create or replace function public.ilaw_price_units(units jsonb) returns table (kind text, session integer, credits integer)
+language sql stable security definer set search_path = public as $$
+    with s as (select * from public.ilaw_settings where id = 1),
+    u as (select distinct x ->> 'kind' as kind, (x ->> 'session')::integer as session from jsonb_array_elements(units) x),
+    n as (select session, count(*) as c from u group by session)
+    select u.kind, u.session,
+        case u.kind when 'plan' then s.price_plan when 'ims' then s.price_ims
+            else case when n.c = 3 then greatest(0, s.price_all - s.price_plan - s.price_ims) else s.price_ppt end end
+    from u join n using (session) cross join s
+$$;
+
+-- The units of a list that no open purchase of this lesson covers.
+create or replace function public.ilaw_uncovered(teacher uuid, p_lesson text, units jsonb) returns jsonb
+language sql stable security definer set search_path = public as $$
+    select coalesce(jsonb_agg(distinct jsonb_build_object('kind', x ->> 'kind', 'session', (x ->> 'session')::integer)), '[]'::jsonb)
+    from jsonb_array_elements(units) x
+    where not exists (
+        select 1 from public.credit_jobs j join public.credit_units k on k.job_id = j.id
+        where j.teacher_id = teacher and j.status = 'open' and j.expires_at > now() and j.lesson = p_lesson
+            and k.kind = x ->> 'kind' and k.session = (x ->> 'session')::integer)
+$$;
+
+create or replace function public.ilaw_check_units(p_lesson text, units jsonb) returns void
+language plpgsql immutable as $$
+begin
+    if coalesce(length(p_lesson), 0) not between 3 and 80 then raise exception 'The lesson is missing.'; end if;
+    if jsonb_typeof(units) is distinct from 'array' or jsonb_array_length(units) not between 1 and 30 then raise exception 'Nothing to make was chosen.'; end if;
+    if exists (select 1 from jsonb_array_elements(units) x
+        where coalesce(x ->> 'kind', '') not in ('plan', 'ppt', 'ims') or coalesce(x ->> 'session', '') !~ '^(\d|10)$') then
+        raise exception 'Something chosen cannot be made.';
+    end if;
+end
+$$;
+
+-- Closes a purchase and gives back the credits of what was never delivered.
+create or replace function public.ilaw_close_job(p_job uuid) returns integer
+language plpgsql security definer set search_path = public as $$
+declare
+    j public.credit_jobs;
+    back integer;
+    list text;
+begin
+    update public.credit_jobs set status = 'closed' where id = p_job and status = 'open' returning * into j;
+    if j.id is null then return 0; end if;
+    select coalesce(sum(credits), 0), string_agg(case kind when 'plan' then 'plan' when 'ppt' then 'PowerPoint' else 'IMs' end || case when session > 0 then ' S' || session else '' end, ', ' order by session, kind)
+        into back, list from public.credit_units where job_id = p_job and not done;
+    if back > 0 then perform public.ilaw_credit_change(j.teacher_id, back, 'return', 'Not made: ' || list || ' (' || j.label || ')', ''); end if;
+    return back;
+end
+$$;
+
+-- Purchases older than 24 hours are closed (a request still running is given 10 more minutes).
+create or replace function public.ilaw_close_old(teacher uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+    r record;
+begin
+    for r in select id from public.credit_jobs where teacher_id = teacher and status = 'open' and expires_at < now() - interval '10 minutes' loop
+        perform public.ilaw_close_job(r.id);
+    end loop;
+end
+$$;
+
+-- ---------- for teachers ----------
+
+-- The teacher's balance, prices, store details, top-ups and history. Gives the welcome credits once.
+create or replace function public.ilaw_credit_state() returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    s public.ilaw_settings;
+    t public.teachers;
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    select * into s from public.ilaw_settings where id = 1;
+    if not public.ilaw_credits_active() then return jsonb_build_object('active', false, 'mode', s.mode); end if;
+    select * into t from public.teachers where id = uid for update;
+    if t.id is null then return jsonb_build_object('active', false, 'mode', s.mode); end if;
+    if not t.welcome_given then
+        update public.teachers set welcome_given = true where id = uid;
+        if s.welcome > 0 then perform public.ilaw_credit_change(uid, s.welcome, 'welcome', 'Free credits to start', ''); end if;
+    end if;
+    perform public.ilaw_close_old(uid);
+    return jsonb_build_object(
+        'active', true, 'mode', s.mode,
+        'credits', (select credits from public.teachers where id = uid),
+        'prices', jsonb_build_object('plan', s.price_plan, 'ppt', s.price_ppt, 'ims', s.price_ims, 'all', s.price_all),
+        'packs', s.packs, 'gcash_name', s.gcash_name, 'gcash_number', s.gcash_number, 'gcash_qr', s.gcash_qr, 'note', s.store_note,
+        'topups', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
+            select id, pesos, credits, reference, status, reason, created_at from public.topups where teacher_id = uid order by id desc limit 10) x), '[]'::jsonb),
+        'log', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
+            select id, at, change, balance, kind, note from public.credit_log where teacher_id = uid order by id desc limit 40) x), '[]'::jsonb));
+end
+$$;
+
+-- What a purchase would cost now (what an open purchase of the same lesson covers is free: tries again and changes within 24 hours).
+create or replace function public.ilaw_quote(p_lesson text, p_units jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    need jsonb;
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    perform public.ilaw_check_units(p_lesson, p_units);
+    need := public.ilaw_uncovered(uid, p_lesson, p_units);
+    return jsonb_build_object('need', need, 'price', (select coalesce(sum(credits), 0) from public.ilaw_price_units(need)),
+        'credits', (select credits from public.teachers where id = uid));
+end
+$$;
+
+-- Buys: takes the credits and opens the purchase, both or neither. p_expect: the price the teacher was shown.
+create or replace function public.ilaw_buy(p_lesson text, p_label text, p_units jsonb, p_expect integer) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    t public.teachers;
+    need jsonb;
+    price integer;
+    job uuid;
+    made integer;
+    left_now integer;
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    if not public.ilaw_credits_active() then raise exception 'Credits are not used yet.'; end if;
+    perform public.ilaw_check_units(p_lesson, p_units);
+    -- one purchase at a time per teacher
+    select * into t from public.teachers where id = uid for update;
+    if t.id is null then return jsonb_build_object('ok', false, 'reason', 'no_account'); end if;
+    if not t.ai_enabled then return jsonb_build_object('ok', false, 'reason', 'paused'); end if;
+    need := public.ilaw_uncovered(uid, p_lesson, p_units);
+    if jsonb_array_length(need) = 0 then return jsonb_build_object('ok', true, 'credits', t.credits, 'price', 0); end if;
+    select coalesce(sum(credits), 0) into price from public.ilaw_price_units(need);
+    if price is distinct from p_expect then return jsonb_build_object('ok', false, 'reason', 'price', 'price', price, 'credits', t.credits); end if;
+    if t.credits < price then return jsonb_build_object('ok', false, 'reason', 'credits', 'price', price, 'credits', t.credits); end if;
+    if need @> '[{"kind":"plan"}]' then
+        select coalesce(sum(plans), 0) into made from public.usage where teacher_id = uid and day = public.ilaw_today();
+        if t.daily_plan_limit is not null and made >= t.daily_plan_limit then
+            return jsonb_build_object('ok', false, 'reason', 'limit', 'plans_today', made);
+        end if;
+        insert into public.usage (teacher_id, day, plans) values (uid, public.ilaw_today(), 1)
+        on conflict (teacher_id, day) do update set plans = public.usage.plans + 1;
+    end if;
+    insert into public.credit_jobs (teacher_id, lesson, label) values (uid, p_lesson, left(coalesce(p_label, ''), 120)) returning id into job;
+    insert into public.credit_units (job_id, kind, session, credits) select job, u.kind, u.session, u.credits from public.ilaw_price_units(need) u;
+    left_now := public.ilaw_credit_change(uid, -price, 'spend', p_label, '');
+    return jsonb_build_object('ok', true, 'credits', left_now, 'price', price);
+end
+$$;
+
+-- "Return my credits": closes this lesson's open purchases; what was delivered stays paid.
+create or replace function public.ilaw_return(p_lesson text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    r record;
+    back integer := 0;
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    perform 1 from public.teachers where id = uid for update;
+    for r in select id from public.credit_jobs where teacher_id = uid and lesson = p_lesson and status = 'open' loop
+        if exists (select 1 from public.ai_calls where job_id = r.id and ok is null and at > now() - interval '6 minutes') then
+            raise exception 'The AI is still working on this lesson. Please wait a few minutes, then try again.';
+        end if;
+        back := back + public.ilaw_close_job(r.id);
+    end loop;
+    return jsonb_build_object('returned', back, 'credits', (select credits from public.teachers where id = uid));
+end
+$$;
+
+-- Reports a GCash payment for one of the packs.
+create or replace function public.ilaw_topup(p_pesos integer, p_reference text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    ref text := upper(regexp_replace(coalesce(p_reference, ''), '[^0-9A-Za-z]', '', 'g'));
+    pack jsonb;
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    if not public.ilaw_credits_active() then raise exception 'The store is not open yet.'; end if;
+    perform 1 from public.teachers where id = uid for update;
+    select x into pack from public.ilaw_settings s, jsonb_array_elements(s.packs) x where s.id = 1 and (x ->> 'pesos')::integer = p_pesos limit 1;
+    if pack is null then raise exception 'Choose one of the packs.'; end if;
+    if ref !~ '^[0-9A-Z]{8,20}$' then raise exception 'Type the reference number exactly as GCash shows it (usually 13 digits).'; end if;
+    if (select count(*) from public.topups where teacher_id = uid and status = 'pending') >= 3 then raise exception 'You already have 3 payments waiting to be checked.'; end if;
+    if exists (select 1 from public.topups where reference = ref and status in ('pending', 'approved')) then raise exception 'That reference number was already used.'; end if;
+    insert into public.topups (teacher_id, pesos, credits, reference) values (uid, p_pesos, (pack ->> 'credits')::integer, ref);
+    return public.ilaw_credit_state();
+exception when unique_violation then raise exception 'That reference number was already used.';
+end
+$$;
+
+create or replace function public.ilaw_topup_cancel(p_id bigint) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+    if auth.uid() is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    update public.topups set status = 'cancelled', decided_at = now() where id = p_id and teacher_id = auth.uid() and status = 'pending';
+    return public.ilaw_credit_state();
+end
+$$;
+
+-- ---------- for ILAW's server only (service_role) ----------
+
+-- Before an AI request: may this teacher make it? Notes it as running and says which AI model to use.
+create or replace function public.ilaw_ai_begin(p_teacher uuid, p_route text, p_lesson text, p_session integer) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    s public.ilaw_settings;
+    t public.teachers;
+    want text;      -- the unit this request belongs to
+    light boolean := false;
+    job uuid;
+    unit_session integer;
+    most integer;   -- finished answers of one kind that a purchase includes (first try, retries and changes)
+    call bigint;
+    is_admin boolean;
+begin
+    select * into s from public.ilaw_settings where id = 1;
+    select * into t from public.teachers where id = p_teacher for update;
+    if t.id is null then return jsonb_build_object('ok', false, 'reason', 'no_account'); end if;
+    is_admin := exists (select 1 from public.admins a where lower(a.email) = lower(t.email));
+    if not (s.mode = 'on' or (s.mode = 'admin' and is_admin)) then return jsonb_build_object('ok', false, 'reason', 'off'); end if;
+    if not t.ai_enabled then return jsonb_build_object('ok', false, 'reason', 'paused'); end if;
+    if s.monthly_usd is not null and (select coalesce(sum(usd), 0) from public.ai_calls where at >= date_trunc('month', now() at time zone 'Asia/Manila') at time zone 'Asia/Manila') >= s.monthly_usd then
+        return jsonb_build_object('ok', false, 'reason', 'budget');
+    end if;
+
+    case p_route
+        when '/api/plan/session' then want := 'plan'; most := 10;
+        when '/api/plan/frame', '/api/plan/frame-extras' then want := 'plan'; most := 5;
+        when '/api/plan/game', '/api/plan/review' then want := 'plan'; most := 40;
+        when '/api/plan/assessment', '/api/plan/ptask' then want := 'plan'; most := 40;
+        when '/api/plan/materials' then want := 'ims'; most := 5;
+        when '/api/plan/differentiate' then want := 'ims'; most := 5;
+        when '/api/plan/slides' then want := 'ppt'; most := 10;
+        when '/api/deck/free' then want := 'ppt'; most := 3;
+        when '/api/deck/art' then want := 'ppt'; most := 60;
+        when '/api/bow/parse', '/api/bow/standards', '/api/bow/pace', '/api/ocr', '/api/plan/scan', '/api/pictures/choose', '/api/plan/locate', '/api/plan/report-answers' then light := true;
+        else return jsonb_build_object('ok', false, 'reason', 'route');
+    end case;
+
+    if light then
+        -- free; what an open purchase needs (its pictures) does not count toward the day's free requests
+        select j.id into job from public.credit_jobs j where j.teacher_id = p_teacher and j.status = 'open' and j.expires_at > now()
+            and p_route in ('/api/pictures/choose', '/api/plan/locate', '/api/plan/report-answers')
+            and (select count(*) from public.ai_calls c where c.job_id = j.id and c.kind is null) < 150
+            order by j.created_at desc limit 1;
+        if job is null and (select count(*) from public.ai_calls c where c.teacher_id = p_teacher and c.job_id is null and c.at >= public.ilaw_today()::timestamp at time zone 'Asia/Manila') >= s.free_reads then
+            return jsonb_build_object('ok', false, 'reason', 'free_limit', 'free_reads', s.free_reads);
+        end if;
+    else
+        unit_session := case when p_route in ('/api/plan/session', '/api/plan/materials', '/api/plan/differentiate', '/api/plan/slides', '/api/deck/free') then coalesce(p_session, 0) end;
+        select j.id into job from public.credit_jobs j join public.credit_units u on u.job_id = j.id
+            where j.teacher_id = p_teacher and j.status = 'open' and j.expires_at > now()
+                and u.kind = want and (unit_session is null or u.session = unit_session)
+                -- the drawing of a cover does not say its lesson
+                and (j.lesson = p_lesson or p_route = '/api/deck/art')
+                and (select count(*) from public.ai_calls c where c.job_id = j.id and c.route = p_route and c.ok and (unit_session is null or c.session = unit_session)) < most
+                and (select count(*) from public.ai_calls c where c.job_id = j.id and c.kind is not null) < 60 + 40 * (select count(*) from public.credit_units k where k.job_id = j.id)
+            order by j.created_at desc limit 1;
+        if job is null then return jsonb_build_object('ok', false, 'reason', 'buy'); end if;
+    end if;
+
+    insert into public.ai_calls (teacher_id, job_id, route, kind, session) values (p_teacher, job, p_route, want, unit_session) returning id into call;
+    return jsonb_build_object('ok', true, 'call', call, 'model', s.ai_model, 'is_admin', is_admin);
+end
+$$;
+
+-- After an AI request: what it cost, and (when it worked) that its unit was delivered.
+create or replace function public.ilaw_ai_end(p_call bigint, p_ok boolean, p_in integer, p_out integer, p_usd numeric, p_delivers boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+    c public.ai_calls;
+begin
+    update public.ai_calls set ok = p_ok, in_tok = greatest(0, coalesce(p_in, 0)), out_tok = greatest(0, coalesce(p_out, 0)), usd = greatest(0, coalesce(p_usd, 0))
+        where id = p_call and ok is null returning * into c;
+    if c.id is not null and p_ok and p_delivers and c.job_id is not null and c.kind is not null and c.session is not null then
+        update public.credit_units set done = true where job_id = c.job_id and kind = c.kind and session = c.session;
+    end if;
+end
+$$;
+
+-- ---------- for the admin ----------
+
+-- The store's settings, the payments to check, and the totals.
+create or replace function public.ilaw_admin_store() returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    month_start timestamptz := date_trunc('month', now() at time zone 'Asia/Manila') at time zone 'Asia/Manila';
+begin
+    perform public.ilaw_need_admin();
+    return jsonb_build_object(
+        'settings', (select to_jsonb(s) - 'id' from public.ilaw_settings s where id = 1),
+        'pending', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id) from (
+            select p.id, p.pesos, p.credits, p.reference, p.created_at, t.full_name, t.email, t.school from public.topups p join public.teachers t on t.id = p.teacher_id where p.status = 'pending') x), '[]'::jsonb),
+        'recent', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.decided_at desc) from (
+            select p.id, p.pesos, p.credits, p.reference, p.status, p.reason, p.decided_at, t.full_name, t.email from public.topups p join public.teachers t on t.id = p.teacher_id
+            where p.status in ('approved', 'rejected') order by p.decided_at desc limit 15) x), '[]'::jsonb),
+        'sold_month', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved' and decided_at >= month_start),
+        'sold_total', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved'),
+        'unused', (select coalesce(sum(credits), 0) from public.teachers),
+        'ai_month_usd', (select coalesce(sum(usd), 0) from public.ai_calls where at >= month_start),
+        'ai_total_usd', (select coalesce(sum(usd), 0) from public.ai_calls),
+        'made_month', (select jsonb_build_object('plan', count(*) filter (where kind = 'plan'), 'ppt', count(*) filter (where kind = 'ppt'), 'ims', count(*) filter (where kind = 'ims'))
+            from public.credit_units u join public.credit_jobs j on j.id = u.job_id where u.done and j.created_at >= month_start),
+        'keys_given', (select count(*) from public.teachers where coalesce(assigned_key, '') <> ''),
+        'balances', (select coalesce(jsonb_object_agg(id, credits), '{}'::jsonb) from public.teachers));
+end
+$$;
+
+-- Changes the settings given in the patch; the others stay.
+create or replace function public.ilaw_admin_store_save(patch jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+    perform public.ilaw_need_admin();
+    if patch ? 'packs' and (jsonb_typeof(patch -> 'packs') <> 'array' or jsonb_array_length(patch -> 'packs') not between 1 and 8 or exists (
+        select 1 from jsonb_array_elements(patch -> 'packs') x where coalesce(x ->> 'pesos', '') !~ '^[1-9]\d{0,5}$' or coalesce(x ->> 'credits', '') !~ '^[1-9]\d{0,5}$')) then
+        raise exception 'Each pack needs a price in pesos and a number of credits.';
+    end if;
+    if length(coalesce(patch ->> 'gcash_qr', '')) > 700000 then raise exception 'The QR picture is too large.'; end if;
+    if coalesce(patch ->> 'gcash_qr', '') <> '' and patch ->> 'gcash_qr' !~ '^data:image/(png|jpeg);base64,[A-Za-z0-9+/=]+$' then raise exception 'The QR code must be a picture.'; end if;
+    if coalesce(patch ->> 'ai_model', 'gemini-') !~ '^gemini-[a-z0-9.-]*$' then raise exception 'Choose a Gemini model.'; end if;
+    update public.ilaw_settings set
+        mode = coalesce(patch ->> 'mode', mode),
+        price_plan = coalesce((patch ->> 'price_plan')::integer, price_plan),
+        price_ppt = coalesce((patch ->> 'price_ppt')::integer, price_ppt),
+        price_ims = coalesce((patch ->> 'price_ims')::integer, price_ims),
+        price_all = coalesce((patch ->> 'price_all')::integer, price_all),
+        welcome = coalesce((patch ->> 'welcome')::integer, welcome),
+        packs = coalesce(patch -> 'packs', packs),
+        gcash_name = left(coalesce(patch ->> 'gcash_name', gcash_name), 80),
+        gcash_number = left(coalesce(patch ->> 'gcash_number', gcash_number), 30),
+        gcash_qr = coalesce(patch ->> 'gcash_qr', gcash_qr),
+        store_note = left(coalesce(patch ->> 'store_note', store_note), 500),
+        ai_model = coalesce(patch ->> 'ai_model', ai_model),
+        free_reads = coalesce((patch ->> 'free_reads')::integer, free_reads),
+        monthly_usd = case when patch ? 'monthly_usd' then nullif(patch ->> 'monthly_usd', '')::numeric else monthly_usd end
+    where id = 1;
+    return public.ilaw_admin_store();
+end
+$$;
+
+-- Approves a payment (its credits are added at once) or rejects it with a reason.
+create or replace function public.ilaw_admin_topup(p_id bigint, p_approve boolean, p_reason text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    p public.topups;
+begin
+    perform public.ilaw_need_admin();
+    update public.topups set status = case when p_approve then 'approved' else 'rejected' end, reason = left(coalesce(p_reason, ''), 200), decided_at = now(), decided_by = public.ilaw_email()
+        where id = p_id and status = 'pending' returning * into p;
+    if p.id is null then raise exception 'That payment was already checked.'; end if;
+    if p_approve then perform public.ilaw_credit_change(p.teacher_id, p.credits, 'topup', 'GCash ₱' || p.pesos || ', ref. ' || p.reference, public.ilaw_email()); end if;
+    return public.ilaw_admin_store();
+end
+$$;
+
+-- Adds or takes credits by hand, with a reason the teacher sees.
+create or replace function public.ilaw_admin_credits(teacher uuid, by_amount integer, note text) returns integer
+language plpgsql security definer set search_path = public as $$
+declare
+    has integer;
+begin
+    perform public.ilaw_need_admin();
+    if by_amount is null or by_amount = 0 or abs(by_amount) > 100000 then raise exception 'Type how many credits to add or take.'; end if;
+    if trim(coalesce(note, '')) = '' then raise exception 'Write the reason (the teacher sees it).'; end if;
+    select credits into has from public.teachers where id = teacher for update;
+    if has is null then raise exception 'That teacher was not found.' using errcode = 'P0002'; end if;
+    if has + by_amount < 0 then raise exception 'This teacher has only % credits.', has; end if;
+    return public.ilaw_credit_change(teacher, by_amount, 'admin', note, public.ilaw_email());
+end
+$$;
+
+-- One teacher's history of credits.
+create or replace function public.ilaw_admin_credit_log(teacher uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+    perform public.ilaw_need_admin();
+    return coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
+        select id, at, change, balance, kind, note, by_email from public.credit_log where teacher_id = teacher order by id desc limit 60) x), '[]'::jsonb);
+end
+$$;
+
+-- With ILAW's own key on the server, the keys given to teachers are no longer needed: takes all of them back.
+create or replace function public.ilaw_admin_clear_keys() returns integer
+language plpgsql security definer set search_path = public as $$
+declare
+    n integer;
+begin
+    perform public.ilaw_need_admin();
+    update public.teachers set assigned_key = null where coalesce(assigned_key, '') <> '';
+    get diagnostics n = row_count;
+    return n;
+end
+$$;
+
+-- ---------- who may call what ----------
+revoke execute on function
+    public.ilaw_credit_change(uuid, integer, text, text, text), public.ilaw_credits_active(), public.ilaw_price_units(jsonb), public.ilaw_uncovered(uuid, text, jsonb),
+    public.ilaw_check_units(text, jsonb), public.ilaw_close_job(uuid), public.ilaw_close_old(uuid),
+    public.ilaw_ai_begin(uuid, text, text, integer), public.ilaw_ai_end(bigint, boolean, integer, integer, numeric, boolean),
+    public.ilaw_credit_state(), public.ilaw_quote(text, jsonb), public.ilaw_buy(text, text, jsonb, integer), public.ilaw_return(text),
+    public.ilaw_topup(integer, text), public.ilaw_topup_cancel(bigint),
+    public.ilaw_admin_store(), public.ilaw_admin_store_save(jsonb), public.ilaw_admin_topup(bigint, boolean, text), public.ilaw_admin_credits(uuid, integer, text),
+    public.ilaw_admin_credit_log(uuid), public.ilaw_admin_clear_keys()
+    from public, anon, authenticated;
+grant execute on function
+    public.ilaw_credit_state(), public.ilaw_quote(text, jsonb), public.ilaw_buy(text, text, jsonb, integer), public.ilaw_return(text),
+    public.ilaw_topup(integer, text), public.ilaw_topup_cancel(bigint),
+    public.ilaw_admin_store(), public.ilaw_admin_store_save(jsonb), public.ilaw_admin_topup(bigint, boolean, text), public.ilaw_admin_credits(uuid, integer, text),
+    public.ilaw_admin_credit_log(uuid), public.ilaw_admin_clear_keys()
+    to authenticated;
+grant execute on function public.ilaw_ai_begin(uuid, text, text, integer), public.ilaw_ai_end(bigint, boolean, integer, integer, numeric, boolean) to service_role;
