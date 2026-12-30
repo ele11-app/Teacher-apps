@@ -29,6 +29,15 @@ function Section(props: { title: string; children: React.ReactNode }) {
     );
 }
 
+/** What a number of credits can make, in the teacher's words: "3 lesson plans". Only things that have a price and fit. */
+function canMake(n: number, p: CreditState['prices']): { all: number; list: string[] } {
+    const of = (price: number, one: string, many: string) => {
+        const k = price > 0 ? Math.floor(n / price) : 0;
+        return k ? k + ' ' + (k === 1 ? one : many) : '';
+    };
+    return { all: p.all > 0 ? Math.floor(n / p.all) : 0, list: [of(p.plan, 'lesson plan', 'lesson plans'), of(p.ims, 'set of IMs', 'sets of IMs'), of(p.ppt, 'PowerPoint', 'PowerPoints')].filter(Boolean) };
+}
+
 /** Choose a pack, pay with GCash, type the reference number. */
 function Buy({ s }: { s: CreditState }) {
     const [pack, setPack] = useState<Pack | null>(null);
@@ -72,10 +81,23 @@ function Buy({ s }: { s: CreditState }) {
                             <span className="block text-2xl font-bold leading-none text-navy">{p.credits}</span>
                             <span className="mt-1 block text-xs text-stone-600">credits</span>
                             <span className="mt-1.5 block text-sm font-semibold text-stone-900">{peso(p.pesos)}</span>
+                            {canMake(p.credits, s.prices).all > 0 && (
+                                <span className="mt-1.5 block border-t border-stone-200 pt-1.5 text-[11px] leading-tight text-stone-600">
+                                    {canMake(p.credits, s.prices).all} full {canMake(p.credits, s.prices).all === 1 ? 'session' : 'sessions'}
+                                </span>
+                            )}
                         </button>
                     );
                 })}
             </div>
+            <p className="text-xs text-stone-600">A full session is its lesson plan, IMs and PowerPoint.</p>
+            {pack && canMake(pack.credits, s.prices).list.length > 0 && (
+                <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-stone-800">
+                    With {credits(pack.credits)} you can make{' '}
+                    <b>{[...(canMake(pack.credits, s.prices).all ? [canMake(pack.credits, s.prices).all + (canMake(pack.credits, s.prices).all === 1 ? ' full session' : ' full sessions')] : []), ...canMake(pack.credits, s.prices).list].join(', or ')}</b>. You can also mix
+                    them.
+                </p>
+            )}
             {pack && (
                 <ol className="space-y-4 text-sm text-stone-800">
                     <li>
