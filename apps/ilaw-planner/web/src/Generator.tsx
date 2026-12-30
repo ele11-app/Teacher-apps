@@ -97,7 +97,7 @@ import type { BlockPlan, PacingView } from './lib/bowPacing';
 import type { Planner } from './components/BowPanel';
 import type { WeekMatch } from './lib/bowWeek';
 import { planTestParts } from './lib/testPlan';
-import { pictureFigure, renderPlan } from './renderPlan';
+import { pictureFigure, renderPlan, withLetterhead } from './renderPlan';
 import FormView from './components/FormView';
 import ReviewPanel from './components/ReviewPanel';
 import PlanView from './components/PlanView';
@@ -2274,7 +2274,7 @@ export default function Generator({
     const openSaved = (p: SavedPlan) => {
         setShowSaved(false);
         setPlanId(p.id);
-        setLoadedHtml(p.html);
+        setLoadedHtml(withLetterhead(p.html, { region: form.region, division: form.division, hideSeal: form.hideSeal }));
         autoSaved.current = true;
         if (p.data) {
             setSnapshot({ form: p.data.form, bow: p.data.bow, refIds: p.data.refIds, refTitles: p.data.refTitles, ...(p.data.lesson ? { lesson: p.data.lesson } : {}) });

@@ -1255,7 +1255,7 @@ export function renderMaterials(d: PlanData, pics: Record<string, string> = {}):
 }
 
 /** The official top of a DepEd plan: seal, republic, department, region, division (each line only when known). */
-function letterhead(f: PlanData['form'], L: Labels): string {
+function letterhead(f: Pick<PlanData['form'], 'region' | 'division' | 'hideSeal'>, L: Labels): string {
     const m = (f.region || '').trim().match(/^(.*?)\s*\((.+)\)$/);
     const region = (m ? m[1] + ' - ' + m[2] : (f.region || '').trim()).toUpperCase();
     const dv = (f.division || '').trim();
@@ -1264,6 +1264,11 @@ function letterhead(f: PlanData['form'], L: Labels): string {
         (f.hideSeal ? '' : '<figure class="seal"><img src="' + SEAL + '" alt="DepEd seal" data-w="101" data-h="93"></figure>') +
         [L === FIL ? 'Republika ng Pilipinas' : 'Republic of the Philippines', L.kicker, region, division].filter(Boolean).map((t) => '<p class="lh">' + esc(t) + '</p>').join('')
     );
+}
+
+/** A plan saved before the seal was added gets the official top when it is opened again. */
+export function withLetterhead(html: string, f: Pick<PlanData['form'], 'region' | 'division' | 'hideSeal'>): string {
+    return html.replace(/^(\s*)<p class="kicker"[^>]*>([^<]*)<\/p>/, (_all, sp: string, dept: string) => sp + letterhead(f, /Kagawaran/i.test(dept) ? FIL : EN));
 }
 
 export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics: Record<string, string> = {}): string {
