@@ -100,6 +100,16 @@ export function sessionFlowSchema(ids: StrategyId[] = []): Schema {
             grouping: str('Grouping and number of learners per group'),
             procedure: strArr('Numbered steps of the activity'),
             expectedOutput: str('What learners produce'),
+            resource: obj(
+                {
+                    title: str('Title of the data table, text cards or passage; empty when there is none'),
+                    headers: strArr('Column headings of the data table (empty when there is no table)'),
+                    rows: { type: 'array', items: obj({ cells: strArr('One cell for each heading') }), description: 'The rows of the data table' },
+                    texts: strArr('The text cards or short passages, complete, one per item (empty when there are none)'),
+                    answers: strArr('For the teacher: the correct answers or the completed output of the activity, one line each'),
+                },
+                'The exact content the groups read or use in the activity, ready to copy. All empty only when Learning Materials with an activity sheet are given',
+            ),
         }),
     };
     if (ids.includes('inductive') || ids.includes('deductive')) {

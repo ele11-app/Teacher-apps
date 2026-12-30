@@ -285,7 +285,14 @@ export interface FlowPhase {
 export interface SessionPlan {
     session: number;
     materials: string[];
-    mainActivity: { title: string; grouping: string; procedure: string[]; expectedOutput: string };
+    mainActivity: {
+        title: string;
+        grouping: string;
+        procedure: string[];
+        expectedOutput: string;
+        /** What the groups read or use, ready to copy on the board or manila paper, and its answers for the teacher. */
+        resource?: { title: string; headers: string[]; rows: string[][]; texts: string[]; answers: string[] };
+    };
     flow: FlowPhase[];
     examples: string[];
     differentiation: { support: string; onLevel: string; advanced: string };

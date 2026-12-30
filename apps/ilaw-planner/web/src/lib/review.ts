@@ -8,7 +8,7 @@ import type { DiffSheets, GroupActivity, SessionMaterials, SessionPlan } from '.
 import { AK } from './activityKit';
 import type { ActivityItem } from './activityKit';
 import type { SlideDeck } from './slides';
-import { visualAidPictureText } from './normalize';
+import { plainLine, visualAidPictureText } from './normalize';
 
 export interface ReviewParts {
     sp: SessionPlan;
@@ -102,6 +102,13 @@ function collect(parts: ReviewParts, pictureText: string): { groups: Group[]; fi
     const flow: Field[] = [];
     flow.push(...listFields(sp.mainActivity.procedure, (j) => 'MA.p' + j, (d, j, v) => (d.sp.mainActivity.procedure[j] = v), { note: (j) => 'step ' + j, where: (j) => 'Main activity, step ' + j }));
     if (sp.mainActivity.expectedOutput) flow.push({ id: 'MA.out', text: sp.mainActivity.expectedOutput, note: 'expected output', where: 'Main activity, expected output', set: (d, v) => (d.sp.mainActivity.expectedOutput = v) });
+    const rs = sp.mainActivity.resource;
+    if (rs) {
+        // The AI sees the table too, so the answers and the exit ticket agree with it.
+        flow.push(...rs.rows.flatMap((row, r) => row.map((c, j) => ({ id: 'MA.d' + (r + 1) + 'c' + (j + 1), text: c, note: 'data table, row ' + (r + 1) + ', ' + rs.headers[j], where: 'Main activity, data table', set: (d: ReviewParts, v: string) => (d.sp.mainActivity.resource!.rows[r][j] = v) }))));
+        flow.push(...listFields(rs.texts, (j) => 'MA.t' + j, (d, j, v) => (d.sp.mainActivity.resource!.texts[j] = v), { note: () => 'text the groups read', where: (j) => 'Main activity, text ' + j }));
+        flow.push(...listFields(rs.answers, (j) => 'MA.a' + j, (d, j, v) => (d.sp.mainActivity.resource!.answers[j] = v), { note: () => 'answer of the activity (for the teacher)', where: (j) => 'Main activity, answer ' + j }));
+    }
     flow.push(...listFields(sp.examples, (j) => 'EX' + j, (d, j, v) => (d.sp.examples[j] = v), { note: () => 'contextualized example', where: (j) => 'Example ' + j }));
     groups.push({ title: 'MAIN ACTIVITY: ' + sp.mainActivity.title, info: [], fields: flow });
 
@@ -370,7 +377,7 @@ export function applyReview(parts: ReviewParts, fixes: ReviewFix[]): ReviewResul
     for (const fx of fixes) {
         const f = byId.get(fx.id);
         if (!f) continue;
-        const text = (fx.text || '').trim();
+        const text = plainLine(fx.text || '', !/^(MA\.p|QC|F\d)/.test(f.id));
         if (text === f.text.trim()) continue;
         if (!text && !f.removable) continue;
         if (text.length > limitFor(f.id, f.text)) continue;

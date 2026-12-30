@@ -152,7 +152,7 @@ function readEntries(v: unknown, max: number): BowEntryIn[] {
             code: s(e.code, 80),
             days: n(e.days, 0, 60, 0),
             contentStandard: s(e.contentStandard, 800),
-            performanceStandard: s(e.performanceStandard, 800),
+            performanceStandard: s(e.performanceStandard, 2500),
             activities: s(e.activities, 1500),
             resources: s(e.resources, 400),
             assessment: s(e.assessment, 600),
@@ -213,7 +213,7 @@ export function readInput(raw: unknown): PlanInput {
         competency: s(p.competency, 1500),
         competencyCode: s(p.competencyCode, 200),
         contentStandard: s(p.contentStandard, 1000),
-        performanceStandard: s(p.performanceStandard, 1000),
+        performanceStandard: s(p.performanceStandard, 2500),
         sessions: n(p.sessions, 1, 10, 1),
         minutes: n(p.minutes, 15, 240, 45),
         classSize: n(p.classSize, 0, 120, 0),
@@ -286,7 +286,7 @@ export function readFrame(raw: unknown): FrameIn {
         learningCompetency: s(f.learningCompetency, 1500),
         competencyCode: s(f.competencyCode, 200),
         contentStandard: s(f.contentStandard, 1000),
-        performanceStandard: s(f.performanceStandard, 1000),
+        performanceStandard: s(f.performanceStandard, 2500),
         scopeIn: sa(f.scopeIn, 15, 300),
         scopeOut: sa(f.scopeOut, 15, 300),
         sessions,
@@ -341,6 +341,16 @@ function fmtEntry(e: BowEntryIn): string {
     return parts.join(' | ');
 }
 
+/** Facts that plans on this topic often get wrong. */
+function topicFacts(text: string): string {
+    if (!/typhoon|bagyo|tropical cyclone/i.test(text)) return '';
+    return (
+        '- FACTS TO GET RIGHT: typhoons need sea water of about 26.5 °C or warmer, moist air, an existing low-pressure disturbance, low wind shear, and the Coriolis effect (so they rarely form within about 5 degrees of the equator). ' +
+        'The Philippines (about 5 to 21 degrees N) is prone to typhoons because it is in the tropics beside the warm western North Pacific, where the most typhoons form, and lies in their usual path as winds (the easterlies) carry them west to northwest. ' +
+        'Never give "near the equator" as the reason. A tropical cyclone is called a typhoon only when its winds are strong enough.'
+    );
+}
+
 export function contextBlock(p: PlanInput): string {
     const L: string[] = [];
     L.push('CLASS AND CURRICULUM');
@@ -349,6 +359,8 @@ export function contextBlock(p: PlanInput): string {
     const period = [p.term, p.week ? 'Week ' + p.week : ''].filter(Boolean).join(', ');
     if (period) L.push('- Period: ' + period);
     L.push('- Language of the plan and of instruction: ' + p.language);
+    const facts = topicFacts([p.topic, p.competency, p.lessonTitle].join(' '));
+    if (facts) L.push(facts);
     L.push('- Number of sessions: ' + p.sessions + ' (' + p.minutes + ' minutes each)');
     L.push('- Class size: ' + (p.classSize ? p.classSize + ' learners' : 'not stated (assume about 40)'));
     if (p.learnerProfile.length) L.push('- Learner profile: ' + p.learnerProfile.join('; '));
@@ -849,7 +861,7 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         ' It must be feasible with the available materials, fit the time, and work for the class size. Prefer low-cost, low-preparation activities a teacher can set up in under 10 minutes.' +
         bowActivityRule(p, f, k, false);
     const testPhase = isLast && p.includeTest
-        ? '- Include a final phase named "End-of-Lesson Assessment" of exactly ' + p.testMinutes + ' minutes (the test itself is written separately). Put a short synthesis before it.'
+        ? '- Include a final phase named "End-of-Lesson Assessment" of exactly ' + p.testMinutes + ' minutes (the test itself is written separately; never state its number of items). Put a short synthesis before it, with an exit ticket of ONE quick oral or written question.'
         : null;
     const design = mats
         ? [
@@ -901,7 +913,10 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
         '- NEVER GIVE THE ACTIVITY AWAY: the modeling (I do) and the guided practice (we do) use their own examples and values (e.g., another point on the same map, other numbers, another sentence), never the activity\'s tasks, data points or answers, nor the test\'s items. Learners meet the activity\'s own tasks for the first time in the activity.',
         '- Develop all of this session\'s objectives: the knowledge and skills objectives through the activities and practice, and the affective objective through a meaningful moment (e.g., a values or real-life connection during processing or synthesis), not a separate lecture on values.',
         ptaskLine(p, k),
-        '- mainActivity: the central activity with 3-7 procedure steps.',
+        '- mainActivity: the central activity with 3-7 procedure steps (do not number them yourself).',
+        mats
+            ? '- mainActivity.resource: leave every part empty (the activity sheet has the content).'
+            : '- mainActivity.resource: THE TEACHER HAS NOTHING ELSE. Whatever the steps tell learners to read, examine, arrange or compute from (a data table, text cards, a passage, problems) must be written here COMPLETE and correct, ready to copy on the board or manila paper: every row with its values, every card with its text. Never write "provided data" or "the text cards" without giving them. Made-up values must be realistic and the title must say "sample data". Do not put the answers in the table; put them in answers. Keep it short enough to copy: at most 8 rows or 6 short cards.',
         '- materials: only available or free local materials.',
         '- BEFORE RETURNING, CHECK: the minutes add up to exactly ' + p.minutes + '; every material is used at the right moment and only for what it contains; each guiding question has its expected answer in the learner actions; there is modeling before practice and a check for understanding before independent work; the exit ticket measures the knowledge or skills objective' +
             (ids.length ? '; and every one of the teacher\'s required strategies (' + ids.map((id) => STRATEGY_NAME[id]).join(', ') + ') is carried out as described, in strategyUse' + (order ? ', in the ' + order + ' order of conceptOrder' : '') : '') + '.',
@@ -986,6 +1001,8 @@ export function sessionSupportPrompt(p: PlanInput, f: FrameIn, k: number, flow: 
         '- formative: ' + (game && game.use === 'assessment' ? 'a quick check' : 'the exit ticket (the session\'s one written check, answered individually on paper in the last minutes of Synthesis and Application)') + ' with ' + (game && game.use === 'assessment' ? '2-5' : '2-3 short') + ' sample tasks (each with its answer; none repeats a guiding question of the lesson flow), how it is given, how results are used (e.g., "If fewer than 75% answer 2 of 3 correctly, reteach ... at the start of the next session"), a simple scoring guide, and accommodations. Add one simple observation indicator for the affective objective (e.g., a checklist item the teacher ticks while learners work).' + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).assessment ? ' Align it with the BoW assessment for this competency: ' + (entryFor(p, k) as BowEntryIn).assessment + '.' : '') + (entryFor(p, k) && (entryFor(p, k) as BowEntryIn).performanceTask ? ' The BoW performance task is separate (done outside class): do not use it as the formative check.' : ''),
         '- waysForward: homework that needs no internet or special materials (or "None" if not appropriate for the grade), enrichment, remediation, and a simple family engagement idea.',
         '- Every quick check task and the exit ticket must include its correct answer, and use the same facts and terms as the lesson flow and materials.',
+        '- Times must agree with the lesson flow: the exit ticket takes the last 3-5 minutes of Synthesis and Application. Results are used in the next session or the next lesson, never "the next grading period".',
+        '- Do not number the tasks yourself and do not write labels such as "(teacher)" before a text.',
         '- Keep each value to 1-3 short sentences.',
     ].filter((x): x is string => x !== null).join('\n');
 }
@@ -1582,6 +1599,8 @@ export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
     }
     L.push(
         '',
+        topicFacts(x.focus + ' ' + p.topic + ' ' + p.competency),
+        'The labels in [ ] and ( ) only tell you what a text is. Never copy them into a corrected text, and never add a number in front of it.',
         'CHECK EVERYTHING, IN THIS ORDER:',
         '1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo\'s subject.',
         '2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide, and every task of the GROUP ACTIVITY ON PHONES (its "=>" lines, choice letters, accepted answers, step order, formulas, goal targets, part counts and points). Solve each one yourself. Fill every empty answer. Correct a group activity line in the same form it is written (e.g. "Granite => Igneous"), using only the group, box and output names listed.',

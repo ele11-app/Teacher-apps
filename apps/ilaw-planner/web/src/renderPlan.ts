@@ -145,6 +145,7 @@ const EN: Labels = {
     mainActivity: 'Main Activity',
     grouping: 'Grouping',
     expectedOutput: 'Expected output',
+    activityAnswers: 'Answers (for the teacher)',
     phase: 'Phase & Time',
     teacherInstr: 'Teacher Instructions',
     studentActions: 'Student Actions & Expected Responses',
@@ -352,6 +353,7 @@ const FIL: Labels = {
     mainActivity: 'Pangunahing Gawain',
     grouping: 'Pagpapangkat',
     expectedOutput: 'Inaasahang awtput',
+    activityAnswers: 'Mga sagot (para sa guro)',
     phase: 'Bahagi at Oras',
     teacherInstr: 'Gawain ng Guro',
     studentActions: 'Gawain ng Mag-aaral at Inaasahang Sagot',
@@ -614,6 +616,12 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         ? '<div class="activity"><p><span class="lbl">' + L.mainActivity + ': ' + esc(ma.title) + '</span>' +
         (ma.grouping ? ' <span class="muted">(' + L.grouping + ': ' + esc(ma.grouping) + ')</span>' : '') + '</p>' +
         list(ma.procedure, true) +
+        (ma.resource && (ma.resource.rows.length || ma.resource.texts.length)
+            ? '<p><b>' + txt(ma.resource.title || ma.title) + '</b></p>' +
+              (ma.resource.rows.length ? '<table><tr>' + ma.resource.headers.map((h) => '<th>' + txt(h) + '</th>').join('') + '</tr>' + ma.resource.rows.map((r) => '<tr>' + r.map((c) => '<td>' + txt(c) + '</td>').join('') + '</tr>').join('') + '</table>' : '') +
+              (ma.resource.texts.length ? list_(ma.resource.texts, true) : '')
+            : '') +
+        (ma.resource && ma.resource.answers.length ? '<p><span class="lbl">' + L.activityAnswers + ':</span></p>' + list_(ma.resource.answers, false) : '') +
         (ma.expectedOutput ? '<p><span class="lbl">' + L.expectedOutput + ':</span> ' + txt(ma.expectedOutput) + '</p>' : '') +
         '</div>'
         : '';

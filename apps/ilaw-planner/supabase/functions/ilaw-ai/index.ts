@@ -1688,7 +1688,18 @@ function sessionFlowSchema(ids = []) {
 			title: str("Activity title"),
 			grouping: str("Grouping and number of learners per group"),
 			procedure: strArr("Numbered steps of the activity"),
-			expectedOutput: str("What learners produce")
+			expectedOutput: str("What learners produce"),
+			resource: obj$1({
+				title: str("Title of the data table, text cards or passage; empty when there is none"),
+				headers: strArr("Column headings of the data table (empty when there is no table)"),
+				rows: {
+					type: "array",
+					items: obj$1({ cells: strArr("One cell for each heading") }),
+					description: "The rows of the data table"
+				},
+				texts: strArr("The text cards or short passages, complete, one per item (empty when there are none)"),
+				answers: strArr("For the teacher: the correct answers or the completed output of the activity, one line each")
+			}, "The exact content the groups read or use in the activity, ready to copy. All empty only when Learning Materials with an activity sheet are given")
 		})
 	};
 	if (ids.includes("inductive") || ids.includes("deductive")) props.conceptOrder = obj$1({
@@ -2610,7 +2621,7 @@ function readEntries(v, max) {
 			code: s(e.code, 80),
 			days: n(e.days, 0, 60, 0),
 			contentStandard: s(e.contentStandard, 800),
-			performanceStandard: s(e.performanceStandard, 800),
+			performanceStandard: s(e.performanceStandard, 2500),
 			activities: s(e.activities, 1500),
 			resources: s(e.resources, 400),
 			assessment: s(e.assessment, 600),
@@ -2666,7 +2677,7 @@ function readInput(raw) {
 		competency: s(p.competency, 1500),
 		competencyCode: s(p.competencyCode, 200),
 		contentStandard: s(p.contentStandard, 1e3),
-		performanceStandard: s(p.performanceStandard, 1e3),
+		performanceStandard: s(p.performanceStandard, 2500),
 		sessions: n(p.sessions, 1, 10, 1),
 		minutes: n(p.minutes, 15, 240, 45),
 		classSize: n(p.classSize, 0, 120, 0),
@@ -2732,7 +2743,7 @@ function readFrame(raw) {
 		learningCompetency: s(f.learningCompetency, 1500),
 		competencyCode: s(f.competencyCode, 200),
 		contentStandard: s(f.contentStandard, 1e3),
-		performanceStandard: s(f.performanceStandard, 1e3),
+		performanceStandard: s(f.performanceStandard, 2500),
 		scopeIn: sa(f.scopeIn, 15, 300),
 		scopeOut: sa(f.scopeOut, 15, 300),
 		sessions
@@ -2777,6 +2788,11 @@ function fmtEntry(e) {
 		e.days ? "Days: " + e.days : ""
 	].filter(Boolean).join(" | ");
 }
+/** Facts that plans on this topic often get wrong. */
+function topicFacts(text) {
+	if (!/typhoon|bagyo|tropical cyclone/i.test(text)) return "";
+	return "- FACTS TO GET RIGHT: typhoons need sea water of about 26.5 °C or warmer, moist air, an existing low-pressure disturbance, low wind shear, and the Coriolis effect (so they rarely form within about 5 degrees of the equator). The Philippines (about 5 to 21 degrees N) is prone to typhoons because it is in the tropics beside the warm western North Pacific, where the most typhoons form, and lies in their usual path as winds (the easterlies) carry them west to northwest. Never give \"near the equator\" as the reason. A tropical cyclone is called a typhoon only when its winds are strong enough.";
+}
 function contextBlock(p) {
 	const L = [];
 	L.push("CLASS AND CURRICULUM");
@@ -2785,6 +2801,12 @@ function contextBlock(p) {
 	const period = [p.term, p.week ? "Week " + p.week : ""].filter(Boolean).join(", ");
 	if (period) L.push("- Period: " + period);
 	L.push("- Language of the plan and of instruction: " + p.language);
+	const facts = topicFacts([
+		p.topic,
+		p.competency,
+		p.lessonTitle
+	].join(" "));
+	if (facts) L.push(facts);
 	L.push("- Number of sessions: " + p.sessions + " (" + p.minutes + " minutes each)");
 	L.push("- Class size: " + (p.classSize ? p.classSize + " learners" : "not stated (assume about 40)"));
 	if (p.learnerProfile.length) L.push("- Learner profile: " + p.learnerProfile.join("; "));
@@ -3161,7 +3183,7 @@ function sessionFlowPrompt(p, f, k, mats = null, refs = "", game = null, fix = [
 	const isLast = k === total;
 	const manual = manualBlock(p, k);
 	const activity = p.activityMode === "manual" && manual ? manual + "\nKeep the teacher's activity (its type, grouping, materials, and products). Only complete it: add clear steps, timing, guiding questions, and expected outputs. Do not replace it with a different activity." + bowActivityRule(p, f, k, true) : "Design the main learning activity yourself." + (p.activityStyles.length ? " Preferred activity styles: " + p.activityStyles.join(", ") + "." : "") + " It must be feasible with the available materials, fit the time, and work for the class size. Prefer low-cost, low-preparation activities a teacher can set up in under 10 minutes." + bowActivityRule(p, f, k, false);
-	const testPhase = isLast && p.includeTest ? "- Include a final phase named \"End-of-Lesson Assessment\" of exactly " + p.testMinutes + " minutes (the test itself is written separately). Put a short synthesis before it." : null;
+	const testPhase = isLast && p.includeTest ? "- Include a final phase named \"End-of-Lesson Assessment\" of exactly " + p.testMinutes + " minutes (the test itself is written separately; never state its number of items). Put a short synthesis before it, with an exit ticket of ONE quick oral or written question." : null;
 	const design = mats ? [materialsBlock(mats, k), (game && game.use === "main" ? "The main activity is the group activity on phones below, built from Activity Sheet " + k + "C (the recorder fills in the sheet while the group plays)." : "The main activity is Activity Sheet " + k + "C: set mainActivity.title to its title and follow its steps.") + " Teacher instructions must say exactly when to use each material (e.g., \"Post Visual Aid " + k + "D\", \"Learners read Reading " + k + "B\", \"Distribute or copy Activity Sheet " + k + "C\"). Explicit teaching uses the key concepts and worked examples of the Teacher's Notes." + (refs ? " The teacher's own references for this session (pages the teacher uploaded): " + refs + ". Learners who have a copy may be told to open these pages: always name the reference title and the printed page (e.g., \"Open Science 8 LM to page 115\"); when no printed page is known, write \"the page of <title> shown in your uploaded photo N\". Never write just \"Photo 1\". Do not send anyone to any other source." : " Do not tell anyone to consult a textbook or other source.")] : [
 		"ACTIVITY DESIGN",
 		game && game.use === "main" ? "The main activity is the group activity on phones below." : activity,
@@ -3192,7 +3214,8 @@ function sessionFlowPrompt(p, f, k, mats = null, refs = "", game = null, fix = [
 		"- NEVER GIVE THE ACTIVITY AWAY: the modeling (I do) and the guided practice (we do) use their own examples and values (e.g., another point on the same map, other numbers, another sentence), never the activity's tasks, data points or answers, nor the test's items. Learners meet the activity's own tasks for the first time in the activity.",
 		"- Develop all of this session's objectives: the knowledge and skills objectives through the activities and practice, and the affective objective through a meaningful moment (e.g., a values or real-life connection during processing or synthesis), not a separate lecture on values.",
 		ptaskLine(p, k),
-		"- mainActivity: the central activity with 3-7 procedure steps.",
+		"- mainActivity: the central activity with 3-7 procedure steps (do not number them yourself).",
+		mats ? "- mainActivity.resource: leave every part empty (the activity sheet has the content)." : "- mainActivity.resource: THE TEACHER HAS NOTHING ELSE. Whatever the steps tell learners to read, examine, arrange or compute from (a data table, text cards, a passage, problems) must be written here COMPLETE and correct, ready to copy on the board or manila paper: every row with its values, every card with its text. Never write \"provided data\" or \"the text cards\" without giving them. Made-up values must be realistic and the title must say \"sample data\". Do not put the answers in the table; put them in answers. Keep it short enough to copy: at most 8 rows or 6 short cards.",
 		"- materials: only available or free local materials.",
 		"- BEFORE RETURNING, CHECK: the minutes add up to exactly " + p.minutes + "; every material is used at the right moment and only for what it contains; each guiding question has its expected answer in the learner actions; there is modeling before practice and a check for understanding before independent work; the exit ticket measures the knowledge or skills objective" + (ids.length ? "; and every one of the teacher's required strategies (" + ids.map((id) => STRATEGY_NAME[id]).join(", ") + ") is carried out as described, in strategyUse" + (order ? ", in the " + order + " order of conceptOrder" : "") : "") + ".",
 		"- PICTURES: the only picture this app gives is the one in Visual Aid " + k + "D, when the materials above list one (call it \"the picture in Visual Aid " + k + "D\"; the teacher prints it" + (p.materialsAvailable.some((m) => /tv|projector/i.test(m)) ? " or shows it on the TV/projector" : "") + ", or draws it). Otherwise, when learners must see something, the teacher draws or posts the Visual Aid (e.g., \"Post Visual Aid " + k + "D\" or \"Draw ... on the board\"), or shows a picture from the teacher's own reference named by its title and page. Never ask the teacher to show any other photo, picture, video, or slide."
@@ -3255,6 +3278,8 @@ function sessionSupportPrompt(p, f, k, flow, mats = null, game = null) {
 		"- formative: " + (game && game.use === "assessment" ? "a quick check" : "the exit ticket (the session's one written check, answered individually on paper in the last minutes of Synthesis and Application)") + " with " + (game && game.use === "assessment" ? "2-5" : "2-3 short") + " sample tasks (each with its answer; none repeats a guiding question of the lesson flow), how it is given, how results are used (e.g., \"If fewer than 75% answer 2 of 3 correctly, reteach ... at the start of the next session\"), a simple scoring guide, and accommodations. Add one simple observation indicator for the affective objective (e.g., a checklist item the teacher ticks while learners work)." + (entryFor(p, k) && entryFor(p, k).assessment ? " Align it with the BoW assessment for this competency: " + entryFor(p, k).assessment + "." : "") + (entryFor(p, k) && entryFor(p, k).performanceTask ? " The BoW performance task is separate (done outside class): do not use it as the formative check." : ""),
 		"- waysForward: homework that needs no internet or special materials (or \"None\" if not appropriate for the grade), enrichment, remediation, and a simple family engagement idea.",
 		"- Every quick check task and the exit ticket must include its correct answer, and use the same facts and terms as the lesson flow and materials.",
+		"- Times must agree with the lesson flow: the exit ticket takes the last 3-5 minutes of Synthesis and Application. Results are used in the next session or the next lesson, never \"the next grading period\".",
+		"- Do not number the tasks yourself and do not write labels such as \"(teacher)\" before a text.",
 		"- Keep each value to 1-3 short sentences."
 	].filter((x) => x !== null).join("\n");
 }
@@ -3714,7 +3739,7 @@ function reviewPrompt(p, x) {
 		L.push("", "PROBLEMS THE APP ALREADY FOUND (fix these):");
 		x.appFindings.forEach((f) => L.push("- " + f));
 	}
-	L.push("", "CHECK EVERYTHING, IN THIS ORDER:", "1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo's subject.", "2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide, and every task of the GROUP ACTIVITY ON PHONES (its \"=>\" lines, choice letters, accepted answers, step order, formulas, goal targets, part counts and points). Solve each one yourself. Fill every empty answer. Correct a group activity line in the same form it is written (e.g. \"Granite => Igneous\"), using only the group, box and output names listed.", "3. SAME FACTS EVERYWHERE: numbers, units, definitions, names, categories, steps and examples must be the same in the teacher's notes, reading, lesson flow, slides and sheets. When they differ, use the correct one everywhere.", "4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).", "5. SCOPE AND ALIGNMENT: everything must serve this session's objectives. Remove or rewrite content that belongs to later lessons.", "6. CLASSROOM-READY: teacher lines must say exactly what to do or say; learner texts and slides must use words " + p.gradeLevel + " learners know. A slide that asks a question must not show its answer.", x.strategies.length ? "7. THE TEACHER'S STRATEGIES: this session must carry out " + x.strategies.map((id) => STRATEGY_NAME[id]).join(", ") + "." + (x.strategies.includes("inductive") ? " Inductive: learners work with the examples and state the generalization BEFORE the teacher states or writes the rule; rewrite any earlier line that gives the rule away." : "") + (x.strategies.includes("deductive") ? " Deductive: the teacher states and explains the rule FIRST, then the examples and practice apply it." : "") + (x.strategies.includes("stations") ? " Learning stations: every group visits every station, each station has a different task, and the lines name the stations." : "") + (x.strategies.includes("experiment") ? " Experiment: learners do it themselves (prediction, procedure, observations, conclusion)." : "") + (x.strategies.includes("localized") ? " Localized materials: the local materials are named where they are used." : "") + " Fix any text that breaks them." : "", "", "RULES FOR YOUR ANSWER:", "- fixes: one item per text to change: id = the id exactly as written in brackets; problem = what was wrong, in one short sentence for the teacher; text = the FULL corrected text that replaces the old one (same language as the plan: " + p.language + "; about the same length; keep everything in it that was right).", "- Change only what is wrong, does not agree, or would confuse learners. Do not rewrite texts that are correct just to improve style.", "- To remove a text marked *, give text = \"\".", "- Never invent facts, names, numbers, pages or sources. If nothing needs fixing, return an empty fixes list.", "- summary: one sentence for the teacher on what you checked and fixed.");
+	L.push("", topicFacts(x.focus + " " + p.topic + " " + p.competency), "The labels in [ ] and ( ) only tell you what a text is. Never copy them into a corrected text, and never add a number in front of it.", "CHECK EVERYTHING, IN THIS ORDER:", "1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo's subject.", "2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide, and every task of the GROUP ACTIVITY ON PHONES (its \"=>\" lines, choice letters, accepted answers, step order, formulas, goal targets, part counts and points). Solve each one yourself. Fill every empty answer. Correct a group activity line in the same form it is written (e.g. \"Granite => Igneous\"), using only the group, box and output names listed.", "3. SAME FACTS EVERYWHERE: numbers, units, definitions, names, categories, steps and examples must be the same in the teacher's notes, reading, lesson flow, slides and sheets. When they differ, use the correct one everywhere.", "4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).", "5. SCOPE AND ALIGNMENT: everything must serve this session's objectives. Remove or rewrite content that belongs to later lessons.", "6. CLASSROOM-READY: teacher lines must say exactly what to do or say; learner texts and slides must use words " + p.gradeLevel + " learners know. A slide that asks a question must not show its answer.", x.strategies.length ? "7. THE TEACHER'S STRATEGIES: this session must carry out " + x.strategies.map((id) => STRATEGY_NAME[id]).join(", ") + "." + (x.strategies.includes("inductive") ? " Inductive: learners work with the examples and state the generalization BEFORE the teacher states or writes the rule; rewrite any earlier line that gives the rule away." : "") + (x.strategies.includes("deductive") ? " Deductive: the teacher states and explains the rule FIRST, then the examples and practice apply it." : "") + (x.strategies.includes("stations") ? " Learning stations: every group visits every station, each station has a different task, and the lines name the stations." : "") + (x.strategies.includes("experiment") ? " Experiment: learners do it themselves (prediction, procedure, observations, conclusion)." : "") + (x.strategies.includes("localized") ? " Localized materials: the local materials are named where they are used." : "") + " Fix any text that breaks them." : "", "", "RULES FOR YOUR ANSWER:", "- fixes: one item per text to change: id = the id exactly as written in brackets; problem = what was wrong, in one short sentence for the teacher; text = the FULL corrected text that replaces the old one (same language as the plan: " + p.language + "; about the same length; keep everything in it that was right).", "- Change only what is wrong, does not agree, or would confuse learners. Do not rewrite texts that are correct just to improve style.", "- To remove a text marked *, give text = \"\".", "- Never invent facts, names, numbers, pages or sources. If nothing needs fixing, return an empty fixes list.", "- summary: one sentence for the teacher on what you checked and fixed.");
 	return L.filter((l, i) => l !== "" || i > 0 && L[i - 1] !== "").join("\n");
 }
 function readGameSource(raw) {
@@ -3949,7 +3974,7 @@ async function handleSession(ctx) {
 			prompt: support ? sessionSupportPrompt(input, frame, k, readFlowSummary(body.flow), readMaterialsSummary(body.materials), readGameSummary(body.game)) : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body), readGameSummary(body.game), fixOf(body)),
 			schema: support ? SESSION_SUPPORT_SCHEMA : sessionFlowSchema(sessionStrategies(input, frame, k)),
 			stack: true,
-			maxTokens: support ? 2500 : sessionStrategies(input, frame, k).length ? 4800 : 4e3,
+			maxTokens: support ? 2500 : (sessionStrategies(input, frame, k).length ? 4800 : 4e3) + (readMaterialsSummary(body.materials) ? 0 : 1500),
 			temperature: .6,
 			fresh: body.fresh === true,
 			...aiOf(body)
@@ -4225,8 +4250,8 @@ async function handleBowStandards(ctx) {
 		});
 		const fits = data.standardsMatch !== false;
 		return json({
-			contentStandard: fits ? s(data.contentStandard, 1500) : "",
-			performanceStandard: fits ? s(data.performanceStandard, 1500) : "",
+			contentStandard: fits ? s(data.contentStandard, 2500) : "",
+			performanceStandard: fits ? s(data.performanceStandard, 2500) : "",
 			activities: s(data.activities, 1500),
 			resources: s(data.resources, 400),
 			assessment: s(data.assessment, 600),

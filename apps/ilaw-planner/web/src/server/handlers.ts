@@ -234,7 +234,7 @@ export async function handleSession(ctx: RouterContext): Promise<RouterResponse>
                 : sessionFlowPrompt(input, frame, k, readMaterialsSummary(body.materials), refsOf(body), readGameSummary(body.game), fixOf(body)),
             schema: support ? SESSION_SUPPORT_SCHEMA : sessionFlowSchema(sessionStrategies(input, frame, k)),
             stack: true,
-            maxTokens: support ? 2500 : sessionStrategies(input, frame, k).length ? 4800 : 4000,
+            maxTokens: support ? 2500 : (sessionStrategies(input, frame, k).length ? 4800 : 4000) + (readMaterialsSummary(body.materials) ? 0 : 1500),
             temperature: 0.6,
             fresh: body.fresh === true,
             ...aiOf(body),
@@ -518,8 +518,8 @@ export async function handleBowStandards(ctx: RouterContext): Promise<RouterResp
         // Standards the AI itself says belong to another term or topic are not used (the plan drafts them instead).
         const fits = data.standardsMatch !== false;
         return json({
-            contentStandard: fits ? s(data.contentStandard, 1500) : '',
-            performanceStandard: fits ? s(data.performanceStandard, 1500) : '',
+            contentStandard: fits ? s(data.contentStandard, 2500) : '',
+            performanceStandard: fits ? s(data.performanceStandard, 2500) : '',
             activities: s(data.activities, 1500),
             resources: s(data.resources, 400),
             assessment: s(data.assessment, 600),

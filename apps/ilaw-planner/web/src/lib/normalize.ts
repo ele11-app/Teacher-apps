@@ -129,6 +129,27 @@ function fitMinutes(mins: number[], total: number): number[] {
     return scaled;
 }
 
+/**
+ * A line without what does not belong in the plan: a number of its own (the page numbers the list) and the labels ILAW
+ * uses when it talks to the AI, e.g. "(teacher):", "(QC2) (quick check task (with its answer)):".
+ */
+export function plainLine(text: string, keepNumber = false): string {
+    let t = text.trim();
+    const label = /^(?:\[?\(?(?:F\d+\.[tsq]\d+|QC\d+|MA\.\w+|EX\d+|DI\.\w+|SY\.\w+|WF\.\w+)\)?\]?\*?\s*:?\s*|\((?:teacher|learners(?: \/ expected response)?|expected response|guiding question|contextualized example|quick check task(?: \(with its answer\))?|exit ticket(?: \(with its expected answer\))?|step \d+|expected output|synthesis question|real-life connection|homework)\)\s*:?\s*)/i;
+    for (let i = 0; i < 4 && label.test(t); i++) t = t.replace(label, '').trim();
+    if (!keepNumber) t = t.replace(/^\d{1,2}[.)]\s+/, '');
+    return t;
+}
+
+function resourceOf(raw: unknown): { resource?: NonNullable<SessionPlan['mainActivity']['resource']> } {
+    const r = o(raw);
+    const headers = strs(r.headers).slice(0, 6);
+    const rows = headers.length ? (Array.isArray(r.rows) ? r.rows : []).map((x) => headers.map((_, i) => strs(o(x).cells)[i] || '')).filter((c) => c.some(Boolean)).slice(0, 14) : [];
+    const texts = strs(r.texts).map((t) => plainLine(t)).filter(Boolean).slice(0, 10);
+    const answers = strs(r.answers).map((t) => plainLine(t)).filter(Boolean).slice(0, 14);
+    return rows.length || texts.length || answers.length ? { resource: { title: str(r.title), headers: rows.length ? headers : [], rows, texts, answers } } : {};
+}
+
 export function normalizeSession(raw: unknown, k: number, minutes: number, testMinutes: number): SessionPlan {
     const r = o(raw);
     const ma = o(r.mainActivity);
@@ -142,9 +163,9 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
         return {
             phase: str(p.phase) || 'Activity',
             minutes: Math.max(0, Math.round(num(p.minutes))),
-            teacher: strs(p.teacher),
-            students: strs(p.students),
-            questions: strs(p.questions),
+            teacher: strs(p.teacher).map((t) => plainLine(t)).filter(Boolean),
+            students: strs(p.students).map((t) => plainLine(t)).filter(Boolean),
+            questions: strs(p.questions).map((t) => plainLine(t)).filter(Boolean),
         };
     });
     if (flow.length) {
@@ -171,16 +192,17 @@ export function normalizeSession(raw: unknown, k: number, minutes: number, testM
         mainActivity: {
             title: str(ma.title),
             grouping: str(ma.grouping),
-            procedure: strs(ma.procedure),
-            expectedOutput: str(ma.expectedOutput),
+            procedure: strs(ma.procedure).map((t) => plainLine(t)).filter(Boolean),
+            expectedOutput: plainLine(str(ma.expectedOutput)),
+            ...resourceOf(ma.resource),
         },
         flow,
         examples: strs(r.examples),
         differentiation: { support: str(df.support), onLevel: str(df.onLevel), advanced: str(df.advanced) },
-        synthesis: { closing: str(sy.closing), exitTicket: str(sy.exitTicket), realLife: str(sy.realLife) },
+        synthesis: { closing: str(sy.closing), exitTicket: plainLine(str(sy.exitTicket), true), realLife: str(sy.realLife) },
         formative: {
             description: str(fm.description),
-            tasks: strs(fm.tasks),
+            tasks: strs(fm.tasks).map((t) => plainLine(t)).filter(Boolean),
             administration: str(fm.administration),
             useOfResults: str(fm.useOfResults),
             scoring: str(fm.scoring),
