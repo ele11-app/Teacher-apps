@@ -1,5 +1,5 @@
--- ILAW Planner credits and store. Run after setup.sql (the "ILAW server" workflow does it, or paste it in Supabase's SQL
--- Editor). Running it again is safe: it updates the functions and keeps every balance, purchase and setting.
+-- ILAW Planner credits and store. Run after setup.sql: paste it in Supabase's SQL Editor and tap Run.
+-- Running it again is safe: it updates the functions and keeps every balance, purchase and setting.
 --
 -- What it makes:
 --   teachers.credits   each teacher's balance (never below zero)
@@ -35,6 +35,8 @@ create table if not exists public.ilaw_settings (
     ai_model text not null default 'gemini-3.8-flash',
     -- free AI requests a day per teacher: reading a BoW or an uploaded plan, checking pictures
     free_reads integer not null default 60 check (free_reads between 0 and 1000),
+    -- pictures drawn by the AI for each PowerPoint (they cost much more than text): 0 = free photos only, 1 = cover, 2 = cover and background
+    art_per_ppt integer not null default 1 check (art_per_ppt between 0 and 2),
     -- ILAW's AI stops for the month when this is reached (null = no limit)
     monthly_usd numeric check (monthly_usd is null or monthly_usd >= 0)
 );
@@ -147,7 +149,36 @@ language sql stable security definer set search_path = public as $$
     from u join n using (session) cross join s
 $$;
 
--- The units of a list that no open purchase of this lesson covers.
+-- Which AI request belongs to which kind of unit, and how many finished answers of it one unit includes: the first try,
+-- retries and changes. "per_session": counted for its own session; else for the whole purchase.
+create or replace function public.ilaw_route_rules() returns table (route text, kind text, per_session boolean, most integer)
+language sql immutable as $$
+    values ('/api/plan/session', 'plan', true, 12),
+        ('/api/plan/frame', 'plan', false, 5),
+        ('/api/plan/frame-extras', 'plan', false, 5),
+        ('/api/plan/game', 'plan', false, 40),
+        ('/api/plan/review', 'plan', false, 40),
+        ('/api/plan/assessment', 'plan', false, 40),
+        ('/api/plan/ptask', 'plan', false, 40),
+        ('/api/plan/materials', 'ims', true, 6),
+        ('/api/plan/differentiate', 'ims', true, 6),
+        ('/api/plan/slides', 'ppt', true, 16),
+        ('/api/deck/free', 'ppt', true, 3)
+$$;
+
+-- Can this unit still be made (again)? False once its included answers are used up; then it has to be bought again.
+create or replace function public.ilaw_unit_left(p_job uuid, p_kind text, p_session integer) returns boolean
+language sql stable security definer set search_path = public as $$
+    select not exists (
+        select 1 from public.ilaw_route_rules() r
+        where r.kind = p_kind and r.route not like '/api/plan/frame%' and (r.per_session or p_session = 0)
+            -- a full remake needs a few answers (flow and support; the slides in parts)
+            and (select count(*) from public.ai_calls c where c.job_id = p_job and c.route = r.route and c.ok and (not r.per_session or c.session = p_session))
+                > r.most - case r.route when '/api/plan/session' then 3 when '/api/plan/slides' then 5 else 1 end)
+$$;
+
+-- The units of a list that no open purchase of this lesson covers. Session 0 of a plan stands for its other parts (test,
+-- performance task, group activity, final check): any session of the plan covers them.
 create or replace function public.ilaw_uncovered(teacher uuid, p_lesson text, units jsonb) returns jsonb
 language sql stable security definer set search_path = public as $$
     select coalesce(jsonb_agg(distinct jsonb_build_object('kind', x ->> 'kind', 'session', (x ->> 'session')::integer)), '[]'::jsonb)
@@ -155,7 +186,8 @@ language sql stable security definer set search_path = public as $$
     where not exists (
         select 1 from public.credit_jobs j join public.credit_units k on k.job_id = j.id
         where j.teacher_id = teacher and j.status = 'open' and j.expires_at > now() and j.lesson = p_lesson
-            and k.kind = x ->> 'kind' and k.session = (x ->> 'session')::integer)
+            and k.kind = x ->> 'kind' and (k.session = (x ->> 'session')::integer or (k.kind = 'plan' and x ->> 'session' = '0'))
+            and public.ilaw_unit_left(j.id, k.kind, k.session))
 $$;
 
 create or replace function public.ilaw_check_units(p_lesson text, units jsonb) returns void
@@ -170,18 +202,23 @@ begin
 end
 $$;
 
--- Closes a purchase and gives back the credits of what was never delivered.
-create or replace function public.ilaw_close_job(p_job uuid) returns integer
+-- Gives back the credits of what was never delivered. What was delivered stays bought (free changes until the 24 hours
+-- are over); a purchase with nothing delivered, or p_close, is closed.
+create or replace function public.ilaw_give_back(p_job uuid, p_close boolean) returns integer
 language plpgsql security definer set search_path = public as $$
 declare
     j public.credit_jobs;
     back integer;
     list text;
 begin
-    update public.credit_jobs set status = 'closed' where id = p_job and status = 'open' returning * into j;
+    select * into j from public.credit_jobs where id = p_job and status = 'open' for update;
     if j.id is null then return 0; end if;
     select coalesce(sum(credits), 0), string_agg(case kind when 'plan' then 'plan' when 'ppt' then 'PowerPoint' else 'IMs' end || case when session > 0 then ' S' || session else '' end, ', ' order by session, kind)
         into back, list from public.credit_units where job_id = p_job and not done;
+    delete from public.credit_units where job_id = p_job and not done;
+    if p_close or not exists (select 1 from public.credit_units where job_id = p_job) then
+        update public.credit_jobs set status = 'closed' where id = p_job;
+    end if;
     if back > 0 then perform public.ilaw_credit_change(j.teacher_id, back, 'return', 'Not made: ' || list || ' (' || j.label || ')', ''); end if;
     return back;
 end
@@ -194,7 +231,7 @@ declare
     r record;
 begin
     for r in select id from public.credit_jobs where teacher_id = teacher and status = 'open' and expires_at < now() - interval '10 minutes' loop
-        perform public.ilaw_close_job(r.id);
+        perform public.ilaw_give_back(r.id, true);
     end loop;
 end
 $$;
@@ -223,6 +260,11 @@ begin
         'active', true, 'mode', s.mode,
         'credits', (select credits from public.teachers where id = uid),
         'prices', jsonb_build_object('plan', s.price_plan, 'ppt', s.price_ppt, 'ims', s.price_ims, 'all', s.price_all),
+        'art', s.art_per_ppt,
+        -- parts paid for but not made yet
+        'open', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.created_at desc) from (
+            select j.lesson, j.label, j.created_at, j.expires_at, sum(u.credits) as credits from public.credit_jobs j join public.credit_units u on u.job_id = j.id
+            where j.teacher_id = uid and j.status = 'open' and not u.done group by j.id having sum(u.credits) > 0) x), '[]'::jsonb),
         'packs', s.packs, 'gcash_name', s.gcash_name, 'gcash_number', s.gcash_number, 'gcash_qr', s.gcash_qr, 'note', s.store_note,
         'topups', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
             select id, pesos, credits, reference, status, reason, created_at from public.topups where teacher_id = uid order by id desc limit 10) x), '[]'::jsonb),
@@ -285,7 +327,7 @@ begin
 end
 $$;
 
--- "Return my credits": closes this lesson's open purchases; what was delivered stays paid.
+-- "Return my credits": gives back what was not delivered of this lesson.
 create or replace function public.ilaw_return(p_lesson text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -299,7 +341,7 @@ begin
         if exists (select 1 from public.ai_calls where job_id = r.id and ok is null and at > now() - interval '6 minutes') then
             raise exception 'The AI is still working on this lesson. Please wait a few minutes, then try again.';
         end if;
-        back := back + public.ilaw_close_job(r.id);
+        back := back + public.ilaw_give_back(r.id, false);
     end loop;
     return jsonb_build_object('returned', back, 'credits', (select credits from public.teachers where id = uid));
 end
@@ -344,11 +386,10 @@ language plpgsql security definer set search_path = public as $$
 declare
     s public.ilaw_settings;
     t public.teachers;
-    want text;      -- the unit this request belongs to
+    rule record;
     light boolean := false;
     job uuid;
     unit_session integer;
-    most integer;   -- finished answers of one kind that a purchase includes (first try, retries and changes)
     call bigint;
     is_admin boolean;
 begin
@@ -362,19 +403,12 @@ begin
         return jsonb_build_object('ok', false, 'reason', 'budget');
     end if;
 
-    case p_route
-        when '/api/plan/session' then want := 'plan'; most := 10;
-        when '/api/plan/frame', '/api/plan/frame-extras' then want := 'plan'; most := 5;
-        when '/api/plan/game', '/api/plan/review' then want := 'plan'; most := 40;
-        when '/api/plan/assessment', '/api/plan/ptask' then want := 'plan'; most := 40;
-        when '/api/plan/materials' then want := 'ims'; most := 5;
-        when '/api/plan/differentiate' then want := 'ims'; most := 5;
-        when '/api/plan/slides' then want := 'ppt'; most := 10;
-        when '/api/deck/free' then want := 'ppt'; most := 3;
-        when '/api/deck/art' then want := 'ppt'; most := 60;
-        when '/api/bow/parse', '/api/bow/standards', '/api/bow/pace', '/api/ocr', '/api/plan/scan', '/api/pictures/choose', '/api/plan/locate', '/api/plan/report-answers' then light := true;
-        else return jsonb_build_object('ok', false, 'reason', 'route');
-    end case;
+    select * into rule from public.ilaw_route_rules() r where r.route = p_route;
+    if rule.route is null then
+        if p_route in ('/api/bow/parse', '/api/bow/standards', '/api/bow/pace', '/api/ocr', '/api/plan/scan', '/api/pictures/choose', '/api/plan/locate', '/api/plan/report-answers') then light := true;
+        elsif p_route <> '/api/deck/art' then return jsonb_build_object('ok', false, 'reason', 'route');
+        end if;
+    end if;
 
     if light then
         -- free; what an open purchase needs (its pictures) does not count toward the day's free requests
@@ -382,23 +416,34 @@ begin
             and p_route in ('/api/pictures/choose', '/api/plan/locate', '/api/plan/report-answers')
             and (select count(*) from public.ai_calls c where c.job_id = j.id and c.kind is null) < 150
             order by j.created_at desc limit 1;
-        if job is null and (select count(*) from public.ai_calls c where c.teacher_id = p_teacher and c.job_id is null and c.at >= public.ilaw_today()::timestamp at time zone 'Asia/Manila') >= s.free_reads then
+        if job is null and (select count(*) from public.ai_calls c where c.teacher_id = p_teacher and c.job_id is null and c.kind is null and c.at >= public.ilaw_today()::timestamp at time zone 'Asia/Manila') >= s.free_reads then
             return jsonb_build_object('ok', false, 'reason', 'free_limit', 'free_reads', s.free_reads);
         end if;
+    elsif p_route = '/api/deck/art' then
+        -- the pictures of a PowerPoint being made (the request does not say its lesson)
+        select j.id into job from public.credit_jobs j where j.teacher_id = p_teacher and j.status = 'open' and j.expires_at > now()
+            and (select count(*) from public.ai_calls c where c.job_id = j.id and c.route = p_route and (c.ok or c.ok is null))
+                < s.art_per_ppt * (select count(*) from public.credit_units u where u.job_id = j.id and u.kind = 'ppt')
+            order by j.created_at desc limit 1;
+        if job is null then return jsonb_build_object('ok', false, 'reason', 'buy'); end if;
     else
-        unit_session := case when p_route in ('/api/plan/session', '/api/plan/materials', '/api/plan/differentiate', '/api/plan/slides', '/api/deck/free') then coalesce(p_session, 0) end;
+        -- drafting the intentions again and again without making the plan (the credits come back each time)
+        if p_route = '/api/plan/frame' and (select count(*) from public.ai_calls c where c.teacher_id = p_teacher and c.route = p_route and c.ok and c.at >= public.ilaw_today()::timestamp at time zone 'Asia/Manila'
+            and not exists (select 1 from public.credit_units u where u.job_id = c.job_id and u.done)) >= 10 then
+            return jsonb_build_object('ok', false, 'reason', 'unfinished');
+        end if;
+        unit_session := case when rule.per_session then coalesce(p_session, 0) end;
         select j.id into job from public.credit_jobs j join public.credit_units u on u.job_id = j.id
-            where j.teacher_id = p_teacher and j.status = 'open' and j.expires_at > now()
-                and u.kind = want and (unit_session is null or u.session = unit_session)
-                -- the drawing of a cover does not say its lesson
-                and (j.lesson = p_lesson or p_route = '/api/deck/art')
-                and (select count(*) from public.ai_calls c where c.job_id = j.id and c.route = p_route and c.ok and (unit_session is null or c.session = unit_session)) < most
+            where j.teacher_id = p_teacher and j.status = 'open' and j.expires_at > now() and j.lesson = p_lesson
+                -- the final check comes with whatever was bought
+                and (u.kind = rule.kind or p_route = '/api/plan/review') and (unit_session is null or u.session = unit_session)
+                and (select count(*) from public.ai_calls c where c.job_id = j.id and c.route = p_route and c.ok and (unit_session is null or c.session = unit_session)) < rule.most
                 and (select count(*) from public.ai_calls c where c.job_id = j.id and c.kind is not null) < 60 + 40 * (select count(*) from public.credit_units k where k.job_id = j.id)
             order by j.created_at desc limit 1;
         if job is null then return jsonb_build_object('ok', false, 'reason', 'buy'); end if;
     end if;
 
-    insert into public.ai_calls (teacher_id, job_id, route, kind, session) values (p_teacher, job, p_route, want, unit_session) returning id into call;
+    insert into public.ai_calls (teacher_id, job_id, route, kind, session) values (p_teacher, job, p_route, rule.kind, unit_session) returning id into call;
     return jsonb_build_object('ok', true, 'call', call, 'model', s.ai_model, 'is_admin', is_admin);
 end
 $$;
@@ -411,8 +456,8 @@ declare
 begin
     update public.ai_calls set ok = p_ok, in_tok = greatest(0, coalesce(p_in, 0)), out_tok = greatest(0, coalesce(p_out, 0)), usd = greatest(0, coalesce(p_usd, 0))
         where id = p_call and ok is null returning * into c;
-    if c.id is not null and p_ok and p_delivers and c.job_id is not null and c.kind is not null and c.session is not null then
-        update public.credit_units set done = true where job_id = c.job_id and kind = c.kind and session = c.session;
+    if c.id is not null and p_ok and p_delivers and c.job_id is not null and c.kind is not null and c.route not like '/api/plan/frame%' then
+        update public.credit_units set done = true where job_id = c.job_id and kind = c.kind and session = coalesce(c.session, 0);
     end if;
 end
 $$;
@@ -471,6 +516,7 @@ begin
         store_note = left(coalesce(patch ->> 'store_note', store_note), 500),
         ai_model = coalesce(patch ->> 'ai_model', ai_model),
         free_reads = coalesce((patch ->> 'free_reads')::integer, free_reads),
+        art_per_ppt = coalesce((patch ->> 'art_per_ppt')::integer, art_per_ppt),
         monthly_usd = case when patch ? 'monthly_usd' then nullif(patch ->> 'monthly_usd', '')::numeric else monthly_usd end
     where id = 1;
     return public.ilaw_admin_store();
@@ -534,7 +580,7 @@ $$;
 -- ---------- who may call what ----------
 revoke execute on function
     public.ilaw_credit_change(uuid, integer, text, text, text), public.ilaw_credits_active(), public.ilaw_price_units(jsonb), public.ilaw_uncovered(uuid, text, jsonb),
-    public.ilaw_check_units(text, jsonb), public.ilaw_close_job(uuid), public.ilaw_close_old(uuid),
+    public.ilaw_check_units(text, jsonb), public.ilaw_give_back(uuid, boolean), public.ilaw_route_rules(), public.ilaw_unit_left(uuid, text, integer), public.ilaw_close_old(uuid),
     public.ilaw_ai_begin(uuid, text, text, integer), public.ilaw_ai_end(bigint, boolean, integer, integer, numeric, boolean),
     public.ilaw_credit_state(), public.ilaw_quote(text, jsonb), public.ilaw_buy(text, text, jsonb, integer), public.ilaw_return(text),
     public.ilaw_topup(integer, text), public.ilaw_topup_cancel(bigint),

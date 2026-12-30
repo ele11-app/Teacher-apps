@@ -73,14 +73,41 @@ reset role; set role service_role;
 select pg_temp.check('a closed purchase makes nothing more', public.ilaw_ai_begin(:ana, '/api/plan/slides', 'p:one', 1) ->> 'reason' = 'buy');
 reset role; set role authenticated;
 
+select pg_temp.check('what was made keeps its free changes', (public.ilaw_quote('p:one', '[{"kind":"plan","session":1},{"kind":"plan","session":0}]') ->> 'price')::int = 0);
+select pg_temp.check('what was returned costs again', (public.ilaw_quote('p:one', '[{"kind":"ims","session":1}]') ->> 'price')::int = 2);
+reset role;
+insert into public.ai_calls (teacher_id, job_id, route, kind, session, ok) select :ana, id, '/api/plan/session', 'plan', 1, true from public.credit_jobs, generate_series(1, 11) where lesson = 'p:one' and status = 'open';
+set role authenticated;
+select pg_temp.check('after many remakes a session has to be bought again', (public.ilaw_quote('p:one', '[{"kind":"plan","session":1}]') ->> 'price')::int = 3);
+reset role; set role service_role;
+select pg_temp.check('and the server agrees', public.ilaw_ai_begin(:ana, '/api/plan/session', 'p:one', 1) ->> 'reason' = 'buy');
+select pg_temp.check('the final check still comes with it', (public.ilaw_ai_begin(:ana, '/api/plan/review', 'p:one', 1) ->> 'ok')::boolean);
+select pg_temp.check('no AI pictures without a PowerPoint', public.ilaw_ai_begin(:ana, '/api/deck/art', '', null) ->> 'reason' = 'buy');
+reset role; set role authenticated;
+
 -- 24 hours later
 select public.ilaw_buy('t:deck', 'Deck', '[{"kind":"ppt","session":0}]', 3);
+reset role; set role service_role;
+select pg_temp.check('one AI picture for one PowerPoint', (public.ilaw_ai_begin(:ana, '/api/deck/art', '', null) ->> 'ok')::boolean);
+select pg_temp.check('not a second one', public.ilaw_ai_begin(:ana, '/api/deck/art', '', null) ->> 'reason' = 'buy');
+reset role; set role authenticated;
+select pg_temp.check('parts not made yet are listed', (public.ilaw_credit_state() #>> '{open,0,credits}')::int = 3);
 reset role;
 update public.credit_jobs set expires_at = now() - interval '1 hour' where lesson = 't:deck';
 set role service_role;
 select pg_temp.check('an old purchase makes nothing more', public.ilaw_ai_begin(:ana, '/api/deck/free', 't:deck', 0) ->> 'reason' = 'buy');
 reset role; set role authenticated;
 select pg_temp.check('its unused credits come back by themselves', (public.ilaw_credit_state() ->> 'credits')::int = 4);
+
+-- drafting without making
+select public.ilaw_buy('p:draft', 'Draft', '[{"kind":"plan","session":1}]', 3);
+reset role;
+insert into public.ai_calls (teacher_id, job_id, route, kind, ok) select :ana, id, '/api/plan/frame', 'plan', true from public.credit_jobs, generate_series(1, 4) where lesson = 'p:draft';
+insert into public.ai_calls (teacher_id, job_id, route, kind, ok) select :ana, null, '/api/plan/frame', 'plan', true from generate_series(1, 6);
+set role service_role;
+select pg_temp.check('ten drafts a day without a plan, then no more', public.ilaw_ai_begin(:ana, '/api/plan/frame', 'p:draft', null) ->> 'reason' = 'unfinished');
+reset role; set role authenticated;
+select pg_temp.check('a draft alone gives all its credits back', (public.ilaw_return('p:draft') ->> 'returned')::int = 3);
 
 -- top-ups
 select pg_temp.check('payment reported', public.ilaw_topup(100, '1234 567 890 123') #>> '{topups,0,status}' = 'pending');
