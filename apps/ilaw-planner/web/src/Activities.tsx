@@ -6,7 +6,7 @@ import GamePanel from './components/GamePanel';
 import PlanUpload, { SessionPicker, sessionName } from './components/PlanUpload';
 import type { ReadPlan } from './components/PlanUpload';
 import { receiveResults } from './lib/game';
-import { credits, creditsReady, lessonFor, priceOf, refreshCredits, useCredits } from './lib/credits';
+import { costNote, creditsReady, lessonFor, refreshCredits, useCredits } from './lib/credits';
 import { useSpend } from './components/Spend';
 import { ACTIVITIES_EVENT, deleteActivitySet, loadActivitySets, makeSessionActivity, saveActivitySet } from './lib/planActivities';
 import type { ActivitySet } from './lib/planActivities';
@@ -88,7 +88,7 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
         let paid: Awaited<ReturnType<typeof lessonFor>> | null = null;
         if (await creditsReady()) {
             try {
-                paid = await lessonFor('g', [use, plan.text, plan.scan, plan.sessions, request]);
+                paid = await lessonFor('g', [use, plan.text, plan.scan]);
                 if (!(await spend.ask({ lesson: paid.lesson, label: plan.scan.title || 'Group activity', units: plan.sessions.map((session) => ({ kind: 'act', session })) }))) return;
                 paid.start();
             } catch (e) {
@@ -113,7 +113,10 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
             }
         }
         if (paid) {
-            if (set.made.length === plan.sessions.length) paid.finish();
+            paid.finish(
+                set.made.map((x) => x.session),
+                set.made.length === plan.sessions.length,
+            );
             void refreshCredits();
         }
         setBusy('');
@@ -248,7 +251,7 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                     <div className="sticky bottom-0 z-10 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
                         <button type="button" disabled={!!missing || !!busy} onClick={generate} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50">
                             {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
-                            {busy || missing || 'Make the activity for ' + plan!.sessions.length + (plan!.sessions.length === 1 ? ' session' : ' sessions') + (credit ? ' · ' + credits(priceOf(plan!.sessions.map((session) => ({ kind: 'act', session })), credit.prices)) : '')}
+                            {busy || missing || 'Make the activity for ' + plan!.sessions.length + (plan!.sessions.length === 1 ? ' session' : ' sessions') + (credit ? ' · ' + costNote('g', [use, plan!.text, plan!.scan], plan!.sessions.map((session) => ({ kind: 'act', session })), credit.prices) : '')}
                         </button>
                         {busy && <p className="mt-1.5 text-center text-xs text-stone-600">Each session takes 1-2 minutes. Keep this page open.</p>}
                     </div>

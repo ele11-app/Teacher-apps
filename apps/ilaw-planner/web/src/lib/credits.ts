@@ -218,23 +218,64 @@ function printOf(v: unknown): string {
 
 export const newLesson = (kind: string) => kind + ':' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
+/** What was bought today and made: the same plan may be made again for free (the server counts how often). */
+const PAID = 'ilaw.credits.paid';
+const DAY = 23 * 60 * 60 * 1000;
+interface Paid {
+    kind: string;
+    print: string;
+    lesson: string;
+    at: number;
+    sessions: number[];
+}
+function paidList(): Paid[] {
+    try {
+        const v = JSON.parse(localStorage.getItem(PAID) || '[]') as Paid[];
+        return Array.isArray(v) ? v.filter((x) => x && x.lesson && Array.isArray(x.sessions) && Date.now() - x.at < DAY) : [];
+    } catch {
+        return [];
+    }
+}
+const paidFor = (kind: string, print: string) => paidList().find((x) => x.kind === kind && x.print === print);
+
 /**
- * The purchase to use for what is asked now. The same request again, after it failed or the app was closed, belongs to
- * the purchase already made, so it is not paid twice. For something new, what was not made of the last one is given back.
+ * The purchase to use for what is asked now. The same plan again belongs to the purchase already made: after it failed
+ * or the app was closed, so it is not paid twice, and within the day to make it again. For something new, what was not
+ * made of the last one is given back. `asked` is the plan (or the topic) only, not the wishes typed with it.
  */
-export async function lessonFor(kind: 'p' | 't' | 'm' | 'g', asked: unknown): Promise<{ lesson: string; start: () => void; finish: () => void }> {
+export async function lessonFor(kind: 'p' | 't' | 'm' | 'g', asked: unknown): Promise<{ lesson: string; start: () => void; finish: (made?: number[], all?: boolean) => void }> {
     const print = printOf(asked);
     const c = currents()[kind];
-    let lesson = '';
-    if (c && c.print === print && !c.done && Date.now() - c.at < 23 * 60 * 60 * 1000) lesson = c.lesson;
-    else if (c && !c.done) await returnCredits(c.lesson).catch(() => 0);
+    // A lesson plan made again from the same form is a new plan; its parts are remade in the plan itself.
+    const again = kind === 'p' ? undefined : paidFor(kind, print);
+    let lesson = again ? again.lesson : '';
+    if (c && c.print === print && !c.done && Date.now() - c.at < DAY) lesson = c.lesson;
+    else if (c && !c.done && c.lesson !== lesson) await returnCredits(c.lesson).catch(() => 0);
     if (!lesson) lesson = newLesson(kind);
-    const at = c && c.lesson === lesson ? c.at : Date.now();
+    const at = c && c.lesson === lesson ? c.at : again ? again.at : Date.now();
     return {
         lesson,
         start: () => saveCurrent(kind, { print, lesson, at }),
-        finish: () => saveCurrent(kind, { print, lesson, at, done: true }),
+        // `made`: the sessions that were made; `all`: nothing is left to try again.
+        finish: (made = [], all = true) => {
+            if (all) saveCurrent(kind, { print, lesson, at, done: true });
+            if (!made.length) return;
+            const old = paidFor(kind, print);
+            const entry: Paid = { kind, print, lesson, at, sessions: Array.from(new Set([...(old && old.lesson === lesson ? old.sessions : []), ...made])) };
+            try {
+                localStorage.setItem(PAID, JSON.stringify([entry, ...paidList().filter((x) => x.lesson !== lesson)].slice(0, 12)));
+            } catch {
+                // only means that making it again is a new purchase
+            }
+        },
     };
+}
+
+/** What the button says it costs: sessions already paid for today are made again for free. */
+export function costNote(kind: 't' | 'm' | 'g', asked: unknown, units: Unit[], prices: Prices): string {
+    const paid = paidFor(kind, printOf(asked));
+    const rest = paid ? units.filter((u) => !paid.sessions.includes(u.session)) : units;
+    return rest.length ? credits(priceOf(rest, prices)) : 'free, already paid today';
 }
 
 // ---------- the admin ----------

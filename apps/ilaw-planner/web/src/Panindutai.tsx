@@ -9,7 +9,7 @@ import PlanUpload, { SessionPicker, sessionName } from './components/PlanUpload'
 import type { ReadPlan } from './components/PlanUpload';
 import { scanOfSaved, sessionBrief, textOfSaved } from './lib/planScan';
 import { post, withRetry } from './lib/api';
-import { credits, creditsReady, lessonFor, priceOf, refreshCredits, useCredits } from './lib/credits';
+import { costNote, creditsReady, lessonFor, refreshCredits, useCredits } from './lib/credits';
 import { useSpend } from './components/Spend';
 import { choosePictures } from './lib/choosePictures';
 import type { PictureNeed } from './lib/choosePictures';
@@ -477,13 +477,16 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             return entry;
     };
 
+    // The plan, or the topic described: what a purchase is for.
+    const asked = upload && plan ? [props.mode, plan.text, plan.scan] : [props.mode, request.trim(), subject, grade, language];
+
     const generate = async () => {
         setError('');
         const list = upload && plan ? plan.sessions : [0];
         let paid: Awaited<ReturnType<typeof lessonFor>> | null = null;
         if (await creditsReady()) {
             try {
-                paid = await lessonFor('t', [props.mode, plan && [plan.text, plan.scan], list, request, subject, grade, language, count]);
+                paid = await lessonFor('t', asked);
                 if (!(await spend.ask({ lesson: paid.lesson, label: (plan ? plan.scan.title : request).trim().slice(0, 100) || 'PowerPoint', units: list.map((session) => ({ kind: 'ppt', session })) }))) return;
                 paid.start();
             } catch (e) {
@@ -506,7 +509,10 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             }
         }
         if (paid) {
-            if (out.length === list.length) paid.finish();
+            paid.finish(
+                out.map((x) => x.session),
+                out.length === list.length,
+            );
             void refreshCredits();
         }
         setBusy('');
@@ -634,7 +640,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50"
                 >
                     {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
-                    {busy || (ready ? (upload && plan && plan.sessions.length > 1 ? 'Generate ' + plan.sessions.length + ' PowerPoints' : 'Generate the PowerPoint') + (credit ? ' · ' + credits(priceOf((upload && plan ? plan.sessions : [0]).map((session) => ({ kind: 'ppt', session })), credit.prices)) : '') : upload ? (plan ? 'Choose a session' : 'Upload a lesson plan first') : 'Describe your presentation first')}
+                    {busy || (ready ? (upload && plan && plan.sessions.length > 1 ? 'Generate ' + plan.sessions.length + ' PowerPoints' : 'Generate the PowerPoint') + (credit ? ' · ' + costNote('t', asked, (upload && plan ? plan.sessions : [0]).map((session) => ({ kind: 'ppt', session })), credit.prices) : '') : upload ? (plan ? 'Choose a session' : 'Upload a lesson plan first') : 'Describe your presentation first')}
                 </button>
                 {busy && <p className="mt-1.5 text-center text-xs text-stone-600">This takes 1-3 minutes{upload && plan && plan.sessions.length > 1 ? ' for each PowerPoint' : ''}. Keep the app open.</p>}
             </div>
