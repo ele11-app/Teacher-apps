@@ -549,6 +549,7 @@ function geminiErrorOf(res, body) {
 		const retry = m ? Math.ceil(Number(m[1])) : daily ? 0 : 20;
 		return new AiQuotaError(daily ? "Today's free Gemini limit is used up. It resets at 4:00 PM (Philippine time). Use \"Retry failed parts\" after that." : "The free Gemini limit allows only a few requests per minute. Please wait a minute, then use \"Retry failed parts\".", retry, daily);
 	}
+	if (res.status === 402) return new AiSetupError("The prepaid Gemini balance of this key is used up. Buy more in Google AI Studio (Billing); it works again after that.");
 	if (res.status === 500 || res.status === 503 || res.status === 504) return new AiBusyError("Gemini is very busy right now. Please wait a minute, then use \"Retry failed parts\".");
 	if (res.status === 400 && /api key not valid|API_KEY_INVALID/i.test(raw)) return new AiSetupError("The Gemini API key is not valid. Copy it again from Google AI Studio (aistudio.google.com/apikey).");
 	if (res.status === 403) return new AiSetupError("This Gemini API key may not be used here (" + (msg || "permission denied") + "). Check it in Google AI Studio.");

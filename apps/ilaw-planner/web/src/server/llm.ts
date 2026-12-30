@@ -406,6 +406,10 @@ function geminiErrorOf(res: { status: number }, body: { error?: { message?: stri
             daily,
         );
     }
+    // A prepaid Gemini account without balance: every key of it stops until more is bought. Trying again does not help.
+    if (res.status === 402) {
+        return new AiSetupError('The prepaid Gemini balance of this key is used up. Buy more in Google AI Studio (Billing); it works again after that.');
+    }
     if (res.status === 500 || res.status === 503 || res.status === 504) {
         return new AiBusyError('Gemini is very busy right now. Please wait a minute, then use "Retry failed parts".');
     }
