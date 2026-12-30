@@ -401,6 +401,42 @@ export function assembleAssessment(rawSections: unknown[], form: FormState, fram
 /** A task without the number the AI put in front ("1. ", "Task 1: "): the sheet numbers its tasks. */
 const noTask = (t: string): string => t.replace(/^\s*(?:(?:task|question|item|gawain|tanong|bilang|q)\s*\d+\s*[:.)\u2013-]\s*|\d+[.)]\s+)/i, '').trim() || t.trim();
 
+const TABLE_TASK = /\b(?:table|chart|column|cells?|complete|fill|talahanayan|tsart|hanay|punan|punuan|kumpletuhin)\b/i;
+const ROW_KEY = /^\s*(?:(?:table|data)\s+)?(?:row|scenario|trial|station|hanay|sitwasyon|pagsubok)\s*#?\d+\s*(?:answers?)?\s*[:.)\u2013-]/i;
+const TASK_KEY = /^\s*(?:task|question|item|gawain|tanong|bilang|q)\s*#?(\d+)\s*(?:answers?|sagot)?\s*[:.)\u2013-]\s*/i;
+
+/**
+ * One answer for each task. The AI sometimes gives every table row its own answer ("Row 1: ...", "Row 2: ...",
+ * "Task 2 Answer: ..."), so the key no longer matches the numbers of the tasks: the rows become one answer, the
+ * answer of the table's task.
+ */
+export function pairKey(keys: string[], tasks: string[], rowCount: number): string[] {
+    const n = tasks.length;
+    const bare = (x: string) => x.replace(TASK_KEY, '').replace(/^\s*\d+[.)]\s+/, '').trim() || x.trim();
+    if (!n || !keys.length) return keys;
+    const numbered = keys.map((x) => Number((TASK_KEY.exec(x) || [])[1] || 0));
+    if (keys.length <= n) {
+        // "Task 2 Answer: ..." in its own place: the list already numbers the answers.
+        return keys.map((x, i) => (numbered[i] === i + 1 ? bare(x) : x));
+    }
+    let rows = keys.filter((x) => ROW_KEY.test(x));
+    let rest = keys.filter((x) => !ROW_KEY.test(x));
+    if (!rows.length && rowCount > 1 && keys.length === rowCount + n - 1) {
+        rows = keys.slice(0, rowCount).map((x, i) => (/^\s*\d+[.)]/.test(x) ? x : i + 1 + '. ' + x));
+        rest = keys.slice(rowCount);
+    }
+    if (!rows.length || rest.length < n - 1 || rest.length > n) return keys;
+    const at = Math.max(0, tasks.findIndex((t) => TABLE_TASK.test(t)));
+    const table = rows.map((x) => x.replace(/\s*;?\s*$/, '')).join('; ');
+    if (rest.length === n) {
+        // The table's task has its own answer too ("See the table below"): keep it before the rows.
+        return rest.map((x, i) => (i === at ? bare(x).replace(/[;.\s]*$/, '') + '. ' + table : bare(x)));
+    }
+    const out = rest.map(bare);
+    out.splice(at, 0, table);
+    return out;
+}
+
 export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
     const r = o(raw);
     const tn = o(r.teacherNotes);
@@ -433,7 +469,7 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
             tableHeaders: strs(as.tableHeaders),
             tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map((c) => blankCell(str(c))) : [] })),
             tasks: strs(as.tasks).map(noTask),
-            answerKey: strs(as.answerKey),
+            answerKey: pairKey(strs(as.answerKey), strs(as.tasks), rows.length),
             answerGrid: readDiagram(as.answerGrid, true),
             answerGridKey: gridKey(as.answerGrid),
             ...sheetStrategyParts(as),
