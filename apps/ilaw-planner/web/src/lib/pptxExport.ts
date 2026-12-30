@@ -54,8 +54,13 @@ const GRAY = '64748B';
 type Slide = PptxGenJS.Slide;
 type TextRun = PptxGenJS.TextProps;
 
-/** Extra lines a drawn formula needs (a fraction, a sum with limits; more for a fraction in a fraction or a matrix). */
-const tall = (t: string) => (!hasDrawnMath(t) ? 0 : /\\begin|\{[^{}]*\{[^{}]*\}\s*\/|frac[^\\]*\\[dt]?frac\{[^{}]*\\/.test(t) ? 1.8 : /\}\s*\/\s*\{|\\[dt]?frac|\\sum|\\int|\\lim|\\prod|\\[dt]?binom/.test(t) ? 1.3 : 0.2);
+/** Extra lines a drawn formula needs: a fraction, a sum with limits, a fraction in a fraction, the rows of a matrix. */
+function tall(t: string): number {
+    if (!hasDrawnMath(t)) return 0;
+    if (/\\begin/.test(t)) return Math.max(1, (t.match(/\\\\/g) || []).length * 1.05);
+    if (/\{[^{}]*\{[^{}]*\}\s*\/|frac\{[^{}]*\\[dt]?frac|\\(?:sum|prod)\s*_/.test(t)) return 1.6;
+    return /\}\s*\/\s*\{|\\[dt]?frac|\\int|\\[dt]?binom/.test(t) ? 1 : 0.15;
+}
 
 /** Largest font size (pt) at which the paragraphs fit the box (estimated: wrapped lines x line height). */
 function fitSize(paras: string[], wIn: number, hIn: number, max: number, min: number, spaceAfter = 8): number {

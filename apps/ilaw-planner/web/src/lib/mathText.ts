@@ -52,6 +52,8 @@ function mendEscapes(t: string): string {
 /** Tidy LaTeX: no spacing commands, no $ or \( inside. */
 function cleanTex(t: string): string {
     return t
+        // rows of a system or matrix whose "\\" lost one backslash
+        .replace(/\\begin\{(\w+\*?)\}[\s\S]*?\\end\{\1\}/g, (x) => x.replace(/(?<!\\)\\(?=\s)/g, '\\\\'))
         .replace(/(?<!\\)\\(?:(?:displaystyle|textstyle|limits|nolimits)(?![a-zA-Z])|[,;!: ])/g, ' ')
         .replace(/~/g, ' ')
         .replace(/(?<!\\)\\[()[\]]|(?<!\\)\$/g, '')

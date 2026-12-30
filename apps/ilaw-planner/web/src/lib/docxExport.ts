@@ -415,7 +415,7 @@ export async function buildDocx(el: HTMLElement, title: string, paper: PaperKey)
             default: {
                 document: {
                     run: { font: 'Arial', size: BODY_SIZE },
-                    paragraph: { spacing: { after: 60, line: 264 } },
+                    paragraph: { spacing: { after: 60, line: 264, lineRule: d.LineRuleType.AUTO } },
                 },
             },
         },

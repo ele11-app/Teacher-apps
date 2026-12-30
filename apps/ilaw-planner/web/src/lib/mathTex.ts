@@ -13,7 +13,7 @@ const FUNCS = new Set('sin cos tan cot sec csc log ln lim max min exp'.split(' '
 
 /** A word that belongs to the formula beside it (x, 2a, =, (3), mv²), not to the sentence. */
 const mathy = (w: string) =>
-    /^[\p{N}\p{L}.()=+\-−×÷·±<>≤≥≠≈√½πθΔλρμ°/,|!%]+$/u.test(w) && !/[A-Za-z]{3,}/.test(w.replace(/sin|cos|tan|log|lim/g, '')) && !/^(?:a|A|I|is|to|of|in|on|at|by|if|or|so|as|an|it|be|we|do|no|ng|sa|na|ay|at|si|ni|ka|mo|ko|kg|cm|mm|km|o|e|i)$/.test(w) && !/[.,!]$/.test(w);
+    /^[\p{N}\p{L}.()=+\-−×÷·±<>≤≥≠≈√½πθΔλρμ°/,|!%]+$/u.test(w) && !/[A-Za-z]{3,}/.test(w.replace(/^(?:sin|cos|tan|log|lim)(?=$|[^a-z])/, '')) && !/^(?:a|A|I|is|to|of|in|on|at|by|if|or|so|as|an|it|be|we|do|no|ng|sa|na|ay|at|si|ni|ka|mo|ko|kg|cm|mm|km|o|e|i)$/.test(w) && !/[.,!]$/.test(w);
 
 /** The text cut into sentence parts and whole formulas around each fraction, root or LaTeX. */
 export function mathPieces(s: string): { math: boolean; v: string }[] {
