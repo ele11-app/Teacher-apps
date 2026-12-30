@@ -35,7 +35,7 @@ import { withReportAnswers } from './lib/planActivities';
 import { speedReport } from './lib/speed';
 import type { SpeedReport } from './lib/speed';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems, upgradeMapTasks } from './lib/game';
-import { startPlan } from './lib/account';
+import { accountsOn, cachedAccount, startPlan } from './lib/account';
 import { addGameMedia } from './lib/gameMedia';
 import type { GameSlot } from './components/GamePanel';
 import { deleteBowById, deletePlan, loadBowById, loadBowLibrary, loadForm, loadPlans, newId, saveBowById, saveForm, savePlan, setActiveBow } from './lib/storage';
@@ -2489,7 +2489,7 @@ export default function Generator({
                         title={title}
                         building={stage === 'building'}
                         tasks={tasks}
-                        speed={speed}
+                        speed={!accountsOn() || cachedAccount()?.is_admin ? speed : null}
                         strategyNotes={sessions
                             .map((sp, j) => ({ session: j + 1, names: sp && sp.strategyGaps ? gapNames(sp.strategyGaps) : [] }))
                             .filter((x) => x.names.length)}
