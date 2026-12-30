@@ -43,6 +43,8 @@ const routes: Record<string, (ctx: RouterContext) => Promise<RouterResponse>> = 
     '/api/pictures/choose': handlePictureChoose,
     '/api/plan/review': handleReview,
     '/api/plan/game': handleGame,
+    // The same, made on its own from a finished lesson plan.
+    '/api/plan/activity': handleGame,
     '/api/plan/report-answers': handleReportAnswers,
     '/api/deck/free': handleFreeDeck,
     '/api/deck/art': handleDeckArt,

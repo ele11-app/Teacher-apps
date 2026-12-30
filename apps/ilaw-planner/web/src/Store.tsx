@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, Clock, Coins, Copy } from 'lucide-react';
 import { Notice, Spinner, inputCls } from './components/ui';
+import { cachedAccount, mayMake } from './lib/account';
 import { type CreditState, type Pack, cancelTopup, credits, refreshCredits, reportTopup, returnCredits, tellAdmin, useCredits } from './lib/credits';
 
 const when = (t: string) => {
@@ -35,8 +36,8 @@ function canMake(n: number, p: CreditState['prices']): { all: number; list: stri
         const k = price > 0 ? Math.floor(n / price) : 0;
         return k ? k + ' ' + (k === 1 ? one : many) : '';
     };
-    const whole = p.plan + p.ims + p.ppt;
-    return { all: whole > 0 ? Math.floor(n / whole) : 0, list: [of(p.plan, 'lesson plan', 'lesson plans'), of(p.ims, 'set of IMs', 'sets of IMs'), of(p.ppt, 'PowerPoint', 'PowerPoints')].filter(Boolean) };
+    const whole = mayMake(cachedAccount(), 'plan') ? p.plan + p.ims + p.ppt : 0;
+    return { all: whole > 0 ? Math.floor(n / whole) : 0, list: [of(p.plan, 'lesson plan', 'lesson plans'), of(p.ims, 'set of IMs', 'sets of IMs'), of(p.ppt, 'PowerPoint', 'PowerPoints'), of(p.act ?? 2, 'group activity', 'group activities')].filter((_, i) => mayMake(cachedAccount(), ['plan', 'ims', 'ppt', 'act'][i])).filter(Boolean) };
 }
 
 /** Choose a pack, pay with GCash, type the reference number. */
@@ -91,7 +92,7 @@ function Buy({ s }: { s: CreditState }) {
                     );
                 })}
             </div>
-            <p className="text-xs text-stone-600">A full session is its lesson plan, IMs and PowerPoint.</p>
+            {canMake(1000, s.prices).all > 0 && <p className="text-xs text-stone-600">A full session is its lesson plan, IMs and PowerPoint.</p>}
             {pack && canMake(pack.credits, s.prices).list.length > 0 && (
                 <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-stone-800">
                     With {credits(pack.credits)} you can make{' '}
@@ -252,8 +253,9 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
                                             ['Lesson plan', p.plan],
                                             ['Learning materials (IMs)', p.ims],
                                             ['PowerPoint', p.ppt],
+                                            ['Group activity (Classroom Quiz)', p.act ?? 2],
                                         ] as [string, number][]
-                                    ).map(([k, v]) => (
+                                    ).filter((_, i) => mayMake(cachedAccount(), ['plan', 'ims', 'ppt', 'act'][i])).map(([k, v]) => (
                                         <tr key={k} className="border-b border-stone-100 last:border-0">
                                             <th scope="row" className="py-2 text-left font-normal text-stone-800">
                                                 {k}

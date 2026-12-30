@@ -718,11 +718,13 @@ export async function handleGame(ctx: RouterContext): Promise<RouterResponse> {
     const input = inputOr400(body);
     if (isResponse(input)) return input;
     const src = readGameSource(body.source);
-    if (!src.focus && !src.keyConcepts.length) return error('Session ' + src.session + ' has nothing to build a group activity from.', 400);
+    const planText = typeof body.planText === 'string' ? body.planText.trim().slice(0, 60000) : '';
+    const given = planText.length >= 80 ? { text: planText, label: s(body.planLabel, 40), request: s(body.planRequest, 1000) } : null;
+    if (!given && !src.focus && !src.keyConcepts.length) return error('Session ' + src.session + ' has nothing to build a group activity from.', 400);
     try {
         const game = await generateJson({
             system: systemPrompt(input.language),
-            prompt: gamePrompt(input, src),
+            prompt: gamePrompt(input, src, given),
             schema: GAME_SCHEMA,
             maxTokens: 9000,
             temperature: 0.5,

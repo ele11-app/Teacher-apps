@@ -4,9 +4,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, Download, KeyRound, RefreshCw, Search } from 'lucide-react';
 import { Notice, Spinner, inputCls } from './components/ui';
-import { type Day, type Overview, type TeacherRow, adminDaily, adminOverview, adminTeachers, adminUpdate } from './lib/account';
+import { type Day, type Overview, type TeacherRow, adminDaily, adminOverview, adminTeachers, adminUpdate, ROLES } from './lib/account';
+import type { Role } from './lib/account';
 import { AI_MODELS, DEFAULT_ALLOWED, readAllowed } from './lib/models';
 import AdminStorePanel, { TeacherCredits } from './components/AdminStore';
+import { adminRole } from './lib/credits';
 import type { AdminStore } from './lib/credits';
 
 /**
@@ -108,7 +110,7 @@ function Toggle({ on, label, onChange, busy }: { on: boolean; label: string; onC
 }
 
 /** One teacher, opened: details, counts, the last 14 days, and the controls. */
-function TeacherDetail({ t, onChanged, store, onBalance }: { t: TeacherRow; onChanged: (row: TeacherRow) => void; store: AdminStore | null; onBalance: (n: number) => void }) {
+function TeacherDetail({ t, onChanged, store, onBalance, onRole }: { t: TeacherRow; onChanged: (row: TeacherRow) => void; store: AdminStore | null; onBalance: (n: number) => void; onRole: (r: Role) => void }) {
     // With credits on for everyone, teachers have no AI keys or models of their own to set.
     const keys = !store || store.settings.mode !== 'on';
     const [days, setDays] = useState<Day[] | null>(null);
@@ -138,7 +140,7 @@ function TeacherDetail({ t, onChanged, store, onBalance }: { t: TeacherRow; onCh
     };
 
     const rows: [string, string][] = [
-        ['DepEd email', t.email],
+        ['Email', t.email],
         ['School', t.school],
         ['Division', t.division],
         ['Region', t.region],
@@ -185,6 +187,28 @@ function TeacherDetail({ t, onChanged, store, onBalance }: { t: TeacherRow; onCh
                     label={t.ai_enabled ? 'AI is on' : 'AI is paused'}
                     onChange={(v) => change('ai', { ai_enabled: v }, v ? 'AI is on again for ' + t.full_name + '.' : 'AI is paused for ' + t.full_name + '.')}
                 />
+                {store && store.roles && (
+                    <label className="block rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm font-medium text-stone-800">
+                        Type of account
+                        <select
+                            className={inputCls + ' mt-1.5'}
+                            value={store.roles[t.id] || 'teacher'}
+                            onChange={(e) => {
+                                const r = e.target.value as Role;
+                                adminRole(t.id, r).then(
+                                    () => onRole(r),
+                                    (x) => setMsg({ tone: 'error', text: (x as Error).message }),
+                                );
+                            }}
+                        >
+                            {ROLES.map((r) => (
+                                <option key={r.id} value={r.id}>
+                                    {r.name}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                )}
                 {store && store.settings.mode !== 'off' && <TeacherCredits id={t.id} name={t.full_name || t.email} balance={store.balances[t.id] || 0} onBalance={onBalance} />}
                 {keys && (
                 <Toggle
@@ -431,6 +455,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                                     <p className="truncate text-[12px] text-stone-500">{[t.division, t.region].filter(Boolean).join(' · ')}</p>
                                     <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
                                         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">{t.plans} plans</span>
+                                        {store && store.roles && store.roles[t.id] !== 'teacher' && <span className="rounded-full bg-sky-100 px-2 py-0.5 font-semibold text-sky-900">{(ROLES.find((r) => r.id === store.roles![t.id]) || ROLES[0]).name}</span>}
                                         {store && store.settings.mode !== 'off' && <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">{store.balances[t.id] || 0} credits</span>}
                                         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-700">active {ago(t.last_seen)}</span>
                                         {!t.ai_enabled && <span className="rounded-full bg-red-100 px-2 py-0.5 font-semibold text-red-800">AI paused</span>}
@@ -441,7 +466,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                                 </div>
                                 <ChevronDown className={'mt-1 h-5 w-5 shrink-0 text-stone-400 transition ' + (open === t.id ? 'rotate-180' : '')} />
                             </button>
-                            {open === t.id && <TeacherDetail t={t} store={store} onBalance={(n) => setStore((d) => (d ? { ...d, balances: { ...d.balances, [t.id]: n } } : d))} onChanged={(row) => setList((l) => (l ? l.map((x) => (x.id === row.id ? row : x)) : l))} />}
+                            {open === t.id && <TeacherDetail t={t} store={store} onRole={(r) => setStore((d) => (d ? { ...d, roles: { ...(d.roles || {}), [t.id]: r } } : d))} onBalance={(n) => setStore((d) => (d ? { ...d, balances: { ...d.balances, [t.id]: n } } : d))} onChanged={(row) => setList((l) => (l ? l.map((x) => (x.id === row.id ? row : x)) : l))} />}
                         </article>
                     ))}
                 </section>

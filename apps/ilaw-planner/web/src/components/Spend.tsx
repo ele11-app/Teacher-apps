@@ -5,7 +5,7 @@ import Store from '../Store';
 import { type Unit, buy, credits, creditState, creditsReady, priceLines, quote, refreshCredits, useCredits } from '../lib/credits';
 import { Notice, Spinner } from './ui';
 
-const NAMES: Record<Unit['kind'], string> = { plan: 'Lesson plan', ims: 'Learning materials (IMs)', ppt: 'PowerPoint' };
+const NAMES: Record<Unit['kind'], string> = { plan: 'Lesson plan', ims: 'Learning materials (IMs)', ppt: 'PowerPoint', act: 'Group activity' };
 
 interface Asked {
     lesson: string;
@@ -75,7 +75,9 @@ export function useSpend(): { ask: (a: Asked) => Promise<boolean>; dialog: React
                 }
             } else
                 setError(
-                    r.reason === 'paused'
+                    r.reason === 'role'
+                        ? 'Your type of account cannot make this. Please contact your ILAW admin.'
+                        : r.reason === 'paused'
                         ? 'Your admin has paused the AI for your account. Please contact your ILAW admin.'
                         : r.reason === 'limit'
                           ? 'You have made ' + r.plans_today + ' lesson plan' + (r.plans_today === 1 ? '' : 's') + ' today, the daily limit your admin set. You can make more tomorrow.'

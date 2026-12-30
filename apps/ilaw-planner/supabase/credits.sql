@@ -111,6 +111,20 @@ create unique index if not exists topups_reference on public.topups (reference) 
 alter table public.ilaw_settings add column if not exists telegram_chat text not null default '';
 alter table public.topups add column if not exists told_at timestamptz;
 
+-- Group activities on phones (Classroom Quiz), bought on their own.
+alter table public.ilaw_settings add column if not exists price_act integer not null default 2 check (price_act between 0 and 1000);
+alter table public.credit_units drop constraint if exists credit_units_kind_check;
+alter table public.credit_units add constraint credit_units_kind_check check (kind in ('plan', 'ppt', 'ims', 'act'));
+
+-- Who may have an account: DepEd emails only, or any email. And what college students may make (teachers and student teachers: everything).
+alter table public.ilaw_settings add column if not exists open_signup boolean not null default false;
+alter table public.ilaw_settings add column if not exists student_kinds jsonb not null default '["ppt"]';
+alter table public.teachers add column if not exists role text not null default 'teacher';
+alter table public.teachers add column if not exists adult_at timestamptz;
+do $$ begin
+    alter table public.teachers add constraint teachers_role_check check (role in ('teacher', 'student_teacher', 'student'));
+exception when duplicate_object then null; end $$;
+
 alter table public.ilaw_settings enable row level security;
 alter table public.credit_log enable row level security;
 alter table public.credit_jobs enable row level security;
@@ -118,6 +132,81 @@ alter table public.credit_units enable row level security;
 alter table public.ai_calls enable row level security;
 alter table public.topups enable row level security;
 revoke all on public.ilaw_settings, public.credit_log, public.credit_jobs, public.credit_units, public.ai_calls, public.topups from anon, authenticated;
+
+-- ---------- accounts (these replace the ones in setup.sql: run this file again after setup.sql) ----------
+
+create or replace function public.ilaw_signup_open() returns boolean
+language sql stable security definer set search_path = public as $$ select open_signup from public.ilaw_settings where id = 1 $$;
+
+create or replace function public.ilaw_deped_only(event jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    mail text := lower(coalesce(event -> 'user' ->> 'email', ''));
+begin
+    if mail like '%@deped.gov.ph' or public.ilaw_signup_open() then return '{}'::jsonb; end if;
+    return jsonb_build_object('error', jsonb_build_object('http_code', 403, 'message', 'Use your DepEd email (ending in @deped.gov.ph).'));
+end
+$$;
+revoke execute on function public.ilaw_deped_only(jsonb) from public, anon, authenticated;
+grant execute on function public.ilaw_deped_only(jsonb) to supabase_auth_admin;
+
+create or replace function public.ilaw_save_profile(p jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    mail text := public.ilaw_email();
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    if mail not like '%@deped.gov.ph' then
+        if not public.ilaw_signup_open() and not exists (select 1 from public.teachers where id = uid) then raise exception 'Use your DepEd email (ending in @deped.gov.ph).' using errcode = '28000'; end if;
+        if coalesce(p ->> 'adult', '') <> 'true' and not exists (select 1 from public.teachers where id = uid and adult_at is not null) then
+            raise exception 'ILAW is only for people who are 18 years old or older. Please confirm your age.'; end if;
+    end if;
+    insert into public.teachers as t (id, email, full_name, school, division, region, position, grades, subjects, consent_at, last_seen, role, adult_at)
+    values (uid, mail,
+        left(coalesce(p ->> 'full_name', ''), 120), left(coalesce(p ->> 'school', ''), 160),
+        left(coalesce(p ->> 'division', ''), 120), left(coalesce(p ->> 'region', ''), 80),
+        left(coalesce(p ->> 'position', ''), 80), left(coalesce(p ->> 'grades', ''), 200),
+        left(coalesce(p ->> 'subjects', ''), 300),
+        case when (p ->> 'consent')::boolean then now() end, now(),
+        -- chosen once, when the account is made; after that only the admin changes it
+        case when p ->> 'role' in ('teacher', 'student_teacher', 'student') then p ->> 'role' else 'teacher' end,
+        case when p ->> 'adult' = 'true' then now() end)
+    on conflict (id) do update set
+        email = excluded.email,
+        full_name = coalesce(nullif(excluded.full_name, ''), t.full_name),
+        school = excluded.school, division = excluded.division, region = excluded.region,
+        position = excluded.position, grades = excluded.grades, subjects = excluded.subjects,
+        consent_at = coalesce(t.consent_at, excluded.consent_at),
+        adult_at = coalesce(t.adult_at, excluded.adult_at),
+        last_seen = now();
+    return public.ilaw_my_account();
+end
+$$;
+
+create or replace function public.ilaw_my_account() returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+    uid uuid := auth.uid();
+    t public.teachers;
+    u public.usage;
+begin
+    if uid is null then raise exception 'Sign in first.' using errcode = '28000'; end if;
+    update public.teachers set last_seen = now() where id = uid returning * into t;
+    if t.id is null then
+        return jsonb_build_object('exists', false, 'email', public.ilaw_email(), 'is_admin', public.ilaw_is_admin());
+    end if;
+    select * into u from public.usage where teacher_id = uid and day = public.ilaw_today();
+    return jsonb_build_object(
+        'exists', true, 'email', t.email, 'full_name', t.full_name, 'school', t.school,
+        'division', t.division, 'region', t.region, 'position', t.position,
+        'grades', t.grades, 'subjects', t.subjects, 'consent', t.consent_at is not null,
+        'ai_enabled', t.ai_enabled, 'daily_plan_limit', t.daily_plan_limit,
+        'own_key_allowed', t.own_key_allowed, 'assigned_key', t.assigned_key, 'allowed_models', t.allowed_models,
+        'plans_today', coalesce(u.plans, 0), 'is_admin', public.ilaw_is_admin(), 'role', t.role,
+        'kinds', case when t.role = 'student' then (select student_kinds from public.ilaw_settings where id = 1) end);
+end
+$$;
 
 -- ---------- inside use only ----------
 
@@ -146,9 +235,9 @@ create or replace function public.ilaw_price_units(units jsonb) returns table (k
 language sql stable security definer set search_path = public as $$
     with s as (select * from public.ilaw_settings where id = 1),
     u as (select distinct x ->> 'kind' as kind, (x ->> 'session')::integer as session from jsonb_array_elements(units) x),
-    n as (select session, count(*) as c from u group by session)
+    n as (select session, count(*) filter (where kind <> 'act') as c from u group by session)
     select u.kind, u.session,
-        case u.kind when 'plan' then s.price_plan when 'ims' then s.price_ims
+        case u.kind when 'plan' then s.price_plan when 'ims' then s.price_ims when 'act' then s.price_act
             else case when n.c = 3 then greatest(0, s.price_all - s.price_plan - s.price_ims) else s.price_ppt end end
     from u join n using (session) cross join s
 $$;
@@ -166,6 +255,7 @@ language sql immutable as $$
         ('/api/plan/ptask', 'plan', false, 40),
         ('/api/plan/materials', 'ims', true, 6),
         ('/api/plan/differentiate', 'ims', true, 6),
+        ('/api/plan/activity', 'act', true, 6),
         ('/api/plan/slides', 'ppt', true, 16),
         ('/api/deck/free', 'ppt', true, 3)
 $$;
@@ -200,7 +290,7 @@ begin
     if coalesce(length(p_lesson), 0) not between 3 and 80 then raise exception 'The lesson is missing.'; end if;
     if jsonb_typeof(units) is distinct from 'array' or jsonb_array_length(units) not between 1 and 30 then raise exception 'Nothing to make was chosen.'; end if;
     if exists (select 1 from jsonb_array_elements(units) x
-        where coalesce(x ->> 'kind', '') not in ('plan', 'ppt', 'ims') or coalesce(x ->> 'session', '') !~ '^(\d|10)$') then
+        where coalesce(x ->> 'kind', '') not in ('plan', 'ppt', 'ims', 'act') or coalesce(x ->> 'session', '') !~ '^(\d|10)$') then
         raise exception 'Something chosen cannot be made.';
     end if;
 end
@@ -217,7 +307,7 @@ declare
 begin
     select * into j from public.credit_jobs where id = p_job and status = 'open' for update;
     if j.id is null then return 0; end if;
-    select coalesce(sum(credits), 0), string_agg(case kind when 'plan' then 'plan' when 'ppt' then 'PowerPoint' else 'IMs' end || case when session > 0 then ' S' || session else '' end, ', ' order by session, kind)
+    select coalesce(sum(credits), 0), string_agg(case kind when 'plan' then 'plan' when 'ppt' then 'PowerPoint' when 'act' then 'group activity' else 'IMs' end || case when session > 0 then ' S' || session else '' end, ', ' order by session, kind)
         into back, list from public.credit_units where job_id = p_job and not done;
     delete from public.credit_units where job_id = p_job and not done;
     if p_close or not exists (select 1 from public.credit_units where job_id = p_job) then
@@ -257,13 +347,14 @@ begin
     if t.id is null then return jsonb_build_object('active', false, 'mode', s.mode); end if;
     if not t.welcome_given then
         update public.teachers set welcome_given = true where id = uid;
-        if s.welcome > 0 then perform public.ilaw_credit_change(uid, s.welcome, 'welcome', 'Free credits to start', ''); end if;
+        -- DepEd emails only: anyone can make many accounts with other emails.
+        if s.welcome > 0 and t.email like '%@deped.gov.ph' then perform public.ilaw_credit_change(uid, s.welcome, 'welcome', 'Free credits to start', ''); end if;
     end if;
     perform public.ilaw_close_old(uid);
     return jsonb_build_object(
         'active', true, 'mode', s.mode,
         'credits', (select credits from public.teachers where id = uid),
-        'prices', jsonb_build_object('plan', s.price_plan, 'ppt', s.price_ppt, 'ims', s.price_ims, 'all', s.price_all),
+        'prices', jsonb_build_object('plan', s.price_plan, 'ppt', s.price_ppt, 'ims', s.price_ims, 'act', s.price_act, 'all', s.price_all),
         'art', s.art_per_ppt,
         -- parts paid for but not made yet
         'open', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.created_at desc) from (
@@ -311,6 +402,9 @@ begin
     select * into t from public.teachers where id = uid for update;
     if t.id is null then return jsonb_build_object('ok', false, 'reason', 'no_account'); end if;
     if not t.ai_enabled then return jsonb_build_object('ok', false, 'reason', 'paused'); end if;
+    if t.role = 'student' and exists (select 1 from jsonb_array_elements(p_units) x where not (select student_kinds from public.ilaw_settings where id = 1) ? (x ->> 'kind')) then
+        return jsonb_build_object('ok', false, 'reason', 'role');
+    end if;
     need := public.ilaw_uncovered(uid, p_lesson, p_units);
     if jsonb_array_length(need) = 0 then return jsonb_build_object('ok', true, 'credits', t.credits, 'price', 0); end if;
     select coalesce(sum(credits), 0) into price from public.ilaw_price_units(need);
@@ -512,9 +606,10 @@ begin
         'unused', (select coalesce(sum(credits), 0) from public.teachers),
         'ai_month_usd', (select coalesce(sum(usd), 0) from public.ai_calls where at >= month_start),
         'ai_total_usd', (select coalesce(sum(usd), 0) from public.ai_calls),
-        'made_month', (select jsonb_build_object('plan', count(*) filter (where kind = 'plan'), 'ppt', count(*) filter (where kind = 'ppt'), 'ims', count(*) filter (where kind = 'ims'))
+        'made_month', (select jsonb_build_object('plan', count(*) filter (where kind = 'plan'), 'ppt', count(*) filter (where kind = 'ppt'), 'ims', count(*) filter (where kind = 'ims'), 'act', count(*) filter (where kind = 'act'))
             from public.credit_units u join public.credit_jobs j on j.id = u.job_id where u.done and j.created_at >= month_start),
         'keys_given', (select count(*) from public.teachers where coalesce(assigned_key, '') <> ''),
+        'roles', (select coalesce(jsonb_object_agg(id, role), '{}'::jsonb) from public.teachers),
         'balances', (select coalesce(jsonb_object_agg(id, credits), '{}'::jsonb) from public.teachers));
 end
 $$;
@@ -531,7 +626,12 @@ begin
     if length(coalesce(patch ->> 'gcash_qr', '')) > 700000 then raise exception 'The QR picture is too large.'; end if;
     if coalesce(patch ->> 'gcash_qr', '') <> '' and patch ->> 'gcash_qr' !~ '^data:image/(png|jpeg);base64,[A-Za-z0-9+/=]+$' then raise exception 'The QR code must be a picture.'; end if;
     if coalesce(patch ->> 'ai_model', 'gemini-') !~ '^gemini-[a-z0-9.-]*$' then raise exception 'Choose a Gemini model.'; end if;
+    if patch ? 'student_kinds' and (jsonb_typeof(patch -> 'student_kinds') <> 'array' or exists (select 1 from jsonb_array_elements_text(patch -> 'student_kinds') k where k not in ('plan', 'ppt', 'ims', 'act'))) then
+        raise exception 'Unknown feature.'; end if;
     update public.ilaw_settings set
+        open_signup = coalesce((patch ->> 'open_signup')::boolean, open_signup),
+        student_kinds = coalesce(patch -> 'student_kinds', student_kinds),
+        price_act = coalesce((patch ->> 'price_act')::integer, price_act),
         mode = coalesce(patch ->> 'mode', mode),
         price_plan = coalesce((patch ->> 'price_plan')::integer, price_plan),
         price_ppt = coalesce((patch ->> 'price_ppt')::integer, price_ppt),
@@ -583,6 +683,17 @@ begin
 end
 $$;
 
+-- Teacher, student teacher or college student.
+create or replace function public.ilaw_admin_role(teacher uuid, new_role text) returns text
+language plpgsql security definer set search_path = public as $$
+begin
+    perform public.ilaw_need_admin();
+    update public.teachers set role = new_role where id = teacher;
+    if not found then raise exception 'That teacher was not found.' using errcode = 'P0002'; end if;
+    return new_role;
+end
+$$;
+
 -- One teacher's history of credits.
 create or replace function public.ilaw_admin_credit_log(teacher uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -611,13 +722,16 @@ revoke execute on function
     public.ilaw_credit_change(uuid, integer, text, text, text), public.ilaw_credits_active(), public.ilaw_price_units(jsonb), public.ilaw_uncovered(uuid, text, jsonb),
     public.ilaw_check_units(text, jsonb), public.ilaw_give_back(uuid, boolean), public.ilaw_route_rules(), public.ilaw_unit_left(uuid, text, integer), public.ilaw_close_old(uuid),
     public.ilaw_ai_begin(uuid, text, text, integer), public.ilaw_ai_end(bigint, boolean, integer, integer, numeric, boolean),
+    public.ilaw_signup_open(), public.ilaw_save_profile(jsonb), public.ilaw_my_account(), public.ilaw_admin_role(uuid, text),
     public.ilaw_tell_claim(), public.ilaw_tell_undo(bigint), public.ilaw_server_admin(uuid), public.ilaw_telegram_set(text),
     public.ilaw_credit_state(), public.ilaw_quote(text, jsonb), public.ilaw_buy(text, text, jsonb, integer), public.ilaw_return(text),
     public.ilaw_topup(integer, text), public.ilaw_topup_cancel(bigint),
     public.ilaw_admin_store(), public.ilaw_admin_store_save(jsonb), public.ilaw_admin_topup(bigint, boolean, text), public.ilaw_admin_credits(uuid, integer, text),
     public.ilaw_admin_credit_log(uuid), public.ilaw_admin_clear_keys()
     from public, anon, authenticated;
+grant execute on function public.ilaw_signup_open() to anon, authenticated;
 grant execute on function
+    public.ilaw_save_profile(jsonb), public.ilaw_my_account(), public.ilaw_admin_role(uuid, text),
     public.ilaw_credit_state(), public.ilaw_quote(text, jsonb), public.ilaw_buy(text, text, jsonb, integer), public.ilaw_return(text),
     public.ilaw_topup(integer, text), public.ilaw_topup_cancel(bigint),
     public.ilaw_admin_store(), public.ilaw_admin_store_save(jsonb), public.ilaw_admin_topup(bigint, boolean, text), public.ilaw_admin_credits(uuid, integer, text),

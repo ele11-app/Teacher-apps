@@ -195,7 +195,7 @@ export function partOf(url: string, body?: unknown): KeyPart | null {
     if (url === '/api/plan/review') return 'review';
     if (url === '/api/plan/slides' || url === '/api/deck/art') return 'slides';
     if (url === '/api/plan/materials' || url === '/api/plan/differentiate' || url === '/api/pictures/choose') return 'ims';
-    if (url === '/api/plan/game' || url === '/api/plan/locate') return 'activity';
+    if (url === '/api/plan/game' || url === '/api/plan/activity' || url === '/api/plan/locate') return 'activity';
     return null;
 }
 
@@ -237,7 +237,7 @@ const CLAUDE_ONLY = '\u0000claude-only';
 /** What was made, for the admin's counts. */
 function countMade(url: string, body: unknown): void {
     if (url === '/api/plan/session' && (body as { step?: string } | null)?.step === 'flow') countUse('session');
-    if (url === '/api/plan/game') countUse('activity');
+    if (url === '/api/plan/game' || url === '/api/plan/activity') countUse('activity');
 }
 
 function failed(status: number, data: Record<string, unknown>, message: string): ApiError {

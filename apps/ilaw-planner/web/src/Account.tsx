@@ -12,6 +12,9 @@ import {
     cachedAccount,
     clearPending,
     isDepEd,
+    isEmail,
+    ROLES,
+    signupOpen,
     myAccount,
     pendingCode,
     saveProfile,
@@ -66,7 +69,7 @@ export const POSITIONS = [
     'School Principal',
 ];
 
-const EMPTY: Profile = { full_name: '', school: '', division: '', region: '', position: '', grades: '', subjects: '', consent: false };
+const EMPTY: Profile = { full_name: '', school: '', division: '', region: '', position: '', grades: '', subjects: '', consent: false, role: 'teacher', adult: false };
 
 /** What the teacher agrees to when creating an account (Data Privacy Act of 2012, RA 10173). */
 export function PrivacyNotice() {
@@ -75,7 +78,7 @@ export function PrivacyNotice() {
             <p className="mb-1 flex items-center gap-1.5 font-semibold text-navy">
                 <ShieldCheck className="h-4 w-4" /> Privacy notice
             </p>
-            ILAW Planner keeps your name, DepEd email, school, division, region, position, grade levels and subjects to make your account, and it counts how many
+            ILAW Planner keeps your name, email, type of account, school or college, course, division, region, position, grade levels and subjects to make your account, and it counts how many
             lesson plans, sessions, group activities and AI requests you make. Only you and the ILAW admin can see them. They are used only to run ILAW and to manage its
             AI and daily limits; they are not shared or sold. Your lesson plans stay on the device where you made them. To write a part, what you typed and uploaded for it
             is sent to the AI (Google Gemini). When you use ILAW credits, it passes through ILAW&apos;s server, which does not keep it; ILAW then keeps your balance, the titles
@@ -86,21 +89,60 @@ export function PrivacyNotice() {
 }
 
 /** The teacher's details: used when creating an account and on the Account screen. */
-export function ProfileFields({ value, onChange, email }: { value: Profile; onChange: (p: Profile) => void; email?: string }) {
+export function ProfileFields({ value, onChange, email, choose }: { value: Profile; onChange: (p: Profile) => void; email?: string; choose?: boolean }) {
+    const student = value.role === 'student' || value.role === 'student_teacher';
     const set = (k: keyof Profile, v: string) => onChange({ ...value, [k]: v });
     const grades = value.grades ? value.grades.split(/\s*,\s*/).filter(Boolean) : [];
     const otherPos = !!value.position && !POSITIONS.includes(value.position);
     const [typingPos, setTypingPos] = useState(otherPos);
     return (
         <div className="space-y-3">
+            {choose && (
+                <div role="radiogroup" aria-label="I am a" className="space-y-2">
+                    <p className="text-sm font-semibold text-stone-800">I am a</p>
+                    {ROLES.map((r) => (
+                        <button
+                            key={r.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={(value.role || 'teacher') === r.id}
+                            onClick={() => onChange({ ...value, role: r.id, position: '', grades: '', subjects: '' })}
+                            className={'block w-full rounded-xl border-2 px-3 py-2.5 text-left ' + ((value.role || 'teacher') === r.id ? 'border-navy bg-amber-50' : 'border-stone-200 bg-white')}
+                        >
+                            <span className="block text-sm font-semibold text-navy">{r.name}</span>
+                            <span className="block text-xs text-stone-600">{r.note}</span>
+                        </button>
+                    ))}
+                </div>
+            )}
             <Field label="Full name" required htmlFor="ac-name">
                 <input id="ac-name" className={inputCls} value={value.full_name} autoComplete="name" placeholder="e.g., Juan A. Dela Cruz" onChange={(e) => set('full_name', e.target.value)} />
             </Field>
             {email !== undefined && (
-                <Field label="DepEd email">
+                <Field label="Email">
                     <input className={inputCls + ' bg-stone-100'} value={email} readOnly />
                 </Field>
             )}
+            {student && (
+                <>
+                    <Field label="College or university" required htmlFor="ac-school">
+                        <input id="ac-school" className={inputCls} value={value.school} onChange={(e) => set('school', e.target.value)} />
+                    </Field>
+                    <Field label="Course" required htmlFor="ac-course">
+                        <input id="ac-course" className={inputCls} value={value.subjects} placeholder="e.g., BSEd Science" onChange={(e) => set('subjects', e.target.value)} />
+                    </Field>
+                    <Field label="Year level" required htmlFor="ac-year">
+                        <select id="ac-year" className={inputCls} value={value.position} onChange={(e) => set('position', e.target.value)}>
+                            <option value="">Choose your year</option>
+                            {['1st year', '2nd year', '3rd year', '4th year', '5th year', 'Graduate student'].map((y) => (
+                                <option key={y}>{y}</option>
+                            ))}
+                        </select>
+                    </Field>
+                </>
+            )}
+            {!student && (
+            <>
             <Field label="School" required htmlFor="ac-school">
                 <input id="ac-school" className={inputCls} value={value.school} placeholder="e.g., Bal-os National High School" onChange={(e) => set('school', e.target.value)} />
             </Field>
@@ -152,6 +194,8 @@ export function ProfileFields({ value, onChange, email }: { value: Profile; onCh
             <Field label="Subjects you teach" hint="Separate them with commas." htmlFor="ac-subj">
                 <input id="ac-subj" className={inputCls} value={value.subjects} placeholder="e.g., Science, Mathematics" onChange={(e) => set('subjects', e.target.value)} />
             </Field>
+            </>
+            )}
         </div>
     );
 }
@@ -159,6 +203,12 @@ export function ProfileFields({ value, onChange, email }: { value: Profile; onCh
 export function missingDetails(p: Profile): string {
     const need: string[] = [];
     if (!p.full_name.trim()) need.push('full name');
+    if (p.role === 'student' || p.role === 'student_teacher') {
+        if (!p.school.trim()) need.push('college or university');
+        if (!p.subjects.trim()) need.push('course');
+        if (!p.position.trim()) need.push('year level');
+        return need.length ? 'Please fill in your ' + need.join(', ') + '.' : '';
+    }
     if (!p.school.trim()) need.push('school');
     if (!p.division.trim()) need.push('division');
     if (!p.region.trim()) need.push('region');
@@ -193,6 +243,11 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
     const [error, setError] = useState('');
     const [note, setNote] = useState(pend ? 'We sent a 6-digit code to ' + pend.email + '.' : '');
     const [wait, setWait] = useState(0);
+    // Whether the admin lets people without a DepEd email in.
+    const [anyone, setAnyone] = useState(false);
+    useEffect(() => {
+        void signupOpen().then(setAnyone);
+    }, []);
     const codeRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -207,8 +262,9 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
     const send = async () => {
         setError('');
         const mail = email.trim().toLowerCase();
-        if (!isDepEd(mail)) return setError('Use your DepEd email (ending in ' + DEPED + ').');
+        if (anyone ? !isEmail(mail) : !isDepEd(mail)) return setError(anyone ? 'Please check your email address.' : 'Use your DepEd email (ending in ' + DEPED + ').');
         if (mode === 'create') {
+            if (anyone && !profile.adult) return setError('ILAW is only for people who are 18 years old or older.');
             const miss = missingDetails(profile);
             if (miss) return setError(miss);
             if (!profile.consent) return setError('Please read the privacy notice and tick “I agree”.');
@@ -253,6 +309,7 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
         setError('');
         const miss = missingDetails(profile);
         if (miss) return setError(miss);
+        if (anyone && !profile.adult) return setError('ILAW is only for people who are 18 years old or older.');
         if (!profile.consent) return setError('Please read the privacy notice and tick “I agree”.');
         setBusy(true);
         try {
@@ -271,6 +328,12 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
                 <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-navy" checked={!!profile.consent} onChange={(e) => setProfile({ ...profile, consent: e.target.checked })} />
                 I have read the privacy notice and I agree.
             </label>
+            {anyone && (
+                <label className="flex items-start gap-2 text-sm text-stone-800">
+                    <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-navy" checked={!!profile.adult} onChange={(e) => setProfile({ ...profile, adult: e.target.checked })} />
+                    I am 18 years old or older.
+                </label>
+            )}
         </>
     );
 
@@ -298,8 +361,8 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
                                     </button>
                                 ))}
                             </div>
-                            {mode === 'create' && <ProfileFields value={profile} onChange={setProfile} />}
-                            <Field label="DepEd email" required htmlFor="ac-email" hint={'Only DepEd emails (' + DEPED + ') can have an account.'}>
+                            {mode === 'create' && <ProfileFields value={profile} onChange={setProfile} choose={anyone} />}
+                            <Field label={anyone ? 'Email' : 'DepEd email'} required htmlFor="ac-email" hint={anyone ? 'DepEd teachers: use your DepEd email to get free credits.' : 'Only DepEd emails (' + DEPED + ') can have an account.'}>
                                 <input
                                     id="ac-email"
                                     type="email"
@@ -373,7 +436,7 @@ export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => v
                     {step === 'details' && (
                         <>
                             {note && <Notice>{note}</Notice>}
-                            <ProfileFields value={profile} onChange={setProfile} email={email} />
+                            <ProfileFields value={profile} onChange={setProfile} email={email} choose={anyone} />
                             {consent}
                             {error && <Notice tone="error">{error}</Notice>}
                             <button type="button" disabled={busy} onClick={() => void saveDetails()} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 font-semibold text-white disabled:opacity-60">

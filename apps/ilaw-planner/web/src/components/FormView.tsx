@@ -475,22 +475,8 @@ export default function FormView(props: Props) {
 
             <Card step="5" title="Learning activities" subtitle="Let the generator design them, or describe how you want them done.">
                 <p className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-stone-800">
-                    MugnAi makes the <b>lesson plan</b>. When it is ready, make its PowerPoint in <b>PanindutAi</b> and its learning materials in <b>Materials</b>, for the sessions you choose.
+                    MugnAi makes the <b>lesson plan</b>. When it is ready, make its PowerPoint in <b>PanindutAi</b> and its learning materials in <b>Materials</b>, for the sessions you choose. For an interactive activity on phones, use <b>Group Activities</b>.
                 </p>
-                <label className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800">
-                    <input
-                        type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-amber-600"
-                        checked={form.includeGames !== false}
-                        onChange={(e) => set('includeGames', e.target.checked)}
-                    />
-                    <span>
-                        <b>Plan interactive group activities on phones</b> for <b>Classroom Quiz</b>: 4-6 groups share one phone each and solve tasks like slider
-                        labs, labeling, moving objects into place, sorting, ordering, matching, building and plotting, with a timer and a live leaderboard on the TV.
-                        Every competency gets at least one, as the main activity or as the check. You send each one to Classroom Quiz with one tap, and its scores come
-                        back to the plan's reflections.
-                    </span>
-                </label>
                 <Segmented
                     label="Activity design"
                     value={form.activityMode}

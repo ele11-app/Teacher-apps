@@ -184,6 +184,9 @@ export default function PlanView(props: Props) {
                             <a href="#/ims" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
                                 <BookOpen className="h-4 w-4 shrink-0" /> Make IMs
                             </a>
+                            <a href="#/activities" onClick={props.onSave} className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2 py-2.5 text-center text-sm font-semibold text-navy">
+                                <Users className="h-4 w-4 shrink-0" /> Group activity on phones (needs Classroom Quiz)
+                            </a>
                         </div>
                     </div>
                 )}

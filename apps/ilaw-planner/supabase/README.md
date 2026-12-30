@@ -6,6 +6,7 @@
 | `credits.sql` | Credits, the store, GCash top-ups, what the AI costs (after `setup.sql`) | SQL Editor, paste and Run |
 | `functions/ilaw-ai/index.ts` | ILAW's server: keeps the AI key, checks what was bought, asks the AI | Edge Functions, name `ilaw-ai` |
 
+Run them in this order: `credits.sql` replaces some of the account rules in `setup.sql`, so run it again whenever `setup.sql` was run.
 Both SQL files can be run again at any time: accounts, balances, purchases and settings stay.
 
 ## Installing credits

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, ChevronDown, ExternalLink, X } from 'lucide-react';
 import { serverAction, serverReady } from '../lib/account';
-import { type AdminStore, type CreditLine, type StoreSettings, adminClearKeys, adminCreditLog, adminCredits, adminStore, adminStoreSave, adminTopup, credits, refreshCredits } from '../lib/credits';
+import { type AdminStore, type CreditLine, type StoreSettings, type UnitKind, adminClearKeys, adminCreditLog, adminCredits, adminStore, adminStoreSave, adminTopup, credits, refreshCredits } from '../lib/credits';
 import { AI_MODELS } from '../lib/models';
 import { PESO_PER_USD } from '../lib/speed';
 import { Notice, Spinner, inputCls } from './ui';
@@ -64,6 +64,7 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
         price_plan: String(s.price_plan),
         price_ims: String(s.price_ims),
         price_ppt: String(s.price_ppt),
+        price_act: String(s.price_act ?? 2),
         welcome: String(s.welcome),
         free_reads: String(s.free_reads),
         monthly_usd: s.monthly_usd == null ? '' : String(s.monthly_usd),
@@ -179,8 +180,9 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
                     <Num label="Lesson plan" value={f.price_plan} onChange={set('price_plan')} />
                     <Num label="IMs" value={f.price_ims} onChange={set('price_ims')} />
                     <Num label="PowerPoint" value={f.price_ppt} onChange={set('price_ppt')} />
+                    <Num label="Group activity" value={f.price_act} onChange={set('price_act')} />
                 </div>
-                <Num label="Free credits for a new teacher" value={f.welcome} onChange={set('welcome')} hint="Given once to every teacher, also to those who already have an account." />
+                <Num label="Free credits for a new teacher" value={f.welcome} onChange={set('welcome')} hint="Given once to every account with a DepEd email, also to those who already have one. Others get none, because one person can have many emails." />
             </div>
             <div className="space-y-2">
                 <h4 className={h}>The AI</h4>
@@ -463,6 +465,38 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                 )}
             </div>
 
+            {s.open_signup !== undefined && (
+                <div className="space-y-2">
+                    <h3 className="text-sm font-semibold text-navy">Who can create an account</h3>
+                    <select className={inputCls} aria-label="Who can create an account" disabled={!!busy} value={s.open_signup ? 'any' : 'deped'} onChange={(e) => run('open', () => adminStoreSave({ open_signup: e.target.value === 'any' }), e.target.value === 'any' ? 'Anyone 18 or older can now create an account.' : 'Only DepEd emails can now create an account. Accounts already made stay.')}>
+                        <option value="deped">DepEd emails only</option>
+                        <option value="any">Any email: teachers, student teachers, college students (18+)</option>
+                    </select>
+                    <fieldset className="text-sm text-stone-800">
+                        <legend className="font-medium">College students may make</legend>
+                        {(
+                            [
+                                ['ppt', 'PowerPoints'],
+                                ['plan', 'Lesson plans'],
+                                ['ims', 'IMs'],
+                                ['act', 'Group activities'],
+                            ] as [UnitKind, string][]
+                        ).map(([k, name]) => (
+                            <label key={k} className="mr-4 mt-1 inline-flex items-center gap-2">
+                                <input
+                                    type="checkbox"
+                                    className="h-4 w-4 accent-navy"
+                                    disabled={!!busy}
+                                    checked={(s.student_kinds || []).includes(k)}
+                                    onChange={(e) => run('kinds', () => adminStoreSave({ student_kinds: e.target.checked ? [...(s.student_kinds || []), k] : (s.student_kinds || []).filter((x) => x !== k) }), 'Saved.')}
+                                />
+                                {name}
+                            </label>
+                        ))}
+                    </fieldset>
+                </div>
+            )}
+
             {serverOk && <Telegram on={!!s.telegram_chat} onChanged={() => void adminStore().then(got, () => undefined)} />}
 
             <dl className="grid grid-cols-2 gap-2 text-sm">
@@ -470,7 +504,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                     [
                         ['Sold this month', peso(d.sold_month), peso(d.sold_total) + ' in all'],
                         ['AI cost this month', 'about ' + peso(Math.round(usd * PESO_PER_USD)), '$' + usd.toFixed(2) + (s.monthly_usd != null ? ' · stops at $' + s.monthly_usd : ' · no monthly stop set')],
-                        ['Made this month', d.made_month.plan + ' plans', d.made_month.ppt + ' PowerPoints · ' + d.made_month.ims + ' IMs'],
+                        ['Made this month', d.made_month.plan + ' plans', d.made_month.ppt + ' PowerPoints · ' + d.made_month.ims + ' IMs · ' + (d.made_month.act || 0) + ' group activities'],
                         ['Unused credits', String(d.unused), 'all teachers together'],
                     ] as [string, string, string][]
                 ).map(([k, v, n]) => (

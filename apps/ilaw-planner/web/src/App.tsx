@@ -6,6 +6,7 @@ import Plans from './Plans';
 import Creator from './Creator';
 import Panindutai from './Panindutai';
 import Ims from './Ims';
+import Activities from './Activities';
 import { DOC_CSS } from './renderPlan';
 import { receiveResults } from './lib/game';
 import { AccountGate, AccountPage } from './Account';
@@ -13,11 +14,11 @@ import AdminPage from './Admin';
 import GetApp, { onWeb } from './GetApp';
 import Store from './Store';
 import { refreshCredits, useCredits } from './lib/credits';
-import { type Account, accountsOn, cachedAccount, myAccount, signedIn } from './lib/account';
+import { type Account, accountsOn, mayMake, cachedAccount, myAccount, signedIn } from './lib/account';
 import { loadForm, saveForm } from './lib/storage';
 import { DEFAULT_FORM } from './options';
 
-type View = 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app' | 'store';
+type View = 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app' | 'store' | 'activities';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -50,6 +51,7 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'plans') return { view: 'plans', path: parts.slice(1, 3) };
     if (parts[0] === 'panindutai') return { view: 'panindutai', path: parts.slice(1, 5) };
     if (parts[0] === 'ims') return { view: 'ims', path: parts.slice(1, 2) };
+    if (parts[0] === 'activities') return { view: 'activities', path: parts.slice(1, 2) };
     if (parts[0] === 'creator') return { view: 'creator', path: [] };
     if (parts[0] === 'account') return { view: 'account', path: [] };
     if (parts[0] === 'app' && onWeb()) return { view: 'app', path: [] };
@@ -96,7 +98,10 @@ function App() {
         return () => document.removeEventListener('visibilitychange', on);
     }, [gate]);
     const [route, setRoute] = useState<Route>(() => routeOf(window.location.hash) || { view: 'home', path: [] });
-    const view = route.view;
+    // A college student's account opens only what it may make.
+    const kindOf: Partial<Record<View, string>> = { mugnai: 'plan', plans: 'plan', panindutai: 'ppt', ims: 'ims', activities: 'act' };
+    const allowed = (v: View) => !kindOf[v] || mayMake(account, kindOf[v]!);
+    const view: View = allowed(route.view) ? route.view : 'home';
     // MugnAi stays open in the background once started, so a plan being made keeps going on the other screens.
     const [started, setStarted] = useState(view === 'mugnai');
     const [stage, setStage] = useState('form');
@@ -194,6 +199,8 @@ function App() {
             go('#/mugnai');
         } else if (id === 'panindutai') {
             go('#/panindutai');
+        } else if (id === 'activities') {
+            go('#/activities');
         } else if (id === 'ims') {
             go('#/ims');
         } else if (id === 'plans') {
@@ -248,7 +255,8 @@ function App() {
                 <Home
                     credits={credit ? credit.credits : undefined}
                     name={account && account.full_name ? account.full_name : undefined}
-                    apps={[
+                    apps={(
+                        [
                         {
                             id: 'mugnai',
                             name: 'MugnAi',
@@ -268,6 +276,13 @@ function App() {
                             name: 'Materials',
                             icon: './icons/ims.svg',
                             about: 'Learning materials (IMs) for the sessions you choose, from your lesson plan in any format',
+                            status: 'idle',
+                        },
+                        {
+                            id: 'activities',
+                            name: 'Activities',
+                            icon: './icons/activities.svg',
+                            about: 'Interactive group activities on phones, from your lesson plan (needs the Classroom Quiz app)',
                             status: 'idle',
                         },
                         {
@@ -296,7 +311,7 @@ function App() {
                         ...(account && account.is_admin
                             ? [{ id: 'admin', name: 'Admin', icon: './icons/admin.svg', about: 'ILAW teachers, how much they generate, credits and payments', status: 'idle' as AppStatus }]
                             : []),
-                    ]}
+                    ] as { id: string; name: string; icon: string; about: string; status: AppStatus }[]).filter((x) => allowed(x.id as View))}
                     onOpen={open}
                 />
             )}
@@ -315,6 +330,7 @@ function App() {
             {view === 'panindutai' && <Panindutai path={route.path} go={go} up={up} openPlan={openPlan} backLabel="Home" />}
             {view === 'store' && <Store onBack={() => up('')} backLabel="Home" />}
             {view === 'app' && <GetApp onBack={() => up('')} />}
+            {view === 'activities' && <Activities path={route.path} go={go} up={up} />}
             {view === 'ims' && <Ims path={route.path} go={go} up={up} />}
             {view === 'creator' && <Creator onBack={() => up('')} backLabel="Home" />}
             {view === 'account' && accountsOn() && (

@@ -23,6 +23,8 @@ interface Props {
     /** Reads a results file from Classroom Quiz; returns what happened, for the teacher. */
     onResults: (text: string) => string;
     notify: (msg: string) => void;
+    /** Made on its own (Group Activities), not inside a plan. */
+    alone?: boolean;
 }
 
 const btn =
@@ -253,9 +255,11 @@ export default function GamePanel(props: Props) {
                                     <button type="button" className={btn} onClick={() => setPaper(shown(g))}>
                                         <Printer className="h-4 w-4" /> Paper version &amp; role cards
                                     </button>
-                                    <button type="button" className={btn} disabled={props.building} onClick={() => props.onRemake(sl.k)}>
-                                        <RotateCcw className="h-4 w-4" /> New one
-                                    </button>
+                                    {!props.alone && (
+                                        <button type="button" className={btn} disabled={props.building} onClick={() => props.onRemake(sl.k)}>
+                                            <RotateCcw className="h-4 w-4" /> New one
+                                        </button>
+                                    )}
                                 </div>
                                 {open[sl.k] === 'try' && <TryIt game={shown(g)} />}
                                 {open[sl.k] === 'key' && (
@@ -295,7 +299,7 @@ export default function GamePanel(props: Props) {
                 <b>Scores from Classroom Quiz</b>
                 <p className="text-stone-600">
                     In Classroom Quiz, tap <b>Results to ILAW</b> on the activity. On the same phone they come here by themselves; otherwise choose the results file here.
-                    They go into the plan's Reflections.
+                    {props.alone ? 'They are shown with the activity above.' : "They go into the plan's Reflections."}
                 </p>
                 <label className={btn + ' mt-2 cursor-pointer'}>
                     <Upload className="h-4 w-4" /> Choose results file

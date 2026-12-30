@@ -31,6 +31,7 @@ import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRet
 import { creditsOn, creditsReady, lessonFor, newLesson, refreshCredits, unitsOfPlan } from './lib/credits';
 import type { Unit } from './lib/credits';
 import { useSpend } from './components/Spend';
+import { withReportAnswers } from './lib/planActivities';
 import { speedReport } from './lib/speed';
 import type { SpeedReport } from './lib/speed';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems, upgradeMapTasks } from './lib/game';
@@ -70,7 +71,6 @@ import type { SlideDeck } from './lib/slides';
 import { applyReview, reviewSource } from './lib/review';
 import type { ReviewFix, ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
-import { AK } from './lib/activityKit';
 import { tidyPlan, tidySession } from './lib/questions';
 import type { SlideSlot } from './components/SlidesPanel';
 import type { CheckSlot } from './components/ChecksPanel';
@@ -1699,7 +1699,7 @@ export default function Generator({
         const usedRefs = refs.filter((r) => r.use && r.text.trim());
         let snap: Snapshot = {
             // Only the lesson plan: PanindutAi makes the PowerPoint, and Materials the IMs, from the finished plan.
-            form: { ...form, week: planWeek(), manualPerSession: form.manualPerSession.slice(), includeMaterials: false, includePictures: false, includeSlides: false },
+            form: { ...form, week: planWeek(), manualPerSession: form.manualPerSession.slice(), includeMaterials: false, includePictures: false, includeSlides: false, includeGames: false },
             bow: bowCtx,
             refIds: usedRefs.map((r) => r.id),
             refTitles: usedRefs.map((r) => r.title.trim() || titleFromFile(r.fileName)),
@@ -2124,28 +2124,6 @@ export default function Generator({
      * asked for them, or an AI answer that left them out). Kept to the first 2 questions. Never throws: on failure the
      * activity stays as it was.
      */
-    const withReportAnswers = async (g: GroupActivity, f: { topic?: string; gradeLevel: string; learningArea: string; language: string }): Promise<GroupActivity | null> => {
-        const qs = g.reportOut.slice(0, 2);
-        if (!qs.length || (g.reportAnswers && g.reportAnswers.length >= qs.length && g.reportAnswers.slice(0, qs.length).every((a) => a.trim()))) return null;
-        try {
-            const r = await withRetry(() =>
-                post<{ answers: string[] }>('/api/plan/report-answers', {
-                    questions: qs,
-                    tasks: g.items.map((it) => it.text + ' Answer: ' + AK.answerText(it)),
-                    title: g.title,
-                    topic: f.topic || '',
-                    gradeLevel: f.gradeLevel,
-                    learningArea: f.learningArea,
-                    language: f.language,
-                }),
-            );
-            const answers = (r.answers || []).map((a) => String(a || '').trim());
-            if (!answers.some(Boolean)) return null;
-            return { ...g, reportOut: qs, reportAnswers: qs.map((_, i) => answers[i] || '') };
-        } catch {
-            return null;
-        }
-    };
 
     /** A grid, graph or map drawn as a saved picture (marked as drawn by the current map code). */
     const drawGridPicture = async (g: DiagramSpec): Promise<PictureRef | null> => {

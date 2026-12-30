@@ -2,9 +2,9 @@
 // (supabase/credits.sql); this file only asks it. While credits are off (or credits.sql is not installed yet),
 // creditsOn() is false and ILAW works as before, with the teacher's own or given key.
 import { useSyncExternalStore } from 'react';
-import { type AccountError, accountsOn, rpc, serverAction, signedIn, signedInEmail } from './account';
+import { type AccountError, type Role, accountsOn, rpc, serverAction, signedIn, signedInEmail } from './account';
 
-export type UnitKind = 'plan' | 'ppt' | 'ims';
+export type UnitKind = 'plan' | 'ppt' | 'ims' | 'act';
 /** One thing to buy: a session's plan, PowerPoint or learning materials. Session 0: a PowerPoint made from a request. */
 export interface Unit {
     kind: UnitKind;
@@ -14,6 +14,8 @@ export interface Prices {
     plan: number;
     ppt: number;
     ims: number;
+    /** A group activity on phones (missing until the updated credits.sql is installed). */
+    act?: number;
     /** A session's three parts bought together. */
     all: number;
 }
@@ -135,14 +137,14 @@ function setBalance(credits: number): void {
 export function priceLines(units: Unit[], p: Prices): { kind: UnitKind; count: number; credits: number }[] {
     const by: Record<number, Set<UnitKind>> = {};
     units.forEach((u) => (by[u.session] = by[u.session] || new Set()).add(u.kind));
-    const out: Record<UnitKind, { count: number; credits: number }> = { plan: { count: 0, credits: 0 }, ims: { count: 0, credits: 0 }, ppt: { count: 0, credits: 0 } };
+    const out: Record<UnitKind, { count: number; credits: number }> = { plan: { count: 0, credits: 0 }, ims: { count: 0, credits: 0 }, ppt: { count: 0, credits: 0 }, act: { count: 0, credits: 0 } };
     Object.values(by).forEach((kinds) =>
         kinds.forEach((k) => {
             out[k].count += 1;
-            out[k].credits += k === 'ppt' && kinds.size === 3 ? Math.max(0, p.all - p.plan - p.ims) : p[k];
+            out[k].credits += k === 'ppt' && kinds.has('plan') && kinds.has('ims') ? Math.max(0, p.all - p.plan - p.ims) : p[k] ?? 2;
         }),
     );
-    return (['plan', 'ims', 'ppt'] as UnitKind[]).filter((k) => out[k].count).map((k) => ({ kind: k, ...out[k] }));
+    return (['plan', 'ims', 'ppt', 'act'] as UnitKind[]).filter((k) => out[k].count).map((k) => ({ kind: k, ...out[k] }));
 }
 export const priceOf = (units: Unit[], p: Prices) => priceLines(units, p).reduce((a, x) => a + x.credits, 0);
 export const credits = (n: number) => n + (n === 1 ? ' credit' : ' credits');
@@ -220,7 +222,7 @@ export const newLesson = (kind: string) => kind + ':' + Date.now().toString(36) 
  * The purchase to use for what is asked now. The same request again, after it failed or the app was closed, belongs to
  * the purchase already made, so it is not paid twice. For something new, what was not made of the last one is given back.
  */
-export async function lessonFor(kind: 'p' | 't' | 'm', asked: unknown): Promise<{ lesson: string; start: () => void; finish: () => void }> {
+export async function lessonFor(kind: 'p' | 't' | 'm' | 'g', asked: unknown): Promise<{ lesson: string; start: () => void; finish: () => void }> {
     const print = printOf(asked);
     const c = currents()[kind];
     let lesson = '';
@@ -254,6 +256,9 @@ export interface StoreSettings {
     art_per_ppt: number;
     monthly_usd: number | null;
     telegram_chat?: string;
+    price_act?: number;
+    open_signup?: boolean;
+    student_kinds?: UnitKind[];
 }
 interface Payment {
     id: number;
@@ -275,10 +280,12 @@ export interface AdminStore {
     made_month: Record<UnitKind, number>;
     keys_given: number;
     balances: Record<string, number>;
+    roles?: Record<string, Role>;
 }
 export const adminStore = () => rpc<AdminStore>('ilaw_admin_store');
 export const adminStoreSave = (patch: Record<string, unknown>) => rpc<AdminStore>('ilaw_admin_store_save', { patch });
 export const adminTopup = (id: number, approve: boolean, reason = '') => rpc<AdminStore>('ilaw_admin_topup', { p_id: id, p_approve: approve, p_reason: reason });
 export const adminCredits = (teacher: string, by: number, note: string) => rpc<number>('ilaw_admin_credits', { teacher, by_amount: by, note });
 export const adminCreditLog = (teacher: string) => rpc<(CreditLine & { by_email: string })[]>('ilaw_admin_credit_log', { teacher });
+export const adminRole = (teacher: string, role: Role) => rpc<Role>('ilaw_admin_role', { teacher, new_role: role });
 export const adminClearKeys = () => rpc<number>('ilaw_admin_clear_keys');

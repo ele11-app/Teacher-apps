@@ -13,6 +13,16 @@ export function isDepEd(email: string): boolean {
     return /^[^\s@]+@deped\.gov\.ph$/i.test(email.trim());
 }
 
+/** Any email address (when the admin has opened ILAW to everyone). */
+export const isEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+
+export type Role = 'teacher' | 'student_teacher' | 'student';
+export const ROLES: { id: Role; name: string; note: string }[] = [
+    { id: 'teacher', name: 'Teacher', note: 'Lesson plans, PowerPoints, IMs and group activities' },
+    { id: 'student_teacher', name: 'Student teacher', note: 'The same as a teacher, for your practice teaching' },
+    { id: 'student', name: 'College student', note: 'PowerPoints for your reports' },
+];
+
 /** What a teacher fills in when creating an account. */
 export interface Profile {
     full_name: string;
@@ -23,6 +33,9 @@ export interface Profile {
     grades: string;
     subjects: string;
     consent?: boolean;
+    role?: Role;
+    /** 18 or older. */
+    adult?: boolean;
 }
 
 /** The teacher's account, as the database gives it. */
@@ -37,7 +50,12 @@ export interface Account extends Profile {
     allowed_models?: string | null;
     plans_today: number;
     is_admin: boolean;
+    /** What this account may make; null or missing = everything. */
+    kinds?: string[] | null;
 }
+
+/** Whether this account may make this kind of thing (plan, ppt, ims, act). */
+export const mayMake = (a: Account | null, kind: string) => !a || !a.kinds || a.kinds.includes(kind);
 
 interface Session {
     access_token: string;
@@ -125,7 +143,7 @@ async function call(path: string, body: unknown, token?: string): Promise<unknow
 /** Sends a 6-digit code to the email. create: a new account (with its details); else an existing one. */
 export async function sendCode(email: string, create: boolean, profile?: Profile): Promise<void> {
     const mail = email.trim().toLowerCase();
-    if (!isDepEd(mail)) throw new AccountError('Use your DepEd email (ending in ' + DEPED + ').');
+    if (!isEmail(mail)) throw new AccountError('Please check your email address.');
     await call('/auth/v1/otp', { email: mail, create_user: create, data: create && profile ? { full_name: profile.full_name } : undefined });
     write(PENDING_KEY, { email: mail, create, profile: profile || null, at: Date.now() });
 }
@@ -137,6 +155,15 @@ export function pendingCode(): { email: string; create: boolean; profile: Profil
 }
 export function clearPending(): void {
     write(PENDING_KEY, null);
+}
+
+/** May people without a DepEd email create an account? (No, when the database does not know yet.) */
+export async function signupOpen(): Promise<boolean> {
+    try {
+        return (await call('/rest/v1/rpc/ilaw_signup_open', {})) === true;
+    } catch {
+        return false;
+    }
 }
 
 function keepSession(d: Record<string, unknown>, email: string): Session {

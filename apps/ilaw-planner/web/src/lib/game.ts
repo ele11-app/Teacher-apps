@@ -478,6 +478,20 @@ export function saveResultsToPlans(gameId: string, results: GameResults): string
         savePlan({ ...p, data: { ...d, gameResults: { ...(d.gameResults || {}), [gameId]: results } } });
         return p.title;
     }
+    // Made on its own (Group Activities).
+    try {
+        const sets = JSON.parse(localStorage.getItem('ilaw.activities.v1') || '[]') as { scan: { title: string }; made: { game: GroupActivity; results?: GameResults }[] }[];
+        for (const s of sets) {
+            const m = s.made.find((y) => y.game.id === gameId);
+            if (!m) continue;
+            m.results = results;
+            localStorage.setItem('ilaw.activities.v1', JSON.stringify(sets));
+            window.dispatchEvent(new Event('ilaw-activities-changed'));
+            return s.scan.title || 'Group Activities';
+        }
+    } catch {
+        // storage blocked
+    }
     return '';
 }
 
@@ -494,6 +508,6 @@ export function receiveResults(text: string): string {
     const ev = new CustomEvent(RESULTS_EVENT, { detail: { ...r, savedIn: title } });
     window.dispatchEvent(ev);
     const handled = (ev as CustomEvent & { handled?: boolean }).handled;
-    if (title || handled) return 'Classroom Quiz results saved' + (title ? ' in "' + title + '"' : '') + '. They are in the Reflections part of the plan.';
+    if (title || handled) return 'Classroom Quiz results saved' + (title ? ' in "' + title + '"' : '') + '. They are with the activity, and in the Reflections part of its plan.';
     return 'The plan with this group activity is not on this device.';
 }
