@@ -55,6 +55,8 @@ export interface CheckExtra {
     what?: 'session' | 'whole' | 'slides' | 'ims' | 'activity';
     reference?: string;
     changed?: string[];
+    /** A quick look (little thinking), for texts that need no solving step by step. */
+    quick?: boolean;
 }
 
 export interface ReviewFix {

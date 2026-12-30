@@ -47,35 +47,20 @@ async function twoLooks<T>(start: T, ask: (now: T, changed: string[]) => Promise
 const askReview = (lesson: string | undefined, input: unknown, source: ReviewSource & CheckExtra, fresh = false) =>
     withRetry(() => post<{ review: unknown }>('/api/plan/review', { lesson, input, source, fresh })).then((r) => r.review);
 
-const asText = (g: ReviewSource['groups'][number]) => ['== ' + g.title + ' ==', ...g.info, ...g.fields.map((f) => (f.note ? f.note + ': ' : '') + f.text)].join('\n');
-
-/**
- * The first, careful look at a lesson plan's session, in two halves at the same time (its lesson flow with the main
- * activity, and its checks and ways forward), each seeing the other half: as careful as one long look, in half the time.
- */
-async function carefulHalves(lesson: string | undefined, input: unknown, src: ReviewSource & CheckExtra, fresh?: boolean): Promise<unknown> {
-    const second = src.groups.filter((g) => /^DIFFERENTIATION/.test(g.title));
-    const first = src.groups.filter((g) => !second.includes(g));
-    if (!first.length || !second.length) return askReview(lesson, input, src, fresh);
-    const half = (mine: typeof first, other: typeof first) => askReview(lesson, input, { ...src, groups: mine, reference: other.map(asText).join('\n\n').slice(0, 44000) }, fresh).then(readFixes);
-    const [a, b] = await Promise.all([half(first, second), half(second, first)]);
-    return { fixes: [...a.fixes, ...b.fixes], summary: [a.summary, b.summary].filter(Boolean).join(' ') };
-}
-
 /** One session with everything made for it. */
 export async function checkSession(parts: ReviewParts, o: { lesson?: string; input: unknown; focus: string; objectives: string[]; strategies?: Parameters<typeof reviewSource>[3]; extra?: CheckExtra; fresh?: boolean }) {
-    return twoLooks(
-        parts,
-        (now, changed) => {
-            const src = { ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed };
-            const planOnly = !now.mats && !now.deck && !now.diff && !now.game;
-            return planOnly && !changed.length ? carefulHalves(o.lesson, o.input, src, o.fresh) : askReview(o.lesson, o.input, src, o.fresh);
-        },
-        (now, fixes) => {
-            const r = applyReview(now, fixes);
-            return { value: r.parts, applied: r.applied };
-        },
-    );
+    const planOnly = !parts.mats && !parts.deck && !parts.diff && !parts.game;
+    const source = (now: ReviewParts, changed: string[]) => ({ ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed, quick: planOnly });
+    const apply = (now: ReviewParts, fixes: ReviewFix[]) => {
+        const r = applyReview(now, fixes);
+        return { value: r.parts, applied: r.applied };
+    };
+    // A lesson plan's session: one quick look. Deep thinking about every line cost more than writing the whole plan.
+    if (planOnly) {
+        const one = readFixes(await askReview(o.lesson, o.input, source(parts, []), o.fresh));
+        return { ...apply(parts, one.fixes), summary: one.summary };
+    }
+    return twoLooks(parts, (now, changed) => askReview(o.lesson, o.input, source(now, changed), o.fresh), apply);
 }
 
 // ---------- Any other work: a list of texts, each with the way to change it ----------
@@ -126,6 +111,7 @@ const sourceOf = (blocks: Block[], x: { session: number; focus: string; objectiv
     what: x.what,
     reference: x.reference,
     changed: x.changed,
+    quick: x.quick,
 });
 
 // ---------- The whole plan: its intentions and its test, against what the sessions teach ----------
@@ -317,19 +303,17 @@ function testParts(blocks: Block[], a: Assessment): { blocks: Block[]; has: (ite
 }
 
 /**
- * The careful look at the intentions and at every test item, in parts at the same time. It needs only the written
- * sessions, so it runs while the sessions themselves are being checked. finishWhole comes after it.
+ * The careful look at every test item, in parts at the same time: the one place where the AI thinks long, because each
+ * item must be solved. It runs while the sessions are being checked. finishWhole (intentions, preparation) comes after it.
  */
 export async function solveWhole(p: WholePlan, sessions: (SessionPlan | null)[], o: WholeAsk): Promise<{ value: WholePlan; applied: Fixed[] }> {
+    if (!p.assessment) return { value: p, applied: [] };
     const reference = sessionsDigest(p.frame, sessions);
-    const blocks = wholeBlocks({ ...p, last: null });
     const found = testFindings(p.assessment);
-    const asks = [{ blocks: blocks.slice(0, 1), findings: [] as string[] }];
-    if (p.assessment)
-        testParts(blocks.slice(1), p.assessment).forEach((x) =>
-            asks.push({ blocks: x.blocks, findings: found.filter((f) => x.has(Number((f.match(/item (\d+)/) || [])[1]))) }),
-        );
-    const answers = await Promise.all(asks.map((x) => askReview(o.lesson, o.input, wholeSource(p, x.blocks, reference, x.findings, []), o.fresh).then(readFixes)));
+    const parts = testParts(wholeBlocks({ ...p, last: null }).slice(1), p.assessment);
+    const answers = await Promise.all(
+        parts.map((x) => askReview(o.lesson, o.input, wholeSource(p, x.blocks, reference, found.filter((f) => x.has(Number((f.match(/item (\d+)/) || [])[1]))), []), o.fresh).then(readFixes)),
+    );
     return applyLines(p, wholeBlocks, answers.flatMap((x) => x.fixes), tidyTest);
 }
 

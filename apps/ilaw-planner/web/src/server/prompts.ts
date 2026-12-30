@@ -1572,6 +1572,8 @@ export interface ReviewSourceIn {
     reference: string;
     /** What a first check just changed: this is the second look. */
     changed: string[];
+    /** A quick look: the model thinks little (deep thinking is kept for solving the test). */
+    quick: boolean;
 }
 
 export type CheckWhat = 'session' | 'whole' | 'slides' | 'ims' | 'activity';
@@ -1597,6 +1599,7 @@ export function readReviewSource(raw: unknown): ReviewSourceIn {
         what: CHECK_WHAT.includes(o.what as CheckWhat) ? (o.what as CheckWhat) : 'session',
         reference: s(o.reference, 45000),
         changed: sa(o.changed, 40, 260),
+        quick: o.quick === true,
     };
 }
 
@@ -1636,7 +1639,11 @@ export function reviewPrompt(p: PlanInput, x: ReviewSourceIn): string {
         '',
         topicFacts(x.focus + ' ' + p.topic + ' ' + p.competency, p.learningArea),
         'The labels in [ ] and ( ) only tell you what a text is. Never copy them into a corrected text, and never add a number in front of it.',
-        'HOW TO WORK: do each step below in your thinking, one text at a time. Do the activity yourself as a learner who has only what is written here; answer every question yourself before you look at its answer; then compare.',
+        x.quick
+            ? 'HOW TO WORK: read everything once. Work out every activity answer, quick check and exit ticket yourself and compare; look for facts, numbers and names that do not agree. Report only real mistakes.'
+            : x.what === 'whole'
+              ? 'HOW TO WORK: solve each test item once, briefly, before you look at its answer; then compare. When they agree and only one choice is correct, go to the next item: do not go over a correct item again and do not weigh its wording.'
+              : 'HOW TO WORK: do each step below in your thinking, one text at a time. Do the activity yourself as a learner who has only what is written here; answer every question yourself before you look at its answer; then compare.',
         'CHECK EVERYTHING, IN THIS ORDER:',
         x.what === 'whole'
             ? 'A. TEST: solve each item from its own text, table and choices. Exactly one choice may be correct, the answer must be that choice word for word, a Yes/No or True/False item needs one answer for each statement in order, and the scoring must give full, partial and no credit that fit the answer. The item must be answerable from what the sessions taught and what the item shows; a fact, term or number the sessions did not teach must be given in the item. A wrong choice must be clearly wrong, never also defensible. Items must not give away each other\'s answers.\nB. INTENTIONS AND PREPARATION: the scope, learner context and preparation must agree with the sessions; every chart, table or card the sessions use must be in the preparation, and nothing is prepared that no session uses. Nothing may promise what the scope leaves out (e.g., a formula or a calculation that is not taught).\nC. TEST TIME: the last session gives this test, with its real number of items, in the minutes of its test phase. The exit ticket is given in the synthesis phase and must fit its minutes: one short question when that phase has under 6 minutes. No line may mix up the two or count them wrongly.'

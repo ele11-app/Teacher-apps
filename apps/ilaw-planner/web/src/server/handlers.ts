@@ -618,7 +618,7 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
             prompt: reviewPrompt(input, src),
             schema: REVIEW_SCHEMA,
             // The first look works everything out again; the second only follows up on what the first one changed.
-            careful: !src.changed.length,
+            careful: !src.changed.length && !src.quick,
             stack: true,
             maxTokens: 6000,
             temperature: 0.2,
