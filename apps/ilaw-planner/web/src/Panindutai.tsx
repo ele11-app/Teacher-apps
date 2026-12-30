@@ -1,7 +1,7 @@
 // PanindutAi: the PowerPoints. "Create PowerPoint" makes the PowerPoint of a saved lesson plan's sessions in a design
 // the teacher picks; "My PowerPoints" keeps every PowerPoint made, by subject and term, in folders she makes.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderInput, FolderPlus, Loader2, Pencil, Presentation, Search, Sparkles, Trash2, Upload, X } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderInput, FolderPlus, Loader2, Pencil, Presentation, Search, Sparkles, Trash2, Upload, X } from 'lucide-react';
 import DesignGallery from './components/DesignGallery';
 import { coverOf, termName, useLongPress } from './Plans';
 import { loadForm, loadPlans } from './lib/storage';
@@ -24,6 +24,8 @@ import { deckFile, deckFileName, deckPictureIds, keepInLibrary } from './lib/ppt
 import { deckSlideCount } from './lib/slides';
 import { DECKS_EVENT, deckData, deleteDeck, deleteFolder, downloadFile, listDecks, listFolders, makeFolder, renameFolder, sizeText, updateDeck } from './lib/deckLibrary';
 import type { DeckEntry, DeckFolder } from './lib/deckLibrary';
+import { readDeck } from './lib/readDeck';
+import type { DeckPage } from './lib/readDeck';
 import { DESIGNS, designOf } from './lib/designs';
 import type { DesignId } from './lib/designs';
 import { subjectOf } from './lib/library';
@@ -88,6 +90,64 @@ function Sheet(props: { label: string; onClose: () => void; children: React.Reac
                 {props.children}
             </div>
         </div>
+    );
+}
+
+/** Every slide's words, pictures and teacher notes, to check a PowerPoint without opening it. */
+function SlideReader(props: { deck: DeckEntry; onClose: () => void }) {
+    const [pages, setPages] = useState<DeckPage[] | null>(null);
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+        let on = true;
+        void (async () => {
+            try {
+                const data = await deckData(props.deck.id);
+                const list = data ? await readDeck(data) : [];
+                if (on) (list.length ? setPages(list) : setFailed(true));
+            } catch {
+                if (on) setFailed(true);
+            }
+        })();
+        return () => {
+            on = false;
+        };
+    }, [props.deck.id]);
+    return (
+        <Sheet label={props.deck.name.replace(/\.pptx$/i, '')} onClose={props.onClose}>
+            {failed && <p className="text-sm text-stone-600">This PowerPoint could not be read here. Open it instead.</p>}
+            {!failed && !pages && <p className="text-sm text-stone-600">Reading the slides…</p>}
+            {pages && (
+                <ol className="space-y-3" aria-label="Slides">
+                    {pages.map((x) => (
+                        <li key={x.n} className="rounded-xl border border-stone-200 bg-white p-3">
+                            <p className="text-xs font-semibold text-stone-500">Slide {x.n}</p>
+                            {x.lines.map((t, i) => (
+                                <p key={i} className={i ? 'mt-1 text-sm text-stone-800' : 'mt-0.5 text-[15px] font-semibold leading-snug text-navy'}>
+                                    {t}
+                                </p>
+                            ))}
+                            {x.pictures.length > 0 && (
+                                <div className="mt-2 flex flex-wrap gap-2">
+                                    {x.pictures.map((src, i) => (
+                                        <img key={i} src={src} alt={'Picture ' + (i + 1) + ' on slide ' + x.n} className="h-24 max-w-full rounded-lg border border-stone-200 object-contain" />
+                                    ))}
+                                </div>
+                            )}
+                            {x.notes.length > 0 && (
+                                <details className="mt-2 text-sm text-stone-700">
+                                    <summary className="cursor-pointer text-xs font-semibold text-stone-600">Teacher notes</summary>
+                                    {x.notes.map((t, i) => (
+                                        <p key={i} className="mt-1">
+                                            {t}
+                                        </p>
+                                    ))}
+                                </details>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+            )}
+        </Sheet>
     );
 }
 
@@ -675,7 +735,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
     const folder = folderId ? termFolders.find((f) => f.id === folderId) : undefined;
     const list = folder ? here.filter((x) => x.folderId === folder.id) : here.filter((x) => !x.folderId || !termFolders.some((f) => f.id === x.folderId));
 
-    const [sheet, setSheet] = useState<{ kind: 'deck'; deck: DeckEntry } | { kind: 'folder'; folder: DeckFolder } | { kind: 'new' } | { kind: 'rename-folder'; folder: DeckFolder } | { kind: 'rename-deck'; deck: DeckEntry } | { kind: 'move'; deck: DeckEntry } | null>(null);
+    const [sheet, setSheet] = useState<{ kind: 'deck'; deck: DeckEntry } | { kind: 'read'; deck: DeckEntry } | { kind: 'folder'; folder: DeckFolder } | { kind: 'new' } | { kind: 'rename-folder'; folder: DeckFolder } | { kind: 'rename-deck'; deck: DeckEntry } | { kind: 'move'; deck: DeckEntry } | null>(null);
     const [confirm, setConfirm] = useState(false);
     const close = () => {
         setSheet(null);
@@ -814,6 +874,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                 </div>
             )}
 
+            {sheet && sheet.kind === 'read' && <SlideReader deck={sheet.deck} onClose={close} />}
             {sheet && sheet.kind === 'deck' && (
                 <Sheet label={sheet.deck.name.replace(/\.pptx$/i, '')} onClose={close}>
                     <p className="text-sm text-stone-600">{[sheet.deck.subject, termName(sheet.deck.termKey), designName(sheet.deck.design), plural(sheet.deck.slides, 'slide', 'slides'), sizeText(sheet.deck.size)].join(' · ')}</p>
@@ -848,6 +909,9 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                                 className="col-span-2 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-3 py-3 text-sm font-semibold text-white"
                             >
                                 <Download className="h-4 w-4" /> Open / Download
+                            </button>
+                            <button type="button" onClick={() => setSheet({ kind: 'read', deck: sheet.deck })} className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy">
+                                <BookOpen className="h-4 w-4" /> Read the slides
                             </button>
                             <button type="button" onClick={() => setSheet({ kind: 'rename-deck', deck: sheet.deck })} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm font-semibold text-navy">
                                 <Pencil className="h-4 w-4" /> Rename

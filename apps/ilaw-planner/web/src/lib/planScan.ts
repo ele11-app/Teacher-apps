@@ -37,6 +37,19 @@ const clean = (v: unknown, n: number) => {
     return isNone(t) ? '' : t;
 };
 
+/** The lines as one paragraph, each ended once (no "..") and never cut inside a sentence. */
+function sentences(lines: string[], max: number): string {
+    let out = '';
+    for (const x of lines) {
+        const t = (x || '').trim();
+        if (!t) continue;
+        const next = (out ? out + ' ' : '') + (/[.!?:]["')\]]*$/.test(t) ? t : t + '.');
+        if (out && next.length > max) break;
+        out = next;
+    }
+    return out.slice(0, max);
+}
+
 export function blankSession(k: number, language: string): ScanSession {
     return { label: (language === 'Filipino' ? 'Sesyon ' : 'Session ') + k, title: '', objectives: [], activity: '', minutes: 0 };
 }
@@ -104,7 +117,7 @@ export function scanOfSaved(d: PlanData): PlanScan {
                 label: blankSession(i + 1, d.form.language).label,
                 title: x.focus,
                 objectives: x.objectives.filter(Boolean),
-                activity: sp ? [sp.mainActivity.title, ...sp.mainActivity.procedure].filter(Boolean).join('. ').slice(0, 600) : '',
+                activity: sp ? sentences([sp.mainActivity.title, ...sp.mainActivity.procedure], 600) : '',
                 minutes: d.form.minutes,
             };
         }),

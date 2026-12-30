@@ -2305,7 +2305,7 @@ export default function Generator({
             const keys = [
                 ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
                 ...Array.from({ length: n }, (_, i) => (p.data && p.data.frame.sessions[i] && p.data.frame.sessions[i].groupGame ? 'g' + (i + 1) : '')).filter(Boolean),
-                ...(p.data.decks ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
+                ...(p.data.decks && p.data.decks.some(Boolean) ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
                 // Plans saved before the final check existed can run it (Final check n in "Not satisfied with a part?").
                 ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
                 ...(hasPt ? ['pt'] : []),
