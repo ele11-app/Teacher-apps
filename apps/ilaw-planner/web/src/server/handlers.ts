@@ -1,5 +1,5 @@
-// Runs inside the app (see src/lib/api.ts): the AI requests go straight from
-// the phone to Google Gemini with the teacher's own free key.
+// Runs inside the app (see src/lib/api.ts) with the teacher's own key, or on ILAW's server with ILAW's key when
+// credits are on (see edge.ts).
 import { json, error } from './sdk';
 import { wrongMath } from '../lib/mathCheck';
 import { AiBusyError, AiQuotaError, AiSetupError, aiClaudeStatus, aiImage, aiJson, aiJsonParts, aiOcr, aiStatus } from './llm';
@@ -111,13 +111,27 @@ function claudeOf(body: Record<string, unknown>): string {
     return typeof body.aiClaudeKey === 'string' ? body.aiClaudeKey.trim().slice(0, 300) : '';
 }
 
+/** Which key and model a request uses; on ILAW's server also whose request it is and until when it may run (see edge.ts). */
+function aiOf(body: Record<string, unknown>): { key: string; claudeKey: string; model: string; run?: string; until?: number } {
+    return {
+        key: keyOf(body),
+        claudeKey: claudeOf(body),
+        model: modelOf(body),
+        ...(typeof body.aiRun === 'string' ? { run: body.aiRun } : {}),
+        ...(typeof body.aiUntil === 'number' ? { until: body.aiUntil } : {}),
+    };
+}
+
 /** A structured answer from the app's AI (Gemini when a key is set; see llm.ts). */
 async function generateJson(opts: JsonOpts): Promise<unknown> {
+    const t0 = Date.now();
     const first = await aiJson(opts);
     if (!opts.stack) return first;
     // Lessons with calculations or chemical equations: what does not come out right is solved again, once.
     const wrong = wrongMath(first);
     if (!wrong.length) return first;
+    // On ILAW's server: only when a second answer of the same length still fits in the time.
+    if (opts.until && opts.until - Date.now() < (Date.now() - t0) * 1.2 + 5000) return first;
     try {
         const second = await aiJson({
             ...opts,
@@ -173,7 +187,7 @@ export async function handleFrame(ctx: RouterContext): Promise<RouterResponse> {
             maxTokens: 3500,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ frame });
     } catch (e) {
@@ -193,7 +207,7 @@ export async function handleFrameExtras(ctx: RouterContext): Promise<RouterRespo
             maxTokens: 2500,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
             // With a paid key, the learner context, resources and references are written by full Flash (better).
             prefer: paidOf(body) ? undefined : 'lite',
         });
@@ -223,7 +237,7 @@ export async function handleSession(ctx: RouterContext): Promise<RouterResponse>
             maxTokens: support ? 2500 : sessionStrategies(input, frame, k).length ? 4800 : 4000,
             temperature: 0.6,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ session });
     } catch (e) {
@@ -247,7 +261,7 @@ export async function handleSlides(ctx: RouterContext): Promise<RouterResponse> 
             maxTokens: 4600,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ deck });
     } catch (e) {
@@ -274,7 +288,7 @@ export async function handleDifferentiate(ctx: RouterContext): Promise<RouterRes
             maxTokens: 2600,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
             // With a paid key, the support and extension sheets (learners read them) are written by full Flash.
             prefer: paidOf(body) ? undefined : 'lite',
         });
@@ -304,7 +318,7 @@ export async function handleMaterials(ctx: RouterContext): Promise<RouterRespons
             maxTokens: sessionStrategies(input, frame, k).some((id) => id === 'stations' || id === 'experiment') || given ? 6500 : 4500,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ materials });
     } catch (e) {
@@ -377,7 +391,7 @@ export async function handlePictureChoose(ctx: RouterContext): Promise<RouterRes
             parts,
             schema: PICK_SCHEMA,
             maxTokens: 900,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
             prefer: 'lite',
         })) as Record<string, unknown>;
         const picks = (Array.isArray(out.picks) ? out.picks : [])
@@ -413,7 +427,7 @@ export async function handlePerformanceTask(ctx: RouterContext): Promise<RouterR
             maxTokens: 2200,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ ptask });
     } catch (e) {
@@ -437,7 +451,7 @@ export async function handleAssessment(ctx: RouterContext): Promise<RouterRespon
             maxTokens: 3500,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         })) as Record<string, unknown>;
         return json({ sections: Array.isArray(out.sections) ? out.sections : [] });
     } catch (e) {
@@ -462,7 +476,7 @@ export async function handleBowParse(ctx: RouterContext): Promise<RouterResponse
             maxTokens: 3500,
             temperature: 0.1,
             fresh: false,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         })) as Record<string, unknown>;
         const rawEntries = Array.isArray(data.entries) ? data.entries : [];
         const entries = rawEntries
@@ -499,7 +513,7 @@ export async function handleBowStandards(ctx: RouterContext): Promise<RouterResp
             maxTokens: 1600,
             temperature: 0,
             fresh: false,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         })) as Record<string, unknown>;
         // Standards the AI itself says belong to another term or topic are not used (the plan drafts them instead).
         const fits = data.standardsMatch !== false;
@@ -543,7 +557,7 @@ export async function handleBowPace(ctx: RouterContext): Promise<RouterResponse>
             maxTokens: 1800,
             temperature: 0.2,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         })) as Record<string, unknown>;
         const days = Array.isArray(out.days) ? out.days.map((d) => Math.round(Number(d)) || 0) : [];
         const reasons = Array.isArray(out.reasons) ? out.reasons.map((r) => s(r, 120)) : [];
@@ -570,7 +584,7 @@ export async function handleOcr(ctx: RouterContext): Promise<RouterResponse> {
     try {
         const text = await aiOcr({
             images,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
             prompt:
                 body.kind === 'reference'
                     ? 'Transcribe all text on this page of a textbook, learner\'s material, or module in reading order: headings, paragraphs, definitions, examples, activities, questions, captions, and the printed page number (write it as "Printed page: N" on its own line). For tables, write one row per line with the cells separated by " | ". For each picture, diagram, map, or chart, write one line in square brackets describing it and its labels, e.g. [Figure: parts of a volcano labelled crater, vent, magma chamber]. Do not add anything that is not on the page.'
@@ -606,7 +620,7 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
             maxTokens: 6000,
             temperature: 0.2,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ review });
     } catch (e) {
@@ -640,7 +654,7 @@ export async function handleReportAnswers(ctx: RouterContext): Promise<RouterRes
             maxTokens: 1200,
             temperature: 0.3,
             fresh: false,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         })) as { answers?: unknown };
         const answers = (Array.isArray(out.answers) ? out.answers : []).map((x) => (typeof x === 'string' ? x.slice(0, 400) : ''));
         return json({ answers: qs.map((_, i) => answers[i] || '') });
@@ -662,7 +676,7 @@ export async function handlePlanScan(ctx: RouterContext): Promise<RouterResponse
             maxTokens: 4000,
             temperature: 0,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ scan });
     } catch (e) {
@@ -690,7 +704,7 @@ export async function handleFreeDeck(ctx: RouterContext): Promise<RouterResponse
             maxTokens: 16000,
             temperature: 0.4,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ deck });
     } catch (e) {
@@ -713,7 +727,7 @@ export async function handleGame(ctx: RouterContext): Promise<RouterResponse> {
             maxTokens: 9000,
             temperature: 0.5,
             fresh: body.fresh === true,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ game });
     } catch (e) {
@@ -734,7 +748,7 @@ export async function handleLocate(ctx: RouterContext): Promise<RouterResponse> 
             parts: [{ text: locatePrompt(s(body.subject, 300), names) }, { inlineData: { mimeType: typeof img.mimeType === 'string' ? img.mimeType : 'image/jpeg', data } }],
             schema: LOCATE_SCHEMA,
             maxTokens: 800,
-            key: keyOf(body), claudeKey: claudeOf(body), model: modelOf(body),
+            ...aiOf(body),
         });
         return json({ located: out });
     } catch (e) {
@@ -772,7 +786,7 @@ export async function handleDeckArt(ctx: RouterContext): Promise<RouterResponse>
             : 'Composition: the main subject on the right half; the left half calm and simple (a title panel will cover it). ') +
         'Absolutely no text, letters, numbers, labels, captions, maps with names, logos, signatures or watermarks. Suitable for a school classroom.';
     try {
-        const img = await aiImage({ key: keyOf(body), prompt, aspect: wide ? '21:9' : '16:9' });
+        const img = await aiImage({ ...aiOf(body), prompt, aspect: wide ? '21:9' : '16:9' });
         return json({ image: 'data:' + img.mimeType + ';base64,' + img.data });
     } catch (e) {
         // Quietly: the deck simply uses the lesson's photo (e.g. a free key, which cannot draw).

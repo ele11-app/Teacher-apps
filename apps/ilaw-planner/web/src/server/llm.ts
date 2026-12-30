@@ -239,9 +239,23 @@ export interface AiCall {
     /** Tokens read and written (thinking included), as the AI reported them. */
     inTok?: number;
     outTok?: number;
+    /** On ILAW's server: the teacher's request it was made for (many run at the same time there). */
+    run?: string;
 }
 
 const calls: AiCall[] = [];
+
+/** On ILAW's server: the AI requests made for one teacher's request, for what it cost. */
+export function takeCallsOf(run: string): AiCall[] {
+    const mine = calls.filter((c) => c.run === run);
+    for (let i = calls.length - 1; i >= 0; i--) if (calls[i].run === run) calls.splice(i, 1);
+    return mine;
+}
+
+/** Requests made on ILAW's server for this device (told to the admin only), for the speed report. */
+export function noteCalls(list: AiCall[]): void {
+    list.forEach(logCall);
+}
 
 /** The AI requests made since `since` (newest last), for the speed report. */
 export function aiCallsSince(since: number): AiCall[] {
@@ -250,7 +264,7 @@ export function aiCallsSince(since: number): AiCall[] {
 
 function logCall(c: AiCall): void {
     calls.push(c);
-    if (calls.length > 400) calls.splice(0, calls.length - 400);
+    if (calls.length > 1000) calls.splice(0, calls.length - 1000);
 }
 
 /** When the free daily limit resets: midnight Pacific time (about 3 or 4 PM in the Philippines); 6 hours is a safe wait. */
@@ -287,10 +301,10 @@ function feedLines(text: string, onEvent: (d: unknown) => void): void {
  * as long as pieces keep coming: a long answer that is still being written is never cut off by a clock, and one that
  * stalls (nothing for 30 seconds) is noticed at once. An answer sent whole (not streamed) is read too.
  */
-async function postStream(url: string, init: RequestInit, firstMs: number, onEvent: (d: unknown) => void): Promise<Response> {
+async function postStream(url: string, init: RequestInit, firstMs: number, onEvent: (d: unknown) => void, totalMs = TOTAL_MS): Promise<Response> {
     const ctl = new AbortController();
     let timer = setTimeout(() => ctl.abort(), Math.max(1000, firstMs));
-    const total = setTimeout(() => ctl.abort(), TOTAL_MS);
+    const total = setTimeout(() => ctl.abort(), Math.max(1000, Math.min(TOTAL_MS, totalMs)));
     const arm = () => {
         clearTimeout(timer);
         timer = setTimeout(() => ctl.abort(), IDLE_MS);
@@ -438,12 +452,21 @@ interface GeminiReq {
     prefer?: 'lite';
     /** The model the teacher chose (and the admin allows), tried first for the main parts when this key can use it. */
     model?: string;
+    run?: string;
+    /** The time (ms) when the answer must be there: ILAW's server is stopped after some minutes. */
+    until?: number;
+}
+
+/** What is left until `until`, or no limit. */
+function leftOf(until?: number): number {
+    return until ? until - Date.now() : TOTAL_MS;
 }
 
 /** One generateContent call, trying the next model when one is gone, overloaded, or its free limit is used up. */
 async function gemini(key: string, req: GeminiReq): Promise<string> {
     const start = Date.now();
-    const listed = await modelsFor(key, start + timeLimit(req.maxTokens));
+    const capped = (t: number) => (req.until ? Math.min(t, req.until) : t);
+    const listed = await modelsFor(key, capped(start + timeLimit(req.maxTokens)));
     const all = req.prefer === 'lite' ? [...listed.filter((m) => /lite/.test(m)), ...listed.filter((m) => !/lite/.test(m))] : listed;
     const now = Date.now();
     const tag = keyTag(key);
@@ -468,7 +491,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
     // The stronger Gemini 4 models think longer before they write.
     const slowThinker = models.length > 0 && /^gemini-4-(neon|carbon|argon)/.test(models[0]);
-    let deadline = start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0) + (slowThinker ? 60000 : 0);
+    let deadline = capped(start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0) + (slowThinker ? 60000 : 0));
     let lastErr: Error | null = null;
     // The format being tried as text after it was too slow (if that is slow too, the model was the cause, not the format).
     let formatRetry = '';
@@ -496,7 +519,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         let res: Response;
         const t0 = Date.now();
         const done = (ok: boolean, why?: string, detail?: string, tok?: { inTok: number; outTok: number }) =>
-            logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why, detail, ...(tok || {}) });
+            logCall({ at: t0, ms: Date.now() - t0, model: models[i], ok, why, detail, run: req.run, ...(tok || {}) });
         // A model that was busy or too slow lately gets less time when another model can take over: a full answer of
         // this length normally comes well within it, and waiting the whole minute for a struggling model costs the most.
         const left = deadline - Date.now();
@@ -525,6 +548,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
                     }
                     if (d.usageMetadata) usage = d.usageMetadata;
                 },
+                leftOf(req.until),
             );
         } catch (e) {
             const timedOut = (e as Error).message === 'TIMEOUT';
@@ -536,7 +560,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
                 formatRetry = fmt;
                 markSlowFormat(fmt);
                 // The asking-as-text try gets its own full time.
-                deadline = Date.now() + timeLimit(req.maxTokens) + (thinks ? 15000 : 0);
+                deadline = capped(Date.now() + timeLimit(req.maxTokens) + (thinks ? 15000 : 0));
                 i--;
                 continue;
             }
@@ -556,7 +580,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             const tok = { inTok: u.promptTokenCount || 0, outTok: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) };
             const text = streamed;
             if ((!text || finish === 'MAX_TOKENS') && finish && finish !== 'STOP') {
-                done(false, 'other', 'stopped (' + finish + ')');
+                done(false, 'other', 'stopped (' + finish + ')', tok);
                 throw new Error('Gemini stopped (' + finish + '). Please try again.');
             }
             done(true, undefined, undefined, tok);
@@ -759,7 +783,7 @@ async function claude(key: string, req: GeminiReq, room?: number): Promise<strin
     body.stream = true;
     const t0 = Date.now();
     const done = (ok: boolean, why?: string, detail?: string, tok?: { inTok: number; outTok: number }) =>
-        logCall({ at: t0, ms: Date.now() - t0, model: CLAUDE_MODEL, ok, why, detail, ...(tok || {}) });
+        logCall({ at: t0, ms: Date.now() - t0, model: CLAUDE_MODEL, ok, why, detail, run: req.run, ...(tok || {}) });
     let res: Response;
     let text = '';
     let stop = '';
@@ -945,6 +969,8 @@ export interface JsonOpts {
     claudeKey?: string;
     /** The Gemini model the teacher chose. */
     model?: string;
+    run?: string;
+    until?: number;
 }
 
 /** A structured (JSON) answer. */
@@ -962,6 +988,8 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
             schema: o.schema,
             prefer: o.prefer,
             model: o.model,
+            run: o.run,
+            until: o.until,
         },
         readJson,
     );
@@ -978,16 +1006,18 @@ export async function aiJsonParts(o: {
     prefer?: 'lite';
     claudeKey?: string;
     model?: string;
+    run?: string;
+    until?: number;
 }): Promise<unknown> {
     const key = await geminiKey(o.key || '');
     const ck = (o.claudeKey || '').trim();
     if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
-    const parsed = await askRead(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer, model: o.model }, readJson);
+    const parsed = await askRead(key, ck, { system: o.system, parts: o.parts, maxTokens: o.maxTokens, schema: o.schema, prefer: o.prefer, model: o.model, run: o.run, until: o.until }, readJson);
     return cleanParsed(parsed, o.schema);
 }
 
 /** Text read from page images. */
-export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string; claudeKey?: string; model?: string }): Promise<string> {
+export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: number; key?: string; claudeKey?: string; model?: string; run?: string; until?: number }): Promise<string> {
     const key = await geminiKey(o.key || '');
     const ck = (o.claudeKey || '').trim();
     if (!key && !ck) throw new AiSetupError(NO_KEY_MESSAGE);
@@ -995,6 +1025,8 @@ export async function aiOcr(o: { images: Img[]; prompt: string; maxTokens: numbe
         parts: [{ text: o.prompt }, ...o.images.map((i) => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))],
         maxTokens: o.maxTokens,
         model: o.model,
+        run: o.run,
+        until: o.until,
     });
 }
 
@@ -1061,16 +1093,17 @@ async function imageModelsFor(key: string, deadline: number): Promise<string[]> 
 }
 
 /** One picture drawn from a description, in the given shape ('16:9', '21:9'...). */
-export async function aiImage(o: { key: string; prompt: string; aspect: string }): Promise<Img> {
+export async function aiImage(o: { key: string; prompt: string; aspect: string; run?: string; until?: number }): Promise<Img> {
     const key = (o.key || '').trim();
     if (!key) throw new AiSetupError(NO_KEY_MESSAGE);
-    const deadline = Date.now() + 150000;
+    const deadline = Math.min(Date.now() + 150000, o.until || Infinity);
     const models = await imageModelsFor(key, deadline);
     let last: Error | null = null;
     for (const m of models) {
         // The shape is asked for in the current way first, then the older way, then not at all (cropped later).
         for (const cfg of [{ responseFormat: { image: { aspectRatio: o.aspect, imageSize: '1K' } } }, { imageConfig: { aspectRatio: o.aspect, imageSize: '1K' } }, {}] as Record<string, unknown>[]) {
             if (Date.now() > deadline - 5000) throw last || new Error('TIMEOUT');
+            const t0 = Date.now();
             const res = await fetchTimeout(
                 BASE + 'models/' + m + ':generateContent',
                 {
@@ -1091,7 +1124,10 @@ export async function aiImage(o: { key: string; prompt: string; aspect: string }
                 for (const c of cands) {
                     for (const p of (c.content && c.content.parts) || []) {
                         const inline = p.inlineData as { mimeType?: string; data?: string } | undefined;
-                        if (inline && inline.data && !p.thought && /^image\//.test(inline.mimeType || 'image/png')) return { data: inline.data, mimeType: inline.mimeType || 'image/png' };
+                        if (inline && inline.data && !p.thought && /^image\//.test(inline.mimeType || 'image/png')) {
+                            if (o.run) logCall({ at: t0, ms: Date.now() - t0, model: m, ok: true, run: o.run });
+                            return { data: inline.data, mimeType: inline.mimeType || 'image/png' };
+                        }
                     }
                 }
                 last = new Error('Gemini answered without a picture.');

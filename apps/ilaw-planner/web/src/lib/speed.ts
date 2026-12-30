@@ -1,5 +1,6 @@
 // Where the time of the last plan went: the AI requests (which model, how long, which failed) and the waits.
 import { aiCallsSince } from '../server/llm';
+import { priceOf } from '../server/prices';
 import { geminiPaid, waitsSince } from './api';
 
 export interface SpeedReport {
@@ -28,21 +29,6 @@ export interface SpeedReport {
     geminiUsd: number | null;
     /** The Gemini key is paid (so the Gemini cost is real). */
     geminiPaid: boolean;
-}
-
-/** Prices in US dollars per million tokens (input, output), from the companies' price pages in December 2026. */
-function priceOf(model: string, at: number): { inp: number; out: number } | null {
-    if (/^claude-haiku-5-5/.test(model)) return { inp: 0.1, out: 0.5 };
-    if (/^claude-sonnet-5-5/.test(model)) return { inp: 2, out: 10 };
-    // Gemini 3.x Flash: introductory price until 31 December 2026, then double.
-    if (/^gemini-(3\.\d+-flash|flash-latest)$/.test(model)) return at < Date.UTC(2027, 0, 1) ? { inp: 0.75, out: 3.75 } : { inp: 1.5, out: 7.5 };
-    if (/^gemini-4-hydrogen/.test(model)) return { inp: 1.5, out: 7.5 };
-    if (/^gemini-4-neon/.test(model)) return { inp: 3, out: 15 };
-    if (/^gemini-4-(carbon|argon)/.test(model)) return { inp: 4, out: 20 };
-    // Flash-Lite (the quick picture checks): about the price of 3.1 Flash-Lite.
-    if (/^gemini-(3\.\d+-flash-lite|flash-lite-latest)$/.test(model)) return { inp: 0.25, out: 1.5 };
-    if (/^gemini-2\.5-flash-lite/.test(model)) return { inp: 0.1, out: 0.4 };
-    return null;
 }
 
 /** About how many pesos a dollar buys (for a rough peso figure only). */
