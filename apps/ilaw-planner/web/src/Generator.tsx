@@ -28,7 +28,7 @@ import { readStrategies } from './server/strategies';
 import { flowGaps, gapNames, majorOf, materialsGaps, minorOf, strategiesFor } from './lib/strategies';
 import type { Gap } from './lib/strategies';
 import { claudeOn, errorMessage, geminiPaid, loadPartKeys, post, runPool, setRetryListener, withRetry } from './lib/api';
-import { creditsOn, creditsReady, lessonFor, newLesson, refreshCredits, unitsOfForm } from './lib/credits';
+import { creditsOn, creditsReady, lessonFor, newLesson, refreshCredits, unitsOfPlan } from './lib/credits';
 import type { Unit } from './lib/credits';
 import { useSpend } from './components/Spend';
 import { speedReport } from './lib/speed';
@@ -1685,7 +1685,7 @@ export default function Generator({
                 // Only what the AI writes from: another section, teacher name or slide design is not a new lesson.
                 const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, ...asked } = form;
                 const paid = await lessonFor('p', [asked, bowCtx.selected.map((e) => e.code + e.competency), refs.filter((r) => r.use).map((r) => r.id)]);
-                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfForm(form, sessionCountOf(form)) });
+                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfPlan(sessionCountOf(form)) });
                 if (!ok) return;
                 paid.start();
                 paidFor.current = paid;
@@ -1698,7 +1698,8 @@ export default function Generator({
         // The week printed in the plan: from the chosen competency's pacing, or the week typed when planning by week.
         const usedRefs = refs.filter((r) => r.use && r.text.trim());
         let snap: Snapshot = {
-            form: { ...form, week: planWeek(), manualPerSession: form.manualPerSession.slice() },
+            // Only the lesson plan: PanindutAi makes the PowerPoint, and Materials the IMs, from the finished plan.
+            form: { ...form, week: planWeek(), manualPerSession: form.manualPerSession.slice(), includeMaterials: false, includePictures: false, includeSlides: false },
             bow: bowCtx,
             refIds: usedRefs.map((r) => r.id),
             refTitles: usedRefs.map((r) => r.title.trim() || titleFromFile(r.fileName)),

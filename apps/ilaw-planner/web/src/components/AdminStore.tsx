@@ -64,7 +64,6 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
         price_plan: String(s.price_plan),
         price_ims: String(s.price_ims),
         price_ppt: String(s.price_ppt),
-        price_all: String(s.price_all),
         welcome: String(s.welcome),
         free_reads: String(s.free_reads),
         monthly_usd: s.monthly_usd == null ? '' : String(s.monthly_usd),
@@ -82,9 +81,6 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
     const set = (k: keyof ReturnType<typeof blank>) => (v: string) => setF((x) => ({ ...x, [k]: v }));
     const save = async () => {
         setMsg(null);
-        const n = { plan: +f.price_plan, ims: +f.price_ims, ppt: +f.price_ppt, all: +f.price_all };
-        if (n.all < n.plan + n.ims) return setMsg({ tone: 'error', text: 'The price of all three together cannot be lower than a plan and IMs together (' + (n.plan + n.ims) + ').' });
-        if (n.all > n.plan + n.ims + n.ppt) return setMsg({ tone: 'error', text: 'All three together should not cost more than buying them one by one (' + (n.plan + n.ims + n.ppt) + ').' });
         const list = packs.filter((p) => +p.pesos > 0 && +p.credits > 0).map((p) => ({ pesos: +p.pesos, credits: +p.credits }));
         if (!list.length) return setMsg({ tone: 'error', text: 'Keep at least one pack.' });
         if (new Set(list.map((p) => p.pesos)).size < list.length) return setMsg({ tone: 'error', text: 'Two packs have the same price.' });
@@ -93,6 +89,8 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
             const { monthly_usd, gcash_name, gcash_number, gcash_qr, store_note, ai_model, ...nums } = f;
             const d = await adminStoreSave({
                 ...Object.fromEntries(Object.entries(nums).map(([k, v]) => [k, Number(v) || 0])),
+                // Each is bought on its own: no lower price together.
+                price_all: +f.price_plan + +f.price_ims + +f.price_ppt,
                 monthly_usd,
                 gcash_name: gcash_name.trim(),
                 gcash_number: gcash_number.trim(),
@@ -181,7 +179,6 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
                     <Num label="Lesson plan" value={f.price_plan} onChange={set('price_plan')} />
                     <Num label="IMs" value={f.price_ims} onChange={set('price_ims')} />
                     <Num label="PowerPoint" value={f.price_ppt} onChange={set('price_ppt')} />
-                    <Num label="All three together" value={f.price_all} onChange={set('price_all')} />
                 </div>
                 <Num label="Free credits for a new teacher" value={f.welcome} onChange={set('welcome')} hint="Given once to every teacher, also to those who already have an account." />
             </div>

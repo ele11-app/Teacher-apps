@@ -35,7 +35,8 @@ function canMake(n: number, p: CreditState['prices']): { all: number; list: stri
         const k = price > 0 ? Math.floor(n / price) : 0;
         return k ? k + ' ' + (k === 1 ? one : many) : '';
     };
-    return { all: p.all > 0 ? Math.floor(n / p.all) : 0, list: [of(p.plan, 'lesson plan', 'lesson plans'), of(p.ims, 'set of IMs', 'sets of IMs'), of(p.ppt, 'PowerPoint', 'PowerPoints')].filter(Boolean) };
+    const whole = p.plan + p.ims + p.ppt;
+    return { all: whole > 0 ? Math.floor(n / whole) : 0, list: [of(p.plan, 'lesson plan', 'lesson plans'), of(p.ims, 'set of IMs', 'sets of IMs'), of(p.ppt, 'PowerPoint', 'PowerPoints')].filter(Boolean) };
 }
 
 /** Choose a pack, pay with GCash, type the reference number. */
@@ -251,7 +252,6 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
                                             ['Lesson plan', p.plan],
                                             ['Learning materials (IMs)', p.ims],
                                             ['PowerPoint', p.ppt],
-                                            ...(p.all < p.plan + p.ims + p.ppt ? [['All three together', p.all]] : []),
                                         ] as [string, number][]
                                     ).map(([k, v]) => (
                                         <tr key={k} className="border-b border-stone-100 last:border-0">

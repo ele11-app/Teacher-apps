@@ -110,7 +110,7 @@ function SetView(props: { set: ImSet; onDelete?: () => void }) {
 
 export default function Ims(props: { path: string[]; go: (hash: string) => void; up: (parent: string) => void }) {
     const plans = useMemo(() => loadPlans().filter((p) => !!p.data && p.data.frame.sessions.length > 0), []);
-    const [source, setSource] = useState<'upload' | 'saved'>('upload');
+    const [source, setSource] = useState<'upload' | 'saved'>(() => (plans.length ? 'saved' : 'upload'));
     const [plan, setPlan] = useState<ReadPlan | null>(null);
     const [planId, setPlanId] = useState('');
     const [request, setRequest] = useState('');

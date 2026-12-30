@@ -3,7 +3,6 @@
 // creditsOn() is false and ILAW works as before, with the teacher's own or given key.
 import { useSyncExternalStore } from 'react';
 import { type AccountError, accountsOn, rpc, serverAction, signedIn, signedInEmail } from './account';
-import type { FormState } from '../types';
 
 export type UnitKind = 'plan' | 'ppt' | 'ims';
 /** One thing to buy: a session's plan, PowerPoint or learning materials. Session 0: a PowerPoint made from a request. */
@@ -148,14 +147,8 @@ export function priceLines(units: Unit[], p: Prices): { kind: UnitKind; count: n
 export const priceOf = (units: Unit[], p: Prices) => priceLines(units, p).reduce((a, x) => a + x.credits, 0);
 export const credits = (n: number) => n + (n === 1 ? ' credit' : ' credits');
 
-/** What a new plan buys: each session's plan, and its materials and PowerPoint when they are ticked. */
-export function unitsOfForm(form: FormState, sessions: number): Unit[] {
-    return Array.from({ length: sessions }, (_, i) => i + 1).flatMap((k) => [
-        { kind: 'plan' as const, session: k },
-        ...(form.includeMaterials !== false ? [{ kind: 'ims' as const, session: k }] : []),
-        ...(form.includeSlides !== false ? [{ kind: 'ppt' as const, session: k }] : []),
-    ]);
-}
+/** What a new plan buys: each session's lesson plan. Its PowerPoint and materials are made, and paid, in their own apps. */
+export const unitsOfPlan = (sessions: number): Unit[] => Array.from({ length: sessions }, (_, i) => ({ kind: 'plan' as const, session: i + 1 }));
 
 /** What must still be bought of these units (the rest is covered by a purchase of the last 24 hours), and its price. */
 export const quote = (lesson: string, units: Unit[]) => rpc<{ need: Unit[]; price: number; credits: number }>('ilaw_quote', { p_lesson: lesson, p_units: units });

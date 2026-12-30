@@ -161,7 +161,7 @@ export default function PlanView(props: Props) {
                     {ims.length > 0 && (
                         <button type="button" className={tile + (panel === 'ims' ? tileOn : '')} onClick={() => toggle('ims')} aria-pressed={panel === 'ims'}>
                             <BookOpen className="h-5 w-5 text-navy" />
-                            <span className="text-sm font-semibold leading-tight text-stone-800">IMs</span>
+                            <span className="text-sm font-semibold leading-tight text-stone-800">{props.hasMaterials ? 'IMs' : 'Test'}</span>
                             <span className="text-[11px] leading-tight text-stone-500">For learners</span>
                         </button>
                     )}
@@ -173,6 +173,20 @@ export default function PlanView(props: Props) {
                         </button>
                     )}
                 </div>
+
+                {!props.building && !props.slideSlots.length && !props.hasMaterials && (
+                    <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3">
+                        <p className="text-sm font-semibold text-navy">Next, from this lesson plan:</p>
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                            <a href="#/panindutai/create" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
+                                <Presentation className="h-4 w-4 shrink-0" /> Make PowerPoint
+                            </a>
+                            <a href="#/ims" onClick={props.onSave} className="flex items-center justify-center gap-1.5 rounded-lg bg-navy px-2 py-2.5 text-center text-sm font-semibold text-white">
+                                <BookOpen className="h-4 w-4 shrink-0" /> Make IMs
+                            </a>
+                        </div>
+                    </div>
+                )}
 
                 <div className="mt-2 grid grid-cols-2 gap-2">
                     {props.pictureSlots.length > 0 && (

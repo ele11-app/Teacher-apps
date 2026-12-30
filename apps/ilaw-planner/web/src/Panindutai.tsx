@@ -5,9 +5,9 @@ import { Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderIn
 import DesignGallery from './components/DesignGallery';
 import { coverOf, termName, useLongPress } from './Plans';
 import { loadForm, loadPlans } from './lib/storage';
-import PlanUpload, { sessionName } from './components/PlanUpload';
+import PlanUpload, { SessionPicker, sessionName } from './components/PlanUpload';
 import type { ReadPlan } from './components/PlanUpload';
-import { sessionBrief } from './lib/planScan';
+import { scanOfSaved, sessionBrief, textOfSaved } from './lib/planScan';
 import { post, withRetry } from './lib/api';
 import { credits, creditsReady, lessonFor, priceOf, refreshCredits, useCredits } from './lib/credits';
 import { useSpend } from './components/Spend';
@@ -136,6 +136,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
     const [planId, setPlanId] = useState('');
     const plan = plans.find((p) => p.id === planId) || null;
     const d = plan ? plan.data! : null;
+    const none = !!plan && !!plan.data && !(plan.data.decks || []).some((x) => !!x && x.slides.length > 0);
     const n = d ? d.frame.sessions.length : 0;
     const hasSlides = (k: number) => !!(d && d.decks && d.decks[k - 1] && d.decks[k - 1]!.slides.length);
     const [sessions, setSessions] = useState<number[]>([]);
@@ -255,7 +256,9 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                 )}
             </section>
 
-            {d && (
+            {plan && none && <FreeDeckMaker key={plan.id} mode="upload" saved={plan} openLibrary={props.openLibrary} />}
+
+            {d && !none && (
                 <section>
                     <h2 className="step-title">2. Choose the session{n > 1 ? 's' : ''}</h2>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -289,7 +292,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                 </section>
             )}
 
-            {d && (
+            {d && !none && (
                 <section>
                     <h2 className="step-title">3. Choose the design</h2>
                     <div className="mt-2">
@@ -298,7 +301,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                 </section>
             )}
 
-            {d && (
+            {d && !none && (
                 <div className="sticky bottom-0 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
                     <button
                         type="button"
@@ -325,9 +328,14 @@ const SLIDE_COUNTS = [
     { v: 35, label: 'About 35' },
 ];
 
-function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => void }) {
+/** saved: a lesson plan of MugnAi without slides yet; its sessions are known, so nothing is uploaded or read. */
+function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => void; saved?: SavedPlan }) {
     const fil0 = (loadForm() || {}).language === 'Filipino';
-    const [plan, setPlan] = useState<ReadPlan | null>(null);
+    const [plan, setPlan] = useState<ReadPlan | null>(() => {
+        if (!props.saved || !props.saved.data) return null;
+        const scan = scanOfSaved(props.saved.data);
+        return { text: textOfSaved(props.saved.html), scan, sessions: scan.sessions.length === 1 ? [1] : [] };
+    });
     const [request, setRequest] = useState('');
     const [subject, setSubject] = useState('');
     const [grade, setGrade] = useState('');
@@ -482,7 +490,15 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
 
             {upload ? (
                 <>
-                    <PlanUpload value={plan} disabled={!!busy} onChange={setPlan} makes="Each one you tick becomes its own PowerPoint." />
+                    {props.saved && plan ? (
+                        <section>
+                            <h2 className="step-title">2. Choose the sessions</h2>
+                            <p className="mt-1 text-xs text-stone-600">Each one you tick becomes its own PowerPoint.</p>
+                            <SessionPicker scan={plan.scan} chosen={plan.sessions} disabled={!!busy} onChange={(sessions) => setPlan({ ...plan, sessions })} />
+                        </section>
+                    ) : (
+                        <PlanUpload value={plan} disabled={!!busy} onChange={setPlan} makes="Each one you tick becomes its own PowerPoint." />
+                    )}
                     {plan && (
                         <label className="block text-sm font-semibold text-stone-800">
                             Anything to add? <span className="font-normal text-stone-500">(optional)</span>
@@ -508,7 +524,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             )}
 
             <section>
-                <h2 className="step-title">{upload ? 4 : 2}. Options</h2>
+                <h2 className="step-title">{props.saved ? 3 : upload ? 4 : 2}. Options</h2>
                 <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {!upload && (
                     <label className="text-sm font-semibold text-stone-800">
@@ -542,7 +558,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             </section>
 
             <section>
-                <h2 className="step-title">{upload ? 5 : 3}. Choose the design</h2>
+                <h2 className="step-title">{props.saved ? 4 : upload ? 5 : 3}. Choose the design</h2>
                 <div className="mt-2">
                     <DesignGallery value={design} onChange={setDesign} />
                 </div>

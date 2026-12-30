@@ -1,4 +1,3 @@
-import DesignGallery from './DesignGallery';
 import { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import type { BowState, FormState, PlanMode, RefDoc, StdStatus } from '../types';
@@ -23,7 +22,7 @@ import type { BowLibraryView, Planner, PlannerActions } from './BowPanel';
 import BowPanel from './BowPanel';
 import RefsPanel from './RefsPanel';
 import AiPanel from './AiPanel';
-import { credits, priceOf, unitsOfForm, useCredits } from '../lib/credits';
+import { credits, priceOf, unitsOfPlan, useCredits } from '../lib/credits';
 import PhotoKeysPanel from './PhotoKeysPanel';
 import ComboBox from './ComboBox';
 
@@ -171,15 +170,6 @@ function WeekNote(props: { match: WeekMatch | null; term: string; selectedIds: s
         <p className="text-xs text-stone-600" role="status">
             Your BoW list has no week numbers. Plan by competency instead, or pick the competency from the list below.
         </p>
-    );
-}
-
-/** What a tick box adds, for each session. */
-function Cost({ n, together }: { n: number; together?: number }) {
-    return (
-        <span className="ml-1.5 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
-            +{credits(together ?? n)} a session
-        </span>
     );
 }
 
@@ -483,52 +473,10 @@ export default function FormView(props: Props) {
                 </Field>
             </Card>
 
-            <Card step="5" title="Learning activities and materials" subtitle="Let the generator design them, or describe how you want them done.">
-                <label className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-stone-800">
-                    <input
-                        type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-amber-600"
-                        checked={form.includeMaterials !== false}
-                        onChange={(e) => set('includeMaterials', e.target.checked)}
-                    />
-                    <span>
-                        <b>Also create the learning materials</b>{credit && <Cost n={credit.prices.ims} />} for every session: teacher's content notes, a learner reading, an activity sheet with answer key, and a board / manila paper visual. The lesson flow and test are built from them, so no textbook or other source is needed.
-                    </span>
-                </label>
-                {form.includeMaterials !== false && (
-                    <label className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800">
-                        <input
-                            type="checkbox"
-                            className="mt-0.5 h-4 w-4 accent-amber-600"
-                            checked={form.includePictures !== false}
-                            onChange={(e) => set('includePictures', e.target.checked)}
-                        />
-                        <span>
-                            <b>Add a picture to each visual aid:</b> maps on a grid, graphs, cycles, processes and timelines are drawn by the app from the lesson's exact
-                            facts; other pictures are free-to-use photos found online (Wikimedia Commons, Openverse{credit ? '' : ', and Pixabay or Pexels if you add their free keys in step 7'}), with credit, and the AI checks that each one fits the lesson. When none fits, the visual aid keeps its drawing description, and you can
-                            add your own picture later. Needs internet. Check each picture before class.
-                        </span>
-                    </label>
-                )}
-                <label className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800">
-                    <input
-                        type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-amber-600"
-                        checked={form.includeSlides !== false}
-                        onChange={(e) => set('includeSlides', e.target.checked)}
-                    />
-                    <span>
-                        <b>Make a PowerPoint for each session</b>{credit && <Cost n={credit.prices.ppt} together={form.includeMaterials !== false ? credit.prices.all - credit.prices.plan - credit.prices.ims : undefined} />} (.pptx, up to 25 lesson slides): it follows the lesson flow step by step, with colors that match the
-                        topic, free photos, the check, exit ticket, test and answer key, and speaker notes. The lesson flow shows which slide to use, e.g. "(Slide 3)".
-                    </span>
-                </label>
-                {form.includeSlides !== false && (
-                    <div className="rounded-xl border border-stone-200 bg-white px-4 py-3">
-                        <p className="text-sm font-bold text-stone-800">PowerPoint design</p>
-                        <p className="mb-3 text-xs text-stone-600">You can make it again in another design later in PanindutAi.</p>
-                        <DesignGallery compact value={form.design || 'editorial'} onChange={(v) => set('design', v)} />
-                    </div>
-                )}
+            <Card step="5" title="Learning activities" subtitle="Let the generator design them, or describe how you want them done.">
+                <p className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-stone-800">
+                    MugnAi makes the <b>lesson plan</b>. When it is ready, make its PowerPoint in <b>PanindutAi</b> and its learning materials in <b>Materials</b>, for the sessions you choose.
+                </p>
                 <label className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800">
                     <input
                         type="checkbox"
@@ -713,7 +661,7 @@ export default function FormView(props: Props) {
                     <textarea className={inputCls + ' min-h-[80px]'} value={form.aiDeclaration} onChange={(e) => set('aiDeclaration', e.target.value)} />
                 </Field>
                 {!credit && <AiPanel />}
-                {!credit && form.includeMaterials !== false && form.includePictures !== false && <PhotoKeysPanel />}
+                {!credit && <PhotoKeysPanel />}
                 <label className="flex items-start gap-2 text-sm text-stone-700">
                     <input type="checkbox" className="mt-0.5 h-4 w-4 accent-amber-600" checked={form.reviewFirst} onChange={(e) => set('reviewFirst', e.target.checked)} />
                     <span>
@@ -732,7 +680,7 @@ export default function FormView(props: Props) {
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-4 text-base font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-[#16294a] disabled:opacity-70"
                 >
                     {props.busy ? <Spinner /> : <Sparkles className="h-5 w-5 text-amber-300" />}
-                    {props.busy ? 'Drafting the Intentions...' : credit ? 'Generate lesson plan · ' + credits(priceOf(unitsOfForm(form, props.sessionCount), credit.prices)) : 'Generate ILAW Lesson Plan'}
+                    {props.busy ? 'Drafting the Intentions...' : credit ? 'Generate lesson plan · ' + credits(priceOf(unitsOfPlan(props.sessionCount), credit.prices)) : 'Generate ILAW Lesson Plan'}
                 </button>
             </div>
         </div>

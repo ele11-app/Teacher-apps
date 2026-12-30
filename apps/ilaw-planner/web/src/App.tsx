@@ -253,7 +253,7 @@ function App() {
                             id: 'mugnai',
                             name: 'MugnAi',
                             icon: './icons/mugnai.svg',
-                            about: 'ILAW lesson plans with a PowerPoint and learning materials for each session',
+                            about: 'ILAW lesson plans from your Budget of Work',
                             status,
                         },
                         {
