@@ -51,6 +51,7 @@ import {
     normalizeMaterials,
     normalizePerformanceTask,
     normalizeSession,
+    isCutText,
     taughtSummary,
 } from './lib/normalize';
 import { lookupStandards, splitBowText, standardsSource } from './lib/bowParse';
@@ -68,8 +69,8 @@ const GRID_DRAWING = 'map-3';
 import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
-import { applyReview, reviewSource } from './lib/review';
-import type { ReviewFix, ReviewParts } from './lib/review';
+import { checkSession, checkWhole } from './lib/checkWork';
+import type { ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
 import { tidyPlan, tidySession } from './lib/questions';
 import type { SlideSlot } from './components/SlidesPanel';
@@ -251,10 +252,8 @@ const refPlaces = (excerpt: string) =>
 
 /** BoW details read with the current reader (performance task kept apart from the assessment). */
 // v4: standards looked up with the competency's term and topic, and checked against it.
-/** A standard that stops in the middle of a sentence (the BoW continued it on its next page). */
-const isCutStandard = (t: string) => t.trim().length > 60 && /(?:[,;:\u2014-]|\b(?:and|or|the|of|to|in|for|with|by|a|an|at|ng|sa|mga))$/i.test(t.trim());
 // Read again only once more when a standard was cut (v: 5 is the reader that joins the pages).
-const isCurrentDetails = (e: BowEntry) => !!e.details && ((e.details.v || 0) >= 5 || ((e.details.v || 0) === 4 && !isCutStandard(e.details.contentStandard || '') && !isCutStandard(e.details.performanceStandard || '')));
+const isCurrentDetails = (e: BowEntry) => !!e.details && ((e.details.v || 0) >= 5 || ((e.details.v || 0) === 4 && !isCutText(e.details.contentStandard || '') && !isCutText(e.details.performanceStandard || '')));
 
 const taskLabel = (key: string) =>
     key === 'test'
@@ -265,6 +264,8 @@ const taskLabel = (key: string) =>
             ? 'PowerPoint ' + key.slice(1)
             : /^d\d+$/.test(key)
               ? 'Differentiation ' + key.slice(1)
+              : key === 'whole'
+                ? 'Last check of the plan and test'
               : /^r\d+$/.test(key)
                 ? 'Final check ' + key.slice(1)
                 : /^g\d+$/.test(key)
@@ -1039,8 +1040,11 @@ export default function Generator({
             ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
             ...(ptRows.length ? ['pt'] : []),
             ...(snap.form.includeTest ? ['test'] : []),
+            // At the very end: the intentions, the preparation and the test against what the finished sessions teach.
+            'whole',
         ];
-        const run = only || keys;
+        // A test made again is checked again.
+        const run = only ? (only.includes('test') && !only.includes('whole') ? [...only, 'whole'] : only) : keys;
         setFrame(fr);
         setLoadedHtml(null);
         setStage('building');
@@ -1058,6 +1062,9 @@ export default function Generator({
         const prevDecks = only ? decks : [];
         const prevDiffs = only ? diffs : [];
         const prevGames = only ? games : [];
+        // The sessions and the test as they are made, for the last check of the whole plan.
+        const finished: (SessionPlan | null)[] = Array.from({ length: n }, (_, j) => (run.includes('s' + (j + 1)) ? null : prevSessions[j] || null));
+        let test: Assessment | null = only && !run.includes('test') ? assessment : null;
         if (!only) {
             setGames(Array.from({ length: n }, () => undefined));
             setMaterials(Array.from({ length: n }, () => null));
@@ -1385,39 +1392,33 @@ export default function Generator({
             updateTask(key, { status: 'running', error: undefined });
             try {
                 const fs = fr.sessions[i - 1];
-                const source = reviewSource(parts, fs ? fs.focus : '', fs ? fs.objectives : [], strategiesFor(fr, snap.form, i));
-                const r = await withRetry(() => post<{ review: unknown }>('/api/plan/review', { lesson: snap.lesson, input, source, fresh }));
-                const rv = r.review && typeof r.review === 'object' ? (r.review as Record<string, unknown>) : {};
-                const fixes: ReviewFix[] = (Array.isArray(rv.fixes) ? rv.fixes : [])
-                    .map((x) => (x && typeof x === 'object' ? (x as Record<string, unknown>) : {}))
-                    .map((x) => ({ id: String(x.id || '').trim(), problem: String(x.problem || ''), text: typeof x.text === 'string' ? x.text : '' }))
-                    .filter((x) => x.id);
-                const res = applyReview(parts, fixes);
-                const summary = typeof rv.summary === 'string' ? rv.summary.trim().slice(0, 400) : '';
-                const sp: SessionPlan = { ...res.parts.sp, review: { at: Date.now(), summary, fixes: res.applied.map((a) => ({ where: a.where, problem: a.problem })) } };
+                const res = await checkSession(parts, { lesson: snap.lesson, input, focus: fs ? fs.focus : '', objectives: fs ? fs.objectives : [], strategies: strategiesFor(fr, snap.form, i), fresh });
+                const now = res.value;
+                const sp: SessionPlan = { ...now.sp, review: { at: Date.now(), summary: res.summary, fixes: res.applied.map((a) => ({ where: a.where, problem: a.problem })) } };
                 // The check may have fixed what the teacher's strategies still lacked: look again.
                 const ids = strategiesFor(fr, snap.form, i);
                 if (ids.length) {
-                    const all = [...materialsGaps(res.parts.mats, ids), ...flowGaps(sp, ids, res.parts.mats)];
+                    const all = [...materialsGaps(now.mats, ids), ...flowGaps(sp, ids, now.mats)];
                     sp.strategyGaps = majorOf(all);
                     sp.strategyNotes = minorOf(all);
                 }
+                finished[i - 1] = sp;
                 setSessions((prev) => {
                     const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
                     copy[i - 1] = sp;
                     return copy;
                 });
                 if (res.applied.length) {
-                    const m = res.parts.mats;
+                    const m = now.mats;
                     if (m)
                         setMaterials((prev) => {
                             const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
                             copy[i - 1] = m;
                             return copy;
                         });
-                    if (res.parts.deck) setDeck(i, res.parts.deck);
-                    if (res.parts.diff) setDiff(i, res.parts.diff);
-                    if (res.parts.game) setGame(i, res.parts.game);
+                    if (now.deck) setDeck(i, now.deck);
+                    if (now.diff) setDiff(i, now.diff);
+                    if (now.game) setGame(i, now.game);
                 }
                 updateTask(key, { status: 'done' });
             } catch (e) {
@@ -1544,6 +1545,7 @@ export default function Generator({
                     const made = normalizeSession({ ...supportObj, ...flowObj }, i, snap.form.minutes, i === n && snap.form.includeTest ? input.testMinutes : 0);
                     const sp: SessionPlan = ids.length ? { ...made, strategyGaps: majorOf(gaps), strategyNotes: minorOf(gaps) } : made;
                     if (!sp.flow.length) throw new Error('Session ' + i + ' came back empty. Please retry.');
+                    finished[i - 1] = sp;
                     setSessions((prev) => {
                         const copy = Array.from({ length: n }, (_, j) => prev[j] || null);
                         copy[i - 1] = sp;
@@ -1615,6 +1617,7 @@ export default function Generator({
                 );
                 const a = assembleAssessment(results.flat(), snap.form, fr, input.testMinutes);
                 if (!a.sections.length) throw new Error('The test came back empty. Please retry.');
+                test = a;
                 setAssessment(a);
                 updateTask('test', { status: 'done' });
             } catch (e) {
@@ -1662,6 +1665,25 @@ export default function Generator({
         // A paid Gemini key: every session at once.
         const pool = geminiPaid() && !creditsOn() ? Math.max(5, sessionJobs.length + keptJobs.length) : creditsOn() || claudeOn() || Object.keys(loadPartKeys()).length >= 3 ? 5 : 3;
         await Promise.all([runPool([...sessionJobs, ...keptJobs], pool), testJob(), ptJob()]);
+
+        // Last of all: the intentions, the preparation and the test, against what the finished sessions really teach.
+        if (run.includes('whole')) {
+            updateTask('whole', { status: 'running', error: undefined });
+            if (finished.some((x) => !x) || (snap.form.includeTest && !test)) {
+                updateTask('whole', { status: 'error', error: 'The last check waits for the parts above. Use "Retry failed parts".' });
+            } else {
+                try {
+                    const r = await checkWhole({ frame: fr, assessment: test }, finished, { lesson: snap.lesson, input, fresh });
+                    if (r.applied.length) {
+                        setFrame(r.value.frame);
+                        if (r.value.assessment) setAssessment(r.value.assessment);
+                    }
+                    updateTask('whole', { status: 'done' });
+                } catch (e) {
+                    updateTask('whole', { status: 'error', error: 'Last check of the plan and test: ' + (e as Error).message + ' The plan itself is complete; retry to check it.' });
+                }
+            }
+        }
         setStage('done');
         if (creditsOn()) {
             // Made in full: the same form again is a new plan. With parts that failed it is still the same purchase.
@@ -2284,6 +2306,7 @@ export default function Generator({
                 ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
                 ...(hasPt ? ['pt'] : []),
                 ...(p.data.form.includeTest ? ['test'] : []),
+                'whole',
             ];
             setTasks(keys.map((k) => ({ key: k, label: taskLabel(k), status: 'done' as TaskStatus })));
         } else {

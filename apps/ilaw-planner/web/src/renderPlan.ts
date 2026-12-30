@@ -17,6 +17,7 @@ export const DOC_CSS = `
 .ilaw-doc h2 .ltr { display: inline-block; background: #f4a259; color: #1d3557; padding: 0 6pt; margin-right: 6pt; }
 .ilaw-doc h3 { font-size: 11pt; margin: 12pt 0 4pt 0; color: #1d3557; border-bottom: 1px solid #b8c4d6; padding-bottom: 2pt; }
 .ilaw-doc h4 { font-size: 10.5pt; margin: 10pt 0 4pt 0; color: #111111; }
+.ilaw-doc .session > h4 { font-size: 11.5pt; color: #1d3557; background: #dde5f0; border-left: 4pt solid #f4a259; padding: 4pt 8pt; margin-top: 14pt; }
 .ilaw-doc p { margin: 3pt 0; }
 .ilaw-doc table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0; }
 .ilaw-doc th, .ilaw-doc td { border: 1px solid #7d8a9c; padding: 4pt 5pt; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
@@ -493,6 +494,25 @@ function list(items: string[] | undefined, ordered = false): string {
     return '<' + tag + '>' + arr.map((i) => '<li>' + txt(i) + '</li>').join('') + '</' + tag + '>';
 }
 
+/** An exit ticket as a numbered list ("Tasks: 1. ... 2. ... 3. ..." comes as one run of text). */
+export function exitItems(v: string): string[] {
+    const t = v.replace(/^\s*(?:exit ticket|tasks?|questions?|items?)\b[^:\n]{0,20}:\s*/i, '').replace(/^\s*(?:tasks?|questions?)\s*:\s*/i, '').trim();
+    const out: string[] = [];
+    let rest = t;
+    for (let n = 1; n <= 8; n++) {
+        const at = rest.search(new RegExp((n === 1 ? '^' : '(?:^|\\s)') + n + '[.)]\\s'));
+        if (at < 0) break;
+        if (n > 1) out.push(rest.slice(0, at).trim());
+        rest = rest.slice(at).replace(/^\s*\d[.)]\s+/, '');
+    }
+    if (out.length) out.push(rest.trim());
+    return out.every(Boolean) ? out : [];
+}
+function exitTicket(v: string): string {
+    const items = exitItems(v || '');
+    return items.length > 1 ? list(items, true) : '';
+}
+
 const val = (v: string | undefined): string => (v && v.trim() ? txt(v) : dash);
 
 /** Objectives with their domain (Knowledge / Skills / Affective) in bold; older plans show a plain list. */
@@ -659,7 +679,7 @@ function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | un
         row(
             L.synthesis,
             '<p><span class="lbl">' + L.closing + ':</span> ' + val(sy.closing) + '</p>' +
-            '<p><span class="lbl">' + L.exitTicket + ':</span> ' + val(sy.exitTicket) + '</p>' +
+            (exitTicket(sy.exitTicket) ? '<p><span class="lbl">' + L.exitTicket + ':</span></p>' + exitTicket(sy.exitTicket) : '<p><span class="lbl">' + L.exitTicket + ':</span> ' + val(sy.exitTicket) + '</p>') +
             '<p><span class="lbl">' + L.realLife + ':</span> ' + val(sy.realLife) + '</p>',
         ) +
         '</table>';
@@ -908,7 +928,7 @@ function answerKey(d: PlanData, L: Labels): string {
         .join('');
     return (
         '<div class="answer-key page-break"><h3>' + L.answerKey + '</h3>' +
-        '<table><thead><tr><th style="width:6%">#</th><th style="width:20%">' + L.answer + '</th><th>' + L.scoring + '</th><th style="width:16%">' + L.level + '</th><th style="width:22%">' + L.objective + '</th></tr></thead><tbody>' +
+        '<table><thead><tr><th style="width:6%">#</th><th style="width:29%">' + L.answer + '</th><th>' + L.scoring + '</th><th style="width:15%">' + L.level + '</th><th style="width:12%">' + L.objective + '</th></tr></thead><tbody>' +
         rows +
         '</tbody></table></div>'
     );

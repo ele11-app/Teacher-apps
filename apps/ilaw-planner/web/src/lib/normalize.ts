@@ -59,7 +59,7 @@ export function normalizeFrame(raw: unknown, count: number, form: FormState): Fr
         learningCompetency: form.competency.trim() || str(r.learningCompetency),
         competencyCode: form.competencyCode.trim() || str(r.competencyCode),
         contentStandard: form.contentStandard.trim() || str(r.contentStandard),
-        performanceStandard: form.performanceStandard.trim() || str(r.performanceStandard),
+        performanceStandard: wholeText(form.performanceStandard.trim() || str(r.performanceStandard)),
         scopeIn: strs(r.scopeIn),
         scopeOut: strs(r.scopeOut),
         sessions: withStrategies,
@@ -129,13 +129,22 @@ function fitMinutes(mins: number[], total: number): number[] {
     return scaled;
 }
 
+/** A standard that stops in the middle of a sentence (the BoW continued it on its next page). */
+export const isCutText = (t: string): boolean => t.trim().length > 60 && /(?:[,;:\u2014-]|\b(?:and|or|the|of|to|in|for|with|by|a|an|at|ng|sa|mga))$/i.test(t.trim());
+/** Such a text without its unfinished last sentence. */
+export function wholeText(t: string): string {
+    if (!isCutText(t)) return t;
+    const end = Math.max(t.lastIndexOf('. '), t.lastIndexOf('.\n'));
+    return end > 40 ? t.slice(0, end + 1) : t;
+}
+
 /**
  * A line without what does not belong in the plan: a number of its own (the page numbers the list) and the labels ILAW
  * uses when it talks to the AI, e.g. "(teacher):", "(QC2) (quick check task (with its answer)):".
  */
 export function plainLine(text: string, keepNumber = false): string {
     let t = text.trim();
-    const label = /^(?:\[?\(?(?:F\d+\.[tsq]\d+|QC\d+|MA\.\w+|EX\d+|DI\.\w+|SY\.\w+|WF\.\w+)\)?\]?\*?\s*:?\s*|\((?:teacher|learners(?: \/ expected response)?|expected response|guiding question|contextualized example|quick check task(?: \(with its answer\))?|exit ticket(?: \(with its expected answer\))?|step \d+|expected output|synthesis question|real-life connection|homework)\)\s*:?\s*)/i;
+    const label = /^(?:\[?\(?(?:F\d+\.[tsq]\d+|QC\d+|MA\.\w+|EX\d+|DI\.\w+|SY\.\w+|WF\.\w+|FM\.\w+|FR\.\w+|T\d+\.\w+|S\d+\.[a-z]\d*)\)?\]?\*?\s*:?\s*|\((?:teacher|learners(?: \/ expected response)?|expected response|guiding question|contextualized example|quick check task(?: \(with its answer\))?|exit ticket(?: \(with its expected answer\))?|step \d+|expected output|synthesis question|real-life connection|homework)\)\s*:?\s*)/i;
     for (let i = 0; i < 4 && label.test(t); i++) t = t.replace(label, '').trim();
     if (!keepNumber) t = t.replace(/^\d{1,2}[.)]\s+/, '');
     return t;

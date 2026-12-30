@@ -3,6 +3,7 @@
 import type { GameResults, GroupActivity } from '../types';
 import { AK } from './activityKit';
 import { post, withRetry } from './api';
+import { checkActivity } from './checkWork';
 import { gameSource, normalizeGame } from './game';
 import { addGameMedia } from './gameMedia';
 import { PLAN_MAX_CHARS } from './planScan';
@@ -88,6 +89,7 @@ export async function makeSessionActivity(text: string, c: PlanScan, k: number, 
         );
         try {
             let g = await normalizeGame(r.game, k, use, null, c.language === 'Filipino');
+            g = await checkActivity(g, { lesson, input, reference: text, session: k, focus: x.title || c.title, objectives: x.objectives });
             g = (await withReportAnswers(g, { topic: c.title, gradeLevel: c.gradeLevel, learningArea: c.subject, language: c.language })) || g;
             return await addGameMedia(g, { gradeLevel: c.gradeLevel, learningArea: c.subject, topic: c.title }, used).catch(() => g);
         } catch (e) {

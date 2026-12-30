@@ -20,7 +20,7 @@ export interface ReviewParts {
 }
 
 /** One text the AI may correct. */
-interface Field {
+export interface Field {
     id: string;
     text: string;
     /** Short label shown to the AI next to the text (e.g. "answer to task 2"). */
@@ -32,7 +32,7 @@ interface Field {
     set: (draft: ReviewParts, value: string) => void;
 }
 
-interface Group {
+export interface Group {
     title: string;
     /** Facts the AI must respect but cannot change (e.g. what the picture shows). */
     info: string[];
@@ -50,6 +50,13 @@ export interface ReviewSource {
     groups: { title: string; info: string[]; fields: { id: string; text: string; note?: string; removable?: boolean }[] }[];
 }
 
+/** What a check is about; the reference is what the texts must agree with. */
+export interface CheckExtra {
+    what?: 'session' | 'whole' | 'slides' | 'ims' | 'activity';
+    reference?: string;
+    changed?: string[];
+}
+
 export interface ReviewFix {
     id: string;
     problem: string;
@@ -59,6 +66,20 @@ export interface ReviewFix {
 export interface ReviewResult {
     parts: ReviewParts;
     applied: { id: string; where: string; problem: string }[];
+}
+
+/** A table as text, one row per line with " | " between the cells, so the check can also add a missing column. */
+export const tableText = (headers: string[], rows: string[][]): string => [headers, ...rows].map((r) => r.map((c) => c.replace(/\s*[|\n]\s*/g, ' ')).join(' | ')).join('\n');
+/** Reads such a text back; null when it is not a proper table (then the old table stays). */
+export function readTable(text: string): { headers: string[]; rows: string[][] } | null {
+    const lines = text
+        .split('\n')
+        .map((l) => l.trim().replace(/^\|\s*/, '').replace(/\s*\|$/, ''))
+        .filter((l) => l && !/^[\s|:-]+$/.test(l))
+        .map((l) => l.split('|').map((c) => c.trim()));
+    const n = lines.length ? lines[0].length : 0;
+    if (lines.length < 2 || lines.length > 15 || n < 2 || n > 6 || lines.some((l) => l.length !== n) || lines[0].some((c) => !c)) return null;
+    return { headers: lines[0], rows: lines.slice(1) };
 }
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
@@ -105,7 +126,7 @@ function collect(parts: ReviewParts, pictureText: string): { groups: Group[]; fi
     const rs = sp.mainActivity.resource;
     if (rs) {
         // The AI sees the table too, so the answers and the exit ticket agree with it.
-        flow.push(...rs.rows.flatMap((row, r) => row.map((c, j) => ({ id: 'MA.d' + (r + 1) + 'c' + (j + 1), text: c, note: 'data table, row ' + (r + 1) + ', ' + rs.headers[j], where: 'Main activity, data table', set: (d: ReviewParts, v: string) => (d.sp.mainActivity.resource!.rows[r][j] = v) }))));
+        if (rs.rows.length) flow.push({ id: 'MA.table', text: tableText(rs.headers, rs.rows), note: 'TABLE the groups use', where: 'Main activity, data table', set: (d, v) => { const t = readTable(v); if (t) { d.sp.mainActivity.resource!.headers = t.headers; d.sp.mainActivity.resource!.rows = t.rows; } } });
         flow.push(...listFields(rs.texts, (j) => 'MA.t' + j, (d, j, v) => (d.sp.mainActivity.resource!.texts[j] = v), { note: () => 'text the groups read', where: (j) => 'Main activity, text ' + j }));
         flow.push(...listFields(rs.answers, (j) => 'MA.a' + j, (d, j, v) => (d.sp.mainActivity.resource!.answers[j] = v), { note: () => 'answer of the activity (for the teacher)', where: (j) => 'Main activity, answer ' + j }));
     }
@@ -120,7 +141,14 @@ function collect(parts: ReviewParts, pictureText: string): { groups: Group[]; fi
         { id: 'SY.exit', text: sp.synthesis.exitTicket, note: 'exit ticket (with its expected answer)', set: (d, v) => (d.sp.synthesis.exitTicket = v) },
         { id: 'SY.real', text: sp.synthesis.realLife, note: 'real-life connection', set: (d, v) => (d.sp.synthesis.realLife = v) },
         ...listFields(sp.formative.tasks, (j) => 'QC' + j, (d, j, v) => (d.sp.formative.tasks[j] = v), { note: () => 'quick check task (with its answer)', where: (j) => 'Quick check, task ' + j }),
+        { id: 'FM.desc', text: sp.formative.description, note: 'formative check: what it is', set: (d, v) => (d.sp.formative.description = v) },
+        { id: 'FM.adm', text: sp.formative.administration, note: 'formative check: how it is given', set: (d, v) => (d.sp.formative.administration = v) },
+        { id: 'FM.use', text: sp.formative.useOfResults, note: 'formative check: how results are used', set: (d, v) => (d.sp.formative.useOfResults = v) },
+        { id: 'FM.score', text: sp.formative.scoring, note: 'formative check: scoring', set: (d, v) => (d.sp.formative.scoring = v) },
         { id: 'WF.hw', text: sp.waysForward.homework, note: 'homework', set: (d, v) => (d.sp.waysForward.homework = v) },
+        { id: 'WF.enr', text: sp.waysForward.enrichment, note: 'enrichment', set: (d, v) => (d.sp.waysForward.enrichment = v) },
+        { id: 'WF.rem', text: sp.waysForward.remediation, note: 'remediation', set: (d, v) => (d.sp.waysForward.remediation = v) },
+        { id: 'WF.fam', text: sp.waysForward.family, note: 'family engagement', set: (d, v) => (d.sp.waysForward.family = v) },
     ];
     const support = supportAll.filter((f) => f.text);
     groups.push({ title: 'DIFFERENTIATION, SYNTHESIS, QUICK CHECK, HOMEWORK', info: [], fields: support });
@@ -363,7 +391,7 @@ export function reviewSource(parts: ReviewParts, focus: string, objectives: stri
 }
 
 /** Longest a corrected text may be, so a fix never turns a line into an essay. */
-const limitFor = (id: string, old: string) => (id === 'RD.text' ? Math.max(old.length * 1.6, 1800) : Math.max(old.length * 2.5, old.length + 300, 200));
+export const limitFor = (id: string, old: string) => (id === 'RD.text' ? Math.max(old.length * 1.6, 1800) : Math.max(old.length * 2.5, old.length + 300, 200));
 
 /** Applies the AI's fixes to a copy of the session's parts. Unknown ids, empty and overlong texts are skipped. */
 export function applyReview(parts: ReviewParts, fixes: ReviewFix[]): ReviewResult {
@@ -381,7 +409,9 @@ export function applyReview(parts: ReviewParts, fixes: ReviewFix[]): ReviewResul
         if (text === f.text.trim()) continue;
         if (!text && !f.removable) continue;
         if (text.length > limitFor(f.id, f.text)) continue;
+        const before = JSON.stringify(draft);
         f.set(draft, text);
+        if (JSON.stringify(draft) === before) continue;
         if (!text) removed.push({ list: f.id.replace(/\d+$/, ''), index: 0 });
         applied.push({ id: f.id, where: f.where || f.note || f.id, problem: (fx.problem || '').trim().slice(0, 200) });
         byId.delete(f.id);

@@ -151,8 +151,17 @@ const GONE_MS = 6 * 60 * 60 * 1000;
  * no thinking (budget 0) for Gemini 2.x. When a model refuses its setting, the next one is used and remembered,
  * so the same refusal does not happen on every request.
  */
-type Think = 'minimal' | 'low' | 'budget0' | 'none';
+type Think = 'minimal' | 'low' | 'medium' | 'budget0' | 'none';
 const thinkLearned = new Map<string, Think>();
+/** The same for the final checks, which need a model to work every answer out again before it says what is wrong. */
+const carefulLearned = new Map<string, Think>();
+
+function carefulThinkFor(model: string): Think {
+    const known = carefulLearned.get(model);
+    if (known) return known;
+    const v = versionOf(model);
+    return v >= 3 || v === 0 ? 'medium' : thinkFor(model);
+}
 
 function thinkFor(model: string): Think {
     const known = thinkLearned.get(model);
@@ -166,13 +175,13 @@ function thinkFor(model: string): Think {
 }
 
 function nextThink(t: Think): Think | null {
-    if (t === 'minimal') return 'low';
+    if (t === 'medium' || t === 'minimal') return 'low';
     if (t === 'low' || t === 'budget0') return 'none';
     return null;
 }
 
 function thinkingConfig(t: Think): Record<string, unknown> | null {
-    if (t === 'minimal' || t === 'low') return { thinkingLevel: t };
+    if (t === 'minimal' || t === 'low' || t === 'medium') return { thinkingLevel: t };
     if (t === 'budget0') return { thinkingBudget: 0 };
     return null;
 }
@@ -454,6 +463,8 @@ interface GeminiReq {
     schema?: Record<string, unknown>;
     /** 'lite': try the faster Flash-Lite models first (for quick checks such as choosing pictures). */
     prefer?: 'lite';
+    /** A final check: the model thinks longer, because it must solve everything again to find what is wrong. */
+    careful?: boolean;
     /** The model the teacher chose (and the admin allows), tried first for the main parts when this key can use it. */
     model?: string;
     run?: string;
@@ -495,7 +506,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
     const thinks = models.length > 0 && ['low', 'none'].includes(thinkFor(models[0]));
     // The stronger Gemini 4 models think longer before they write.
     const slowThinker = models.length > 0 && /^gemini-4-(neon|carbon|argon)/.test(models[0]);
-    let deadline = capped(start + timeLimit(req.maxTokens) + (thinks ? 15000 : 0) + (slowThinker ? 60000 : 0));
+    let deadline = capped(start + timeLimit(req.maxTokens) + (req.careful ? 45000 : thinks ? 15000 : 0) + (slowThinker ? 60000 : 0));
     let lastErr: Error | null = null;
     // The format being tried as text after it was too slow (if that is slow too, the model was the cause, not the format).
     let formatRetry = '';
@@ -504,7 +515,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
         // The models that work for this key have reached their free limit, and the rest were just busy or too slow:
         // say so now (the app waits for the limit, or tells the teacher) instead of waiting on a struggling model.
         if (lastErr instanceof AiQuotaError && (isBusy(models[i]) || shaky(models[i]))) break;
-        const think = thinkFor(models[i]);
+        const think = req.careful ? carefulThinkFor(models[i]) : thinkFor(models[i]);
         const fmt = req.schema ? models[i] + ':' + schemaSig(req.schema) : '';
         const useSchema = !!req.schema && !noSchema.has(models[i]) && !isSlowFormat(fmt);
         const parts = req.parts.slice();
@@ -512,8 +523,8 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             parts[0] = { text: parts[0].text + '\n\nReturn only JSON that matches this JSON Schema:\n' + JSON.stringify(req.schema) };
         }
         // Thinking counts toward the answer's length limit, so a model that thinks gets more room.
-        const room = think === 'minimal' || think === 'budget0' ? 2048 : 4096;
-        const generationConfig: Record<string, unknown> = { maxOutputTokens: Math.min(16000, req.maxTokens + room) };
+        const room = think === 'minimal' || think === 'budget0' ? 2048 : think === 'medium' ? 14000 : 4096;
+        const generationConfig: Record<string, unknown> = { maxOutputTokens: Math.min(think === 'medium' ? 24000 : 16000, req.maxTokens + room) };
         if (req.schema) generationConfig.responseMimeType = 'application/json';
         if (req.schema && useSchema) generationConfig.responseSchema = geminiSchema(req.schema);
         const tc = thinkingConfig(think);
@@ -620,7 +631,7 @@ async function gemini(key: string, req: GeminiReq): Promise<string> {
             done(false, 'other', 'thinking setting "' + think + '" refused');
             const next = nextThink(think);
             if (next) {
-                thinkLearned.set(models[i], next);
+                (req.careful ? carefulLearned : thinkLearned).set(models[i], next);
                 i--;
             }
             continue;
@@ -969,6 +980,8 @@ export interface JsonOpts {
     key?: string;
     /** 'lite': try the faster Flash-Lite models first (smaller side parts), leaving Flash's free limit for the main parts. */
     prefer?: 'lite';
+    /** A final check: the model thinks longer. */
+    careful?: boolean;
     /** The teacher's own Claude key, when they chose Claude (Gemini is then used only when Claude cannot answer). */
     claudeKey?: string;
     /** The Gemini model the teacher chose. */
@@ -991,6 +1004,7 @@ export async function aiJson(o: JsonOpts): Promise<unknown> {
             maxTokens: o.maxTokens,
             schema: o.schema,
             prefer: o.prefer,
+            careful: o.careful,
             model: o.model,
             run: o.run,
             until: o.until,

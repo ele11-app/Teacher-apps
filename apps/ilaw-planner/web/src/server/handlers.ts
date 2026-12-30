@@ -617,6 +617,8 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
             system: systemPrompt(input.language),
             prompt: reviewPrompt(input, src),
             schema: REVIEW_SCHEMA,
+            careful: true,
+            stack: true,
             maxTokens: 6000,
             temperature: 0.2,
             fresh: body.fresh === true,

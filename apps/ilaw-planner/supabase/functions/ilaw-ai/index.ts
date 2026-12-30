@@ -349,6 +349,14 @@ const limitUntil = /* @__PURE__ */ new Map();
 const goneUntil = /* @__PURE__ */ new Map();
 const GONE_MS = 216e5;
 const thinkLearned = /* @__PURE__ */ new Map();
+/** The same for the final checks, which need a model to work every answer out again before it says what is wrong. */
+const carefulLearned = /* @__PURE__ */ new Map();
+function carefulThinkFor(model) {
+	const known = carefulLearned.get(model);
+	if (known) return known;
+	const v = versionOf(model);
+	return v >= 3 || v === 0 ? "medium" : thinkFor(model);
+}
 function thinkFor(model) {
 	const known = thinkLearned.get(model);
 	if (known) return known;
@@ -359,12 +367,12 @@ function thinkFor(model) {
 	return "budget0";
 }
 function nextThink(t) {
-	if (t === "minimal") return "low";
+	if (t === "medium" || t === "minimal") return "low";
 	if (t === "low" || t === "budget0") return "none";
 	return null;
 }
 function thinkingConfig(t) {
-	if (t === "minimal" || t === "low") return { thinkingLevel: t };
+	if (t === "minimal" || t === "low" || t === "medium") return { thinkingLevel: t };
 	if (t === "budget0") return { thinkingBudget: 0 };
 	return null;
 }
@@ -607,19 +615,19 @@ async function gemini(key, req) {
 	if (chosen) models = [chosen, ...models.filter((m) => m !== chosen)];
 	const thinks = models.length > 0 && ["low", "none"].includes(thinkFor(models[0]));
 	const slowThinker = models.length > 0 && /^gemini-4-(neon|carbon|argon)/.test(models[0]);
-	let deadline = capped(start + timeLimit(req.maxTokens) + (thinks ? 15e3 : 0) + (slowThinker ? 6e4 : 0));
+	let deadline = capped(start + timeLimit(req.maxTokens) + (req.careful ? 45e3 : thinks ? 15e3 : 0) + (slowThinker ? 6e4 : 0));
 	let lastErr = null;
 	let formatRetry = "";
 	for (let i = 0; i < models.length; i++) {
 		if (deadline - Date.now() < 3e3) break;
 		if (lastErr instanceof AiQuotaError && (isBusy(models[i]) || shaky(models[i]))) break;
-		const think = thinkFor(models[i]);
+		const think = req.careful ? carefulThinkFor(models[i]) : thinkFor(models[i]);
 		const fmt = req.schema ? models[i] + ":" + schemaSig(req.schema) : "";
 		const useSchema = !!req.schema && !noSchema.has(models[i]) && !isSlowFormat(fmt);
 		const parts = req.parts.slice();
 		if (req.schema && !useSchema && typeof parts[0].text === "string") parts[0] = { text: parts[0].text + "\n\nReturn only JSON that matches this JSON Schema:\n" + JSON.stringify(req.schema) };
-		const room = think === "minimal" || think === "budget0" ? 2048 : 4096;
-		const generationConfig = { maxOutputTokens: Math.min(16e3, req.maxTokens + room) };
+		const room = think === "minimal" || think === "budget0" ? 2048 : think === "medium" ? 14e3 : 4096;
+		const generationConfig = { maxOutputTokens: Math.min(think === "medium" ? 24e3 : 16e3, req.maxTokens + room) };
 		if (req.schema) generationConfig.responseMimeType = "application/json";
 		if (req.schema && useSchema) generationConfig.responseSchema = geminiSchema(req.schema);
 		const tc = thinkingConfig(think);
@@ -725,7 +733,7 @@ async function gemini(key, req) {
 			done(false, "other", "thinking setting \"" + think + "\" refused");
 			const next = nextThink(think);
 			if (next) {
-				thinkLearned.set(models[i], next);
+				(req.careful ? carefulLearned : thinkLearned).set(models[i], next);
 				i--;
 			}
 			continue;
@@ -1065,6 +1073,7 @@ async function aiJson(o) {
 		maxTokens: o.maxTokens,
 		schema: o.schema,
 		prefer: o.prefer,
+		careful: o.careful,
 		model: o.model,
 		run: o.run,
 		until: o.until
@@ -1745,7 +1754,7 @@ const SESSION_SUPPORT_SCHEMA = obj$1({
 	}),
 	synthesis: obj$1({
 		closing: str("Closing discussion question"),
-		exitTicket: str("Exit ticket with its expected answer"),
+		exitTicket: str("Exit ticket: 1-3 short questions, each on its own line starting with its number, with its expected answer in parentheses; no heading"),
 		realLife: str("Real-life connection")
 	}),
 	formative: obj$1({
@@ -2774,7 +2783,8 @@ function systemPrompt(language) {
 		"7. LANGUAGE: Write every value in " + (language === "Filipino" ? "Filipino (use correct, grade-appropriate Filipino; keep technical terms that are commonly taught in English when needed)" : "English (simple, clear English suited to Filipino classrooms)") + ". Use short, classroom-ready sentences. Keep each bullet under 30 words.",
 		"8. ONE CONSISTENT SET: the lesson plan, learning materials, pictures, slides, sheets and test are one set. Use the same facts, numbers, units, terms, names, categories and examples everywhere, and refer to a material or picture only for what it really contains. Every answer key must match its own question and be correct.",
 		"9. TEACHING QUALITY: write like a careful, well-trained teacher. Teach explicitly (explain, model with a worked example, then guided practice, then independent practice); ask questions that move from recall to reasoning; check understanding before moving on and give the expected answers; use realistic timing; and connect the lesson to the learners' lives. When you list categories, stages or levels that an official body defines (e.g., PAGASA tropical cyclone categories, PHIVOLCS alert levels), use their exact names and values and do not leave any out unless you say that only some are shown.",
-		"10. CHECK BEFORE YOU ANSWER: reread your draft against these rules and the task, solve every question you wrote, and fix anything wrong, missing or inconsistent before returning it.",
+		"10. READY TO USE: the teacher uses the plan as it is, with no editing. Everything a step needs (data, cards, questions, answers) is written in full; every number word equals what is really there; no unfinished sentence or placeholder. For weather, earthquakes, volcanoes, health and electricity, learners rely on the official source (PAGASA, PHIVOLCS, DOH, a trained adult), never on folk signs.",
+		"11. CHECK BEFORE YOU ANSWER: reread your draft against these rules and the task, solve every question you wrote, and fix anything wrong, missing or inconsistent before returning it.",
 		MATH_RULE,
 		"Return only JSON that matches the schema. Never leave a required field empty; write \"None\" if truly not applicable."
 	].join("\n");
@@ -3691,6 +3701,13 @@ function diffPrompt(p, x) {
 		"5. BEFORE RETURNING, CHECK: the support sheet is the same activity made easier (same facts and terms as the main activity), the extension really goes deeper, and the answer guide answers every empty cell and task correctly."
 	].filter((line) => line !== "").join("\n");
 }
+const CHECK_WHAT = [
+	"session",
+	"whole",
+	"slides",
+	"ims",
+	"activity"
+];
 function readReviewSource(raw) {
 	const o = obj(raw);
 	const groups = (Array.isArray(o.groups) ? o.groups : []).slice(0, 20).map((g) => {
@@ -3716,20 +3733,25 @@ function readReviewSource(raw) {
 		objectives: sa(o.objectives, 5, 400),
 		appFindings: sa(o.appFindings, 10, 300),
 		strategies: readStrategies(o.strategies),
-		groups: groups.filter((g) => g.fields.length)
+		groups: groups.filter((g) => g.fields.length),
+		what: CHECK_WHAT.includes(o.what) ? o.what : "session",
+		reference: s(o.reference, 45e3),
+		changed: sa(o.changed, 40, 260)
 	};
 }
 function reviewPrompt(p, x) {
 	const L = [
-		"TASK: You are the master teacher doing the FINAL CHECK of Session " + x.session + " of a colleague's ILAW lesson plan before it is used in class.",
-		"The lesson flow, learning materials, PowerPoint slides and support/extension sheets below were written separately. Find every place where they are wrong or do not agree, and correct it.",
+		x.what === "whole" ? "TASK: You are the master teacher doing the LAST CHECK of a colleague's whole ILAW lesson plan: its intentions, preparation and end-of-lesson test, against what its sessions really teach." : x.what === "slides" ? "TASK: You are the master teacher doing the FINAL CHECK of a PowerPoint before it is shown" + (x.reference ? " in class. It was made from the lesson plan below." : ".") : x.what === "ims" ? "TASK: You are the master teacher doing the FINAL CHECK of the printed learning materials of Session " + x.session + " before they are given to learners. They were made from the lesson plan below." : x.what === "activity" ? "TASK: You are the master teacher doing the FINAL CHECK of a group activity that learners play on phones. It was made from the lesson plan below." : "TASK: You are the master teacher doing the FINAL CHECK of Session " + x.session + " of a colleague's ILAW lesson plan before it is used in class.",
+		"NOBODY EDITS IT AFTER YOU: the teacher uses it exactly as you leave it. Its parts were written separately. Find every place where they are wrong, unfinished or do not agree, and correct it.",
+		x.changed.length ? "THIS IS THE SECOND LOOK. A first check just changed the texts listed under CHANGED. Make sure each change is right and that everything that depends on it (answers, counts, other places with the same fact) was changed too; then look once more for anything missed." : "",
 		"",
 		"CLASS: " + p.gradeLevel + " " + p.learningArea + " | Language: " + p.language + " | " + p.minutes + " minutes",
 		"COMPETENCY: " + p.competency + (p.competencyCode ? " (" + p.competencyCode + ")" : ""),
 		"SESSION FOCUS: " + x.focus,
 		x.objectives.length ? "OBJECTIVES: " + x.objectives.join(" / ") : "",
 		"",
-		"THE SESSION (each text has an id in brackets; \"info\" lines are facts you cannot change; texts marked * may be removed):"
+		x.reference ? (x.what === "whole" ? "WHAT THE SESSIONS TEACH (already checked; cannot be changed here):" : "THE LESSON PLAN (the source; cannot be changed here):") + "\n<<<\n" + x.reference + "\n>>>\n" : "",
+		"THE TEXTS TO CHECK (each text has an id in brackets; \"info\" lines are facts you cannot change; texts marked * may be removed):"
 	];
 	x.groups.forEach((g) => {
 		L.push("", "== " + g.title + " ==");
@@ -3740,7 +3762,8 @@ function reviewPrompt(p, x) {
 		L.push("", "PROBLEMS THE APP ALREADY FOUND (fix these):");
 		x.appFindings.forEach((f) => L.push("- " + f));
 	}
-	L.push("", topicFacts(x.focus + " " + p.topic + " " + p.competency), "The labels in [ ] and ( ) only tell you what a text is. Never copy them into a corrected text, and never add a number in front of it.", "CHECK EVERYTHING, IN THIS ORDER:", "1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo's subject.", "2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide, and every task of the GROUP ACTIVITY ON PHONES (its \"=>\" lines, choice letters, accepted answers, step order, formulas, goal targets, part counts and points). Solve each one yourself. Fill every empty answer. Correct a group activity line in the same form it is written (e.g. \"Granite => Igneous\"), using only the group, box and output names listed.", "3. SAME FACTS EVERYWHERE: numbers, units, definitions, names, categories, steps and examples must be the same in the teacher's notes, reading, lesson flow, slides and sheets. When they differ, use the correct one everywhere.", "4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).", "5. SCOPE AND ALIGNMENT: everything must serve this session's objectives. Remove or rewrite content that belongs to later lessons.", "6. CLASSROOM-READY: teacher lines must say exactly what to do or say; learner texts and slides must use words " + p.gradeLevel + " learners know. A slide that asks a question must not show its answer.", x.strategies.length ? "7. THE TEACHER'S STRATEGIES: this session must carry out " + x.strategies.map((id) => STRATEGY_NAME[id]).join(", ") + "." + (x.strategies.includes("inductive") ? " Inductive: learners work with the examples and state the generalization BEFORE the teacher states or writes the rule; rewrite any earlier line that gives the rule away." : "") + (x.strategies.includes("deductive") ? " Deductive: the teacher states and explains the rule FIRST, then the examples and practice apply it." : "") + (x.strategies.includes("stations") ? " Learning stations: every group visits every station, each station has a different task, and the lines name the stations." : "") + (x.strategies.includes("experiment") ? " Experiment: learners do it themselves (prediction, procedure, observations, conclusion)." : "") + (x.strategies.includes("localized") ? " Localized materials: the local materials are named where they are used." : "") + " Fix any text that breaks them." : "", "", "RULES FOR YOUR ANSWER:", "- fixes: one item per text to change: id = the id exactly as written in brackets; problem = what was wrong, in one short sentence for the teacher; text = the FULL corrected text that replaces the old one (same language as the plan: " + p.language + "; about the same length; keep everything in it that was right).", "- Change only what is wrong, does not agree, or would confuse learners. Do not rewrite texts that are correct just to improve style.", "- To remove a text marked *, give text = \"\".", "- Never invent facts, names, numbers, pages or sources. If nothing needs fixing, return an empty fixes list.", "- summary: one sentence for the teacher on what you checked and fixed.");
+	if (x.changed.length) L.push("", "CHANGED BY THE FIRST CHECK:", ...x.changed.map((c) => "- " + c));
+	L.push("", topicFacts(x.focus + " " + p.topic + " " + p.competency), "The labels in [ ] and ( ) only tell you what a text is. Never copy them into a corrected text, and never add a number in front of it.", "HOW TO WORK: do each step below in your thinking, one text at a time. Do the activity yourself as a learner who has only what is written here; answer every question yourself before you look at its answer; then compare.", "CHECK EVERYTHING, IN THIS ORDER:", x.what === "whole" ? "A. TEST: solve each item from its own text, table and choices. Exactly one choice may be correct, the answer must be that choice word for word, a Yes/No or True/False item needs one answer for each statement in order, and the scoring must give full, partial and no credit that fit the answer. The item must be answerable from what the sessions taught and what the item shows; a fact, term or number the sessions did not teach must be given in the item. A wrong choice must be clearly wrong, never also defensible. Items must not give away each other's answers.\nB. INTENTIONS AND PREPARATION: the scope, learner context and preparation must agree with the sessions; every chart, table or card the sessions use must be in the preparation, and nothing is prepared that no session uses." : "A. NOTHING MISSING: whatever the steps tell learners to read, find, list, compare or compute must really be there. If they must find five conditions, the table or cards must show all five (add the missing column or row to the table), and every number word (\"four zones\", \"five conditions\", \"three cards\", \"3 items\") must equal what is really there, everywhere. The groups must be able to reach the answer from the data alone, and each wrong case must fail for the reason the answer gives.\nB. SAFETY: never teach a folk sign, home cure or shortcut that could hurt someone who trusts it. For weather, earthquakes, volcanoes, health and electricity, learners rely on the official source (PAGASA, PHIVOLCS, DOH, a trained adult).", "1. PICTURES: a slide that SHOWS THE VISUAL AID PICTURE, and every flow line or visual aid part that talks about the picture, must be about exactly what the picture shows (see the info line of the VISUAL AID). If a slide asks learners to observe something that is not in the picture, rewrite its title, lines and notes to be about what the picture really shows. A slide with a photo must fit the photo's subject.", "2. ANSWERS: every question or task that has an answer must have the CORRECT, complete answer that matches its own question: activity sheet tasks and AS.key answers (same order and number), quick check tasks and CK answers, slide questions and their answers, the exit ticket and EXA, support sheet tasks and the answer guide, and every task of the GROUP ACTIVITY ON PHONES (its \"=>\" lines, choice letters, accepted answers, step order, formulas, goal targets, part counts and points). Solve each one yourself. Fill every empty answer. Correct a group activity line in the same form it is written (e.g. \"Granite => Igneous\"), using only the group, box and output names listed.", "3. SAME FACTS EVERYWHERE: numbers, units, definitions, names, categories, steps and examples must be the same in the teacher's notes, reading, lesson flow, slides and sheets. When they differ, use the correct one everywhere.", "4. ACCURACY: correct any statement that is factually wrong, outdated, or misleading for the grade (science, math, history, language). Use the official terms and classifications of DepEd and Philippine agencies (e.g., PAGASA, PHIVOLCS). If a list of official categories or stages leaves one out, say so in the text (e.g., add the missing one).", "5. SCOPE AND ALIGNMENT: everything must serve this session's objectives. Remove or rewrite content that belongs to later lessons.", "6. CLASSROOM-READY: no unfinished sentence, placeholder, stray label or note to the writer; teacher lines must say exactly what to do or say; learner texts and slides must use words " + p.gradeLevel + " learners know. A slide that asks a question must not show its answer.", x.what === "slides" ? "7. SLIDES: at most 5 lines of at most 14 words; instructions to the presenter go in the notes; a question slide never shows its answer; an example's steps lead to its final answer with the units." : "", x.strategies.length ? "7. THE TEACHER'S STRATEGIES: this session must carry out " + x.strategies.map((id) => STRATEGY_NAME[id]).join(", ") + "." + (x.strategies.includes("inductive") ? " Inductive: learners work with the examples and state the generalization BEFORE the teacher states or writes the rule; rewrite any earlier line that gives the rule away." : "") + (x.strategies.includes("deductive") ? " Deductive: the teacher states and explains the rule FIRST, then the examples and practice apply it." : "") + (x.strategies.includes("stations") ? " Learning stations: every group visits every station, each station has a different task, and the lines name the stations." : "") + (x.strategies.includes("experiment") ? " Experiment: learners do it themselves (prediction, procedure, observations, conclusion)." : "") + (x.strategies.includes("localized") ? " Localized materials: the local materials are named where they are used." : "") + " Fix any text that breaks them." : "", "", "RULES FOR YOUR ANSWER:", "- fixes: one item per text to change: id = the id exactly as written in brackets; problem = what was wrong, in one short sentence for the teacher; text = the FULL corrected text that replaces the old one (same language as the plan: " + p.language + "; about the same length; keep everything in it that was right).", "- Change only what is wrong, does not agree, or would confuse learners. Do not rewrite texts that are correct just to improve style.", "- A text that is a TABLE has one row per line and \" | \" between the cells, the column names first. Give the whole corrected table in the same form; you may add or remove a column or a row (2-6 columns, at most 8 rows), every row with the same number of cells.", "- When a fact is wrong in several texts, give a fix for every one of them.", "- To remove a text marked *, give text = \"\".", "- Never invent facts, names, numbers, pages or sources. If nothing needs fixing, return an empty fixes list.", "- summary: one sentence for the teacher on what you checked and fixed.");
 	return L.filter((l, i) => l !== "" || i > 0 && L[i - 1] !== "").join("\n");
 }
 function readGameSource(raw) {
@@ -4339,6 +4362,8 @@ async function handleReview(ctx) {
 			system: systemPrompt(input.language),
 			prompt: reviewPrompt(input, src),
 			schema: REVIEW_SCHEMA,
+			careful: true,
+			stack: true,
 			maxTokens: 6e3,
 			temperature: .2,
 			fresh: body.fresh === true,

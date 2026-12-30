@@ -157,7 +157,7 @@ export const SESSION_SUPPORT_SCHEMA: Schema = obj({
     }),
     synthesis: obj({
         closing: str('Closing discussion question'),
-        exitTicket: str('Exit ticket with its expected answer'),
+        exitTicket: str('Exit ticket: 1-3 short questions, each on its own line starting with its number, with its expected answer in parentheses; no heading'),
         realLife: str('Real-life connection'),
     }),
     formative: obj({

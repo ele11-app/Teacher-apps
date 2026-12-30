@@ -7,6 +7,7 @@ import { choosePictures } from './choosePictures';
 import type { FoundPicture } from './pictures';
 import { diagramPng } from './diagram';
 import type { DiagramSpec } from './diagram';
+import { checkIms } from './checkWork';
 import { normalizeMaterials } from './normalize';
 import { savePicture } from './pictures';
 import { PLAN_MAX_CHARS } from './planScan';
@@ -162,5 +163,6 @@ export async function makeSessionIms(text: string, c: PlanScan, k: number, reque
     );
     const m = normalizeMaterials(r.materials, k);
     if (!m.activitySheet.tasks.length && !m.activitySheet.instructions.length && !m.reading.text) throw new Error('The materials came back empty. Please try again.');
-    return addPictures(m, c, used);
+    const done = await addPictures(m, c, used);
+    return checkIms(done, { lesson, input, reference: text, session: k, focus: x.title || c.title, objectives: x.objectives || [] });
 }

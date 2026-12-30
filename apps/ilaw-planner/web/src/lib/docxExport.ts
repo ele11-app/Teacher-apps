@@ -70,11 +70,12 @@ class Converter {
         if (tag === 'i' || tag === 'em' || node.classList.contains('muted')) next.italics = true;
         if (node.classList.contains('muted')) next.color = '666666';
         if (node.classList.contains('ltr')) {
-            next.bold = true;
-            next.color = 'F4A259';
+            // The letter of ILAW in its orange block, like on the screen.
+            out.push(new d.TextRun({ text: '\u00A0\u00A0' + (node.textContent || '').trim() + '\u00A0\u00A0', bold: true, color: NAVY, size: style.size, shading: { type: d.ShadingType.CLEAR, color: 'auto', fill: 'F4A259' } }));
+            out.push(new d.TextRun({ text: '\u00A0\u00A0\u00A0' }));
+            return;
         }
         node.childNodes.forEach((c) => this.runs(c, next, out));
-        if (node.classList.contains('ltr')) out.push(new d.TextRun({ text: '   ' }));
     }
 
     private runOpts(style: RunStyle): IRunOptions {
@@ -158,7 +159,9 @@ class Converter {
             return result;
         }
         if (tag === 'h4' || tag === 'h5' || tag === 'h6') {
-            result.push(this.para(el, { ...style, bold: true }, { spacing: { before: 180, after: 60 }, keepNext: true }));
+            // A session's title is a band, so the teacher finds the day at once.
+            const band = tag === 'h4' && !!el.parentElement && el.parentElement.classList.contains('session');
+            result.push(this.para(el, { ...style, bold: true, ...(band ? { size: 23, color: NAVY } : {}) }, { spacing: { before: band ? 240 : 180, after: band ? 100 : 60 }, keepNext: true, ...(band ? { shading: { type: d.ShadingType.CLEAR, color: 'auto', fill: 'DDE5F0' }, border: { left: { style: d.BorderStyle.SINGLE, size: 36, color: 'F4A259', space: 4 } } } : {}) }));
             return result;
         }
         if (tag === 'ul' || tag === 'ol') {
@@ -175,7 +178,7 @@ class Converter {
                 });
                 const opts = tag === 'ol'
                     ? { indent: { left: 360, hanging: 300 }, tabStops: [{ type: d.TabStopType.LEFT, position: 360 }] }
-                    : { bullet: { level: 0 } };
+                    : { numbering: { reference: 'ilaw-dots', level: 0 } };
                 result.push(new d.Paragraph({ children: kids, spacing: { after: 20 }, ...opts }));
                 inner.forEach((b) => result.push(...this.block(b, style)));
             });
@@ -190,7 +193,7 @@ class Converter {
             return result;
         }
         if (tag === 'div' && (cls.contains('activity') || cls.contains('stimulus'))) {
-            result.push(this.box(el, style, cls.contains('activity') ? 'FBF7EE' : 'F7F7F7'));
+            result.push(this.box(el, style, cls.contains('activity') ? 'FBF7EE' : 'F7F7F7'), this.gap());
             return result;
         }
         if (tag === 'div' && cls.contains('line')) {
@@ -227,7 +230,9 @@ class Converter {
                 s.size = 22;
             }
             if (cls.contains('lbl')) s.bold = true;
-            result.push(this.para(el, s, center ? { alignment: d.AlignmentType.CENTER } : {}));
+            // A label alone ("Answers (for the teacher):") stays with what it introduces.
+            const label = /:\s*$/.test(el.textContent || '') || cls.contains('lbl');
+            result.push(this.para(el, s, center ? { alignment: d.AlignmentType.CENTER } : label ? { keepNext: true } : {}));
             return result;
         }
         // Generic containers (session, item, test-sheet, answer-key, gq, plain divs from editing).
@@ -276,7 +281,11 @@ class Converter {
 
     private box(el: HTMLElement, style: RunStyle, fill: string): Table {
         const d = this.d;
+        // A table inside the box is as wide as the box's inside, not as the page.
+        const full = this.contentWidth;
+        this.contentWidth = full - 300;
         const children = this.ensurePara(this.blocks(el, style));
+        this.contentWidth = full;
         return new d.Table({
             width: { size: this.contentWidth, type: d.WidthType.DXA },
             columnWidths: [this.contentWidth],
@@ -294,6 +303,12 @@ class Converter {
                 }),
             ],
         });
+    }
+
+    /** A thin empty line: without it Word joins two tables into one, and the second loses its repeated heading. */
+    private gap(): Paragraph {
+        const d = this.d;
+        return new d.Paragraph({ children: [new d.TextRun({ text: '', size: 8 })], spacing: { before: 0, after: 40, line: 120, lineRule: d.LineRuleType.EXACT } });
     }
 
     private borders(color: string | null) {
@@ -352,6 +367,8 @@ class Converter {
         const total = fractions.reduce((a, b) => a + b, 0);
         const widths = fractions.map((f) => Math.round((f / total) * this.contentWidth));
 
+        // The first row of a table without a head part is its head when all its cells are headings.
+        if (!rows[0].head && rows.length > 1 && cols > 1 && cellsOf(rows[0].tr).length === cols && cellsOf(rows[0].tr).every((c) => c.tagName === 'TH' && !c.classList.contains('rowh'))) rows[0].head = true;
         const borderless = el.classList.contains('sig') || el.classList.contains('learner-head');
         const trs: TableRow[] = rows.map(({ tr, head }) => {
             let col = 0;
@@ -360,7 +377,8 @@ class Converter {
                 const w = widths.slice(col, col + sp).reduce((a, b) => a + b, 0);
                 col += sp;
                 const isTh = c.tagName.toLowerCase() === 'th';
-                const cellStyle: RunStyle = isTh ? { ...style, bold: true } : { ...style };
+                // Many columns: smaller letters, so words are not cut in the middle.
+                const cellStyle: RunStyle = { ...style, ...(isTh ? { bold: true } : {}), ...(cols >= 6 ? { size: 18 } : {}) };
                 if (c.classList.contains('note')) {
                     cellStyle.size = 18;
                     cellStyle.color = '555555';
@@ -371,7 +389,7 @@ class Converter {
                     columnSpan: sp > 1 ? sp : undefined,
                     width: { size: w, type: d.WidthType.DXA },
                     shading: fill ? { type: d.ShadingType.CLEAR, color: 'auto', fill } : undefined,
-                    margins: borderless ? { top: 120, bottom: 40, left: 0, right: 120 } : { top: 60, bottom: 60, left: 100, right: 100 },
+                    margins: borderless ? { top: 120, bottom: 40, left: 0, right: 120 } : { top: 60, bottom: 60, left: cols >= 6 ? 60 : 100, right: cols >= 6 ? 60 : 100 },
                 });
             });
             // Pad short rows so Word does not misalign columns.
@@ -379,7 +397,8 @@ class Converter {
                 const w = widths.slice(col).reduce((a, b) => a + b, 0);
                 cells.push(new d.TableCell({ children: [new d.Paragraph({ children: [] })], columnSpan: cols - col > 1 ? cols - col : undefined, width: { size: w, type: d.WidthType.DXA } }));
             }
-            return new d.TableRow({ children: cells, tableHeader: head || undefined, cantSplit: false });
+            // A row stays on one page; only a very long one may go on to the next.
+            return new d.TableRow({ children: cells, tableHeader: head || undefined, cantSplit: head || Math.max(...cellsOf(tr).map((c) => (c.textContent || '').length)) < 700 });
         });
 
         return [
@@ -390,7 +409,7 @@ class Converter {
                 layout: d.TableLayoutType.FIXED,
                 borders: this.borders(borderless ? null : '7D8A9C'),
             }),
-            new d.Paragraph({ children: [], spacing: { after: 80 } }),
+            this.gap(),
         ];
     }
 }
@@ -419,12 +438,31 @@ export async function buildDocx(el: HTMLElement, title: string, paper: PaperKey)
                 },
             },
         },
+        numbering: {
+            config: [
+                {
+                    reference: 'ilaw-dots',
+                    levels: [{ level: 0, format: d.LevelFormat.BULLET, text: '\u2022', alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 240, hanging: 200 } } } }],
+                },
+            ],
+        },
         sections: [
             {
+                footers: {
+                    default: new d.Footer({
+                        children: [
+                            new d.Paragraph({
+                                alignment: d.AlignmentType.RIGHT,
+                                spacing: { before: 60, after: 0 },
+                                children: [new d.TextRun({ children: [title.length > 80 ? title.slice(0, 77) + '...' : title, '  |  ', d.PageNumber.CURRENT, ' / ', d.PageNumber.TOTAL_PAGES], size: 16, color: '666666' })],
+                            }),
+                        ],
+                    }),
+                },
                 properties: {
                     page: {
                         size: { width: page.w, height: page.h },
-                        margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN },
+                        margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN, footer: 400 },
                     },
                 },
                 children,

@@ -16,6 +16,7 @@ import type { PictureNeed } from './lib/choosePictures';
 import type { FoundPicture } from './lib/pictures';
 import { composeFree, freeDeckFile, readFreeDeck } from './lib/freeDeck';
 import { deckStops } from './lib/slides';
+import { checkDeck } from './lib/checkWork';
 import { saveDeck } from './lib/deckLibrary';
 import { termOf } from './lib/bowWeek';
 import { loadPictures } from './lib/pictures';
@@ -364,7 +365,8 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             const r = await withRetry(() =>
                 post<{ deck: unknown }>('/api/deck/free', { lesson, mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
             );
-            const fd = readFreeDeck(r.deck);
+            setBusy(say('Checking every fact and answer…'));
+            const fd = (await checkDeck(readFreeDeck(r.deck), { lesson, reference: text || request, language: lang, gradeLevel: gr, subject: sub0, session: k, focus: k && plan ? sessionBrief(plan.scan, k).title : '' })).value;
             if (sub0.trim()) fd.subject = sub0.trim();
             if (gr.trim()) fd.gradeLevel = gr.trim();
             // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
