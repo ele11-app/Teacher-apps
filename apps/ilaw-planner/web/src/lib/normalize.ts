@@ -278,7 +278,7 @@ export function normalizeAssessment(raw: unknown): Assessment {
             context: str(s.context),
             stimulus: str(s.stimulus),
             tableHeaders: strs(s.tableHeaders),
-            tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map(str) : [] })),
+            tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map((c) => blankCell(str(c))) : [] })),
             matchingOptions: strs(s.matchingOptions).map((c) => c.replace(/^\s*[A-Za-z][.)]\s+/, '')),
             items,
         };
@@ -398,6 +398,9 @@ export function assembleAssessment(rawSections: unknown[], form: FormState, fram
     return { ...base, sections, tos };
 }
 
+/** A task without the number the AI put in front ("1. ", "Task 1: "): the sheet numbers its tasks. */
+const noTask = (t: string): string => t.replace(/^\s*(?:(?:task|question|item|gawain|tanong|bilang|q)\s*\d+\s*[:.)\u2013-]\s*|\d+[.)]\s+)/i, '').trim() || t.trim();
+
 export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
     const r = o(raw);
     const tn = o(r.teacherNotes);
@@ -419,16 +422,17 @@ export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
             keyTerms: terms
                 .map((t) => ({ term: str(o(t).term), meaning: str(o(t).meaning) }))
                 .filter((t) => t.term),
-            checkQuestions: strs(rd.checkQuestions),
+            checkQuestions: strs(rd.checkQuestions).map(noTask),
+            checkAnswers: strs(rd.checkAnswers).map(noTask),
         },
         activitySheet: {
-            title: str(as.title),
+            title: str(as.title).replace(/^\s*(?:activity|gawain)(?:\s+sheet)?\s*(?:\d+\s*)?:\s*(?=\S)/i, ''),
             grouping: str(as.grouping),
             materialsNeeded: strs(as.materialsNeeded),
             instructions: strs(as.instructions).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
             tableHeaders: strs(as.tableHeaders),
-            tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map(str) : [] })),
-            tasks: strs(as.tasks).map((x) => x.replace(/^\s*\d+[.)]\s+/, '')),
+            tableRows: rows.map((row) => ({ cells: Array.isArray(o(row).cells) ? (o(row).cells as unknown[]).map((c) => blankCell(str(c))) : [] })),
+            tasks: strs(as.tasks).map(noTask),
             answerKey: strs(as.answerKey),
             answerGrid: readDiagram(as.answerGrid, true),
             answerGridKey: gridKey(as.answerGrid),

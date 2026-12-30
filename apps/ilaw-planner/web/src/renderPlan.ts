@@ -1092,6 +1092,7 @@ function materialsAppendix(d: PlanData, L: Labels, status: Record<string, TaskSt
         const va = m.visualAid;
         html +=
             '<div class="mat-teacher">' +
+            ((rd.checkAnswers || []).some(Boolean) ? '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'B</h3>' + list_((rd.checkAnswers || []).map((x) => x || '\u2014'), true) : '') +
             '<h3>' + L.answerKeyAct + ' &ndash; ' + L.material + ' ' + k + 'C</h3>' +
             (mg ? '<ol>' + mg.items.map((it) => '<li><b>' + esc(it.text) + '</b><br>' + esc(AK.answerText(it)) + (it.explain ? '<br><i>' + esc(it.explain) + '</i>' : '') + '</li>').join('') + '</ol>' : list_(as.answerKey, true)) +
             (mg && mg.reportOut.length ? '<p class="lbl">' + L.gameReport + '</p>' + reportList(mg, L) : '') +

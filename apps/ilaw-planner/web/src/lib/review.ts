@@ -166,6 +166,10 @@ function collect(parts: ReviewParts, pictureText: string): { groups: Group[]; fi
             ],
         });
         const rd = mats.reading;
+        // Every check question needs its answer: a missing one is offered as an empty text to fill.
+        const ra = rd.checkAnswers || [];
+        const answers = rd.checkQuestions.map((_, j) => ra[j] || '');
+        if (answers.some((x) => !x)) findings.push("Learner's Reading: a check question has no answer for the teacher (fill the empty RD.a texts).");
         groups.push({
             title: "LEARNER'S READING (B): " + rd.title,
             info: [],
@@ -173,6 +177,17 @@ function collect(parts: ReviewParts, pictureText: string): { groups: Group[]; fi
                 { id: 'RD.text', text: rd.text, note: 'the reading text', where: "Learner's Reading, text", set: (d, v) => d.mats && (d.mats.reading.text = v) },
                 ...rd.keyTerms.map((t, j) => ({ id: 'RD.term' + (j + 1), text: t.meaning, note: 'meaning of "' + t.term + '"', set: (d: ReviewParts, v: string) => d.mats && (d.mats.reading.keyTerms[j].meaning = v) })),
                 ...listFields(rd.checkQuestions, (j) => 'RD.q' + j, (d, j, v) => d.mats && (d.mats.reading.checkQuestions[j] = v), { note: () => 'check question' }),
+                ...listFields(
+                    answers,
+                    (j) => 'RD.a' + j,
+                    (d, j, v) => {
+                        if (!d.mats) return;
+                        const a = (d.mats.reading.checkAnswers = (d.mats.reading.checkAnswers || []).slice());
+                        while (a.length < j) a.push('');
+                        a[j] = v;
+                    },
+                    { note: (j) => 'answer to check question ' + j + ' (for the teacher)', where: (j) => "Learner's Reading, answer " + j },
+                ),
             ],
         });
         const as = mats.activitySheet;

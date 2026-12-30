@@ -198,7 +198,7 @@ export default function AiPanel() {
                     <span>
                         <b>{given ? 'This Gemini key is paid' : 'My main Gemini key' + (own ? ' (…' + own.slice(-4) + ')' : '') + ' is paid'}</b> (billing on, Tier 1 in
                         Google AI Studio). Every part of the plan uses this key, all sessions are made at the same time, and the learner sheets are written by full
-                        Gemini Flash. About ₱20–25 for a 3-session plan until Dec 31, then about double.
+                        Gemini Flash. About ₱15–20 for a 3-session plan until Dec 31, then about double.
                     </span>
                 </label>
             )}

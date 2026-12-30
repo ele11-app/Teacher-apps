@@ -5,8 +5,8 @@
 
 import { geoFrac, phMapSvg } from './phMap';
 
-export type DiagramKind = 'none' | 'coordinates' | 'bar' | 'line' | 'cycle' | 'flow' | 'timeline';
-export const DIAGRAM_KINDS: DiagramKind[] = ['none', 'coordinates', 'bar', 'line', 'cycle', 'flow', 'timeline'];
+export type DiagramKind = 'none' | 'coordinates' | 'bar' | 'line' | 'cycle' | 'flow' | 'timeline' | 'cards';
+export const DIAGRAM_KINDS: DiagramKind[] = ['none', 'coordinates', 'bar', 'line', 'cycle', 'flow', 'timeline', 'cards'];
 
 export interface DiagramPoint {
     label: string;
@@ -40,8 +40,10 @@ export interface DiagramSpec {
     shape: string[];
     shapeClosed: boolean;
     shapeLabel: string;
-    /** cycle, flow, timeline: the stages or events in order. */
+    /** cycle, flow, timeline: the stages or events in order; cards: the kinds, parts or ideas shown side by side. */
     items: DiagramItem[];
+    /** cards: the one line to remember, across the bottom. */
+    note?: string;
 }
 
 const W = 1200;
@@ -50,6 +52,8 @@ const FONT = 'Arial, Helvetica, sans-serif';
 const INK = '#1d3557';
 const ACCENT = '#d62828';
 const SOFT = '#e9eef6';
+/** Dark enough for white letters. */
+const CARD_FILLS = ['#1f7a70', '#b5452c', '#2f6690', '#6a4c93', '#8a5a12', '#264653'];
 const FILLS = ['#2a9d8f', '#e76f51', '#457b9d', '#f4a261', '#6a4c93', '#8ab17d', '#e9c46a', '#264653'];
 
 // ---------- Reading what the AI sent ----------
@@ -107,7 +111,8 @@ export function readDiagram(raw: unknown, blank = false): DiagramSpec | null {
         shape: (Array.isArray(o.shape) ? o.shape : []).map((s) => text(s, 40)).filter(Boolean).slice(0, 20),
         shapeClosed: o.shapeClosed === true,
         shapeLabel: text(o.shapeLabel, 40),
-        items,
+        items: kind === 'cards' ? items.slice(0, 6) : items,
+        ...(kind === 'cards' ? { note: text(o.note, 140) } : {}),
     };
     if (blank) {
         // An empty grid to plot on: it needs a usable range on both axes.
@@ -118,6 +123,7 @@ export function readDiagram(raw: unknown, blank = false): DiagramSpec | null {
     if ((kind === 'coordinates' || kind === 'line') && points.length < 2) return null;
     if (kind === 'bar' && points.length < 2) return null;
     if ((kind === 'cycle' || kind === 'flow' || kind === 'timeline') && items.length < 3) return null;
+    if (kind === 'cards' && items.length < 2) return null;
     return spec;
 }
 
@@ -441,6 +447,77 @@ function flow(spec: DiagramSpec): string {
     return frame(spec.title, body);
 }
 
+/** Kinds, parts or ideas side by side (no order), with the line to remember below: a poster for the board. */
+function cards(spec: DiagramSpec): string {
+    const n = spec.items.length;
+    const rows = n <= 3 ? 1 : 2;
+    const perRow = Math.ceil(n / rows);
+    const gap = 36;
+    const note = spec.note ? wrap(spec.note, W - 160, 32, 2, true) : [];
+    const noteH = note.length ? 34 + note.length * 40 : 0;
+    const top = 116;
+    const room = H - top - (noteH ? noteH + 60 : 36);
+    const bh = Math.min(rows === 1 ? 440 : 270, (room - gap * (rows - 1)) / rows);
+    const bw = Math.min(perRow === 2 ? 480 : 540, (W - 80 - gap * (perRow - 1)) / perRow);
+    const y0 = top + (room - (bh * rows + gap * (rows - 1))) / 2;
+    let body = '';
+    spec.items.forEach((it, i) => {
+        const r = Math.floor(i / perRow);
+        const inRow = r === rows - 1 ? n - perRow * (rows - 1) : perRow;
+        const x = (W - (inRow * bw + (inRow - 1) * gap)) / 2 + (i % perRow) * (bw + gap);
+        const y = y0 + r * (bh + gap);
+        const color = CARD_FILLS[i % CARD_FILLS.length];
+        // The name on a colored band, its meaning below: each in the biggest letters that fit.
+        let ls = 38;
+        let label = wrap(plainLabel(it.label), bw - 36, ls, 99, true);
+        while (label.length > 2 && ls > 22) label = wrap(plainLabel(it.label), bw - 36, (ls -= 2), 99, true);
+        label = label.slice(0, 3);
+        const band = Math.max(76, 30 + label.length * ls * 1.2);
+        let ds = 32;
+        let detail = it.detail ? wrap(it.detail, bw - 44, ds, 99) : [];
+        while (detail.length * ds * 1.25 > bh - band - 24 && ds > 17) detail = wrap(it.detail, bw - 44, (ds -= 1), 99);
+        body += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="18" fill="#ffffff" stroke="' + color + '" stroke-width="5"/>';
+        body += '<path d="M' + x + ',' + (y + band) + ' v' + -(band - 18) + ' a18,18 0 0 1 18,-18 h' + (bw - 36) + ' a18,18 0 0 1 18,18 v' + (band - 18) + ' z" fill="' + color + '"/>';
+        body += textBlock(label, x + bw / 2, y + band / 2 + 2, ls, { weight: 'bold', fill: '#ffffff' });
+        if (detail.length) body += textBlock(detail, x + bw / 2, y + band + (bh - band) / 2, ds, { fill: '#222222' });
+    });
+    if (note.length) {
+        const y = H - 30 - noteH;
+        body += '<rect x="40" y="' + y + '" width="' + (W - 80) + '" height="' + noteH + '" rx="16" fill="' + INK + '"/>' + textBlock(note, W / 2, y + noteH / 2 + 2, 32, { weight: 'bold', fill: '#ffffff' });
+    }
+    return frame(spec.title, body);
+}
+
+/**
+ * A poster made from a visual aid's own board parts ("Left Box: 1. Speeding Up (velocity increases)"), for when no
+ * photo was found and nothing else can be drawn; null when the parts are not a set of labelled boxes.
+ */
+export function cardsFromLayout(title: string, layout: string[]): DiagramSpec | null {
+    const PLACE = /^\s*(?:(?:the|on the|sa)\s+)?((?:top|upper|bottom|lower|left|right|middle|center|centre|first|second|third|fourth|fifth|sixth|main|header|heading|title|banner|footer|box|column|row|panel|section|part|card|circle|kahon|hanay|itaas|ibaba|kaliwa|kanan|gitna|pamagat|bahagi|\d+|[ivx]+)\b[\s-]*)+:\s*/i;
+    let head = '';
+    let note = '';
+    const items: DiagramItem[] = [];
+    for (const raw of layout) {
+        const place = (raw.match(PLACE) || [''])[0];
+        const t = raw.slice(place.length).replace(/\s+/g, ' ').trim();
+        if (!t) continue;
+        if (!head && !items.length && /top|upper|header|heading|title|itaas|pamagat/i.test(place)) {
+            head = t;
+            continue;
+        }
+        if (items.length && /bottom|lower|banner|footer|ibaba/i.test(place)) {
+            note = note || t;
+            continue;
+        }
+        const m = t.match(/^(.{2,60}?)\s*(?:\((.+)\)\.?|(?::|=| [\u2013\u2014-]) (.+))$/);
+        if (!m) return null;
+        items.push({ label: m[1], detail: (m[2] || m[3] || '').trim() });
+    }
+    if (items.length < 2 || items.length > 6) return null;
+    const words = (head || title).replace(/^["\u201c]|["\u201d]$/g, '');
+    return readDiagram({ kind: 'cards', title: words, items, note });
+}
+
 function timeline(spec: DiagramSpec): string {
     const n = spec.items.length;
     const left = 90;
@@ -522,6 +599,8 @@ export function diagramSvg(spec: DiagramSpec): string {
             return flow(spec);
         case 'timeline':
             return timeline(spec);
+        case 'cards':
+            return cards(spec);
         default:
             return frame(spec.title, '');
     }
@@ -560,6 +639,7 @@ const KIND_WORDS: Record<Exclude<DiagramKind, 'none'>, string> = {
     cycle: 'a cycle diagram',
     flow: 'a step-by-step flow diagram',
     timeline: 'a timeline',
+    cards: 'a poster of labelled cards side by side',
 };
 
 const withUnit = (v: number, unit: string) => String(Math.round(v * 100) / 100) + (unit || '');
@@ -574,6 +654,8 @@ export function diagramSummary(d: DiagramSpec): string {
     if (d.kind === 'cycle' || d.kind === 'flow' || d.kind === 'timeline') {
         body = d.items.map((it, i) => i + 1 + '. ' + plainLabel(it.label) + (it.detail ? ' (' + it.detail + ')' : '')).join(' -> ');
         if (d.kind === 'cycle' && d.items.length) body += ' -> back to 1';
+    } else if (d.kind === 'cards') {
+        body = d.items.map((it) => plainLabel(it.label) + (it.detail ? ' (' + it.detail + ')' : '')).join('; ') + (d.note ? '. Bottom line: ' + d.note : '');
     } else if (d.kind === 'coordinates') {
         body = d.points.map((p) => p.label + ' at ' + withUnit(p.x, d.xUnit) + ', ' + withUnit(p.y, d.yUnit)).join('; ');
         if (d.shape.length) body += (body ? '. ' : '') + (d.shapeLabel || 'A boundary') + ' joins ' + d.shape.join(', ');

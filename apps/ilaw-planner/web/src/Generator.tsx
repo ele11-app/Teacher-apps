@@ -1804,7 +1804,7 @@ export default function Generator({
 
     const title = frame ? frame.lessonTitle : 'ILAW Lesson Plan';
     const subtitle = snapshot
-        ? [snapshot.form.learningArea, snapshot.form.gradeLevel, (frame ? frame.sessions.length : 1) + ' session(s)'].filter(Boolean).join(' · ')
+        ? [snapshot.form.learningArea, snapshot.form.gradeLevel, (frame && frame.sessions.length > 1 ? frame.sessions.length + ' sessions' : '1 session')].filter(Boolean).join(' · ')
         : '';
 
     const persist = (html: string, silent: boolean, data: SavedPlan['data'] = planData) => {

@@ -3,6 +3,8 @@ import JSZip from 'jszip';
 
 export interface DeckPage {
     n: number;
+    /** The last slide with the same words (an example whose steps are lit one at a time). */
+    to: number;
     lines: string[];
     /** Photos and drawings on the slide, as data URLs. */
     pictures: string[];
@@ -20,15 +22,15 @@ function paragraph(p: Element): string {
         for (const c of Array.from(el.children)) {
             if (c.localName === 'Fallback') continue;
             if (c.localName === 't') out += c.textContent || '';
-            else if (c.localName === 'br') out += ' ';
+            else if (c.localName === 'br') out += '\n';
             else walk(c);
         }
     };
     walk(p);
-    return out.replace(/\s+/g, ' ').trim();
+    return out.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
 }
 
-const paragraphs = (el: Element) => Array.from(el.getElementsByTagName('*')).filter((x) => x.localName === 'p' && x.namespaceURI && x.namespaceURI.includes('drawingml')).map(paragraph).filter(Boolean);
+const paragraphs = (el: Element) => Array.from(el.getElementsByTagName('*')).filter((x) => x.localName === 'p' && x.namespaceURI && x.namespaceURI.includes('drawingml')).map(paragraph).flatMap((t) => t.split('\n')).filter(Boolean);
 
 const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml' };
 
@@ -54,7 +56,8 @@ export async function readDeck(data: ArrayBuffer): Promise<DeckPage[]> {
                 if (r.localName === 'Relationship') target[r.getAttribute('Id') || ''] = (r.getAttribute('Target') || '').replace(/^\.\.\//, 'ppt/').replace(/^\//, '');
             });
         const tree = Array.from(doc.getElementsByTagName('*')).find((x) => x.localName === 'spTree');
-        const page: DeckPage = { n, lines: [], pictures: [], notes: [] };
+        const page: DeckPage = { n, to: n, lines: [], pictures: [], notes: [] };
+        let back = '';
         // Neighbouring slides wait outside the edges for the Morph effect: only what is on this slide is read.
         const walk = async (el: Element, ax: number, ay: number, sx: number, sy: number): Promise<void> => {
             for (const s of Array.from(el.children)) {
@@ -87,7 +90,8 @@ export async function readDeck(data: ArrayBuffer): Promise<DeckPage[]> {
                     const id = blip ? blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed') || '' : '';
                     const f = target[id] ? zip.file(target[id]) : null;
                     const mime = f ? MIME[(target[id].split('.').pop() || '').toLowerCase()] : '';
-                    if (f && mime && part > 0.03 && part < 0.9 && page.pictures.length < 4) page.pictures.push('data:' + mime + ';base64,' + (await f.async('base64')));
+                    if (f && mime && part >= 0.9) back = 'data:' + mime + ';base64,' + (await f.async('base64'));
+                    else if (f && mime && part > 0.03 && page.pictures.length < 4) page.pictures.push('data:' + mime + ';base64,' + (await f.async('base64')));
                     continue;
                 }
                 const rows = Array.from(s.getElementsByTagName('*')).filter((t) => t.localName === 'tr');
@@ -103,12 +107,25 @@ export async function readDeck(data: ArrayBuffer): Promise<DeckPage[]> {
             page.notes = body.flatMap(paragraphs);
         }
         // Ornaments (» ›) and the slide's own number are not words to read.
-        page.lines = page.lines.filter((t) => /[\p{L}\p{N}?]/u.test(t) && t !== String(n));
+        page.lines = page.lines.filter((t) => /[\p{L}\p{N}]/u.test(t) && t !== String(n));
+        // A step's number goes with its text.
+        page.lines = page.lines.reduce<string[]>((a, t) => (a.length && /^\d{1,2}$/.test(a[a.length - 1]) && !/^\d{1,2}$/.test(t) ? [...a.slice(0, -1), a[a.length - 1] + '. ' + t] : [...a, t]), []);
+        // Photo credits come last; some designs draw the photo into the slide's background.
+        const credit = (t: string) => /^(Photo|Larawan|Picture|Video)s?: /.test(t);
+        if (back && !page.pictures.length && (n === 1 || page.lines.some(credit))) page.pictures.push(back);
+        page.lines = [...page.lines.filter((t) => !credit(t)), ...page.lines.filter(credit)];
         out.push(page);
     }
     // The running title printed on most slides.
     const seen = new Map<string, number>();
     out.forEach((x) => new Set(x.lines).forEach((t) => seen.set(t, (seen.get(t) || 0) + 1)));
     out.forEach((x) => (x.lines = x.lines.filter((t) => (seen.get(t) || 0) <= Math.max(2, out.length / 2))));
-    return out;
+    return out.reduce<DeckPage[]>((a, x) => {
+        const last = a[a.length - 1];
+        if (last && x.lines.length && last.lines.join('\n') === x.lines.join('\n')) {
+            last.to = x.n;
+            if (!last.notes.length) last.notes = x.notes;
+        } else a.push(x);
+        return a;
+    }, []);
 }

@@ -349,7 +349,14 @@ export interface SessionReview {
 export interface SessionMaterials {
     session: number;
     teacherNotes: { keyConcepts: string[]; workedExamples: string[]; misconceptions: string[] };
-    reading: { title: string; text: string; keyTerms: { term: string; meaning: string }[]; checkQuestions: string[] };
+    reading: {
+        title: string;
+        text: string;
+        keyTerms: { term: string; meaning: string }[];
+        checkQuestions: string[];
+        /** For the teacher, in the order of the questions. */
+        checkAnswers?: string[];
+    };
     activitySheet: {
         title: string;
         grouping: string;

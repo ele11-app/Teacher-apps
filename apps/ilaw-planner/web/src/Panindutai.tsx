@@ -120,7 +120,7 @@ function SlideReader(props: { deck: DeckEntry; onClose: () => void }) {
                 <ol className="space-y-3" aria-label="Slides">
                     {pages.map((x) => (
                         <li key={x.n} className="rounded-xl border border-stone-200 bg-white p-3">
-                            <p className="text-xs font-semibold text-stone-500">Slide {x.n}</p>
+                            <p className="text-xs font-semibold text-stone-500">{x.to > x.n ? 'Slides ' + x.n + '-' + x.to : 'Slide ' + x.n}</p>
                             {x.lines.map((t, i) => (
                                 <p key={i} className={i ? 'mt-1 text-sm text-stone-800' : 'mt-0.5 text-[15px] font-semibold leading-snug text-navy'}>
                                     {t}

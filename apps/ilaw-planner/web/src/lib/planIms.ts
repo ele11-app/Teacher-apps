@@ -5,7 +5,7 @@ import { DEFAULT_FORM } from '../options';
 import { post, withRetry } from './api';
 import { choosePictures } from './choosePictures';
 import type { FoundPicture } from './pictures';
-import { diagramPng } from './diagram';
+import { cardsFromLayout, diagramPng } from './diagram';
 import type { DiagramSpec } from './diagram';
 import { checkIms } from './checkWork';
 import { normalizeMaterials } from './normalize';
@@ -133,7 +133,10 @@ async function addPictures(m: SessionMaterials, c: PlanScan, used: Set<string>):
             picture = null;
         }
     }
-    return { ...m, activitySheet: sheet, picture };
+    // No photo: the board parts themselves become a poster, so the visual aid is always ready to print or show.
+    const poster = picture ? null : cardsFromLayout(va.title, va.layout);
+    if (poster) picture = await drawn(poster, poster.title || va.title);
+    return { ...m, activitySheet: sheet, picture, ...(poster && picture ? { visualAid: { ...va, diagram: poster } } : {}) };
 }
 
 /** The learning materials of session k, written from the plan's own text. */

@@ -352,6 +352,7 @@ const MATERIALS_BASE: Record<string, Schema> = {
         text: str('Self-contained learner reading text at the grade reading level; paragraphs separated by blank lines'),
         keyTerms: { type: 'array', items: obj({ term: str('Term'), meaning: str('Simple meaning') }) },
         checkQuestions: strArr('2-4 comprehension questions'),
+        checkAnswers: strArr('The complete answer to each check question, in the same order (for the teacher)'),
     }),
 };
 
@@ -366,7 +367,7 @@ const MATERIALS_TAIL: Record<string, Schema> = {
             caption: str('One sentence telling learners what to notice, or empty'),
         }),
         diagram: obj({
-            kind: { type: 'string', enum: ['none', 'coordinates', 'bar', 'line', 'cycle', 'flow', 'timeline'], description: 'The kind of diagram the app should draw, or none' },
+            kind: { type: 'string', enum: ['none', 'coordinates', 'bar', 'line', 'cycle', 'flow', 'timeline', 'cards'], description: 'The kind of diagram the app should draw, or none' },
             title: str('Diagram title'),
             xLabel: str('x-axis title (coordinates, bar, line), or empty'),
             yLabel: str('y-axis title (coordinates, bar, line), or empty'),
@@ -389,8 +390,9 @@ const MATERIALS_TAIL: Record<string, Schema> = {
             items: {
                 type: 'array',
                 items: obj({ label: str('Stage or event'), detail: str('One short phrase') }),
-                description: 'cycle, flow, timeline: 3-8 stages or events in order; otherwise empty',
+                description: 'cycle, flow, timeline: 3-8 stages or events in order; cards: 2-6 kinds, parts or ideas; otherwise empty',
             },
+            note: str('cards: the one line to remember, shown across the bottom, or empty'),
         }),
     }),
     factCheck: strArr('Specific facts (names, dates, numbers) the teacher should verify before class'),

@@ -257,7 +257,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                                             <button type="button" disabled={!!busy} onClick={() => pick(p)} aria-pressed={p.id === planId} className={'plan-card w-full ' + (p.id === planId ? 'ring-2 ring-navy' : '')}>
                                                 <span className="min-w-0 flex-1 text-left">
                                                     <span className="block text-[15px] font-semibold leading-snug text-navy">{p.title}</span>
-                                                    <span className="mt-1 block text-xs text-stone-500">{p.subtitle}</span>
+                                                    <span className="mt-1 block text-xs text-stone-500">{p.subtitle.replace(/(\d+) session\(s\)/, (_, n) => n + (n === '1' ? ' session' : ' sessions'))}</span>
                                                 </span>
                                                 {p.id === planId ? <Check className="h-5 w-5 shrink-0 text-navy" /> : <ChevronRight className="h-5 w-5 shrink-0 text-stone-400" />}
                                             </button>
