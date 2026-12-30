@@ -24,6 +24,8 @@ export const DOC_CSS = `
 .ilaw-doc th.rowh { width: 22%; }
 .ilaw-doc thead th { background: #dde5f0; }
 .ilaw-doc ul, .ilaw-doc ol { margin: 2pt 0 2pt 16pt; padding: 0; }
+.ilaw-doc ul { list-style: disc outside; }
+.ilaw-doc ol { list-style: decimal outside; }
 .ilaw-doc li { margin: 1pt 0; }
 .ilaw-doc .mx { white-space: nowrap; }
 .ilaw-doc .mx svg { display: inline; max-width: none; overflow: visible; margin: 0; }
