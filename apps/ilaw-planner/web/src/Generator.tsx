@@ -1673,10 +1673,12 @@ export default function Generator({
                 updateTask('whole', { status: 'error', error: 'The last check waits for the parts above. Use "Retry failed parts".' });
             } else {
                 try {
-                    const r = await checkWhole({ frame: fr, assessment: test }, finished, { lesson: snap.lesson, input, fresh });
+                    const r = await checkWhole({ frame: fr, assessment: test, last: finished[n - 1] }, finished, { lesson: snap.lesson, input, fresh });
                     if (r.applied.length) {
                         setFrame(r.value.frame);
                         if (r.value.assessment) setAssessment(r.value.assessment);
+                        const last = r.value.last;
+                        if (last) setSessions((prev) => prev.map((s, j) => (j === n - 1 ? last : s)));
                     }
                     updateTask('whole', { status: 'done' });
                 } catch (e) {

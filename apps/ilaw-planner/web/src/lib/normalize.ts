@@ -144,16 +144,19 @@ export function wholeText(t: string): string {
  */
 export function plainLine(text: string, keepNumber = false): string {
     let t = text.trim();
-    const label = /^(?:\[?\(?(?:F\d+\.[tsq]\d+|QC\d+|MA\.\w+|EX\d+|DI\.\w+|SY\.\w+|WF\.\w+|FM\.\w+|FR\.\w+|T\d+\.\w+|S\d+\.[a-z]\d*)\)?\]?\*?\s*:?\s*|\((?:teacher|learners(?: \/ expected response)?|expected response|guiding question|contextualized example|quick check task(?: \(with its answer\))?|exit ticket(?: \(with its expected answer\))?|step \d+|expected output|synthesis question|real-life connection|homework)\)\s*:?\s*)/i;
+    const label = /^(?:\[?\(?(?:F\d+\.[tsq]\d+|QC\d+|MA\.\w+|EX\d+|DI\.\w+|SY\.\w+|WF\.\w+|FM\.\w+|L\d*\.\w+|FR\.\w+|T\d+\.\w+|S\d+\.[a-z]\d*)\)?\]?\*?\s*:?\s*|\((?:teacher|learners(?: \/ expected response)?|expected response|guiding question|contextualized example|quick check task(?: \(with its answer\))?|exit ticket(?: \(with its expected answer\))?|step \d+|expected output|synthesis question|real-life connection|homework)\)\s*:?\s*)/i;
     for (let i = 0; i < 4 && label.test(t); i++) t = t.replace(label, '').trim();
     if (!keepNumber) t = t.replace(/^\d{1,2}[.)]\s+/, '');
     return t;
 }
 
+/** A cell the learners fill in is empty on the page, not "[Learner answer]" or "____". */
+export const blankCell = (t: string): string => (/^(?:\[[^\]]*\]|\([^)]*(?:answer|blank|fill)[^)]*\)|[_.\u2026\s]+)$/i.test(t.trim()) ? '' : t.trim());
+
 function resourceOf(raw: unknown): { resource?: NonNullable<SessionPlan['mainActivity']['resource']> } {
     const r = o(raw);
     const headers = strs(r.headers).slice(0, 6);
-    const rows = headers.length ? (Array.isArray(r.rows) ? r.rows : []).map((x) => headers.map((_, i) => strs(o(x).cells)[i] || '')).filter((c) => c.some(Boolean)).slice(0, 14) : [];
+    const rows = headers.length ? (Array.isArray(r.rows) ? r.rows : []).map((x) => headers.map((_, i) => blankCell(str((Array.isArray(o(x).cells) ? (o(x).cells as unknown[]) : [])[i])))).filter((c) => c.some(Boolean)).slice(0, 14) : [];
     const texts = strs(r.texts).map((t) => plainLine(t)).filter(Boolean).slice(0, 10);
     const answers = strs(r.answers).map((t) => plainLine(t)).filter(Boolean).slice(0, 14);
     return rows.length || texts.length || answers.length ? { resource: { title: str(r.title), headers: rows.length ? headers : [], rows, texts, answers } } : {};

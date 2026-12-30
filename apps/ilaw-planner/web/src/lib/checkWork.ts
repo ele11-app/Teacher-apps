@@ -129,6 +129,8 @@ const sound = (it: TestItem) => (it.choices.length ? choiceOf(it) >= 0 : it.stat
 export interface WholePlan {
     frame: Frame;
     assessment: Assessment | null;
+    /** The last session: how it gives its exit ticket and the test must fit the test itself. */
+    last: SessionPlan | null;
 }
 
 function wholeBlocks(p: WholePlan): Block[] {
@@ -145,10 +147,32 @@ function wholeBlocks(p: WholePlan): Block[] {
                 ...lines(f.primaryMaterials, (j) => 'FR.mat' + j, 'primary material', 'Learning resources', true),
                 { id: 'FR.str', text: lc.strengths, note: 'learner context: strengths', set: (v: string) => (lc.strengths = v) },
                 { id: 'FR.bar', text: lc.barriers, note: 'learner context: barriers', set: (v: string) => (lc.barriers = v) },
+                ...lines(f.emergencyAlternatives, (j) => 'FR.em' + j, 'emergency alternative', 'Learning resources', true),
+                { id: 'FR.igo', text: f.integration.otherAreas, note: 'integration: other learning areas', set: (v: string) => (f.integration.otherAreas = v) },
+                { id: 'FR.igs', text: f.integration.specialTopics, note: 'integration: special topics', set: (v: string) => (f.integration.specialTopics = v) },
+                { id: 'FR.igt', text: f.integration.technology, note: 'integration: technology', set: (v: string) => (f.integration.technology = v) },
                 { id: 'FR.acc', text: lc.accommodations, note: 'learner context: accommodations', set: (v: string) => (lc.accommodations = v) },
             ] as Line[]).filter((x) => x.text),
         },
     ];
+    if (p.last && p.assessment) {
+        const sp = p.last;
+        const items = p.assessment.sections.reduce((n, sec) => n + sec.items.length, 0);
+        out.push({
+            title: 'HOW THE LAST SESSION (Session ' + sp.session + ') GIVES THE EXIT TICKET AND THE TEST',
+            info: ['The test below has ' + items + ' items and takes ' + p.assessment.timeMinutes + ' minutes. It is not the exit ticket.'],
+            fields: [
+                ...sp.flow.slice(-2).flatMap((ph, k) => {
+                    const P = sp.flow.length - Math.min(2, sp.flow.length) + k + 1;
+                    const w = 'Session ' + sp.session + ', ' + ph.phase;
+                    return [...lines(ph.teacher, (j) => 'L' + P + '.t' + j, ph.phase + ' (' + ph.minutes + ' min): teacher', w, true), ...lines(ph.students, (j) => 'L' + P + '.s' + j, ph.phase + ': learners', w, true)];
+                }),
+                { id: 'L.ex', text: sp.synthesis.exitTicket, note: 'exit ticket', where: 'Session ' + sp.session + ', exit ticket', set: (v: string) => (sp.synthesis.exitTicket = v) },
+                { id: 'L.fd', text: sp.formative.description, note: 'formative check: what it is', where: 'Session ' + sp.session + ', formative check', set: (v: string) => (sp.formative.description = v) },
+                { id: 'L.fa', text: sp.formative.administration, note: 'formative check: how it is given', where: 'Session ' + sp.session + ', formative check', set: (v: string) => (sp.formative.administration = v) },
+            ].filter((x) => x.text),
+        });
+    }
     (p.assessment ? p.assessment.sections : []).forEach((sec, i) => {
         const T = 'T' + (i + 1);
         const at = 'Test, ' + sec.title;
@@ -191,6 +215,12 @@ function wholeBlocks(p: WholePlan): Block[] {
 export function tidyTest(before: WholePlan, draft: WholePlan): void {
     draft.frame.preLesson = draft.frame.preLesson.filter(Boolean);
     draft.frame.primaryMaterials = draft.frame.primaryMaterials.filter(Boolean);
+    draft.frame.emergencyAlternatives = (draft.frame.emergencyAlternatives || []).filter(Boolean);
+    if (draft.last)
+        draft.last.flow.forEach((ph) => {
+            ph.teacher = ph.teacher.filter(Boolean);
+            ph.students = ph.students.filter(Boolean);
+        });
     if (!before.assessment || !draft.assessment) return;
     before.assessment.sections.forEach((sec, i) => {
         sec.items.forEach((old, j) => {

@@ -8,7 +8,7 @@ import type { DiffSheets, GroupActivity, SessionMaterials, SessionPlan } from '.
 import { AK } from './activityKit';
 import type { ActivityItem } from './activityKit';
 import type { SlideDeck } from './slides';
-import { plainLine, visualAidPictureText } from './normalize';
+import { blankCell, plainLine, visualAidPictureText } from './normalize';
 
 export interface ReviewParts {
     sp: SessionPlan;
@@ -79,7 +79,7 @@ export function readTable(text: string): { headers: string[]; rows: string[][] }
         .map((l) => l.split('|').map((c) => c.trim()));
     const n = lines.length ? lines[0].length : 0;
     if (lines.length < 2 || lines.length > 15 || n < 2 || n > 6 || lines.some((l) => l.length !== n) || lines[0].some((c) => !c)) return null;
-    return { headers: lines[0], rows: lines.slice(1) };
+    return { headers: lines[0], rows: lines.slice(1).map((l) => l.map(blankCell)) };
 }
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;

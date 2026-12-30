@@ -617,7 +617,8 @@ export async function handleReview(ctx: RouterContext): Promise<RouterResponse> 
             system: systemPrompt(input.language),
             prompt: reviewPrompt(input, src),
             schema: REVIEW_SCHEMA,
-            careful: true,
+            // The first look works everything out again; the second only follows up on what the first one changed.
+            careful: !src.changed.length,
             stack: true,
             maxTokens: 6000,
             temperature: 0.2,

@@ -18,6 +18,7 @@ export const DOC_CSS = `
 .ilaw-doc h3 { font-size: 11pt; margin: 12pt 0 4pt 0; color: #1d3557; border-bottom: 1px solid #b8c4d6; padding-bottom: 2pt; }
 .ilaw-doc h4 { font-size: 10.5pt; margin: 10pt 0 4pt 0; color: #111111; }
 .ilaw-doc .session > h4 { font-size: 11.5pt; color: #1d3557; background: #dde5f0; border-left: 4pt solid #f4a259; padding: 4pt 8pt; margin-top: 14pt; }
+.ilaw-doc h1, .ilaw-doc h2, .ilaw-doc h3, .ilaw-doc h4 { font-weight: bold; }
 .ilaw-doc p { margin: 3pt 0; }
 .ilaw-doc table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0; }
 .ilaw-doc th, .ilaw-doc td { border: 1px solid #7d8a9c; padding: 4pt 5pt; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
