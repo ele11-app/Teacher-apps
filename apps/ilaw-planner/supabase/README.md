@@ -31,5 +31,7 @@ Its source is `web/src/server` (`edge.ts` and the same prompts and rules the app
 
 ## Tests
 
-On a plain PostgreSQL, in this order: `test-stub.sql`, `setup.sql`, `test.sql`, `credits.sql`, `test-credits.sql`. Each check
+On a plain PostgreSQL, in this order: `test-stub.sql`, `setup.sql`, `test.sql`, `credits.sql`, `test-credits.sql`, `money.sql`, `test-money.sql`, `test-bonus.sql`. Each check
 prints PASS or FAIL. Never run the test files in Supabase.
+
+`bonus.sql` adds the first-time top-up bonuses to a database that already has `credits.sql` (a new database gets them from `credits.sql`).

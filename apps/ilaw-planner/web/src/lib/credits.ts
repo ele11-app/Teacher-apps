@@ -22,11 +22,14 @@ export interface Prices {
 export interface Pack {
     pesos: number;
     credits: number;
+    /** Extra credits the first time this pack is bought (for the teacher: 0 once it was used). */
+    bonus?: number;
 }
 export interface Topup {
     id: number;
     pesos: number;
     credits: number;
+    bonus?: number;
     reference: string;
     status: 'pending' | 'approved' | 'rejected' | 'cancelled';
     reason: string;
@@ -48,6 +51,8 @@ export interface CreditState {
     credits: number;
     prices: Prices;
     packs: Pack[];
+    /** The database gives first-time bonuses (bonus.sql is installed). */
+    bonuses?: boolean;
     /** Pictures the AI draws for each PowerPoint (0, 1: cover, 2: cover and background). */
     art: number;
     gcash_name: string;
@@ -323,12 +328,14 @@ interface Payment {
     id: number;
     pesos: number;
     credits: number;
+    bonus?: number;
     reference: string;
     full_name: string;
     email: string;
 }
 export interface AdminStore {
     settings: StoreSettings;
+    bonuses?: boolean;
     pending: (Payment & { created_at: string; school: string })[];
     recent: (Payment & { status: string; reason: string; decided_at: string })[];
     sold_month: number;

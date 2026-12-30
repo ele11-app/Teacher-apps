@@ -111,6 +111,24 @@ create unique index if not exists topups_reference on public.topups (reference) 
 alter table public.ilaw_settings add column if not exists telegram_chat text not null default '';
 alter table public.topups add column if not exists told_at timestamptz;
 
+-- First-time bonuses: each pack may give extra credits ("bonus" in ilaw_settings.packs), once per teacher for each pack.
+-- The bonus is written on the payment when it is reported, so the teacher gets what the store showed.
+alter table public.topups add column if not exists bonus integer not null default 0;
+do $$ begin
+    alter table public.topups add constraint topups_bonus_not_negative check (bonus >= 0);
+exception when duplicate_object then null; end $$;
+
+-- The bonus this teacher can still get with a pack: DepEd emails only (anyone can make many accounts with other emails),
+-- and not when a payment for the same pack already has it. A rejected or cancelled payment frees it again.
+create or replace function public.ilaw_bonus(teacher uuid, pack jsonb) returns integer
+language sql stable security definer set search_path = public as $$
+    select case when coalesce(pack ->> 'bonus', '') ~ '^[1-9]\d{0,5}$'
+            and exists (select 1 from public.teachers t where t.id = teacher and t.email like '%@deped.gov.ph')
+            and not exists (select 1 from public.topups p where p.teacher_id = teacher and p.pesos = (pack ->> 'pesos')::integer and p.bonus > 0 and p.status in ('pending', 'approved'))
+        then (pack ->> 'bonus')::integer else 0 end
+$$;
+revoke execute on function public.ilaw_bonus(uuid, jsonb) from public, anon, authenticated;
+
 -- Group activities on phones (Classroom Quiz), bought on their own.
 alter table public.ilaw_settings add column if not exists price_act integer not null default 2 check (price_act between 0 and 1000);
 alter table public.credit_units drop constraint if exists credit_units_kind_check;
@@ -360,9 +378,11 @@ begin
         'open', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.created_at desc) from (
             select j.lesson, j.label, j.created_at, j.expires_at, sum(u.credits) as credits from public.credit_jobs j join public.credit_units u on u.job_id = j.id
             where j.teacher_id = uid and j.status = 'open' and not u.done group by j.id having sum(u.credits) > 0) x), '[]'::jsonb),
-        'packs', s.packs, 'gcash_name', s.gcash_name, 'gcash_number', s.gcash_number, 'gcash_qr', s.gcash_qr, 'note', s.store_note,
+        -- each pack with the bonus this teacher can still get
+        'packs', (select jsonb_agg(x || jsonb_build_object('bonus', public.ilaw_bonus(uid, x)) order by n) from jsonb_array_elements(s.packs) with ordinality as l(x, n)),
+        'bonuses', true, 'gcash_name', s.gcash_name, 'gcash_number', s.gcash_number, 'gcash_qr', s.gcash_qr, 'note', s.store_note,
         'topups', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
-            select id, pesos, credits, reference, status, reason, created_at, told_at is not null as told from public.topups where teacher_id = uid order by id desc limit 10) x), '[]'::jsonb),
+            select id, pesos, credits, bonus, reference, status, reason, created_at, told_at is not null as told from public.topups where teacher_id = uid order by id desc limit 10) x), '[]'::jsonb),
         'log', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id desc) from (
             select id, at, change, balance, kind, note from public.credit_log where teacher_id = uid order by id desc limit 40) x), '[]'::jsonb));
 end
@@ -462,7 +482,7 @@ begin
     if (select count(*) from public.topups where teacher_id = uid and status = 'pending') >= 3 then raise exception 'You already have 3 payments waiting to be checked.'; end if;
     if (select count(*) from public.topups where teacher_id = uid and created_at > now() - interval '24 hours') >= 10 then raise exception 'You reported many payments today. Please try again tomorrow, or tell your ILAW admin.'; end if;
     if exists (select 1 from public.topups where reference = ref and status in ('pending', 'approved')) then raise exception 'That reference number was already used.'; end if;
-    insert into public.topups (teacher_id, pesos, credits, reference) values (uid, p_pesos, (pack ->> 'credits')::integer, ref);
+    insert into public.topups (teacher_id, pesos, credits, bonus, reference) values (uid, p_pesos, (pack ->> 'credits')::integer, public.ilaw_bonus(uid, pack), ref);
     return public.ilaw_credit_state();
 exception when unique_violation then raise exception 'That reference number was already used.';
 end
@@ -571,7 +591,7 @@ begin
     if chat = '' then return jsonb_build_object('chat', '', 'payments', '[]'::jsonb); end if;
     with c as (update public.topups set told_at = now() where id in (
         select id from public.topups where status = 'pending' and told_at is null order by id limit 10 for update skip locked) returning *)
-    select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'pesos', c.pesos, 'credits', c.credits, 'reference', c.reference, 'name', t.full_name, 'email', t.email, 'school', t.school) order by c.id), '[]'::jsonb)
+    select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'pesos', c.pesos, 'credits', c.credits + c.bonus, 'reference', c.reference, 'name', t.full_name, 'email', t.email, 'school', t.school) order by c.id), '[]'::jsonb)
         into list from c join public.teachers t on t.id = c.teacher_id;
     return jsonb_build_object('chat', chat, 'payments', list);
 end
@@ -595,11 +615,11 @@ declare
 begin
     perform public.ilaw_need_admin();
     return jsonb_build_object(
-        'settings', (select to_jsonb(s) - 'id' from public.ilaw_settings s where id = 1),
+        'settings', (select to_jsonb(s) - 'id' from public.ilaw_settings s where id = 1), 'bonuses', true,
         'pending', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.id) from (
-            select p.id, p.pesos, p.credits, p.reference, p.created_at, t.full_name, t.email, t.school from public.topups p join public.teachers t on t.id = p.teacher_id where p.status = 'pending') x), '[]'::jsonb),
+            select p.id, p.pesos, p.credits, p.bonus, p.reference, p.created_at, t.full_name, t.email, t.school from public.topups p join public.teachers t on t.id = p.teacher_id where p.status = 'pending') x), '[]'::jsonb),
         'recent', coalesce((select jsonb_agg(row_to_json(x)::jsonb order by x.decided_at desc) from (
-            select p.id, p.pesos, p.credits, p.reference, p.status, p.reason, p.decided_at, t.full_name, t.email from public.topups p join public.teachers t on t.id = p.teacher_id
+            select p.id, p.pesos, p.credits, p.bonus, p.reference, p.status, p.reason, p.decided_at, t.full_name, t.email from public.topups p join public.teachers t on t.id = p.teacher_id
             where p.status in ('approved', 'rejected') order by p.decided_at desc limit 15) x), '[]'::jsonb),
         'sold_month', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved' and decided_at >= month_start),
         'sold_total', (select coalesce(sum(pesos), 0) from public.topups where status = 'approved'),
@@ -622,6 +642,13 @@ begin
     if patch ? 'packs' and (jsonb_typeof(patch -> 'packs') <> 'array' or jsonb_array_length(patch -> 'packs') not between 1 and 8 or exists (
         select 1 from jsonb_array_elements(patch -> 'packs') x where coalesce(x ->> 'pesos', '') !~ '^[1-9]\d{0,5}$' or coalesce(x ->> 'credits', '') !~ '^[1-9]\d{0,5}$')) then
         raise exception 'Each pack needs a price in pesos and a number of credits.';
+    end if;
+    if patch ? 'packs' then
+        if exists (select 1 from jsonb_array_elements(patch -> 'packs') x where coalesce(x ->> 'bonus', '') !~ '^\d{0,6}$') then raise exception 'A bonus is a number of credits (0: none).'; end if;
+        -- An older app does not know the bonuses: it must not erase them.
+        patch := jsonb_set(patch, '{packs}', (select jsonb_agg(case when x ? 'bonus' then x else x || jsonb_build_object('bonus', coalesce(
+            (select o -> 'bonus' from public.ilaw_settings s, jsonb_array_elements(s.packs) o where s.id = 1 and o ->> 'pesos' = x ->> 'pesos' limit 1), '0'::jsonb)) end order by n)
+            from jsonb_array_elements(patch -> 'packs') with ordinality as l(x, n)));
     end if;
     if length(coalesce(patch ->> 'gcash_qr', '')) > 700000 then raise exception 'The QR picture is too large.'; end if;
     if coalesce(patch ->> 'gcash_qr', '') <> '' and patch ->> 'gcash_qr' !~ '^data:image/(png|jpeg);base64,[A-Za-z0-9+/=]+$' then raise exception 'The QR code must be a picture.'; end if;
@@ -663,6 +690,7 @@ begin
         where id = p_id and status = 'pending' returning * into p;
     if p.id is null then raise exception 'That payment was already checked.'; end if;
     if p_approve then perform public.ilaw_credit_change(p.teacher_id, p.credits, 'topup', 'GCash ₱' || p.pesos || ', ref. ' || p.reference, public.ilaw_email()); end if;
+    if p_approve and p.bonus > 0 then perform public.ilaw_credit_change(p.teacher_id, p.bonus, 'topup', 'Bonus: your first ₱' || p.pesos || ' top-up', public.ilaw_email()); end if;
     return public.ilaw_admin_store();
 end
 $$;

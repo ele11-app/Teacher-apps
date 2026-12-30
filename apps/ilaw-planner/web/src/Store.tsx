@@ -47,13 +47,15 @@ function Buy({ s }: { s: CreditState }) {
     const [busy, setBusy] = useState(false);
     const [msg, setMsg] = useState<{ tone: 'info' | 'error'; text: string } | null>(null);
     const open = !!(s.gcash_number || s.gcash_qr);
+    const bonusOf = (p: Pack) => (s.bonuses ? p.bonus || 0 : 0);
+    const totalOf = (p: Pack) => p.credits + bonusOf(p);
     const send = async () => {
         if (!pack) return;
         setBusy(true);
         setMsg(null);
         try {
             await reportTopup(pack.pesos, ref);
-            setMsg({ tone: 'info', text: 'Thank you! Your payment is being checked. Your ' + credits(pack.credits) + ' will be added when it is approved.' });
+            setMsg({ tone: 'info', text: 'Thank you! Your payment is being checked. Your ' + credits(totalOf(pack)) + (bonusOf(pack) ? ' (with the bonus)' : '') + ' will be added when it is approved.' });
             setPack(null);
             setRef('');
         } catch (e) {
@@ -65,7 +67,12 @@ function Buy({ s }: { s: CreditState }) {
     if (!open) return <p className="text-sm text-stone-600">The store opens soon. Please ask your ILAW admin.</p>;
     return (
         <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Packs">
+            {s.packs.some(bonusOf) && (
+                <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900">
+                    <b>First-time bonus:</b> each pack gives its bonus once. Use one, and the others are still waiting for you.
+                </p>
+            )}
+            <div className={'grid gap-2 ' + (s.packs.length === 2 || s.packs.length === 4 ? 'grid-cols-2' : 'grid-cols-3')} role="radiogroup" aria-label="Packs">
                 {s.packs.map((p) => {
                     const on = !!pack && pack.pesos === p.pesos;
                     return (
@@ -82,10 +89,11 @@ function Buy({ s }: { s: CreditState }) {
                         >
                             <span className="block text-2xl font-bold leading-none text-navy">{p.credits}</span>
                             <span className="mt-1 block text-xs text-stone-600">credits</span>
+                            {bonusOf(p) > 0 && <span className="mx-auto mt-1.5 block w-fit rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">+{bonusOf(p)} bonus</span>}
                             <span className="mt-1.5 block text-sm font-semibold text-stone-900">{peso(p.pesos)}</span>
-                            {canMake(p.credits, s.prices).all > 0 && (
+                            {canMake(totalOf(p), s.prices).all > 0 && (
                                 <span className="mt-1.5 block border-t border-stone-200 pt-1.5 text-[11px] leading-tight text-stone-600">
-                                    {canMake(p.credits, s.prices).all} full {canMake(p.credits, s.prices).all === 1 ? 'session' : 'sessions'}
+                                    {canMake(totalOf(p), s.prices).all} full {canMake(totalOf(p), s.prices).all === 1 ? 'session' : 'sessions'}
                                 </span>
                             )}
                         </button>
@@ -93,10 +101,10 @@ function Buy({ s }: { s: CreditState }) {
                 })}
             </div>
             {canMake(1000, s.prices).all > 0 && <p className="text-xs text-stone-600">A full session is its lesson plan, IMs and PowerPoint.</p>}
-            {pack && canMake(pack.credits, s.prices).list.length > 0 && (
+            {pack && canMake(totalOf(pack), s.prices).list.length > 0 && (
                 <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-stone-800">
-                    With {credits(pack.credits)} you can make{' '}
-                    <b>{[...(canMake(pack.credits, s.prices).all ? [canMake(pack.credits, s.prices).all + (canMake(pack.credits, s.prices).all === 1 ? ' full session' : ' full sessions')] : []), ...canMake(pack.credits, s.prices).list].join(', or ')}</b>. You can also mix
+                    With {credits(totalOf(pack))}{bonusOf(pack) ? ' (' + pack.credits + ' + ' + bonusOf(pack) + ' bonus)' : ''} you can make{' '}
+                    <b>{[...(canMake(totalOf(pack), s.prices).all ? [canMake(totalOf(pack), s.prices).all + (canMake(totalOf(pack), s.prices).all === 1 ? ' full session' : ' full sessions')] : []), ...canMake(totalOf(pack), s.prices).list].join(', or ')}</b>. You can also mix
                     them.
                 </p>
             )}
@@ -205,7 +213,7 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
                                         <li key={t.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
                                             <span className="min-w-0 flex-1 text-sm">
                                                 <span className="block font-semibold text-stone-900">
-                                                    {peso(t.pesos)} for {credits(t.credits)}
+                                                    {peso(t.pesos)} for {credits(t.credits)}{t.bonus ? ' + ' + t.bonus + ' bonus' : ''}
                                                 </span>
                                                 <span className="block text-xs text-stone-600">
                                                     Ref. {t.reference} · {when(t.created_at)}

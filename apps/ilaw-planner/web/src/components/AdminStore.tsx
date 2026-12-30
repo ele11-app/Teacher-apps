@@ -58,7 +58,7 @@ function Num(props: { label: string; value: string; onChange: (v: string) => voi
     );
 }
 
-function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) => void }) {
+function Settings({ s, bonuses, onSaved }: { s: StoreSettings; bonuses: boolean; onSaved: (d: AdminStore) => void }) {
     const blank = () => ({
         price_plan: String(s.price_plan),
         price_ims: String(s.price_ims),
@@ -75,13 +75,13 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
         store_note: s.store_note,
     });
     const [f, setF] = useState(blank);
-    const [packs, setPacks] = useState(() => s.packs.map((p) => ({ pesos: String(p.pesos), credits: String(p.credits) })));
+    const [packs, setPacks] = useState(() => s.packs.map((p) => ({ pesos: String(p.pesos), credits: String(p.credits), bonus: String(p.bonus || 0) })));
     const [busy, setBusy] = useState(false);
     const [msg, setMsg] = useState<Msg>(null);
     const set = (k: keyof ReturnType<typeof blank>) => (v: string) => setF((x) => ({ ...x, [k]: v }));
     const save = async () => {
         setMsg(null);
-        const list = packs.filter((p) => +p.pesos > 0 && +p.credits > 0).map((p) => ({ pesos: +p.pesos, credits: +p.credits }));
+        const list = packs.filter((p) => +p.pesos > 0 && +p.credits > 0).map((p) => ({ pesos: +p.pesos, credits: +p.credits, ...(bonuses ? { bonus: +p.bonus || 0 } : {}) }));
         if (!list.length) return setMsg({ tone: 'error', text: 'Keep at least one pack.' });
         if (new Set(list.map((p) => p.pesos)).size < list.length) return setMsg({ tone: 'error', text: 'Two packs have the same price.' });
         setBusy(true);
@@ -100,6 +100,7 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
                 packs: list.sort((a, b) => a.pesos - b.pesos),
             });
             onSaved(d);
+            setPacks(d.settings.packs.map((p) => ({ pesos: String(p.pesos), credits: String(p.credits), bonus: String(p.bonus || 0) })));
             setMsg({ tone: 'info', text: 'Saved. Teachers see it the next time they open ILAW, or within 5 minutes.' });
         } catch (e) {
             setMsg({ tone: 'error', text: (e as Error).message });
@@ -155,20 +156,50 @@ function Settings({ s, onSaved }: { s: StoreSettings; onSaved: (d: AdminStore) =
             </div>
             <div className="space-y-2">
                 <h4 className={h}>Packs</h4>
-                {packs.map((p, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm">
-                        <span>₱</span>
-                        <input className={inputCls + ' w-24'} inputMode="numeric" aria-label={'Pack ' + (i + 1) + ': pesos'} value={p.pesos} onChange={(e) => setPacks((l) => l.map((x, j) => (j === i ? { ...x, pesos: e.target.value.replace(/\D/g, '').slice(0, 6) } : x)))} />
-                        <span>=</span>
-                        <input className={inputCls + ' w-24'} inputMode="numeric" aria-label={'Pack ' + (i + 1) + ': credits'} value={p.credits} onChange={(e) => setPacks((l) => l.map((x, j) => (j === i ? { ...x, credits: e.target.value.replace(/\D/g, '').slice(0, 6) } : x)))} />
-                        <span>credits</span>
+                {packs.map((p, i) => {
+                    const box = (key: 'pesos' | 'credits' | 'bonus') => (
+                        <input
+                            className={inputCls + (bonuses ? ' !px-2' : ' w-24')}
+                            inputMode="numeric"
+                            aria-label={'Pack ' + (i + 1) + ': ' + key}
+                            value={p[key]}
+                            onChange={(e) => setPacks((l) => l.map((x, j) => (j === i ? { ...x, [key]: e.target.value.replace(/\D/g, '').slice(0, 6) } : x)))}
+                        />
+                    );
+                    const remove = (
                         <button type="button" aria-label={'Remove pack ' + (i + 1)} className="ml-auto flex h-9 w-9 items-center justify-center rounded-lg text-stone-500" onClick={() => setPacks((l) => l.filter((_, j) => j !== i))}>
                             <X className="h-4 w-4" />
                         </button>
-                    </div>
-                ))}
+                    );
+                    return bonuses ? (
+                        <div key={i} className="grid grid-cols-[minmax(0,1fr),minmax(0,1fr),minmax(0,1fr),2.25rem] items-center gap-2 text-sm">
+                            {i === 0 && (
+                                <>
+                                    <span className="text-xs text-stone-600">Price (₱)</span>
+                                    <span className="text-xs text-stone-600">Credits</span>
+                                    <span className="text-xs text-stone-600">First-time bonus</span>
+                                    <span />
+                                </>
+                            )}
+                            {box('pesos')}
+                            {box('credits')}
+                            {box('bonus')}
+                            {remove}
+                        </div>
+                    ) : (
+                        <div key={i} className="flex items-center gap-2 text-sm">
+                            <span>₱</span>
+                            {box('pesos')}
+                            <span>=</span>
+                            {box('credits')}
+                            <span>credits</span>
+                            {remove}
+                        </div>
+                    );
+                })}
+                {bonuses && <p className="text-xs text-stone-600">Each teacher with a DepEd email gets the bonus of a pack once, when you approve that payment. The bonuses of the other packs stay. 0 means no bonus.</p>}
                 {packs.length < 8 && (
-                    <button type="button" className="text-sm font-semibold text-navy underline" onClick={() => setPacks((l) => [...l, { pesos: '', credits: '' }])}>
+                    <button type="button" className="text-sm font-semibold text-navy underline" onClick={() => setPacks((l) => [...l, { pesos: '', credits: '', bonus: '0' }])}>
                         Add a pack
                     </button>
                 )}
@@ -232,7 +263,10 @@ function Pending({ p, busy, onDecide }: { p: AdminStore['pending'][number]; busy
                 </div>
                 <div className="text-right">
                     <p className="text-lg font-bold text-navy">{peso(p.pesos)}</p>
-                    <p className="text-xs text-stone-600">{credits(p.credits)}</p>
+                    <p className="text-xs text-stone-600">
+                        {credits(p.credits)}
+                        {p.bonus ? <b className="block text-emerald-700">+ {p.bonus} bonus</b> : null}
+                    </p>
                 </div>
             </div>
             {step === '' && (
@@ -253,7 +287,7 @@ function Pending({ p, busy, onDecide }: { p: AdminStore['pending'][number]; busy
                             Back
                         </button>
                         <button type="button" disabled={busy} onClick={() => onDecide(true, '')} className="flex-1 rounded-lg bg-emerald-700 px-3 py-2 font-semibold text-white">
-                            {busy ? <Spinner /> : 'Yes, add ' + credits(p.credits)}
+                            {busy ? <Spinner /> : 'Yes, add ' + credits(p.credits + (p.bonus || 0))}
                         </button>
                     </div>
                 </div>
@@ -414,7 +448,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                     <h3 className="text-sm font-semibold text-navy">Payments to check ({d.pending.length})</h3>
                     <ul className="space-y-2">
                         {d.pending.map((p) => (
-                            <Pending key={p.id} p={p} busy={busy === 'p' + p.id} onDecide={(yes, reason) => run('p' + p.id, () => adminTopup(p.id, yes, reason), yes ? credits(p.credits) + ' added for ' + (p.full_name || p.email) + '.' : 'Payment rejected.')} />
+                            <Pending key={p.id} p={p} busy={busy === 'p' + p.id} onDecide={(yes, reason) => run('p' + p.id, () => adminTopup(p.id, yes, reason), yes ? credits(p.credits + (p.bonus || 0)) + ' added for ' + (p.full_name || p.email) + '.' : 'Payment rejected.')} />
                         ))}
                     </ul>
                 </div>
@@ -580,6 +614,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
                 {open && (
                     <div className="mt-3">
                         <Settings
+                            bonuses={!!d.bonuses}
                             s={s}
                             onSaved={(x) => {
                                 got(x);
