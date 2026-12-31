@@ -60,7 +60,7 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'account') return { view: 'account', path: [] };
     if (parts[0] === 'app' && onWeb()) return { view: 'app', path: [] };
     if (parts[0] === 'welcome' && onWeb()) return { view: 'welcome', path: [] };
-    if (parts[0] === 'signin' || parts[0] === 'signup') return { view: parts[0], path: [] };
+    if (parts[0] === 'signin' || parts[0] === 'signup') return { view: parts[0], path: parts.slice(1, 2) };
     if (parts[0] === 'store') return { view: 'store', path: [] };
     if (parts[0] === 'admin') return { view: 'admin', path: parts.slice(1, 2) };
     return { view: 'home', path: [] };
@@ -261,7 +261,8 @@ function App() {
             </Suspense>
         );
 
-    if (gate)
+    // #/signin/look: the login page, for someone who is signed in and only wants to see it.
+    if (gate || (view === 'signin' && path[0] === 'look'))
         return (
             <Suspense fallback={null}>
                 <Login
@@ -271,6 +272,7 @@ function App() {
                         setAccount(a);
                         fillForm(a);
                         setGate('');
+                        if (path[0] === 'look') go('#/home');
                     }}
                 />
             </Suspense>
