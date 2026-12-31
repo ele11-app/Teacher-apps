@@ -1,5 +1,5 @@
-// The first page a visitor of the website sees: it starts at night, lit only by the lamp (ilaw), and the sky turns to
-// morning while the visitor scrolls. Every picture is a real sample made by ILAW.
+// The first page a visitor of the website sees: a dark room where one lamp (ilaw) lights the app. Every picture is a real
+// screen or sample of ILAW. The look follows the Kiln theme of Hallmark (MIT).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -11,37 +11,38 @@ gsap.registerPlugin(ScrollTrigger);
 // The address bar of a phone hides and shows while scrolling: that is not a new screen size.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-/** The opening scene: it stays in place while the visitor scrolls. The laptop turns to face them and lights up, the phone
- *  comes in, and what ILAW makes appears one by one. With less motion asked for, or on a very short screen, the same
- *  things are simply laid out on the page. */
-function playScene(scene: HTMLElement) {
-    const mm = gsap.matchMedia(scene);
-    mm.add({ ok: '(prefers-reduced-motion: no-preference) and (min-height: 600px)', wide: '(min-width: 860px)' }, (ctx) => {
-        const { ok, wide } = ctx.conditions as { ok: boolean; wide: boolean };
-        if (!ok) return;
-        scene.classList.add('lp-live');
-        const vh = (n: number) => () => scene.clientHeight * n;
-        const cards = gsap.utils.toArray<HTMLElement>('.lp-card', scene);
-        gsap.set('.lp-laptop, .lp-phone', { xPercent: -50, yPercent: -50 });
+/** Moves the page. When it opens, the lamp lights by itself, the laptop turns to face the visitor and the phone comes in.
+ *  Further down, the three things ILAW makes slide over each other while the visitor scrolls. With less motion asked for,
+ *  or on a very short screen, everything is simply laid out. */
+function play(page: HTMLElement) {
+    const mm = gsap.matchMedia(page);
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.timeline({ delay: 0.15 })
+            .from('.lp-lamp', { scale: 0, duration: 0.45, ease: 'back.out(2.4)' })
+            .from('.lp-light', { opacity: 0, scale: 0.2, duration: 1.5, ease: 'power2.out' }, 0.25)
+            .from('.lp-laptop', { rotationX: 68, y: 90, duration: 1.5, ease: 'power3.out' }, 0.3)
+            .from('.lp-shade', { opacity: 0.9, duration: 1.3, ease: 'power1.inOut' }, 0.4)
+            .from('.lp-phone', { x: 120, y: 60, rotationY: -60, opacity: 0, duration: 1, ease: 'power3.out' }, 1);
+    });
+    mm.add('(prefers-reduced-motion: no-preference) and (min-height: 600px)', () => {
+        const make = page.querySelector<HTMLElement>('.lp-make')!;
+        make.classList.add('lp-live');
+        const items = gsap.utils.toArray<HTMLElement>('.lp-item', make);
+        const pic = (i: number) => items[i].querySelector('.lp-pic');
+        const say = (i: number) => items[i].querySelector('.lp-text');
         const t = gsap.timeline({
             defaults: { ease: 'none' },
-            scrollTrigger: { trigger: scene, start: 'top top', end: () => '+=' + scene.clientHeight * 3, pin: true, scrub: 0.5, invalidateOnRefresh: true },
+            scrollTrigger: { trigger: make, start: 'top top', end: () => '+=' + make.clientHeight * 1.5, pin: true, scrub: 0.4, invalidateOnRefresh: true },
         });
-        t.to('.lp-say', { y: vh(-0.28), autoAlpha: 0, duration: 0.42 }, 0)
-            .fromTo('.lp-laptop', { y: vh(wide ? 0.52 : 0.33), rotationX: 62, scale: 1.06 }, { y: vh(wide ? 0.02 : -0.03), rotationX: 0, scale: 1, duration: 1.1, ease: 'power1.out' }, 0)
-            .fromTo('.lp-shade', { opacity: 0.8 }, { opacity: 0, duration: 1 }, 0.1)
-            .fromTo('.lp-light', { opacity: 0.75, scale: 0.7, y: vh(-0.42) }, { opacity: 1, scale: 1, y: 0, duration: 1.1 }, 0)
-            .to('.lp-laptop', { scale: wide ? 0.68 : 0.98, y: vh(wide ? 0.06 : -0.12), duration: 0.7, ease: 'power1.inOut' }, 1.35)
-            .fromTo('.lp-phone', { x: () => scene.clientWidth * 0.62, y: vh(0.25), rotationY: -70, rotationZ: 8 }, { x: () => (wide ? Math.min(scene.clientWidth * 0.25, 320) : 0), y: vh(wide ? 0.17 : 0.03), rotationY: 0, rotationZ: 0, duration: 0.8, ease: 'power2.out' }, 1.35)
-            .fromTo('.lp-phone', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 1.35)
-            .fromTo('.lp-told', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.6);
-        cards.forEach((c, i) => {
-            const at = 2.1 + i * 0.7;
-            t.fromTo(c, { autoAlpha: 0, y: 70, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: 'power2.out' }, at);
-            if (!wide && i < cards.length - 1) t.to(c, { autoAlpha: 0, y: -30, duration: 0.25 }, at + 0.55);
-        });
-        t.to({}, { duration: 0.5 });
-        return () => scene.classList.remove('lp-live');
+        for (let i = 1; i < items.length; i++) {
+            const at = i - 0.75;
+            t.to(say(i - 1), { autoAlpha: 0, y: -24, duration: 0.25 }, at)
+                .fromTo(pic(i), { y: () => make.clientHeight * 1.05, rotationX: -28 }, { y: 0, rotationX: 0, duration: 0.7, ease: 'power1.out' }, at)
+                .to(pic(i - 1), { scale: 0.93, y: -22, opacity: 0.35, duration: 0.7 }, at)
+                .fromTo(say(i), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.22 }, at + 0.55);
+        }
+        t.to({}, { duration: 0.35 });
+        return () => make.classList.remove('lp-live');
     });
     return () => mm.revert();
 }
@@ -70,38 +71,34 @@ const ABOUT: Record<string, string> = {
     notebook: 'Parang pahina ng notebook.',
 };
 
+const MADE: { name: string; about: string; src: string; tall?: string; alt: string }[] = [
+    { name: 'Lesson plan', about: 'Nasa ILAW format, at nakasunod sa competency ng Budget of Work mo.', src: './landing/plan.webp', alt: 'Bahagi ng lesson plan: learner context at learning experience' },
+    { name: 'PowerPoint', about: 'Galing mismo sa lesson plan, isa para sa bawat session.', src: './designs/geometric.png', tall: './landing/decks.webp', alt: 'Halimbawa ng PowerPoint' },
+    { name: 'IMs at test', about: 'Reading, activity sheet at visual aid. May test din na may answer key.', src: './landing/key.webp', alt: 'Bahagi ng answer key at scoring guide' },
+];
+
 export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () => void; onSignIn: () => void; onApp: () => void }) {
     const root = useRef<HTMLDivElement>(null);
-    const scene = useRef<HTMLElement>(null);
-    useLayoutEffect(() => (scene.current ? playScene(scene.current) : undefined), []);
     const [design, setDesign] = useState<DesignId>('scrapbook');
+    useLayoutEffect(() => (root.current ? play(root.current) : undefined), []);
     useEffect(() => {
-        document.body.style.backgroundColor = '#070d18';
-        let frame = 0;
-        const paint = () => {
-            frame = 0;
-            const all = document.documentElement.scrollHeight - window.innerHeight;
-            const d = all > 0 ? Math.min(1, Math.max(0, window.scrollY / all)) : 0;
-            // Dark through the opening scene, then morning comes.
-            root.current?.style.setProperty('--dawn', Math.max(0, (d - 0.62) / 0.38).toFixed(3));
-        };
-        const on = () => {
-            if (!frame) frame = window.requestAnimationFrame(paint);
-        };
-        paint();
-        window.addEventListener('scroll', on, { passive: true });
-        window.addEventListener('resize', on);
+        document.body.style.backgroundColor = '#0a0504';
         return () => {
-            window.removeEventListener('scroll', on);
-            window.removeEventListener('resize', on);
-            window.cancelAnimationFrame(frame);
             document.body.style.backgroundColor = '';
         };
     }, []);
+    const actions = (
+        <div className="lp-actions">
+            <button type="button" className="lp-cta" onClick={onSignUp}>
+                Mag-sign up
+            </button>
+            <button type="button" className="lp-ghost" onClick={onApp}>
+                Kunin ang app
+            </button>
+        </div>
+    );
     return (
         <div className="lp" ref={root}>
-            <div className="lp-sky" aria-hidden="true" />
-            <div className="lp-dawn" aria-hidden="true" />
             <header className="lp-nav">
                 <span className="lp-brand">
                     <Flame /> ILAW Planner
@@ -110,29 +107,24 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
                     <button type="button" className="lp-link lp-wide" onClick={onApp}>
                         Android app
                     </button>
-                    <button type="button" className="lp-link" onClick={onSignIn}>
+                    <button type="button" className="lp-ghost lp-small" onClick={onSignIn}>
                         Mag-sign in
                     </button>
                 </nav>
             </header>
 
             <main>
-                <section className="lp-hero" ref={scene}>
-                    <div className="lp-light" aria-hidden="true" />
-                    <div className="lp-say">
-                        <Flame className="lp-lamp" />
+                <section className="lp-hero lp-box">
+                    <div>
                         <h1>Lesson plan na, hindi pa umaga.</h1>
                         <p className="lp-lead">I-upload ang Budget of Work mo. Gagawin ng ILAW ang lesson plan, PowerPoint at learning materials.</p>
-                        <div className="lp-actions">
-                            <button type="button" className="lp-cta" onClick={onSignUp}>
-                                Mag-sign up
-                            </button>
-                            <button type="button" className="lp-ghost" onClick={onApp}>
-                                Kunin ang app
-                            </button>
-                        </div>
+                        {actions}
                     </div>
                     <div className="lp-stage">
+                        <div className="lp-room" aria-hidden="true">
+                            <div className="lp-light" />
+                            <Flame className="lp-lamp" />
+                        </div>
                         <div className="lp-laptop">
                             <img src="./landing/laptop.webp" width={1280} height={800} alt="ILAW sa laptop: ang form para sa lesson plan, na may pagpipiliang PowerPoint at IMs" />
                             <span className="lp-shade" aria-hidden="true" />
@@ -141,33 +133,29 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
                             <img src="./landing/phone.webp" width={600} height={1240} alt="ILAW sa phone: ang home screen na may Gumawa ng lesson plan" />
                         </div>
                     </div>
-                    <h2 className="lp-told">Isang topic, handa na ang buong klase.</h2>
-                    <div className="lp-cards">
-                        <article className="lp-card">
-                            <img src="./landing/plan.webp" alt="Bahagi ng lesson plan" />
-                            <div>
-                                <h3>Lesson plan</h3>
-                                <p>Nasa ILAW format, sunod sa Budget of Work mo.</p>
-                            </div>
-                        </article>
-                        <article className="lp-card">
-                            <img src="./designs/geometric.png" alt="Halimbawa ng PowerPoint" />
-                            <div>
-                                <h3>PowerPoint</h3>
-                                <p>Galing sa lesson plan, isa bawat session.</p>
-                            </div>
-                        </article>
-                        <article className="lp-card">
-                            <img src="./landing/key.webp" alt="Bahagi ng answer key" />
-                            <div>
-                                <h3>IMs at test</h3>
-                                <p>Reading, activity sheet, at test na may answer key.</p>
-                            </div>
-                        </article>
+                </section>
+
+                <section className="lp-make">
+                    <div className="lp-box">
+                        <h2>Isang topic, handa na ang buong klase.</h2>
+                        <div className="lp-items">
+                            {MADE.map((m) => (
+                                <article className="lp-item" key={m.name}>
+                                    <div className="lp-text">
+                                        <h3>{m.name}</h3>
+                                        <p>{m.about}</p>
+                                    </div>
+                                    <picture>
+                                        {m.tall && <source media="(max-width: 859px)" srcSet={m.tall} />}
+                                        <img className="lp-pic" src={m.src} alt={m.alt} />
+                                    </picture>
+                                </article>
+                            ))}
+                        </div>
                     </div>
                 </section>
 
-                <section className="lp-sec lp-designs">
+                <section className="lp-designs lp-box">
                     <div>
                         <h2>Anim na itsura para sa slides mo.</h2>
                         <ul>
@@ -181,14 +169,14 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
                             ))}
                         </ul>
                     </div>
-                    <div className="lp-slide lp-lit">
+                    <div className="lp-slide">
                         <img key={design} src={designPreview(design)} loading="lazy" alt={'Halimbawa ng design na ' + design} />
                     </div>
                 </section>
 
-                <section className="lp-sec">
+                <section className="lp-how lp-box">
                     <h2>Tatlong hakbang lang.</h2>
-                    <ol className="lp-steps">
+                    <ol>
                         <li>
                             <h3>I-upload</h3>
                             <p>Ang Budget of Work mo: PDF, Word, Excel o malinaw na litrato.</p>
@@ -205,20 +193,16 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
                 </section>
 
                 <section className="lp-end">
-                    <Flame />
-                    <h2>Matulog ka nang maaga ngayong gabi.</h2>
-                    <p>Sa laptop o Android. Gumagamit ng credits.</p>
-                    <div className="lp-actions">
-                        <button type="button" className="lp-cta" onClick={onSignUp}>
-                            Mag-sign up
-                        </button>
-                        <button type="button" className="lp-ghost" onClick={onApp}>
-                            Kunin ang app
-                        </button>
+                    <div className="lp-box">
+                        <h2>Matulog ka nang maaga ngayong gabi.</h2>
+                        <div>
+                            <p>Sa laptop o Android. Gumagamit ng credits.</p>
+                            {actions}
+                        </div>
                     </div>
                 </section>
             </main>
-            <footer className="lp-foot">
+            <footer className="lp-foot lp-box">
                 <p>Gawa ng isang guro para sa mga guro. Hindi ito opisyal na app ng DepEd. AI ang gumagawa ng draft, kaya suriin muna bago gamitin sa klase.</p>
             </footer>
         </div>
