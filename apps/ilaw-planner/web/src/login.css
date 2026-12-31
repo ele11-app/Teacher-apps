@@ -252,12 +252,13 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    -webkit-mask:
-        linear-gradient(var(--g-night) 0 0) content-box exclude,
-        linear-gradient(var(--g-night) 0 0);
-    mask:
-        linear-gradient(var(--g-night) 0 0) content-box exclude,
-        linear-gradient(var(--g-night) 0 0);
+    /* Only the rim is seen. In long form: Android before Chrome 120 does not know the short one, and the shine lay over the words. */
+    -webkit-mask-image: linear-gradient(var(--g-night) 0 0), linear-gradient(var(--g-night) 0 0);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(var(--g-night) 0 0), linear-gradient(var(--g-night) 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
 }
 /* The sharp glint on the outer edge. */
 .lg-rim::before {
