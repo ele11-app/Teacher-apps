@@ -1,6 +1,7 @@
 // The dark stone fragments behind the login: real 3D pieces (three.js) that float like pieces on water. A slow swell runs
 // under them; a finger, the mouse or a press pushes them in, they pass the push on to their neighbors, and bob back up.
 import { Delaunay } from 'd3-delaunay';
+import gsap from 'gsap';
 import {
     BoxGeometry,
     Color,
@@ -20,6 +21,8 @@ import {
     WebGLRenderer,
     ACESFilmicToneMapping,
 } from 'three';
+
+import type { Backdrop } from './backdrop';
 
 interface Stone {
     mesh: Mesh;
@@ -46,7 +49,7 @@ const dice = (seed: number) => () => {
 };
 
 /** A place where the wall is pushed: the mouse, a finger, or a press that comes by itself. */
-export interface Push {
+interface Push {
     x: number;
     y: number;
     /** 0: not at all. 1: as deep as it goes. */
@@ -58,7 +61,7 @@ const DEEP = 3;
 const STEP = 1 / 120;
 const HIGH = 10; // The wall is seen 10 units high.
 
-export class StoneWall {
+export class StoneWall implements Backdrop {
     readonly canvas: HTMLCanvasElement;
     private gl: WebGLRenderer;
     private scene = new Scene();
@@ -68,10 +71,22 @@ export class StoneWall {
     private ray = new Raycaster();
     private then = 0;
     private left = 0;
-    readonly pushes: Push[] = [];
+    readonly rest = 3.2;
+    private own: Push;
+    private touch: Push;
+    private pushes: Push[];
+    private here = false;
+    private turn = 0;
+    private spots: number[][];
     private floor = new Mesh(new PlaneGeometry(80, 80), new MeshBasicMaterial({ visible: false }));
 
     constructor(phone: boolean) {
+        const reach = phone ? 1.5 : 1.9;
+        this.own = { x: 0, y: 0, k: 0, reach: reach * 1.1 };
+        this.touch = { x: 0, y: 0, k: 0, reach };
+        this.pushes = [this.own, this.touch];
+        // Mostly at the edges, where they can be seen.
+        this.spots = [[0.2, 0.08], [0.85, 0.93], [0.8, 0.1], [0.15, 0.9], [0.5, 0.5]];
         this.gl = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
         this.canvas = this.gl.domElement;
         this.gl.toneMapping = ACESFilmicToneMapping;
@@ -163,6 +178,30 @@ export class StoneWall {
         return { x: o.x + d.x * k, y: o.y + d.y * k };
     }
 
+    hand(at: { x: number; y: number } | null, down?: boolean) {
+        const h = this.touch;
+        const deep = (k: number, duration: number) => gsap.to(h, { k, duration, ease: 'sine.out', overwrite: 'auto' });
+        if (!at) {
+            this.here = false;
+            return void deep(0, 0.35);
+        }
+        const p = this.at(at.x, at.y);
+        if (this.here) gsap.to(h, { ...p, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+        // It starts where the hand is, not where it was before.
+        else Object.assign(h, p);
+        if (down || !this.here) deep(down ? 1.15 : 0.8, 0.4);
+        this.here = true;
+    }
+
+    stir() {
+        const [x, y] = this.spots[this.turn++ % this.spots.length];
+        Object.assign(this.own, this.at(x, y));
+        gsap.timeline()
+            .to(this.own, { k: 0.85, duration: 1.1, ease: 'sine.inOut' })
+            .to(this.own, { k: 0, duration: 0.9, ease: 'sine.inOut' });
+        return { x, y };
+    }
+
     /** One small step of the water: each stone is drawn to its place, slowed, pulled along by its neighbors, and pushed. */
     private flow() {
         for (const s of this.stones) {
@@ -221,6 +260,7 @@ export class StoneWall {
     }
 
     dispose() {
+        gsap.killTweensOf(this.pushes);
         this.stones.forEach((s) => s.mesh.geometry.dispose());
         this.gl.dispose();
         this.gl.forceContextLoss();

@@ -1,5 +1,5 @@
 /*! Liquid Glass, (c) 2026 tombanaszek1-sketch, MIT license. https://github.com/tombanaszek1-sketch/liquid-glass-skill
-    Two small changes for ILAW, marked "ILAW". */
+    A few small changes for ILAW, marked "ILAW". */
 // liquid-glass.js: real refracting glass for web pages (WebGL2, no dependencies).
 //
 //   import { initLiquidGlass } from './liquid-glass.js';
@@ -420,15 +420,18 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
   vec2 base = p * mix(1. / P.z, 1., u * u);
   float depth = P.x * uG.x / 1.8, gap = depth * .5;
   vec3 c; float tir = 0.;
-  for (int ch = 0; ch < 3; ch++) {
-    float ior = 1.5 + (float(ch) - 1.) * uG.y * .12;
+  float fl = uKA[i].z * (1. - k * k);   // ILAW: frosted in the middle, clear at the rim
+  int rays = uG.y < .001 ? 1 : 3;   // ILAW: without dispersion one ray is enough
+  for (int ch = 0; ch < rays; ch++) {
+    float ior = 1.5 + (rays == 1 ? 0. : float(ch) - 1.) * uG.y * .12;
     vec3 r1 = refract(d, N, 1. / ior);
     vec3 pe = vec3(base + r1.xy * depth / max(-r1.z, .05), -depth);
     vec3 r2 = refract(r1, vec3(0., 0., 1.), ior);
-    if (dot(r2, r2) < .01) { r2 = normalize(vec3(r1.xy * .3, -1.)); tir += 1. / 3.; }   // total internal reflection
+    if (dot(r2, r2) < .01) { r2 = normalize(vec3(r1.xy * .3, -1.)); tir += 1. / float(rays); }   // total internal reflection
     vec3 pw = M * pe, rw = M * r2;
     vec2 s = R.xy + pw.xy + rw.xy * ((-depth - gap - pw.z) / min(rw.z, -.05));
-    c[ch] = sceneAt(s)[ch];
+    vec3 seen = fl > .05 ? blurBg(s, fl) : sceneAt(s);
+    if (rays == 1) c = seen; else c[ch] = seen[ch];
   }
   c *= 1. - .18 * k - .25 * tir;
   c = mix(c, T.rgb, T.a * uG2.z);
@@ -980,7 +983,7 @@ class GlassStage {
         K.P.push(ds.refract ? +ds.refract * k : hmin * .5, ds.bezel ? +ds.bezel * k : hmin * .28, +ds.mag || 1.35, rad);
         K.T.push(...rgba(ds.tint));
         K.Q.push(s.rx, s.ry, s.tx, s.ty);
-        K.A.push(age, age < 4 ? +ds.ripple || 1 : 0, 0, 0);   // ILAW: data-ripple may be a strength
+        K.A.push(age, age < 4 ? +ds.ripple || 1 : 0, +ds.frost || 0, 0);   // ILAW: data-ripple may be a strength
         continue;
       }
       const lens = ds.glass === 'lens';

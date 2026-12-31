@@ -1,5 +1,11 @@
 /* Hallmark · v2.0.0 · theme: custom · genre: atmospheric · scope: app · signature: the light glass that sweeps over the card */
 :root {
+    /* The warm set, for the books. */
+    --book-night: #1c140b;
+    --book-ink: #fffaf0;
+    --book-soft: #f1e8d8;
+    --book-dim: #efe5d3;
+    --book-smoke: rgba(26, 19, 12, 0.72);
     --g-night: #050506;
     --g-ink: #f6f6f7;
     --g-soft: #d9dadd;
@@ -40,6 +46,26 @@
     color: var(--g-ink);
     font-size: 16px;
     line-height: 1.5;
+}
+/* Books: warm light, smoked glass. The words outside the glass get a small dark glass of their own. */
+.lg[data-scene='books'] {
+    --g-night: var(--book-night);
+    --g-ink: var(--book-ink);
+    --g-soft: var(--book-soft);
+    --g-dim: var(--book-dim);
+    --g-smoke: var(--book-smoke);
+}
+.lg[data-scene='books'] .lg-brand,
+.lg[data-scene='books'] .lg-app {
+    padding-inline: 18px;
+    border-radius: 999px;
+    background: var(--g-smoke);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--g-drop);
+}
+.lg[data-scene='books'] .lg-slab {
+    filter: brightness(0.42);
 }
 .lg-stone {
     position: fixed;

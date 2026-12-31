@@ -1,12 +1,11 @@
-// The moving login: the stone wall (stones.ts), seen through one slab of ray-traced glass (Liquid Glass). The slab leans a
+// The moving login: a background that moves (books.ts or stones.ts), seen through one slab of ray-traced glass (Liquid Glass). The slab leans a
 // little toward the hand or the press, so the light slides over it. The words lie on the slab and lean with it.
 import gsap from 'gsap';
 import { GlassStage, KIND } from '../vendor/liquid-glass/liquid-glass.js';
-import { StoneWall, type Push } from './stones';
+import type { Backdrop } from './backdrop';
 
-export function startLiveGlass(stageEl: HTMLElement, slab: HTMLElement, face: HTMLElement, onReady: () => void, onFail: () => void): () => void {
+export function startLiveGlass(wall: Backdrop, stageEl: HTMLElement, slab: HTMLElement, face: HTMLElement, onReady: () => void, onFail: () => void): () => void {
     const phone = window.innerWidth < 860;
-    const wall = new StoneWall(phone);
     const blank = document.createElement('canvas');
     blank.width = blank.height = 1;
     const stage = new GlassStage(stageEl, blank, blank);
@@ -16,7 +15,6 @@ export function startLiveGlass(stageEl: HTMLElement, slab: HTMLElement, face: HT
         window.removeEventListener('pointerup', up);
         window.removeEventListener('pointercancel', away);
         document.documentElement.removeEventListener('pointerleave', away);
-        gsap.killTweensOf([own, hand]);
         stageEl.removeEventListener('pointerdown', down);
         face.removeEventListener('focusin', typing);
         face.removeEventListener('focusout', typing);
@@ -82,68 +80,42 @@ export function startLiveGlass(stageEl: HTMLElement, slab: HTMLElement, face: HT
         last = now;
     };
 
-    const reach = phone ? 1.5 : 1.9;
-    // With a mouse, the stones wait for it. On a touch screen they are also pressed again and again by themselves, each
-    // time somewhere else: mostly at the edges, where they can be seen.
+    // With a mouse, the background waits for it. On a touch screen something also moves by itself again and again.
     const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const spots = [[0.2, 0.08], [0.85, 0.93], [0.8, 0.1], [0.15, 0.9], [0.5, 0.5]];
-    const own: Push = { x: 0, y: 0, k: 0, reach: reach * 1.1 };
-    let turn = 0;
     const again = () => {
-        const [x, y] = spots[turn++ % spots.length];
-        Object.assign(own, wall.at(x, y));
+        const { x, y } = wall.stir();
         const max = phone ? 2.2 : 3;
-        gsap.timeline()
-            .to(own, { k: 0.85, duration: 1.1, ease: 'sine.inOut' })
-            .to(own, { k: 0, duration: 0.9, ease: 'sine.inOut' });
         gsap.timeline({ defaults: { overwrite: 'auto' } })
             .to(lean, { x: (y - 0.5) * 2 * max, y: (x - 0.5) * 2 * max, duration: 1.2, ease: 'sine.inOut' })
             .to(lean, { x: 0, y: 0, duration: 2, ease: 'sine.inOut' });
-        next = gsap.delayedCall(3.2, again);
+        next = gsap.delayedCall(wall.rest, again);
     };
     let next = gsap.delayedCall(0.8, again);
     if (mouse) next.kill();
 
-    // The mouse or the finger: the stones under it go in, and bob back up when it moves on.
-    const hand: Push = { x: 0, y: 0, k: 0, reach };
-    wall.pushes.push(own, hand);
-    const handX = gsap.quickTo(hand, 'x', { duration: 0.35, ease: 'power2.out' });
-    const handY = gsap.quickTo(hand, 'y', { duration: 0.35, ease: 'power2.out' });
     const swayX = gsap.quickTo(sway, 'x', { duration: 1.1, ease: 'power3.out' });
     const swayY = gsap.quickTo(sway, 'y', { duration: 1.1, ease: 'power3.out' });
     let here = false;
-    const deep = (k: number, time: number) => gsap.to(hand, { k, duration: time, ease: 'sine.out', overwrite: 'auto' });
-    const touch = (e: PointerEvent) => {
-        const x = e.clientX / window.innerWidth;
-        const y = e.clientY / window.innerHeight;
-        const p = wall.at(x, y);
-        if (here) {
-            handX(p.x);
-            handY(p.y);
-        } else {
-            // It starts where the hand is, not where it was before.
-            here = true;
-            handX(p.x, p.x);
-            handY(p.y, p.y);
-            deep(0.8, 0.5);
-        }
-        swayX(x - 0.5);
-        swayY(y - 0.5);
+    const touch = (e: PointerEvent, down?: boolean) => {
+        here = true;
+        const at = { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight };
+        wall.hand(at, down);
+        swayX(at.x - 0.5);
+        swayY(at.y - 0.5);
     };
     const move = (e: PointerEvent) => {
         if (e.pointerType === 'mouse' || here) touch(e);
     };
-    const down = (e: PointerEvent) => {
-        touch(e);
-        deep(1.15, 0.3);
-    };
+    const down = (e: PointerEvent) => touch(e, true);
     const away = () => {
         here = false;
-        deep(0, 0.35);
+        wall.hand(null);
         swayX(0);
         swayY(0);
     };
-    const up = (e: PointerEvent) => (e.pointerType === 'mouse' ? void deep(0.8, 0.4) : away());
+    const up = (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse') away();
+    };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', away);

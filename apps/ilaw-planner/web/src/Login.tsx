@@ -10,6 +10,7 @@ import './login.css';
 import { EMPTY, POSITIONS, PrivacyNotice, REGIONS, missingDetails } from './Account';
 import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
+import { GLASS, PICTURES, THEME, makeBackdrop } from './lib/backdrop';
 import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
@@ -148,9 +149,10 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
         if (calm() || (memory && memory < 3)) return;
         let stop: (() => void) | undefined;
         let gone = false;
-        import('./lib/liveglass')
-            .then((m) => {
-                if (!gone) stop = m.startLiveGlass(page.current!, slab.current!, face.current!, () => setLive(true), () => setLive(false));
+        Promise.all([import('./lib/liveglass'), makeBackdrop(THEME, window.innerWidth < 860)])
+            .then(([m, wall]) => {
+                if (gone) wall.dispose();
+                else stop = m.startLiveGlass(wall, page.current!, slab.current!, face.current!, () => setLive(true), () => setLive(false));
             })
             .catch(() => setLive(false));
         return () => {
@@ -351,10 +353,10 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
     const go = step === 'code' ? (mode === 'create' ? 'Create my account' : 'Sign in') : mode === 'signin' ? 'Send my code' : part < 2 ? 'Continue' : step === 'details' ? 'Save and continue' : 'Send my code';
 
     return (
-        <div className="lg" ref={page} data-live={live}>
+        <div className="lg" ref={page} data-live={live} data-scene={THEME}>
             <picture className="lg-stone" aria-hidden="true">
-                <source media="(max-width: 859px)" srcSet="./login/slabs-phone.webp" />
-                <img src="./login/slabs.webp" alt="" />
+                <source media="(max-width: 859px)" srcSet={PICTURES[THEME][1]} />
+                <img src={PICTURES[THEME][0]} alt="" />
             </picture>
             <header className="lg-top">
                 <a href="#/" className="lg-brand">
@@ -372,7 +374,8 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
                         data-refract={big ? 100 : 60}
                         data-bezel={big ? 44 : 26}
                         data-mag="1.12"
-                        data-tint="10,10,10,.5"
+                        data-tint={GLASS[THEME].tint}
+                        data-frost={GLASS[THEME].frost}
                         aria-hidden="true"
                     />
                     <div className="lg-face" ref={face}>
