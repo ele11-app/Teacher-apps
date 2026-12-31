@@ -262,7 +262,7 @@ function App() {
         );
 
     // #/signin/look: the login page, for someone who is signed in and only wants to see it.
-    if (gate || (view === 'signin' && path[0] === 'look'))
+    if (gate || (view === 'signin' && route.path[0] === 'look'))
         return (
             <Suspense fallback={null}>
                 <Login
@@ -272,7 +272,7 @@ function App() {
                         setAccount(a);
                         fillForm(a);
                         setGate('');
-                        if (path[0] === 'look') go('#/home');
+                        if (route.path[0] === 'look') go('#/home');
                     }}
                 />
             </Suspense>
