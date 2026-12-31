@@ -199,6 +199,12 @@ interface Book {
     wind: number;
 }
 
+/** From 0 to 1 with a soft start and a soft end. */
+const soft = (k: number) => {
+    k = Math.min(1, Math.max(0, k));
+    return k * k * (3 - 2 * k);
+};
+
 export class BookPile implements Backdrop {
     readonly canvas: HTMLCanvasElement;
     readonly rest = 2.4;
@@ -221,21 +227,23 @@ export class BookPile implements Backdrop {
     private flying: Flying[] = [];
     /** Seconds since the wind came; below 0: the pile lies still. */
     private wind = -1;
+    /** How far the flutter of the pages in the air has come. Counted step by step, so that it can slow down without a jump. */
+    private beat = 0;
     private aspect = 1;
-    private readonly wood = new Color('#6d5740');
+    private readonly wood = new Color('#33261a');
     private readonly sky = new Color('#fcfaf5');
-    /** The lamp on the table is warm; in the air there is daylight. */
-    private readonly lamp = new Color('#fff0d6');
-    private readonly day = new Color('#fffaf1');
-    private readonly ground = new HemisphereLight('#f6f3ed', '#dfcbaa', 2.1);
-    private readonly air = { value: 0 };
-    private readonly haze = new Fog('#6d5740', 60, 90);
+    /** Light from the room. The paper keeps its color from the books to the air; only what lies behind the pages turns white.
+     *  In the air some light also comes from below, or the pages would be brown on the side that is turned away. */
+    private readonly ground = new HemisphereLight('#f1eee8', '#d3b993', 1.9);
+    private readonly table = new Color('#d3b993');
+    private readonly below = new Color('#efe6d6');
+    private readonly haze = new Fog('#33261a', 60, 90);
 
     constructor(phone: boolean) {
         this.gl = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
         this.canvas = this.gl.domElement;
         this.gl.toneMapping = ACESFilmicToneMapping;
-        this.gl.toneMappingExposure = 0.98;
+        this.gl.toneMappingExposure = 0.92;
         this.gl.shadowMap.enabled = true;
         this.gl.shadowMap.type = PCFShadowMap;
         this.scene.background = this.wood.clone();
@@ -272,7 +280,7 @@ export class BookPile implements Backdrop {
                     spots.push(spot);
                 }
         });
-        const paper = ['#faf1dc', '#f7e9cb', '#fdf8ec', '#f1dfb9', '#fbf4e2', '#f8f5ec'].map((c) => new Color(c));
+        const paper = ['#f6e8c8', '#f1dcb0', '#fbf3e0', '#e9cf98', '#f8edd2', '#f3efe4'].map((c) => new Color(c));
         const tops: BufferGeometry[] = [];
         const sides: BufferGeometry[] = [];
         const tints: Color[] = [];
@@ -285,7 +293,7 @@ export class BookPile implements Backdrop {
             const place = new Matrix4().compose(new Vector3(spot.x, spot.y, spot.z), new Quaternion().setFromEuler(new Euler(between(-0.07, 0.07), between(-0.07, 0.07), turn)), new Vector3(1, 1, 1));
             const tint = paper[Math.floor(roll() * paper.length)].clone();
             // The upper part of the pile lies in warmer light.
-            tint.lerp(new Color('#f6e2ba'), Math.max(0, spot.y / tall) * 0.4);
+            tint.lerp(new Color('#f0d29a'), Math.max(0, spot.y / tall) * 0.55);
             for (const side of [1, -1]) {
                 const { top, body } = this.stack(side, w, h, rise * between(0.8, 1), Math.floor(roll() * COLS * ROWS), tint);
                 tops.push(top.applyMatrix4(place));
@@ -349,11 +357,8 @@ leaves: Array.from({ length: MANY }, (_, i) => ({ p: i < MANY / 2 ? 0.98 : 0.02,
         const leaf = new MeshStandardMaterial({ map: print, roughness: 0.92, side: DoubleSide });
         leaf.onBeforeCompile = (s) => {
             curl(s);
-            s.uniforms.uAir = this.air;
             s.fragmentShader = s.fragmentShader
-                // In the air the paper is whiter and its print paler, so that the words of a page can be read over it.
-                .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(dot(diffuseColor.rgb, vec3(.333))), diffuseColor.rgb, .8) * .58 + vec3(.42, .408, .385), uAir);')
-                .replace('#include <common>', '#include <common>\nuniform float uAir;\nflat varying vec2 vFace;\nvarying vec2 vSheet;')
+                .replace('#include <common>', '#include <common>\nflat varying vec2 vFace;\nvarying vec2 vSheet;')
                 .replace(
                     '#include <map_fragment>',
                     `vec2 su = gl_FrontFacing ? vSheet : vec2(1. - vSheet.x, vSheet.y);
@@ -589,11 +594,8 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
         this.haze.color.copy(this.wood);
         this.haze.near = 60;
         this.haze.far = 90;
-        this.sun.color.copy(this.lamp);
-        this.ground.groundColor.set('#dfcbaa');
-        this.air.value = 0;
-        this.sun.intensity = 3.9;
-        this.ground.intensity = 2.1;
+        this.ground.groundColor.copy(this.table);
+        this.ground.intensity = 1.9;
         for (const b of this.books) {
             b.wind = 0;
             b.leaves.forEach((_, k) => {
@@ -610,16 +612,19 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
     private fly(dt: number, t: number) {
         this.wind += dt;
         // From storm (0) to drifting (1).
-        let calm = Math.min(1, Math.max(0, (this.wind - 1.7) / 2.4));
-        calm = calm * calm * (3 - 2 * calm);
+        const drift = soft((this.wind - 1.7) / 2.4);
+        this.beat += (6.5 - 5.3 * drift) * dt;
         const half = (HIGH / 2) * this.aspect;
         const eye = this.camera.position.z;
         const spin = new Quaternion();
         for (const f of this.flying) {
-            if (!f.off || (!f.stays && calm >= 1)) continue;
+            if (!f.off || f.at.x > 900) continue;
+            // The storm goes on for the pages that do not stay, until the last one is out of sight.
+            const calm = f.stays ? drift : 0;
+            const haste = f.stays ? 0 : Math.max(0, this.wind - 1.8) * 3.6;
             const swirl = Math.sin(f.at.y * 0.55 + t * 1.3 + f.beat) * 2.6;
             const lift = Math.cos(f.at.x * 0.45 - t * 1.1 + f.beat * 2) * 3 + 0.8;
-            const wx = (6.2 + swirl) * (1 - calm) + (0.34 + 0.22 * Math.sin(f.beat * 9) + 0.12 * Math.sin(t * 0.4 + f.beat)) * calm;
+            const wx = (6.2 + haste + swirl) * (1 - calm) + (0.34 + 0.22 * Math.sin(f.beat * 9) + 0.12 * Math.sin(t * 0.4 + f.beat)) * calm;
             const wy = lift * (1 - calm) + (Math.sin(t * 0.35 + f.beat * 3) * 0.28 - 0.05) * calm;
             const wz = ((f.stays ? f.lane : 5) - f.at.z) * (f.stays ? 0.4 + 0.5 * calm : 0.5);
             const pull = (2.2 + 0.4 * f.beat) * (1 - calm) + 0.9 * calm;
@@ -638,26 +643,25 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
             const tall = (HIGH / 2 + 1.6) * room;
             if (f.at.x > wide) f.stays ? (f.at.x = -wide) : f.at.setX(999);
             else if (f.at.x < -wide) f.at.x = wide;
-            if (f.at.y > tall) f.at.y = -tall;
-            else if (f.at.y < -tall) f.at.y = tall;
+            if (Math.abs(f.at.y) <= tall || f.at.x > 900) continue;
+            if (f.stays) f.at.y = f.at.y > 0 ? -tall : tall;
+            else f.at.setX(999);
         }
     }
 
     /** Puts the pages in the air where they are now, and takes the others out of their books when it is their time. */
-    private float(t: number) {
-        const calm = Math.min(1, Math.max(0, (this.wind - 1.7) / 2.4));
+    private float() {
+        const calm = soft((this.wind - 1.7) / 2.4);
         // The books sink away into the light.
         const sink = Math.min(1, Math.max(0, (this.wind - 0.9) / 1.9));
-        this.pile.position.z = -17 * sink * sink;
+        this.pile.position.z = -17 * sink * sink * (1.6 - 0.6 * sink);
         this.pile.visible = sink < 1;
-        this.shade(Math.min(1, Math.max(0, (3.2 - this.wind) / 1.4)));
-        const light = Math.min(1, Math.max(0, (this.wind - 0.5) / 1.6));
+        this.shade(soft((3.4 - this.wind) / 2));
+        const light = soft((this.wind - 0.4) / 2.3);
         (this.scene.background as Color).copy(this.wood).lerp(this.sky, light);
-        this.sun.color.copy(this.lamp).lerp(this.day, light);
-        this.ground.groundColor.set('#dfcbaa').lerp(this.sky, light * 0.6);
-        this.air.value = light;
-        this.sun.intensity = 3.9 - 2 * light;
-        this.ground.intensity = 2.1 + 1.5 * light;
+        const up = soft(this.wind / 1.8);
+        this.ground.groundColor.copy(this.table).lerp(this.below, up);
+        this.ground.intensity = 1.9 + 0.65 * up;
         this.haze.color.copy(this.scene.background as Color);
         this.haze.near = 60 + (23.6 - 60) * light;
         this.haze.far = 90 + (37 - 90) * light;
@@ -685,14 +689,14 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
                 f.at.set(x, 0, z + 0.1).applyQuaternion(q).add(at);
                 f.at.z += this.pile.position.z;
                 f.turn.copy(q).multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), -(a + c / 2)));
-                f.speed.set(2.5, 1, 6.5);
+                f.speed.set(0.9, 0.4, 3.2);
                 f.off = true;
             }),
         );
         for (const f of this.flying) {
             if (!f.off) continue;
-            const seen = f.stays || (calm < 1 && f.at.x < 900);
-            const c = Math.sin(t * (6.5 - 5.3 * calm) + f.beat) * (0.75 - 0.3 * calm) + 0.35 * Math.sin(f.beat * 4);
+            const seen = f.at.x < 900;
+            const c = Math.sin(this.beat + f.beat) * (0.75 - 0.3 * calm) + 0.35 * Math.sin(f.beat * 4);
             const [cx, cz] = along(-c / 2, c, 0.5, f.w);
             this.bend.setXYZW(f.i, -c / 2, c, f.w * 0.995, f.h * 0.99);
             m.compose(f.at, f.turn, seen ? one : none).multiply(off.makeTranslation(-cx, 0, -cz - 0.1));
@@ -721,7 +725,7 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
                 const c = -(b.rise + 0.1) * flat * (0.45 + 0.55 * Math.abs(flat)) - l.v * 0.26;
                 this.bend.setXYZW(b.first + i, a, c, b.w * 0.995, b.h * 0.99);
             });
-        if (this.wind >= 0) this.float(t);
+        if (this.wind >= 0) this.float();
         this.bend.needsUpdate = true;
         this.sun.position.set(-7 + Math.sin(t * 0.17) * 1.2 + swayX * 2, 8, 11);
         this.camera.position.x = swayX * 0.6;

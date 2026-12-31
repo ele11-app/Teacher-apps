@@ -12,7 +12,7 @@ const glass = () => glassNow() as Glass | undefined;
 export const wait = (ms: number) => new Promise<void>((f) => window.setTimeout(f, ms));
 
 /** By the clock and not by painted frames: on a slow device the words must not come late. */
-function show(el: HTMLElement, late = 0) {
+export function show(el: HTMLElement, late = 0) {
     window.setTimeout(() => {
         const { style } = el;
         style.transition = 'opacity 0.4s ease-out';

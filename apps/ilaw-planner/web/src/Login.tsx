@@ -13,7 +13,7 @@ import { Flame } from './components/Flame';
 import { GLASS, PICTURES, THEME } from './lib/backdrop';
 import type { Glass as ThickGlass } from './lib/glass';
 import { glassNow, mayMove, openSky, skyNow } from './lib/sky';
-import { wait as sleep } from './lib/page';
+import { show, wait as sleep } from './lib/page';
 import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
@@ -158,6 +158,12 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
         }, 500);
         return () => window.clearInterval(t);
     }, [look]);
+    const parts = () => [...page.current!.querySelectorAll<HTMLElement>('.lg-face, .lg-top, .lg-app')];
+    // Before anything is painted: the words wait until the drop has become their box.
+    useLayoutEffect(() => {
+        if (live) parts().forEach((w) => (w.style.opacity = '0'));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
     useEffect(() => {
         if (!mayMove()) return;
         let gone = false;
@@ -165,11 +171,8 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
         const o = { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => (setLive(false), setMoving(false)) };
         // From another page: its boxes are a drop now, and the drop flows into this box while the pages lie down in the books.
         const drop = glassNow() as ThickGlass | undefined;
-        const words = box.querySelector<HTMLElement>('.lg-face')!;
-        if (drop?.state === 'drop') {
-            drop.owner = box;
-            words.style.opacity = '0';
-        }
+        const words = parts();
+        if (drop?.state === 'drop') drop.owner = box;
         Promise.all([import('./lib/glass'), openSky(THEME, true)])
             .then(([m, sky]) => {
                 if (gone) return;
@@ -179,11 +182,11 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
                 return sleep(420).then(async () => {
                     if (gone) return;
                     g.show(box, o);
-                    await g.split(() => gsap.to(words, { opacity: 1, duration: 0.4, clearProps: 'opacity' }));
+                    await g.split(() => words.forEach((w) => show(w)));
                 });
             })
             .catch(() => setLive(false))
-            .finally(() => gsap.to(words, { opacity: 1, duration: 0.3, clearProps: 'opacity' }));
+            .finally(() => words.forEach((w) => w.style.opacity === '0' && show(w)));
         // Home is the next screen: its lettering and pictures come now, so that nothing is missing when the drop opens.
         void document.fonts?.load("400 40px 'Newsreader'");
         void document.fonts?.load("500 16px 'Figtree'");
