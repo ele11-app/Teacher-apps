@@ -1,11 +1,25 @@
 /* Hallmark · v2.0.0 · theme: custom · genre: atmospheric · scope: app · signature: the light glass that sweeps over the card */
 :root {
     /* The warm set, for the books. */
-    --book-night: #1c140b;
-    --book-ink: #fffaf0;
-    --book-soft: #f1e8d8;
-    --book-dim: #efe5d3;
-    --book-smoke: rgba(26, 19, 12, 0.72);
+    --book-wood: #33261a;
+    --book-ink: #2a1c0e;
+    --book-soft: #443323;
+    --book-dim: #4c3a28;
+    --book-paper: #fffaf0;
+    --book-line: rgba(42, 28, 14, 0.42);
+    --book-warn: #9c1f10;
+    --book-smoke: rgba(255, 250, 240, 0.78);
+    --book-pane: linear-gradient(115deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.2) 55%, rgba(255, 255, 255, 0.32));
+    --book-fill: linear-gradient(rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.3));
+    --book-fill-up: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
+    --book-drop:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 -1.5px 1px rgba(255, 255, 255, 0.8), inset 0 10px 14px -10px rgba(255, 255, 255, 0.9), inset 0 -10px 14px -9px rgba(120, 86, 44, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 10px 20px -10px rgba(70, 46, 18, 0.6);
+    --book-thick:
+        inset 0 2px 1.5px rgba(255, 255, 255, 1), inset 0 -2px 1.5px rgba(255, 255, 255, 0.95), inset 2px 0 1.5px rgba(255, 255, 255, 0.85), inset -2px 0 1.5px rgba(255, 255, 255, 0.85),
+        inset 0 24px 26px -18px rgba(255, 255, 255, 0.75), inset 0 -26px 28px -20px rgba(255, 255, 255, 0.65), inset 20px 0 24px -18px rgba(255, 255, 255, 0.5), inset -20px 0 24px -18px rgba(255, 255, 255, 0.5),
+        inset 0 0 40px 4px rgba(110, 78, 38, 0.16);
+    --book-glow: rgba(255, 250, 240, 0.85);
     --g-night: #050506;
     --g-ink: #f6f6f7;
     --g-soft: #d9dadd;
@@ -29,6 +43,7 @@
         inset 0 26px 26px -20px rgba(255, 255, 255, 0.42), inset 0 -26px 28px -20px rgba(255, 255, 255, 0.34), inset 20px 0 24px -18px rgba(255, 255, 255, 0.24), inset -20px 0 24px -18px rgba(255, 255, 255, 0.2),
         inset 0 0 44px 6px rgba(0, 0, 0, 0.34);
     --g-shade: rgba(0, 0, 0, 0.55);
+    --g-halo: rgba(0, 0, 0, 0.7);
     --g-menu: #1c1d21;
     --g-warn: #ffb9ac;
     --g-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -47,13 +62,26 @@
     font-size: 16px;
     line-height: 1.5;
 }
-/* Books: warm light, smoked glass. The words outside the glass get a small dark glass of their own. */
+/* Books: warm light, bright clear glass, dark brown words. The words outside the glass get a small glass of their own. */
 .lg[data-scene='books'] {
-    --g-night: var(--book-night);
+    --g-night: var(--book-paper);
     --g-ink: var(--book-ink);
     --g-soft: var(--book-soft);
     --g-dim: var(--book-dim);
+    --g-line: var(--book-line);
+    --g-rim: var(--book-line);
+    --g-menu: var(--book-paper);
+    --g-warn: var(--book-warn);
     --g-smoke: var(--book-smoke);
+    --g-pane: var(--book-pane);
+    --g-fill: var(--book-fill);
+    --g-fill-up: var(--book-fill-up);
+    --g-drop: var(--book-drop);
+    --g-thick: var(--book-thick);
+    --g-halo: var(--book-glow);
+    --g-cut: var(--book-paper);
+    background: var(--book-wood);
+    color-scheme: light;
 }
 .lg[data-scene='books'] .lg-brand,
 .lg[data-scene='books'] .lg-app {
@@ -64,8 +92,11 @@
     backdrop-filter: blur(10px);
     box-shadow: var(--g-drop);
 }
-.lg[data-scene='books'] .lg-slab {
-    filter: brightness(0.42);
+.lg[data-scene='books'][data-live='false'] .lg-card {
+    background: var(--book-paper);
+}
+.lg[data-scene='books'][data-live='false'] .lg-slab {
+    opacity: 0.5;
 }
 .lg-stone {
     position: fixed;
@@ -169,7 +200,7 @@
 }
 /* A bright stone may pass behind the words. */
 .lg[data-live='true'] .lg-body {
-    text-shadow: 0 0 3px var(--g-shade), 0 0 12px var(--g-deep), 0 0 24px var(--g-deep);
+    text-shadow: 0 0 3px var(--g-halo), 0 0 12px var(--g-halo), 0 0 24px var(--g-halo);
 }
 .lg[data-live='true'] .lg-rim {
     box-shadow: var(--g-thick);

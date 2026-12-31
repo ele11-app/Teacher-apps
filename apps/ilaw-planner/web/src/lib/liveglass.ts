@@ -96,10 +96,22 @@ export function startLiveGlass(wall: Backdrop, stageEl: HTMLElement, slab: HTMLE
     const swayX = gsap.quickTo(sway, 'x', { duration: 1.1, ease: 'power3.out' });
     const swayY = gsap.quickTo(sway, 'y', { duration: 1.1, ease: 'power3.out' });
     let here = false;
+    // Moving over the glass leaves small rings on it, like a finger over water: one for every bit of the way.
+    let ring = { x: -999, y: -999, at: 0 };
+    const ripple = (e: PointerEvent, down?: boolean) => {
+        const r = slab.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+        const far = Math.hypot(e.clientX - ring.x, e.clientY - ring.y);
+        const now = performance.now();
+        if (!down && (far < 74 || now - ring.at < 130)) return;
+        stage.drop(slab, e.clientX, e.clientY, down ? 1 : Math.min(0.85, 0.5 + (far / Math.max(40, now - ring.at)) * 0.3));
+        ring = { x: e.clientX, y: e.clientY, at: now };
+    };
     const touch = (e: PointerEvent, down?: boolean) => {
         here = true;
         const at = { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight };
         wall.hand(at, down);
+        ripple(e, down);
         swayX(at.x - 0.5);
         swayY(at.y - 0.5);
     };

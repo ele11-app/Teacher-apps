@@ -242,6 +242,7 @@ uniform vec4 uG;   // refract scale, dispersion, rim light, frost add
 uniform vec4 uG2;  // bezel scale, blur lod, tint scale, shadow
 // thick glass: rect, (depth, bezel, mag, radius), tint, (tilt x, tilt y, tap x, tap y), (tap age, tap strength)
 uniform int uNK; uniform vec4 uKR[${MAX_K}]; uniform vec4 uKP[${MAX_K}]; uniform vec4 uKT[${MAX_K}]; uniform vec4 uKQ[${MAX_K}]; uniform vec4 uKA[${MAX_K}];
+uniform vec4 uDrop[10];   // ILAW: ripples under the hand: place on the glass, age, strength
 
 float sdRR(vec2 p, vec4 R, float r){ vec2 q = abs(p - R.xy) - R.zw + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 vec2 gradRR(vec2 p, vec4 R, float r){
@@ -414,6 +415,15 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
     float w = (r - A.x * hmin * 1.1) / (hmin * 1.05);
     g += v / r * A.y * exp(-A.x * 1.) * .75 * cos(w * 4.5) * exp(-w * w);
   }
+  // ILAW: rings that run out from where the hand passed, as on water
+  vec2 rip = vec2(0.);
+  for (int j = 0; j < 10; j++) {
+    vec4 W = uDrop[j];
+    if (W.w <= 0.) continue;
+    vec2 v = p - W.xy; float r = length(v) + 1e-3, x = (r - W.z * 200. * uDpr) / (15. * uDpr);
+    rip += v / r * W.w * exp(-W.z * 1.7) * exp(-x * x * .1) * cos(x * 1.9) * smoothstep(0., 18. * uDpr, r);
+  }
+  g += rip * .5;
   vec3 N = normalize(vec3(g, 1.));
   // magnified centre, easing back to 1:1 toward the rim so the glass still shows what lies near its outline
   float u = 1. - clamp(fd / hmin, 0., 1.);
@@ -435,6 +445,9 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
   }
   c *= 1. - .18 * k - .25 * tir;
   c = mix(c, T.rgb, T.a * uG2.z);
+  // each ring has a bright side and a shaded side
+  float lit = dot(rip, vec2(-.53, .85));
+  c = lit > 0. ? mix(c, vec3(1.), min(lit * .95, .8)) : c * (1. + max(lit * .3, -.3));
   float F = .04 + .96 * pow(1. - clamp(dot(-d, N), 0., 1.), 5.);
   // glancing angles mirror the surroundings: a silver rim on light backdrops, dark on dark ones
   c = mix(c, envAt(M * reflect(d, N), px), max(F, pow(k, 3.) * .45) * uG.z);
@@ -942,6 +955,18 @@ class GlassStage {
     Object.assign(s, { tap: this.now, tx: (x - r.left - r.width / 2) * d, ty: (r.top + r.height / 2 - y) * d });
   }
 
+  // ILAW: a small ring on the thick glass at a point (client px); up to ten at a time
+  drop(el, x, y, strength) {
+    if (reduced) return;
+    const r = el.getBoundingClientRect(), d = this.dpr || 1;
+    this.drops = [...(this.drops || []).slice(-9), [(x - r.left - r.width / 2) * d, (r.top + r.height / 2 - y) * d, this.now, strength]];
+  }
+  dropsAt(t) {
+    const out = new Float32Array(40);
+    (this.drops || []).forEach(([x, y, at, k], i) => { if (t - at < 2.4) out.set([x, y, Math.max(0, t - at), k], i * 4); });
+    return out;
+  }
+
   // tilt of a thick element: data-rx / data-ry (deg) set it, data-tilt (max deg) follows the
   // pointer; a spring with a little overshoot moves it there
   tiltOf(el, r, dt) {
@@ -1074,6 +1099,7 @@ class GlassStage {
     const g = this.collect(t);
     const set = (loc, arr) => { if (arr.length && loc) gl.uniform4fv(loc, arr); };
     gl.uniform1i(u.uNK, g.K.R.length / 4); set(u.uKR, g.K.R); set(u.uKP, g.K.P); set(u.uKT, g.K.T); set(u.uKQ, g.K.Q); set(u.uKA, g.K.A);
+    if (u.uDrop) gl.uniform4fv(u.uDrop, this.dropsAt(t));
     gl.uniform1i(u.uNP, g.P.R.length / 4); set(u.uPR, g.P.R); set(u.uPP, g.P.P); set(u.uPT, g.P.T);
     gl.uniform1i(u.uNL, g.L.R.length / 4); set(u.uLR, g.L.R); set(u.uLP, g.L.P); set(u.uLT, g.L.T);
     gl.uniform1i(u.uNF, g.F.R.length / 4); set(u.uFR, g.F.R); set(u.uFC, g.F.C);
