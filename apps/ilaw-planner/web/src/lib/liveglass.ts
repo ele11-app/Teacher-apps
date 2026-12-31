@@ -8,7 +8,12 @@ export function startLiveGlass(wall: Backdrop, stageEl: HTMLElement, slab: HTMLE
     const phone = window.innerWidth < 860;
     const blank = document.createElement('canvas');
     blank.width = blank.height = 1;
-    const stage = new GlassStage(stageEl, blank, blank);
+    // The background fills the screen. The glass is painted on a canvas of its own inside the box, so it can never come
+    // apart from the words on it, however fast the page is scrolled.
+    wall.canvas.className = 'lg-wall';
+    stageEl.prepend(wall.canvas);
+    const stage = new GlassStage(slab.parentElement!, blank, blank);
+    stage.behind = wall.canvas;
     const stop = () => {
         gsap.ticker.remove(tick);
         window.removeEventListener('pointermove', move);
@@ -24,13 +29,14 @@ export function startLiveGlass(wall: Backdrop, stageEl: HTMLElement, slab: HTMLE
         next.kill();
         stage.gl?.getExtension('WEBGL_lose_context')?.loseContext();
         stage.canvas.remove();
+        wall.canvas.remove();
         wall.dispose();
         face.style.transform = '';
     };
     stage.src = wall.canvas;
     stage.kind = KIND.image;
     // White light only: no colors at the edge.
-    Object.assign(stage.params, { disp: 0, shadow: 0.62, spec: 1.3 });
+    Object.assign(stage.params, { disp: 0, shadow: 0, spec: 1.3 });
 
     // How the slab leans (degrees), and where the mouse is (-0.5 to 0.5).
     const lean = { x: 0, y: 0 };
@@ -47,8 +53,8 @@ export function startLiveGlass(wall: Backdrop, stageEl: HTMLElement, slab: HTMLE
 
     const tick = (t: number) => {
         if (!stage.gl) return stop(), onFail();
-        const w = stage.canvas.clientWidth;
-        const h = stage.canvas.clientHeight;
+        const w = wall.canvas.clientWidth;
+        const h = wall.canvas.clientHeight;
         if (size !== w + 'x' + h + 'x' + dots) {
             size = w + 'x' + h + 'x' + dots;
             wall.size(w, h, dots);

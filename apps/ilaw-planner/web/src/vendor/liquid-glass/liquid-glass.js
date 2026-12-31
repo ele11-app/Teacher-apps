@@ -63,7 +63,8 @@ out vec4 o;
 uniform vec2 uRes; uniform float uTime; uniform int uKind; uniform float uDpr;
 uniform sampler2D uCode;
 uniform int uNT; uniform vec4 uTR[8]; uniform int uTK[8]; uniform float uTRad;
-uniform sampler2D uImg; uniform vec2 uImgSize;   // photo / video / canvas backdrop (kind 12)
+uniform sampler2D uImg; uniform vec2 uImgSize; uniform vec4 uCrop;   // ILAW: uCrop: the canvas is a window over a larger picture (offset, size)
+// photo / video / canvas backdrop (kind 12)
 vec2 gRes;   // size of the region being painted: the canvas, or one tile
 ${ROWS_GLSL}
 
@@ -203,6 +204,7 @@ vec3 pattern(int kind, vec2 fc, vec2 org){
   if (kind == 12) {
     // object-fit: cover
     if (uImgSize.x < 1.) return vec3(.04);
+    if (uCrop.z > 0.) return texture(uImg, 1. - abs(1. - mod((fc + uCrop.xy) / uCrop.zw, 2.))).rgb;
     float s = max(gRes.x / uImgSize.x, gRes.y / uImgSize.y);
     return texture(uImg, (fc - org - .5 * gRes) / (uImgSize * s) + .5).rgb;
   }
@@ -242,7 +244,7 @@ uniform vec4 uG;   // refract scale, dispersion, rim light, frost add
 uniform vec4 uG2;  // bezel scale, blur lod, tint scale, shadow
 // thick glass: rect, (depth, bezel, mag, radius), tint, (tilt x, tilt y, tap x, tap y), (tap age, tap strength)
 uniform int uNK; uniform vec4 uKR[${MAX_K}]; uniform vec4 uKP[${MAX_K}]; uniform vec4 uKT[${MAX_K}]; uniform vec4 uKQ[${MAX_K}]; uniform vec4 uKA[${MAX_K}];
-uniform vec4 uDrop[10];   // ILAW: ripples under the hand: place on the glass, age, strength
+uniform vec4 uCrop; uniform vec4 uDrop[10];   // ILAW: ripples under the hand: place on the glass, age, strength
 
 float sdRR(vec2 p, vec4 R, float r){ vec2 q = abs(p - R.xy) - R.zw + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 vec2 gradRR(vec2 p, vec4 R, float r){
@@ -416,21 +418,23 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
     g += v / r * A.y * exp(-A.x * 1.) * .75 * cos(w * 4.5) * exp(-w * w);
   }
   // ILAW: rings that run out from where the hand passed, as on water
-  vec2 rip = vec2(0.);
+  vec2 rip = vec2(0.); float high = 0.;
   for (int j = 0; j < 10; j++) {
     vec4 W = uDrop[j];
     if (W.w <= 0.) continue;
     vec2 v = p - W.xy; float r = length(v) + 1e-3, x = (r - W.z * 200. * uDpr) / (15. * uDpr);
-    rip += v / r * W.w * exp(-W.z * 1.7) * exp(-x * x * .1) * cos(x * 1.9) * smoothstep(0., 18. * uDpr, r);
+    float amp = W.w * exp(-W.z * 1.5) * exp(-x * x * .1) * smoothstep(0., 18. * uDpr, r);
+    rip += v / r * amp * cos(x * 1.9);
+    high += amp * sin(x * 1.9);
   }
-  g += rip * .5;
+  g += rip * .85;
   vec3 N = normalize(vec3(g, 1.));
   // magnified centre, easing back to 1:1 toward the rim so the glass still shows what lies near its outline
   float u = 1. - clamp(fd / hmin, 0., 1.);
   vec2 base = p * mix(1. / P.z, 1., u * u);
   float depth = P.x * uG.x / 1.8, gap = depth * .5;
   vec3 c; float tir = 0.;
-  float fl = uKA[i].z * (1. - k * k);   // ILAW: frosted in the middle, clear at the rim
+  float fl = uKA[i].z * (1. - k * k) * (1. - .75 * clamp(length(rip) * 1.6 + abs(high), 0., 1.));   // ILAW: frosted in the middle, clear at the rim
   int rays = uG.y < .001 ? 1 : 3;   // ILAW: without dispersion one ray is enough
   for (int ch = 0; ch < rays; ch++) {
     float ior = 1.5 + (rays == 1 ? 0. : float(ch) - 1.) * uG.y * .12;
@@ -445,9 +449,13 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
   }
   c *= 1. - .18 * k - .25 * tir;
   c = mix(c, T.rgb, T.a * uG2.z);
-  // each ring has a bright side and a shaded side
+  // Water: each ring has a side in the light and a side in the shade, gathers light on its crest, and glints
   float lit = dot(rip, vec2(-.53, .85));
-  c = lit > 0. ? mix(c, vec3(1.), min(lit * .95, .8)) : c * (1. + max(lit * .3, -.3));
+  c *= 1. - .42 * clamp(-lit * .8 - high * .45, 0., 1.);
+  c = mix(c, vec3(1.), clamp(lit * .75 + pow(max(high, 0.), 2.) * .9, 0., .85));
+  vec3 Nw = normalize(vec3(rip * 1.5, 1.));
+  float glint = pow(max(dot(reflect(vec3(0., 0., -1.), Nw), normalize(vec3(-.46, .68, .57))), 0.), 26.) + .7 * pow(max(dot(reflect(vec3(0., 0., -1.), Nw), normalize(vec3(.5, -.42, .76))), 0.), 40.);
+  c += vec3(1.) * glint * 1.15;
   float F = .04 + .96 * pow(1. - clamp(dot(-d, N), 0., 1.), 5.);
   // glancing angles mirror the surroundings: a silver rim on light backdrops, dark on dark ones
   c = mix(c, envAt(M * reflect(d, N), px), max(F, pow(k, 3.) * .45) * uG.z);
@@ -480,6 +488,12 @@ vec3 blobGlass(vec2 px, vec2 bq, float rr, float rl){
 
 void main(){
   vec2 px = gl_FragCoord.xy;
+  if (uCrop.z > 0.) {   // ILAW: only the slab is painted; the page shows around it
+    vec2 p; mat3 M; vec3 d;
+    float sd = uNK > 0 ? thickHit(0, px, p, M, d) : 1e3, a = clamp(.5 - sd, 0., 1.);
+    o = a > 0. ? vec4(clamp(thickGlass(0, px, p, M, d, sd), 0., 1.) * a, a) : vec4(0.);
+    return;
+  }
   vec3 c = sceneAt(px);
   float ls = 0.; int top = -1; float tsd = 1e9;
   for (int i = 0; i < ${MAX_L}; i++) {
@@ -846,7 +860,7 @@ class GlassStage {
 
   // GL resources; runs again after a lost context comes back
   setupGL() {
-    const gl = this.gl = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+    const gl = this.gl = this.canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!gl) { this.el.classList.add('no-gl'); return; }
     try {
       this.bg = program(gl, BG_FS);
@@ -953,6 +967,13 @@ class GlassStage {
     if (reduced) return;
     const r = el.getBoundingClientRect(), s = this.stateOf(el), d = this.dpr || 1;
     Object.assign(s, { tap: this.now, tx: (x - r.left - r.width / 2) * d, ty: (r.top + r.height / 2 - y) * d });
+  }
+
+  // ILAW: where this canvas lies over `behind`, the element that shows the whole picture (device px)
+  cropNow() {
+    if (!this.behind) return [0, 0, 0, 0];
+    const a = this.canvas.getBoundingClientRect(), b = this.behind.getBoundingClientRect(), d = this.dpr;
+    return [(a.left - b.left) * d, (b.bottom - a.bottom) * d, b.width * d, b.height * d];
   }
 
   // ILAW: a small ring on the thick glass at a point (client px); up to ten at a time
@@ -1085,6 +1106,8 @@ class GlassStage {
     gl.uniform1i(u.uCode, 2);
     gl.uniform1i(u.uImg, 3);   // never leave it on unit 0: that is the render target (feedback loop)
     gl.uniform2f(u.uImgSize, this.imgSize[0], this.imgSize[1]);
+    const crop = this.cropNow();
+    gl.uniform4f(u.uCrop, ...crop);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -1093,6 +1116,7 @@ class GlassStage {
     gl.useProgram(this.comp.p);
     u = this.comp.u;
     gl.uniform1i(u.uBg, 0);
+    gl.uniform4f(u.uCrop, ...crop);
     gl.uniform2f(u.uRes, this.w, this.h);
     gl.uniform1f(u.uDpr, this.dpr);
     this.now = t;

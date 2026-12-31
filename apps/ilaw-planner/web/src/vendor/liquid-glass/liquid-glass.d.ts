@@ -5,6 +5,7 @@ export class GlassStage {
     gl: WebGL2RenderingContext | null;
     src: HTMLCanvasElement | null;
     kind: number;
+    behind?: HTMLElement;
     cap?: number;
     params: { refract: number; bezel: number; disp: number; frost: number; spec: number; shadow: number; tint: number };
     after?: (t: number) => void;

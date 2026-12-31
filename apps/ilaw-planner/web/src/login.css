@@ -44,6 +44,7 @@
         inset 0 0 44px 6px rgba(0, 0, 0, 0.34);
     --g-shade: rgba(0, 0, 0, 0.55);
     --g-halo: rgba(0, 0, 0, 0.7);
+    --g-cast: 0 10px 22px -6px rgba(20, 13, 5, 0.6), 0 30px 60px -16px rgba(20, 13, 5, 0.75);
     --g-menu: #1c1d21;
     --g-warn: #ffb9ac;
     --g-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -166,19 +167,33 @@
     pointer-events: none;
 }
 /* The moving stones and the solid glass: one picture behind everything (liveglass.ts). */
-.lg > canvas.gl {
+.lg > .lg-wall {
     position: fixed;
     z-index: -1;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100lvh;
-    opacity: 0;
-    transition: opacity 0.9s ease;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100lvh !important;
     pointer-events: none;
 }
-.lg[data-live='true'] > canvas.gl {
+/* The glass has its own canvas in the box, a little larger than the box because the slab leans. */
+.lg-card > canvas.gl {
+    position: absolute;
+    z-index: -1;
+    top: -40px;
+    left: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    max-width: none;
+    pointer-events: none;
+}
+.lg-wall,
+.lg-card > canvas.gl {
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+.lg[data-live='true'] :is(.lg-wall, canvas.gl) {
     opacity: 1;
 }
 .lg-slab {
@@ -195,6 +210,7 @@
 }
 .lg[data-live='true'] .lg-face {
     will-change: transform;
+    box-shadow: var(--g-cast);
     /* Keeps the leaning edge smooth. */
     outline: 1px solid transparent;
 }
