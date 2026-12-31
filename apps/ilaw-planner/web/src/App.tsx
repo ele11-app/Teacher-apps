@@ -9,7 +9,7 @@ import Ims from './Ims';
 import Activities from './Activities';
 import { DOC_CSS } from './renderPlan';
 import { receiveResults } from './lib/game';
-import { AccountGate, AccountPage } from './Account';
+import { AccountPage } from './Account';
 import AdminPage from './Admin';
 import AdminActivity from './components/AdminActivity';
 import GetApp, { onWeb } from './GetApp';
@@ -20,6 +20,7 @@ import { loadForm, saveForm } from './lib/storage';
 import { DEFAULT_FORM } from './options';
 
 const Landing = lazy(() => import('./Landing'));
+const Login = lazy(() => import('./Login'));
 
 type View = 'welcome' | 'signin' | 'signup' | 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app' | 'store' | 'activities';
 interface Route {
@@ -262,15 +263,17 @@ function App() {
 
     if (gate)
         return (
-            <AccountGate
-                create={view === 'signup'}
-                needDetails={gate === 'details'}
-                onDone={(a) => {
-                    setAccount(a);
-                    fillForm(a);
-                    setGate('');
-                }}
-            />
+            <Suspense fallback={null}>
+                <Login
+                    create={view === 'signup'}
+                    needDetails={gate === 'details'}
+                    onDone={(a) => {
+                        setAccount(a);
+                        fillForm(a);
+                        setGate('');
+                    }}
+                />
+            </Suspense>
         );
 
     return (

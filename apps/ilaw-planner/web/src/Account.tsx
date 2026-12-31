@@ -1,27 +1,18 @@
-// ILAW accounts on the teacher's side: creating an account with a DepEd email and a 6-digit code,
-// signing in, and the Account screen (details, today's use, sign out).
-import { onWeb } from './GetApp';
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, LogOut, Mail, ShieldCheck } from 'lucide-react';
+// ILAW accounts on the teacher's side: the details of an account, and the
+// Account screen (details, today's use, sign out). Signing in and creating an account are in Login.tsx.
+import { useEffect, useState } from 'react';
+import { ChevronLeft, LogOut, ShieldCheck } from 'lucide-react';
 import { GRADE_LEVELS } from './options';
 import { Chips, Field, Notice, Spinner, inputCls } from './components/ui';
 import {
     type Account,
     type Profile,
-    DEPED,
     cachedAccount,
-    clearPending,
-    isDepEd,
-    isEmail,
     ROLES,
-    signupOpen,
     myAccount,
-    pendingCode,
     saveProfile,
-    sendCode,
     signOut,
     signedInEmail,
-    verifyCode,
 } from './lib/account';
 import { credits as creditText, useCredits } from './lib/credits';
 
@@ -69,7 +60,7 @@ export const POSITIONS = [
     'School Principal',
 ];
 
-const EMPTY: Profile = { full_name: '', school: '', division: '', region: '', position: '', grades: '', subjects: '', consent: false, role: 'teacher', adult: false };
+export const EMPTY: Profile = { full_name: '', school: '', division: '', region: '', position: '', grades: '', subjects: '', consent: false, role: 'teacher', adult: false };
 
 /** What the teacher agrees to when creating an account (Data Privacy Act of 2012, RA 10173). */
 export function PrivacyNotice() {
@@ -214,245 +205,6 @@ export function missingDetails(p: Profile): string {
     if (!p.region.trim()) need.push('region');
     if (!p.position.trim()) need.push('position');
     return need.length ? 'Please fill in your ' + need.join(', ') + '.' : '';
-}
-
-function Brand({ title, note }: { title: string; note: string }) {
-    return (
-        <div className="mb-5 flex items-center gap-3">
-            <img src="./icons/mugnai.svg" alt="" width={52} height={52} className="h-12 w-12 shrink-0 rounded-2xl" />
-            <div>
-                <h1 className="text-xl font-bold text-navy">{title}</h1>
-                <p className="text-sm text-stone-500">{note}</p>
-            </div>
-        </div>
-    );
-}
-
-/**
- * Shown instead of the app until the teacher is signed in: create an account or sign in, both with
- * a 6-digit code sent to the DepEd email. Also asks for the details of an account that has none yet.
- */
-export function AccountGate({ onDone, needDetails, create }: { onDone: (a: Account) => void; needDetails?: boolean; create?: boolean }) {
-    const pend = pendingCode();
-    const [mode, setMode] = useState<'create' | 'signin'>(pend ? (pend.create ? 'create' : 'signin') : create ? 'create' : 'signin');
-    const [step, setStep] = useState<'start' | 'code' | 'details'>(needDetails ? 'details' : pend ? 'code' : 'start');
-    const [email, setEmail] = useState(pend ? pend.email : needDetails ? signedInEmail() : '');
-    const [profile, setProfile] = useState<Profile>(pend && pend.profile ? pend.profile : EMPTY);
-    const [code, setCode] = useState('');
-    const [busy, setBusy] = useState(false);
-    const [error, setError] = useState('');
-    const [note, setNote] = useState(pend ? 'We sent a 6-digit code to ' + pend.email + '.' : '');
-    const [wait, setWait] = useState(0);
-    // Whether the admin lets people without a DepEd email in.
-    const [anyone, setAnyone] = useState(false);
-    useEffect(() => {
-        void signupOpen().then(setAnyone);
-    }, []);
-    const codeRef = useRef<HTMLInputElement>(null);
-
-    useEffect(() => {
-        if (!wait) return;
-        const t = window.setTimeout(() => setWait((w) => Math.max(0, w - 1)), 1000);
-        return () => window.clearTimeout(t);
-    }, [wait]);
-    useEffect(() => {
-        if (step === 'code') codeRef.current?.focus();
-    }, [step]);
-
-    const send = async () => {
-        setError('');
-        const mail = email.trim().toLowerCase();
-        if (anyone ? !isEmail(mail) : !isDepEd(mail)) return setError(anyone ? 'Please check your email address.' : 'Use your DepEd email (ending in ' + DEPED + ').');
-        if (mode === 'create') {
-            if (anyone && !profile.adult) return setError('ILAW is only for people who are 18 years old or older.');
-            const miss = missingDetails(profile);
-            if (miss) return setError(miss);
-            if (!profile.consent) return setError('Please read the privacy notice and tick “I agree”.');
-        }
-        setBusy(true);
-        try {
-            await sendCode(mail, mode === 'create', mode === 'create' ? profile : undefined);
-            setEmail(mail);
-            setCode('');
-            setNote('We sent a 6-digit code to ' + mail + '. It can take a minute. Look in Inbox, Spam and Promotions.');
-            setWait(60);
-            setStep('code');
-        } catch (e) {
-            setError((e as Error).message);
-        } finally {
-            setBusy(false);
-        }
-    };
-
-    const verify = async () => {
-        setError('');
-        setBusy(true);
-        try {
-            await verifyCode(email, code);
-            const pending = pendingCode();
-            let a: Account;
-            if (pending && pending.create && pending.profile) a = await saveProfile(pending.profile);
-            else a = await myAccount();
-            clearPending();
-            if (!a.exists) {
-                setStep('details');
-                setNote('Welcome! Please add your details to finish your account.');
-            } else onDone(a);
-        } catch (e) {
-            setError((e as Error).message);
-        } finally {
-            setBusy(false);
-        }
-    };
-
-    const saveDetails = async () => {
-        setError('');
-        const miss = missingDetails(profile);
-        if (miss) return setError(miss);
-        if (anyone && !profile.adult) return setError('ILAW is only for people who are 18 years old or older.');
-        if (!profile.consent) return setError('Please read the privacy notice and tick “I agree”.');
-        setBusy(true);
-        try {
-            onDone(await saveProfile(profile));
-        } catch (e) {
-            setError((e as Error).message);
-        } finally {
-            setBusy(false);
-        }
-    };
-
-    const consent = (
-        <>
-            <PrivacyNotice />
-            <label className="flex items-start gap-2 text-sm text-stone-800">
-                <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-navy" checked={!!profile.consent} onChange={(e) => setProfile({ ...profile, consent: e.target.checked })} />
-                I have read the privacy notice and I agree.
-            </label>
-            {anyone && (
-                <label className="flex items-start gap-2 text-sm text-stone-800">
-                    <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-navy" checked={!!profile.adult} onChange={(e) => setProfile({ ...profile, adult: e.target.checked })} />
-                    I am 18 years old or older.
-                </label>
-            )}
-        </>
-    );
-
-    return (
-        <div className="min-h-screen bg-paper">
-            <main className="mx-auto max-w-md px-4 pb-16 pt-8">
-                <Brand title="ILAW Planner" note={step === 'details' ? 'Finish your account' : mode === 'create' ? 'Create your account' : 'Sign in to your account'} />
-                <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" aria-label="ILAW account">
-                    {step === 'start' && (
-                        <>
-                            <div className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1" role="tablist">
-                                {(['signin', 'create'] as const).map((m) => (
-                                    <button
-                                        key={m}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={mode === m}
-                                        onClick={() => {
-                                            setMode(m);
-                                            setError('');
-                                        }}
-                                        className={'rounded-lg px-3 py-2 text-sm font-semibold ' + (mode === m ? 'bg-white text-navy shadow-sm' : 'text-stone-600')}
-                                    >
-                                        {m === 'signin' ? 'Sign in' : 'Create account'}
-                                    </button>
-                                ))}
-                            </div>
-                            {mode === 'create' && <ProfileFields value={profile} onChange={setProfile} choose={anyone} />}
-                            <Field label={anyone ? 'Email' : 'DepEd email'} required htmlFor="ac-email" hint={anyone ? 'DepEd teachers: use your DepEd email to get free credits.' : 'Only DepEd emails (' + DEPED + ') can have an account.'}>
-                                <input
-                                    id="ac-email"
-                                    type="email"
-                                    inputMode="email"
-                                    autoComplete="email"
-                                    className={inputCls}
-                                    value={email}
-                                    placeholder={'juan.delacruz' + DEPED}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter' && mode === 'signin') void send();
-                                    }}
-                                />
-                            </Field>
-                            {mode === 'create' && consent}
-                            {error && <Notice tone="error">{error}</Notice>}
-                            <button type="button" disabled={busy} onClick={() => void send()} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 font-semibold text-white disabled:opacity-60">
-                                {busy ? <Spinner /> : <Mail className="h-5 w-5" />} Send my code
-                            </button>
-                            <p className="text-center text-xs text-stone-500">
-                                {mode === 'signin' ? 'New to ILAW? ' : 'Already have an account? '}
-                                <button type="button" className="font-semibold text-navy underline underline-offset-2" onClick={() => setMode(mode === 'signin' ? 'create' : 'signin')}>
-                                    {mode === 'signin' ? 'Create account' : 'Sign in'}
-                                </button>
-                            </p>
-                        </>
-                    )}
-
-                    {step === 'code' && (
-                        <>
-                            {note && <Notice>{note}</Notice>}
-                            <Field label="6-digit code" htmlFor="ac-code">
-                                <input
-                                    id="ac-code"
-                                    ref={codeRef}
-                                    className={inputCls + ' text-center text-2xl font-bold tracking-[0.5em]'}
-                                    inputMode="numeric"
-                                    autoComplete="one-time-code"
-                                    maxLength={10}
-                                    value={code}
-                                    placeholder="••••••"
-                                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-                                    onKeyDown={(e) => {
-                                        if (e.key === 'Enter') void verify();
-                                    }}
-                                />
-                            </Field>
-                            {error && <Notice tone="error">{error}</Notice>}
-                            <button type="button" disabled={busy || code.length < 6} onClick={() => void verify()} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 font-semibold text-white disabled:opacity-60">
-                                {busy && <Spinner />} {mode === 'create' ? 'Create my account' : 'Sign in'}
-                            </button>
-                            <div className="flex flex-wrap justify-between gap-2 text-sm">
-                                <button type="button" disabled={busy || wait > 0} className="font-semibold text-navy underline underline-offset-2 disabled:text-stone-400 disabled:no-underline" onClick={() => void send()}>
-                                    {wait > 0 ? 'Send a new code (' + wait + ' s)' : 'Send a new code'}
-                                </button>
-                                <button
-                                    type="button"
-                                    className="text-stone-600 underline underline-offset-2"
-                                    onClick={() => {
-                                        clearPending();
-                                        setStep('start');
-                                        setError('');
-                                    }}
-                                >
-                                    Use a different email
-                                </button>
-                            </div>
-                        </>
-                    )}
-
-                    {step === 'details' && (
-                        <>
-                            {note && <Notice>{note}</Notice>}
-                            <ProfileFields value={profile} onChange={setProfile} email={email} choose={anyone} />
-                            {consent}
-                            {error && <Notice tone="error">{error}</Notice>}
-                            <button type="button" disabled={busy} onClick={() => void saveDetails()} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 font-semibold text-white disabled:opacity-60">
-                                {busy && <Spinner />} Save and continue
-                            </button>
-                        </>
-                    )}
-                </section>
-                {onWeb() && step === 'start' && (
-                    <a href="#/app" className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-navy shadow-sm hover:border-navy">
-                        <img src="./icons/getapp.svg" alt="" width={28} height={28} className="h-7 w-7" /> Get the Android app
-                    </a>
-                )}
-            </main>
-        </div>
-    );
 }
 
 /** Home → Account: the teacher's details (editable), what the admin allows, today's lesson plans, sign out. */
