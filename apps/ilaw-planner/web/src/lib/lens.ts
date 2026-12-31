@@ -108,8 +108,11 @@ export function paintSlab(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
                 dark = 0.32 * steep * t * 4 * (1 - Math.min(1, Math.abs(face) * 1.5));
             }
             for (let c = 0; c < 3; c++) {
-                const seen = f >= 1 ? b[i + c] : at(x - bendX * spread[c], y - bendY * spread[c], c) * (1 - f) + b[i + c] * f;
+                let seen = f >= 1 ? b[i + c] : at(x - bendX * spread[c], y - bendY * spread[c], c) * (1 - f) + b[i + c] * f;
                 // A little brighter and clearer than the background, as light gathers in the glass; then the smoke in it.
+                // A bright line squeezed into the edge would show as a hard speck.
+                const top = b[i + c] + 28;
+                if (seen > top) seen = top + (seen - top) * 0.12;
                 const v = ((seen * 1.6 - 127.5) * 1.1 + 127.5) * 0.58 + 6;
                 o[i + c] = v * (1 - Math.min(0.86, dark)) + (255 - v) * Math.min(0.86, light);
             }
