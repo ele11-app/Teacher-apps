@@ -107,7 +107,6 @@ function Glass({ busy }: { busy: RefObject<boolean> }) {
     return (
         <>
             <canvas ref={canvas} className="lg-slab" data-ready={ready} aria-hidden="true" />
-            <i className="lg-rim" aria-hidden="true" />
         </>
     );
 }
@@ -139,6 +138,26 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
     const card = useRef<HTMLDivElement>(null);
     const hello = useRef<HTMLDivElement>(null);
     const moving = useRef(false);
+    const slab = useRef<HTMLElement>(null);
+    const face = useRef<HTMLDivElement>(null);
+    const [big] = useState(wide);
+    // The moving stones and the solid glass, once they are loaded. Until then, and on a slow or old device: the still picture.
+    const [live, setLive] = useState(false);
+    useEffect(() => {
+        const memory = (navigator as { deviceMemory?: number }).deviceMemory;
+        if (calm() || (memory && memory < 3)) return;
+        let stop: (() => void) | undefined;
+        let gone = false;
+        import('./lib/liveglass')
+            .then((m) => {
+                if (!gone) stop = m.startLiveGlass(page.current!, slab.current!, face.current!, () => setLive(true), () => setLive(false));
+            })
+            .catch(() => setLive(false));
+        return () => {
+            gone = true;
+            stop?.();
+        };
+    }, []);
 
     /** Where the light glass starts (a) and ends (b): left to right on a wide screen, top to bottom on a phone. */
     const place = (m: Mode) => {
@@ -332,7 +351,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
     const go = step === 'code' ? (mode === 'create' ? 'Create my account' : 'Sign in') : mode === 'signin' ? 'Send my code' : part < 2 ? 'Continue' : step === 'details' ? 'Save and continue' : 'Send my code';
 
     return (
-        <div className="lg" ref={page}>
+        <div className="lg" ref={page} data-live={live}>
             <picture className="lg-stone" aria-hidden="true">
                 <source media="(max-width: 859px)" srcSet="./login/slabs-phone.webp" />
                 <img src="./login/slabs.webp" alt="" />
@@ -345,198 +364,212 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
             <main>
                 <div className="lg-card" ref={card} data-mode={mode}>
                     <Glass busy={moving} />
-                    <i className="lg-pane" aria-hidden="true" />
-                    <i className="lg-edge lg-edge-a" aria-hidden="true" />
-                    <i className="lg-edge lg-edge-b" aria-hidden="true" />
+                    <i
+                        className="lg-solid"
+                        ref={slab}
+                        data-glass="thick"
+                        data-ripple="0.12"
+                        data-refract={big ? 100 : 60}
+                        data-bezel={big ? 44 : 26}
+                        data-mag="1.12"
+                        data-tint="10,10,10,.36"
+                        aria-hidden="true"
+                    />
+                    <div className="lg-face" ref={face}>
+                        <i className="lg-rim" aria-hidden="true" />
+                        <i className="lg-pane" aria-hidden="true" />
+                        <i className="lg-edge lg-edge-a" aria-hidden="true" />
+                        <i className="lg-edge lg-edge-b" aria-hidden="true" />
 
-                    <form className="lg-form" onSubmit={next} noValidate aria-label="ILAW account">
-                        <div className="lg-body" key={mode + step + part}>
-                            <h1>
-                                {step === 'code' ? 'Enter your code' : mode === 'signin' ? 'Sign in' : step === 'details' ? 'Your details' : 'Create account'}
-                                {mode === 'create' && step !== 'code' && <span>{part + 1} of 3</span>}
-                            </h1>
+                        <form className="lg-form" onSubmit={next} noValidate aria-label="ILAW account">
+                            <div className="lg-body" key={mode + step + part}>
+                                <h1>
+                                    {step === 'code' ? 'Enter your code' : mode === 'signin' ? 'Sign in' : step === 'details' ? 'Your details' : 'Create account'}
+                                    {mode === 'create' && step !== 'code' && <span>{part + 1} of 3</span>}
+                                </h1>
 
-                            {step === 'code' && (
-                                <OTPInput
-                                    id="ac-code"
-                                    aria-label="6-digit code"
-                                    autoFocus
-                                    maxLength={6}
-                                    pattern={REGEXP_ONLY_DIGITS}
-                                    inputMode="numeric"
-                                    autoComplete="one-time-code"
-                                    value={code}
-                                    onChange={setCode}
-                                    onComplete={(v: string) => void verify(v)}
-                                    disabled={busy}
-                                    containerClassName="lg-otp"
-                                    render={({ slots }) =>
-                                        slots.map((s, i) => (
-                                            <span key={i} data-on={s.isActive}>
-                                                {s.char}
-                                                {s.hasFakeCaret && <i />}
-                                            </span>
-                                        ))
-                                    }
-                                />
-                            )}
+                                {step === 'code' && (
+                                    <OTPInput
+                                        id="ac-code"
+                                        aria-label="6-digit code"
+                                        autoFocus
+                                        maxLength={6}
+                                        pattern={REGEXP_ONLY_DIGITS}
+                                        inputMode="numeric"
+                                        autoComplete="one-time-code"
+                                        value={code}
+                                        onChange={setCode}
+                                        onComplete={(v: string) => void verify(v)}
+                                        disabled={busy}
+                                        containerClassName="lg-otp"
+                                        render={({ slots }) =>
+                                            slots.map((s, i) => (
+                                                <span key={i} data-on={s.isActive}>
+                                                    {s.char}
+                                                    {s.hasFakeCaret && <i />}
+                                                </span>
+                                            ))
+                                        }
+                                    />
+                                )}
 
-                            {step !== 'code' && mode === 'signin' && mailLine}
+                                {step !== 'code' && mode === 'signin' && mailLine}
 
-                            {step !== 'code' && mode === 'create' && part === 0 && (
-                                <>
-                                    {anyone && (
-                                        <div role="radiogroup" aria-label="I am a" className="lg-chips">
-                                            {ROLES.map((r) => (
-                                                <button
-                                                    key={r.id}
-                                                    type="button"
-                                                    role="radio"
-                                                    title={r.note}
-                                                    aria-checked={(profile.role || 'teacher') === r.id}
-                                                    onClick={() => setProfile({ ...profile, role: r.id, position: '', grades: '', subjects: '' })}
-                                                >
-                                                    {r.name}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    )}
-                                    {text(User, 'ac-name', 'Full name', 'full_name', 'name')}
-                                    {mailLine}
-                                </>
-                            )}
-                            {step !== 'code' && mode === 'create' && part === 1 && (
-                                <>
-                                    {text(Building2, 'ac-school', student ? 'College or university' : 'School', 'school')}
-                                    {student ? (
-                                        <>
-                                            {text(BookOpen, 'ac-course', 'Course', 'subjects')}
-                                            <Pick icon={GraduationCap} id="ac-year" label="Year level" value={profile.position} options={YEARS} onChange={(v) => set('position', v)} />
-                                        </>
-                                    ) : (
-                                        <>
-                                            {text(MapPin, 'ac-div', 'Division', 'division')}
-                                            <Pick icon={Map} id="ac-region" label="Region" value={profile.region} options={REGIONS} onChange={(v) => set('region', v)} />
-                                            <Pick
-                                                icon={Briefcase}
-                                                id="ac-pos"
-                                                label="Position"
-                                                value={otherPos ? 'Other (type it)' : profile.position}
-                                                options={[...POSITIONS, 'Other (type it)']}
-                                                onChange={(v) => {
-                                                    const o = v === 'Other (type it)';
-                                                    setOtherPos(o);
-                                                    set('position', o ? '' : v);
-                                                }}
-                                            />
-                                            {otherPos && text(Briefcase, 'ac-pos-other', 'Your position', 'position')}
-                                        </>
-                                    )}
-                                </>
-                            )}
-                            {step !== 'code' && mode === 'create' && part === 2 && (
-                                <>
-                                    {!student && (
-                                        <>
-                                            <div role="group" aria-label="Grade levels you teach" className="lg-grades">
-                                                <p>Grade levels you teach</p>
-                                                <div className="lg-chips">
-                                                    {GRADE_LEVELS.map((g) => (
-                                                        <button
-                                                            key={g}
-                                                            type="button"
-                                                            aria-pressed={grades.includes(g)}
-                                                            aria-label={g}
-                                                            onClick={() => set('grades', GRADE_LEVELS.filter((x) => (x === g ? !grades.includes(g) : grades.includes(x))).join(', '))}
-                                                        >
-                                                            {g.replace(/^Grade /, '')}
-                                                        </button>
-                                                    ))}
-                                                </div>
+                                {step !== 'code' && mode === 'create' && part === 0 && (
+                                    <>
+                                        {anyone && (
+                                            <div role="radiogroup" aria-label="I am a" className="lg-chips">
+                                                {ROLES.map((r) => (
+                                                    <button
+                                                        key={r.id}
+                                                        type="button"
+                                                        role="radio"
+                                                        title={r.note}
+                                                        aria-checked={(profile.role || 'teacher') === r.id}
+                                                        onClick={() => setProfile({ ...profile, role: r.id, position: '', grades: '', subjects: '' })}
+                                                    >
+                                                        {r.name}
+                                                    </button>
+                                                ))}
                                             </div>
-                                            {text(BookOpen, 'ac-subj', 'Subjects, separated by commas', 'subjects')}
-                                        </>
-                                    )}
-                                    <div className="lg-privacy" tabIndex={0} role="region" aria-label="Privacy notice">
-                                        <PrivacyNotice />
-                                    </div>
-                                    <label className="lg-tick">
-                                        <input type="checkbox" checked={!!profile.consent} onChange={(e) => setProfile({ ...profile, consent: e.target.checked })} />
-                                        I have read the privacy notice and I agree.
-                                    </label>
-                                    {anyone && (
+                                        )}
+                                        {text(User, 'ac-name', 'Full name', 'full_name', 'name')}
+                                        {mailLine}
+                                    </>
+                                )}
+                                {step !== 'code' && mode === 'create' && part === 1 && (
+                                    <>
+                                        {text(Building2, 'ac-school', student ? 'College or university' : 'School', 'school')}
+                                        {student ? (
+                                            <>
+                                                {text(BookOpen, 'ac-course', 'Course', 'subjects')}
+                                                <Pick icon={GraduationCap} id="ac-year" label="Year level" value={profile.position} options={YEARS} onChange={(v) => set('position', v)} />
+                                            </>
+                                        ) : (
+                                            <>
+                                                {text(MapPin, 'ac-div', 'Division', 'division')}
+                                                <Pick icon={Map} id="ac-region" label="Region" value={profile.region} options={REGIONS} onChange={(v) => set('region', v)} />
+                                                <Pick
+                                                    icon={Briefcase}
+                                                    id="ac-pos"
+                                                    label="Position"
+                                                    value={otherPos ? 'Other (type it)' : profile.position}
+                                                    options={[...POSITIONS, 'Other (type it)']}
+                                                    onChange={(v) => {
+                                                        const o = v === 'Other (type it)';
+                                                        setOtherPos(o);
+                                                        set('position', o ? '' : v);
+                                                    }}
+                                                />
+                                                {otherPos && text(Briefcase, 'ac-pos-other', 'Your position', 'position')}
+                                            </>
+                                        )}
+                                    </>
+                                )}
+                                {step !== 'code' && mode === 'create' && part === 2 && (
+                                    <>
+                                        {!student && (
+                                            <>
+                                                <div role="group" aria-label="Grade levels you teach" className="lg-grades">
+                                                    <p>Grade levels you teach</p>
+                                                    <div className="lg-chips">
+                                                        {GRADE_LEVELS.map((g) => (
+                                                            <button
+                                                                key={g}
+                                                                type="button"
+                                                                aria-pressed={grades.includes(g)}
+                                                                aria-label={g}
+                                                                onClick={() => set('grades', GRADE_LEVELS.filter((x) => (x === g ? !grades.includes(g) : grades.includes(x))).join(', '))}
+                                                            >
+                                                                {g.replace(/^Grade /, '')}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                                {text(BookOpen, 'ac-subj', 'Subjects, separated by commas', 'subjects')}
+                                            </>
+                                        )}
+                                        <div className="lg-privacy" tabIndex={0} role="region" aria-label="Privacy notice">
+                                            <PrivacyNotice />
+                                        </div>
                                         <label className="lg-tick">
-                                            <input type="checkbox" checked={!!profile.adult} onChange={(e) => setProfile({ ...profile, adult: e.target.checked })} />I am 18 years old or older.
+                                            <input type="checkbox" checked={!!profile.consent} onChange={(e) => setProfile({ ...profile, consent: e.target.checked })} />
+                                            I have read the privacy notice and I agree.
                                         </label>
-                                    )}
-                                </>
-                            )}
+                                        {anyone && (
+                                            <label className="lg-tick">
+                                                <input type="checkbox" checked={!!profile.adult} onChange={(e) => setProfile({ ...profile, adult: e.target.checked })} />I am 18 years old or older.
+                                            </label>
+                                        )}
+                                    </>
+                                )}
 
-                            {error && (
-                                <p role="alert" className="lg-error">
-                                    {error}
-                                </p>
-                            )}
-                            <div className="lg-row">
-                                {mode === 'create' && step !== 'code' && part > 0 && (
-                                    <button type="button" className="lg-btn lg-back" aria-label="Back" onClick={() => turn(part - 1)}>
-                                        <ChevronLeft aria-hidden="true" />
+                                {error && (
+                                    <p role="alert" className="lg-error">
+                                        {error}
+                                    </p>
+                                )}
+                                <div className="lg-row">
+                                    {mode === 'create' && step !== 'code' && part > 0 && (
+                                        <button type="button" className="lg-btn lg-back" aria-label="Back" onClick={() => turn(part - 1)}>
+                                            <ChevronLeft aria-hidden="true" />
+                                        </button>
+                                    )}
+                                    <button type="submit" className="lg-btn lg-main" disabled={busy} aria-busy={busy}>
+                                        {busy ? 'Please wait…' : go}
+                                    </button>
+                                </div>
+                                {step === 'start' && part === 0 && (
+                                    <p className="lg-small">
+                                        {mode === 'signin' ? 'No password needed. We email you a 6-digit code.' : anyone ? 'DepEd teachers: use your DepEd email to get free credits.' : 'Only DepEd emails (' + DEPED + ') can have an account.'}
+                                    </p>
+                                )}
+                                {step === 'code' && (
+                                    <button type="button" className="lg-link" disabled={busy || wait > 0} onClick={() => void send()}>
+                                        {wait > 0 ? 'Send a new code (' + wait + ' s)' : 'Send a new code'}
                                     </button>
                                 )}
-                                <button type="submit" className="lg-btn lg-main" disabled={busy} aria-busy={busy}>
-                                    {busy ? 'Please wait…' : go}
-                                </button>
                             </div>
-                            {step === 'start' && part === 0 && (
-                                <p className="lg-small">
-                                    {mode === 'signin' ? 'No password needed. We email you a 6-digit code.' : anyone ? 'DepEd teachers: use your DepEd email to get free credits.' : 'Only DepEd emails (' + DEPED + ') can have an account.'}
-                                </p>
-                            )}
-                            {step === 'code' && (
-                                <button type="button" className="lg-link" disabled={busy || wait > 0} onClick={() => void send()}>
-                                    {wait > 0 ? 'Send a new code (' + wait + ' s)' : 'Send a new code'}
-                                </button>
-                            )}
-                        </div>
-                    </form>
+                        </form>
 
-                    <div className="lg-hello" ref={hello}>
-                        <div className="lg-body" key={mode + step + part}>
-                            <h2>{step === 'code' ? 'Check your email' : step === 'details' ? 'Almost there!' : mode === 'signin' ? 'Hello, teacher!' : part === 1 ? 'Your school' : part === 2 ? 'Last step!' : 'Welcome back!'}</h2>
-                            <p>
-                                {step === 'code' ? (
-                                    <>
-                                        We sent a code to <b>{email}</b>. It can take a minute. Look in Inbox, Spam and Promotions.
-                                    </>
-                                ) : step === 'details' ? (
-                                    'Add your details to finish your ILAW account.'
-                                ) : mode === 'signin' ? (
-                                    'New to ILAW? Create your account and start your first lesson plan.'
-                                ) : part === 1 ? (
-                                    'ILAW puts these details in your lesson plans for you.'
-                                ) : part === 2 ? (
-                                    'Choose your grade levels, then read the privacy notice.'
-                                ) : (
-                                    'Already have an account? Sign in with your email.'
+                        <div className="lg-hello" ref={hello}>
+                            <div className="lg-body" key={mode + step + part}>
+                                <h2>{step === 'code' ? 'Check your email' : step === 'details' ? 'Almost there!' : mode === 'signin' ? 'Hello, teacher!' : part === 1 ? 'Your school' : part === 2 ? 'Last step!' : 'Welcome back!'}</h2>
+                                <p>
+                                    {step === 'code' ? (
+                                        <>
+                                            We sent a code to <b>{email}</b>. It can take a minute. Look in Inbox, Spam and Promotions.
+                                        </>
+                                    ) : step === 'details' ? (
+                                        'Add your details to finish your ILAW account.'
+                                    ) : mode === 'signin' ? (
+                                        'New to ILAW? Create your account and start your first lesson plan.'
+                                    ) : part === 1 ? (
+                                        'ILAW puts these details in your lesson plans for you.'
+                                    ) : part === 2 ? (
+                                        'Choose your grade levels, then read the privacy notice.'
+                                    ) : (
+                                        'Already have an account? Sign in with your email.'
+                                    )}
+                                </p>
+                                {step !== 'details' && (step === 'code' || part === 0) && (
+                                    <button
+                                        type="button"
+                                        className="lg-btn"
+                                        disabled={busy}
+                                        onClick={() => {
+                                            if (step !== 'code') return swap(mode === 'signin' ? 'create' : 'signin');
+                                            clearPending();
+                                            setStep('start');
+                                            setPart(0);
+                                            setError('');
+                                        }}
+                                    >
+                                        {step === 'code' ? 'Use a different email' : mode === 'signin' ? 'Create account' : 'Sign in'}
+                                        {step !== 'code' && <ArrowRight aria-hidden="true" />}
+                                    </button>
                                 )}
-                            </p>
-                            {step !== 'details' && (step === 'code' || part === 0) && (
-                                <button
-                                    type="button"
-                                    className="lg-btn"
-                                    disabled={busy}
-                                    onClick={() => {
-                                        if (step !== 'code') return swap(mode === 'signin' ? 'create' : 'signin');
-                                        clearPending();
-                                        setStep('start');
-                                        setPart(0);
-                                        setError('');
-                                    }}
-                                >
-                                    {step === 'code' ? 'Use a different email' : mode === 'signin' ? 'Create account' : 'Sign in'}
-                                    {step !== 'code' && <ArrowRight aria-hidden="true" />}
-                                </button>
-                            )}
+                            </div>
                         </div>
                     </div>
                 </div>
