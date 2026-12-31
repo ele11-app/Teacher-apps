@@ -10,7 +10,8 @@ import './login.css';
 import { EMPTY, POSITIONS, PrivacyNotice, REGIONS, missingDetails } from './Account';
 import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
-import { GLASS, PICTURES, THEME, makeBackdrop } from './lib/backdrop';
+import { GLASS, PICTURES, THEME } from './lib/backdrop';
+import { mayMove, openSky } from './lib/sky';
 import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
@@ -112,7 +113,7 @@ function Glass({ busy }: { busy: RefObject<boolean> }) {
     );
 }
 
-export default function Login({ onDone, needDetails, create }: { onDone: (a: Account) => void; needDetails?: boolean; create?: boolean }) {
+export default function Login({ onDone, needDetails, create, look }: { onDone: (a: Account | null) => void; needDetails?: boolean; create?: boolean; /** Only looking at the page: nothing is sent, the button opens Home. */ look?: boolean }) {
     const pend = pendingCode();
     const [mode, setMode] = useState<Mode>(needDetails ? 'create' : pend ? (pend.create ? 'create' : 'signin') : create ? 'create' : 'signin');
     const [step, setStep] = useState<'start' | 'code' | 'details'>(needDetails ? 'details' : pend ? 'code' : 'start');
@@ -139,25 +140,21 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
     const card = useRef<HTMLDivElement>(null);
     const hello = useRef<HTMLDivElement>(null);
     const moving = useRef(false);
-    const slab = useRef<HTMLElement>(null);
-    const face = useRef<HTMLDivElement>(null);
+    const stopGlass = useRef<(() => void) | undefined>(undefined);
     const [big] = useState(wide);
     // The moving stones and the solid glass, once they are loaded. Until then, and on a slow or old device: the still picture.
     const [live, setLive] = useState(false);
     useEffect(() => {
-        const memory = (navigator as { deviceMemory?: number }).deviceMemory;
-        if (calm() || (memory && memory < 3)) return;
-        let stop: (() => void) | undefined;
+        if (!mayMove()) return;
         let gone = false;
-        Promise.all([import('./lib/liveglass'), makeBackdrop(THEME, window.innerWidth < 860)])
-            .then(([m, wall]) => {
-                if (gone) wall.dispose();
-                else stop = m.startLiveGlass(wall, page.current!, slab.current!, face.current!, () => setLive(true), () => setLive(false));
+        Promise.all([import('./lib/glass'), openSky(THEME, true)])
+            .then(([m, sky]) => {
+                if (!gone) stopGlass.current = m.startGlass(sky, card.current!, { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => setLive(false) });
             })
             .catch(() => setLive(false));
         return () => {
             gone = true;
-            stop?.();
+            stopGlass.current?.();
         };
     }, []);
 
@@ -296,13 +293,21 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
             setWait(60);
             setStep('code');
         });
+    /** Signed in: the box lifts away, the wind takes the pages out of the books, and Home comes in between them. */
+    const depart = (a: Account | null) => {
+        if (!live || calm()) return onDone(a);
+        moving.current = true;
+        void openSky(THEME).then((sky) => sky.blow());
+        gsap.to('.lg-top, .lg-app', { opacity: 0, duration: 0.35 });
+        gsap.to(card.current, { y: -70, scale: 0.95, opacity: 0, duration: 0.65, ease: 'power2.in', onComplete: () => onDone(a) });
+    };
     const verify = (typed = code) =>
         run(async () => {
             await verifyCode(email, typed);
             const pending = pendingCode();
             const a = pending && pending.create && pending.profile ? await saveProfile(pending.profile) : await myAccount();
             clearPending();
-            if (a.exists) return onDone(a);
+            if (a.exists) return depart(a);
             setMode('create');
             setPart(0);
             setStep('details');
@@ -311,6 +316,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
     const next = (e: FormEvent) => {
         e.preventDefault();
         if (busy || moving.current) return;
+        if (look) return depart(null);
         if (step === 'code') return code.length < 6 ? setError('Please type the 6-digit code.') : void verify();
         if (mode === 'signin') {
             const bad = badMail();
@@ -326,7 +332,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
         if (part === 1) return turn(2);
         const no = consentMissing();
         if (no) return setError(no);
-        if (step === 'details') return void run(async () => onDone(await saveProfile(profile)));
+        if (step === 'details') return void run(async () => depart(await saveProfile(profile)));
         void send();
     };
 
@@ -364,11 +370,10 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
                 </a>
             </header>
             <main>
-                <div className="lg-card" ref={card} data-mode={mode}>
+                <div className="lg-card gl" ref={card} data-mode={mode}>
                     <Glass busy={moving} />
                     <i
                         className="lg-solid"
-                        ref={slab}
                         data-glass="thick"
                         data-ripple="0.12"
                         data-refract={big ? 100 : 60}
@@ -378,7 +383,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
                         data-frost={GLASS[THEME].frost}
                         aria-hidden="true"
                     />
-                    <div className="lg-face" ref={face}>
+                    <div className="lg-face gl-face">
                         <i className="lg-rim" aria-hidden="true" />
                         <i className="lg-pane" aria-hidden="true" />
                         <i className="lg-edge lg-edge-a" aria-hidden="true" />

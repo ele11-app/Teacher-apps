@@ -11,6 +11,6 @@ export class GlassStage {
     after?: (t: number) => void;
     stateOf(el: Element): { rx: number; ry: number };
     tap(el: Element, x: number, y: number): void;
-    drop(el: Element, x: number, y: number, strength: number): void;
+    drop(x: number, y: number, strength: number): void;
     render(t: number): void;
 }

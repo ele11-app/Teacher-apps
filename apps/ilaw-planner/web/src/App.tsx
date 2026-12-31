@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Generator from './Generator';
 import Home from './Home';
-import type { AppStatus } from './Home';
+import type { AppStatus, NewLesson } from './Home';
 import Plans from './Plans';
 import Creator from './Creator';
 import Panindutai from './Panindutai';
@@ -125,6 +125,8 @@ function App() {
     // Objectives or a plan that finished while the teacher was on another screen.
     const [ready, setReady] = useState<'' | 'review' | 'ready'>('');
     const [opening, setOpening] = useState<{ x: number; y: number } | null>(null);
+    /** A new lesson, begun on Home. */
+    const [make, setMake] = useState<(NewLesson & { n: number }) | null>(null);
     const [openRequest, setOpenRequest] = useState<{ id: string; n: number } | null>(null);
     // Changes when a plan is deleted in Lesson Plans, so MugnAi reads its saved plans again.
     const [plansVersion, setPlansVersion] = useState(0);
@@ -181,7 +183,7 @@ function App() {
             window.scrollTo(0, 0);
         }
         // The page behind the home screen's wallpaper (seen when a phone bounces at the edges).
-        document.body.style.backgroundColor = view === 'home' ? '#0c1626' : '';
+        document.body.style.backgroundColor = view === 'home' ? '#f3e7d1' : '';
     }, [view, route.path.join('/')]);
 
     const stageRef = useRef(stage);
@@ -262,13 +264,16 @@ function App() {
         );
 
     // #/signin/look: the login page, for someone who is signed in and only wants to see it.
-    if (gate || (view === 'signin' && route.path[0] === 'look'))
+    const look = !gate && view === 'signin' && route.path[0] === 'look';
+    if (gate || look)
         return (
             <Suspense fallback={null}>
                 <Login
                     create={view === 'signup'}
+                    look={look}
                     needDetails={gate === 'details'}
                     onDone={(a) => {
+                        if (!a) return go('#/home');
                         setAccount(a);
                         fillForm(a);
                         setGate('');
@@ -284,6 +289,13 @@ function App() {
             {(view === 'home' || view === 'signin' || view === 'signup') && (
                 <Home
                     onPlan={openPlan}
+                    onMake={(w) => {
+                        scrollY.current = 0;
+                        setOpening(null);
+                        setMake({ ...w, n: Date.now() });
+                        go('#/mugnai');
+                    }}
+                    prices={credit ? credit.prices : undefined}
                     credits={credit ? credit.credits : undefined}
                     name={account && account.full_name ? account.full_name : undefined}
                     apps={(
@@ -391,6 +403,7 @@ function App() {
                         backLabel={from.startsWith('#/plans') ? 'Lesson Plans' : from.startsWith('#/panindutai') ? 'PanindutAi' : 'Home'}
                         onStage={onStage}
                         openRequest={openRequest}
+                        make={make}
                         plansVersion={plansVersion}
                     />
                 </div>

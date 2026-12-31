@@ -166,16 +166,15 @@
     border-radius: inherit;
     pointer-events: none;
 }
-/* The moving stones and the solid glass: one picture behind everything (liveglass.ts). */
-.lg > .lg-wall {
-    position: fixed;
-    z-index: -1;
-    top: 0;
-    left: 0;
-    width: 100% !important;
-    height: 100vh !important;
-    height: 100lvh !important;
-    pointer-events: none;
+/* When the moving background (sky.ts) runs, the still picture lets it through. */
+.lg .lg-stone img {
+    transition: opacity 0.9s ease;
+}
+.lg[data-live='true'] {
+    background: none;
+}
+.lg[data-live='true'] .lg-stone img {
+    opacity: 0;
 }
 /* The glass has its own canvas in the box, a little larger than the box because the slab leans. */
 .lg-card > canvas.gl {
@@ -188,12 +187,11 @@
     max-width: none;
     pointer-events: none;
 }
-.lg-wall,
 .lg-card > canvas.gl {
     opacity: 0;
     transition: opacity 0.9s ease;
 }
-.lg[data-live='true'] :is(.lg-wall, canvas.gl) {
+.lg[data-live='true'] canvas.gl {
     opacity: 1;
 }
 .lg-slab {

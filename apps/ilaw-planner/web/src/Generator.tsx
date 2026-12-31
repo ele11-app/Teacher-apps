@@ -320,6 +320,7 @@ export default function Generator({
     onStage,
     openRequest = null,
     plansVersion = 0,
+    make = null,
 }: {
     onHome?: () => void;
     /** Where the back button goes: the home screen or the Lesson Plans app. */
@@ -329,6 +330,8 @@ export default function Generator({
     openRequest?: { id: string; n: number } | null;
     /** Changes when the Lesson Plans app deleted a plan. */
     plansVersion?: number;
+    /** A new lesson begun on Home: its topic, sessions and extras go into the form (n changes on each request). */
+    make?: { topic: string; sessions: number; slides: boolean; ims: boolean; n: number } | null;
 } = {}) {
     const [form, setFormState] = useState<FormState>(initialForm);
     const [bow, setBowState] = useState<BowState>(initialBow);
@@ -2490,6 +2493,25 @@ export default function Generator({
         else setToast('That plan is no longer saved on this device.');
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [openRequest]);
+
+    const madeRequest = useRef(0);
+    useEffect(() => {
+        if (!make || make.n === madeRequest.current) return;
+        madeRequest.current = make.n;
+        if (stage === 'framing' || stage === 'building') {
+            setToast('MugnAi is still making a plan. Start the new one when it is done.');
+            return;
+        }
+        setStage('form');
+        setForm((f) => {
+            const topic = make.topic.trim();
+            // Another topic: the old competency does not belong to it.
+            const next = topic && topic !== f.topic ? { ...f, ...NO_COMPETENCY, topic, lessonTitle: '' } : f;
+            return { ...withSessions(next, make.sessions), withSlides: make.slides, withIms: make.ims };
+        });
+        window.scrollTo({ top: 0 });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [make]);
 
     // A plan deleted in the Lesson Plans app: the list is read again, and the open plan, if it was that one, is
     // saved as a new plan next time.

@@ -16,7 +16,7 @@
 // traced through a real slab (magnifies, mirrors at the rim, tilts in 3D, ripples). See SKILL.md.
 
 const DPR_CAP = 1.75;
-const MAX_P = 24, MAX_F = 16, MAX_L = 12, MAX_K = 6;
+const MAX_P = 2, MAX_F = 2, MAX_L = 2, MAX_K = 16;   // ILAW: only thick slabs, but more of them (the sum must stay small for old phones)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // backdrop kinds, usable by name in data-backdrop / data-tile
@@ -422,7 +422,7 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
   for (int j = 0; j < 10; j++) {
     vec4 W = uDrop[j];
     if (W.w <= 0.) continue;
-    vec2 v = p - W.xy; float r = length(v) + 1e-3, x = (r - W.z * 200. * uDpr) / (15. * uDpr);
+    vec2 v = p - (W.xy - R.xy); float r = length(v) + 1e-3, x = (r - W.z * 200. * uDpr) / (15. * uDpr);
     float amp = W.w * exp(-W.z * 1.5) * exp(-x * x * .1) * smoothstep(0., 18. * uDpr, r);
     rip += v / r * amp * cos(x * 1.9);
     high += amp * sin(x * 1.9);
@@ -489,9 +489,14 @@ vec3 blobGlass(vec2 px, vec2 bq, float rr, float rl){
 void main(){
   vec2 px = gl_FragCoord.xy;
   if (uCrop.z > 0.) {   // ILAW: only the slab is painted; the page shows around it
-    vec2 p; mat3 M; vec3 d;
-    float sd = uNK > 0 ? thickHit(0, px, p, M, d) : 1e3, a = clamp(.5 - sd, 0., 1.);
-    o = a > 0. ? vec4(clamp(thickGlass(0, px, p, M, d, sd), 0., 1.) * a, a) : vec4(0.);
+    o = vec4(0.);
+    for (int i = 0; i < ${MAX_K}; i++) {
+      if (i >= uNK) break;
+      if (any(greaterThan(abs(px - uKR[i].xy), uKR[i].zw + 34. * uDpr))) continue;
+      vec2 p; mat3 M; vec3 d;
+      float sd = thickHit(i, px, p, M, d), a = clamp(.5 - sd, 0., 1.);
+      if (a > 0.) { a *= uKA[i].w; if (a > 0.) o = vec4(clamp(thickGlass(i, px, p, M, d, sd), 0., 1.) * a, a); break; }
+    }
     return;
   }
   vec3 c = sceneAt(px);
@@ -976,15 +981,15 @@ class GlassStage {
     return [(a.left - b.left) * d, (b.bottom - a.bottom) * d, b.width * d, b.height * d];
   }
 
-  // ILAW: a small ring on the thick glass at a point (client px); up to ten at a time
-  drop(el, x, y, strength) {
+  // ILAW: a small ring on the glass at a point (client px); up to ten at a time
+  drop(x, y, strength) {
     if (reduced) return;
-    const r = el.getBoundingClientRect(), d = this.dpr || 1;
-    this.drops = [...(this.drops || []).slice(-9), [(x - r.left - r.width / 2) * d, (r.top + r.height / 2 - y) * d, this.now, strength]];
+    const r = this.canvas.getBoundingClientRect(), d = this.dpr || 1;
+    this.drops = [...(this.drops || []).slice(-9), [(x - r.left) * d, (y - r.top) * d, this.now, strength]];
   }
   dropsAt(t) {
     const out = new Float32Array(40);
-    (this.drops || []).forEach(([x, y, at, k], i) => { if (t - at < 2.4) out.set([x, y, Math.max(0, t - at), k], i * 4); });
+    (this.drops || []).forEach(([x, y, at, k], i) => { if (t - at < 2.4) out.set([x, this.h - y, Math.max(0, t - at), k], i * 4); });
     return out;
   }
 
@@ -1029,7 +1034,7 @@ class GlassStage {
         K.P.push(ds.refract ? +ds.refract * k : hmin * .5, ds.bezel ? +ds.bezel * k : hmin * .28, +ds.mag || 1.35, rad);
         K.T.push(...rgba(ds.tint));
         K.Q.push(s.rx, s.ry, s.tx, s.ty);
-        K.A.push(age, age < 4 ? +ds.ripple || 1 : 0, +ds.frost || 0, 0);   // ILAW: data-ripple may be a strength
+        K.A.push(age, age < 4 ? +ds.ripple || 1 : 0, +ds.frost || 0, el.parentElement.style.opacity === '' ? 1 : +el.parentElement.style.opacity);   // ILAW: frost, and how much of the box is there   // ILAW: data-ripple may be a strength
         continue;
       }
       const lens = ds.glass === 'lens';

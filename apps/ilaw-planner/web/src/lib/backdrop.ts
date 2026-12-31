@@ -10,6 +10,9 @@ export interface Backdrop {
     readonly rest: number;
     render(t: number, swayX: number, swayY: number): void;
     lighter(): void;
+    /** Only the books: the wind takes the pages out, and they drift from then on (`atOnce`: already drifting). */
+    blow?(atOnce?: boolean): void;
+    readonly flown?: boolean;
     dispose(): void;
 }
 export type Theme = 'books' | 'stones';
