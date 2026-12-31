@@ -1,5 +1,5 @@
 // Thick glass, worked out once and kept as a picture: every point of the slab looks up which point of the background it
-// shows. The rounded edge bends the background strongly and each color a little differently; the middle is frosted, so
+// shows. The rounded edge bends the background strongly; the middle is frosted, so
 // words on it stay easy to read. The light on the curve of the edge is painted in the same pass.
 export interface Slab {
     /** Where the slab is on the screen, and the size of the screen that the background covers. */
@@ -51,6 +51,19 @@ export function paintSlab(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
     } catch {
         return false;
     }
+    // Take the thin bright lines out of the sharp picture: squeezed into the edge, they would show as hard specks.
+    const raw = a.slice();
+    for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) {
+            const i = (y * W + x) * 4;
+            if (raw[i] < b[i] + 22) continue;
+            let from = i;
+            for (const [dx, dy] of [[0, -16], [0, 16], [-16, 0], [16, 0]]) {
+                const n = (Math.min(H - 1, Math.max(0, y + dy)) * W + Math.min(W - 1, Math.max(0, x + dx))) * 4;
+                if (raw[n] < raw[from]) from = n;
+            }
+            for (let c = 0; c < 3; c++) a[i + c] = raw[from + c];
+        }
     const at = (x: number, y: number, c: number) => {
         x = x < 0 ? 0 : x > W - 1.001 ? W - 1.001 : x;
         y = y < 0 ? 0 : y > H - 1.001 ? H - 1.001 : y;
@@ -67,7 +80,6 @@ export function paintSlab(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
     const image = x2.createImageData(W, H);
     const o = image.data;
     const { radius: r, rim } = s;
-    const spread = [1, 0.982, 0.964];
     for (let y = 0; y < H; y++)
         for (let x = 0; x < W; x++) {
             const i = (y * W + x) * 4;
@@ -108,11 +120,8 @@ export function paintSlab(canvas: HTMLCanvasElement, picture: HTMLImageElement, 
                 dark = 0.32 * steep * t * 4 * (1 - Math.min(1, Math.abs(face) * 1.5));
             }
             for (let c = 0; c < 3; c++) {
-                let seen = f >= 1 ? b[i + c] : at(x - bendX * spread[c], y - bendY * spread[c], c) * (1 - f) + b[i + c] * f;
+                const seen = f >= 1 ? b[i + c] : at(x - bendX, y - bendY, c) * (1 - f) + b[i + c] * f;
                 // A little brighter and clearer than the background, as light gathers in the glass; then the smoke in it.
-                // A bright line squeezed into the edge would show as a hard speck.
-                const top = b[i + c] + 28;
-                if (seen > top) seen = top + (seen - top) * 0.12;
                 const v = ((seen * 1.6 - 127.5) * 1.1 + 127.5) * 0.58 + 6;
                 o[i + c] = v * (1 - Math.min(0.86, dark)) + (255 - v) * Math.min(0.86, light);
             }
