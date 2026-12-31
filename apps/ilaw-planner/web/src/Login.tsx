@@ -10,7 +10,7 @@ import './login.css';
 import { EMPTY, POSITIONS, PrivacyNotice, REGIONS, missingDetails } from './Account';
 import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
-import { canBend, drawLens, type Lens } from './lib/lens';
+import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
     type Account,
@@ -62,59 +62,52 @@ function Pick({ icon, id, label, value, options, onChange }: { icon: LucideIcon;
     );
 }
 
-/** The glass slab itself: its thick edge bends the stones behind it, and its middle is frosted so the words stay easy to read. */
-function Glass({ of }: { of: RefObject<HTMLDivElement | null> }) {
-    const [lens, setLens] = useState<(Lens & { w: number; h: number; pull: number }) | null>(null);
-    useEffect(() => {
-        const el = of.current;
-        if (!el) return;
+/** The glass slab itself: its thick edge bends the stones behind it. Painted again only when its size changes. */
+function Glass({ busy }: { busy: RefObject<boolean> }) {
+    const canvas = useRef<HTMLCanvasElement>(null);
+    const [ready, setReady] = useState(false);
+    useLayoutEffect(() => {
+        const el = canvas.current!.closest<HTMLDivElement>('.lg-card')!;
+        const picture = el.closest('.lg')!.querySelector<HTMLImageElement>('.lg-stone img')!;
+        const stone = picture.parentElement!;
         let timer = 0;
-        const draw = () => {
-            const w = el.offsetWidth;
-            const h = el.offsetHeight;
+        const paint = () => {
+            // Wait for the sweep to end, so that it stays smooth.
+            if (busy.current) return void (timer = window.setTimeout(paint, 80));
             const big = wide();
-            setLens({ ...drawLens(w, h, parseFloat(getComputedStyle(el).borderTopLeftRadius), big ? 74 : 44), w, h, pull: big ? 230 : 130 });
+            setReady(
+                paintSlab(canvas.current!, picture, {
+                    x: el.offsetLeft - stone.offsetLeft,
+                    y: el.offsetTop - stone.offsetTop,
+                    w: el.offsetWidth,
+                    h: el.offsetHeight,
+                    screenW: stone.offsetWidth,
+                    screenH: stone.offsetHeight,
+                    radius: parseFloat(getComputedStyle(el).borderTopLeftRadius),
+                    rim: big ? 74 : 44,
+                    pull: big ? 115 : 65,
+                }),
+            );
         };
-        draw();
-        const ro = new ResizeObserver(() => {
+        const later = () => {
             window.clearTimeout(timer);
-            timer = window.setTimeout(draw, 60);
-        });
+            timer = window.setTimeout(paint, 60);
+        };
+        if (picture.complete) paint();
+        picture.addEventListener('load', paint);
+        const ro = new ResizeObserver(later);
         ro.observe(el);
+        ro.observe(stone);
         return () => {
+            picture.removeEventListener('load', paint);
             ro.disconnect();
             window.clearTimeout(timer);
         };
-    }, [of]);
-    const size = lens && { x: 0, y: 0, width: lens.w, height: lens.h };
+    }, [busy]);
     return (
         <>
-            {lens && size && canBend() && (
-                <svg width="0" height="0" className="lg-filter" aria-hidden="true">
-                    <filter id="lg-lens" {...size} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-                        <feImage href={lens.bend} {...size} preserveAspectRatio="none" result="bend" />
-                        <feImage href={lens.core} {...size} preserveAspectRatio="none" result="core" />
-                        <feGaussianBlur in="SourceGraphic" stdDeviation="0.7" result="clear" />
-                        {/* Glass bends each color a little differently, so the edge shows a faint rainbow. */}
-                        <feDisplacementMap in="clear" in2="bend" scale={lens.pull} xChannelSelector="R" yChannelSelector="G" result="r0" />
-                        <feDisplacementMap in="clear" in2="bend" scale={lens.pull * 0.93} xChannelSelector="R" yChannelSelector="G" result="g0" />
-                        <feDisplacementMap in="clear" in2="bend" scale={lens.pull * 0.86} xChannelSelector="R" yChannelSelector="G" result="b0" />
-                        <feColorMatrix in="r0" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
-                        <feColorMatrix in="g0" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
-                        <feColorMatrix in="b0" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
-                        <feBlend in="r" in2="g" mode="screen" result="rg" />
-                        <feBlend in="rg" in2="b" mode="screen" result="edge" />
-                        <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="soft" />
-                        <feComposite in="soft" in2="core" operator="in" result="middle" />
-                        <feMerge>
-                            <feMergeNode in="edge" />
-                            <feMergeNode in="middle" />
-                        </feMerge>
-                    </filter>
-                </svg>
-            )}
-            <i className="lg-slab" data-bend={!!lens && canBend()} aria-hidden="true" />
-            <i className="lg-rim" aria-hidden="true" style={lens ? { backgroundImage: 'url(' + lens.shine + ')' } : undefined} />
+            <canvas ref={canvas} className="lg-slab" data-ready={ready} aria-hidden="true" />
+            <i className="lg-rim" aria-hidden="true" />
         </>
     );
 }
@@ -351,7 +344,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
             </header>
             <main>
                 <div className="lg-card" ref={card} data-mode={mode}>
-                    <Glass of={card} />
+                    <Glass busy={moving} />
                     <i className="lg-pane" aria-hidden="true" />
                     <i className="lg-edge lg-edge-a" aria-hidden="true" />
                     <i className="lg-edge lg-edge-b" aria-hidden="true" />
