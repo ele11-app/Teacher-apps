@@ -151,3 +151,9 @@
         background: none !important;
     }
 }
+/* The page of a finished plan has its own bar that stays, with the downloads. */
+@media (min-width: 640px) {
+    .pg:has(.pg-dock-top) .pane[data-top] {
+        position: relative;
+    }
+}

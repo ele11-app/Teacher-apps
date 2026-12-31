@@ -41,7 +41,7 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
     return (
         <div className="pg lp" data-live={live} data-still={still}>
             <div className="lp-host" data-host ref={host}>
-                <header className="pane lp-nav">
+                <header className="pane lp-nav" data-top="">
                     <span className="lp-brand">
                         <Flame /> Ilaw
                     </span>

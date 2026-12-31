@@ -9,7 +9,7 @@ export default function Creator({ onBack, backLabel }: { onBack: () => void; bac
     const [photo, setPhoto] = useState(true);
     return (
         <Page>
-            <header className="pane pg-top">
+            <header className="pane pg-top" data-top="">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
                     <button
                         type="button"

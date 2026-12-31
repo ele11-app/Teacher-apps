@@ -32,6 +32,8 @@ interface Leaving {
 }
 /** The slabs of a screen. A card inside a card is not glass. */
 const SLABS = '.gl > [data-glass], .pane:not(.pane .pane)';
+/** Without a top bar that is frosted now (`data-off`, see page.ts). */
+const PAINTED = '.gl:not([data-off]) > [data-glass], .pane:not(.pane .pane):not([data-off])';
 /** The words of a slab. */
 export const wordsOf = (slab: HTMLElement) => (slab.dataset.glass ? (slab.nextElementSibling as HTMLElement) : slab);
 
@@ -85,7 +87,7 @@ export class Glass implements Layer {
         this.stage = new GlassStage(sky.canvas);
         this.bead.dataset.glass = 'thick';
         this.bead.dataset.tint = GLASS[THEME].tint;
-        this.stage.slabs = SLABS;
+        this.stage.slabs = PAINTED;
         this.stage.plain = { refract: 34, bezel: 15, mag: 1, frost: GLASS[THEME].frost + 0.8, tint: GLASS[THEME].tint };
     }
 
@@ -472,6 +474,11 @@ export class Glass implements Layer {
         all.forEach((slab) => {
             const s = stage.leanOf(slab);
             const face = slab.nextElementSibling as HTMLElement | null;
+            // A bar that stays does not lean: its words would swim over what moves under it.
+            if (slab.parentElement!.dataset.stuck !== undefined) {
+                if (face) face.style.transform = '';
+                return;
+            }
             if (face) face.style.transform = `perspective(${2.5 * Math.max(slab.offsetWidth, slab.offsetHeight)}px) rotateY(${(s.ry * deg).toFixed(3)}deg) rotateX(${(-s.rx * deg).toFixed(3)}deg)`;
         });
     }

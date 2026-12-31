@@ -2515,7 +2515,7 @@ export default function Generator({
 
     return (
         <Page active={active}>
-            <header className="no-print pane pg-top">
+            <header className="no-print pane pg-top" data-top="">
                 <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 py-2.5 pl-2 pr-3 sm:gap-3 sm:px-4">
                     <div className="flex min-w-0 items-center gap-1 sm:gap-2">
                         {onHome && (

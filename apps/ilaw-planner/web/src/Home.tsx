@@ -95,7 +95,7 @@ export default function Home({
     return (
         <div className="home hm" data-live={live} data-still={still}>
             <div className="hm-in" data-host ref={host}>
-                <Slab thin as="header" className="hm-top">
+                <Slab thin as="header" className="hm-top" data-top="">
                     <span className="hm-brand">
                         <Flame /> Ilaw
                     </span>
@@ -118,6 +118,7 @@ export default function Home({
                     </nav>
                 </Slab>
 
+                <div className="hm-grid">
                 <Slab as="section" className="hm-hero">
                     <h1>Ano ang ituturo mo bukas, {name}?</h1>
                     <p>{main ? 'Nagsisimula ang lahat sa Budget of Work mo.' : 'Pumili ng gagawin mo ngayon.'}</p>
@@ -197,6 +198,7 @@ export default function Home({
                         );
                     })}
                 </nav>
+                </div>
             </div>
 
             <nav className="hm-bar" ref={bar} aria-label="Mga pahina">

@@ -178,7 +178,7 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
     const shownTopups = s ? s.topups.filter((t, i) => t.status === 'pending' || i < 3) : [];
     return (
         <Page>
-            <header className="pane pg-top">
+            <header className="pane pg-top" data-top="">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
                     <button type="button" onClick={onBack} aria-label={backLabel} className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />

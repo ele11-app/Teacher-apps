@@ -13,7 +13,7 @@ export default function SavedDrawer(props: Props) {
   const [confirmId, setConfirmId] = useState('');
   return (
     <div
-      className="no-print fixed inset-0 z-40 flex justify-end bg-black/30"
+      className="no-print fixed inset-0 z-50 flex justify-end bg-black/30"
       onClick={props.onClose}
     >
       <aside

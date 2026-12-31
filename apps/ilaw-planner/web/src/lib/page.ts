@@ -46,12 +46,41 @@ export interface PageWays {
     lean?: number;
 }
 
+/** The top bar stays on the screen. `data-stuck`: something lies under it now, so it is frosted. `data-off`: the frost is
+ *  there, so the glass under it is not painted any more (it could not keep up with a fast finger). */
+function useTopBar(host: RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        let timer = 0;
+        const look = () => {
+            const bar = host.current?.querySelector<HTMLElement>('[data-top]');
+            if (!bar || bar.offsetParent === null) return;
+            const on = window.scrollY > 2 && getComputedStyle(bar).position === 'sticky';
+            if (on === (bar.dataset.stuck !== undefined)) return;
+            window.clearTimeout(timer);
+            if (on) {
+                bar.dataset.stuck = '';
+                timer = window.setTimeout(() => (bar.dataset.off = ''), 280);
+            } else {
+                delete bar.dataset.off;
+                delete bar.dataset.stuck;
+            }
+        };
+        look();
+        window.addEventListener('scroll', look, { passive: true });
+        return () => {
+            window.clearTimeout(timer);
+            window.removeEventListener('scroll', look);
+        };
+    }, [host]);
+}
+
 /** `host` holds the boxes and the canvas of the glass; `bar` (if any) lies over the page. */
 export function useGlassPage(host: RefObject<HTMLElement | null>, { active = true, ready = true, idle = 0, lean = 0 }: PageWays = {}, bar?: RefObject<HTMLElement | null>) {
     // live: the moving pages and the solid glass are there. still: this device gets the still picture.
     const [live, setLive] = useState(() => mayMove() && glass()?.ready === true);
     const [still, setStill] = useState(() => THEME !== 'books' || !mayMove());
     const at = useContext(PageAt);
+    useTopBar(host);
     const told = useRef<(() => void) | null>(null);
     const isReady = useRef(ready);
     useEffect(() => {

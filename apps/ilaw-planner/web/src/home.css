@@ -12,10 +12,13 @@
 .hm[data-still='true'] {
     background: var(--h-air) url('/home/air.webp') center / cover fixed;
 }
-.hm-in {
-    position: relative;
+.hm-grid {
     display: grid;
     gap: 14px;
+    margin-top: 14px;
+}
+.hm-in {
+    position: relative;
     max-width: 1240px;
     margin: 0 auto;
     padding: max(14px, env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
@@ -205,7 +208,8 @@
 .hm-make {
     min-height: 52px;
     margin-left: auto;
-    padding: 0 34px;
+    padding: 0 22px;
+    white-space: nowrap;
     border-radius: 99px;
     background: var(--h-amber);
     color: var(--h-paper);
@@ -232,7 +236,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
-    scroll-margin-top: 14px;
 }
 .hm .hm-tool {
     border-radius: 26px;
@@ -309,11 +312,16 @@
         display: none;
     }
     .hm-in {
-        grid-template-columns: 1.08fr 1fr;
-        gap: 22px;
         padding: 22px 32px 40px;
     }
-    .hm-top,
+    .hm-make {
+        padding: 0 34px;
+    }
+    .hm-grid {
+        grid-template-columns: 1.08fr 1fr;
+        gap: 22px;
+        margin-top: 22px;
+    }
     .hm-tools {
         grid-column: 1 / -1;
     }
