@@ -1,7 +1,7 @@
 // Signing in and creating an account, both with a 6-digit code sent by email. One frosted glass card, cut by a slanted
 // line: the form is on the dark side, a greeting on the light side. Changing between the two sweeps the light glass over
 // the whole card and opens it on the other side.
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { gsap } from 'gsap';
 import { OTPInput, REGEXP_ONLY_DIGITS } from 'input-otp';
@@ -10,6 +10,7 @@ import './login.css';
 import { EMPTY, POSITIONS, PrivacyNotice, REGIONS, missingDetails } from './Account';
 import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
+import { canBend, drawLens, type Lens } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
     type Account,
@@ -58,6 +59,63 @@ function Pick({ icon, id, label, value, options, onChange }: { icon: LucideIcon;
                 ))}
             </select>
         </Line>
+    );
+}
+
+/** The glass slab itself: its thick edge bends the stones behind it, and its middle is frosted so the words stay easy to read. */
+function Glass({ of }: { of: RefObject<HTMLDivElement | null> }) {
+    const [lens, setLens] = useState<(Lens & { w: number; h: number; pull: number }) | null>(null);
+    useEffect(() => {
+        const el = of.current;
+        if (!el) return;
+        let timer = 0;
+        const draw = () => {
+            const w = el.offsetWidth;
+            const h = el.offsetHeight;
+            const big = wide();
+            setLens({ ...drawLens(w, h, parseFloat(getComputedStyle(el).borderTopLeftRadius), big ? 74 : 44), w, h, pull: big ? 230 : 130 });
+        };
+        draw();
+        const ro = new ResizeObserver(() => {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(draw, 60);
+        });
+        ro.observe(el);
+        return () => {
+            ro.disconnect();
+            window.clearTimeout(timer);
+        };
+    }, [of]);
+    const size = lens && { x: 0, y: 0, width: lens.w, height: lens.h };
+    return (
+        <>
+            {lens && size && canBend() && (
+                <svg width="0" height="0" className="lg-filter" aria-hidden="true">
+                    <filter id="lg-lens" {...size} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+                        <feImage href={lens.bend} {...size} preserveAspectRatio="none" result="bend" />
+                        <feImage href={lens.core} {...size} preserveAspectRatio="none" result="core" />
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="0.7" result="clear" />
+                        {/* Glass bends each color a little differently, so the edge shows a faint rainbow. */}
+                        <feDisplacementMap in="clear" in2="bend" scale={lens.pull} xChannelSelector="R" yChannelSelector="G" result="r0" />
+                        <feDisplacementMap in="clear" in2="bend" scale={lens.pull * 0.93} xChannelSelector="R" yChannelSelector="G" result="g0" />
+                        <feDisplacementMap in="clear" in2="bend" scale={lens.pull * 0.86} xChannelSelector="R" yChannelSelector="G" result="b0" />
+                        <feColorMatrix in="r0" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+                        <feColorMatrix in="g0" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+                        <feColorMatrix in="b0" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+                        <feBlend in="r" in2="g" mode="screen" result="rg" />
+                        <feBlend in="rg" in2="b" mode="screen" result="edge" />
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="soft" />
+                        <feComposite in="soft" in2="core" operator="in" result="middle" />
+                        <feMerge>
+                            <feMergeNode in="edge" />
+                            <feMergeNode in="middle" />
+                        </feMerge>
+                    </filter>
+                </svg>
+            )}
+            <i className="lg-slab" data-bend={!!lens && canBend()} aria-hidden="true" />
+            <i className="lg-rim" aria-hidden="true" style={lens ? { backgroundImage: 'url(' + lens.shine + ')' } : undefined} />
+        </>
     );
 }
 
@@ -128,7 +186,9 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
         mm.add('(hover: hover) and (prefers-reduced-motion: no-preference)', () => {
             const x = gsap.quickTo('.lg-stone', 'x', { duration: 1.2, ease: 'power3.out' });
             const y = gsap.quickTo('.lg-stone', 'y', { duration: 1.2, ease: 'power3.out' });
+            const turn = gsap.quickTo('.lg-card', '--sun', { duration: 1.4, ease: 'power3.out' });
             const move = (e: PointerEvent) => {
+                turn((e.clientX / window.innerWidth - 0.5) * 70);
                 x((e.clientX / window.innerWidth - 0.5) * -26);
                 y((e.clientY / window.innerHeight - 0.5) * -26);
             };
@@ -291,6 +351,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
             </header>
             <main>
                 <div className="lg-card" ref={card} data-mode={mode}>
+                    <Glass of={card} />
                     <i className="lg-pane" aria-hidden="true" />
                     <i className="lg-edge lg-edge-a" aria-hidden="true" />
                     <i className="lg-edge lg-edge-b" aria-hidden="true" />

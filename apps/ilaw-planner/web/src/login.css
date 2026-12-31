@@ -7,10 +7,17 @@
     --g-line: rgba(255, 255, 255, 0.3);
     --g-cut: linear-gradient(120deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
     --g-rim: rgba(255, 255, 255, 0.26);
-    --g-dark: rgba(16, 17, 20, 0.62);
+    --g-body: linear-gradient(140deg, rgba(14, 15, 18, 0.34), rgba(9, 10, 12, 0.52) 45%, rgba(16, 17, 20, 0.36));
+    --g-hot: rgba(255, 255, 255, 0.95);
+    --g-warm: rgba(255, 255, 255, 0.34);
+    --g-deep: rgba(0, 0, 0, 0.8);
+    --g-lip: rgba(120, 124, 132, 0.5);
     --g-pane: linear-gradient(115deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.09) 55%, rgba(255, 255, 255, 0.14));
     --g-fill: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
     --g-fill-up: linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.16));
+    --g-drop:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.8), inset 0 -1.5px 1px rgba(255, 255, 255, 0.35), inset 0 10px 14px -10px rgba(255, 255, 255, 0.55), inset 0 -12px 16px -10px rgba(255, 255, 255, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 14px 24px -12px rgba(0, 0, 0, 0.75);
     --g-shade: rgba(0, 0, 0, 0.55);
     --g-menu: #1c1d21;
     --g-warn: #ffb9ac;
@@ -69,26 +76,76 @@
     --a: 50%;
     --b: 120%;
     --lean: 5%;
+    --sun: 0;
     position: relative;
     isolation: isolate;
     display: grid;
     width: 100%;
     max-width: 430px;
-    overflow: hidden;
-    border-radius: 26px;
-    background: var(--g-dark);
-    -webkit-backdrop-filter: blur(22px) saturate(1.1);
-    backdrop-filter: blur(22px) saturate(1.1);
+    border-radius: 44px;
     box-shadow:
-        inset 0 0 0 1px var(--g-rim),
-        0 40px 90px -20px var(--g-shade);
+        0 1px 0 var(--g-warm),
+        0 9px 0 -3px var(--g-lip),
+        0 12px 8px -2px var(--g-deep),
+        0 26px 50px -14px var(--g-deep),
+        0 70px 120px -30px var(--g-deep);
 }
+.lg-filter {
+    position: absolute;
+}
+/* The slab: thick glass, dark in the body, bent and clear at the edge. */
+.lg-slab,
+.lg-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.lg-slab {
+    z-index: -2;
+    background: var(--g-body);
+    -webkit-backdrop-filter: blur(16px) brightness(1.15);
+    backdrop-filter: blur(16px) brightness(1.15);
+}
+.lg-slab[data-bend='true'] {
+    -webkit-backdrop-filter: url(#lg-lens) brightness(1.6) contrast(1.1);
+    backdrop-filter: url(#lg-lens) brightness(1.6) contrast(1.1);
+}
+/* Light caught by the rounded edge: a hard line outside, a soft body inside, and a second line where the edge flattens. */
+.lg-rim {
+    z-index: 1;
+    background-size: 100% 100%;
+    box-shadow:
+        inset 0 1.5px 1px var(--g-hot),
+        inset 1.5px 0 1px var(--g-warm),
+        inset -1.5px 0 1px var(--g-warm),
+        inset 0 -1.5px 1px var(--g-hot);
+}
+.lg-rim::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+}
+/* The sharp glint on the outer edge. */
+.lg-rim::before {
+    padding: 2.5px;
+    background: conic-gradient(from calc(var(--sun) * 1deg - 52deg), var(--g-hot), transparent 17%, transparent 41%, var(--g-hot) 50%, transparent 62%, transparent 84%, var(--g-hot));
+}
+
 /* The light glass, and the bright line where it is cut. On a phone it lies above or below the form. */
 .lg-pane,
 .lg-edge {
     position: absolute;
     z-index: -1;
     inset: 0;
+    border-radius: inherit;
     pointer-events: none;
 }
 .lg-pane {
@@ -99,19 +156,20 @@
     background: var(--g-cut);
 }
 .lg-edge-a {
-    clip-path: polygon(0 calc(var(--a) - var(--lean) - 1.2px), 100% calc(var(--a) + var(--lean) - 1.2px), 100% calc(var(--a) + var(--lean)), 0 calc(var(--a) - var(--lean)));
+    clip-path: polygon(0 calc(var(--a) - var(--lean) - 2px), 100% calc(var(--a) + var(--lean) - 2px), 100% calc(var(--a) + var(--lean)), 0 calc(var(--a) - var(--lean)));
 }
 .lg-edge-b {
-    clip-path: polygon(0 calc(var(--b) - var(--lean)), 100% calc(var(--b) + var(--lean)), 100% calc(var(--b) + var(--lean) + 1.2px), 0 calc(var(--b) - var(--lean) + 1.2px));
+    clip-path: polygon(0 calc(var(--b) - var(--lean)), 100% calc(var(--b) + var(--lean)), 100% calc(var(--b) + var(--lean) + 2px), 0 calc(var(--b) - var(--lean) + 2px));
 }
 .lg-form {
-    padding: 34px 26px 40px;
+    padding: 40px 32px 40px;
 }
 .lg-hello {
-    padding: 34px 26px 34px;
+    padding: 34px 32px 42px;
 }
 .lg-card[data-mode='create'] .lg-hello {
     order: -1;
+    padding: 42px 32px 34px;
 }
 .lg-card[data-mode='create'] .lg-form {
     padding-top: 40px;
@@ -244,17 +302,13 @@
     gap: 8px;
     min-height: 48px;
     padding: 0 24px;
-    border: 1px solid var(--g-line);
+    border: 0;
     border-radius: 99px;
     background: var(--g-fill);
-    box-shadow:
-        inset 0 1px 0 var(--g-line),
-        0 10px 24px -12px var(--g-shade);
+    box-shadow: var(--g-drop);
     color: var(--g-ink);
     font-weight: 600;
-    transition:
-        border-color 0.25s,
-        transform 0.15s;
+    transition: transform 0.25s var(--g-out);
 }
 .lg-btn svg {
     width: 18px;
@@ -262,17 +316,16 @@
     transition: transform 0.3s var(--g-out);
 }
 .lg-btn:hover {
-    border-color: var(--g-ink);
     background: var(--g-fill-up);
+    transform: translateY(-1px);
 }
 .lg-btn:hover svg {
     transform: translateX(3px);
 }
 .lg-btn:active {
-    transform: translateY(1px);
+    transform: translateY(1px) scale(0.985);
 }
 .lg-btn:disabled {
-    border-color: var(--g-rim);
     background: none;
     box-shadow: none;
     color: var(--g-soft);
@@ -404,11 +457,13 @@
     }
 }
 .lg-app {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 9px;
     min-height: 44px;
-    margin-top: 18px;
+    margin-top: 28px;
     padding: 0 6px;
     font-size: 15px;
     font-weight: 500;
@@ -433,8 +488,9 @@
         padding-block: 76px 28px;
     }
     .lg-card {
-        grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1fr;
         max-width: 1010px;
+        border-radius: 60px;
         min-height: 580px;
         align-items: center;
     }
@@ -442,23 +498,23 @@
         clip-path: polygon(calc(var(--a) - var(--lean)) 0, calc(var(--b) - var(--lean)) 0, calc(var(--b) + var(--lean)) 100%, calc(var(--a) + var(--lean)) 100%);
     }
     .lg-edge-a {
-        clip-path: polygon(calc(var(--a) - var(--lean) - 1.4px) 0, calc(var(--a) - var(--lean)) 0, calc(var(--a) + var(--lean)) 100%, calc(var(--a) + var(--lean) - 1.4px) 100%);
+        clip-path: polygon(calc(var(--a) - var(--lean) - 2.4px) 0, calc(var(--a) - var(--lean)) 0, calc(var(--a) + var(--lean)) 100%, calc(var(--a) + var(--lean) - 2.4px) 100%);
     }
     .lg-edge-b {
-        clip-path: polygon(calc(var(--b) - var(--lean)) 0, calc(var(--b) - var(--lean) + 1.4px) 0, calc(var(--b) + var(--lean) + 1.4px) 100%, calc(var(--b) + var(--lean)) 100%);
+        clip-path: polygon(calc(var(--b) - var(--lean)) 0, calc(var(--b) - var(--lean) + 2.4px) 0, calc(var(--b) + var(--lean) + 2.4px) 100%, calc(var(--b) + var(--lean)) 100%);
     }
     .lg-form,
     .lg-card[data-mode='create'] .lg-form {
-        padding: 40px 74px 40px 62px;
+        padding: 48px 70px 48px 76px;
     }
     .lg-hello {
-        padding: 40px 48px 40px 92px;
+        padding: 48px 64px 48px 88px;
     }
     .lg-card[data-mode='create'] .lg-form {
-        padding: 40px 58px 40px 82px;
+        padding: 48px 74px 48px 78px;
     }
     .lg-card[data-mode='create'] .lg-hello {
-        padding: 40px 80px 40px 62px;
+        padding: 48px 70px 48px 76px;
     }
     .lg h1 {
         font-size: 31px;
