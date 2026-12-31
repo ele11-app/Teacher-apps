@@ -1,5 +1,5 @@
 /*! Liquid Glass, (c) 2026 tombanaszek1-sketch, MIT license. https://github.com/tombanaszek1-sketch/liquid-glass-skill
-    A few small changes for ILAW, marked "ILAW". */
+    Changed for ILAW, marked "ILAW". */
 // liquid-glass.js: real refracting glass for web pages (WebGL2, no dependencies).
 //
 //   import { initLiquidGlass } from './liquid-glass.js';
@@ -244,7 +244,7 @@ uniform vec4 uG;   // refract scale, dispersion, rim light, frost add
 uniform vec4 uG2;  // bezel scale, blur lod, tint scale, shadow
 // thick glass: rect, (depth, bezel, mag, radius), tint, (tilt x, tilt y, tap x, tap y), (tap age, tap strength)
 uniform int uNK; uniform vec4 uKR[${MAX_K}]; uniform vec4 uKP[${MAX_K}]; uniform vec4 uKT[${MAX_K}]; uniform vec4 uKQ[${MAX_K}]; uniform vec4 uKA[${MAX_K}];
-uniform vec4 uCrop; uniform vec4 uDrop[10];   // ILAW: ripples under the hand: place on the glass, age, strength
+uniform vec4 uCrop; uniform vec2 uFluid; uniform vec4 uDrop[10];   // ILAW: ripples under the hand: place on the glass, age, strength
 
 float sdRR(vec2 p, vec4 R, float r){ vec2 q = abs(p - R.xy) - R.zw + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 vec2 gradRR(vec2 p, vec4 R, float r){
@@ -402,13 +402,45 @@ vec3 envAt(vec3 rw, vec2 px){
   c += vec3(.9) * pow(max(dot(rw, normalize(vec3(.55, -.5, .67))), 0.), 40.) * .5;
   return c;
 }
+// ILAW: all slabs as one body of water. uFluid.x: how far they reach for each other. Gives outline and depth; the
+// glass of the place (refraction, rim, frost, tint) is a blend of the slabs near it.
+float gDeep; vec2 gN; vec4 gMix;
+vec2 water(vec2 px, out int near, out vec4 mixed){
+  vec2 s = vec2(1e4); float best = 1e9, sum = 0., K = uFluid.x; near = 0; mixed = vec4(0.);
+  for (int i = 0; i < ${MAX_K}; i++) {
+    if (i >= uNK) break;
+    vec4 R = uKR[i], P = uKP[i], A = uKA[i];
+    vec2 v = px - R.xy; float hm = min(R.z, R.w), out1 = sdRR(px, R, P.w), dep = out1;
+    if (P.w <= hm - 1.) {
+      float K2 = max(.42 * P.w, 1.);
+      vec2 e = max(R.zw - abs(v), 0.); float m = min(e.x, e.y); vec2 w2 = exp(-(e - m) / K2);
+      if (out1 < 0.) dep = -max(m - K2 * log(w2.x + w2.y), 0.);
+    }
+    if (A.y > 0.) {
+      float th = atan(v.y, v.x);
+      float lobe = A.y * min(1., length(v) / (.7 * hm)) * (.5 * sin(2. * th + uTime * 2.3 + A.x) + .34 * sin(3. * th - uTime * 3.1 + A.x * 2.) + .16 * sin(5. * th + uTime * 4.3 + A.x));
+      out1 -= lobe; dep -= lobe;
+    }
+    vec2 b = vec2(out1, dep), h = clamp(.5 + .5 * (s - b) / K, 0., 1.);
+    s = mix(s, b, h) - K * h * (1. - h);
+    float w = exp(-clamp(out1, -60. * uDpr, 400. * uDpr) / (12. * uDpr));
+    mixed += w * vec4(P.x, P.y, A.z, uKT[i].a); sum += w;
+    if (out1 < best) { best = out1; near = i; }
+  }
+  mixed /= max(sum, 1e-9);
+  return s;
+}
 vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
   vec4 R = uKR[i], P = uKP[i], T = uKT[i], Q = uKQ[i], A = uKA[i];
+  bool wet = uFluid.x > 0.;
+  if (wet) { P.xy = gMix.xy; A.z = gMix.z; T.a = gMix.w; A.y = 0.; P.z = mix(1., P.z, uFluid.y); }
   float hmin = min(R.z, R.w);
   if (px.x < uSplit) return cssBlur(blurBg(px, uG2.y), T, max(-sd, 0.), px, R);
   vec2 n;
-  float fd = max(field(p, vec4(0., 0., R.zw), P.w, n) + wobble(i, p), 0.);
-  float bez = max(min(P.y * uG2.x, hmin), 1.);
+  float fd;
+  if (wet) { n = gN; fd = gDeep; hmin = 90. * uDpr; hmin = mix(hmin, min(R.z, R.w), uFluid.y); }
+  else fd = max(field(p, vec4(0., 0., R.zw), P.w, n) + wobble(i, p), 0.);
+  float bez = max(wet ? P.y * uG2.x : min(P.y * uG2.x, hmin), 1.);
   float k = 1. - clamp(fd / bez, 0., 1.);
   // surface slope: quarter round, vertical at the very edge
   vec2 g = n * .85 * k / sqrt(max(1. - k * k, .015));
@@ -434,7 +466,7 @@ vec3 thickGlass(int i, vec2 px, vec2 p, mat3 M, vec3 d, float sd){
   vec2 base = p * mix(1. / P.z, 1., u * u);
   float depth = P.x * uG.x / 1.8, gap = depth * .5;
   vec3 c; float tir = 0.;
-  float fl = uKA[i].z * (1. - k * k) * (1. - .75 * clamp(length(rip) * 1.6 + abs(high), 0., 1.));   // ILAW: frosted in the middle, clear at the rim
+  float fl = A.z * (1. - k * k) * (1. - .75 * clamp(length(rip) * 1.6 + abs(high), 0., 1.));   // ILAW: frosted in the middle, clear at the rim
   int rays = uG.y < .001 ? 1 : 3;   // ILAW: without dispersion one ray is enough
   for (int ch = 0; ch < rays; ch++) {
     float ior = 1.5 + (rays == 1 ? 0. : float(ch) - 1.) * uG.y * .12;
@@ -490,13 +522,31 @@ void main(){
   vec2 px = gl_FragCoord.xy;
   if (uCrop.z > 0.) {   // ILAW: only the slab is painted; the page shows around it
     o = vec4(0.);
-    for (int i = 0; i < ${MAX_K}; i++) {
-      if (i >= uNK) break;
-      if (any(greaterThan(abs(px - uKR[i].xy), uKR[i].zw + 34. * uDpr))) continue;
-      vec2 p; mat3 M; vec3 d;
-      float sd = thickHit(i, px, p, M, d), a = clamp(.5 - sd, 0., 1.);
-      if (a > 0.) { a *= uKA[i].w; if (a > 0.) o = vec4(clamp(thickGlass(i, px, p, M, d, sd), 0., 1.) * a, a); break; }
+    int hit = -1; vec2 p; mat3 M; vec3 d; float sd = 1e4;
+    if (uFluid.x > 0.) {
+      vec2 w = water(px, hit, gMix);
+      sd = w.x;
+      if (sd > .5) return;
+      gDeep = max(-w.y, 0.);
+      int q; vec4 m; float e = 1.5 * uDpr;
+      gN = vec2(water(px + vec2(e, 0.), q, m).y - water(px - vec2(e, 0.), q, m).y, water(px + vec2(0., e), q, m).y - water(px - vec2(0., e), q, m).y);
+      float gl = length(gN); gN = gl > 1e-4 ? gN / gl : vec2(0., 1.);
+      vec4 R = uKR[hit];
+      M = mat3(1.); p = px - R.xy;
+      d = normalize(vec3(p * uFluid.y, -5. * max(R.z, R.w)));
+    } else {
+      // the glass itself is painted after the search, not in it: a loop with the whole ray inside takes some PCs seconds to compile
+      for (int i = 0; i < ${MAX_K}; i++) {
+        if (i >= uNK) break;
+        if (any(greaterThan(abs(px - uKR[i].xy), uKR[i].zw + 34. * uDpr))) continue;
+        vec2 p1; mat3 M1; vec3 d1;
+        float s1 = thickHit(i, px, p1, M1, d1);
+        if (s1 < .5) { hit = i; p = p1; M = M1; d = d1; sd = s1; break; }
+      }
+      if (hit < 0) return;
     }
+    float a = clamp(.5 - sd, 0., 1.) * uKA[hit].w;
+    if (a > 0.) o = vec4(clamp(thickGlass(hit, px, p, M, d, sd), 0., 1.) * a, a);
     return;
   }
   vec3 c = sceneAt(px);
@@ -660,11 +710,23 @@ function compile(gl, type, src) {
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
   return s;
 }
-function program(gl, fs) {
+// ILAW: begins a program without waiting for it; program() takes it when it is done, so the page does not stop meanwhile
+function begin(gl, fs) {
   const p = gl.createProgram();
-  gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, VS));
-  gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s);
+  }
   gl.linkProgram(p);
+  return p;
+}
+function program(gl, fs, begun) {
+  const p = begun || gl.createProgram();
+  if (!begun) {
+    gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, VS));
+    gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+  }
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   const u = {};
   const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
@@ -867,9 +929,18 @@ class GlassStage {
   setupGL() {
     const gl = this.gl = this.canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!gl) { this.el.classList.add('no-gl'); return; }
+    this.live = false;
+    this.begun = [begin(gl, BG_FS), begin(gl, COMP_FS)];
+    this.par = gl.getExtension('KHR_parallel_shader_compile');
+  }
+  // ILAW: true when the shaders are compiled; until then nothing is painted
+  prepared() {
+    const gl = this.gl;
+    if (this.live) return true;
+    if (this.par && !this.begun.every((p) => gl.getProgramParameter(p, this.par.COMPLETION_STATUS_KHR))) return false;
     try {
-      this.bg = program(gl, BG_FS);
-      this.comp = program(gl, COMP_FS);
+      this.bg = program(gl, BG_FS, this.begun[0]);
+      this.comp = program(gl, COMP_FS, this.begun[1]);
       fullscreenTri(gl);
       this.text = uploadTex(gl, 1, this.atlas);
       this.code = uploadTex(gl, 2, this.codeTex);
@@ -884,11 +955,12 @@ class GlassStage {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     } catch (e) {
       console.warn('[liquid-glass] WebGL setup failed, falling back to CSS blur:', e);
-      this.gl = null; this.el.classList.add('no-gl'); return;
+      this.gl = null; this.el.classList.add('no-gl'); return false;
     }
     this.el.classList.remove('no-gl');
     this.w = this.h = 0;      // forces resize() to allocate the render target
     this.imgDone = false;     // re-upload the photo backdrop
+    return (this.live = true);
   }
 
   // 3D glass ball over the UI. The shader draws it; a 2D canvas above the DOM copies those
@@ -1014,14 +1086,25 @@ class GlassStage {
     const dt = Math.min(Math.max(t - (this.lastT ?? t), 0), .05);
     this.lastT = t;
     const P = { R: [], P: [], T: [] }, L = { R: [], P: [], T: [] }, F = { R: [], C: [] }, K = { R: [], P: [], T: [], Q: [], A: [] };
-    for (const el of this.el.querySelectorAll('[data-glass],[data-fill]')) {
-      const r = el.getBoundingClientRect();
+    for (const el of this.only || this.el.querySelectorAll('[data-glass],[data-fill]')) {
+      const fly = this.at?.get(el);   // ILAW: { left, top, width, height, rad, wob, frost, tint, bezel, refract, seed } in client px
+      const r = fly ? { ...fly, right: fly.left + fly.width, bottom: fly.top + fly.height } : el.getBoundingClientRect();
       if (!r.width || !r.height || r.bottom < cr.top || r.top > cr.bottom || r.right < cr.left || r.left > cr.right) continue;
       const box = [(r.left + r.width / 2 - cr.left) * d, (cr.bottom - r.top - r.height / 2) * d, r.width / 2 * d, r.height / 2 * d];
       const ds = el.dataset;
       if (ds.fill !== undefined) {
         if (F.C.length < MAX_F * 4) { F.R.push(...box); F.C.push(...rgba(ds.fill)); }
         if (ds.glass === undefined) continue;
+      }
+      if (fly) {
+        if (K.R.length >= MAX_K * 4) continue;
+        const tint = rgba(el.dataset.tint);
+        K.R.push(...box);
+        K.P.push(fly.refract * d, fly.bezel * d, +el.dataset.mag || 1, Math.min(fly.rad * d, box[2], box[3]));
+        K.T.push(tint[0], tint[1], tint[2], tint[3] * fly.tint);
+        K.Q.push(0, 0, 0, 0);
+        K.A.push(fly.seed, fly.wob * d, fly.frost, 1);
+        continue;
       }
       const k = (el.offsetWidth ? r.width / el.offsetWidth : 1) * d;
       let rad = this.radii.get(el);
@@ -1063,7 +1146,8 @@ class GlassStage {
   }
 
   render(t) {
-    if (!this.gl || !this.visible) return;
+    if (!this.gl || !this.visible || !this.prepared()) return;
+    this.painted = true;
     tickDivider(this, t);
     this.blobDrift?.(t);
     this.onTick?.(t);
@@ -1128,6 +1212,7 @@ class GlassStage {
     const g = this.collect(t);
     const set = (loc, arr) => { if (arr.length && loc) gl.uniform4fv(loc, arr); };
     gl.uniform1i(u.uNK, g.K.R.length / 4); set(u.uKR, g.K.R); set(u.uKP, g.K.P); set(u.uKT, g.K.T); set(u.uKQ, g.K.Q); set(u.uKA, g.K.A);
+    gl.uniform2f(u.uFluid, this.fluid ? Math.max(1, this.fluid.k * this.dpr) : 0, this.fluid ? this.fluid.land : 0);
     if (u.uDrop) gl.uniform4fv(u.uDrop, this.dropsAt(t));
     gl.uniform1i(u.uNP, g.P.R.length / 4); set(u.uPR, g.P.R); set(u.uPP, g.P.P); set(u.uPT, g.P.T);
     gl.uniform1i(u.uNL, g.L.R.length / 4); set(u.uLR, g.L.R); set(u.uLP, g.L.P); set(u.uLT, g.L.T);

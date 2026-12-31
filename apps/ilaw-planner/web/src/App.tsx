@@ -102,9 +102,13 @@ function App() {
     }, []);
     // Credits (when they are on): read at the start, after signing in, and when the teacher comes back to the app.
     const credit = useCredits();
+    /** The credits were asked for, whatever came back: Home knows all its boxes. */
+    const [asked, setAsked] = useState(false);
     useEffect(() => {
         if (gate) return;
-        void refreshCredits();
+        void refreshCredits()
+            .catch(() => null)
+            .then(() => setAsked(true));
         let last = Date.now();
         const on = () => {
             if (document.visibilityState !== 'visible' || Date.now() - last < 15000) return;
@@ -295,6 +299,7 @@ function App() {
                         setMake({ ...w, n: Date.now() });
                         go('#/mugnai');
                     }}
+                    ready={asked}
                     prices={credit ? credit.prices : undefined}
                     credits={credit ? credit.credits : undefined}
                     name={account && account.full_name ? account.full_name : undefined}

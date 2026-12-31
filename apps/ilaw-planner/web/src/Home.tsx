@@ -7,7 +7,8 @@ import './home.css';
 import { Flame } from './components/Flame';
 import { GLASS, THEME } from './lib/backdrop';
 import { type Prices, priceOf, unitsOfPlan } from './lib/credits';
-import { mayMove, openSky } from './lib/sky';
+import type { Glass } from './lib/glass';
+import { glassNow as skyGlass, mayMove, openSky } from './lib/sky';
 import { DEFAULT_FORM, sessionCountOf } from './options';
 import { loadForm, loadPlans } from './lib/storage';
 
@@ -53,6 +54,8 @@ const LOOK: Record<string, { icon: LucideIcon; name: string; note: string }> = {
     creator: { icon: Sparkles, name: 'Creator', note: 'Ang gumawa ng ILAW' },
 };
 
+const glassNow = () => skyGlass() as Glass | undefined;
+
 /** One slab of thick glass with its words on it. */
 function Slab({ children, className = '', thin, as: Tag = 'div', ...rest }: { children: ReactNode; className?: string; thin?: boolean; as?: 'div' | 'section' | 'header' | 'nav' } & React.HTMLAttributes<HTMLElement>) {
     return (
@@ -83,6 +86,7 @@ export default function Home({
     name: accountName,
     credits,
     prices,
+    ready = true,
 }: {
     apps: HomeApp[];
     onOpen: (id: string, from: DOMRect) => void;
@@ -91,6 +95,8 @@ export default function Home({
     name?: string;
     credits?: number;
     prices?: Prices;
+    /** The account and the credits are read. */
+    ready?: boolean;
 }) {
     const [saved] = useState(loadForm);
     const [last] = useState(() => loadPlans()[0]);
@@ -108,32 +114,86 @@ export default function Home({
     const klase = saved ? [saved.learningArea, (saved.gradeLevel || '').replace(/^Grade\s+/i, '')].filter(Boolean).join(' ') : '';
 
     const page = useRef<HTMLDivElement>(null);
-    const [live, setLive] = useState(false);
+    // live: the moving pages and the solid glass are there. still: this device gets the still picture.
+    const [live, setLive] = useState(() => mayMove() && glassNow()?.ready === true);
+    const [still, setStill] = useState(() => THEME !== 'books' || !mayMove());
+    // Everything that Home shows is known (credits and prices too), so that no box moves after it has landed.
+    const readyNow = useRef<(() => void) | null>(null);
+    const isReady = useRef(ready);
+    useEffect(() => {
+        isReady.current = ready;
+        if (ready) readyNow.current?.();
+    }, [ready]);
     useLayoutEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         let gone = false;
-        let stop: (() => void) | undefined;
-        const from = '.hm-top, .hm-in > .gl, .hm-tools > .gl, .hm-bar';
-        // All boxes wait out of sight; they come in when the pages are in the air.
-        const ctx = gsap.context(() => gsap.set(from, { opacity: 0 }), page);
-        const enter = (wait: number) =>
-            !gone && ctx.add(() => void gsap.fromTo(from, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.95, stagger: 0.075, delay: wait, ease: 'power3.out', clearProps: 'opacity,transform' }));
-        if (THEME !== 'books' || !mayMove()) enter(0.05);
-        else
+        let glass: Glass | null = null;
+        const root = page.current!;
+        const box = root.querySelector<HTMLElement>('.hm-in')!;
+        const faces = gsap.utils.toArray<HTMLElement>('.gl-face', root);
+        const bar = root.querySelector('.hm-bar');
+        gsap.set([faces, bar], { opacity: 0 });
+        // By the clock and not by painted frames: on a slow device the words must not come late.
+        const words = (el: Element | null, late = 0) => {
+            if (!el) return;
+            const { style } = el as HTMLElement;
+            style.transition = `opacity 0.5s ease-out ${late}s`;
+            style.opacity = '1';
+            window.setTimeout(() => (style.transition = style.opacity = ''), late * 1000 + 600);
+        };
+        const wait = (ms: number) => new Promise<void>((f) => window.setTimeout(f, ms));
+        const known = () => (isReady.current ? Promise.resolve() : Promise.race([new Promise<void>((f) => (readyNow.current = f)), wait(6000)]));
+        const o = { idle: 0.55, lean: 4, onReady: () => setLive(true), onFail: () => (setLive(false), setStill(true), faces.forEach((f) => words(f))) };
+        /** The drop is there: wait for Home, then let it flow to the boxes. */
+        const pour = async (g: Glass) => {
+            setLive(true);
+            await Promise.all([known(), document.fonts?.ready, wait(1100)]);
+            // One quiet moment, so that the boxes stand where they will stay.
+            await new Promise<void>((f) => requestAnimationFrame(() => requestAnimationFrame(() => f())));
+            if (gone) return;
+            g.show(box, o);
+            words(bar, 1.1);
+            await g.split((gl) => !gone && void words(gl.querySelector('.gl-face')));
+        };
+        const now = glassNow();
+        if (now?.state === 'drop') {
+            glass = now;
+            void pour(now);
+        } else if (still) faces.concat(bar as HTMLElement).forEach((f, i) => words(f, i * 0.05));
+        else {
+            // Back on Home, or opened for the first time (then it also begins with the drop).
+            const late = window.setTimeout(() => faces.concat(bar as HTMLElement).forEach((f, i) => words(f, i * 0.05)), 2600);
             Promise.all([import('./lib/glass'), openSky(THEME)])
-                .then(([m, sky]) => {
+                .then(async ([m, sky]) => {
                     if (gone) return;
-                    const stormy = sky.flown && performance.now() - sky.since < 2500;
+                    const first = !sky.flown;
                     sky.blow(true);
-                    stop = m.startGlass(sky, page.current!.querySelector<HTMLElement>('.hm-in')!, { idle: 0.55, lean: 4, onReady: () => setLive(true), onFail: () => setLive(false) });
-                    enter(stormy ? 1.15 : 0.15);
+                    glass = m.Glass.of(sky);
+                    if (glass.ready && !first) {
+                        window.clearTimeout(late);
+                        glass.show(box, o);
+                        faces.concat(bar as HTMLElement).forEach((f, i) => words(f, Math.min(i, 6) * 0.03));
+                        return;
+                    }
+                    void glass.gather(null);
+                    while (!gone && !glass.ready) await wait(60);
+                    if (gone) return glass.cancel();
+                    window.clearTimeout(late);
+                    // The words are there already (a slow start): the glass takes its place under them.
+                    if (faces.some((f) => gsap.getProperty(f, 'opacity') !== 0)) {
+                        glass.cancel();
+                        glass.show(box, o);
+                    } else await pour(glass);
                 })
-                .catch(() => enter(0));
+                .catch(() => (setStill(true), faces.concat(bar as HTMLElement).forEach((f) => words(f))));
+        }
         return () => {
             gone = true;
-            stop?.();
-            ctx.revert();
+            gsap.set([faces, bar], { clearProps: 'opacity,transition' });
+            if (glass?.state === 'drop') glass.cancel();
+            glass?.hide(box);
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // The price steps when it changes.
@@ -148,7 +208,7 @@ export default function Home({
     const state = main && main.status !== 'idle' ? (main.status === 'busy' ? 'Ginagawa ang lesson plan mo' : main.status === 'review' ? 'Tingnan ang objectives' : 'Handa na ang lesson plan mo') : '';
 
     return (
-        <div className="home hm" ref={page} data-live={live}>
+        <div className="home hm" ref={page} data-live={live} data-still={still}>
             <div className="hm-in">
                 <Slab thin as="header" className="hm-top">
                     <span className="hm-brand">

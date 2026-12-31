@@ -239,7 +239,7 @@ export class BookPile implements Backdrop {
         this.camera.position.set(0, 0, HIGH / 2 / Math.tan((13 * Math.PI) / 180));
         this.sun.castShadow = true;
         const s = this.sun.shadow;
-        s.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
+        s.mapSize.set(phone ? 768 : 1536, phone ? 768 : 1536);
         Object.assign(s.camera, phone ? { left: -6, right: 6, top: 8, bottom: -8, near: 1, far: 40 } : { left: -13, right: 13, top: 9, bottom: -9, near: 1, far: 40 });
         s.radius = 2.5;
         s.bias = -0.0006;
@@ -556,7 +556,7 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
         if (!atOnce) return;
         this.wind = 60;
         this.pile.visible = false;
-        this.sun.castShadow = false;
+        this.shade(0);
         const half = (HIGH / 2) * this.camera.aspect;
         for (const f of this.flying) {
             f.off = true;
@@ -584,7 +584,7 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
             if (!f.off || (!f.stays && calm >= 1)) continue;
             const swirl = Math.sin(f.at.y * 0.55 + t * 1.3 + f.beat) * 2.6;
             const lift = Math.cos(f.at.x * 0.45 - t * 1.1 + f.beat * 2) * 3 + 0.8;
-            const wx = (8 + swirl) * (1 - calm) + (0.34 + 0.22 * Math.sin(f.beat * 9) + 0.12 * Math.sin(t * 0.4 + f.beat)) * calm;
+            const wx = (6.2 + swirl) * (1 - calm) + (0.34 + 0.22 * Math.sin(f.beat * 9) + 0.12 * Math.sin(t * 0.4 + f.beat)) * calm;
             const wy = lift * (1 - calm) + (Math.sin(t * 0.35 + f.beat * 3) * 0.28 - 0.05) * calm;
             const wz = ((f.stays ? f.lane : 5) - f.at.z) * (f.stays ? 0.4 + 0.5 * calm : 0.5);
             const pull = (2.2 + 0.4 * f.beat) * (1 - calm) + 0.9 * calm;
@@ -615,7 +615,7 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
         const sink = Math.min(1, Math.max(0, (this.wind - 0.9) / 1.9));
         this.pile.position.z = -17 * sink * sink;
         this.pile.visible = sink < 1;
-        if (this.wind > 3) this.sun.castShadow = false;
+        this.shade(Math.min(1, Math.max(0, (3.2 - this.wind) / 1.4)));
         const light = Math.min(1, Math.max(0, (this.wind - 0.5) / 1.6));
         (this.scene.background as Color).copy(this.wood).lerp(this.sky, light);
         this.haze.color.copy(this.scene.background as Color);
@@ -691,7 +691,16 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
     }
 
     lighter() {
-        this.sun.castShadow = false;
+        this.dim = true;
+        this.shade(0);
+    }
+
+    private dim = false;
+    /** Shadows fade by a number. Switching them off would make the graphics card build everything again, a visible stop. */
+    private shade(k: number) {
+        if (this.dim) k = 0;
+        this.sun.shadow.intensity = k;
+        this.gl.shadowMap.autoUpdate = k > 0;
     }
 
     dispose() {

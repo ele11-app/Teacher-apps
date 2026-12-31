@@ -40,12 +40,12 @@
     min-height: 100vh;
     min-height: 100svh;
     overflow: clip;
-    background: var(--h-air) url('/home/air.webp') center / cover fixed;
+    background: none;
     color: var(--h-ink);
     font: 400 16px/1.5 var(--h-body);
 }
-.hm[data-live='true'] {
-    background: none;
+.hm[data-still='true'] {
+    background: var(--h-air) url('/home/air.webp') center / cover fixed;
 }
 .hm-in {
     position: relative;

@@ -9,8 +9,9 @@ export interface Layer {
     /** Something moved by itself at this place of the screen (0 to 1). */
     lean?(at: { x: number; y: number }): void;
     dots(n: number): void;
-    ready(): void;
     fail(): void;
+    /** The background is let go for good. */
+    end?(): void;
 }
 
 class Sky {
@@ -18,7 +19,7 @@ class Sky {
     private layers = new Set<Layer>();
     private sway = { x: 0, y: 0 };
     private phone = window.innerWidth < 860;
-    private dots = Math.min(window.devicePixelRatio || 1, this.phone ? 1.5 : 1.35);
+    private dots = Math.min(window.devicePixelRatio || 1, this.phone ? 1.4 : 1.15);
     private size = '';
     private frames = 0;
     private slow = 0;
@@ -30,6 +31,10 @@ class Sky {
     private next?: gsap.core.Tween;
     private away = 0;
     dead = false;
+    /** While something is on its way, the quality stays as it is: a change would show as a jump. */
+    hold = false;
+    /** The glass that belongs to this background (glass.ts). */
+    glass?: Layer;
 
     constructor(
         private wall: Backdrop,
@@ -54,6 +59,7 @@ class Sky {
     }
 
     join(layer: Layer) {
+        if (this.layers.has(layer)) return;
         this.layers.add(layer);
         layer.dots(this.dots);
         window.clearTimeout(this.away);
@@ -102,7 +108,9 @@ class Sky {
         this.wall.render(t, this.sway.x, this.sway.y);
         this.layers.forEach((l) => l.frame(t, this.sway));
         const now = performance.now();
-        if (++this.frames === 3 || this.frames === 23) this.layers.forEach((l) => l.ready());
+        this.frames++;
+        if (this.frames === 2) this.canvas.dataset.on = 'true';
+        if (this.hold) this.frames = Math.min(this.frames, 10);
         // Too slow for this device? Fewer dots, then no shadows, then the still picture.
         if (this.frames > 25) {
             this.slow = this.slow * 0.96 + Math.min(200, now - this.last) * 0.04;
@@ -150,6 +158,7 @@ class Sky {
     close() {
         if (this.dead) return;
         this.dead = true;
+        this.glass?.end?.();
         window.clearTimeout(this.away);
         this.run(false);
         gsap.killTweensOf(this.sway);
@@ -161,6 +170,7 @@ class Sky {
 export type { Sky };
 
 let sky: Promise<Sky> | null = null;
+let current: Sky | null = null;
 let failed = false;
 
 /** Old phones, and people who ask for less motion, get the still picture. */
@@ -176,7 +186,7 @@ export async function openSky(theme: Theme, still = false): Promise<Sky> {
     }
     if (!sky)
         sky = makeBackdrop(theme, window.innerWidth < 860).then(
-            (wall) => new Sky(wall, () => (sky = null)),
+            (wall) => (current = new Sky(wall, () => (sky = current = null))),
             (e) => {
                 sky = null;
                 failed = true;
@@ -185,4 +195,6 @@ export async function openSky(theme: Theme, still = false): Promise<Sky> {
         );
     return sky;
 }
+/** The glass, when there is one already. */
+export const glassNow = () => current?.glass;
 export const giveUp = () => (failed = true);

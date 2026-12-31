@@ -11,6 +11,7 @@ import { EMPTY, POSITIONS, PrivacyNotice, REGIONS, missingDetails } from './Acco
 import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
 import { GLASS, PICTURES, THEME } from './lib/backdrop';
+import type { Glass as ThickGlass } from './lib/glass';
 import { mayMove, openSky } from './lib/sky';
 import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
@@ -140,7 +141,7 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
     const card = useRef<HTMLDivElement>(null);
     const hello = useRef<HTMLDivElement>(null);
     const moving = useRef(false);
-    const stopGlass = useRef<(() => void) | undefined>(undefined);
+    const glass = useRef<ThickGlass | null>(null);
     const [big] = useState(wide);
     // The moving stones and the solid glass, once they are loaded. Until then, and on a slow or old device: the still picture.
     const [live, setLive] = useState(false);
@@ -149,12 +150,18 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
         let gone = false;
         Promise.all([import('./lib/glass'), openSky(THEME, true)])
             .then(([m, sky]) => {
-                if (!gone) stopGlass.current = m.startGlass(sky, card.current!, { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => setLive(false) });
+                if (gone) return;
+                const g = (glass.current = m.Glass.of(sky));
+                g.show(box, { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => setLive(false) });
             })
             .catch(() => setLive(false));
+        const box = card.current!;
+        // Home is the next screen: its lettering and pictures come now, so that nothing is missing when the drop opens.
+        void document.fonts?.load("400 40px 'Newsreader'");
+        void document.fonts?.load("500 16px 'Figtree'");
         return () => {
             gone = true;
-            stopGlass.current?.();
+            glass.current?.hide(box);
         };
     }, []);
 
@@ -293,13 +300,17 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
             setWait(60);
             setStep('code');
         });
-    /** Signed in: the box lifts away, the wind takes the pages out of the books, and Home comes in between them. */
+    /** Signed in: the box draws together into a drop of water, the wind takes the pages out of the books, and the drop waits
+     *  for Home (glass.ts). */
     const depart = (a: Account | null) => {
-        if (!live || calm()) return onDone(a);
+        const g = glass.current;
+        if (!g || !live || calm()) return onDone(a);
         moving.current = true;
+        (document.activeElement as HTMLElement | null)?.blur();
         void openSky(THEME).then((sky) => sky.blow());
-        gsap.to('.lg-top, .lg-app', { opacity: 0, duration: 0.35 });
-        gsap.to(card.current, { y: -70, scale: 0.95, opacity: 0, duration: 0.65, ease: 'power2.in', onComplete: () => onDone(a) });
+        gsap.to('.lg-top, .lg-app', { opacity: 0, duration: 0.3 });
+        gsap.to('.lg-face', { opacity: 0, duration: 0.26, ease: 'power1.out' });
+        void g.gather(card.current).then(() => onDone(a));
     };
     const verify = (typed = code) =>
         run(async () => {
