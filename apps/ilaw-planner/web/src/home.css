@@ -1,39 +1,4 @@
 /* Hallmark · v2.0.0 · theme: custom (Payapa, from "Ribbon") · genre: atmospheric · scope: app · signature: pages drifting behind thick glass */
-@font-face {
-    font-family: 'Newsreader';
-    src: url('/home/newsreader.woff2') format('woff2');
-    font-weight: 200 800;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Figtree';
-    src: url('/home/figtree.woff2') format('woff2');
-    font-weight: 300 900;
-    font-display: swap;
-}
-:root {
-    --h-paper: #fdf9f0;
-    --h-air: #f3e7d1;
-    --h-ink: #1b160f;
-    --h-soft: #4b4238;
-    --h-rule: rgba(66, 44, 20, 0.2);
-    --h-line: rgba(66, 44, 20, 0.5);
-    --h-amber: #99460c;
-    --h-amber-up: #7f3807;
-    --h-honey: #fbe0c0;
-    --h-field: rgba(255, 253, 248, 0.8);
-    --h-chip: rgba(255, 253, 248, 0.62);
-    --h-off: rgba(92, 70, 44, 0.42);
-    --h-frost: rgba(255, 250, 240, 0.74);
-    --h-rim:
-        inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 -1.5px 1px rgba(255, 255, 255, 0.95), inset 1.5px 0 1px rgba(255, 255, 255, 0.85), inset -1.5px 0 1px rgba(255, 255, 255, 0.85),
-        inset 0 16px 18px -13px rgba(255, 255, 255, 0.8), inset 0 -18px 20px -14px rgba(255, 255, 255, 0.7), inset 0 0 26px 2px rgba(120, 86, 44, 0.12);
-    --h-cast: 0 8px 18px -8px rgba(84, 56, 22, 0.42), 0 24px 44px -20px rgba(84, 56, 22, 0.5);
-    --h-glow: rgba(255, 250, 240, 0.9);
-    --h-title: 'Newsreader', Georgia, serif;
-    --h-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-    --h-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
 .hm {
     position: relative;
     isolation: isolate;
@@ -54,17 +19,6 @@
     max-width: 1240px;
     margin: 0 auto;
     padding: max(14px, env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
-}
-/* One canvas for all the glass on the page. */
-.hm-in > canvas.gl {
-    position: absolute;
-    z-index: 0;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    pointer-events: none;
 }
 .hm .gl {
     position: relative;
@@ -93,7 +47,7 @@
     backdrop-filter: none;
     will-change: transform;
 }
-.hm :is(h1, h2, p, small, label, legend, .home-label, .hm-brand, .hm-top button, .hm-switch span, .hm-last) {
+.hm :is(h1, h2, p, small, .hm-steps span, .home-label, .hm-brand, .hm-top button, .hm-last) {
     text-shadow: 0 0 3px var(--h-glow), 0 0 12px var(--h-glow);
 }
 
@@ -145,6 +99,19 @@
     margin-top: 12px;
     font-size: 17px;
 }
+.hm-lasts {
+    display: grid;
+    justify-items: start;
+    margin-top: 14px;
+}
+.hm .hm-lasts p {
+    margin: 0;
+    color: var(--h-soft);
+    font-size: 15px;
+}
+.hm-lasts .hm-last {
+    margin-top: 0;
+}
 .hm-last {
     display: inline-flex;
     flex-wrap: wrap;
@@ -174,76 +141,40 @@
     padding: 24px 24px 22px;
 }
 .hm h2 {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    text-wrap: balance;
     margin-bottom: 16px;
     font: 400 26px/1.15 var(--h-title);
     letter-spacing: -0.03em;
 }
-.hm h2 > span {
+/* The way of a lesson plan, step by step. */
+.hm-steps {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.hm-steps li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    align-items: baseline;
+    column-gap: 10px;
+}
+.hm-steps li > b {
+    grid-row: span 2;
     color: var(--h-amber);
-    font: 600 14px/1.3 var(--h-body);
-    letter-spacing: 0;
-    text-align: right;
+    font: 400 32px/1 var(--h-title);
+    font-variant-numeric: lining-nums;
 }
-.hm :is(label, legend) {
-    display: block;
-    font-size: 15px;
-    font-weight: 500;
-}
-.hm-new input {
-    width: 100%;
-    height: 50px;
-    margin: 7px 0 18px;
-    padding: 0 18px;
-    border: 1px solid var(--h-line);
-    border-radius: 99px;
-    background: var(--h-field);
+.hm-steps span {
     font-size: 17px;
-}
-.hm-new input::placeholder {
-    color: var(--h-soft);
-    opacity: 0.85;
-}
-.hm-new fieldset {
-    display: flex;
-    gap: 8px;
-    min-width: 0;
-    margin-bottom: 18px;
-}
-.hm legend {
-    margin-bottom: 7px;
-}
-.hm-new fieldset button {
-    flex: 1;
-    max-width: 56px;
-    min-height: 44px;
-    border: 1px solid var(--h-rule);
-    border-radius: 99px;
-    background: var(--h-chip);
-    font-weight: 500;
-}
-.hm-new fieldset button:hover {
-    border-color: var(--h-line);
-}
-.hm-new fieldset button[aria-pressed='true'] {
-    border-color: var(--h-amber);
-    background: var(--h-honey);
     font-weight: 600;
-}
-.hm-switch {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 68px;
-    border-top: 1px solid var(--h-rule);
-    font-size: 17px;
-    font-weight: 500;
     line-height: 1.3;
-    text-align: left;
+}
+.hm-steps small {
+    font-size: 15px;
+}
+.hm-steps small.hm-ok {
+    color: var(--h-green);
+    font-weight: 500;
 }
 .hm small {
     display: block;
@@ -251,32 +182,6 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 1.35;
-}
-.hm-switch i {
-    position: relative;
-    flex: none;
-    width: 50px;
-    height: 30px;
-    border-radius: 99px;
-    background: var(--h-off);
-    transition: background-color 0.25s ease;
-}
-.hm-switch i::after {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--h-paper);
-    transition: transform 0.35s var(--h-out);
-}
-.hm-switch[aria-checked='true'] i {
-    background: var(--h-amber);
-}
-.hm-switch[aria-checked='true'] i::after {
-    transform: translateX(20px);
 }
 .hm-go {
     display: flex;
@@ -293,8 +198,8 @@
     font-size: 17px;
 }
 .hm-go b {
-    font: 300 60px/0.95 var(--h-title);
-    font-variant-numeric: lining-nums tabular-nums;
+    font: 300 50px/0.95 var(--h-title);
+    font-variant-numeric: lining-nums;
     letter-spacing: -0.04em;
 }
 .hm-make {
@@ -308,13 +213,17 @@
     font-weight: 600;
     transition: transform 0.25s var(--h-out);
 }
+.hm .hm-make .home-label {
+    display: inline;
+    text-shadow: none;
+}
 .hm-make:hover {
     background: var(--h-amber-up);
 }
 .hm-make:active {
     transform: scale(0.97);
 }
-.hm :is(button, input):focus-visible {
+.hm button:focus-visible {
     outline: 2px solid var(--h-amber);
     outline-offset: 2px;
 }
@@ -433,17 +342,15 @@
         margin-top: 22px;
         font-size: 20px;
     }
-    .hm-last {
-        margin-top: 20px;
+    .hm-last,
+    .hm-lasts {
+        margin-top: 22px;
     }
     .hm-new .gl-face {
         padding: 32px 38px 28px;
     }
     .hm h2 {
         font-size: 29px;
-    }
-    .hm-go b {
-        font-size: 74px;
     }
     .hm-tools {
         gap: 22px;

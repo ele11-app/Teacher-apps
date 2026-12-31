@@ -37,7 +37,7 @@ export function AdminMoney({ version }: { version: number }) {
     );
     const rows = all ? m.teachers : m.teachers.slice(0, 5);
     return (
-        <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm" aria-label="Profit and capital">
+        <section className="space-y-4 pane rounded-3xl p-4" aria-label="Profit and capital">
             <h2 className="text-lg font-semibold text-navy">Profit and capital</h2>
             {error && <Notice tone="error">{error}</Notice>}
             <div className={'rounded-xl border p-3 text-sm text-stone-900 ' + (p.reloadUsd ? 'border-amber-300 bg-amber-50' : 'border-stone-200 bg-stone-50')}>

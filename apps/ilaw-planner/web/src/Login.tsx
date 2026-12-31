@@ -12,7 +12,8 @@ import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
 import { GLASS, PICTURES, THEME } from './lib/backdrop';
 import type { Glass as ThickGlass } from './lib/glass';
-import { mayMove, openSky, skyNow } from './lib/sky';
+import { glassNow, mayMove, openSky, skyNow } from './lib/sky';
+import { wait as sleep } from './lib/page';
 import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
@@ -144,9 +145,9 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
     const glass = useRef<ThickGlass | null>(null);
     const [big] = useState(wide);
     // The moving stones and the solid glass, once they are loaded. Until then, and on a slow or old device: the still picture.
-    const [live, setLive] = useState(false);
+    const [live, setLive] = useState(() => (glassNow() as ThickGlass | undefined)?.state === 'drop');
     // The background moves already, even while the glass is still being prepared.
-    const [going, setMoving] = useState(false);
+    const [going, setMoving] = useState(live);
     // ?check in the address: one line that says what this device does.
     const [check, setCheck] = useState('');
     useEffect(() => {
@@ -160,21 +161,36 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
     useEffect(() => {
         if (!mayMove()) return;
         let gone = false;
+        const box = card.current!;
+        const o = { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => (setLive(false), setMoving(false)) };
+        // From another page: its boxes are a drop now, and the drop flows into this box while the pages lie down in the books.
+        const drop = glassNow() as ThickGlass | undefined;
+        const words = box.querySelector<HTMLElement>('.lg-face')!;
+        if (drop?.state === 'drop') {
+            drop.owner = box;
+            words.style.opacity = '0';
+        }
         Promise.all([import('./lib/glass'), openSky(THEME, true)])
             .then(([m, sky]) => {
                 if (gone) return;
                 const g = (glass.current = m.Glass.of(sky));
                 setMoving(true);
-                g.show(box, { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => (setLive(false), setMoving(false)) });
+                if (g.state !== 'drop') return g.show(box, o);
+                return sleep(420).then(async () => {
+                    if (gone) return;
+                    g.show(box, o);
+                    await g.split(() => gsap.to(words, { opacity: 1, duration: 0.4, clearProps: 'opacity' }));
+                });
             })
-            .catch(() => setLive(false));
-        const box = card.current!;
+            .catch(() => setLive(false))
+            .finally(() => gsap.to(words, { opacity: 1, duration: 0.3, clearProps: 'opacity' }));
         // Home is the next screen: its lettering and pictures come now, so that nothing is missing when the drop opens.
         void document.fonts?.load("400 40px 'Newsreader'");
         void document.fonts?.load("500 16px 'Figtree'");
         return () => {
             gone = true;
             glass.current?.hide(box);
+            if (drop?.owner === box) drop.drain(box);
         };
     }, []);
 

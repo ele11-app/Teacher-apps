@@ -13,6 +13,8 @@ export interface Backdrop {
     /** Only the books: the wind takes the pages out, and they drift from then on (`atOnce`: already drifting). */
     blow?(atOnce?: boolean): void;
     readonly flown?: boolean;
+    /** The pages are back in the books. */
+    land?(): void;
     dispose(): void;
 }
 export type Theme = 'books' | 'stones';
@@ -23,7 +25,7 @@ export const PICTURES: Record<Theme, [wide: string, phone: string]> = {
 };
 /** The color in the glass, and how frosted its middle is. */
 export const GLASS: Record<Theme, { tint: string; frost: number }> = {
-    books: { tint: '255,249,238,.42', frost: 2 },
+    books: { tint: '255,253,249,.46', frost: 2 },
     stones: { tint: '10,10,10,.5', frost: 0 },
 };
 export const makeBackdrop = (theme: Theme, phone: boolean): Promise<Backdrop> =>

@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, Download, Share, Smartphone } from 'lucide-react';
 import qrcode from 'qrcode-generator';
 import { creditsOn } from './lib/credits';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 /** The Android app shows the same screens: there is nothing to download there. */
 export const onWeb = () => typeof window !== 'undefined' && !(window as unknown as { AndroidBridge?: unknown }).AndroidBridge;
@@ -76,19 +78,19 @@ export default function GetApp(props: { onBack: () => void }) {
         q.make();
         return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
     }, [android, apple, here]);
-    const card = 'rounded-2xl border border-stone-200 bg-white p-5 shadow-sm';
+    const card = 'pane rounded-3xl p-5';
 
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={props.onBack} aria-label="Back" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={props.onBack} aria-label="Back" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/getapp.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="getapp" />
                     <div className="ml-1.5 min-w-0">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Get the app</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">ILAW Planner for Android</p>
+                        <p className="truncate text-[13px] text-stone-600">ILAW Planner for Android</p>
                     </div>
                 </div>
             </header>
@@ -163,6 +165,6 @@ export default function GetApp(props: { onBack: () => void }) {
                     </section>
                 )}
             </main>
-        </div>
+        </Page>
     );
 }

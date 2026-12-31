@@ -1,7 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Generator from './Generator';
 import Home from './Home';
-import type { AppStatus, NewLesson } from './Home';
+import type { AppStatus } from './Home';
+import { leavePage, PageAt } from './lib/page';
 import Plans from './Plans';
 import Creator from './Creator';
 import Panindutai from './Panindutai';
@@ -80,6 +81,8 @@ function fillPlace(a: Account | null) {
     saveForm({ ...DEFAULT_FORM, ...f, region: f.region ?? a.region ?? '', division: f.division ?? a.division ?? '' });
 }
 
+const keyOf = (r: Route) => [r.view, ...r.path].join('/');
+
 function App() {
     // ILAW accounts (when this copy uses them): the app opens only for a signed-in teacher with details.
     const [account, setAccount] = useState<Account | null>(() => {
@@ -128,9 +131,6 @@ function App() {
     const [stage, setStage] = useState('form');
     // Objectives or a plan that finished while the teacher was on another screen.
     const [ready, setReady] = useState<'' | 'review' | 'ready'>('');
-    const [opening, setOpening] = useState<{ x: number; y: number } | null>(null);
-    /** A new lesson, begun on Home. */
-    const [make, setMake] = useState<(NewLesson & { n: number }) | null>(null);
     const [openRequest, setOpenRequest] = useState<{ id: string; n: number } | null>(null);
     // Changes when a plan is deleted in Lesson Plans, so MugnAi reads its saved plans again.
     const [plansVersion, setPlansVersion] = useState(0);
@@ -139,6 +139,19 @@ function App() {
     const scrollY = useRef(0);
     const viewRef = useRef(view);
     viewRef.current = view;
+
+    // Another page: first the boxes of this one run together into a drop, and the next page takes the drop (lib/page.ts).
+    const turns = useRef(0);
+    const keyRef = useRef('');
+    keyRef.current = keyOf(route);
+    const turnTo = useCallback((r: Route) => {
+        const n = ++turns.current;
+        const login = (v: View) => v === 'signin' || v === 'signup';
+        const same = keyOf(r) === keyRef.current || (login(viewRef.current) && login(r.view));
+        const left = same ? null : leavePage(login(r.view));
+        if (left) void left.then(() => n === turns.current && setRoute(r));
+        else setRoute(r);
+    }, []);
 
     // Classroom Quiz sends a group activity's scores straight to this app (Android), or the teacher opens the file.
     useEffect(() => {
@@ -172,11 +185,11 @@ function App() {
             if (t.length > 1 && t[t.length - 2] === h) t.pop();
             else if (t[t.length - 1] !== h) t.push(h);
             if (viewRef.current === 'mugnai' && r.view !== 'mugnai') scrollY.current = window.scrollY;
-            setRoute(r);
+            turnTo(r);
         };
         window.addEventListener('hashchange', onHash);
         return () => window.removeEventListener('hashchange', onHash);
-    }, []);
+    }, [turnTo]);
 
     useEffect(() => {
         if (view === 'mugnai') {
@@ -186,8 +199,6 @@ function App() {
         } else {
             window.scrollTo(0, 0);
         }
-        // The page behind the home screen's wallpaper (seen when a phone bounces at the edges).
-        document.body.style.backgroundColor = view === 'home' ? '#f3e7d1' : '';
     }, [view, route.path.join('/')]);
 
     const stageRef = useRef(stage);
@@ -212,13 +223,11 @@ function App() {
         if (viewRef.current === 'mugnai') scrollY.current = window.scrollY;
         window.history.replaceState(window.history.state, '', parent || window.location.pathname + window.location.search);
         t[t.length - 1] = parent;
-        setRoute(routeOf(parent) || { view: 'home', path: [] });
-    }, []);
+        turnTo(routeOf(parent) || { view: 'home', path: [] });
+    }, [turnTo]);
 
-    const open = (id: string, from: DOMRect) => {
+    const open = (id: string) => {
         if (id === 'mugnai') {
-            // Where the icon is, on the page MugnAi will show (it comes back at its last scroll position).
-            setOpening({ x: from.left + from.width / 2, y: from.top + from.height / 2 + scrollY.current });
             go('#/mugnai');
         } else if (id === 'panindutai') {
             go('#/panindutai');
@@ -244,7 +253,6 @@ function App() {
     const openPlan = useCallback(
         (id: string) => {
             scrollY.current = 0;
-            setOpening(null);
             setOpenRequest({ id, n: Date.now() });
             go('#/mugnai');
         },
@@ -288,17 +296,11 @@ function App() {
         );
 
     return (
-        <>
+        <PageAt.Provider value={keyOf(route)}>
             <style>{DOC_CSS}</style>
             {(view === 'home' || view === 'signin' || view === 'signup') && (
                 <Home
                     onPlan={openPlan}
-                    onMake={(w) => {
-                        scrollY.current = 0;
-                        setOpening(null);
-                        setMake({ ...w, n: Date.now() });
-                        go('#/mugnai');
-                    }}
                     ready={asked}
                     prices={credit ? credit.prices : undefined}
                     credits={credit ? credit.credits : undefined}
@@ -395,25 +397,18 @@ function App() {
             )}
             {view === 'admin' && accountsOn() && account && account.is_admin && (route.path[0] === 'generations' ? <AdminActivity onBack={() => up('#/admin')} /> : <AdminPage onBack={() => up('')} />)}
             {started && (
-                <div
-                    hidden={view !== 'mugnai'}
-                    className={opening && view === 'mugnai' ? 'app-open' : undefined}
-                    style={opening ? { transformOrigin: opening.x + 'px ' + opening.y + 'px' } : undefined}
-                    onAnimationEnd={(e) => {
-                        if (e.target === e.currentTarget) setOpening(null);
-                    }}
-                >
+                <div hidden={view !== 'mugnai'}>
                     <Generator
                         onHome={mugnaiBack}
                         backLabel={from.startsWith('#/plans') ? 'Lesson Plans' : from.startsWith('#/panindutai') ? 'PanindutAi' : 'Home'}
                         onStage={onStage}
                         openRequest={openRequest}
-                        make={make}
+                        active={view === 'mugnai'}
                         plansVersion={plansVersion}
                     />
                 </div>
             )}
-        </>
+        </PageAt.Provider>
     );
 }
 

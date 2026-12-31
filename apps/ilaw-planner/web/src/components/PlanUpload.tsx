@@ -35,7 +35,7 @@ export function SessionPicker(props: { scan: PlanScan; chosen: number[]; disable
                             <label className={'flex cursor-pointer items-start gap-3 rounded-xl border bg-white px-3 py-3 ' + (on ? 'border-navy ring-1 ring-navy' : 'border-stone-300')}>
                                 <input
                                     type="checkbox"
-                                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#1d3557]"
+                                    className="mt-0.5 h-5 w-5 shrink-0 accent-amber-700"
                                     checked={on}
                                     disabled={props.disabled}
                                     onChange={() => props.onChange(on ? chosen.filter((y) => y !== k) : [...chosen, k].sort((a, b) => a - b))}
@@ -123,7 +123,7 @@ export default function PlanUpload(props: { value: ReadPlan | null; disabled: bo
 
     return (
         <>
-            <section>
+            <section className="pane rounded-3xl p-5">
                 <h2 className="step-title">1. Upload your lesson plan</h2>
                 <p className="mt-1 text-xs text-stone-600">Any format: DLL, DLP, detailed or semi-detailed, 4As, 5Es, 7Es, MATATAG, ILAW… as Word (.docx), PDF, or photos of the printed pages. Please remove learners' names first.</p>
                 <label className={'mt-2 flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-stone-300 bg-white px-4 py-6 text-center hover:border-navy ' + (props.disabled ? 'pointer-events-none opacity-60' : '')}>
@@ -163,7 +163,7 @@ export default function PlanUpload(props: { value: ReadPlan | null; disabled: bo
             </section>
 
             {value && c && (
-                <section>
+                <section className="pane rounded-3xl p-5">
                     <h2 className="step-title">2. Check what ILAW read</h2>
                     <div className="mt-2 grid grid-cols-2 gap-3 text-sm font-semibold text-stone-800">
                         <label className="col-span-2">
@@ -190,7 +190,7 @@ export default function PlanUpload(props: { value: ReadPlan | null; disabled: bo
             )}
 
             {value && c && (
-                <section>
+                <section className="pane rounded-3xl p-5">
                     <h2 className="step-title">3. Choose the sessions</h2>
                     <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
                         <Check className="h-4 w-4 shrink-0" /> {c.sessions.length === 1 ? 'ILAW found 1 session.' : 'ILAW found ' + c.sessions.length + ' sessions.'} {props.makes}

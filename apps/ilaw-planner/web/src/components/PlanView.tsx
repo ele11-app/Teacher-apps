@@ -138,7 +138,7 @@ export default function PlanView(props: Props) {
 
     return (
         <div className="space-y-4">
-            <div className="no-print -mx-4 border-b border-stone-200 bg-paper/95 px-4 py-3 sm:sticky sm:top-0 sm:z-20 sm:mx-0 sm:rounded-2xl sm:border sm:px-4 sm:backdrop-blur">
+            <div className="no-print pg-dock pg-dock-top">
                 <div className="flex items-center justify-between gap-2">
                     <button type="button" className={small} disabled={props.building} onClick={props.onBack}>
                         <ChevronLeft className="h-4 w-4" /> Settings
@@ -363,7 +363,7 @@ export default function PlanView(props: Props) {
             </div>
 
             {(props.building || failed.length > 0) && props.tasks.length > 0 && (
-                <div className="no-print rounded-2xl border border-stone-200 bg-white p-4">
+                <div className="no-print pane rounded-3xl p-5">
                     <div className="mb-2 flex items-center justify-between text-sm">
                         <span className="font-semibold text-navy">
                             {props.building ? 'Building your lesson plan...' : 'Some parts could not be generated'}
@@ -426,7 +426,7 @@ export default function PlanView(props: Props) {
                 </div>
             )}
 
-            <div className="doc-shell overflow-x-auto rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-8">
+            <div className="doc-shell overflow-x-auto pane rounded-3xl p-4 sm:p-8">
                 <div ref={docRef} className="ilaw-doc" />
             </div>
 

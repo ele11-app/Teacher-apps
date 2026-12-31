@@ -1,0 +1,153 @@
+/* The frame of every page behind Home (components/Page.tsx). Colors and letters are those of Home (home.css).
+   A card is a `.pane`: a slab of glass, painted by lib/glass.ts under its words. */
+.pg {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
+    color: var(--h-ink);
+    font-family: var(--h-body);
+}
+.pg[data-still='true'] {
+    background: var(--h-air) url('/home/air.webp') center / cover fixed;
+}
+.pg-host {
+    position: relative;
+    padding: max(14px, env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);
+}
+/* One canvas for all the glass of the page, behind its words. It has no z-index above 0, so that lists and dialogs that
+   open from a card lie over the next card. */
+[data-host] > canvas.gl {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    pointer-events: none;
+}
+/* The words go before the glass turns to water. */
+[data-host][data-away] > *,
+[data-host][data-away] ~ * {
+    opacity: 0;
+    transition: opacity 0.16s ease-out;
+}
+:where(.pane) {
+    position: relative;
+    border-radius: 24px;
+    background: var(--h-pane);
+    box-shadow: var(--h-rim), var(--h-cast);
+}
+.pg[data-live='true'] :where(.pane) {
+    background: var(--h-pane-live);
+    box-shadow: var(--h-cast);
+}
+/* A card inside a card is not glass. */
+.pg .pane :where(.pane) {
+    background: var(--h-pane-in);
+    box-shadow: inset 0 0 0 1px var(--h-rule);
+}
+.pg-top {
+    width: min(100% - 32px, 61rem);
+    margin: 0 auto;
+    border-radius: 26px;
+}
+.pg main {
+    position: relative;
+}
+.pg :is(h1, h2, h3):not(:where(.ilaw-doc *, .im-doc *)) {
+    font-family: var(--h-title);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+.pg h2.text-lg:not(:where(.ilaw-doc *)) {
+    font-size: 23px;
+    line-height: 1.2;
+}
+.pg main h1:not(:where(.ilaw-doc *)) {
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.06;
+}
+.pg-top h1,
+.pg-name {
+    font: 500 21px/1.25 var(--h-title);
+    letter-spacing: -0.02em;
+}
+.pg input {
+    accent-color: var(--h-amber);
+}
+.pg .step-title {
+    color: var(--h-ink);
+    font-size: 22px;
+    line-height: 1.2;
+}
+/* Words that lie on the drifting pages, without a card. */
+.pg main > p,
+.pg main > div > p,
+.pg main > section > :is(p, h2) {
+    text-shadow: 0 0 3px var(--h-glow), 0 0 12px var(--h-glow);
+}
+.pg-count {
+    font: 300 64px/0.95 var(--h-title);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.04em;
+}
+.pg-say {
+    margin-top: 20px;
+    font: 400 28px/1.2 var(--h-title);
+    letter-spacing: -0.02em;
+}
+.pg-tabs [aria-selected='true'],
+.pg-tabs [aria-checked='true'] {
+    background: var(--h-honey);
+    box-shadow: none;
+}
+/* Buttons that stay on the screen while the page moves under them. They have CSS frost: the glass cannot follow them. */
+.pg .doc-shell {
+    background: var(--h-sheet);
+}
+.pg-dock {
+    position: sticky;
+    z-index: 10;
+    bottom: 10px;
+    padding: 12px;
+    border-radius: 24px;
+    background: var(--h-frost);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: var(--h-rim), var(--h-cast);
+}
+.pg-dock-top {
+    position: static;
+    padding: 16px;
+}
+.pg :is(button, a, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--h-amber);
+    outline-offset: 2px;
+}
+@media (min-width: 640px) {
+    .pg main:not(.lp main) {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+    .pg-dock-top {
+        position: sticky;
+        z-index: 20;
+        top: 10px;
+        bottom: auto;
+    }
+}
+@media print {
+    .ilaw-sky,
+    canvas.gl {
+        display: none !important;
+    }
+    .pg,
+    .pg-host {
+        padding: 0 !important;
+        overflow: visible !important;
+        background: none !important;
+    }
+}

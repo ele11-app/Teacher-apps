@@ -222,15 +222,20 @@ export class BookPile implements Backdrop {
     /** Seconds since the wind came; below 0: the pile lies still. */
     private wind = -1;
     private aspect = 1;
-    private readonly wood = new Color('#33261a');
-    private readonly sky = new Color('#f3e7d1');
-    private readonly haze = new Fog('#33261a', 60, 90);
+    private readonly wood = new Color('#6d5740');
+    private readonly sky = new Color('#fcfaf5');
+    /** The lamp on the table is warm; in the air there is daylight. */
+    private readonly lamp = new Color('#fff0d6');
+    private readonly day = new Color('#fffaf1');
+    private readonly ground = new HemisphereLight('#f6f3ed', '#dfcbaa', 2.1);
+    private readonly air = { value: 0 };
+    private readonly haze = new Fog('#6d5740', 60, 90);
 
     constructor(phone: boolean) {
         this.gl = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
         this.canvas = this.gl.domElement;
         this.gl.toneMapping = ACESFilmicToneMapping;
-        this.gl.toneMappingExposure = 0.92;
+        this.gl.toneMappingExposure = 0.98;
         this.gl.shadowMap.enabled = true;
         this.gl.shadowMap.type = PCFShadowMap;
         this.scene.background = this.wood.clone();
@@ -244,7 +249,7 @@ export class BookPile implements Backdrop {
         s.radius = 2.5;
         s.bias = -0.0006;
         s.normalBias = 0.045;
-        this.scene.add(this.sun, new HemisphereLight('#f1eee8', '#d3b993', 1.9));
+        this.scene.add(this.sun, this.ground);
         this.build(phone);
     }
 
@@ -267,7 +272,7 @@ export class BookPile implements Backdrop {
                     spots.push(spot);
                 }
         });
-        const paper = ['#f6e8c8', '#f1dcb0', '#fbf3e0', '#e9cf98', '#f8edd2', '#f3efe4'].map((c) => new Color(c));
+        const paper = ['#faf1dc', '#f7e9cb', '#fdf8ec', '#f1dfb9', '#fbf4e2', '#f8f5ec'].map((c) => new Color(c));
         const tops: BufferGeometry[] = [];
         const sides: BufferGeometry[] = [];
         const tints: Color[] = [];
@@ -280,7 +285,7 @@ export class BookPile implements Backdrop {
             const place = new Matrix4().compose(new Vector3(spot.x, spot.y, spot.z), new Quaternion().setFromEuler(new Euler(between(-0.07, 0.07), between(-0.07, 0.07), turn)), new Vector3(1, 1, 1));
             const tint = paper[Math.floor(roll() * paper.length)].clone();
             // The upper part of the pile lies in warmer light.
-            tint.lerp(new Color('#f0d29a'), Math.max(0, spot.y / tall) * 0.55);
+            tint.lerp(new Color('#f6e2ba'), Math.max(0, spot.y / tall) * 0.4);
             for (const side of [1, -1]) {
                 const { top, body } = this.stack(side, w, h, rise * between(0.8, 1), Math.floor(roll() * COLS * ROWS), tint);
                 tops.push(top.applyMatrix4(place));
@@ -344,8 +349,11 @@ leaves: Array.from({ length: MANY }, (_, i) => ({ p: i < MANY / 2 ? 0.98 : 0.02,
         const leaf = new MeshStandardMaterial({ map: print, roughness: 0.92, side: DoubleSide });
         leaf.onBeforeCompile = (s) => {
             curl(s);
+            s.uniforms.uAir = this.air;
             s.fragmentShader = s.fragmentShader
-                .replace('#include <common>', '#include <common>\nflat varying vec2 vFace;\nvarying vec2 vSheet;')
+                // In the air the paper is whiter and its print paler, so that the words of a page can be read over it.
+                .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(dot(diffuseColor.rgb, vec3(.333))), diffuseColor.rgb, .8) * .58 + vec3(.42, .408, .385), uAir);')
+                .replace('#include <common>', '#include <common>\nuniform float uAir;\nflat varying vec2 vFace;\nvarying vec2 vSheet;')
                 .replace(
                     '#include <map_fragment>',
                     `vec2 su = gl_FrontFacing ? vSheet : vec2(1. - vSheet.x, vSheet.y);
@@ -571,6 +579,33 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
         return this.wind >= 0;
     }
 
+    /** All pages are back in their books, which lie on the table again. */
+    land() {
+        this.wind = -1;
+        this.pile.visible = true;
+        this.pile.position.z = 0;
+        this.shade(1);
+        (this.scene.background as Color).copy(this.wood);
+        this.haze.color.copy(this.wood);
+        this.haze.near = 60;
+        this.haze.far = 90;
+        this.sun.color.copy(this.lamp);
+        this.ground.groundColor.set('#dfcbaa');
+        this.air.value = 0;
+        this.sun.intensity = 3.9;
+        this.ground.intensity = 2.1;
+        for (const b of this.books) {
+            b.wind = 0;
+            b.leaves.forEach((_, k) => {
+                const f = this.flying[b.first + k];
+                f.off = false;
+                f.speed.set(0, 0, 0);
+                this.loose.setMatrixAt(f.i, b.place);
+            });
+        }
+        this.loose.instanceMatrix.needsUpdate = true;
+    }
+
     /** One step of the pages in the air. */
     private fly(dt: number, t: number) {
         this.wind += dt;
@@ -618,6 +653,11 @@ diffuseColor *= textureGrad(map, at, dFdx(vSheet) / vec2(${COLS}., ${ROWS}.), dF
         this.shade(Math.min(1, Math.max(0, (3.2 - this.wind) / 1.4)));
         const light = Math.min(1, Math.max(0, (this.wind - 0.5) / 1.6));
         (this.scene.background as Color).copy(this.wood).lerp(this.sky, light);
+        this.sun.color.copy(this.lamp).lerp(this.day, light);
+        this.ground.groundColor.set('#dfcbaa').lerp(this.sky, light * 0.6);
+        this.air.value = light;
+        this.sun.intensity = 3.9 - 2 * light;
+        this.ground.intensity = 2.1 + 1.5 * light;
         this.haze.color.copy(this.scene.background as Color);
         this.haze.near = 60 + (23.6 - 60) * light;
         this.haze.far = 90 + (37 - 90) * light;

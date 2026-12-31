@@ -20,6 +20,8 @@ import { scanOfSaved, textOfSaved } from './lib/planScan';
 import { loadPlans, newId } from './lib/storage';
 import { renderMaterials } from './renderPlan';
 import type { SavedPlan } from './types';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 const field = 'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-navy focus:ring-2 focus:ring-navy/20';
 
@@ -198,16 +200,16 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
     );
 
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={() => props.up(props.path[0] ? '#/ims' : '')} aria-label="Back" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={() => props.up(props.path[0] ? '#/ims' : '')} aria-label="Back" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/ims.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="ims" />
                     <div className="ml-1.5 min-w-0">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Learning Materials</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">{opened ? opened.scan.title : 'IMs from your lesson plan'}</p>
+                        <p className="truncate text-[13px] text-stone-600">{opened ? opened.scan.title : 'IMs from your lesson plan'}</p>
                     </div>
                 </div>
             </header>
@@ -235,7 +237,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                         </p>
                     ))}
                     {made && (
-                        <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                        <section className="pane rounded-3xl bg-emerald-50/70 p-5">
                             <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-emerald-900">
                                 <Check className="h-5 w-5" /> Your learning materials are ready
                             </h2>
@@ -243,7 +245,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                         </section>
                     )}
 
-                    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-stone-200/70 p-1" role="tablist" aria-label="Make them from">
+                    <div className="grid grid-cols-2 gap-1 pane pg-tabs rounded-2xl p-1" role="tablist" aria-label="Make them from">
                         {tab('upload', 'Upload a plan', Upload)}
                         {tab('saved', 'My lesson plans', FileStack)}
                     </div>
@@ -251,13 +253,13 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                     {source === 'upload' && <PlanUpload value={plan} disabled={!!busy} onChange={setPlan} makes="Tick the ones that need materials." />}
 
                     {source === 'saved' && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">1. Choose the lesson plan</h2>
                             {plans.length ? (
                                 <ul className="mt-2 max-h-80 space-y-2 overflow-y-auto p-0.5">
                                     {plans.map((p) => (
                                         <li key={p.id}>
-                                            <button type="button" disabled={!!busy} onClick={() => pick(p)} aria-pressed={p.id === planId} className={'plan-card w-full ' + (p.id === planId ? 'ring-2 ring-navy' : '')}>
+                                            <button type="button" disabled={!!busy} onClick={() => pick(p)} aria-pressed={p.id === planId} className={'pane plan-card w-full ' + (p.id === planId ? 'ring-2 ring-navy' : '')}>
                                                 <span className="min-w-0 flex-1 text-left">
                                                     <span className="block text-[15px] font-semibold leading-snug text-navy">{p.title}</span>
                                                     <span className="mt-1 block text-xs text-stone-500">{p.subtitle.replace(/(\d+) session\(s\)/, (_, n) => n + (n === '1' ? ' session' : ' sessions'))}</span>
@@ -273,20 +275,20 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                         </section>
                     )}
                     {source === 'saved' && plan && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">2. Choose the sessions</h2>
                             <SessionPicker scan={plan.scan} chosen={plan.sessions} disabled={!!busy} onChange={(sessions) => setPlan({ ...plan, sessions })} />
                         </section>
                     )}
 
                     {plan && (
-                        <label className="block text-sm font-semibold text-stone-800">
+                        <label className="pane block rounded-3xl p-5 text-sm font-semibold text-stone-800">
                             Anything to add? <span className="font-normal text-stone-500">(optional)</span>
                             <textarea value={request} disabled={!!busy} onChange={(e) => setRequest(e.target.value)} rows={2} maxLength={1000} placeholder="e.g. Make the reading shorter; use examples from our barangay" className={field + ' mt-1'} />
                         </label>
                     )}
 
-                    <div className="sticky bottom-0 z-10 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+                    <div className="pg-dock">
                         <button type="button" disabled={!!missing || !!busy} onClick={generate} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50">
                             {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
                             {busy || missing || 'Generate IMs for ' + plan!.sessions.length + (plan!.sessions.length === 1 ? ' session' : ' sessions') + (credit ? ' · ' + costNote('m', [plan!.text, plan!.scan], plan!.sessions.map((session) => ({ kind: 'ims', session })), credit.prices) : '')}
@@ -295,13 +297,13 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                     </div>
 
                     {sets.length > 0 && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">My learning materials</h2>
                             <p className="mt-1 text-xs text-stone-600">Kept on this device (the latest 30).</p>
                             <ul className="mt-2 space-y-2">
                                 {sets.map((x) => (
                                     <li key={x.id}>
-                                        <button type="button" disabled={!!busy} onClick={() => props.go('#/ims/' + x.id)} className="plan-card w-full">
+                                        <button type="button" disabled={!!busy} onClick={() => props.go('#/ims/' + x.id)} className="pane plan-card w-full">
                                             <span className="min-w-0 flex-1 text-left">
                                                 <span className="block text-[15px] font-semibold leading-snug text-navy">{x.scan.title || 'Lesson'}</span>
                                                 <span className="mt-1 block text-xs text-stone-500">
@@ -317,6 +319,6 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
                     )}
                 </div>
             </main>
-        </div>
+        </Page>
     );
 }

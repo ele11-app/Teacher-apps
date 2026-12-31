@@ -1,0 +1,44 @@
+/* The letters and colors of ILAW after signing in: Home (home.css) and every page (page.css). */
+@font-face {
+    font-family: 'Newsreader';
+    src: url('/home/newsreader.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Figtree';
+    src: url('/home/figtree.woff2') format('woff2');
+    font-weight: 300 900;
+    font-display: swap;
+}
+:root {
+    --h-paper: #fffdf9;
+    --h-air: #fcfaf5;
+    --h-ink: #1b160f;
+    --h-soft: #4b4238;
+    --h-rule: rgba(66, 44, 20, 0.2);
+    --h-line: rgba(66, 44, 20, 0.5);
+    --h-amber: #99460c;
+    --h-amber-up: #7f3807;
+    --h-green: #2c6331;
+    --h-honey: #fbe0c0;
+    --h-field: rgba(255, 253, 248, 0.8);
+    --h-chip: rgba(255, 253, 248, 0.62);
+    --h-off: rgba(92, 70, 44, 0.42);
+    --h-frost: rgba(255, 254, 251, 0.78);
+    --h-rim:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 -1.5px 1px rgba(255, 255, 255, 0.95), inset 1.5px 0 1px rgba(255, 255, 255, 0.85), inset -1.5px 0 1px rgba(255, 255, 255, 0.85),
+        inset 0 16px 18px -13px rgba(255, 255, 255, 0.8), inset 0 -18px 20px -14px rgba(255, 255, 255, 0.7), inset 0 0 26px 2px rgba(120, 100, 70, 0.1);
+    --h-cast: 0 6px 16px -8px rgba(70, 54, 34, 0.26), 0 22px 44px -22px rgba(70, 54, 34, 0.32);
+    --h-glow: rgba(255, 254, 251, 0.95);
+    /* A glass card on a device without the glass, with it, and a card inside a card. */
+    --h-pane: rgba(255, 254, 251, 0.86);
+    --h-pane-live: rgba(255, 254, 251, 0.3);
+    --h-pane-in: rgba(255, 254, 251, 0.62);
+    /* The paper of a finished lesson plan. */
+    --h-sheet: #fffffe;
+    --h-photo: 0 24px 48px -22px rgba(70, 54, 34, 0.48);
+    --h-title: 'Newsreader', Georgia, serif;
+    --h-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --h-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

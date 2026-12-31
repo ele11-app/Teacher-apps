@@ -22,6 +22,8 @@ import { DESIGNS, designOf } from './lib/designs';
 import type { DesignId } from './lib/designs';
 import { subjectOf } from './lib/library';
 import type { SavedPlan } from './types';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 const plural = (n: number, one: string, many: string) => n + ' ' + (n === 1 ? one : many);
 const designName = (id: string) => (DESIGNS.find((d) => d.id === id) || DESIGNS[0]).name;
@@ -35,22 +37,22 @@ const when = (ms: number) => {
 
 function Header(props: { title: string; sub: string; back: string; onBack: () => void }) {
     return (
-        <header className="border-b border-stone-200 bg-navy text-white">
+        <header className="pane pg-top">
             <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
                 <button
                     type="button"
                     onClick={props.onBack}
                     aria-label={'Back to ' + props.back}
                     title={'Back to ' + props.back}
-                    className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-white/90 hover:bg-white/10 sm:pr-2.5"
+                    className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-stone-800 hover:text-navy sm:pr-2.5"
                 >
                     <ChevronLeft className="h-5 w-5" />
                     <span className="hidden sm:inline">{props.back}</span>
                 </button>
-                <img src="./icons/panindutai.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                <PageIcon id="panindutai" />
                 <div className="ml-1.5 min-w-0">
                     <h1 className="truncate text-base font-bold leading-tight tracking-wide">{props.title}</h1>
-                    <p className="truncate text-[11px] text-amber-200/90">{props.sub}</p>
+                    <p className="truncate text-[13px] text-stone-600">{props.sub}</p>
                 </div>
             </div>
         </header>
@@ -239,7 +241,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
     return (
         <div ref={top} className="space-y-6">
             {made.length > 0 && (
-                <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                <section className="pane rounded-3xl bg-emerald-50/70 p-5">
                     <h2 className="flex items-center gap-2 text-base font-bold text-emerald-900">
                         <Check className="h-5 w-5" /> {made.some((m) => m.entry) ? 'Your PowerPoint is ready' : 'Not made'}
                     </h2>
@@ -265,7 +267,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                 </section>
             )}
 
-            <section>
+            <section className="pane rounded-3xl p-5">
                 <h2 className="step-title">1. Choose the lesson plan</h2>
                 {plans.length ? (
                     <>
@@ -287,7 +289,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
                                         <button
                                             type="button"
                                             onClick={() => pick(p)}
-                                            className={'plan-card w-full ' + (on ? 'ring-2 ring-navy' : '')}
+                                            className={'pane plan-card w-full ' + (on ? 'ring-2 ring-navy' : '')}
                                             style={{ borderLeftColor: coverOf(sub.key).color }}
                                             aria-pressed={on}
                                         >
@@ -312,7 +314,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
             {plan && none && <FreeDeckMaker key={plan.id} mode="upload" saved={plan} openLibrary={props.openLibrary} />}
 
             {d && !none && (
-                <section>
+                <section className="pane rounded-3xl p-5">
                     <h2 className="step-title">2. Choose the session{n > 1 ? 's' : ''}</h2>
                     <div className="mt-2 flex flex-wrap gap-2">
                         {Array.from({ length: n }, (_, i) => i + 1).map((k) => {
@@ -346,7 +348,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
             )}
 
             {d && !none && (
-                <section>
+                <section className="pane rounded-3xl p-5">
                     <h2 className="step-title">3. Choose the design</h2>
                     <div className="mt-2">
                         <DesignGallery value={design} onChange={setDesign} />
@@ -355,7 +357,7 @@ function CreateDeck(props: { openPlan: (id: string) => void; openLibrary: () => 
             )}
 
             {d && !none && (
-                <div className="sticky bottom-0 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+                <div className="pg-dock">
                     <button
                         type="button"
                         disabled={!sessions.length || !!busy}
@@ -457,7 +459,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
         <div ref={top} className="space-y-6">
             {spend.dialog}
             {made.length > 0 && (
-                <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                <section className="pane rounded-3xl bg-emerald-50/70 p-5">
                     <h2 className="flex items-center gap-2 text-base font-bold text-emerald-900">
                         <Check className="h-5 w-5" /> {made.length > 1 ? 'Your ' + made.length + ' PowerPoints are ready' : 'Your PowerPoint is ready'}
                     </h2>
@@ -490,7 +492,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
             {upload ? (
                 <>
                     {props.saved && plan ? (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">2. Choose the sessions</h2>
                             <p className="mt-1 text-xs text-stone-600">Each one you tick becomes its own PowerPoint.</p>
                             <SessionPicker scan={plan.scan} chosen={plan.sessions} disabled={!!busy} onChange={(sessions) => setPlan({ ...plan, sessions })} />
@@ -499,14 +501,14 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                         <PlanUpload value={plan} disabled={!!busy} onChange={setPlan} makes="Each one you tick becomes its own PowerPoint." />
                     )}
                     {plan && (
-                        <label className="block text-sm font-semibold text-stone-800">
+                        <label className="pane block rounded-3xl p-5 text-sm font-semibold text-stone-800">
                             Anything to add? <span className="font-normal text-stone-500">(optional)</span>
                             <textarea value={request} onChange={(e) => setRequest(e.target.value)} rows={2} placeholder="e.g. Add more practice examples; make it fun for Grade 4" className={field + ' mt-1'} />
                         </label>
                     )}
                 </>
             ) : (
-                <section>
+                <section className="pane rounded-3xl p-5">
                     <h2 className="step-title">1. Describe your presentation</h2>
                     <textarea
                         value={request}
@@ -522,7 +524,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                 </section>
             )}
 
-            <section>
+            <section className="pane rounded-3xl p-5">
                 <h2 className="step-title">{props.saved ? 3 : upload ? 4 : 2}. Options</h2>
                 <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {!upload && (
@@ -556,14 +558,14 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                 </div>
             </section>
 
-            <section>
+            <section className="pane rounded-3xl p-5">
                 <h2 className="step-title">{props.saved ? 4 : upload ? 5 : 3}. Choose the design</h2>
                 <div className="mt-2">
                     <DesignGallery value={design} onChange={setDesign} />
                 </div>
             </section>
 
-            <div className="sticky bottom-0 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+            <div className="pg-dock">
                 <button
                     type="button"
                     disabled={!ready || !!busy}
@@ -589,7 +591,7 @@ function CreateScreen(props: { openPlan: (id: string) => void; openLibrary: () =
     ];
     return (
         <>
-            <div className="mb-5 grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1" role="tablist" aria-label="Make it from">
+            <div className="mb-5 grid grid-cols-3 gap-1 pane pg-tabs rounded-2xl p-1" role="tablist" aria-label="Make it from">
                 {tabs.map((t) => (
                     <button
                         key={t.id}
@@ -615,7 +617,7 @@ function CreateScreen(props: { openPlan: (id: string) => void; openLibrary: () =
 function DeckCard(props: { deck: DeckEntry; color: string; press: ReturnType<ReturnType<typeof useLongPress>>; onTap: () => void }) {
     const x = props.deck;
     return (
-        <button type="button" onClick={props.onTap} {...props.press} className="plan-card w-full" style={{ borderLeftColor: props.color }} aria-description="Tap for options">
+        <button type="button" onClick={props.onTap} {...props.press} className="pane plan-card w-full" style={{ borderLeftColor: props.color }} aria-description="Tap for options">
             <Presentation className="h-6 w-6 shrink-0" style={{ color: props.color }} />
             <span className="min-w-0 flex-1 text-left">
                 <span className="block text-[15px] font-semibold leading-snug text-navy">{x.name.replace(/\.pptx$/i, '')}</span>
@@ -684,7 +686,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
         const f = folders.find((x) => x.id === id);
         if (f) setSheet({ kind: 'folder', folder: f });
     });
-    const color = subject ? coverOf(subject.key).color : '#1d3557';
+    const color = subject ? coverOf(subject.key).color : '#99460c';
     const base = '#/panindutai/library';
 
     if (!loaded) return <p className="pt-10 text-center text-sm text-stone-500">Opening your PowerPoints…</p>;
@@ -698,7 +700,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                             const c = coverOf(s.key);
                             return (
                                 <li key={s.key} className="min-w-0">
-                                    <button type="button" onClick={() => props.go(base + '/' + encodeURIComponent(s.key))} className={'cover ' + c.cls} style={{ backgroundColor: c.color }}>
+                                    <button type="button" onClick={() => props.go(base + '/' + encodeURIComponent(s.key))} className={'pane cover ' + c.cls} style={{ backgroundColor: c.color }}>
                                         <c.Icon className="cover-icon" strokeWidth={1.6} />
                                         <span className="cover-label">
                                             <span className="cover-name">{s.name}</span>
@@ -710,7 +712,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                         })}
                     </ul>
                 ) : (
-                    <div className="mx-auto max-w-sm pt-10 text-center">
+                    <div className="pane mx-auto mt-6 max-w-sm rounded-3xl px-6 py-10 text-center">
                         <FileStack className="mx-auto h-14 w-14 text-stone-400" strokeWidth={1.4} />
                         <h2 className="mt-4 text-lg font-semibold text-navy">No PowerPoints yet</h2>
                         <p className="mt-1.5 text-sm text-stone-600">Every PowerPoint you make, here or in MugnAi, is kept here by subject and term.</p>
@@ -724,7 +726,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {terms.map((t) => (
                         <li key={t.key}>
-                            <button type="button" onClick={() => props.go(base + '/' + encodeURIComponent(subject.key) + '/' + t.key)} className="term-card" style={{ borderLeftColor: color }}>
+                            <button type="button" onClick={() => props.go(base + '/' + encodeURIComponent(subject.key) + '/' + t.key)} className="pane term-card" style={{ borderLeftColor: color }}>
                                 <span className={'term-num ' + coverOf(subject.key).cls} style={{ backgroundColor: color }} aria-hidden="true">
                                     {t.key === 'none' ? '–' : t.key}
                                 </span>
@@ -742,9 +744,9 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
             {termOk && (
                 <div className="space-y-5">
                     {!folder && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <div className="flex items-center justify-between">
-                                <h2 className="text-sm font-bold uppercase tracking-wide text-stone-500">Folders</h2>
+                                <h2 className="text-lg text-navy">Folders</h2>
                                 <button type="button" onClick={() => setSheet({ kind: 'new' })} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-navy shadow-sm ring-1 ring-stone-200">
                                     <FolderPlus className="h-4 w-4" /> New folder
                                 </button>
@@ -759,7 +761,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                                                     type="button"
                                                     onClick={() => props.go(base + '/' + encodeURIComponent(subject!.key) + '/' + termKey + '/' + f.id)}
                                                     {...press(f.id)}
-                                                    className="flex w-full items-center gap-3 rounded-xl bg-white px-3 py-3 text-left shadow-sm ring-1 ring-stone-200"
+                                                    className="pane flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left"
                                                     aria-description="Press and hold to rename or delete"
                                                 >
                                                     <Folder className="h-8 w-8 shrink-0" style={{ color, fill: color + '22' }} />
@@ -778,7 +780,7 @@ function Library(props: { path: string[]; go: (hash: string) => void }) {
                         </section>
                     )}
                     <section>
-                        {!folder && <h2 className="text-sm font-bold uppercase tracking-wide text-stone-500">PowerPoints</h2>}
+                        {!folder && <h2 className="text-lg text-navy">PowerPoints</h2>}
                         {list.length ? (
                             <ul className="mt-3 space-y-3">
                                 {list.map((x) => (
@@ -998,12 +1000,12 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
 
     if (screen === 'create')
         return (
-            <div className="min-h-screen bg-paper">
+            <Page>
                 <Header title="Create PowerPoint" sub="From a lesson plan or your own idea, in the design you choose" back="PanindutAi" onBack={() => props.up('#/panindutai')} />
                 <main className="mx-auto max-w-5xl px-4 pb-6 pt-5 sm:px-6">
                     <CreateScreen openPlan={props.openPlan} openLibrary={() => props.go('#/panindutai/library')} />
                 </main>
-            </div>
+            </Page>
         );
 
     if (screen === 'library') {
@@ -1011,27 +1013,27 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
         const parent = f ? '#/panindutai/library/' + encodeURIComponent(s) + '/' + t : t ? '#/panindutai/library/' + encodeURIComponent(s) : s ? '#/panindutai/library' : '#/panindutai';
         const title = f ? 'Folder' : t ? termName(t) : s ? decodeURIComponent(s) : 'My PowerPoints';
         return (
-            <div className="min-h-screen bg-paper">
+            <Page>
                 <LibraryHeader path={rest} title={title} parent={parent} up={props.up} />
                 <main className="mx-auto max-w-5xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8">
                     <Library path={rest} go={props.go} />
                 </main>
-            </div>
+            </Page>
         );
     }
 
     return (
-        <div className="min-h-screen bg-paper">
+        <Page>
             <Header title="PanindutAi" sub="PowerPoint presentations from your lesson plans" back={props.backLabel} onBack={() => props.up('')} />
             <main className="mx-auto grid max-w-5xl gap-4 px-4 pb-16 pt-6 sm:grid-cols-2 sm:px-6 sm:pt-10">
-                <button type="button" onClick={() => props.go('#/panindutai/create')} className="pa-card pa-create">
+                <button type="button" onClick={() => props.go('#/panindutai/create')} className="pane pa-card">
                     <span className="pa-card-icon">
                         <Presentation className="h-8 w-8" />
                     </span>
                     <span className="pa-card-title">Create PowerPoint</span>
                     <span className="pa-card-text">From your saved lesson plans, an uploaded lesson plan in any format, or just a description, in one of {DESIGNS.length} designs.</span>
                 </button>
-                <button type="button" onClick={() => props.go('#/panindutai/library')} className="pa-card pa-library">
+                <button type="button" onClick={() => props.go('#/panindutai/library')} className="pane pa-card">
                     <span className="pa-card-icon">
                         <FileStack className="h-8 w-8" />
                     </span>
@@ -1041,7 +1043,7 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
                     </span>
                 </button>
             </main>
-        </div>
+        </Page>
     );
 }
 

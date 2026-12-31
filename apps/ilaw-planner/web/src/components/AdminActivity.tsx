@@ -5,6 +5,8 @@ import { Check, ChevronLeft, RefreshCw, Search, TriangleAlert, X } from 'lucide-
 import { type Activity, type ActivityUser, type Period, adminActivity, jobView } from '../lib/activity';
 import { PESO_PER_USD } from '../lib/speed';
 import { Notice, Spinner, inputCls } from './ui';
+import { Page } from './Page';
+import { PageIcon } from './PageIcon';
 
 const peso = (n: number) => {
     const a = Math.abs(n);
@@ -75,7 +77,7 @@ export default function AdminActivity({ onBack }: { onBack: () => void }) {
         return u && u.credit_pesos !== null ? Number(u.credit_pesos) : null;
     };
     const tile = (k: string, v: string, note = '', bad = false) => (
-        <div key={k} className="rounded-xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm">
+        <div key={k} className="pane rounded-2xl px-4 py-3">
             <dt className="text-xs text-stone-600">{k}</dt>
             <dd className={'text-lg font-bold leading-tight ' + (bad ? 'text-red-700' : 'text-navy')}>{v}</dd>
             {note && <dd className="text-xs text-stone-600">{note}</dd>}
@@ -88,24 +90,24 @@ export default function AdminActivity({ onBack }: { onBack: () => void }) {
         </span>
     );
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={onBack} aria-label="Back to Admin" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={onBack} aria-label="Back to Admin" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/admin.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="admin" />
                     <div className="ml-1.5 min-w-0 flex-1">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Generations</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">Who made what, its cost and your profit</p>
+                        <p className="truncate text-[13px] text-stone-600">Who made what, its cost and your profit</p>
                     </div>
-                    <button type="button" onClick={() => void load()} aria-label="Refresh" className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10">
+                    <button type="button" onClick={() => void load()} aria-label="Refresh" className="flex h-10 w-10 items-center justify-center rounded-lg hover:text-amber-700">
                         {loading ? <Spinner /> : <RefreshCw className="h-5 w-5" />}
                     </button>
                 </div>
             </header>
             <main className="mx-auto max-w-5xl space-y-5 px-4 pb-16 pt-5">
-                <div className="grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1 sm:max-w-md" role="radiogroup" aria-label="Period">
+                <div className="grid grid-cols-3 gap-1 pane pg-tabs rounded-2xl p-1 sm:max-w-md" role="radiogroup" aria-label="Period">
                     {PERIODS.map(([id, name]) => (
                         <button key={id} type="button" role="radio" aria-checked={period === id} onClick={() => setPeriod(id)} className={'rounded-xl px-2 py-2 text-sm font-semibold ' + (period === id ? 'bg-white text-navy shadow-sm' : 'text-stone-600')}>
                             {name}
@@ -125,7 +127,7 @@ export default function AdminActivity({ onBack }: { onBack: () => void }) {
                             {tile('IMs', String(sum((u) => u.ims)), 'sets')}
                         </dl>
 
-                        <section aria-label="Teachers">
+                        <section className="pane rounded-3xl p-4" aria-label="Teachers">
                             <div className="flex flex-wrap items-center gap-2">
                                 <h2 className="mr-auto text-lg font-semibold text-navy">Teachers ({d.users.length})</h2>
                                 <label className="text-sm text-stone-700">
@@ -162,7 +164,7 @@ export default function AdminActivity({ onBack }: { onBack: () => void }) {
                                                 type="button"
                                                 aria-pressed={on}
                                                 onClick={() => setWho(on ? '' : u.id)}
-                                                className={'w-full rounded-2xl border-2 bg-white p-3.5 text-left text-sm shadow-sm md:grid md:grid-cols-[minmax(0,2.4fr),repeat(9,minmax(0,1fr))] md:items-center md:gap-2 md:py-2.5 ' + (on ? 'border-navy' : 'border-stone-200 hover:border-stone-400')}
+                                                className={'w-full rounded-2xl border-2 bg-white/70 p-3.5 text-left text-sm md:grid md:grid-cols-[minmax(0,2.4fr),repeat(9,minmax(0,1fr))] md:items-center md:gap-2 md:py-2.5 ' + (on ? 'border-navy' : 'border-stone-200 hover:border-stone-400')}
                                             >
                                                 <span className="flex min-w-0 items-start gap-2 md:block">
                                                     <span className="min-w-0 flex-1">
@@ -213,7 +215,7 @@ export default function AdminActivity({ onBack }: { onBack: () => void }) {
                                 {d.jobs.map((j) => {
                                     const v = jobView(j, priceOf(j.teacher_id), rate);
                                     return (
-                                        <li key={j.id} className="rounded-2xl border border-stone-200 bg-white p-3.5 text-sm shadow-sm">
+                                        <li key={j.id} className="pane rounded-3xl p-3.5 text-sm">
                                             <div className="flex items-start gap-2">
                                                 <div className="min-w-0 flex-1">
                                                     <p className="truncate font-bold text-navy">{j.label || 'A lesson'}</p>
@@ -285,6 +287,6 @@ export default function AdminActivity({ onBack }: { onBack: () => void }) {
                     </>
                 )}
             </main>
-        </div>
+        </Page>
     );
 }

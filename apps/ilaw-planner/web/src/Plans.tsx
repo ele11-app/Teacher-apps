@@ -4,6 +4,8 @@ import { BookMarked, BookOpen, ChevronLeft, ChevronRight, FlaskConical, Globe, H
 import { deletePlan, loadPlans } from './lib/storage';
 import { gradeText, libraryOf, savedDate, sequence, subjectsOf, termsOf } from './lib/library';
 import type { Sequenced } from './lib/library';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 type Icon = typeof BookMarked;
 
@@ -19,7 +21,7 @@ const COVERS: Record<string, { color: string; cls: string; Icon: Icon }> = {
     tle: { color: '#334155', cls: 'cover-stripes', Icon: Wrench },
     reading: { color: '#1e40af', cls: 'cover-ruled', Icon: BookOpen },
 };
-const OTHER_COLORS = ['#1d3557', '#115e59', '#7c2d12', '#4c1d95', '#831843'];
+const OTHER_COLORS = ['#7a4a21', '#115e59', '#7c2d12', '#4c1d95', '#831843'];
 
 export function coverOf(key: string) {
     const known = COVERS[key];
@@ -223,23 +225,23 @@ export default function Plans(props: {
     const cover = subject ? coverOf(subject.key) : null;
 
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
                     <button
                         type="button"
                         onClick={() => props.up(parent)}
                         aria-label={'Back to ' + back}
                         title={'Back to ' + back}
-                        className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-white/90 hover:bg-white/10 sm:pr-2.5"
+                        className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-stone-800 hover:text-navy sm:pr-2.5"
                     >
                         <ChevronLeft className="h-5 w-5" />
                         <span className="hidden sm:inline">{back}</span>
                     </button>
-                    <img src="./icons/plans.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="plans" />
                     <div className="ml-1.5 min-w-0">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">{title}</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">
+                        <p className="truncate text-[13px] text-stone-600">
                             {level === 0
                                 ? plural(list.length, 'plan', 'plans') + ' made in MugnAi'
                                 : level === 1
@@ -262,7 +264,7 @@ export default function Plans(props: {
                                             <button
                                                 type="button"
                                                 onClick={() => props.go('#/plans/' + encodeURIComponent(s.key))}
-                                                className={'cover ' + c.cls}
+                                                className={'pane cover ' + c.cls}
                                                 style={{ backgroundColor: c.color }}
                                                 aria-label={s.name + ', ' + plural(s.plans.length, 'plan', 'plans')}
                                             >
@@ -279,11 +281,11 @@ export default function Plans(props: {
                                     );
                                 })}
                             </ul>
-                            <p className="mt-8 text-xs text-stone-500">Saved on this device. The newest 25 plans are kept.</p>
+                            <p className="mt-8 text-sm text-stone-600">Saved on this device. The newest 25 plans are kept.</p>
                         </>
                     ) : (
-                        <div className="mx-auto max-w-sm pt-10 text-center">
-                            <img src="./icons/plans.svg" alt="" width={72} height={72} className="mx-auto h-[72px] w-[72px] opacity-90" />
+                        <div className="pane mx-auto mt-6 max-w-sm rounded-3xl px-6 py-10 text-center">
+                            <PageIcon id="plans" big />
                             <h2 className="mt-5 text-lg font-semibold text-navy">No lesson plans yet</h2>
                             <p className="mt-1.5 text-sm text-stone-600">Plans you make in MugnAi show up here, sorted by subject and term.</p>
                             <button
@@ -306,7 +308,7 @@ export default function Plans(props: {
                                         type="button"
                                         disabled={empty}
                                         onClick={() => props.go('#/plans/' + encodeURIComponent(subject!.key) + '/' + t.key)}
-                                        className="term-card"
+                                        className="pane term-card"
                                         style={{ borderLeftColor: cover.color }}
                                     >
                                         <span className={'term-num ' + (empty ? '' : cover.cls)} style={{ backgroundColor: empty ? undefined : cover.color }} aria-hidden="true">
@@ -333,7 +335,7 @@ export default function Plans(props: {
                                     type="button"
                                     onClick={() => props.openPlan(p.id)}
                                     {...press(p.id)}
-                                    className="plan-card"
+                                    className="pane plan-card"
                                     style={{ borderLeftColor: cover.color }}
                                     aria-description="Press and hold for details or to delete"
                                 >
@@ -369,6 +371,6 @@ export default function Plans(props: {
                     onClose={() => setSheet(null)}
                 />
             )}
-        </div>
+        </Page>
     );
 }

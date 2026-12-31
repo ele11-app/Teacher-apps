@@ -11,11 +11,11 @@ export function Card(props: {
   aside?: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white/90 p-5 shadow-sm sm:p-6">
+    <section className="pane rounded-3xl p-5 sm:p-6">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           {props.step && (
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-amber-300">
+            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-amber-50">
               {props.step}
             </span>
           )}

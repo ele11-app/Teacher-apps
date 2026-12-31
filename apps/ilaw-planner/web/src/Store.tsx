@@ -5,6 +5,8 @@ import { ChevronLeft, Clock, Coins, Copy } from 'lucide-react';
 import { Notice, Spinner, inputCls } from './components/ui';
 import { cachedAccount, mayMake } from './lib/account';
 import { type CreditState, type Pack, cancelTopup, credits, refreshCredits, reportTopup, returnCredits, tellAdmin, useCredits } from './lib/credits';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 const when = (t: string) => {
     try {
@@ -23,7 +25,7 @@ const STATUS: Record<string, [string, string]> = {
 
 function Section(props: { title: string; children: React.ReactNode }) {
     return (
-        <section className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+        <section className="space-y-3 pane rounded-3xl p-4 sm:p-5">
             <h2 className="text-lg font-semibold text-navy">{props.title}</h2>
             {props.children}
         </section>
@@ -175,16 +177,16 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
     const p = s && s.prices;
     const shownTopups = s ? s.topups.filter((t, i) => t.status === 'pending' || i < 3) : [];
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={onBack} aria-label={backLabel} className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={onBack} aria-label={backLabel} className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/store.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="store" />
                     <div className="ml-1.5 min-w-0">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Credits</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">For lesson plans, PowerPoints and IMs</p>
+                        <p className="truncate text-[13px] text-stone-600">For lesson plans, PowerPoints and IMs</p>
                     </div>
                 </div>
             </header>
@@ -193,11 +195,11 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
                     <p className="text-sm text-stone-600">Credits are not used on this account.</p>
                 ) : (
                     <>
-                        <section className="flex items-center gap-4 rounded-2xl bg-navy p-5 text-white shadow-sm">
-                            <Coins className="h-9 w-9 shrink-0 text-amber-300" />
+                        <section className="pane flex items-center gap-4 rounded-3xl p-6">
+                            <Coins className="h-9 w-9 shrink-0 text-amber-700" />
                             <div>
-                                <p className="text-4xl font-bold leading-none">{s.credits}</p>
-                                <p className="mt-1 text-sm text-white/80">{s.credits === 1 ? 'credit left' : 'credits left'}</p>
+                                <p className="pg-count">{s.credits}</p>
+                                <p className="mt-1 text-sm text-stone-600">{s.credits === 1 ? 'credit left' : 'credits left'}</p>
                             </div>
                         </section>
                         {error && <Notice tone="error">{error}</Notice>}
@@ -308,6 +310,6 @@ export default function Store({ onBack, backLabel = 'Back' }: { onBack: () => vo
                     </>
                 )}
             </main>
-        </div>
+        </Page>
     );
 }

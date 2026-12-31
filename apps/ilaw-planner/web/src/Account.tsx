@@ -15,6 +15,8 @@ import {
     signedInEmail,
 } from './lib/account';
 import { credits as creditText, useCredits } from './lib/credits';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 export const REGIONS = [
     'NCR (National Capital Region)',
@@ -255,21 +257,21 @@ export function AccountPage({ onBack, onSignedOut, onAdmin }: { onBack: () => vo
               : 'Waiting for an AI key from your ILAW admin.';
 
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={onBack} aria-label="Back to Home" className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={onBack} aria-label="Back to Home" className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/account.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="account" />
                     <div className="ml-1.5 min-w-0">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Account</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">{signedInEmail()}</p>
+                        <p className="truncate text-[13px] text-stone-600">{signedInEmail()}</p>
                     </div>
                 </div>
             </header>
             <main className="mx-auto max-w-xl space-y-4 px-4 pb-16 pt-5">
-                <section className="space-y-2 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <section className="space-y-2 pane rounded-3xl p-5">
                     <h2 className="text-lg font-semibold text-navy">AI and today</h2>
                     <p className="text-sm text-stone-700">
                         <b>AI:</b> {keyText || '…'}
@@ -291,7 +293,7 @@ export function AccountPage({ onBack, onSignedOut, onAdmin }: { onBack: () => vo
                         </button>
                     )}
                 </section>
-                <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                <section className="space-y-4 pane rounded-3xl p-5">
                     <h2 className="text-lg font-semibold text-navy">My details</h2>
                     <ProfileFields value={profile} onChange={setProfile} email={account ? account.email : signedInEmail()} />
                     {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
@@ -311,6 +313,6 @@ export function AccountPage({ onBack, onSignedOut, onAdmin }: { onBack: () => vo
                     <LogOut className="h-5 w-5" /> Sign out
                 </button>
             </main>
-        </div>
+        </Page>
     );
 }

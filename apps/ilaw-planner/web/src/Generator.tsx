@@ -111,6 +111,8 @@ import ReviewPanel from './components/ReviewPanel';
 import PlanView from './components/PlanView';
 import SavedDrawer from './components/SavedDrawer';
 import { Spinner } from './components/ui';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 type Stage = 'form' | 'framing' | 'review' | 'building' | 'done';
 
@@ -320,7 +322,7 @@ export default function Generator({
     onStage,
     openRequest = null,
     plansVersion = 0,
-    make = null,
+    active = true,
 }: {
     onHome?: () => void;
     /** Where the back button goes: the home screen or the Lesson Plans app. */
@@ -330,8 +332,8 @@ export default function Generator({
     openRequest?: { id: string; n: number } | null;
     /** Changes when the Lesson Plans app deleted a plan. */
     plansVersion?: number;
-    /** A new lesson begun on Home: its topic, sessions and extras go into the form (n changes on each request). */
-    make?: { topic: string; sessions: number; slides: boolean; ims: boolean; n: number } | null;
+    /** On the screen now (it goes on working behind the other pages). */
+    active?: boolean;
 } = {}) {
     const [form, setFormState] = useState<FormState>(initialForm);
     const [bow, setBowState] = useState<BowState>(initialBow);
@@ -2494,25 +2496,6 @@ export default function Generator({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [openRequest]);
 
-    const madeRequest = useRef(0);
-    useEffect(() => {
-        if (!make || make.n === madeRequest.current) return;
-        madeRequest.current = make.n;
-        if (stage === 'framing' || stage === 'building') {
-            setToast('MugnAi is still making a plan. Start the new one when it is done.');
-            return;
-        }
-        setStage('form');
-        setForm((f) => {
-            const topic = make.topic.trim();
-            // Another topic: the old competency does not belong to it.
-            const next = topic && topic !== f.topic ? { ...f, ...NO_COMPETENCY, topic, lessonTitle: '' } : f;
-            return { ...withSessions(next, make.sessions), withSlides: make.slides, withIms: make.ims };
-        });
-        window.scrollTo({ top: 0 });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [make]);
-
     // A plan deleted in the Lesson Plans app: the list is read again, and the open plan, if it was that one, is
     // saved as a new plan next time.
     useEffect(() => {
@@ -2531,8 +2514,8 @@ export default function Generator({
     const showPlan = stage === 'building' || stage === 'done';
 
     return (
-        <div className="min-h-screen bg-paper text-stone-900">
-            <header className="no-print border-b border-stone-200 bg-navy text-white">
+        <Page active={active}>
+            <header className="no-print pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 py-2.5 pl-2 pr-3 sm:gap-3 sm:px-4">
                     <div className="flex min-w-0 items-center gap-1 sm:gap-2">
                         {onHome && (
@@ -2541,7 +2524,7 @@ export default function Generator({
                                 onClick={onHome}
                                 aria-label={backLabel === 'Home' ? 'Home' : 'Back to ' + backLabel}
                                 title={backLabel === 'Home' ? 'Home' : 'Back to ' + backLabel}
-                                className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-white/90 hover:bg-white/10 sm:pr-2.5"
+                                className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-stone-800 hover:text-navy sm:pr-2.5"
                             >
                                 <ChevronLeft className="h-5 w-5" />
                                 <span className="hidden sm:inline">{backLabel}</span>
@@ -2550,17 +2533,17 @@ export default function Generator({
                         <button type="button" className="flex min-w-0 items-center gap-2.5 text-left" onClick={() => {
                                 if (stage !== 'framing' && stage !== 'building') setStage('form');
                             }}>
-                            <img src="./icons/mugnai.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                            <PageIcon id="mugnai" />
                             <span className="min-w-0">
-                                <span className="block truncate text-base font-bold leading-tight tracking-wide">MugnAi</span>
-                                <span className="block truncate text-[11px] text-amber-200/90">ILAW Lesson Plan Generator · DO 016, s. 2026</span>
+                                <span className="pg-name block truncate leading-tight">MugnAi</span>
+                                <span className="block truncate text-[13px] text-stone-600">ILAW Lesson Plan Generator · DO 016, s. 2026</span>
                             </span>
                         </button>
                     </div>
                     <button
                         type="button"
                         onClick={() => setShowSaved(true)}
-                        className="flex shrink-0 items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-sm font-medium hover:bg-white/10"
+                        className="flex shrink-0 items-center gap-1.5 rounded-lg border border-stone-400/60 px-3 py-1.5 text-sm font-medium hover:border-navy"
                     >
                         <History className="h-4 w-4" /> <span className="hidden sm:inline">Saved plans</span><span className="sm:hidden">Saved</span>{plans.length ? ' (' + plans.length + ')' : ''}
                     </button>
@@ -2569,7 +2552,7 @@ export default function Generator({
 
             <main className="mx-auto max-w-5xl px-4 pb-16 pt-5">
                 {stage === 'form' && (
-                    <div className="no-print mb-5">
+                    <div className="no-print pane mb-5 rounded-3xl p-5 sm:p-7">
                         <h1 className="text-2xl font-bold text-navy sm:text-3xl">Plan a lesson in the ILAW format</h1>
                         <p className="mt-1 max-w-3xl text-[15px] text-stone-600">
                             Intentions, Learning Experience, Assessing Learning, and Ways Forward &mdash; scoped to your Budget of Work and built only from the materials you
@@ -2612,7 +2595,7 @@ export default function Generator({
                 )}
 
                 {stage === 'framing' && (
-                    <div className="no-print flex flex-col items-center gap-3 rounded-2xl border border-stone-200 bg-white px-6 py-16 text-center">
+                    <div className="no-print pane flex flex-col items-center gap-3 rounded-3xl px-6 py-16 text-center">
                         <Spinner className="!h-8 !w-8 text-amber-500" />
                         <p className="text-lg font-semibold text-navy">Drafting the Intentions...</p>
                         <p className="max-w-md text-sm text-stone-600">
@@ -2676,6 +2659,6 @@ export default function Generator({
                     {toast}
                 </div>
             )}
-        </div>
+        </Page>
     );
 }

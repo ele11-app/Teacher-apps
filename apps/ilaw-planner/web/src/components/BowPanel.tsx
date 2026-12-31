@@ -668,7 +668,7 @@ export default function BowPanel(props: Props) {
                                                     </p>
                                                 )}
                                                 {(e.details.v || 0) < 3 ? (
-                                                    <p className="italic text-emerald-800">
+                                                    <p className="text-emerald-800">
                                                         Reading this competency again from the BoW, to separate its activities and performance task...
                                                     </p>
                                                 ) : (

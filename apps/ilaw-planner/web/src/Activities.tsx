@@ -13,6 +13,8 @@ import type { ActivitySet } from './lib/planActivities';
 import { scanOfSaved, textOfSaved } from './lib/planScan';
 import { loadPlans, newId } from './lib/storage';
 import type { SavedPlan } from './types';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 const field = 'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-normal outline-none focus:border-navy focus:ring-2 focus:ring-navy/20';
 
@@ -145,16 +147,16 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
     );
 
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={() => props.up(props.path[0] ? '#/activities' : '')} aria-label="Back" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={() => props.up(props.path[0] ? '#/activities' : '')} aria-label="Back" className="flex h-10 shrink-0 items-center rounded-lg pl-1 pr-1.5 text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/activities.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="activities" />
                     <div className="ml-1.5 min-w-0">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Group Activities</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">{opened ? opened.scan.title : 'On phones, with Classroom Quiz'}</p>
+                        <p className="truncate text-[13px] text-stone-600">{opened ? opened.scan.title : 'On phones, with Classroom Quiz'}</p>
                     </div>
                 </div>
             </header>
@@ -182,7 +184,7 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                         </p>
                     ))}
                     {made && (
-                        <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                        <section className="pane rounded-3xl bg-emerald-50/70 p-5">
                             <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-emerald-900">
                                 <Check className="h-5 w-5" /> Your group activity is ready
                             </h2>
@@ -196,7 +198,7 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                             Get Classroom Quiz
                         </a>
                     </p>
-                    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-stone-200/70 p-1" role="tablist" aria-label="Make them from">
+                    <div className="grid grid-cols-2 gap-1 pane pg-tabs rounded-2xl p-1" role="tablist" aria-label="Make them from">
                         {tab('upload', 'Upload a plan', Upload)}
                         {tab('saved', 'My lesson plans', FileStack)}
                     </div>
@@ -204,13 +206,13 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                     {source === 'upload' && <PlanUpload value={plan} disabled={!!busy} onChange={setPlan} makes="Tick the ones that need a group activity." />}
 
                     {source === 'saved' && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">1. Choose the lesson plan</h2>
                             {plans.length ? (
                                 <ul className="mt-2 max-h-80 space-y-2 overflow-y-auto p-0.5">
                                     {plans.map((p) => (
                                         <li key={p.id}>
-                                            <button type="button" disabled={!!busy} onClick={() => pick(p)} aria-pressed={p.id === planId} className={'plan-card w-full ' + (p.id === planId ? 'ring-2 ring-navy' : '')}>
+                                            <button type="button" disabled={!!busy} onClick={() => pick(p)} aria-pressed={p.id === planId} className={'pane plan-card w-full ' + (p.id === planId ? 'ring-2 ring-navy' : '')}>
                                                 <span className="min-w-0 flex-1 text-left">
                                                     <span className="block text-[15px] font-semibold leading-snug text-navy">{p.title}</span>
                                                     <span className="mt-1 block text-xs text-stone-500">{p.subtitle}</span>
@@ -226,14 +228,14 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                         </section>
                     )}
                     {source === 'saved' && plan && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">2. Choose the sessions</h2>
                             <SessionPicker scan={plan.scan} chosen={plan.sessions} disabled={!!busy} onChange={(sessions) => setPlan({ ...plan, sessions })} />
                         </section>
                     )}
 
                     {plan && (
-                        <label className="block text-sm font-semibold text-stone-800">
+                        <label className="pane block rounded-3xl p-5 text-sm font-semibold text-stone-800">
                             Use it as
                             <select value={use} disabled={!!busy} onChange={(e) => setUse(e.target.value as 'main' | 'assessment')} className={field + ' mt-1'}>
                                 <option value="main">The main activity: groups explore and practice</option>
@@ -242,13 +244,13 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                         </label>
                     )}
                     {plan && (
-                        <label className="block text-sm font-semibold text-stone-800">
+                        <label className="pane block rounded-3xl p-5 text-sm font-semibold text-stone-800">
                             Anything to add? <span className="font-normal text-stone-500">(optional)</span>
                             <textarea value={request} disabled={!!busy} onChange={(e) => setRequest(e.target.value)} rows={2} maxLength={1000} placeholder="e.g. Make it easier; use examples from our barangay" className={field + ' mt-1'} />
                         </label>
                     )}
 
-                    <div className="sticky bottom-0 z-10 -mx-4 border-t border-stone-200 bg-paper/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+                    <div className="pg-dock">
                         <button type="button" disabled={!!missing || !!busy} onClick={generate} className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-bold text-white shadow-sm disabled:opacity-50">
                             {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
                             {busy || missing || 'Make the activity for ' + plan!.sessions.length + (plan!.sessions.length === 1 ? ' session' : ' sessions') + (credit ? ' · ' + costNote('g', [use, plan!.text, plan!.scan], plan!.sessions.map((session) => ({ kind: 'act', session })), credit.prices) : '')}
@@ -257,13 +259,13 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                     </div>
 
                     {sets.length > 0 && (
-                        <section>
+                        <section className="pane rounded-3xl p-5">
                             <h2 className="step-title">My group activities</h2>
                             <p className="mt-1 text-xs text-stone-600">Kept on this device (the latest 30).</p>
                             <ul className="mt-2 space-y-2">
                                 {sets.map((x) => (
                                     <li key={x.id}>
-                                        <button type="button" disabled={!!busy} onClick={() => props.go('#/activities/' + x.id)} className="plan-card w-full">
+                                        <button type="button" disabled={!!busy} onClick={() => props.go('#/activities/' + x.id)} className="pane plan-card w-full">
                                             <span className="min-w-0 flex-1 text-left">
                                                 <span className="block text-[15px] font-semibold leading-snug text-navy">{x.scan.title || 'Lesson'}</span>
                                                 <span className="mt-1 block text-xs text-stone-500">
@@ -279,6 +281,6 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
                     )}
                 </div>
             </main>
-        </div>
+        </Page>
     );
 }

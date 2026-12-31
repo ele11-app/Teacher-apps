@@ -1,11 +1,14 @@
-// The glass of ILAW. Each `.gl` box is a slab of thick, ray-traced glass (Liquid Glass) with its words lying on it
-// (`.gl-face`). There is one glass for the whole visit: it is made once, at the login, and goes with the teacher to Home.
+// The glass of ILAW. Two kinds of boxes are slabs of thick, ray-traced glass (Liquid Glass):
+//   .gl     its words lie on it (`.gl-face`) and lean with it (the login, Home, the first page);
+//   .pane   any card of the other pages: it lies still, because people read and type in it.
+// There is one glass for the whole visit: it is made once and goes with the teacher from page to page.
 //
-// At rest, all slabs of a screen are painted on one canvas inside the page, so scrolling cannot pull them apart from their
-// words. A slab leans toward the hand, and the hand leaves rings on it, as on water.
+// At rest, the slabs that can be seen are painted on one canvas inside the page, so scrolling cannot pull them apart from
+// their words. On a long page the canvas covers a little more than the screen and follows. The hand leaves rings, as on water.
 //
-// Between two screens the glass is water: the slab of the login draws together into a drop that floats in the middle of the
-// screen (`gather`) and waits there; when Home is ready, the drop splits and each part flows to its box (`split`).
+// Between two screens the glass is water: the boxes draw together into a drop that floats in the middle of the screen
+// (`gather` for the login, `leave` for all other pages) and waits there; when the next page is ready, the drop splits and
+// each part flows to its box (`split`).
 import gsap from 'gsap';
 import { type Flying, GlassStage } from '../vendor/liquid-glass/slab';
 import { GLASS, THEME } from './backdrop';
@@ -20,12 +23,24 @@ export interface GlassOptions {
     onFail?(): void;
 }
 type Hand = { x: number; y: number };
+/** A box on its way into the drop: where it was, and its glass. */
+interface Leaving {
+    p: HTMLElement;
+    r: DOMRect;
+    look: { refract: number; bezel: number; frost: number };
+    rad: number;
+}
+/** The slabs of a screen. A card inside a card is not glass. */
+const SLABS = '.gl > [data-glass], .pane:not(.pane .pane)';
+/** The words of a slab. */
+export const wordsOf = (slab: HTMLElement) => (slab.dataset.glass ? (slab.nextElementSibling as HTMLElement) : slab);
 
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const smooth = (k: number) => {
     k = Math.min(1, Math.max(0, k));
     return k * k * (3 - 2 * k);
 };
+type Drop = { x: number; y: number; w: number; h: number; size: number };
 /** Part k of the way, when it starts at a and ends at b. */
 const part = (k: number, a: number, b: number) => Math.min(1, Math.max(0, (k - a) / (b - a)));
 
@@ -46,6 +61,17 @@ export class Glass implements Layer {
     /** formed: from the login box (0) to the drop (1). go: seconds since the split. */
     private run = { formed: 0, go: 0 };
     private parts: HTMLElement[] = [];
+    private going: Leaving[] = [];
+    private gone$: Promise<void> | null = null;
+    /** Between two pages of the app the water is quicker than after signing in. */
+    quick = false;
+    /** The page that waits for the drop. */
+    owner: object | null = null;
+    private get fly() {
+        return this.quick ? 1 : 1.35;
+    }
+    /** Where the canvas lies on a long page (px from the top of `box`), and how high it is. */
+    private strip = { top: 0, high: 0 };
     private lastRing = 0;
     private limit = 0;
     private onEnd: (() => void) | null = null;
@@ -59,6 +85,8 @@ export class Glass implements Layer {
         this.stage = new GlassStage(sky.canvas);
         this.bead.dataset.glass = 'thick';
         this.bead.dataset.tint = GLASS[THEME].tint;
+        this.stage.slabs = SLABS;
+        this.stage.plain = { refract: 34, bezel: 15, mag: 1, frost: GLASS[THEME].frost + 0.8, tint: GLASS[THEME].tint };
     }
 
     /** Whether it can be on the screen in the next frame. */
@@ -104,6 +132,7 @@ export class Glass implements Layer {
         this.o = o;
         this.told = false;
         this.stage.el = box;
+        this.strip = { top: 0, high: 0 };
         if (this.state === 'rest') box.prepend(this.stage.canvas);
         box.addEventListener('pointermove', this.onMove);
         box.addEventListener('pointerdown', this.onDown);
@@ -123,6 +152,7 @@ export class Glass implements Layer {
         box.removeEventListener('focusin', this.typing);
         box.removeEventListener('focusout', this.typing);
         box.querySelectorAll<HTMLElement>('.gl-face').forEach((f) => (f.style.transform = ''));
+        delete box.dataset.away;
         this.box = null;
         this.hand = null;
         if (this.state === 'split') this.settle();
@@ -131,14 +161,68 @@ export class Glass implements Layer {
         this.sky.leave(this);
     }
 
-    /** The slab of the login (or, without one, nothing at all) draws together into a drop in the middle of the screen. */
-    gather(slab: HTMLElement | null): Promise<void> {
-        this.from = slab ? slab.getBoundingClientRect() : null;
+    /** From here on the glass is water, over the whole screen. */
+    private melt() {
         this.state = 'drop';
         this.veil(false);
         this.sky.hold = true;
         this.sky.join(this);
+        Object.assign(this.stage.canvas.style, { top: '', height: '' });
         this.sky.canvas.after(this.stage.canvas);
+    }
+
+    /** All boxes on the screen run together into the drop, their words gone first. Null: this device or this moment cannot,
+     *  so the next page simply comes. */
+    leave(): Promise<void> | null {
+        if (this.gone$) return this.gone$;
+        const box = this.box;
+        if (!box || this.state !== 'rest' || !this.ready || !this.wet || document.hidden) return null;
+        const h = window.innerHeight;
+        this.going = this.visible(box)
+            .slice(0, 16)
+            .map((p) => ({ p, r: p.getBoundingClientRect(), look: this.stage.look(p), rad: parseFloat(getComputedStyle(p).borderTopLeftRadius) || 20 }));
+        if (!this.going.length || !h) return null;
+        box.dataset.away = 'true';
+        this.quick = true;
+        this.owner = null;
+        this.from = null;
+        this.melt();
+        this.stage.only = this.going.map((g) => g.p);
+        this.stage.at = new Map();
+        this.stage.fluid = { k: 0, land: 1 };
+        this.run.formed = 0;
+        gsap.killTweensOf([this.free, this.pull, this.run]);
+        return (this.gone$ = new Promise((done) => {
+            const end = () => {
+                window.clearTimeout(this.limit);
+                gsap.killTweensOf(this.run);
+                this.run.formed = 1;
+                this.going = [];
+                this.stage.only = [this.bead];
+                this.gone$ = null;
+                // If no page takes the drop, it does not hang there.
+                this.limit = window.setTimeout(() => this.state === 'drop' && !this.owner && this.cancel(), 6000);
+                done();
+            };
+            window.clearTimeout(this.limit);
+            this.limit = window.setTimeout(end, 1500);
+            gsap.to(this.run, { formed: 1, duration: 0.72, ease: 'none', onComplete: end });
+        }));
+    }
+    private visible(box: HTMLElement) {
+        const h = window.innerHeight;
+        return [...box.querySelectorAll<HTMLElement>(SLABS)].filter((p) => {
+            const r = p.getBoundingClientRect();
+            return r.width && r.top < h && r.bottom > 0;
+        });
+    }
+
+    /** The slab of the login (or, without one, nothing at all) draws together into a drop in the middle of the screen. */
+    gather(slab: HTMLElement | null): Promise<void> {
+        this.from = slab ? slab.getBoundingClientRect() : null;
+        this.going = [];
+        this.quick = false;
+        this.melt();
         this.stage.only = [this.bead];
         this.stage.at = new Map();
         this.stage.fluid = { k: 0, land: 0 };
@@ -156,6 +240,11 @@ export class Glass implements Layer {
         });
     }
 
+    /** Its page went away before the drop was used: the next page takes it, or it goes. */
+    drain(owner: object) {
+        window.setTimeout(() => this.state === 'drop' && this.owner === owner && this.cancel(), 80);
+    }
+
     /** Not needed after all. */
     cancel() {
         window.clearTimeout(this.limit);
@@ -164,31 +253,31 @@ export class Glass implements Layer {
         this.stage.only = this.stage.at = this.stage.fluid = undefined;
         this.sky.hold = false;
         this.stage.canvas.remove();
-        if (!this.box) this.sky.leave(this);
+        if (!this.box) return this.sky.leave(this);
+        // Still the same page: its glass and its words come back.
+        this.strip = { top: 0, high: 0 };
+        delete this.box.dataset.away;
+        this.box.prepend(this.stage.canvas);
     }
 
     /** The drop splits, and each part flows to its box. `land` is called for each box when its words may come. */
-    split(land: (gl: HTMLElement, i: number) => void): Promise<void> {
+    split(land: (words: HTMLElement, i: number) => void): Promise<void> {
         const box = this.box!;
-        const h = window.innerHeight;
-        this.parts = [...box.querySelectorAll<HTMLElement>('.gl > [data-glass]')].filter((p) => {
-            const r = p.getBoundingClientRect();
-            if (r.top < h && r.bottom > 0) return true;
-            land(p.parentElement!, -1);
-            return false;
-        });
+        this.parts = this.visible(box).slice(0, 16);
+        box.querySelectorAll<HTMLElement>(SLABS).forEach((p) => this.parts.includes(p) || land(wordsOf(p), -1));
         this.state = 'split';
+        this.stage.fluid = { k: 0, land: 0 };
         this.stage.only = this.parts;
         this.stage.at = new Map();
         this.run.go = 0;
-        const all = FLY + LATER * (this.parts.length - 1);
+        const all = this.fly + LATER * Math.max(0, this.parts.length - 1);
         const told = new Set<number>();
         return new Promise((done) => {
             this.onEnd = done;
             window.clearTimeout(this.limit);
             this.limit = window.setTimeout(() => {
                 if (this.state !== 'split') return;
-                this.parts.forEach((p, i) => told.has(i) || land(p.parentElement!, i));
+                this.parts.forEach((p, i) => told.has(i) || land(wordsOf(p), i));
                 this.settle();
             }, 4500);
             gsap.to(this.run, {
@@ -197,9 +286,9 @@ export class Glass implements Layer {
                 ease: 'none',
                 onUpdate: () =>
                     this.parts.forEach((p, i) => {
-                        if (told.has(i) || this.run.go < i * LATER + FLY * 0.8) return;
+                        if (told.has(i) || this.run.go < i * LATER + this.fly * 0.8) return;
                         told.add(i);
-                        land(p.parentElement!, i);
+                        land(wordsOf(p), i);
                     }),
                 onComplete: () => this.settle(),
             });
@@ -213,6 +302,7 @@ export class Glass implements Layer {
         window.clearTimeout(this.limit);
         this.state = 'rest';
         this.stage.only = this.stage.at = this.stage.fluid = undefined;
+        this.strip = { top: 0, high: 0 };
         this.box?.prepend(this.stage.canvas);
         this.sky.hold = false;
         this.free.k = 0;
@@ -227,7 +317,7 @@ export class Glass implements Layer {
     };
     private move(e: PointerEvent, down?: boolean) {
         this.hand = { x: e.clientX, y: e.clientY };
-        if (this.state !== 'rest' || !(e.target as Element).closest?.('.gl')) return;
+        if (this.state !== 'rest' || !(e.target as Element).closest?.('.gl, .pane')) return;
         const far = Math.hypot(e.clientX - this.ring.x, e.clientY - this.ring.y);
         const now = performance.now();
         if (!down && (far < 74 || now - this.ring.at < 130)) return;
@@ -261,6 +351,7 @@ export class Glass implements Layer {
         const at = this.stage.at!;
         if (this.state === 'drop') {
             const k = this.run.formed;
+            if (this.going.length) return this.flow(d, k);
             // The box pulls its corners in first, then falls together, swings past its size and back.
             const go = smooth(part(k, 0.05, 0.8));
             const swing = k > 0.62 ? Math.exp(-(k - 0.62) * 9) * Math.sin((k - 0.62) * 26) * 0.16 : 0;
@@ -280,39 +371,71 @@ export class Glass implements Layer {
             return;
         }
         const go = this.run.go;
-        const all = FLY + LATER * (this.parts.length - 1);
+        const all = this.fly + LATER * Math.max(0, this.parts.length - 1);
         // They hold on to each other when they part, and let go when they arrive.
         this.stage.fluid!.k = 74 * smooth(part(go, 0, 0.3)) * (1 - smooth(part(go, all * 0.5, all * 0.86)));
         this.stage.fluid!.land = smooth(part(go, all * 0.84, all));
-        const small = d.size * 0.52;
         this.parts.forEach((p, i) => {
-            const r = p.getBoundingClientRect();
-            const k = part(go, i * LATER, i * LATER + FLY);
-            // First the small part leaves; near its place it spreads out to the box and settles.
-            const way = 1 - (1 - smooth(part(k, 0, 0.82))) ** 1.5;
-            const grow = smooth(part(k, 0.34, 0.88));
-            const settle = k > 0.8 ? Math.exp(-(k - 0.8) * 16) * Math.sin((k - 0.8) * 40) * 0.02 : 0;
-            const base = mix(d.size, small, smooth(part(k, 0, 0.26)));
-            const w = mix(base, r.width, grow) * (1 + settle);
-            const h = mix(base, r.height, grow) * (1 - settle);
-            const x = mix(d.x, r.left + r.width / 2, way);
-            const y = mix(d.y, r.top + r.height / 2, way);
-            const ds = p.dataset;
+            const k = part(go, i * LATER, i * LATER + this.fly);
             const rad = parseFloat(getComputedStyle(p).borderTopLeftRadius) || 26;
-            at.set(p, {
-                left: x - w / 2,
-                top: y - h / 2,
-                width: w,
-                height: h,
-                rad: mix(Math.min(w, h) / 2, Math.min(rad, h / 2), smooth(part(k, 0.55, 0.95))),
-                seed: i * 1.7,
-                wob: (1 - smooth(part(k, 0.5, 0.92))) * Math.min(w, h, 170) * 0.06,
-                frost: +ds.frost! * smooth(part(k, 0.4, 0.9)),
-                tint: mix(0.18, 1, smooth(part(k, 0.35, 0.9))),
-                bezel: mix(small * 0.33, +ds.bezel!, grow),
-                refract: mix(96, +ds.refract!, grow),
-            } satisfies Flying);
+            at.set(p, this.pose(d, p.getBoundingClientRect(), this.stage.look(p), rad, k, i));
         });
+    }
+
+    /** The way of the split, backward: all boxes at once, into the drop. */
+    private flow(d: Drop, k: number) {
+        this.stage.fluid!.k = 74 * smooth(part(k, 0.12, 0.45)) * (1 - smooth(part(k, 0.82, 1)));
+        this.stage.fluid!.land = 1 - smooth(part(k, 0, 0.2));
+        const late = Math.min(0.16, 0.03 * this.going.length);
+        this.going.forEach((g, i) => {
+            const own = part(k, (i / this.going.length) * late, 1 - late + (i / this.going.length) * late);
+            this.stage.at!.set(g.p, this.pose(d, g.r, g.look, g.rad, 1 - own, i));
+        });
+    }
+
+    /** One part between the drop (k = 0) and its box (k = 1). */
+    private pose(d: Drop, r: DOMRect, look: Leaving['look'], rad: number, k: number, i: number): Flying {
+        const small = d.size * 0.52;
+        // First the small part leaves; near its place it spreads out to the box and settles.
+        const way = 1 - (1 - smooth(part(k, 0, 0.82))) ** 1.5;
+        const grow = smooth(part(k, 0.34, 0.88));
+        const settle = k > 0.8 && k < 1 ? Math.exp(-(k - 0.8) * 16) * Math.sin((k - 0.8) * 40) * 0.02 : 0;
+        const near = smooth(part(k, 0, 0.26));
+        const w = mix(mix(d.w, small, near), r.width, grow) * (1 + settle);
+        const h = mix(mix(d.h, small, near), r.height, grow) * (1 - settle);
+        const x = mix(d.x, r.left + r.width / 2, way);
+        const y = mix(d.y, r.top + r.height / 2, way);
+        return {
+            left: x - w / 2,
+            top: y - h / 2,
+            width: w,
+            height: h,
+            rad: mix(Math.min(w, h) / 2, Math.min(rad, h / 2), smooth(part(k, 0.55, 0.95))),
+            // In the drop they all move as one.
+            seed: i * 1.7 * near,
+            wob: (1 - smooth(part(k, 0.5, 0.92))) * Math.min(w, h, 210) * 0.055,
+            frost: look.frost * smooth(part(k, 0.4, 0.9)),
+            tint: mix(0.18, 1, smooth(part(k, 0.35, 0.9))),
+            bezel: mix(mix(d.size * 0.36, small * 0.33, near), look.bezel, grow),
+            refract: mix(96, look.refract, grow),
+        };
+    }
+
+    /** On a long page the canvas covers the screen and a part above and below it; it moves only when that part runs out. */
+    private follow(box: HTMLElement) {
+        if (box.dataset.host === undefined) return;
+        const r = box.getBoundingClientRect();
+        const h = window.innerHeight;
+        const more = Math.round(h * 0.35);
+        const high = r.height <= h + more * 2.4 ? Math.ceil(r.height) : h + more * 2;
+        const most = Math.max(0, Math.ceil(r.height) - high);
+        const want = Math.min(most, Math.max(0, Math.round(-r.top) - more));
+        const s = this.strip;
+        const far = Math.abs(want - s.top);
+        if (high === s.high && (far < more * 0.4 || s.top > most) && !(far && (want === 0 || want === most)) && s.top <= most) return;
+        if (high === s.high) this.stage.shift(want - s.top);
+        this.strip = { top: want, high };
+        Object.assign(this.stage.canvas.style, { top: want + 'px', height: high + 'px' });
     }
 
     frame(t: number, sway: Hand) {
@@ -324,6 +447,7 @@ export class Glass implements Layer {
             return;
         }
         if (!box) return;
+        this.follow(box);
         const all = [...box.querySelectorAll<HTMLElement>('.gl > [data-glass]')];
         all.forEach((slab, i) => {
             const r = slab.getBoundingClientRect();
@@ -353,6 +477,5 @@ export class Glass implements Layer {
     }
 }
 
-/** Seconds that one part needs to its box, and by how much each next one starts later. */
-const FLY = 1.35;
+/** By how many seconds each next part starts later. */
 const LATER = 0.055;

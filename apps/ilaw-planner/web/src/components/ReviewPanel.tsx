@@ -230,7 +230,7 @@ export default function ReviewPanel(props: Props) {
                     <RotateCcw className="h-4 w-4" /> Redo intentions
                 </button>
                 <button type="button" onClick={build} className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-3 text-base font-bold text-white shadow-lg">
-                    <Sparkles className="h-5 w-5 text-amber-300" /> Build full lesson plan
+                    <Sparkles className="h-5 w-5 text-amber-100" /> Build full lesson plan
                 </button>
             </div>
         </div>

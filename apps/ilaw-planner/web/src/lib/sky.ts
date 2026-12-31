@@ -60,6 +60,15 @@ class Sky {
         this.wall.blow?.(atOnce);
     }
 
+    /** The books again, for the login: the light goes over from one picture to the other. */
+    async land() {
+        if (!this.flown || !this.wall.land) return;
+        delete this.canvas.dataset.on;
+        await new Promise((f) => window.setTimeout(f, 420));
+        this.wall.land();
+        this.canvas.dataset.on = 'true';
+    }
+
     join(layer: Layer) {
         if (this.layers.has(layer)) return;
         this.layers.add(layer);
@@ -192,6 +201,7 @@ export function mayMove(): boolean {
 export async function openSky(theme: Theme, still = false): Promise<Sky> {
     if (still && sky) {
         const old = await sky;
+        await old.land();
         if (old.flown) old.close();
     }
     if (!sky)

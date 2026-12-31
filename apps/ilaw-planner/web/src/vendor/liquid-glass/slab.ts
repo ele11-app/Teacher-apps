@@ -178,6 +178,9 @@ export class GlassStage {
     gl: WebGL2RenderingContext | null = null;
     /** The boxes are looked for in here. */
     el: HTMLElement = document.createElement('div');
+    slabs = '.gl > [data-glass]';
+    /** The glass of a slab that does not say what it is like. */
+    plain = { refract: 34, bezel: 15, mag: 1, frost: 2, tint: '255,255,255,.4' };
     /** Only these, and where they fly (client px). */
     only?: HTMLElement[];
     at?: Map<Element, Flying>;
@@ -289,6 +292,12 @@ export class GlassStage {
         return !!this.gl && !!this.has('water');
     }
 
+    look(el: HTMLElement) {
+        const { refract, bezel, frost } = el.dataset;
+        const p = this.plain;
+        return { refract: +(refract ?? p.refract), bezel: +(bezel ?? p.bezel), frost: +(frost ?? p.frost) };
+    }
+
     leanOf(el: Element): Lean {
         let s = this.leans.get(el);
         if (!s) this.leans.set(el, (s = { rx: 0, ry: 0, vx: 0, vy: 0 }));
@@ -299,6 +308,10 @@ export class GlassStage {
     drop(x: number, y: number, k: number) {
         const r = this.canvas.getBoundingClientRect();
         this.rings = [...this.rings.slice(1 - RINGS), [(x - r.left) * this.dpr, (y - r.top) * this.dpr, this.now, k]];
+    }
+    /** The canvas went down by so many px: the rings stay where they are on the page. */
+    shift(by: number) {
+        for (const r of this.rings) r[1] -= by * this.dpr;
     }
     /** How many rings run now. */
     get running() {
@@ -359,19 +372,20 @@ export class GlassStage {
         const P: number[] = [];
         const T: number[] = [];
         const A: number[] = [];
-        for (const el of this.only || this.el.querySelectorAll<HTMLElement>('.gl > [data-glass]')) {
+        for (const el of this.only || this.el.querySelectorAll<HTMLElement>(this.slabs)) {
             if (R.length === MAX * 4) break;
             const fly = this.at?.get(el);
             const r = fly || el.getBoundingClientRect();
             if (!r.width || !r.height || r.top + r.height < box.top || r.top > box.bottom) continue;
             const ds = el.dataset;
-            const tint = color(ds.tint);
+            const tint = color(ds.tint ?? this.plain.tint);
+            const look = this.look(el);
             const half = [(r.width / 2) * d, (r.height / 2) * d];
             R.push((r.left + r.width / 2 - box.left) * d, (box.bottom - r.top - r.height / 2) * d, half[0], half[1]);
             let rad = fly ? fly.rad : this.radii.get(el);
             if (rad === undefined) this.radii.set(el, (rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0));
-            const g = fly || { refract: +ds.refract!, bezel: +ds.bezel!, tint: 1 };
-            P.push(g.refract * d, g.bezel * d, +ds.mag! || 1, Math.min(rad * d, half[0], half[1]));
+            const g = fly || { ...look, tint: 1 };
+            P.push(g.refract * d, g.bezel * d, +(ds.mag ?? this.plain.mag), Math.min(rad * d, half[0], half[1]));
             T.push(tint[0], tint[1], tint[2], tint[3] * g.tint);
             if (fly) A.push(fly.seed, fly.wob * d, fly.frost, 1);
             else {
@@ -382,7 +396,7 @@ export class GlassStage {
                 s.vy += (((+ds.ry! || 0) * rad1 - s.ry) * 170 - s.vy * 13) * dt;
                 s.rx += s.vx * dt;
                 s.ry += s.vy * dt;
-                A.push(s.rx, s.ry, +ds.frost! || 0, 1);
+                A.push(s.rx, s.ry, look.frost, 1);
             }
         }
         const { p, u } = water || this.done.rest!;

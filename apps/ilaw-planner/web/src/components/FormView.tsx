@@ -705,9 +705,9 @@ export default function FormView(props: Props) {
                     type="button"
                     onClick={props.onGenerate}
                     disabled={props.busy}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-4 text-base font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-[#16294a] disabled:opacity-70"
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-4 text-base font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-amber-900 disabled:opacity-70"
                 >
-                    {props.busy ? <Spinner /> : <Sparkles className="h-5 w-5 text-amber-300" />}
+                    {props.busy ? <Spinner /> : <Sparkles className="h-5 w-5 text-amber-100" />}
                     {props.busy ? 'Drafting the Intentions...' : 'Generate ' + [credit ? 'lesson plan' : 'ILAW Lesson Plan', form.withSlides && 'PowerPoint', form.withIms && 'IMs'].filter(Boolean).join(' + ') + (credit ? ' · ' + credits(priceOf(unitsOfPlan(props.sessionCount, !!form.withSlides, !!form.withIms), credit.prices)) : '')}
                 </button>
             </div>

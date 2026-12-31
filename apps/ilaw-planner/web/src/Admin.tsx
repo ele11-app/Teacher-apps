@@ -11,6 +11,8 @@ import { AI_MODELS, DEFAULT_ALLOWED, readAllowed } from './lib/models';
 import AdminStorePanel, { TeacherCredits } from './components/AdminStore';
 import { adminRole } from './lib/credits';
 import type { AdminStore } from './lib/credits';
+import { Page } from './components/Page';
+import { PageIcon } from './components/PageIcon';
 
 /**
  * Which AI models a teacher (or every teacher) may choose. Saved as "id,id,…" (empty = ILAW's default list).
@@ -69,8 +71,8 @@ function dateOf(t: string | null): string {
 
 function Stat({ label, value, note }: { label: string; value: number | string; note?: string }) {
     return (
-        <div className="rounded-2xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm">
-            <p className="text-[12px] font-medium uppercase tracking-wide text-stone-500">{label}</p>
+        <div className="pane rounded-2xl px-4 py-3">
+            <p className="text-[12px] font-medium text-stone-600">{label}</p>
             <p className="text-2xl font-bold text-navy">{value}</p>
             {note && <p className="text-[12px] text-stone-500">{note}</p>}
         </div>
@@ -381,33 +383,33 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
     };
 
     return (
-        <div className="min-h-screen bg-paper">
-            <header className="border-b border-stone-200 bg-navy text-white">
+        <Page>
+            <header className="pane pg-top">
                 <div className="mx-auto flex max-w-5xl items-center gap-1 py-2.5 pl-2 pr-3 sm:gap-2 sm:px-4">
-                    <button type="button" onClick={onBack} aria-label="Back" className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-white/90 hover:bg-white/10">
+                    <button type="button" onClick={onBack} aria-label="Back" className="flex h-10 shrink-0 items-center gap-0.5 rounded-lg pl-1 pr-1.5 text-sm font-medium text-stone-800 hover:text-navy">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <img src="./icons/admin.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                    <PageIcon id="admin" />
                     <div className="ml-1.5 min-w-0 flex-1">
                         <h1 className="truncate text-base font-bold leading-tight tracking-wide">Admin</h1>
-                        <p className="truncate text-[11px] text-amber-200/90">ILAW teachers, use{creditsAll ? ', credits and payments' : ' and AI keys'}</p>
+                        <p className="truncate text-[13px] text-stone-600">ILAW teachers, use{creditsAll ? ', credits and payments' : ' and AI keys'}</p>
                     </div>
                     <button type="button" onClick={() => {
                             setVersion((v) => v + 1);
                             void load();
                         }}
-                        aria-label="Refresh" className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10">
+                        aria-label="Refresh" className="flex h-10 w-10 items-center justify-center rounded-lg hover:text-amber-700">
                         {loading ? <Spinner /> : <RefreshCw className="h-5 w-5" />}
                     </button>
                 </div>
             </header>
             <main className="mx-auto max-w-3xl space-y-4 px-4 pb-16 pt-5">
                 {error && <Notice tone="error">{error}</Notice>}
-                <a href="#/admin/generations" className="flex items-center gap-3 rounded-2xl bg-navy p-4 text-white shadow-sm">
-                    <ChartColumn className="h-6 w-6 shrink-0 text-amber-300" />
+                <a href="#/admin/generations" className="pane flex items-center gap-3 rounded-3xl p-4 text-navy">
+                    <ChartColumn className="h-6 w-6 shrink-0 text-amber-700" />
                     <span className="min-w-0 flex-1">
                         <span className="block font-semibold">Generations</span>
-                        <span className="block text-xs text-white/80">Beside each name: plans, PowerPoints, IMs, credits, cost and profit</span>
+                        <span className="block text-xs text-stone-600">Beside each name: plans, PowerPoints, IMs, credits, cost and profit</span>
                     </span>
                     <ChevronRight className="h-5 w-5 shrink-0" />
                 </a>
@@ -425,12 +427,12 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                     </section>
                 )}
                 {days && (
-                    <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+                    <section className="pane rounded-3xl p-4">
                         <Bars days={days} label="Lesson plans per day, all teachers" />
                     </section>
                 )}
                 {!creditsAll && list && list.length > 0 && <AllModels list={list} onDone={() => void load()} />}
-                <section className="space-y-3" aria-label="Teachers">
+                <section className="pane space-y-3 rounded-3xl p-4" aria-label="Teachers">
                     <div className="flex items-center gap-2">
                         <h2 className="flex-1 text-lg font-semibold text-navy">Teachers {list ? '(' + list.length + ')' : ''}</h2>
                         <button type="button" disabled={!list || !list.length} onClick={download} className="flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 disabled:opacity-50">
@@ -457,7 +459,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                     </div>
                     {list && !shown.length && <p className="text-sm text-stone-500">{list.length ? 'No teacher matches.' : 'No teacher has made an account yet.'}</p>}
                     {shown.map((t) => (
-                        <article key={t.id} className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+                        <article key={t.id} className="overflow-hidden rounded-2xl border border-stone-200 bg-white/70">
                             <button type="button" aria-expanded={open === t.id} onClick={() => setOpen(open === t.id ? '' : t.id)} className="flex w-full items-start gap-3 px-3 py-3 text-left">
                                 <div className="min-w-0 flex-1">
                                     <p className="font-semibold text-stone-900">{t.full_name || t.email}</p>
@@ -481,7 +483,7 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
                     ))}
                 </section>
             </main>
-        </div>
+        </Page>
     );
 }
 
@@ -492,7 +494,7 @@ function AllModels({ list, onDone }: { list: TeacherRow[]; onDone: () => void })
     const [msg, setMsg] = useState<{ tone: 'info' | 'error'; text: string } | null>(null);
     const ready = list.every((t) => t.allowed_models !== undefined);
     return (
-        <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <section className="pane rounded-3xl p-4">
             <button type="button" className="flex w-full items-center justify-between text-left" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
                 <span className="text-sm font-semibold text-navy">AI models for all teachers</span>
                 <ChevronDown className={'h-5 w-5 text-stone-500 transition ' + (open ? 'rotate-180' : '')} />

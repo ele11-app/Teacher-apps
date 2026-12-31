@@ -430,7 +430,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
     if (d === undefined) return null;
     if (d === null)
         return (
-            <section className="space-y-2 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+            <section className="space-y-2 pane rounded-3xl p-4">
                 <h2 className="text-lg font-semibold text-navy">Credits and store</h2>
                 {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : <p className="text-sm text-stone-600">Not installed yet. Run credits.sql in Supabase (SQL Editor), then refresh this page. Nothing changes for teachers until you turn credits on here.</p>}
             </section>
@@ -439,7 +439,7 @@ export default function AdminStorePanel({ version, onStore }: { version: number;
     const [serverOk, serverText] = SERVER[server] || [false, 'Checking the server…'];
     const gcash = !!(s.gcash_number || s.gcash_qr);
     return (
-        <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm" aria-label="Credits and store">
+        <section className="space-y-4 pane rounded-3xl p-4" aria-label="Credits and store">
             <h2 className="text-lg font-semibold text-navy">Credits and store</h2>
             {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
 
