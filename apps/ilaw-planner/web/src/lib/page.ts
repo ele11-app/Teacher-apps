@@ -13,10 +13,12 @@ export const wait = (ms: number) => new Promise<void>((f) => window.setTimeout(f
 
 /** By the clock and not by painted frames: on a slow device the words must not come late. */
 function show(el: HTMLElement, late = 0) {
-    const { style } = el;
-    style.transition = `opacity 0.4s ease-out ${late}s`;
-    style.opacity = '1';
-    window.setTimeout(() => (style.transition = style.opacity = ''), late * 1000 + 480);
+    window.setTimeout(() => {
+        const { style } = el;
+        style.transition = 'opacity 0.4s ease-out';
+        style.opacity = '1';
+        window.setTimeout(() => (style.transition = style.opacity = ''), 480);
+    }, late * 1000);
 }
 /** What appears by itself: the words of each box, and everything that lies between the boxes. */
 function pieces(root: HTMLElement) {
@@ -101,8 +103,8 @@ export function useGlassPage(host: RefObject<HTMLElement | null>, { active = tru
             [...boxes, ...loose].forEach((el) => (el.style.opacity = '0'));
             box.style.opacity = '';
             shown = true;
-            if (bar?.current) show(bar.current, 0.9);
-            loose.forEach((el) => show(el, 0.75));
+            if (bar?.current) show(bar.current, now.quick ? 0.9 : 1.15);
+            loose.forEach((el) => show(el, now.quick ? 0.9 : 1.15));
             const left = new Set(boxes);
             await now.split((words) => left.delete(words) && !gone && show(words));
             left.forEach((el) => show(el));
