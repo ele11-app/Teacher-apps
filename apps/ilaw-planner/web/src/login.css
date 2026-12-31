@@ -3,7 +3,7 @@
     --g-night: #050506;
     --g-ink: #f6f6f7;
     --g-soft: #d9dadd;
-    --g-dim: #c6c7cb;
+    --g-dim: #dcdde0;
     --g-line: rgba(255, 255, 255, 0.3);
     --g-cut: linear-gradient(120deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
     --g-rim: rgba(255, 255, 255, 0.26);
@@ -140,6 +140,10 @@
     will-change: transform;
     /* Keeps the leaning edge smooth. */
     outline: 1px solid transparent;
+}
+/* A bright stone may pass behind the words. */
+.lg[data-live='true'] .lg-body {
+    text-shadow: 0 0 3px var(--g-shade), 0 0 12px var(--g-deep), 0 0 24px var(--g-deep);
 }
 .lg[data-live='true'] .lg-rim {
     box-shadow: var(--g-thick);
