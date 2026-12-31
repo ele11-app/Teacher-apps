@@ -192,10 +192,13 @@ let sky: Promise<Sky> | null = null;
 let current: Sky | null = null;
 let failed = false;
 
+/** The glass looks for its boxes with this kind of selector (Chrome 88 and newer). */
+const knows = typeof CSS !== 'undefined' && !!CSS.supports && CSS.supports('selector(:not(a b))');
+
 /** Old phones, and people who ask for less motion, get the still picture. */
 export function mayMove(): boolean {
     const memory = (navigator as { deviceMemory?: number }).deviceMemory;
-    return !failed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !(memory && memory < 3);
+    return !failed && knows && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !(memory && memory < 3);
 }
 /** The background, made when it is first needed. `still`: for the login, whose books are still whole. */
 export async function openSky(theme: Theme, still = false): Promise<Sky> {
