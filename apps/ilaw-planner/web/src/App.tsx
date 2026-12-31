@@ -11,6 +11,7 @@ import { DOC_CSS } from './renderPlan';
 import { receiveResults } from './lib/game';
 import { AccountGate, AccountPage } from './Account';
 import AdminPage from './Admin';
+import AdminActivity from './components/AdminActivity';
 import GetApp, { onWeb } from './GetApp';
 import Store from './Store';
 import { refreshCredits, useCredits } from './lib/credits';
@@ -56,7 +57,7 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'account') return { view: 'account', path: [] };
     if (parts[0] === 'app' && onWeb()) return { view: 'app', path: [] };
     if (parts[0] === 'store') return { view: 'store', path: [] };
-    if (parts[0] === 'admin') return { view: 'admin', path: [] };
+    if (parts[0] === 'admin') return { view: 'admin', path: parts.slice(1, 2) };
     return { view: 'home', path: [] };
 }
 
@@ -356,7 +357,7 @@ function App() {
                     }}
                 />
             )}
-            {view === 'admin' && accountsOn() && account && account.is_admin && <AdminPage onBack={() => up('')} />}
+            {view === 'admin' && accountsOn() && account && account.is_admin && (route.path[0] === 'generations' ? <AdminActivity onBack={() => up('#/admin')} /> : <AdminPage onBack={() => up('')} />)}
             {started && (
                 <div
                     hidden={view !== 'mugnai'}

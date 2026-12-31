@@ -35,3 +35,5 @@ On a plain PostgreSQL, in this order: `test-stub.sql`, `setup.sql`, `test.sql`, 
 prints PASS or FAIL. Never run the test files in Supabase.
 
 `bonus.sql` adds the first-time top-up bonuses to a database that already has `credits.sql` (a new database gets them from `credits.sql`).
+
+`activity.sql` adds what the admin's Generations page reads (run it after `money.sql` and `bonus.sql`).

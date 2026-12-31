@@ -3,7 +3,7 @@
 // an AI key the admin gives, and whether they may use their own key.
 import { AdminMoney } from './components/AdminMoney';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronLeft, Download, KeyRound, RefreshCw, Search } from 'lucide-react';
+import { ChartColumn, ChevronDown, ChevronLeft, ChevronRight, Download, KeyRound, RefreshCw, Search } from 'lucide-react';
 import { Notice, Spinner, inputCls } from './components/ui';
 import { type Day, type Overview, type TeacherRow, adminDaily, adminOverview, adminTeachers, adminUpdate, ROLES } from './lib/account';
 import type { Role } from './lib/account';
@@ -403,6 +403,14 @@ export default function AdminPage({ onBack }: { onBack: () => void }) {
             </header>
             <main className="mx-auto max-w-3xl space-y-4 px-4 pb-16 pt-5">
                 {error && <Notice tone="error">{error}</Notice>}
+                <a href="#/admin/generations" className="flex items-center gap-3 rounded-2xl bg-navy p-4 text-white shadow-sm">
+                    <ChartColumn className="h-6 w-6 shrink-0 text-amber-300" />
+                    <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">Generations</span>
+                        <span className="block text-xs text-white/80">Beside each name: plans, PowerPoints, IMs, credits, cost and profit</span>
+                    </span>
+                    <ChevronRight className="h-5 w-5 shrink-0" />
+                </a>
                 <AdminStorePanel version={version} onStore={setStore} />
                 <AdminMoney version={version} />
                 {over && (
