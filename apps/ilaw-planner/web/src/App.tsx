@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Generator from './Generator';
 import Home from './Home';
 import type { AppStatus } from './Home';
@@ -15,11 +15,13 @@ import AdminActivity from './components/AdminActivity';
 import GetApp, { onWeb } from './GetApp';
 import Store from './Store';
 import { refreshCredits, useCredits } from './lib/credits';
-import { type Account, accountsOn, mayMake, cachedAccount, myAccount, signedIn } from './lib/account';
+import { type Account, accountsOn, mayMake, cachedAccount, myAccount, pendingCode, signedIn } from './lib/account';
 import { loadForm, saveForm } from './lib/storage';
 import { DEFAULT_FORM } from './options';
 
-type View = 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app' | 'store' | 'activities';
+const Landing = lazy(() => import('./Landing'));
+
+type View = 'welcome' | 'signin' | 'signup' | 'home' | 'mugnai' | 'panindutai' | 'ims' | 'plans' | 'creator' | 'account' | 'admin' | 'app' | 'store' | 'activities';
 interface Route {
     view: View;
     /** Lesson Plans: [subject] or [subject, term]. */
@@ -56,6 +58,8 @@ function routeOf(hash: string): Route | null {
     if (parts[0] === 'creator') return { view: 'creator', path: [] };
     if (parts[0] === 'account') return { view: 'account', path: [] };
     if (parts[0] === 'app' && onWeb()) return { view: 'app', path: [] };
+    if (parts[0] === 'welcome' && onWeb()) return { view: 'welcome', path: [] };
+    if (parts[0] === 'signin' || parts[0] === 'signup') return { view: parts[0], path: [] };
     if (parts[0] === 'store') return { view: 'store', path: [] };
     if (parts[0] === 'admin') return { view: 'admin', path: parts.slice(1, 2) };
     return { view: 'home', path: [] };
@@ -176,7 +180,7 @@ function App() {
             window.scrollTo(0, 0);
         }
         // The page behind the home screen's wallpaper (seen when a phone bounces at the edges).
-        document.body.style.backgroundColor = view === 'home' ? '#132744' : '';
+        document.body.style.backgroundColor = view === 'home' ? '#0c1626' : '';
     }, [view, route.path.join('/')]);
 
     const stageRef = useRef(stage);
@@ -248,9 +252,18 @@ function App() {
     // Anyone may get the Android app, before signing in too.
     if (view === 'app' && !started) return <GetApp onBack={() => up('')} />;
 
+    // The website's first page, for visitors who are not signed in (and anyone at #/welcome).
+    if (view === 'welcome' || (gate === 'signin' && view === 'home' && onWeb() && !pendingCode()))
+        return (
+            <Suspense fallback={null}>
+                <Landing onSignUp={() => go(gate ? '#/signup' : '#/')} onSignIn={() => go(gate ? '#/signin' : '#/')} onApp={() => go('#/app')} />
+            </Suspense>
+        );
+
     if (gate)
         return (
             <AccountGate
+                create={view === 'signup'}
                 needDetails={gate === 'details'}
                 onDone={(a) => {
                     setAccount(a);
@@ -263,8 +276,9 @@ function App() {
     return (
         <>
             <style>{DOC_CSS}</style>
-            {view === 'home' && (
+            {(view === 'home' || view === 'signin' || view === 'signup') && (
                 <Home
+                    onPlan={openPlan}
                     credits={credit ? credit.credits : undefined}
                     name={account && account.full_name ? account.full_name : undefined}
                     apps={(

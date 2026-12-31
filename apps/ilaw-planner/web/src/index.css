@@ -25,28 +25,34 @@ body {
   min-width: 640px;
 }
 
-/* Home screen: an app gallery on a wallpaper of capiz window panes with light coming in (ilaw). */
+@font-face {
+    font-family: 'Bricolage';
+    src: url('/landing/bricolage.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+/* ILAW's own colors and display face. The rules for using them are in DESIGN.md. */
+:root {
+    --ilaw-night: #0c1626;
+    --ilaw-dusk: #14243d;
+    --ilaw-panel: #15243c;
+    --ilaw-lamp: #ffb347;
+    --ilaw-edge: #ffd899;
+    --ilaw-glow: rgba(255, 179, 71, 0.42);
+    --ilaw-paper: #fff4dd;
+    --ilaw-soft: #e6ddcc;
+    --ilaw-display: 'Bricolage', system-ui, sans-serif;
+}
+
+/* Home screen: a dark room with one lamp (ilaw) over the first thing to do. */
 .home {
     position: relative;
     isolation: isolate;
     min-height: 100vh;
     min-height: 100dvh;
-    color: #ffffff;
-    background:
-        radial-gradient(70% 50% at 94% -6%, rgba(255, 179, 71, 0.42), rgba(255, 179, 71, 0.12) 45%, rgba(255, 179, 71, 0) 75%),
-        linear-gradient(180deg, #1d3557 0%, #132744 100%);
-}
-
-.home::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff7e6' stop-opacity='0.11'/%3E%3Cstop offset='1' stop-color='%23fff7e6' stop-opacity='0.03'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1'/%3E%3Crect x='26' y='2' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1.15'/%3E%3Crect x='50' y='2' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1'/%3E%3Crect x='74' y='2' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1'/%3E%3Crect x='2' y='26' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1.15'/%3E%3Crect x='26' y='26' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1.15'/%3E%3Crect x='50' y='26' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='0.85'/%3E%3Crect x='74' y='26' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='0.85'/%3E%3Crect x='2' y='50' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1.15'/%3E%3Crect x='26' y='50' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1'/%3E%3Crect x='50' y='50' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1.15'/%3E%3Crect x='74' y='50' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='0.85'/%3E%3Crect x='2' y='74' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='0.75'/%3E%3Crect x='26' y='74' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1'/%3E%3Crect x='50' y='74' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='1'/%3E%3Crect x='74' y='74' width='20' height='20' rx='2.5' fill='url(%23s)' opacity='0.85'/%3E%3C/svg%3E");
-    background-size: 96px 96px;
-    -webkit-mask-image: radial-gradient(130% 85% at 85% 0%, #000 0%, rgba(0, 0, 0, 0.18) 75%);
-    mask-image: radial-gradient(130% 85% at 85% 0%, #000 0%, rgba(0, 0, 0, 0.18) 75%);
+    color: var(--ilaw-paper);
+    background: linear-gradient(180deg, var(--ilaw-dusk) 0%, var(--ilaw-night) 70%);
 }
 
 .home-inner {
@@ -215,6 +221,175 @@ body {
 
     .home-label {
         font-size: 14px;
+    }
+}
+
+.home-inner {
+    max-width: 860px;
+}
+.home-hello {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 28px 2px 26px;
+}
+.home-credits {
+    margin-top: 0;
+    min-height: 44px;
+}
+.home-greet,
+.home-main-title,
+.home-tool-name {
+    font-family: var(--ilaw-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+.home-app.home-main {
+    position: relative;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+    min-height: 128px;
+    padding: 22px 18px;
+    border-radius: 22px;
+    background: radial-gradient(120% 190% at 12% 50%, #ffc561 0%, #fb9a3e 42%, #c4501a 100%);
+    color: #1f1204;
+    text-align: left;
+    box-shadow:
+        0 0 110px rgba(255, 179, 71, 0.34),
+        0 14px 34px rgba(0, 0, 0, 0.35);
+}
+.home-main .home-icon,
+.home-tool .home-icon {
+    flex: none;
+}
+.home-main-text {
+    flex: 1;
+    min-width: 0;
+}
+.home-main-title {
+    display: block;
+    font-size: clamp(24px, 6.6vw, 38px);
+    line-height: 1.02;
+    text-wrap: balance;
+}
+.home-main-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.35;
+    font-weight: 500;
+}
+.home-go {
+    flex: none;
+    width: 26px;
+    height: 26px;
+}
+.home-last {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 60px;
+    margin-top: 10px;
+    padding: 8px 14px 8px 18px;
+    border: 0;
+    border-radius: 14px;
+    background: rgba(255, 233, 176, 0.1);
+    color: #ffe3b0;
+    text-align: left;
+}
+.home-last span {
+    flex: 1;
+    min-width: 0;
+}
+.home-last b {
+    display: block;
+    overflow: hidden;
+    color: var(--ilaw-paper);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.home-last small {
+    font-size: 13px;
+}
+.home-last:hover {
+    background: rgba(255, 233, 176, 0.16);
+}
+.home-last:focus-visible {
+    outline: 2px solid #ffc561;
+    outline-offset: 2px;
+}
+.home-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+    gap: 10px;
+    margin: 10px 0 28px;
+}
+.home-app.home-tool {
+    align-items: flex-start;
+    gap: 0;
+    padding: 14px 13px;
+    background: var(--ilaw-panel);
+    box-shadow: inset 0 1px 0 rgba(255, 216, 153, 0.22);
+    border-radius: 18px;
+    text-align: left;
+}
+.home-tool .home-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 11.5px;
+}
+.home-tool-name {
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.15;
+}
+.home-tool-note {
+    margin-top: 3px;
+    color: var(--ilaw-soft);
+    font-size: 13px;
+    line-height: 1.3;
+}
+.home-grid .home-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12.5px;
+}
+@media (min-width: 640px) {
+    .home-hello {
+        padding: 54px 2px 32px;
+    }
+    .home-app.home-main {
+        min-height: 176px;
+        padding: 30px 34px;
+        gap: 26px;
+    }
+    .home-main .home-icon {
+        width: 92px;
+        height: 92px;
+        border-radius: 21px;
+    }
+    .home-main-note {
+        font-size: 17px;
+    }
+    .home-tools {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin: 14px 0 36px;
+    }
+    .home-app.home-tool {
+        padding: 20px;
+    }
+    .home-tool-name {
+        font-size: 22px;
+    }
+    .home-tool-note {
+        font-size: 15px;
     }
 }
 

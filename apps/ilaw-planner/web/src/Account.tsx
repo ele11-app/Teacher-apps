@@ -232,9 +232,9 @@ function Brand({ title, note }: { title: string; note: string }) {
  * Shown instead of the app until the teacher is signed in: create an account or sign in, both with
  * a 6-digit code sent to the DepEd email. Also asks for the details of an account that has none yet.
  */
-export function AccountGate({ onDone, needDetails }: { onDone: (a: Account) => void; needDetails?: boolean }) {
+export function AccountGate({ onDone, needDetails, create }: { onDone: (a: Account) => void; needDetails?: boolean; create?: boolean }) {
     const pend = pendingCode();
-    const [mode, setMode] = useState<'create' | 'signin'>(pend ? (pend.create ? 'create' : 'signin') : 'signin');
+    const [mode, setMode] = useState<'create' | 'signin'>(pend ? (pend.create ? 'create' : 'signin') : create ? 'create' : 'signin');
     const [step, setStep] = useState<'start' | 'code' | 'details'>(needDetails ? 'details' : pend ? 'code' : 'start');
     const [email, setEmail] = useState(pend ? pend.email : needDetails ? signedInEmail() : '');
     const [profile, setProfile] = useState<Profile>(pend && pend.profile ? pend.profile : EMPTY);
