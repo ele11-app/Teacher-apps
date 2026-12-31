@@ -7,7 +7,7 @@
 // Between two screens the glass is water: the slab of the login draws together into a drop that floats in the middle of the
 // screen (`gather`) and waits there; when Home is ready, the drop splits and each part flows to its box (`split`).
 import gsap from 'gsap';
-import { type Flying, GlassStage, KIND } from '../vendor/liquid-glass/liquid-glass.js';
+import { type Flying, GlassStage } from '../vendor/liquid-glass/slab';
 import { GLASS, THEME } from './backdrop';
 import { type Layer, type Sky, giveUp } from './sky';
 
@@ -56,14 +56,7 @@ export class Glass implements Layer {
     }
 
     constructor(private sky: Sky) {
-        const blank = document.createElement('canvas');
-        blank.width = blank.height = 1;
-        const stage = (this.stage = new GlassStage(document.createElement('div'), blank, blank));
-        stage.behind = sky.canvas;
-        stage.src = sky.canvas;
-        stage.kind = KIND.image;
-        // White light only: no colors at the edge.
-        Object.assign(stage.params, { disp: 0, shadow: 0, spec: 1.3 });
+        this.stage = new GlassStage(sky.canvas);
         this.bead.dataset.glass = 'thick';
         this.bead.dataset.tint = GLASS[THEME].tint;
     }
@@ -85,8 +78,23 @@ export class Glass implements Layer {
     end() {
         this.hide(this.box);
         gsap.killTweensOf([this.free, this.pull, this.run]);
-        this.stage.gl?.getExtension('WEBGL_lose_context')?.loseContext();
-        this.stage.canvas.remove();
+        this.stage.end();
+    }
+    /** What this device does, in a few words (for the check line on the login). */
+    get report() {
+        const s = this.stage;
+        return `${s.trouble || (s.painted ? 'glass on' : 'glass being prepared')}, ${s.wet ? 'drop on' : 'no drop yet'}, ${s.running} rings`;
+    }
+    /** Prepared, but not to be seen yet. */
+    veil(on: boolean) {
+        this.stage.canvas.style.opacity = on ? '0' : '';
+    }
+    /** Whether the glass can turn into water now. */
+    get wet() {
+        return this.stage.wet;
+    }
+    get waiting() {
+        return !!this.stage.gl && !this.stage.painted;
     }
 
     /** The slabs of this screen. Its canvas lies in `box`, under the words. */
@@ -108,6 +116,7 @@ export class Glass implements Layer {
     /** That screen is gone. As a drop, the glass stays. */
     hide(box: HTMLElement | null, next = false) {
         if (!box || box !== this.box) return;
+        this.veil(false);
         box.removeEventListener('pointermove', this.onMove);
         box.removeEventListener('pointerdown', this.onDown);
         for (const n of ['pointerleave', 'pointerup', 'pointercancel']) box.removeEventListener(n, this.gone);
@@ -126,6 +135,7 @@ export class Glass implements Layer {
     gather(slab: HTMLElement | null): Promise<void> {
         this.from = slab ? slab.getBoundingClientRect() : null;
         this.state = 'drop';
+        this.veil(false);
         this.sky.hold = true;
         this.sky.join(this);
         this.sky.canvas.after(this.stage.canvas);
@@ -308,7 +318,6 @@ export class Glass implements Layer {
     frame(t: number, sway: Hand) {
         const { stage, box, o } = this;
         if (!stage.gl) return this.fail();
-        stage.visible = true;
         if (this.state !== 'rest') {
             this.water(t);
             stage.render(t);
@@ -337,7 +346,7 @@ export class Glass implements Layer {
         }
         const deg = 180 / Math.PI;
         all.forEach((slab) => {
-            const s = stage.stateOf(slab);
+            const s = stage.leanOf(slab);
             const face = slab.nextElementSibling as HTMLElement | null;
             if (face) face.style.transform = `perspective(${2.5 * Math.max(slab.offsetWidth, slab.offsetHeight)}px) rotateY(${(s.ry * deg).toFixed(3)}deg) rotateX(${(-s.rx * deg).toFixed(3)}deg)`;
         });

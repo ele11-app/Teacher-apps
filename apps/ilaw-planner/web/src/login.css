@@ -170,10 +170,10 @@
 .lg .lg-stone img {
     transition: opacity 0.9s ease;
 }
-.lg[data-live='true'] {
+.lg[data-going='true'] {
     background: none;
 }
-.lg[data-live='true'] .lg-stone img {
+.lg[data-going='true'] .lg-stone img {
     opacity: 0;
 }
 /* The glass has its own canvas in the box, a little larger than the box because the slab leans. */
@@ -657,4 +657,18 @@
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* Only at #/signin/look with ?check in the address. */
+.lg-check {
+    position: fixed;
+    z-index: 9;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--book-ink);
+    color: var(--book-paper);
+    font-size: 13px;
 }

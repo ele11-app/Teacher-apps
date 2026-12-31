@@ -175,15 +175,20 @@ export default function Home({
                         faces.concat(bar as HTMLElement).forEach((f, i) => words(f, Math.min(i, 6) * 0.03));
                         return;
                     }
-                    void glass.gather(null);
-                    while (!gone && !glass.ready) await wait(60);
-                    if (gone) return glass.cancel();
+                    // The glass is made ready under this page, unseen; then the drop, if this device has it in time.
+                    glass.show(box, o);
+                    glass.veil(true);
+                    while (!gone && glass.waiting) await wait(50);
+                    if (gone) return;
+                    for (let i = 0; i < 16 && !gone && !glass.wet; i++) await wait(50);
+                    if (gone) return;
                     window.clearTimeout(late);
                     // The words are there already (a slow start): the glass takes its place under them.
-                    if (faces.some((f) => gsap.getProperty(f, 'opacity') !== 0)) {
-                        glass.cancel();
-                        glass.show(box, o);
-                    } else await pour(glass);
+                    if (faces.some((f) => gsap.getProperty(f, 'opacity') !== 0)) return glass.veil(false);
+                    if (!glass.wet) glass.veil(false);
+                    if (!glass.wet) return faces.concat(bar as HTMLElement).forEach((f, i) => words(f, Math.min(i, 6) * 0.03));
+                    void glass.gather(null);
+                    await pour(glass);
                 })
                 .catch(() => (setStill(true), faces.concat(bar as HTMLElement).forEach((f) => words(f))));
         }

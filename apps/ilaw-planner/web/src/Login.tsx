@@ -12,7 +12,7 @@ import { onWeb } from './GetApp';
 import { Flame } from './components/Flame';
 import { GLASS, PICTURES, THEME } from './lib/backdrop';
 import type { Glass as ThickGlass } from './lib/glass';
-import { mayMove, openSky } from './lib/sky';
+import { mayMove, openSky, skyNow } from './lib/sky';
 import { paintSlab } from './lib/lens';
 import { GRADE_LEVELS } from './options';
 import {
@@ -145,6 +145,18 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
     const [big] = useState(wide);
     // The moving stones and the solid glass, once they are loaded. Until then, and on a slow or old device: the still picture.
     const [live, setLive] = useState(false);
+    // The background moves already, even while the glass is still being prepared.
+    const [going, setMoving] = useState(false);
+    // ?check in the address: one line that says what this device does.
+    const [check, setCheck] = useState('');
+    useEffect(() => {
+        if (!look || !/[?&]check/.test(window.location.search)) return;
+        const t = window.setInterval(() => {
+            const g = glass.current;
+            setCheck([mayMove() ? '' : 'STILL PICTURE (motion off, little memory, or too slow)', g ? g.report : 'no glass', skyNow()?.report || 'no background'].filter(Boolean).join(' | '));
+        }, 500);
+        return () => window.clearInterval(t);
+    }, [look]);
     useEffect(() => {
         if (!mayMove()) return;
         let gone = false;
@@ -152,7 +164,8 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
             .then(([m, sky]) => {
                 if (gone) return;
                 const g = (glass.current = m.Glass.of(sky));
-                g.show(box, { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => setLive(false) });
+                setMoving(true);
+                g.show(box, { idle: 1.1, lean: 3.4, onReady: () => setLive(true), onFail: () => (setLive(false), setMoving(false)) });
             })
             .catch(() => setLive(false));
         const box = card.current!;
@@ -306,6 +319,12 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
         const g = glass.current;
         if (!g || !live || calm()) return onDone(a);
         moving.current = true;
+        // The drop is not prepared on this device yet: the box fades, and Home comes in without it.
+        if (!g.wet) {
+            void openSky(THEME).then((sky) => sky.blow());
+            gsap.to('.lg-top, .lg-app, .lg-card', { opacity: 0, duration: 0.45, onComplete: () => onDone(a) });
+            return;
+        }
         (document.activeElement as HTMLElement | null)?.blur();
         void openSky(THEME).then((sky) => sky.blow());
         gsap.to('.lg-top, .lg-app', { opacity: 0, duration: 0.3 });
@@ -370,7 +389,8 @@ export default function Login({ onDone, needDetails, create, look }: { onDone: (
     const go = step === 'code' ? (mode === 'create' ? 'Create my account' : 'Sign in') : mode === 'signin' ? 'Send my code' : part < 2 ? 'Continue' : step === 'details' ? 'Save and continue' : 'Send my code';
 
     return (
-        <div className="lg" ref={page} data-live={live} data-scene={THEME}>
+        <div className="lg" ref={page} data-live={live} data-going={going} data-scene={THEME}>
+            {check && <p className="lg-check">{check}</p>}
             <picture className="lg-stone" aria-hidden="true">
                 <source media="(max-width: 859px)" srcSet={PICTURES[THEME][1]} />
                 <img src={PICTURES[THEME][0]} alt="" />

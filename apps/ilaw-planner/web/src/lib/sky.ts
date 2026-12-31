@@ -10,6 +10,8 @@ export interface Layer {
     lean?(at: { x: number; y: number }): void;
     dots(n: number): void;
     fail(): void;
+    /** Still being prepared: a slow moment now says nothing about the device. */
+    readonly waiting?: boolean;
     /** The background is let go for good. */
     end?(): void;
 }
@@ -110,18 +112,19 @@ class Sky {
         const now = performance.now();
         this.frames++;
         if (this.frames === 2) this.canvas.dataset.on = 'true';
-        if (this.hold) this.frames = Math.min(this.frames, 10);
-        // Too slow for this device? Fewer dots, then no shadows, then the still picture.
+        if (this.hold || this.glass?.waiting) this.frames = Math.min(this.frames, 10);
+        // Too slow for this device? Fewer dots, no shadows, still fewer dots; the still picture only when nothing helps.
         if (this.frames > 25) {
             this.slow = this.slow * 0.96 + Math.min(200, now - this.last) * 0.04;
-            if (this.frames > 95 && this.slow > (this.level < 3 ? 27 : 60)) {
+            if (this.frames > 95 && this.slow > (this.level < 3 ? 27 : this.level < 4 ? 45 : 110)) {
                 this.level++;
                 this.frames = 26;
                 this.slow = 0;
                 if (this.level === 1) this.dots = Math.min(this.dots, 1);
                 else if (this.level === 2) this.wall.lighter();
                 else if (this.level === 3) this.dots = 0.7;
-                else if (this.level === 4) {
+                else if (this.level === 4) this.dots = 0.5;
+                else if (this.level === 5) {
                     this.layers.forEach((l) => l.fail());
                     this.close();
                 }
@@ -154,6 +157,13 @@ class Sky {
         this.wall.hand(null);
         gsap.to(this.sway, { x: 0, y: 0, duration: 1.1, ease: 'power3.out', overwrite: true });
     };
+
+    /** What this device does, in a few words. */
+    get report() {
+        const gl = this.canvas.getContext('webgl2');
+        const info = gl?.getExtension('WEBGL_debug_renderer_info');
+        return `${this.slow ? Math.round(this.slow) + ' ms' : 'measuring'}, level ${this.level}, ${this.mouse ? 'mouse' : 'touch'}, ${info ? gl!.getParameter(info.UNMASKED_RENDERER_WEBGL) : ''}`;
+    }
 
     close() {
         if (this.dead) return;
@@ -197,4 +207,5 @@ export async function openSky(theme: Theme, still = false): Promise<Sky> {
 }
 /** The glass, when there is one already. */
 export const glassNow = () => current?.glass;
+export const skyNow = () => current;
 export const giveUp = () => (failed = true);
