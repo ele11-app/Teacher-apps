@@ -2,8 +2,8 @@
 :root {
     --g-night: #050506;
     --g-ink: #f6f6f7;
-    --g-soft: #c9cace;
-    --g-dim: #a9abb2;
+    --g-soft: #d9dadd;
+    --g-dim: #c6c7cb;
     --g-line: rgba(255, 255, 255, 0.3);
     --g-cut: linear-gradient(120deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
     --g-rim: rgba(255, 255, 255, 0.26);

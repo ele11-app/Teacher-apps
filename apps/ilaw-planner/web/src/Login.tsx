@@ -372,7 +372,7 @@ export default function Login({ onDone, needDetails, create }: { onDone: (a: Acc
                         data-refract={big ? 100 : 60}
                         data-bezel={big ? 44 : 26}
                         data-mag="1.12"
-                        data-tint="10,10,10,.36"
+                        data-tint="10,10,10,.5"
                         aria-hidden="true"
                     />
                     <div className="lg-face" ref={face}>

@@ -1,6 +1,6 @@
-// The wall of dark stone fragments behind the login: real 3D pieces (three.js) that are pressed in and come back (GSAP).
+// The dark stone fragments behind the login: real 3D pieces (three.js) that float like pieces on water. A slow swell runs
+// under them; a finger, the mouse or a press pushes them in, they pass the push on to their neighbors, and bob back up.
 import { Delaunay } from 'd3-delaunay';
-import gsap from 'gsap';
 import {
     BoxGeometry,
     Color,
@@ -29,12 +29,12 @@ interface Stone {
     rest: number;
     leanX: number;
     leanY: number;
-    /** What the press adds. */
+    /** How far it is pushed in (below 0) or bobs out, and how fast it moves. */
     z: number;
-    tx: number;
-    ty: number;
-    beat: number;
-    pace: number;
+    v: number;
+    /** Its height now, swell included. */
+    h: number;
+    near: Stone[];
 }
 
 /** The same numbers each time, so that the wall always looks the same. */
@@ -45,6 +45,17 @@ const dice = (seed: number) => () => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
+/** A place where the wall is pushed: the mouse, a finger, or a press that comes by itself. */
+export interface Push {
+    x: number;
+    y: number;
+    /** 0: not at all. 1: as deep as it goes. */
+    k: number;
+    reach: number;
+}
+
+const DEEP = 3;
+const STEP = 1 / 120;
 const HIGH = 10; // The wall is seen 10 units high.
 
 export class StoneWall {
@@ -52,9 +63,12 @@ export class StoneWall {
     private gl: WebGLRenderer;
     private scene = new Scene();
     private camera = new PerspectiveCamera(26, 1, 1, 60);
-    private lamp = new DirectionalLight('#ffffff', 4.4);
+    private lamp = new DirectionalLight('#ffffff', 5.4);
     private stones: Stone[] = [];
     private ray = new Raycaster();
+    private then = 0;
+    private left = 0;
+    readonly pushes: Push[] = [];
     private floor = new Mesh(new PlaneGeometry(80, 80), new MeshBasicMaterial({ visible: false }));
 
     constructor(phone: boolean) {
@@ -108,7 +122,9 @@ export class StoneWall {
         const seeds: [number, number][] = [];
         for (let y = -tall / 2, row = 0; y <= tall / 2; y += step * 0.88, row++)
             for (let x = -wide / 2 + (row % 2 ? step / 2 : 0); x <= wide / 2; x += step) seeds.push([x + (roll() - 0.5) * step * 0.85, y + (roll() - 0.5) * step * 0.8]);
-        const cells = Delaunay.from(seeds).voronoi([-wide / 2 - 2, -tall / 2 - 2, wide / 2 + 2, tall / 2 + 2]);
+        const net = Delaunay.from(seeds);
+        const made: (Stone | undefined)[] = [];
+        const cells = net.voronoi([-wide / 2 - 2, -tall / 2 - 2, wide / 2 + 2, tall / 2 + 2]);
         const skins = ['#272727', '#313131', '#1d1d1d', '#3b3b3b'].map((color, i) => new MeshStandardMaterial({ color, roughness: 0.34 + i * 0.05, metalness: 0.45, envMapIntensity: 1.1 }));
         seeds.forEach((_, i) => {
             const cell = cells.cellPolygon(i);
@@ -124,7 +140,11 @@ export class StoneWall {
             const mesh = new Mesh(body, skins[Math.floor(roll() * skins.length)]);
             mesh.castShadow = mesh.receiveShadow = true;
             this.scene.add(mesh);
-            this.stones.push({ mesh, x: mid.x, y: mid.y, rest: (roll() - 0.5) * 1.7, leanX: (roll() - 0.5) * 0.3, leanY: (roll() - 0.5) * 0.3, z: 0, tx: 0, ty: 0, beat: roll() * 6.28, pace: 0.5 + roll() * 0.45 });
+            const stone: Stone = { mesh, x: mid.x, y: mid.y, rest: (roll() - 0.5) * 1.7, leanX: (roll() - 0.5) * 0.3, leanY: (roll() - 0.5) * 0.3, z: 0, v: 0, h: 0, near: [] };
+            this.stones.push((made[i] = stone));
+        });
+        made.forEach((s, i) => {
+            if (s) for (const n of net.neighbors(i)) if (made[n]) s.near.push(made[n]);
         });
     }
 
@@ -143,27 +163,48 @@ export class StoneWall {
         return { x: o.x + d.x * k, y: o.y + d.y * k };
     }
 
-    /** Presses the wall at a point: the stones there go in, the ones around them come out a little, then all spring back. */
-    press(px: number, py: number, force = 1, reach = 4.6) {
+    /** One small step of the water: each stone is drawn to its place, slowed, pulled along by its neighbors, and pushed. */
+    private flow() {
         for (const s of this.stones) {
-            const dx = s.x - px;
-            const dy = s.y - py;
-            const far = Math.hypot(dx, dy);
-            if (far > reach) continue;
-            const k = far / reach;
-            const push = Math.cos(k * Math.PI * 0.98) * (1 - k * 0.62) * force;
-            const tip = Math.sin(k * Math.PI) * 0.2 * force;
-            gsap.timeline({ defaults: { overwrite: 'auto' }, delay: k * 0.42 })
-                .to(s, { z: -1.3 * push, tx: (dy / (far || 1)) * -tip, ty: (dx / (far || 1)) * tip, duration: 0.85, ease: 'power2.inOut' })
-                .to(s, { z: 0, tx: 0, ty: 0, duration: 2.1, ease: 'elastic.out(1, 0.55)' });
+            let aim = 0;
+            for (const p of this.pushes) {
+                const far = ((s.x - p.x) ** 2 + (s.y - p.y) ** 2) / (p.reach * p.reach);
+                // In at the middle; the water it pushes away lifts the ring around it.
+                if (p.k > 0.001 && far < 7) aim -= DEEP * p.k * (1 - far * 0.62) * Math.exp(-far);
+            }
+            let around = 0;
+            for (const n of s.near) around += n.z;
+            around = s.near.length ? around / s.near.length : 0;
+            s.v += ((aim - s.z) * 15 + (around - s.z) * 10 - s.v * 2) * STEP;
         }
+        for (const s of this.stones) s.z += s.v * STEP;
     }
 
     render(t: number, swayX: number, swayY: number) {
+        this.left = Math.min(0.1, this.left + Math.max(0, t - this.then));
+        this.then = t;
+        for (; this.left >= STEP; this.left -= STEP) this.flow();
+        // The swell: long, slow waves that cross each other.
+        for (const s of this.stones)
+            s.h = s.z + this.left * s.v + Math.sin(s.x * 0.42 + s.y * 0.3 - t * 0.85) * 0.2 + Math.sin(s.x * -0.27 + s.y * 0.5 - t * 0.62 + 1.7) * 0.15;
         for (const s of this.stones) {
-            const beat = Math.sin(t * s.pace + s.beat);
-            s.mesh.position.set(s.x, s.y, s.rest + s.z + beat * 0.16);
-            s.mesh.rotation.set(s.leanX + s.tx + Math.sin(t * s.pace * 0.8 + s.beat * 2) * 0.03, s.leanY + s.ty + beat * 0.035, 0);
+            // It lies on the slope of the water.
+            let gx = 0;
+            let gy = 0;
+            for (const n of s.near) {
+                const dx = n.x - s.x;
+                const dy = n.y - s.y;
+                const k = (n.h - s.h) / (dx * dx + dy * dy);
+                gx += dx * k;
+                gy += dy * k;
+            }
+            const m = 2 / (s.near.length || 1);
+            const soft = (v: number) => 0.42 * Math.tanh((v * m) / 0.42);
+            const sx = soft(gx);
+            const sy = soft(gy);
+            // Pieces around a dip drift away from it.
+            s.mesh.position.set(s.x + sx * 0.4, s.y + sy * 0.4, s.rest + s.h);
+            s.mesh.rotation.set(s.leanX + sy, s.leanY - sx, 0);
         }
         // The lamps drift, so the light runs along the edges.
         this.scene.environmentRotation.set(Math.sin(t * 0.31) * 0.22 + swayY * 0.35, Math.sin(t * 0.23) * 0.5 + swayX * 0.5, 0);
@@ -180,10 +221,7 @@ export class StoneWall {
     }
 
     dispose() {
-        this.stones.forEach((s) => {
-            gsap.killTweensOf(s);
-            s.mesh.geometry.dispose();
-        });
+        this.stones.forEach((s) => s.mesh.geometry.dispose());
         this.gl.dispose();
         this.gl.forceContextLoss();
     }
