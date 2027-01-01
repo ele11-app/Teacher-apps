@@ -7,7 +7,7 @@ import { coverOf, termName, useLongPress } from './Plans';
 import { loadForm, loadPlans } from './lib/storage';
 import PlanUpload, { SessionPicker, sessionName } from './components/PlanUpload';
 import type { ReadPlan } from './components/PlanUpload';
-import { scanOfSaved, textOfSaved } from './lib/planScan';
+import { scanOfSaved, textOfSaved, onlySession } from './lib/planScan';
 import { costNote, creditsReady, lessonFor, refreshCredits, useCredits } from './lib/credits';
 import { useSpend } from './components/Spend';
 import { makeFreeDeck } from './lib/makeFreeDeck';
@@ -389,7 +389,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     const [plan, setPlan] = useState<ReadPlan | null>(() => {
         if (!props.saved || !props.saved.data) return null;
         const scan = scanOfSaved(props.saved.data);
-        return { text: textOfSaved(props.saved.html), scan, sessions: scan.sessions.length === 1 ? [1] : [] };
+        return { text: textOfSaved(props.saved.html), scan, sessions: onlySession(scan) };
     });
     const [request, setRequest] = useState('');
     const [subject, setSubject] = useState('');

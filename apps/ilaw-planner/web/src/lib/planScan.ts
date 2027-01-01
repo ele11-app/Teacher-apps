@@ -1,6 +1,7 @@
 // Reads any uploaded lesson plan (its text) and tells which sessions it has, so the teacher can choose the ones to
 // make a PowerPoint or learning materials for. The AI finds them; the teacher can correct everything before generating.
 import type { PlanData } from '../types';
+import { pickedOf } from './picked';
 import { post, withRetry } from './api';
 
 /** The most text of one plan sent to the AI (a whole-week plan is usually 10,000-30,000 characters). */
@@ -9,6 +10,8 @@ export const PLAN_MAX_CHARS = 60000;
 export const MAX_SESSIONS = 10;
 
 export interface ScanSession {
+    /** Planned, but not written yet (a plan made in parts). */
+    unmade?: boolean;
     /** As the plan calls it: "Day 1", "Monday", "Session 2". */
     label: string;
     title: string;
@@ -100,8 +103,15 @@ export function sessionBrief(scan: PlanScan, k: number) {
     return { number: k, count: scan.sessions.length, label: x.label, title: x.title, objectives: x.objectives };
 }
 
+/** The session to start with: chosen by itself when there is only one. */
+export function onlySession(scan: PlanScan): number[] {
+    const made = scan.sessions.flatMap((x, i) => (x.unmade ? [] : [i + 1]));
+    return made.length === 1 ? made : [];
+}
+
 /** A plan made in ILAW needs no reading by the AI: its sessions are known. */
 export function scanOfSaved(d: PlanData): PlanScan {
+    const made = pickedOf(d, d.frame.sessions.length);
     return {
         title: d.frame.lessonTitle || d.form.lessonTitle || d.form.topic,
         subject: d.form.learningArea,
@@ -119,6 +129,7 @@ export function scanOfSaved(d: PlanData): PlanScan {
                 objectives: x.objectives.filter(Boolean),
                 activity: sp ? sentences([sp.mainActivity.title, ...sp.mainActivity.procedure], 600) : '',
                 minutes: d.form.minutes,
+                ...(made.includes(i + 1) ? {} : { unmade: true }),
             };
         }),
     };

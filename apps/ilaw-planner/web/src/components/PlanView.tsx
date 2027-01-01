@@ -20,6 +20,8 @@ import ChecksPanel from './ChecksPanel';
 import { duration, money } from '../lib/speed';
 import type { SpeedReport } from '../lib/speed';
 import GamePanel from './GamePanel';
+import LaterPanel from './LaterPanel';
+import type { Unit } from '../lib/credits';
 import type { GameSlot } from './GamePanel';
 import type { CheckSlot } from './ChecksPanel';
 import type { SlideSlot } from './SlidesPanel';
@@ -41,6 +43,10 @@ interface Props {
     onRetryFailed: () => void;
     onRegenerate: (key: string) => void;
     notify: (msg: string) => void;
+    /** Sessions planned but not written yet. */
+    laterSessions: { session: number; focus: string }[];
+    unitsLater: (sessions: number[]) => Unit[];
+    onMakeLater: (sessions: number[]) => void;
     /** Images of the visual aids already in memory (id -> data); others are read from the device's picture store. */
     pictures: Record<string, string>;
     /** Visual aids that can get the teacher's own picture. */
@@ -181,6 +187,8 @@ export default function PlanView(props: Props) {
                         </button>
                     )}
                 </div>
+
+                {!props.building && props.laterSessions.length > 0 && <LaterPanel sessions={props.laterSessions} units={props.unitsLater} onMake={props.onMakeLater} />}
 
                 {props.extraSlots.length > 0 && <ExtrasPanel slots={props.extraSlots} building={props.building} imSet={props.extraSet} onOpen={props.onOpenExtra} onMake={props.onMakeExtras} />}
 

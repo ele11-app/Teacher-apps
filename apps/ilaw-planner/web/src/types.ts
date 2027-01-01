@@ -475,6 +475,8 @@ export interface RefDoc {
 }
 
 export interface Snapshot {
+    /** The sessions this plan has, when not all of its sessions were made (lib/picked.ts). */
+    picked?: number[];
     form: FormState;
     bow: BowContext;
     /** The uploaded references used for this plan (ids and titles only; the text stays in the reference store). */

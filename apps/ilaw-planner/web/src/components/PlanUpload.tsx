@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { Check, Loader2, Minus, Plus, RotateCw, Upload } from 'lucide-react';
 import { REF_ACCEPTED_FILES, REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from '../lib/fileText';
-import { MAX_SESSIONS, PLAN_MAX_CHARS, blankSession, scanPlan, withCount } from '../lib/planScan';
+import { MAX_SESSIONS, PLAN_MAX_CHARS, blankSession, scanPlan, withCount, onlySession } from '../lib/planScan';
 import type { PlanScan } from '../lib/planScan';
 
 export interface ReadPlan {
@@ -17,7 +17,7 @@ const field = 'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 te
 /** The sessions found, to choose from. */
 export function SessionPicker(props: { scan: PlanScan; chosen: number[]; disabled?: boolean; onChange: (sessions: number[]) => void }) {
     const { scan, chosen } = props;
-    const all = scan.sessions.map((_, i) => i + 1);
+    const all = scan.sessions.flatMap((x, i) => (x.unmade ? [] : [i + 1]));
     const every = chosen.length === all.length;
     return (
         <>
@@ -29,6 +29,7 @@ export function SessionPicker(props: { scan: PlanScan; chosen: number[]; disable
             <ul className="mt-2 space-y-2" aria-label="Sessions">
                 {scan.sessions.map((x, i) => {
                     const k = i + 1;
+                    if (x.unmade) return null;
                     const on = chosen.includes(k);
                     return (
                         <li key={k}>
@@ -72,7 +73,7 @@ export default function PlanUpload(props: { value: ReadPlan | null; disabled: bo
         try {
             const c = await scanPlan(all);
             if (run.current !== id) return;
-            props.onChange({ text: all, scan: c, sessions: c.sessions.length === 1 ? [1] : [] });
+            props.onChange({ text: all, scan: c, sessions: onlySession(c) });
         } catch (e) {
             if (run.current === id) setError((e as Error).message || 'The sessions could not be read. Please try again.');
         } finally {

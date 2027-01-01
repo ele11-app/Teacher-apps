@@ -10,7 +10,7 @@ import { costNote, creditsReady, lessonFor, refreshCredits, useCredits } from '.
 import { useSpend } from './components/Spend';
 import { ACTIVITIES_EVENT, deleteActivitySet, loadActivitySets, makeSessionActivity, saveActivitySet } from './lib/planActivities';
 import type { ActivitySet } from './lib/planActivities';
-import { scanOfSaved, textOfSaved } from './lib/planScan';
+import { scanOfSaved, textOfSaved, onlySession } from './lib/planScan';
 import { loadPlans, newId } from './lib/storage';
 import type { SavedPlan } from './types';
 import { Page } from './components/Page';
@@ -79,7 +79,7 @@ export default function Activities(props: { path: string[]; go: (hash: string) =
     const pick = (p: SavedPlan) => {
         const scan = scanOfSaved(p.data!);
         setPlanId(p.id);
-        setPlan({ text: textOfSaved(p.html), scan, sessions: scan.sessions.length === 1 ? [1] : [] });
+        setPlan({ text: textOfSaved(p.html), scan, sessions: onlySession(scan) });
     };
 
     const missing = !plan ? 'Choose a lesson plan first' : !plan.scan.subject.trim() ? 'Type the subject first' : !plan.scan.gradeLevel.trim() ? 'Type the grade level first' : !plan.sessions.length ? 'Choose a session' : '';

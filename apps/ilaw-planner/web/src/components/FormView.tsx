@@ -1,3 +1,4 @@
+import SessionChoice from './SessionChoice';
 import { useState } from 'react';
 import { BookOpen, Check, Presentation, Sparkles } from 'lucide-react';
 import type { BowState, FormState, PlanMode, RefDoc, StdStatus } from '../types';
@@ -92,6 +93,9 @@ interface Props {
     stdStatus: StdStatus;
     allottedDays: number;
     sessionCount: number;
+    /** The sessions to make now. */
+    pick: number[];
+    onPick: (sessions: number[]) => void;
     testMinutes: number;
     onGenerate: () => void;
     busy: boolean;
@@ -698,6 +702,8 @@ export default function FormView(props: Props) {
                 </label>
             </Card>
 
+            {sessionCount > 1 && <SessionChoice count={sessionCount} pick={props.pick} onPick={props.onPick} price={(ks) => (credit ? priceOf(unitsOfPlan(ks, !!form.withSlides, !!form.withIms), credit.prices) : null)} test={form.includeTest} />}
+
             {props.error && <Notice tone="error">{props.error}</Notice>}
 
             <div className="sticky bottom-3 z-10">
@@ -708,7 +714,7 @@ export default function FormView(props: Props) {
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-4 text-base font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-amber-900 disabled:opacity-70"
                 >
                     {props.busy ? <Spinner /> : <Sparkles className="h-5 w-5 text-amber-100" />}
-                    {props.busy ? 'Drafting the Intentions...' : 'Generate ' + [credit ? 'lesson plan' : 'ILAW Lesson Plan', form.withSlides && 'PowerPoint', form.withIms && 'IMs'].filter(Boolean).join(' + ') + (credit ? ' · ' + credits(priceOf(unitsOfPlan(props.sessionCount, !!form.withSlides, !!form.withIms), credit.prices)) : '')}
+                    {props.busy ? 'Drafting the Intentions...' : 'Generate ' + (props.pick.length < sessionCount ? 'Session ' + props.pick.join(', ') + ': ' : '') + [credit ? 'lesson plan' : 'ILAW Lesson Plan', form.withSlides && 'PowerPoint', form.withIms && 'IMs'].filter(Boolean).join(' + ') + (credit ? ' · ' + credits(priceOf(unitsOfPlan(props.pick, !!form.withSlides, !!form.withIms), credit.prices)) : '')}
                 </button>
             </div>
         </div>

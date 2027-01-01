@@ -40,6 +40,7 @@ import { scanOfSaved, textOfSaved } from './lib/planScan';
 import type { Unit } from './lib/credits';
 import { useSpend } from './components/Spend';
 import { withReportAnswers } from './lib/planActivities';
+import { chosenOf, pickedOf, sessionsText } from './lib/picked';
 import { speedReport } from './lib/speed';
 import type { SpeedReport } from './lib/speed';
 import { RESULTS_EVENT, gameMediaIds, gameSource, gameSummary, normalizeGame, receiveResults, upgradeDiagramItems, upgradeMapTasks } from './lib/game';
@@ -534,6 +535,10 @@ export default function Generator({
     }, []);
 
     const sessionCount = sessionCountOf(form);
+    // Which of these sessions to make now (none chosen: all). Another lesson starts again with all of them.
+    const [pick, setPick] = useState<number[]>([]);
+    const pickFor = [sessionCount, form.competency, form.topic, form.competencyPart].join('|');
+    useEffect(() => setPick([]), [pickFor]);
     const testMinutes = testMinutesOf(form);
 
     // Term and weeks of every BoW row, for finding the competency of the week the teacher types.
@@ -1047,26 +1052,33 @@ export default function Generator({
     const extrasOf = useRef('');
     const extraLive = useRef<Record<string, Record<string, ExtraNow>>>({});
     const autoExtras = useRef(false);
+    /** Only for these sessions (those added to a plan later); null: for all it has. */
+    const extrasFor = useRef<number[] | null>(null);
 
     const buildPlan = async (fr: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
         const runStart = Date.now();
         setSpeed(null);
         taskErrors.current = false;
         const n = fr.sessions.length;
+        // The sessions this plan has now. The test belongs to the last one.
+        const mine = pickedOf(snap, n);
+        const complete = mine.length === n;
+        const withTest = !!snap.form.includeTest && mine.includes(n);
         const ptRows = ptaskEntries(snap.bow);
         const slidesOn = snap.form.includeSlides !== false;
         const gameOn = (i: number) => snap.form.includeGames !== false && !!(fr.sessions[i] && fr.sessions[i].groupGame);
         const keys = [
-            ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
-            ...Array.from({ length: n }, (_, i) => (gameOn(i) ? 'g' + (i + 1) : '')).filter(Boolean),
-            ...(slidesOn ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
+            ...mine.map((k) => 's' + k),
+            ...mine.filter((k) => gameOn(k - 1)).map((k) => 'g' + k),
+            ...(slidesOn ? mine.map((k) => 'p' + k) : []),
             // (The support and extension sheets, kE and kF, are no longer made: the main activity, kC, is what matters.)
             // The final check of each finished session, like a master teacher reviewing it before class.
-            ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
+            ...mine.map((k) => 'r' + k),
             ...(ptRows.length ? ['pt'] : []),
-            ...(snap.form.includeTest ? ['test'] : []),
+            ...(withTest ? ['test'] : []),
             // At the very end: the intentions, the preparation and the test against what the finished sessions teach.
-            'whole',
+            // (With some sessions still to be made, only the test is checked: the intentions are for all of them.)
+            ...(complete || withTest ? ['whole'] : []),
         ];
         // A test made again is checked again.
         const run = only ? (only.includes('test') && !only.includes('whole') ? [...only, 'whole'] : only) : keys;
@@ -1703,7 +1715,7 @@ export default function Generator({
         const solved = (async () => {
             if (!run.includes('whole')) return null;
             await Promise.all([...drafts, testMade]);
-            if (finished.some((x) => !x) || (snap.form.includeTest && !test)) return null;
+            if (mine.some((k) => !finished[k - 1]) || (withTest && !test)) return null;
             updateTask('whole', { status: 'running', error: undefined });
             return solveWhole({ frame: fr, assessment: test, last: null }, finished.slice(), wholeAsk);
         })();
@@ -1713,7 +1725,7 @@ export default function Generator({
         // Last of all: the intentions, the preparation and the test, against what the finished sessions really teach.
         if (run.includes('whole')) {
             updateTask('whole', { status: 'running', error: undefined });
-            if (finished.some((x) => !x) || (snap.form.includeTest && !test)) {
+            if (mine.some((k) => !finished[k - 1]) || (withTest && !test)) {
                 updateTask('whole', { status: 'error', error: 'The last check waits for the parts above. Use "Retry failed parts".' });
             } else {
                 try {
@@ -1727,7 +1739,7 @@ export default function Generator({
                     });
                     const r = { value: two.value, applied: [...early, ...two.applied] };
                     if (r.applied.length) {
-                        setFrame(r.value.frame);
+                        if (complete) setFrame(r.value.frame);
                         if (r.value.assessment) setAssessment(r.value.assessment);
                         const last = r.value.last;
                         if (last) setSessions((prev) => prev.map((s, j) => (j === n - 1 ? last : s)));
@@ -1757,14 +1769,16 @@ export default function Generator({
             return;
         }
         setFormError('');
+        const count = sessionCountOf(form);
+        const mine = chosenOf(pick, count);
         let lesson = '';
         if (await creditsReady()) {
             // The price first; nothing is made or paid without a yes.
             try {
                 // Only what the AI writes from: another section, teacher name or slide design is not a new lesson.
                 const { teacher: _t, school: _s, schoolHead: _h, schoolHeadPosition: _hp, region: _rg, division: _dv, hideSeal: _hs, dates: _dt, section: _c, aiDeclaration: _a, design: _d, reviewFirst: _r, includeSlides: _p, includeMaterials: _m, includePictures: _v, withSlides: _ws, withIms: _wi, slidesDesign: _sd, ...asked } = form;
-                const paid = await lessonFor('p', [asked, bowCtx.selected.map((e) => e.code + e.competency), refs.filter((r) => r.use).map((r) => r.id)]);
-                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfPlan(sessionCountOf(form), !!form.withSlides, !!form.withIms) });
+                const paid = await lessonFor('p', [asked, bowCtx.selected.map((e) => e.code + e.competency), refs.filter((r) => r.use).map((r) => r.id), ...(mine.length < count ? [mine] : [])]);
+                const ok = await spend.ask({ lesson: paid.lesson, label: lessonLabel(form, bowCtx.selected[0] ? bowCtx.selected[0].competency : ''), units: unitsOfPlan(mine, !!form.withSlides, !!form.withIms) });
                 if (!ok) return;
                 paid.start();
                 paidFor.current = paid;
@@ -1783,6 +1797,7 @@ export default function Generator({
             refIds: usedRefs.map((r) => r.id),
             refTitles: usedRefs.map((r) => r.title.trim() || titleFromFile(r.fileName)),
             ...(lesson ? { lesson } : {}),
+            ...(mine.length < count ? { picked: mine } : {}),
         };
         setSnapshot(snap);
         setFrame(null);
@@ -1797,6 +1812,7 @@ export default function Generator({
         setPlanId('');
         extrasOf.current = '';
         autoExtras.current = true;
+        extrasFor.current = null;
         setExtras(form.withSlides || form.withIms ? { slides: !!form.withSlides, ims: !!form.withIms, design: form.slidesDesign || 'editorial', made: {}, imSet: '' } : null);
         setExtraNow({});
         setStage('framing');
@@ -1858,7 +1874,7 @@ export default function Generator({
 
     const title = frame ? frame.lessonTitle : 'ILAW Lesson Plan';
     const subtitle = snapshot
-        ? [snapshot.form.learningArea, snapshot.form.gradeLevel, (frame && frame.sessions.length > 1 ? frame.sessions.length + ' sessions' : '1 session')].filter(Boolean).join(' · ')
+        ? [snapshot.form.learningArea, snapshot.form.gradeLevel, (frame ? sessionsText(snapshot, frame.sessions.length) : '1 session')].filter(Boolean).join(' · ')
         : '';
 
     const persist = (html: string, silent: boolean, data: SavedPlan['data'] = planData) => {
@@ -1906,7 +1922,7 @@ export default function Generator({
             if (p && p.data) setPlans(savePlan({ ...p, data: { ...p.data, extras: now } }).plans);
         };
         const old = kept.imSet ? loadImSets().find((x) => x.id === kept.imSet) : undefined;
-        const set: ImSet = old ? { ...old, made: old.made.slice() } : { id: newId(), madeAt: Date.now(), scan, made: [] };
+        const set: ImSet = old ? { ...old, scan, made: old.made.slice() } : { id: newId(), madeAt: Date.now(), scan, made: [] };
         const used = new Set<string>();
         keys.forEach((key) => tell(key, { status: 'waiting', note: '' }));
         await runPool(
@@ -1955,7 +1971,7 @@ export default function Generator({
         await makeExtras(keys);
     };
 
-    const extraKeys = !extras || !frame ? [] : frame.sessions.flatMap((fs) => [...(extras.slides ? ['ppt' + fs.session] : []), ...(extras.ims ? ['ims' + fs.session] : [])]);
+    const extraKeys = !extras || !frame ? [] : frame.sessions.filter((fs) => pickedOf(snapshot || {}, frame.sessions.length).includes(fs.session)).flatMap((fs) => [...(extras.slides ? ['ppt' + fs.session] : []), ...(extras.ims ? ['ims' + fs.session] : [])]);
     const extraSlots: ExtraSlot[] = extraKeys.map((key) => {
         const k = Number(key.slice(3));
         const now = extraNow[key];
@@ -1966,10 +1982,39 @@ export default function Generator({
     // A plan just finished (and saved by the effect above): what was asked for with it starts by itself.
     useEffect(() => {
         if (stage !== 'done' || !planId || !autoExtras.current || loadedHtml !== null || !frame) return;
-        const todo = extraKeys.filter((key) => !extras!.made[key] && !extraNow[key] && !!sessions[Number(key.slice(3)) - 1]);
+        const todo = extraKeys.filter((key) => !extras!.made[key] && !extraNow[key] && !!sessions[Number(key.slice(3)) - 1] && (!extrasFor.current || extrasFor.current.includes(Number(key.slice(3)))));
         if (todo.length) void makeExtras(todo);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stage, planId]);
+
+    /** The sessions planned but not written yet, and what each would cost with the extras of this plan. */
+    const laterSessions = !frame || !snapshot ? [] : frame.sessions.filter((fs) => !pickedOf(snapshot, frame.sessions.length).includes(fs.session)).map((fs) => ({ session: fs.session, focus: fs.focus }));
+    const unitsLater = (ks: number[]) => unitsOfPlan(ks, !!(extras && extras.slides), !!(extras && extras.ims));
+    /** Writes these sessions too, into the same plan. */
+    const makeLater = async (ks: number[]) => {
+        if (!frame || !snapshot || !ks.length) return;
+        let lesson = snapshot.lesson;
+        if (await creditsReady()) {
+            try {
+                if (!lesson) lesson = newLesson('p');
+                if (!(await spend.ask({ lesson, label: frame.lessonTitle || lessonLabel(snapshot.form, ''), units: unitsLater(ks) }))) return;
+            } catch (e) {
+                setToast((e as Error).message);
+                return;
+            }
+        }
+        const n = frame.sessions.length;
+        const all = chosenOf([...pickedOf(snapshot, n), ...ks], n);
+        const { picked: _before, ...rest } = snapshot;
+        const snap: Snapshot = { ...rest, ...(lesson ? { lesson } : {}), ...(all.length < n ? { picked: all } : {}) };
+        setSnapshot(snap);
+        autoExtras.current = true;
+        extrasFor.current = ks;
+        const test = !!snap.form.includeTest && ks.includes(n);
+        const game = (k: number) => snap.form.includeGames !== false && !!frame.sessions[k - 1].groupGame;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        await buildPlan(frame, snap, false, [...ks.map((k) => 's' + k), ...ks.filter(game).map((k) => 'g' + k), ...(snap.form.includeSlides !== false ? ks.map((k) => 'p' + k) : []), ...ks.map((k) => 'r' + k), ...(test ? ['test'] : []), ...(test || all.length === n ? ['whole'] : [])]);
+    };
 
     const openExtra = async (key: string) => {
         const list = extras ? await listDecks() : [];
@@ -2409,7 +2454,7 @@ export default function Generator({
         setLoadedHtml(withLetterhead(p.html, { region: form.region, division: form.division, hideSeal: form.hideSeal }));
         autoSaved.current = true;
         if (p.data) {
-            setSnapshot({ form: p.data.form, bow: p.data.bow, refIds: p.data.refIds, refTitles: p.data.refTitles, ...(p.data.lesson ? { lesson: p.data.lesson } : {}) });
+            setSnapshot({ form: p.data.form, bow: p.data.bow, refIds: p.data.refIds, refTitles: p.data.refTitles, ...(p.data.lesson ? { lesson: p.data.lesson } : {}), ...(p.data.picked ? { picked: p.data.picked } : {}) });
             setFrame(p.data.frame);
             setMaterials(p.data.materials || []);
             setSessions(p.data.sessions);
@@ -2461,15 +2506,17 @@ export default function Generator({
             })();
             const n = p.data.frame.sessions.length;
             const hasPt = !!(p.data.ptasks && p.data.ptasks.length);
+            const mine = pickedOf(p.data, n);
+            const test = p.data.form.includeTest && mine.includes(n);
             const keys = [
-                ...Array.from({ length: n }, (_, i) => 's' + (i + 1)),
-                ...Array.from({ length: n }, (_, i) => (p.data && p.data.frame.sessions[i] && p.data.frame.sessions[i].groupGame ? 'g' + (i + 1) : '')).filter(Boolean),
-                ...(p.data.decks && p.data.decks.some(Boolean) ? Array.from({ length: n }, (_, i) => 'p' + (i + 1)) : []),
+                ...mine.map((k) => 's' + k),
+                ...mine.filter((k) => p.data!.frame.sessions[k - 1].groupGame).map((k) => 'g' + k),
+                ...(p.data.decks && p.data.decks.some(Boolean) ? mine.map((k) => 'p' + k) : []),
                 // Plans saved before the final check existed can run it (Final check n in "Not satisfied with a part?").
-                ...Array.from({ length: n }, (_, i) => 'r' + (i + 1)),
+                ...mine.map((k) => 'r' + k),
                 ...(hasPt ? ['pt'] : []),
-                ...(p.data.form.includeTest ? ['test'] : []),
-                'whole',
+                ...(test ? ['test'] : []),
+                ...(test || mine.length === n ? ['whole'] : []),
             ];
             setTasks(keys.map((k) => ({ key: k, label: taskLabel(k), status: 'done' as TaskStatus })));
         } else {
@@ -2584,6 +2631,8 @@ export default function Generator({
                         stdStatus={stdStatus}
                         allottedDays={bowCtx.allottedDays}
                         sessionCount={sessionCount}
+                        pick={chosenOf(pick, sessionCount)}
+                        onPick={setPick}
                         testMinutes={testMinutes}
                         onGenerate={() => generate(false)}
                         busy={false}
@@ -2607,6 +2656,7 @@ export default function Generator({
                 {stage === 'review' && frame && snapshot && (
                     <ReviewPanel
                         frame={frame}
+                        picked={pickedOf(snapshot, frame.sessions.length)}
                         onBack={() => setStage('form')}
                         onRegenerate={() => generate(true)}
                         onBuild={(f) => buildPlan(f, snapshot, false)}
@@ -2635,6 +2685,9 @@ export default function Generator({
                         pictureSlots={pictureSlots}
                         onChangePicture={changePicture}
                         onCheckPictures={checkAllPictures}
+                        laterSessions={laterSessions}
+                        unitsLater={unitsLater}
+                        onMakeLater={(ks) => void makeLater(ks)}
                         extraSlots={extraSlots}
                         extraSet={extras ? extras.imSet : ''}
                         onOpenExtra={(key) => void openExtra(key)}

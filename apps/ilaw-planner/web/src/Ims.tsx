@@ -16,7 +16,7 @@ import { useSpend } from './components/Spend';
 import { loadPictures } from './lib/pictures';
 import { IMS_EVENT, deleteImSet, imPictureIds, loadImSets, makeSessionIms, planDataOf, saveImSet } from './lib/planIms';
 import type { ImSet } from './lib/planIms';
-import { scanOfSaved, textOfSaved } from './lib/planScan';
+import { scanOfSaved, textOfSaved, onlySession } from './lib/planScan';
 import { loadPlans, newId } from './lib/storage';
 import { renderMaterials } from './renderPlan';
 import type { SavedPlan } from './types';
@@ -132,7 +132,7 @@ export default function Ims(props: { path: string[]; go: (hash: string) => void;
     const pick = (p: SavedPlan) => {
         const scan = scanOfSaved(p.data!);
         setPlanId(p.id);
-        setPlan({ text: textOfSaved(p.html), scan, sessions: scan.sessions.length === 1 ? [1] : [] });
+        setPlan({ text: textOfSaved(p.html), scan, sessions: onlySession(scan) });
     };
 
     const missing = !plan ? 'Choose a lesson plan first' : !plan.scan.subject.trim() ? 'Type the subject first' : !plan.scan.gradeLevel.trim() ? 'Type the grade level first' : !plan.sessions.length ? 'Choose a session' : '';

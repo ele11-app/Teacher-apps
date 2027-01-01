@@ -156,8 +156,8 @@ export const priceOf = (units: Unit[], p: Prices) => priceLines(units, p).reduce
 export const credits = (n: number) => n + (n === 1 ? ' credit' : ' credits');
 
 /** What a new plan buys: each session's lesson plan, with its PowerPoint and materials when the teacher asks for them too. */
-export const unitsOfPlan = (sessions: number, slides = false, ims = false): Unit[] =>
-    Array.from({ length: sessions }, (_, i) => i + 1).flatMap((session) => [
+export const unitsOfPlan = (sessions: number | number[], slides = false, ims = false): Unit[] =>
+    (Array.isArray(sessions) ? sessions : Array.from({ length: sessions }, (_, i) => i + 1)).flatMap((session) => [
         { kind: 'plan' as const, session },
         ...(slides ? [{ kind: 'ppt' as const, session }] : []),
         ...(ims ? [{ kind: 'ims' as const, session }] : []),

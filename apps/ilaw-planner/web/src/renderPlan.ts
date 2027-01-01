@@ -1,4 +1,5 @@
 import SEAL from './assets/deped-seal.png?inline';
+import { pickedOf } from './lib/picked';
 import type { Assessment, DiffSheets, Experiment, GroupActivity, PlanData, PictureRef, SessionMaterials, SessionPlan, Station, StrategyId, TaskStatus, TestItem, TestSection } from './types';
 import { mathDeep } from './lib/mathText';
 import { mathHtml } from './lib/mathDraw';
@@ -73,6 +74,7 @@ const EN: Labels = {
     grade: 'Grade Level & Section',
     teacher: 'Name of Teacher',
     sessions: 'No. of Sessions',
+    of: 'of',
     termWeek: 'Term/Quarter & Week',
     dates: 'Date(s)',
     references: 'References',
@@ -281,6 +283,7 @@ const FIL: Labels = {
     grade: 'Baitang at Seksiyon',
     teacher: 'Pangalan ng Guro',
     sessions: 'Bilang ng Sesyon',
+    of: 'sa',
     termWeek: 'Termino/Markahan at Linggo',
     dates: 'Petsa',
     references: 'Sanggunian',
@@ -540,9 +543,10 @@ const LETTERS = 'ABCDEFGHIJKLMNOP';
 
 // ---------- sections ----------
 
-function headerTable(d: PlanData, L: Labels): string {
+function headerTable(d: PlanData, L: Labels, total: number): string {
     const f = d.form;
-    const n = d.frame.sessions.length;
+    const ks = d.frame.sessions.map((x) => x.session);
+    const n = total > ks.length ? ks.length + ' ' + L.of + ' ' + total + ': ' + L.session + ' ' + ks.join(', ') : String(total);
     const termWeek = [f.term, f.week ? L.week + ' ' + f.week : ''].filter(Boolean).join(', ');
     const gradeSec = [f.gradeLevel, f.section].filter(Boolean).join(' - ');
     const refs = d.frame.references.length ? d.frame.references : f.references ? [f.references] : [];
@@ -624,7 +628,7 @@ function pacingLine(d: PlanData, k: number, L: Labels): string {
 }
 
 function sessionBlock(d: PlanData, k: number, L: Labels, status: TaskStatus | undefined): string {
-    const fs = d.frame.sessions[k - 1];
+    const fs = d.frame.sessions.find((x) => x.session === k);
     const head =
         '<h4>' + L.session + ' ' + k + ': ' + esc(fs ? fs.focus : '') + ' <span class="muted">(' + d.form.minutes + ' ' + L.minutes + ')</span></h4>';
     const pacing =
@@ -1274,6 +1278,10 @@ export function withLetterhead(html: string, f: Pick<PlanData['form'], 'region' 
 export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics: Record<string, string> = {}): string {
     // Few questions, none asked twice (plans made before this rule too).
     d = mathDeep(tidyPlan(d));
+    // A plan made in parts shows only its own sessions; the test comes with the last one.
+    const total = d.frame.sessions.length;
+    const made = pickedOf(d, total);
+    if (made.length < total) d = { ...d, form: { ...d.form, includeTest: d.form.includeTest && made.includes(total) }, frame: { ...d.frame, sessions: d.frame.sessions.filter((x) => made.includes(x.session)) } };
     const L = d.form.language === 'Filipino' ? FIL : EN;
     const f = d.form;
     const sub = [f.learningArea, f.gradeLevel, f.term, f.week ? L.week + ' ' + f.week : ''].filter(Boolean).join(' · ');
@@ -1282,7 +1290,7 @@ export function renderPlan(d: PlanData, status: Record<string, TaskStatus>, pics
         (f.school ? '<p class="school">' + esc(f.school) + '</p>' : '') +
         '<h1>' + L.docTitle + '</h1>' +
         '<p class="subtitle">' + esc(sub) + '</p>' +
-        headerTable(d, L) +
+        headerTable(d, L, total) +
         intentions(d, L) +
         learningExperience(d, L, status) +
         '<h2><span class="ltr">A</span>' + L.partA + '</h2>' +

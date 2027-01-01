@@ -1,5 +1,6 @@
 // The saved lesson plans sorted for the Lesson Plans app: by subject, then by term.
 import type { SavedPlan } from '../types';
+import { pickedOf } from './picked';
 import { entryWhens, termOf, weekLabel, weeksOf } from './bowWeek';
 import { loadBowById, loadBowLibrary } from './storage';
 
@@ -57,7 +58,7 @@ export function libraryOf(plans: SavedPlan[]): LibPlan[] {
                 subject: sub.name,
                 termKey: n ? String(n) : 'none',
                 grade: f ? f.gradeLevel : '',
-                sessions: p.data ? p.data.frame.sessions.length : 0,
+                sessions: p.data ? pickedOf(p.data, p.data.frame.sessions.length).length : 0,
                 competency: f ? f.competency.split('\n')[0].trim() : '',
                 competencies: f ? f.competency.split('\n').map((x) => x.trim()).filter(Boolean) : [],
                 code: f ? f.competencyCode || '' : '',

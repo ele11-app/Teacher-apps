@@ -6,6 +6,8 @@ import { Card, Field, inputCls, Notice } from './ui';
 
 interface Props {
     frame: Frame;
+    /** The sessions that will be written now; the others stay planned, for later. */
+    picked: number[];
     onBuild: (f: Frame) => void;
     onRegenerate: () => void;
     onBack: () => void;
@@ -46,7 +48,7 @@ export default function ReviewPanel(props: Props) {
         // An experiment or learning stations is the main activity, so a phone game there becomes the check.
         if (on && games[i] === 'main') setGames((arr) => arr.map((t, j) => (j === i ? 'assessment' : t)));
     };
-    const missing = f.sessions.filter((s, i) => s.domains && ksa[i].some((x) => !x.trim())).map((s) => s.session);
+    const missing = f.sessions.filter((s, i) => props.picked.includes(s.session) && s.domains && ksa[i].some((x) => !x.trim())).map((s) => s.session);
     const unplaced = placedChosen.filter((id) => !strat.some((l) => l.includes(id)));
     const [scopeIn, setScopeIn] = useState(toLines(props.frame.scopeIn));
     const [scopeOut, setScopeOut] = useState(toLines(props.frame.scopeOut));
@@ -124,7 +126,7 @@ export default function ReviewPanel(props: Props) {
                 )}
                 {f.sessions.map((s, i) => (
                     <div key={s.session} className="rounded-xl border border-stone-200 p-3">
-                        <Field label={'Session ' + s.session + ' focus'}>
+                        <Field label={'Session ' + s.session + ' focus' + (props.picked.includes(s.session) ? '' : ' (planned only, not made now)')}>
                             <input className={inputCls} value={s.focus} onChange={(e) => setFocus(i, e.target.value)} />
                         </Field>
                         {showBowAct && (
@@ -230,7 +232,7 @@ export default function ReviewPanel(props: Props) {
                     <RotateCcw className="h-4 w-4" /> Redo intentions
                 </button>
                 <button type="button" onClick={build} className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-3 text-base font-bold text-white shadow-lg">
-                    <Sparkles className="h-5 w-5 text-amber-100" /> Build full lesson plan
+                    <Sparkles className="h-5 w-5 text-amber-100" /> {props.picked.length < f.sessions.length ? 'Build Session ' + props.picked.join(', ') : 'Build full lesson plan'}
                 </button>
             </div>
         </div>
