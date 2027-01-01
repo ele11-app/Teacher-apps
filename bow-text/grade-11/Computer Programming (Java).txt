@@ -1,0 +1,547 @@
+               Page 1 of 15
+Last Updated June 19, 2026
+                                         TECHNICAL-PROFESSIONAL
+                           ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES
+                                                Grade 11
+
+                                               Three-Term Budget Of Work
+                                               For Learning Competencies
+
+
+Please note that each Tech-Pro elective is completed within three terms if delivered at Grade 11.
+
+Elective                     Computer Programming (Java)
+Prerequisite                 None
+                                                         1st TERM
+Content Standard             The learners demonstrate an understanding of Java programming, including basic structure,
+                             syntax, data types, variables, and comments. They also develop skills in creating algorithms,
+                             flowcharts, and pseudocode to plan and visualize their code before implementation.
+Performance Standard         The learners perform procedures in setting up the Integrated Development Environment (IDE)
+                             and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.
+
+     Week               Learning Competency                                     Suggested Activities
+     1–3                                                 Java Concepts Quick Map
+                  ●​ Discuss the fundamental concepts     o​ Learners identify the key Java concepts such as program
+                     of Java                                 structure, syntax, data types, variables, and comments.
+                                                          o​ Make a simple concept map showing how these elements
+                                                             appear in a basic Java program.
+
+                                                         Java Program Walk-Through
+                                                          o​ Learners explain the fundamental parts of a simple Java
+                                                             program.
+                                                          o​ Through a given a sample code, briefly describe the purpose of
+
+
+
+                                                                                                                    Page 1 of 15
+                                                                                                     Last Updated June 19, 2026
+Budget of Work                 Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                                     Suggested Activities
+                                                            each component (class, main method, variables, comments).
+                 ●​ Perform the steps in setting up     Java Tools Setup Check
+                    the development environment          o​ Install the Java Development Kit (JDK), open the IDE, and
+                                                            check if Java runs correctly by viewing the version or welcome
+                                                            screen.
+
+                                                        First Project Test Run
+                                                         o​ Learners confirm that the development environment works
+                                                            properly.
+                                                         o​ Learners create a new Java project in the IDE and run a simple
+                                                            sample program to see if it executes without errors.
+
+                 ●​ Discuss Java basic structures and   Parts of a Java Program
+                    syntax                               o​ Learners identify the basic parts of a Java program.
+                                                         o​ Learners are given a simple Java code and label the class
+                                                            name, main method, variables, and comments, then briefly
+                                                            explain what each part does.
+
+                                                        Syntax Spot-the-Error
+                                                         o​ Learners recognize correct and incorrect Java syntax.
+                                                         o​ Learners review short Java code samples and point out missing
+                                                            semicolons, brackets, or wrong keywords, then correct them.
+
+                 ●​ Develop algorithms for designing    Everyday Steps to Algorithm
+                    a program or system                  o​ Learners learn how an algorithm works using a familiar activity.
+
+
+
+                                                                                                                    Page 2 of 15
+                                                                                                     Last Updated June 19, 2026
+Budget of Work                Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                                   Suggested Activities
+                                                       o​ Learners choose a simple daily task (e.g., logging in to a
+                                                         computer) and write the step-by-step instructions in correct
+                                                         order as an algorithm.
+
+                                                       Problem-to-Algorithm Challenge
+                                                        o​ Learners create an algorithm to solve a simple programming
+                                                           problem.
+                                                        o​ Given a basic problem (e.g., display the sum of two numbers),
+                                                           learners list the steps needed to solve it using clear and logical
+                                                           sequence.
+    4-5          ●​ Develop flowcharts for designing   From Steps to Flowchart
+                    a program or system                 o​ Learners convert simple steps into a flowchart.
+                                                        o​ Learners take a given step-by-step solution (algorithm) and
+                                                           draw the correct flowchart using basic symbols (start, process,
+                                                           decision, end).
+
+                                                       Flowchart a Simple Problem
+                                                        o​ Learners design a flowchart for a basic programming problem.
+                                                        o​ Given a simple task (e.g., display the larger of two numbers),
+                                                           learners draw a flowchart showing the logical flow from start to
+                                                           end
+                 ●​ Develop pseudocodes for            Algorithm to Pseudocode
+                    designing a program or system       o​ Learners translate a simple solution into pseudocode.
+                                                        o​ Given a basic problem (e.g., display the sum of two numbers),
+                                                           learners write the steps in plain-English pseudocode using
+                                                           correct sequence and keywords.
+
+
+                                                                                                                    Page 3 of 15
+                                                                                                     Last Updated June 19, 2026
+Budget of Work                 Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                                     Suggested Activities
+                                                        Pseudocode Fix-It Task
+                                                         o​ Learners improve a given pseudocode to make it logical and
+                                                            complete.
+                                                         o​ Learners review a short pseudocode with missing or incorrect
+                                                            steps, then revise it so the logic is clear and ready for coding.
+
+Content Standard             The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes,
+                             flow control structures, and arrays to solve real-world problems.
+
+Performance Standard         The learners create a well-structured program using Java Operators, input and output classes,
+                             flow control structures, and arrays.
+
+   6-11          ●​ Apply operators in writing a Java   Relational Operators
+                    program                             o​ Learners write a Java program that calculates total expenses
+                                                           and averages using arithmetic operators.
+
+                                                        o​ Learners apply relational and logical operators to compare
+                                                           expenses with a set budget (e.g., over/under budget).
+
+                                                        Conditional Salary Checker​
+
+                                                        o​ Learners develop a program that assigns salary values and
+                                                           applies arithmetic operators to compute allowances or
+                                                           deductions.
+
+                                                        o​ Learners use relational and logical operators to determine
+                                                           eligibility for benefits based on salary conditions.
+                                                        Learner’s Record File Reader
+
+
+
+                                                                                                                     Page 4 of 15
+                                                                                                       Last Updated June 19, 2026
+Budget of Work                 Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                                    Suggested Activities
+                                                      o​ Learners develop a program that assigns salary values and
+                                                         applies arithmetic operators to compute allowances or
+                                                         deductions.
+                                                      o​ Learners use relational and logical operators to determine
+                                                         eligibility for benefits based on salary conditions.
+
+                                                     Transaction Log Write
+
+                                                      o​ Learners develop a program that accepts user input for
+                                                         transaction details.
+                                                      o​ Learners write the collected data into a file using
+                                                         FileWriter/BufferedWriter.
+
+                 ●​ Apply Java Flow Control           Menu-Driven Program Using Selection Statements​
+                    Structures in writing a Java
+                    program                           o​ Learners design a menu-based program using if-else or switch
+                                                         statements.
+                                                      o​ Learners implement user input processing to execute selected
+                                                         operations.
+
+                                                      Loop-Based Number Analyzer
+
+                                                      o​ Learners write a program that accepts multiple numbers using
+                                                         loops (for/while).
+                                                      o​ Learners compute totals, counts, or averages based on loop
+                                                         processing.
+
+
+
+
+                                                                                                                Page 5 of 15
+                                                                                                 Last Updated June 19, 2026
+Budget of Work                 Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                              Suggested Activities
+                 ●​ Apply Java Arrays in writing a    Learner’s Score Manager Using Arrays​
+                    Java program
+                                                      o​ Learners create an array to store multiple student scores.
+                                                      o​ Learners perform operations such as displaying scores and
+                                                         computing averages.
+
+                                                      Inventory Tracker with Array Storage
+
+                                                      o​ Learners use arrays to store product names and quantities.
+                                                      o​ Learners update and display inventory data using array
+                                                         elements.
+
+
+             ●​ Apply sorting algorithms in a Java    Customer Transaction Sorter (Ascending and Descending)​
+                program that organizes customer
+                transaction data stored in an array   o​ Learners write a Java program that applies a basic sorting
+                                                         algorithm (e.g., bubble sort) to arrange customer transaction
+                                                         amounts stored in an array.
+                                                      o​ Learners test the program using different sets of transaction
+                                                         data and verify the correctness of the sorted results (ascending
+                                                         and descending).
+
+                                                      Transaction History Organizer
+
+                                                      o​ Learners develop a Java program that sorts customer
+                                                         transaction records (IDs or amounts) stored in an array to
+                                                         generate an organized transaction history report.
+                                                      o​ Learners display the sorted transaction records in a formatted
+                                                         output
+
+
+
+                                                                                                                 Page 6 of 15
+                                                                                                  Last Updated June 19, 2026
+Budget of Work              Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+Suggested     ●​ Individual Activities:
+Performance      ●​ Set Up for Coding Success
+Tasks                  ○​ Configure and set up an Integrated Development Environment (IDE) with the required tools
+                          and
+                       ○​ settings for coding tasks.
+                 ●​ Plan Before You Code
+                       ○​ Create an algorithm, flowchart, and pseudocode to visualize the solution to a given
+                          programming problem.
+
+              ●​ Group Activities :
+                 ●​ IDE Setup Squad
+                    Collaboratively install and configure an IDE, ensuring all group members can build and run a sample
+                    program.
+                 ●​ Code Design Challenge
+                    Work as a team to develop and present an algorithm, flowchart, and pseudocode for a given
+                    problem-solving scenario.
+
+
+
+                                                      2nd TERM
+Content Standard         The learners demonstrate an understanding of object-oriented Java programming principles,
+                         procedures to manage errors with exception handling, and the Java Collections Framework for
+                         efficient data management.
+
+Performance Standard     The learners create a well-structured and efficient program using Java flow control structures,
+                         Java arrays, and Java Object-Oriented Programming (OOP) language.
+
+
+
+
+                                                                                                                 Page 7 of 15
+                                                                                                  Last Updated June 19, 2026
+Budget of Work              Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week             Learning Competency                              Suggested Activities
+    1        ●​ Discuss Object-Oriented            OOP Concept Mapping in Java​
+                Programming (OOP) Language in
+                Java                               o​ Learners create a concept map explaining classes, objects, and
+                                                      OOP principles.
+                                                   o​ Learners present their concept map and explain each OOP
+                                                      concept using Java examples.
+
+                                                   Real-World Object Identification Activity​
+
+                                                   o​ Learners identify real-world entities and describe their classes,
+                                                      attributes, and methods.
+                                                   o​ Learners convert one identified entity into a simple Java class
+                                                      structure.
+
+    2-3      ●​ Apply OOP principles in a Java     Cass Design for a Simple Banking System
+                program
+                                                   o​ Learners write Java classes applying encapsulation and
+                                                      inheritance to model basic bank accounts.
+                                                   o​ Learners test the class by creating sample objects and
+                                                      displaying account details.
+
+
+
+                                                   Polymorphism Demonstration Program​
+
+                                                   o​ Learners implement method overriding in Java to demonstrate
+                                                      polymorphism using a parent and child class.
+                                                   o​ Learners run the program and compare outputs of parent and
+                                                      child methods.
+
+
+                                                                                                               Page 8 of 15
+                                                                                                Last Updated June 19, 2026
+Budget of Work              Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week             Learning Competency                                Suggested Activities
+    4-5      ●​ Apply exception handling in the    Input Validation with Try-Catch Blocks
+                Java program
+                                                   o​ Learners develop a Java program that handles invalid user
+                                                      inputs using try-catch statements.
+                                                   o​ Learners test the program using invalid inputs and observe
+                                                      error handling behavior.
+
+                                                   Custom Exception Creation Activity
+                                                    o​ Learners create and apply a user-defined exception to handle
+                                                       logical errors in a Java program
+                                                    o​ Learners integrate the custom exception into a program and
+                                                       trigger it under defined conditions.
+
+
+    6-7      ●​ Apply Java Collections Framework   Learner List Management Using Array List
+                in writing Java programs
+                                                   o​ Learners use ArrayList to store, add, remove, and display
+                                                      student records in a Java program.
+                                                   o​ Learners implement a search function to locate a specific
+                                                      student record.
+
+                                                   Unique Data Organizer Using Set and Map​
+
+                                                   o​ Learners implement Set or Map collections to manage unique
+                                                      IDs or key-value data.
+                                                   o​ Learners display data entries and explain how duplicates are
+                                                      handled.
+
+
+
+
+                                                                                                             Page 9 of 15
+                                                                                              Last Updated June 19, 2026
+Budget of Work              Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week              Learning Competency                                  Suggested Activities
+    8-9      ●​ Apply the java.io package and java   Text File Creator Using java.io Classes​
+                file operations in a Java program
+                                                     o​ Learners create and save text files using java.io classes.
+                                                     o​ Learners input sample data (e.g., name and age) and save it
+                                                        into the created file.
+
+                                                     File Update and Append Activity​
+
+                                                     o​ Learners develop a Java program that appends new data to an
+                                                        existing file using Java file operations.
+                                                     o​ Learners verify that new entries are appended without
+                                                        overwriting existing data.
+
+   10-11     ●​ Apply reading and writing classes    Buffered File Reading Exercise​
+                in writing a Java program
+                                                     o​ Learners read data from a text file using BufferedReader and
+                                                        display the output in the console.
+                                                     o​ Learners modify the output format (e.g., labeled or numbered
+                                                        lines) for better readability.
+
+                                                     Data Writing Using FileWriter and BufferedWriter​
+
+                                                      o​ Learners write structured data to a file using Java writing
+                                                         classes.
+                                                      o​ Learners organize data into a structured format (e.g., records
+                                                         with labels).
+             ●​ Apply threads in creating a Java     Thread Creation Using Thread Class
+                program using both the Thread
+                class and Runnable interface         o​ Learners create a simple multithreaded Java program by
+
+
+                                                                                                                Page 10 of 15
+                                                                                                  Last Updated June 19, 2026
+Budget of Work              Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week             Learning Competency                                    Suggested Activities
+                                                         extending the Thread class.
+                                                      o​ Learners observe and describe the execution sequence of
+                                                         multiple threads.
+
+                                                     Runnable-Based Multitasking Program​
+
+                                                      o​ Learners implement the Runnable interface to run multiple
+                                                         tasks concurrently in a Java program.
+                                                      o​ Learners compare the output when running single vs. multiple
+                                                         concurrent tasks.
+
+Suggested     ●​ Individual Learning Activities:
+Performance      ●​ Code It Smart​
+Tasks               Develop a Java program applying flow control structures and arrays to solve a given problem
+                    efficiently.
+
+                 ●​ Object-Oriented Builder
+                    Create a Java program using classes and objects that demonstrates proper application of OOP
+                    principles.
+
+              ●​ Group Activities:
+                 ●​ Java Program Design Challenge​
+                    Collaboratively design and implement a structured Java program integrating control structures,
+                    arrays, and OOP concepts.
+
+                 ●​ Code Showcase
+                    Work as a team to develop, test, and present an optimized Java program demonstrating logical flow
+                    and organized code design.
+
+
+
+
+                                                                                                               Page 11 of 15
+                                                                                                 Last Updated June 19, 2026
+Budget of Work                Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+
+                                                        3rd TERM
+Content Standard            The learners showcase their grasp of Java’s multithreading principles, graphical user interface
+                            (GUI) development, and efficient component structuring to build interactive and responsive
+                            applications. They incorporate market analysis to ensure their solutions meet industry demands
+                            and customer needs.
+
+Performance Standard        The learners will develop a creative GUI-based Java application that demonstrates innovative
+                            solutions to real-world problems
+
+   Week                Learning Competency                                  Suggested Activities
+   1-2           ●​ Create a Java program that          Traffic Control Simulation​
+                    effectively integrates
+                    CountDownLatch, CyclicBarrier,      o​ Learners design a program where multiple threads request
+                    Semaphore                              access to a shared resource using Semaphore.
+                                                        o​ Learners modify the program to simulate limited access (e.g.,
+                                                           only 2 threads at a time) and observe behavior.
+
+                                                        Team Task Synchronization​
+
+                                                        o​ Learners create a program where threads complete tasks and
+                                                           wait using CountDownLatch before continuing.
+                                                        o​ Learners simulate group coordination by synchronizing threads
+                                                           using CyclicBarrier.
+
+
+   3-4           ●​ Create simple GUI applications by   Simple Login Form
+                    using JFrame, JLabel, JButton,
+                    and JTextField while handling       o​ Learners create a GUI login interface using JFrame, JLabel,
+                    events with Action Listeners           JTextField, and JButton.
+
+
+                                                                                                                  Page 12 of 15
+                                                                                                    Last Updated June 19, 2026
+Budget of Work                Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                                Suggested Activities
+                                                     o​ Learners add an ActionListener to validate correct/incorrect
+                                                        input and display messages.
+
+                                                     Basic Calculator App
+
+                                                      o​ Learners design a calculator GUI with input fields and operation
+                                                         buttons.
+                                                      o​ Learners implement button actions to perform addition,
+                                                         subtraction, multiplication, and division.
+   5-6           ●​ Create user interfaces in Java   Form Layout Design
+                    using layout managers such as     o​ Learners construct a registration form using GridLayout for
+                    FlowLayout, BorderLayout, and        structured input fields.
+                    GridLayout, while effectively     o​ Learners group related components using nested JPanels for
+                    nesting components within            better organization.
+                    multiple Jpanels
+                                                     GUI Dashboard Layout
+                                                      o​ Learners create a window divided into sections using
+                                                         BorderLayout.
+                                                      o​ Learners add buttons arranged using FlowLayout within a
+                                                         panel.
+
+   7–8           ●​ Create interactive Java          Interactive Quiz Application
+                    applications by leveraging        o​ Learners create a simple quiz interface with multiple-choice
+                    advanced UI components and           questions.
+                    handling complex user             o​ Learners implement event handling to check answers and
+                    interactions to enhance user         display scores.
+                    experience and interface
+                    responsiveness
+
+
+
+
+                                                                                                                Page 13 of 15
+                                                                                                  Last Updated June 19, 2026
+Budget of Work                 Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+   Week                Learning Competency                                    Suggested Activities
+                                                        Real-Time Form Validator
+                                                         o​ Learners design a form that captures user input (e.g., email,
+                                                            password).
+                                                         o​ Learners implement real-time validation feedback using event
+                                                            listeners.
+
+   9 -10         ●​ Develop business plans for a        Problem-Solution Mapping
+                    system proposal                      o​ Learners analyze a real-world problem and describe it briefly.
+                                                         o​ Learners propose a system-based solution and outline key
+                                                            features.
+
+                                                        Pitch Deck Development
+                                                         o​ Learners prepare a short presentation of their system proposal.
+                                                         o​ Learners present the target users, benefits, and feasibility of
+                                                            their idea.
+
+    11           ●​ Create designs of a GUI Java        Prototype Sketching
+                    application showcasing creativity    o​ Learners draw a basic GUI layout (paper or digital) addressing
+                    to solve real-world problems            a real-world problem.
+                                                         o​ Learners label components (buttons, fields, panels) and
+                                                            describe their functions.
+
+                                                        GUI Concept Presentation
+                                                         o​ Learners present their GUI design to peers.
+                                                         o​ Learners explain layout choices, features, and how the
+                                                            interface solves the problem.
+
+
+
+
+                                                                                                                   Page 14 of 15
+                                                                                                     Last Updated June 19, 2026
+ Budget of Work                Grade 11 | Tech-Pro: Computer Programming (Java)
+
+
+
+                           ●​ Individual Learning Activity : My Java Workspace Setup
+                            o​ Learners independently set up the Java IDE and prepare their workspace for coding.
+                            o​ Learners install the Java Development Kit (JDK), open and configure the IDE, then create
+                               and save a new Java project to confirm the setup is ready for coding.
+Suggested
+Performance Tasks
+                           ●​ Group Activity : Code Planning Team Lab
+                            o​ Learners work in groups to plan a simple program before coding.
+                            o​ In small groups, learners select a simple problem, agree on the solution steps, and create
+                               an algorithm, flowchart, and pseudocode to clearly visualize the program logic.
+
+* Teachers may assign learning competencies per week depending on the needs of the learners.
+
+
+
+
+                                                                                                                  Page 15 of 15
+                                                                                                    Last Updated June 19, 2026
+

@@ -1,0 +1,807 @@
+               Page 1 of 25
+Last Updated June 19, 2026
+                                         TECHNICAL-PROFESSIONAL
+                           ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES
+                                                Grade 11
+
+                                               Three-Term Budget Of Work
+                                               For Learning Competencies
+
+Please note that each Tech-Pro elective is completed within three terms if delivered at Grade 11.
+
+Elective                     Computer Programming (Oracle Database)
+
+Prerequisite                 None
+
+                                                          1st TERM
+
+Performance Standard         The learners execute basic SQL syntax for data manipulation.
+
+                             The learners demonstrate an understanding of concepts and components of database
+Content Standard
+                             management systems and use of SQL basic syntax for data manipulation.
+
+
+           Week                      Learning Competency                               Suggested Activities
+             1                 ●​ Discuss fundamental concepts           ●​ Data Detectives: Build the Perfect Database
+                                  and components of Oracle                o​ Analyze real-world information needs and design
+                                  Database system                            a simple Oracle-based database system using
+                                                                             proper DBMS concepts.
+                                                                          o​ Divide students into groups of 4–5 members.
+                                                                             Give each group a scenario (School Library,
+                                                                             Online Shop, Hospital Records, Enrollment
+
+
+                                                                                                                    Page 1 of 25
+                                                                                                     Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                              System). Students identify the needed entities,
+                                                              attributes, and relationships. Create a simple
+                                                              schema with tables and keys. Apply basic
+                                                              normalization (1NF to 3NF). Present how Oracle
+                                                              Database can manage the system better than a
+                                                              file system. Explain possible careers involved
+                                                              (DBA, Developer, Data Analyst).
+
+                                                           ●​ Oracle Time Machine Challenge
+                                                            o​ Explore the evolution of Oracle Corporation
+                                                               Database and compare database technologies
+                                                               from past to present.
+                                                            o​ Students create a timeline of Oracle Database
+                                                               history and milestones.          Assign Oracle
+                                                               versions to groups for research. Compare
+                                                               features of each version. Differentiate RDBMS
+                                                               vs ORDBMS using examples. Discuss how
+                                                               Oracle     created   business     and    career
+                                                               opportunities. Present findings through posters
+                                                               or slides.
+          2          ●​ Discuss installation procedure     ●​ Oracle Ready, Set, Go!
+                        of IDE for Oracle Database          o​ Set up a functional Oracle Database
+                                                               environment by completing the installation
+                                                               process.
+                                                            o​ Check system requirements, choose an SQL
+                                                                                                      Page 2 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                               platform, download the software, install the CLI
+                                                               or GUI tool, then run the SQL executable and
+                                                               show proof of successful setup.
+                                                           ●​ SQL Command Sprint
+                                                            o​ Construct and execute basic SQL syntax using
+                                                               common commands correctly.
+                                                            o​ Open the installed SQL tool, type sample
+                                                               commands such as CREATE, INSERT, SELECT,
+                                                               UPDATE, and DELETE, then run them and record
+                                                               the results.
+          3          ●​ Construct basic SQL syntax         ●​ SQL Kickstart Challenge
+                                                            o​ Demonstrate understanding of SQL syntax by
+                                                               constructing correct basic SQL statements.
+                                                            o​ Write and run simple SQL commands such as
+                                                               CREATE, INSERT, and SELECT using the proper
+                                                               SQL syntax format.
+                                                           ●​ Command Master Showdown
+                                                            o​ Use basic SQL commands to manage and
+                                                               retrieve data from a database table.
+                                                            o​ Create a sample table, add records, update
+                                                               data, delete selected entries, and display the
+                                                               final output using SQL commands.
+
+
+          4          ●​ Apply LIMIT rows syntax            ●​ Filter Frenzy: Find the Right Rows
+
+                                                                                                      Page 3 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                          Suggested Activities
+                        retrieved by a query                 o​ Apply WHERE clauses and conditional operators
+                                                                to retrieve specific records from a database
+                                                                table.
+                                                             o​ Use a sample table and write SQL queries with
+                                                                WHERE, =, >, <, AND, OR, LIKE, BETWEEN,
+                                                                and IN to filter the correct data.
+                                                           ●​ Top Rows Challenge
+                                                             o​ Use LIMIT rows syntax and operator
+                                                                precedence rules to control and refine query
+                                                                results.
+                                                             o​ Create SQL queries that display only selected
+                                                                rows using LIMIT, combine conditions with
+                                                                logical operators, and compare outputs with
+                                                                and without parentheses
+          5          ●​ Apply SORT rows syntax             ●​ Sort It Out: ORDER BY Mission
+                        retrieved by a query                 o​ Apply ORDER BY syntax to sort query results in
+                                                                ascending and descending order.
+                                                             o​ Run SQL queries using ORDER BY to sort data
+                                                                in both ASC and DESC formats, then compare
+                                                                the output results.
+                                                           ●​ Multi-Sort Master Challenge
+                                                            o​ Use sorting techniques including column alias
+                                                                and multiple columns to organize query
+                                                                results.
+                                                            o​ Create SQL queries that sort data using column
+                                                                                                     Page 4 of 25
+                                                                                       Last Updated June 19, 2026
+Budget of Work      Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week                  Learning Competency                             Suggested Activities
+                                                                     aliases and multiple columns, then observe
+                                                                     how order changes based on priority
+          6             ●​ Apply single row functions           ●​ Function Frenzy: Data Transformer Lab
+                                                                 o​ Apply single-row SQL functions to manipulate
+                                                                     character, number, and date data accurately.
+                                                                         o​ Write SQL queries using character
+                                                                     functions (UPPER, LOWER, INITCAP), number
+                                                                     functions (ROUND, TRUNC, MOD), and date
+                                                                     functions to transform sample table data.
+                                                                ●​ Data Conversion Detective Challenge
+                                                                  o​ Use conversion functions to correctly handle
+                                                                     and convert different data types in SQL.
+                                                                  o​ Create queries using TO_CHAR, TO_NUMBER,
+                                                                     and TO_DATE, apply date format models
+                                                                     (including RR format), and demonstrate correct
+                                                                     implicit and explicit data type conversions.
+                      ●​ Individual Performance Task: Oracle Master Builder: From Setup to Query
+                          o​ Apply Oracle Database concepts by installing an IDE, building database structures, and
+                             executing SQL queries using filtering, sorting, and functions.
+                          o​ Discuss fundamental Oracle database concepts, DBMS/RDBMS/ORDBMS differences, and
+Suggested                    data models, then install and configure an Oracle IDE. They design a simple database
+Performance Tasks            schema, apply normalization concepts, and construct basic SQL syntax. They execute
+                             queries using WHERE clauses, conditional and logical operators, LIMIT-style filtering,
+                             ORDER BY sorting (single and multiple columns), and single-row functions, documenting
+                             outputs and explanations.
+                      ●​ Group Performance Task: SQL Enterprise Simulation: The Oracle Data Lab
+                                                                                                           Page 5 of 25
+                                                                                             Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week                     Learning Competency                              Suggested Activities
+                           Challenge
+                            o​ Collaboratively design, implement, and query a database system using Oracle SQL to
+                               simulate real-world data management.
+                            o​ Groups act as a database solutions team for a company. They analyze a data scenario,
+                               design a normalized database schema (entities, attributes, relationships), and set up an
+                               Oracle environment. They write and test SQL commands, apply filtering (WHERE,
+                               operators), sorting (ORDER BY), and single-row functions to generate business reports.
+                               Teams present their system setup, query results, and explain how Oracle DBMS improves
+                               data management over traditional file systems.
+                         The learners create a database applying multiple row functions, joins, subqueries, and
+Performance Standard
+                         substitution variables to retrieve and display data from multiple tables.
+                         The learners demonstrate an understanding of multiple row functions, joins, subqueries, and
+Content Standard
+                         substitution variables to retrieve and display data from multiple tables.
+          7                ●​ Apply multiple row functions          ●​ SQL Data Analyzer: Master the Numbers
+                                                                       o​ Apply Oracle aggregate functions and GROUP
+                                                                          BY techniques to analyze and summarize
+                                                                          database data.
+                                                                       o​ Students create SQL queries using AVG, SUM,
+                                                                          MIN, MAX, COUNT, and DISTINCT on a given
+                                                                          dataset. They organize data using GROUP BY
+                                                                          (single and multiple columns), handle NULL
+                                                                          values in group functions, and generate
+                                                                          summarized reports that show meaningful data
+                                                                          insights.
+                                                                    ●​ Business Intelligence Lab: The Oracle
+
+                                                                                                                Page 6 of 25
+                                                                                                  Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                             Reporting Challenge
+                                                             o​ Collaboratively generate business reports using
+                                                                advanced SQL grouping, filtering, and
+                                                                aggregation techniques.
+                                                             o​ Simulate a business analytics tasked to analyze
+                                                                company data. They apply aggregate
+                                                                functions, create grouped datasets using
+                                                                GROUP BY, refine outputs using HAVING
+                                                                clauses, and demonstrate nesting of group
+                                                                functions to produce decision-ready reports,
+                                                                then present their findings with interpretations.
+          8          ●​ Apply JOIN syntax in retrieving    ●​ Data Detective: The SQL Aggregation
+                        and displaying from multiple          Challenge
+                        tables                                o​ Apply Oracle aggregate functions and GROUP
+                                                                 BY clauses to analyze and summarize database
+                                                                 information accurately.
+                                                              o​ Students use a provided dataset to construct
+                                                                 SQL queries applying AVG, SUM, MIN, MAX,
+                                                                 COUNT, and DISTINCT. They organize results
+                                                                 using GROUP BY (single and multiple columns),
+                                                                 handle NULL values in group functions, and
+                                                                 refine outputs using HAVING clauses and
+                                                                 nested group functions to generate meaningful
+                                                                 data summaries.
+                                                           ●​ Oracle Analytics Team: Business Reporting
+                                                                                                       Page 7 of 25
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                             Simulation
+                                                             o​ Collaboratively generate structured business
+                                                                reports using advanced SQL aggregation and
+                                                                grouping techniques.
+                                                             o​ Act as a data analytics team tasked to analyze
+                                                                business records. They design SQL queries
+                                                                using aggregate functions, GROUP BY
+                                                                (including multiple columns), DISTINCT,
+                                                                HAVING, and nested group functions to
+                                                                produce insightful reports, then present
+                                                                findings with interpretations for
+                                                                decision-making.
+          9          ●​ Apply subqueries for complex       ●​ SQL Join Mastery: The Multi-Table Explorer
+                        data retrieval and manipulation       o​ Apply different SQL JOIN types to retrieve and
+                                                                 analyze data across multiple related tables.
+                                                              o​ Students write SQL queries using INNER, LEFT,
+                                                                 RIGHT, FULL OUTER, CROSS, NATURAL, and
+                                                                 NON-EQUI joins to combine data from multiple
+                                                                 tables. They also apply USING and ON clauses,
+                                                                 use table aliases, qualify ambiguous column
+                                                                 names, and apply AND conditions to refine
+                                                                 results for accurate data retrieval.
+                                                           ●​ Database Detective Agency: The Multi-Join
+                                                              Investigation
+                                                              o​ Collaboratively solve data scenarios using
+                                                                                                      Page 8 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                advanced multi-table joins and relational
+                                                                querying techniques.
+                                                             o​ Act as a database investigation team tasked
+                                                                with solving real-world data problems. They
+                                                                design queries using multi-table joins
+                                                                (including self-joins and three-way joins),
+                                                                apply table aliases, resolve ambiguous fields,
+                                                                and use different JOIN types to generate
+                                                                complete reports, then present findings with
+                                                                query explanations.
+         10          ●​ Apply substitution variables in    ●​ SQL Prompt Builder: Dynamic Query
+                        SQL                                   Challenge
+                                                             o​ Apply single and double substitution variables
+                                                                to create flexible and interactive SQL queries.
+                                                             o​ Students write SQL statements using single (&)
+                                                                substitution variables for character, date
+                                                                values, column names, expressions, WHERE
+                                                                conditions, ORDER BY clauses, and table
+                                                                names. They also use DEFINE and UNDEFINE
+                                                                commands to manage variables, then test
+                                                                queries with different inputs to observe
+                                                                dynamic results.
+                                                           ●​ Dynamic Database Simulator: The
+                                                              Interactive Query Lab
+                                                          o​    Collaboratively build reusable SQL queries
+                                                                                                      Page 9 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work      Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week                  Learning Competency                              Suggested Activities
+                                                                      using repeated substitution variables and SQL
+                                                                      formatting tools.
+                                                                o​    Design interactive SQL scripts using double
+                                                                      ampersand (&&) substitution variables,
+                                                                      applying VERIFY and COLUMN commands to
+                                                                      format and control output. They create
+                                                                      reusable query templates (including entire
+                                                                      SELECT statements), then demonstrate how
+                                                                      dynamic inputs change query results in a
+                                                                      simulated database system.
+                      ●​ Individual Performance Task: “Oracle Query Mastery: The Dynamic Data Analyzer”
+                         o​ Apply aggregate functions, JOINs, subqueries, and substitution variables to build flexible
+                            and complex SQL solutions for data analysis.
+                         o​ Students design SQL scripts that summarize data using group functions (AVG, SUM,
+                            COUNT, MIN, MAX), organize results with GROUP BY, HAVING, and nested aggregates,
+                            retrieve multi-table data using various JOIN types (inner, outer, self, cross, etc.), and
+                            solve complex queries using single-row and multiple-row subqueries. They enhance all
+Suggested                   queries using substitution variables (&, &&, DEFINE, UNDEFINE) to make dynamic,
+                            reusable SQL statements.
+Performance Tasks
+                      ●​ Group Performance Task: Enterprise Data Intelligence Lab: SQL Problem-Solving
+                         Challenge
+                         o​ Collaboratively design and execute advanced SQL solutions using joins, subqueries,
+                            aggregation, and dynamic query variables for real-world business scenarios.
+                         o​ Groups act as a data analytics team tasked with solving business cases. They build a
+                            relational database query system using multiple row functions with GROUP BY and
+                            HAVING, apply various JOIN types (including multi-table and self-joins), construct
+                            single-row and multiple-row subqueries (IN, ANY, ALL), and implement substitution
+
+                                                                                                             Page 10 of 25
+                                                                                               Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week                     Learning Competency                             Suggested Activities
+                              variables to create interactive SQL reports. Teams present results with explanations of
+                              query logic and business insights.
+                                                    2nd TERM
+                         The learners apply DML commands in creating and managing database using constraints,
+Performance Standard     views, database objects, managing user access roles and set operators to combine query
+                         results.
+                         The learners demonstrate an understanding of Data Manipulation Language (DML) commands
+Content Standard         in creating and managing database using constraints, views, database objects, managing user
+                         access roles and set operators to combine query results.
+         1-2               ●​ Apply DML commands in                ●​SQL Data Surgeon: The Table Repair
+                              manipulating data for table            Challenge
+                              attributes                              o​ Apply DML commands to safely manipulate and
+                                                                         correct database records using proper
+                                                                         transaction control.
+                                                                      o​ Students perform data operations using
+                                                                         INSERT (including NULL and date values),
+                                                                         UPDATE, DELETE, ADD, and MERGE on a
+                                                                         sample database. They use COMMIT,
+                                                                         ROLLBACK, and SAVEPOINT to manage
+                                                                         transactions and ensure data accuracy while
+                                                                         simulating real-world data correction scenarios.
+                                                                   ●​Database Operations Lab: The Transaction
+                                                                     Control Mission
+                                                                      o​ Collaboratively execute and manage database
+
+                                                                                                               Page 11 of 25
+                                                                                                 Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                          Suggested Activities
+                                                                changes using DML commands and transaction
+                                                                control techniques.
+                                                             o​ Simulate a business database team tasked to
+                                                                manage customer or inventory records. They
+                                                                perform INSERT, UPDATE, DELETE, and MERGE
+                                                                operations while using SAVEPOINT, ROLLBACK,
+                                                                and COMMIT to control transactions, ensuring
+                                                                data integrity before presenting the final
+                                                                database state and explaining their process.
+          3          ●​ Create tables for managing data    ●​Database Builder: The Table Architect
+                                                             Challenge
+                                                             o​ Apply table creation and modification
+                                                                 commands to design and manage a structured
+                                                                 database system.
+                                                             o​ Students create tables using proper naming
+                                                                 conventions, then apply ALTER TABLE
+                                                                 commands to add, modify, rename, and drop
+                                                                 columns. They also manage table structures by
+                                                                 viewing schemas, setting unused columns, and
+                                                                 adding comments to document database
+                                                                 design decisions.
+                                                           ●​SQL System Admin Lab: The Database
+                                                             Maintenance Mission
+                                                              o​ Collaboratively manage and maintain database
+                                                                 tables using advanced SQL structure and
+                                                                                                     Page 12 of 25
+                                                                                       Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                optimization techniques.
+                                                             o​ Simulate a database administration team
+                                                                tasked to build and maintain a system. They
+                                                                create multiple tables, apply ALTER operations
+                                                                (rename, truncate, drop), manage indexes,
+                                                                and document table structures with comments,
+                                                                ensuring organized and optimized database
+                                                                management before presenting their system
+                                                                setup.
+          4          ●​ Apply constraint commands for      ●​Data Guardian: The Constraint Builder
+                        data validation                      Challenge
+                                                              o​ Apply SQL key constraints to enforce data
+                                                                 integrity in table creation and management.
+                                                              o​ Students design database tables using NOT
+                                                                 NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY,
+                                                                 CHECK, and DEFAULT constraints, ensuring
+                                                                 proper relationships and valid data entry rules.
+                                                                 They test sample insertions to observe how
+                                                                 constraints enforce data accuracy and
+                                                                 consistency.
+                                                           ●​ Relational Integrity Lab: The Cascade
+                                                              Control Mission
+                                                              o​ Collaboratively implement and manage
+                                                                 cascading constraints to maintain relational
+                                                                 database integrity.
+                                                                                                       Page 13 of 25
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                             o​ Simulate a database engineering team tasked
+                                                                to build related tables with foreign key
+                                                                relationships. They apply ON DELETE and ON
+                                                                UPDATE actions (CASCADE, SET NULL, SET
+                                                                DEFAULT), test data changes across tables,
+                                                                and demonstrate how cascading rules affect
+                                                                database integrity in real scenarios.
+          5           ●​ Apply VIEW syntax in              ●​ Data Lens Creator: The SQL VIEW Builder
+                         accessing specific data              Challenge
+                                                             o​ Apply VIEW syntax to create, use, modify, and
+                                                                 manage different types of database views for
+                                                                 organized data retrieval.
+                                                             o​ Students create SQL VIEWS using simple,
+                                                                 complex, and inline queries, then apply
+                                                                 modifications and dropping of views. They
+                                                                 explore updatable, read-only, and materialized
+                                                                 views while testing how each view type
+                                                                 displays and organizes data from underlying
+                                                                 tables.
+                                                           ●​ Virtual Data Dashboard Lab: The VIEW
+                                                              Management Mission
+                                                              o​ Collaboratively design and manage a
+                                                                 structured database reporting system using
+                                                                 different types of SQL views.
+
+
+                                                                                                       Page 14 of 25
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+
+                                                             o​ Simulate a data reporting team tasked to build
+                                                                a dashboard system using multiple VIEW
+                                                                types (simple, complex, materialized,
+                                                                partitioned). They create, modify, and manage
+                                                                views, then demonstrate how read-only and
+                                                                updatable views support real-world business
+                                                                reporting before presenting their system
+                                                                output.
+
+          6          ●​ Apply database object functions    ●​ Oracle Object Architect: Build the Complete
+                        for storing or referencing data       Database System
+                                                              o​ Apply all major database object categories to
+                                                                 design and build a fully functional Oracle
+                                                                 database system.
+                                                              o​ Students create a complete database structure
+                                                                 using tables, views, indexes, stored
+                                                                 procedures, functions, triggers, sequences,
+                                                                 schemas, synonyms, and user-defined types,
+                                                                 demonstrating how each object works together
+                                                                 to support data storage, retrieval, automation,
+                                                                 and organization in a unified system.
+                                                           ●​ Enterprise Database Simulation: The Oracle
+                                                              System Engineering Lab
+                                                              o​ Collaboratively design and implement a
+                                                                 real-world database system using integrated
+
+                                                                                                       Page 15 of 25
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                Oracle database objects.
+                                                             o​ Act as a database development team tasked to
+                                                                build a complete enterprise system (e.g.,
+                                                                school records or inventory system) by
+                                                                assigning roles to design schemas, create
+                                                                tables and indexes, develop views, stored
+                                                                procedures, functions, triggers, sequences,
+                                                                synonyms, and user-defined types, then
+                                                                present how each object contributes to system
+                                                                efficiency and functionality.
+          7          ●​ Apply database control in          ●​ Access Control Engineer: The Security Setup
+                        managing user access                  Challenge
+                                                              o​ Apply user access management concepts to
+                                                                 configure secure database users and privileges.
+                                                              o​ Students create database users, assign system
+                                                                 privileges, manage roles and groups, and
+                                                                 control access rights by granting and revoking
+                                                                 privileges while documenting how each action
+                                                                 affects security and system access.
+                                                           ●​ Cyber Security Lab: The Database Access
+                                                              Control Simulation
+                                                              o​ Collaboratively design a secure database
+                                                                 environment by implementing user access
+                                                                 control, roles, and auditing systems.
+                                                              o​ Simulate a database security team tasked to
+                                                                                                      Page 16 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                manage user access by creating multiple users,
+                                                                assigning roles and privileges, implementing
+                                                                revoke policies, and setting up auditing and
+                                                                monitoring procedures, then presenting how
+                                                                their system ensures data protection and
+                                                                controlled access.
+          8          ●​ Apply SET operators in data        ●​ Data Merge Master: The Set Operator
+                        manipulation                          Challenge
+                                                              o​ Apply SQL set operators (UNION, UNION ALL,
+                                                                 INTERSECT, EXCEPT) to combine and compare
+                                                                 data from multiple queries.
+                                                              o​ Students write SQL queries using UNION,
+                                                                 UNION ALL, INTERSECT, and EXCEPT to merge
+                                                                 and filter results from different datasets, then
+                                                                 analyze how each operator changes the output
+                                                                 of combined data.
+                                                           ●​ Data Comparison Lab: The SQL Set
+                                                              Operations Simulation
+                                                              o​ Collaboratively solve data comparison
+                                                                 problems using SQL set operators to generate
+                                                                 meaningful business insights.
+                                                              o​ Act as a data analytics team tasked to compare
+                                                                 multiple datasets (e.g., customers, products,
+                                                                 or enrollments) using UNION, INTERSECT,
+                                                                 UNION ALL, and EXCEPT, then present findings
+                                                                                                       Page 17 of 25
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                          Suggested Activities
+                                                               showing similarities, differences, and combined
+                                                               results.
+        9-10         ●​ Execute GROUP BY clause            ●​ Data Summarizer Pro: The Advanced
+                        commands for data                     Grouping Challenge
+                        manipulation                          o​ Apply advanced GROUP BY features to
+                                                                 generate structured and meaningful data
+                                                                 summaries.
+                                                              o​ Students create SQL queries using GROUP BY
+                                                                 with ROLLUP, CUBE, GROUPING SETS,
+                                                                 composite columns, and concatenated
+                                                                 groupings, then refine outputs using HAVING
+                                                                 and group functions to produce multi-level
+                                                                 summary reports from a dataset.
+                                                           ●​ Business Analytics Lab: The Oracle Data
+                                                              Insights Simulation
+                                                              o​ Collaboratively generate advanced business
+                                                                 reports using enhanced GROUP BY operations
+                                                                 and analytical functions.
+                                                              o​ Simulate a data analytics team tasked to
+                                                                 analyze business records. They use GROUP BY
+                                                                 enhancements (ROLLUP, CUBE, GROUPING
+                                                                 SETS), apply HAVING filters, and interpret
+                                                                 composite and concatenated groupings to
+                                                                 present hierarchical and multi-dimensional
+                                                                 reports with insights.
+                                                                                                     Page 18 of 25
+                                                                                       Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week                     Learning Competency                                Suggested Activities
+                         ●​ Group Performance Task:”
+                            o​ Apply complete Oracle database development skills from table creation to advanced
+                               querying, security, and reporting.
+                            o​ Design a full database system using tables, constraints, DML with transactions, views,
+                               database objects, user access control, SET operators, and GROUP BY to generate
+                               meaningful reports.
+Suggested
+                         ●​ Group Performance Task: “Enterprise Oracle Systems Lab: The Complete Database
+Performance Tasks
+                            Solution Challenge”
+                            o​ Collaboratively build a secure, functional, and analytical Oracle database system for
+                               real-world use.
+                            o​ In groups, create and manage a database system applying tables, DML, constraints,
+                               views, database objects, security controls, and data analysis tools, then present the final
+                               working system.
+
+                                                      3rd TERM
+                         The learners create an application by connecting programming language (PL) to a SQL
+Performance Standard
+                         database, effectively performing Create, Read, Update and Delete (CRUD) operations.
+                         The learners demonstrate an understanding in connecting programming language (PL) to a SQL
+Content Standard
+                         database, effectively performing Create, Read, Update and Delete (CRUD) operations.
+         1-2               ●​ Perform connection of PL to            ●​ PL/SQL Code Starter: The Identifier Challenge
+                              SQL for program application               ○​ Apply PL/SQL fundamentals by using
+                                                                           identifiers, variables, data types, sequences,
+                                                                           and executable statements in a basic program.
+                                                                        ○​ Create a simple PL/SQL block that declares
+
+
+                                                                                                                  Page 19 of 25
+                                                                                                    Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                 identifiers and variables, uses appropriate data
+                                                                 types, generates values with sequences, and
+                                                                 executes statements to display or process
+                                                                 data.
+                                                           ●​ Code Logic Lab: The PL/SQL Builder Mission
+                                                              o​ Collaboratively develop a functional PL/SQL
+                                                                 program using proper identifiers and
+                                                                 programming structures.
+                                                             o​ In groups, design a PL/SQL script that uses
+                                                                 variables, data types, sequences, and
+                                                                 executable statements to solve a simple
+                                                                 database task, then present the program flow
+                                                                 and output.
+         3-4         ●​ Apply SQL syntax to                ●​ PL/SQL Query Explorer
+                        programming .net or Java for         o​ Apply PL/SQL techniques in retrieving data,
+                        storing or retrieval of data             handling naming errors, and using cursor
+                                                                 attributes.
+                                                             o​ Create a PL/SQL block that uses SELECT
+                                                                 statements to retrieve data, applies proper
+                                                                 naming conventions, identifies common errors,
+                                                                 and displays results using SQL cursor
+                                                                 attributes.
+                                                           ●​ Oracle Server Mission: Data Control Lab
+                                                              o​ Collaboratively build a PL/SQL script that
+                                                                 interacts with the Oracle Server efficiently and
+                                                                                                      Page 20 of 25
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                accurately.
+                                                             o​ Develop a PL/SQL program using SELECT
+                                                                queries, correct naming conventions, error
+                                                                checking, and cursor attributes, then present
+                                                                how the script retrieves and manages data.
+
+
+          5          ●​ Evaluate bugs using exception      ●​ Error Hunter: The PL/SQL Rescue Challenge”
+                        handling in programming .net          o​ Apply exception handling techniques to identify
+                        or Java for debugging process            and manage different PL/SQL errors.
+                                                              o​ Create a PL/SQL block that demonstrates
+                                                                 handling predefined, non-predefined, and
+                                                                 user-defined exceptions, then display custom
+                                                                 messages for each error encountered.
+                                                           ●​ Debug Team Mission: Oracle Error Control
+                                                              Lab
+                                                              o​ Collaboratively design a PL/SQL program that
+                                                                 manages runtime errors using effective
+                                                                 exception handling.
+                                                              o​ In groups, develop a PL/SQL script with
+                                                                 scenarios involving server errors and custom
+                                                                 exceptions, apply proper handlers, and present
+                                                                 how the program prevents failures and
+                                                                 improves reliability.
+          6          ●​ Apply store procedures on          ●​ Procedure Pro: The PL/SQL Builder
+
+                                                                                                      Page 21 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                        PL/SQL                                Challenge
+                                                              o​ Apply PL/SQL stored procedure concepts by
+                                                                 creating modular subprograms with
+                                                                 parameters and execution logic.
+                                                              o​ Create a stored procedure using PL/SQL blocks
+                                                                 that demonstrates parameter modes, modular
+                                                                 design, and procedure execution, then
+                                                                 compare it with an anonymous block.
+                                                           ●​ Code Factory Lab: The Procedure
+                                                              Development Mission
+                                                             o​ Collaboratively design efficient PL/SQL stored
+                                                                 procedures using layered programming
+                                                                 techniques.
+                                                             o​ In groups, develop a set of stored procedures
+                                                                 for a sample system using modularized design,
+                                                                 parameters, and PL/SQL execution flow, then
+                                                                 present the benefits and procedure structure.
+         7-8         ●​ Create the PL/SQL code             ●​ PL/SQL Code Kickstart Challenge
+                        framework                            o​ Apply PL/SQL coding fundamentals using data
+                                                                types, subtypes, collections, and large object
+                                                                handling.
+                                                            o​ Create a PL/SQL program that declares
+                                                                predefined data types, uses custom subtypes,
+                                                                stores data in collections, and performs basic
+                                                                operations on large objects.
+                                                                                                     Page 22 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                           ●​ Smart Coding Lab: The PL/SQL Data Builder
+                                                             o​ Collaboratively develop a PL/SQL solution using
+                                                                advanced data structures and object handling.
+                                                             o​ Design a PL/SQL script that uses data types,
+                                                                subtypes, collections, and large objects for a
+                                                                sample application, then present how each
+                                                                feature improves data processing.
+          9          ●​ Apply the advanced interface       ●​ PL/SQL Beyond Boundaries Challenge
+                        methods on PL/SQL framework          o​ Apply advanced interface methods by
+                                                                connecting PL/SQL with external procedures
+                                                                and Java integration.
+                                                             o​ Create a simple PL/SQL example that
+                                                                demonstrates calling an external procedure or
+                                                                Java interface, then explain how it extends
+                                                                database functionality.
+                                                           ●​ Tech Fusion Lab: Oracle Integration Mission
+                                                             o​ Collaboratively design a system that uses
+                                                                PL/SQL with external and Java-based
+                                                                interfaces.
+                                                             o​ Develop a concept or prototype showing how
+                                                                PL/SQL can interact with external procedures
+                                                                and Java components, then present the
+                                                                benefits for real-world applications.
+
+
+
+                                                                                                     Page 23 of 25
+                                                                                        Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+         Week                    Learning Competency                           Suggested Activities
+          10               ●​ Apply the advanced interface       ●​ Speed Code Challenge: Optimize and Pitch
+                              methods on PL/SQL framework          o​ Apply PL/SQL performance tuning techniques
+                                                                      and present the value of an optimized solution.
+                                                                  o​ Create a PL/SQL program, improve its
+                                                                      performance using compiler settings and
+                                                                      caching techniques, then prepare a short
+                                                                      business pitch explaining its efficiency and
+                                                                      benefits.
+                                                                 ●​ Startup Tech Pitch: The Smart PL/SQL
+                                                                    Solution
+                                                                   o​ Collaboratively optimize a PL/SQL system and
+                                                                      pitch it as a market-ready business solution.
+                                                                   o​ In groups, enhance a PL/SQL application
+                                                                      through tuning and caching, then present a
+                                                                      prototype pitch highlighting performance gains,
+                                                                      usability, and business potential.
+                      ●​ Individual Performance Task: “Oracle App Builder: Code to Connection”
+                         o​ Apply complete PL/SQL programming competencies by developing an optimized database
+                            application connected to Java or .NET.
+                         o​ Create a PL/SQL-based application that uses identifiers, variables, data types, SQL
+Suggested Performance       retrieval commands, stored procedures, exception handling, collections, advanced
+Tasks                       interfaces, and performance tuning, then demonstrate the working system.
+                      ●​ Group Performance Task: “Enterprise Dev Lab: The Oracle Integration Challenge”
+                        o​ Collaboratively design and optimize a real-world application using PL/SQL, external
+                            interfaces, and database programming techniques.
+                        o​ In groups, develop a connected Java or .NET database system using PL/SQL procedures,
+
+                                                                                                           Page 24 of 25
+                                                                                              Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (Oracle Database)
+
+
+
+        Week               Learning Competency                            Suggested Activities
+                       data handling, debugging, advanced interfaces, and tuning methods, then present the final
+                       application and workflow.
+
+
+
+
+                                                                                                       Page 25 of 25
+                                                                                          Last Updated June 19, 2026
+

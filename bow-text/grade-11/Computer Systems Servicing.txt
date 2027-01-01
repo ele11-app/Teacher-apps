@@ -1,0 +1,746 @@
+               Page 1 of 22
+Last Updated June 19, 2026
+                                                TECHNICAL-PROFESSIONAL
+                                  ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES
+                                                       Grade 11
+
+                                                         Three-Term Budget Of Work
+                                                         For Learning Competencies
+
+Please note that each Tech-Pro elective is completed within three terms if delivered at Grade 11.
+
+
+ Elective                          Computer Systems Servicing
+
+ Prerequisite                      None
+
+                                                                       1st TERM
+
+                                   The learners create logo designs and print media design using appropriate software, tools, and
+ Performance Standard
+                                   materials based on industry standards.
+
+                                   The learners demonstrate understanding of fundamental principles and trends of visual graphic
+ Content Standard                  design needed in creating logo designs and print media design using appropriate software,
+                                   tools, and materials based on industry standards.
+
+
+             Week                             Learning Competency                                       Suggested Activities
+              1-3                     ●​ Discuss fundamental concepts                       Tech Garage: Build, Budget, and Operate!
+                                         of computer systems servicing.                      o​ Apply fundamental concepts, OHS standards,
+                                                                                                tools usage, trends, and business costing in
+                                                                                                planning a computer servicing enterprise.
+                                                                                             o​ Design a mini computer servicing shop plan
+                                                                                                that includes tools and materials list, 5S/OHS
+
+
+                                                                                                                                      Page 1 of 22
+                                                                                                                       Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                                                            layout, service pricing, and identified
+                                                            career/business opportunities, then present
+                                                            your operational plan.
+                                                        From Technician to TechPreneur Challenge
+                                                         o​ Integrate computer servicing skills, safety
+                                                            standards, industry trends, and
+                                                            entrepreneurship concepts into a real-world
+                                                            service proposal.
+                                                         o​ Create a service proposal portfolio that
+                                                            includes a repair service menu, costing
+                                                            computation, tools and equipment checklist,
+                                                            safety compliance plan, and a short career
+                                                            pathway reflection.
+                 ●​ Discuss elements of computer        Build Your Dream PC Ecosystem
+                    systems                              o​ Integrate knowledge of computer parts,
+                                                            software, peopleware, and dataware to design
+                                                            a complete computer system.
+                                                         o​ Create a detailed diagram or model of a
+                                                            computer system showing all hardware
+                                                            components, software types, and the roles of
+                                                            peopleware and procedures, labeling each
+                                                            part and explaining its function.
+                                                        Software & Hardware Detective Challenge
+
+
+
+                                                                                                 Page 2 of 22
+                                                                                   Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week         Learning Competency                            Suggested Activities
+                                                         o​ Identify and differentiate system and
+                                                            application software while linking them to the
+                                                            correct hardware components.
+                                                         o​ Analyze given scenarios or case studies,
+                                                            match each software type to its function and
+                                                            corresponding hardware, and suggest how
+                                                            procedures and dataware support system
+                                                            operation.
+                 ●​ Perform disassembly and             PC Puzzle Challenge
+                    assembly of computer hardware        o​ Demonstrate hands-on skills in disassembling
+                                                            and assembling computer components safely
+                                                            and correctly.
+                                                         o​ Disassemble a computer system step by step,
+                                                            identify and label each component, then
+                                                            reassemble it following proper procedure and
+                                                            OHS standards.
+                                                        Troubleshoot & Rebuild Race”
+                                                         o​ Apply assembly knowledge and
+                                                            problem-solving skills to restore a
+                                                            malfunctioning computer system.
+                                                         o​ In groups, identify deliberately “misplaced or
+                                                            disconnected” parts in a computer setup, fix
+                                                            the issues, and successfully reassemble the
+
+
+
+                                                                                                 Page 3 of 22
+                                                                                   Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                                                            system within the time limit.
+                 ●​ Create portable bootable device     ISO Master: Build Your Bootable Toolkit
+                                                         o​ Apply software preparation skills to create a
+                                                            functional ISO image and bootable device.
+                                                         o​ Using a third-party application or DOS
+                                                            commands, create an ISO image from given
+                                                            software and make a bootable USB drive
+                                                            ready for installation or troubleshooting.
+                                                        Boot & Deploy Challenge
+                                                         o​ Demonstrate the ability to prepare and deploy
+                                                            system and application software using
+                                                            multiple methods.​
+                                                            Prepare a bootable device by first creating an
+                                                            ISO image, then use either DOS commands or
+                                                            third-party tools to make it bootable, and
+                                                            document each step in a workflow diagram.
+         4-6     ●​ Perform installation of system      OS Setup Showdown
+                    software and application             o​ Apply BIOS/UEFI configuration, disk
+                    software                                management, and driver installation to set up
+                                                            a fully functional system.
+                                                         o​ Configure BIOS/UEFI settings, install an
+                                                            operating system, manage disk partitions, and
+                                                            install all necessary system and device drivers
+
+
+
+                                                                                                 Page 4 of 22
+                                                                                   Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                                                            on a computer.
+                                                        Software Deployment Sprint
+                                                         o​ Demonstrate proper installation and
+                                                            configuration of application software following
+                                                            a complete system setup.
+                                                         o​ After setting up the operating system, install
+                                                            essential application software, verify
+                                                            functionality, and document each installation
+                                                            step for future reference.
+                 ●​ Perform computer testing and        Stress Test Showdown
+                    documentation                        o​ Apply stress testing techniques to evaluate
+                                                            system performance and stability.
+                                                         o​ Perform a stress or burning test on a
+                                                            computer system, record the results, and
+                                                            analyze any issues observed during testing.
+                                                        Tech Doc Challenge
+                                                         o​ Demonstrate proper reporting and
+                                                            documentation of computer servicing
+                                                            procedures.
+                                                         o​ Create a comprehensive test report and
+                                                            documentation for the computer system,
+                                                            including observed performance, errors,
+                                                            solutions applied, and recommendations for
+
+
+
+                                                                                                  Page 5 of 22
+                                                                                    Last Updated June 19, 2026
+Budget of Work             Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week                   Learning Competency                               Suggested Activities
+                                                                         future maintenance.
+                       ●​ Individual Performance Task: Build, Boot & Benchmark: The Solo System Builder
+                          Challenge
+                           o​ Demonstrate end-to-end computer system servicing skills by assembling a computer
+                              unit, preparing a bootable installer, installing software, and completing testing with
+                              proper documentation.
+                           o​ Briefly explain CSS fundamentals and computer system elements, disassemble and
+                              reassemble a computer unit, create a portable bootable device for OS installation, install
+                              system and application software, perform functional testing, and complete a service
+Suggested                     documentation report.
+Performance Tasks
+                       ●​ Group Performance Task: TechLab Simulation: The Complete Service Center
+                          Challenge
+                           o​ Collaboratively simulate a computer service center by performing hardware servicing, OS
+                              deployment, system testing, and technical documentation.
+                           o​ In groups of 3–5, assign roles (hardware technician, software installer, QA tester,
+                              documentation officer), discuss CSS concepts and system components, disassemble and
+                              assemble hardware, create a bootable installer, install required software, conduct system
+                              testing, and submit a complete service report with findings and recommendations.
+
+                       The learners perform installation, configuration and testing of computer networks, adhering to
+Performance Standard   occupational health and safety standards.
+
+Content Standard       The learners demonstrate an understanding of the principles of setting up a computer network
+
+         7-8             ●​ Discuss the concepts of                 Network Builder Challenge
+
+
+
+                                                                                                               Page 6 of 22
+                                                                                                 Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                   computer network                     o​ Apply knowledge of network types, topologies,
+                                                           and architecture to design an efficient network.​
+                                                           How: In groups, design a network layout
+                                                           showing the topology, select appropriate
+                                                           network devices, assign IP addresses (IPv4 or
+                                                           IPv6), and justify your choices based on
+                                                           advantages and disadvantages.
+                                                        Peer-to-Peer vs Client-Server Showdown
+                                                        o​ Compare and apply network models by
+                                                           simulating real-world connections.
+                                                        o​ Create two small network simulations—one
+                                                           peer-to-peer and one client-server—assign IP
+                                                           addresses, configure devices, and present the
+                                                           benefits and limitations of each setup.
+                 ●​ Perform setting up of computer      From Cable to Connection Challenge
+                    network                             o​ Demonstrate end-to-end network setup skills
+                                                           from cable creation to device configuration.
+                                                        o​ Create and terminate an Ethernet cable, test it,
+                                                           install and manage the cabling on a rack or
+                                                           cabinet, and configure a router or access point
+                                                           to establish a working network.
+                                                        Network Mapping & Deployment Mission
+                                                        o​ Apply network planning and implementation
+
+
+
+                                                                                                  Page 7 of 22
+                                                                                    Last Updated June 19, 2026
+Budget of Work      Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week            Learning Competency                           Suggested Activities
+                                                             skills using proper tools, devices, and cable
+                                                             management techniques.
+                                                          o​ Design a network map, select appropriate
+                                                             cable types and switches
+                                                             (managed/unmanaged), perform cable
+                                                             installation and management, then configure
+                                                             networking devices to match the planned
+                                                             layout.
+            9     ●​ Perform network testing and          Ping It to Prove It!
+                     documentation                        o​ Apply connectivity testing methods to verify
+                                                             network functionality and performance.​
+                                                             How: Perform connectivity tests (e.g., ping,
+                                                             network tools), identify issues if present, and
+                                                             record results for evaluation.
+
+                                                           Network Audit Report Challenge
+                                                          o​ Demonstrate professional documentation of
+                                                             network testing procedures and findings.
+                                                          o​ Create a structured network testing report that
+                                                             includes connectivity results, identified
+                                                             problems, solutions applied, and
+                                                             recommendations for network improvement.
+Suggested        ●​ Individual Performance Task: Connect & Confirm: The Solo Network Builder
+
+
+
+                                                                                                    Page 8 of 22
+                                                                                      Last Updated June 19, 2026
+Budget of Work             Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week                   Learning Competency                                 Suggested Activities
+Performance Tasks        Challenge
+                         o​ Apply networking concepts by setting up a functional small network and validating
+                            connectivity through testing and documentation.
+                         o​ Explain basic networking concepts (LAN, IP addressing, topology), set up a small wired or
+                            wireless network, configure basic network settings, perform connectivity testing (ping, file
+                            sharing, internet access), and submit a simple network documentation sheet with
+                            diagram and results.
+
+                       ●​ Group Performance Task: “Mini Network Deployment: The Campus IT Challenge”
+                          o​ Collaboratively design, deploy, and test a working computer network while applying
+                             networking concepts and proper documentation.
+                          o​ In groups of 3–5, assign roles (network planner, installer, configurator, tester,
+                             documenter), discuss networking concepts, design a simple network layout, set up the
+                             network (router/switch configuration and connections), conduct connectivity tests, and
+                             present a network diagram with test results and recommendations.
+Performance Standard   The learners perform the setting up of a computer server.
+
+Content Standard       The learners demonstrate an understanding of the principles of setting up a computer network
+         10              ●​ Discuss the concepts of server          Connectivity Checkpoint Challenge
+                            management                              o​ Apply connectivity testing techniques to verify
+                                                                       network performance and reliability.
+                                                                    o​ Conduct connectivity tests using network tools,
+                                                                       analyze results, and identify any connection
+                                                                       issues encountered.
+                                                                    Document Like a Network Pro
+                                                                    ○​ Demonstrate professional reporting of network
+
+
+                                                                                                               Page 9 of 22
+                                                                                                 Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                                                           testing procedures and outcomes.
+                                                        ○​ Prepare a structured documentation report
+                                                           detailing connectivity test results, issues found,
+                                                           corrective actions, and recommendations.
+                                         2nd TERM
+         1-2     ●​ Perform server installation         Server Setup Mission Control
+                                                         o​ Apply server installation and configuration
+                                                            skills to deploy a functional network operating
+                                                            system.
+                                                         o​ Install a network operating system, explore
+                                                            Server Manager interface, and perform initial
+                                                            configurations including basic server roles
+                                                            setup.
+                                                        Build Your First Enterprise Server
+                                                         o​ Demonstrate understanding of server roles
+                                                            and management through hands-on
+                                                            deployment.
+                                                         o​ Install and configure a server using Server
+                                                            Manager, assign appropriate roles and
+                                                            features, and document the setup process and
+                                                            purpose of each configuration.
+         3-4     ●​ Perform installation of Active      Domain Architect Challenge
+                    Directory Domain Services            o​ Apply ADDS concepts by organizing directory
+
+
+                                                                                                   Page 10 of 22
+                                                                                     Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week         Learning Competency                            Suggested Activities
+                   (ADDS)                                   objects into a structured domain environment.
+                                                         o​ Install ADDS, create Organizational Units
+                                                            (OUs), and organize users and groups based
+                                                            on a given organizational structure.
+                                                        Build Your Digital Organization”
+                                                         o​ Demonstrate practical ADDS deployment
+                                                            through user and group management.
+                                                         o​ Set up a domain environment by creating
+                                                            OUs, adding user accounts, assigning groups,
+                                                            and documenting the purpose of each object
+                                                            and attribute.
+         5-6     ●​ Perform installation of Domain      DNS Builder Quest
+                    Name System (DNS) services           o​ Apply DNS concepts by installing and
+                                                            configuring name resolution services.
+                                                         o​ Install DNS services on a server and
+                                                            configure forward and reverse lookup zones
+                                                            based on a given network scenario.
+                                                        Name Resolution Detective
+                                                         o​ Demonstrate understanding of DNS
+                                                            functionality through configuration and
+                                                            testing.
+                                                         o​ Set up DNS, create forward and reverse
+                                                            zones, then test name-to-IP and IP-to-name
+
+
+
+                                                                                                Page 11 of 22
+                                                                                  Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                            Suggested Activities
+
+                                                            resolution and document the results.
+
+
+         7-8     ●​ Perform installation and             IP Auto-Assign Lab
+                    configuration of Dynamic Host         o​ Apply DHCP concepts by installing and
+                    Configuration Protocol (DHCP)            configuring automated IP address distribution.
+                    services                              o​ Install DHCP services and configure a working
+                                                             scope including IP range, subnet mask,
+                                                             exclusions, and lease duration for a sample
+                                                             network.
+                                                         DHCP Deployment Challenge
+                                                          o​ Demonstrate hands-on DHCP setup and
+                                                             configuration for efficient network
+                                                             management.
+                                                          o​ Set up and configure a DHCP server, define
+                                                             scope settings, test client IP assignment, and
+                                                             document the configuration process and
+                                                             results.
+        9-10     ●​ Perform installation and             Centralized Storage Setup Challenge
+                    configuration of File and             o​ Apply file and storage service concepts by
+                    Storage Services                         deploying a centralized file server.
+                                                          o​ Install File and Storage Services, configure
+                                                             File Server Resource Manager, and set up
+                                                             shared folders with folder redirection and
+
+
+                                                                                                   Page 12 of 22
+                                                                                     Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                            Suggested Activities
+                                                             network drive mapping.
+                                                         Enterprise File Server Build-Off
+                                                          o​ Demonstrate practical configuration of file
+                                                             storage management in a network
+                                                             environment.
+                                                          o​ Install and configure a file server, apply
+                                                             storage management policies using File
+                                                             Server Resource Manager, implement folder
+                                                             redirection, and map network drives for client
+                                                             access.
+
+                                        3rd TERM
+         1-3     ●​ Perform installation and             IIS Server Setup Sprint”
+                    configuration of web servers          o​ Apply web server concepts by installing and
+                    Internet Information Services            configuring Internet Information Services.
+                    (IIS).                                o​ Install IIS on a server, explore its architecture
+                                                             and core components, and enable key
+                                                             features for basic web hosting.
+                                                         Host Your First Website Challenge
+                                                          o​ Demonstrate practical IIS configuration for
+                                                             web service deployment.
+                                                          o​ Configure IIS to host a simple website,
+                                                             document the use of core components, and
+                                                             highlight enabled features that support web
+
+
+
+                                                                                                   Page 13 of 22
+                                                                                     Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                            Suggested Activities
+                                                             services.
+          4      ●​ Perform installation of print and   Printer Setup Challenge
+                    document services                    o​ Apply printer deployment concepts by
+                                                            configuring printers for network or local use.
+                                                         o​ Install and deploy a printer on a network or
+                                                            workstation, configure settings, and perform
+                                                            a test print to verify functionality.
+                                                        Document Delivery Lab
+                                                         o​ Demonstrate practical printer deployment and
+                                                            document management skills.
+                                                         o​ Set up multiple printers, assign shared access
+                                                            to users, manage printer properties, and
+                                                            document the deployment process for future
+                                                            reference
+
+          5      ●​ Perform installation of remote      Remote Access Lab
+                    desktop services                      o​ Apply Remote Desktop Services concepts by
+                                                             installing and configuring a functional remote
+                                                             access system.
+                                                          o​ Install Remote Desktop Services, set up a
+                                                             Remote Desktop Session Host, and connect a
+                                                             client to verify remote access functionality.
+
+                                                        Gateway to the Cloud Challenge
+
+
+                                                                                                  Page 14 of 22
+                                                                                    Last Updated June 19, 2026
+Budget of Work          Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week                Learning Competency                              Suggested Activities
+                                                                   o​ Demonstrate understanding of different RDS
+                                                                      types and their deployment scenarios.
+                                                                   o​ Configure Remote Desktop Web Access and
+                                                                      Remote Desktop Gateway, test access from a
+                                                                      remote client, and document the setup and
+                                                                      differences between the RDS types.
+
+
+                    ●​ Individual Performance Task: Enterprise Server Build: The One-Admin Deployment
+                       Challenge
+                       o​ Demonstrate comprehensive server management skills by deploying and configuring a
+                          fully functional Windows Server environment with core network services.
+                       o​ Explain key server management concepts, install a Windows Server OS (physical or
+                          virtual), configure Active Directory Domain Services (ADDS), install and configure DNS
+                          and DHCP, set up File and Storage Services with shared folders, deploy IIS web server,
+                          install Print and Document Services, enable Remote Desktop Services, then document the
+Suggested                 configuration process and test results.
+Performance Tasks
+                    ●​ Group Performance Task: Corporate IT Simulation: Full Network Infrastructure
+                       Deployment
+                       o​ Collaboratively design, install, and configure a complete enterprise server infrastructure
+                          following proper server management principles.
+                       o​ In groups of 4–6, assign roles (Server Administrator, ADDS/DNS Specialist, DHCP & File
+                          Services Manager, Web & IIS Administrator, Security & RDS Officer, Documentation Lead),
+                          discuss server management concepts, install and configure Windows Server and required
+                          roles (ADDS, DNS, DHCP, File Services, IIS, Print Services, RDS), conduct functionality
+                          testing (domain join, IP assignment, file sharing, web access, remote login), and submit a
+
+
+                                                                                                           Page 15 of 22
+                                                                                             Last Updated June 19, 2026
+Budget of Work             Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week                   Learning Competency                              Suggested Activities
+                            complete infrastructure documentation report with diagrams and service validation
+                            results.
+
+
+
+                       The learners perform the process of troubleshooting, repairing and maintaining computer
+Performance Standard
+                       systems, networks and servers.
+                       The learners demonstrate an understanding of the principles of troubleshooting, repairing and
+Content Standard
+                       maintaining computer systems, network and servers
+          6              ●​ Perform troubleshooting and            PC & Laptop Doctor Challenge
+                            repairs of computer network              o​ Apply troubleshooting techniques to identify
+                                                                        and resolve hardware and software issues.
+                                                                     o​ Diagnose a malfunctioning computer or
+                                                                        laptop, identify hardware/software problems
+                                                                        (compatibility, display, power, overheating,
+                                                                        performance, hard drive), and perform the
+                                                                        necessary repairs or replacements.
+
+                                                                   Upgrade & Fix Lab
+                                                                     o​ Demonstrate hands-on repair and upgrade
+                                                                        skills for laptops and desktops.
+                                                                     o​ Perform laptop hardware
+                                                                        replacements/upgrades (LCD, keyboard, RAM,
+                                                                        hard drive, battery), resolve software issues
+
+
+
+                                                                                                             Page 16 of 22
+                                                                                               Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                                                            (OS, drivers, applications, viruses/malware),
+                                                            and document all troubleshooting steps.
+          7      ●​ Perform troubleshooting and        Network Detective Challenge
+                    repairs of computer network          o​ Apply troubleshooting techniques to identify
+                                                            and resolve common network problems.
+                                                         o​ Investigate a simulated network with issues
+                                                            like no internet, slow connection, or Wi-Fi
+                                                            failure, use commands like Ping, IP Config,
+                                                            Traceroute, Netstat, and NSlookup to
+                                                            diagnose, and document the findings.
+                                                       Connectivity Rescue Lab
+                                                         o​ Demonstrate hands-on network repair and
+                                                            analysis skills using command-line tools.
+                                                         o​ Perform network connectivity checks, identify
+                                                            causes of network issues, apply corrective
+                                                            actions, and create a report showing the
+                                                            troubleshooting process and resolution steps.
+         8-9     ●​ Perform troubleshooting and        Server Crisis Simulation
+                    repairs of computer server           o​ Apply troubleshooting techniques to diagnose
+                                                            and resolve server-related problems.
+                                                         o​ Investigate a simulated server experiencing
+                                                            network outages, DNS issues, high traffic,
+                                                            NOS errors, or application errors, identify the
+
+
+
+                                                                                                  Page 17 of 22
+                                                                                    Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week         Learning Competency                            Suggested Activities
+                                                            root causes, and implement corrective
+                                                            actions.
+
+                                                       Secure & Stabilize Lab
+                                                         o​ Demonstrate practical server repair while
+                                                            addressing performance and security
+                                                            concerns.
+                                                         o​ Analyze a server environment for
+                                                            performance bottlenecks and security
+                                                            vulnerabilities, apply troubleshooting steps to
+                                                            fix errors, optimize operations, and document
+                                                            the process
+                 ●​ Perform maintenance of             Total System Tune-Up Challenge
+                    computer systems                    o​ Apply comprehensive maintenance techniques
+                                                           to keep a computer system healthy and
+                                                           optimized.
+                                                        o​ Perform hardware cleaning and checks, update
+                                                           the operating system and software, uninstall
+                                                           unused programs, and optimize system
+                                                           performance using startup management and
+                                                           resource monitoring.
+
+                                                       Data & Security Rescue Lab
+
+
+
+                                                                                                  Page 18 of 22
+                                                                                    Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week         Learning Competency                            Suggested Activities
+                                                         o​ Demonstrate practical maintenance of data
+                                                            integrity and system security.
+                                                         o​ Conduct data maintenance tasks such as
+                                                            backups, disk cleanup, defragmentation, and
+                                                            check disk; update antivirus software, change
+                                                            passwords, and document all steps taken.
+                 ●​ Perform maintenance of             Network Health Check Challenge”
+                    computer networks                   o​ Apply network monitoring and optimization
+                                                           techniques to maintain peak network
+                                                           performance.
+                                                        o​ Continuously monitor a network, analyze
+                                                           performance data, identify bottlenecks, and
+                                                           implement optimization strategies while
+                                                           documenting the results.
+                                                       Network Care & Security Lab
+                                                        o​ Demonstrate hands-on network maintenance
+                                                           including hardware, software, and security
+                                                           management.
+                                                        o​ Inspect and clean network hardware, update
+                                                           firmware and software, perform necessary
+                                                           hardware upgrades, ensure security measures
+                                                           are active, and record all maintenance actions.
+
+
+
+
+                                                                                                 Page 19 of 22
+                                                                                   Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                 ●​ Perform maintenance of             Server Performance Watch
+                    computer servers                    o​ Apply server monitoring and optimization
+                                                           techniques to ensure efficient operations.
+                                                        o​ Monitor server performance using available
+                                                           tools, analyze usage trends, identify
+                                                           bottlenecks, and implement performance
+                                                           optimization measures while documenting the
+                                                           results.
+                                                       Secure & Backup Lab
+                                                        o​ Demonstrate comprehensive server
+                                                           maintenance including hardware, software,
+                                                           security, and data protection.
+                                                        o​ Inspect and maintain server hardware, update
+                                                           server software, implement security measures,
+                                                           perform backups, and record all maintenance
+                                                           procedures for future reference.
+         10      ●​ Prepare documentation and          Service Order Detective
+                    reporting on maintenance of         o​ Apply documentation skills by accurately
+                    computer systems, servers, and         completing job service order forms.
+                    networks.
+                                                        o​ Fill out job service order forms or checklists for
+                                                          simulated computer servicing tasks, ensuring
+                                                          all relevant details are recorded correctly.
+                                                       Job Report Challenge
+
+
+
+                                                                                                  Page 20 of 22
+                                                                                     Last Updated June 19, 2026
+Budget of Work    Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week          Learning Competency                           Suggested Activities
+                                                         o​ Demonstrate proper reporting of computer
+                                                            servicing activities and service types.
+                                                         o​ Prepare a comprehensive report summarizing
+                                                            the types of job orders completed, the services
+                                                            performed, and observations or
+                                                            recommendations for each task.
+                 ●​ Develop a business plan            Market Explorer Challenge
+                    proposal                            o​ Apply market analysis techniques to identify
+                                                           business opportunities in computer system
+                                                           servicing.
+                                                        o​ Conduct a market analysis for a proposed
+                                                           computer servicing business, identify target
+                                                           customers, competitors, and demand trends,
+                                                           and present your findings.
+                                                       SWOT & Feasibility Lab
+                                                        o​ Demonstrate strategic planning by analyzing
+                                                           strengths, weaknesses, opportunities, and
+                                                           threats, and assessing feasibility.
+                                                        o​ Create a SWOT analysis and feasibility study
+                                                           for your proposed computer servicing business,
+                                                           including financial, technical, and operational
+                                                           considerations, and document your
+                                                           recommendations
+
+
+
+                                                                                                  Page 21 of 22
+                                                                                    Last Updated June 19, 2026
+Budget of Work          Grade 11 | Tech-Pro: Computer Systems Servicing
+
+
+
+        Week                Learning Competency                               Suggested Activities
+
+                    ●​ Individual Performance Task: Fix, Maintain & Monetize: The Solo IT Service Pro
+                       Challenge
+                        o​ Demonstrate advanced CSS competence by diagnosing, repairing, maintaining computer
+                           systems, networks, and servers, documenting findings, and proposing a simple IT
+                           service business plan.
+                              o​ Diagnose and troubleshoot assigned computer, network, and server issues;
+                                 perform necessary repairs and preventive maintenance; complete a detailed
+                                 service    and     maintenance      report   (problems,     solutions, tools used,
+                                 recommendations); then develop a short business plan proposal outlining services
+                                 offered, target clients, pricing strategy, and projected income.
+Suggested
+Performance Tasks
+                    ●​ Group Performance Task: TechCare Solutions: Full-Service IT Business Simulation
+                            o​ Collaboratively simulate an IT service company that performs troubleshooting,
+                               maintenance, documentation, and business planning for clients.
+                            o​ In groups of 4–6, assign roles (Hardware Technician, Network Specialist, Server
+                               Administrator, Maintenance Officer, Documentation Specialist, Business Manager),
+                               troubleshoot and repair given system/network/server scenarios, conduct
+                               preventive maintenance procedures, prepare a consolidated technical service
+                               report, and develop a professional IT service business plan including market
+                               analysis, service packages, pricing, and sustainability strategy, then present to the
+                               class as a client pitch.
+
+
+
+
+                                                                                                          Page 22 of 22
+                                                                                             Last Updated June 19, 2026
+

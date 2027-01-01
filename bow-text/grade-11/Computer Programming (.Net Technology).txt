@@ -1,0 +1,1125 @@
+               Page 1 of 33
+Last Updated June 19, 2026
+                                         TECHNICAL-PROFESSIONAL
+                           ICT SUPPORT AND COMPUTER PROGRAMMING TECHNOLOGIES
+                                                Grade 11
+
+                                               Three-Term Budget Of Work
+                                               For Learning Competencies
+
+Please note that each Tech-Pro elective is completed within three terms if delivered at Grade 11.
+
+Elective                    Computer Programming (.Net Technology)
+
+Prerequisite                None
+
+                                                          1st TERM
+
+Performance Standard        The learners create a web portfolio using Hyper Text Mark-Up Language (HTML).
+
+                            The learners demonstrate an understanding of fundamental concepts and principles of syntax
+Content Standard            and elements in Hyper Text Mark-Up Language (HTML) and the properties and values used in
+                            Cascading Style Sheet (CSS) in developing and designing a website.
+
+
+           Week                      Learning Competency                               Suggested Activities
+             1                 ●​ Discuss the HTML fundamentals         ●​ HTML Time Traveler: Build the Web Timeline
+                                                                           o​ Explore HTML versions, roles, and web editors
+                                                                              by creating a simple interactive webpage
+                                                                              timeline.
+                                                                           o​ Students research HTML versions, explain the
+                                                                              role of HTML in web development, and use a
+                                                                              web editor to create a webpage timeline
+
+
+                                                                                                                    Page 1 of 33
+                                                                                                     Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                 showcasing the evolution of HTML.
+                                                           ●​ Code & Create: My First Web Page Challenge
+                                                              o​ One-liner Objective:​
+                                                                 Apply HTML fundamentals by designing a basic
+                                                                 webpage using a web editor.
+                                                              o​ How:​
+                                                                 Students use a web editor to build a personal
+                                                                 webpage that demonstrates basic HTML
+                                                                 structure while explaining the purpose and
+                                                                 importance of HTML in modern websites.
+                     ●​ Use paragraph formatting           ●​ Paragraph Power: Text Styling Challenge
+                        elements                             o​ Apply HTML paragraph formatting elements to
+                                                                 create clear and visually organized webpage
+                                                                 text.
+                                                             o​ Students create a webpage using paragraph
+                                                                 tags and formatting elements such as bold,
+                                                                 italic, underline, line breaks, and alignment to
+                                                                 enhance text presentation.
+                                                           ●​ Web Writer’s Studio
+                                                              o​ Use HTML paragraph formatting elements to
+                                                                 design an attractive and readable content
+                                                                 page.
+                                                              o​ Students design a short article webpage using
+                                                                 different paragraph formatting tags to improve
+
+
+
+                                                                                                        Page 2 of 33
+                                                                                          Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                readability, emphasis, and layout.
+                     ●​ Apply list attributes and values   ●​ List Master: Organize the Web
+                        in web page designs                   o​ Apply HTML list types, attributes, and values to
+                                                                 create organized webpage content.
+                                                              o​ Students create a webpage using ordered,
+                                                                 unordered, and descriptive lists, then
+                                                                 customize appearance using different list
+                                                                 attributes and values.
+                                                           ●​ Smart Menu Maker
+                                                              o​ Use HTML lists with proper attributes and
+                                                                 values to design a clear and attractive web
+                                                                 menu.
+                                                              o​ Students design a navigation menu or checklist
+                                                                 webpage using various HTML lists and modify
+                                                                 styles through attributes and values for better
+                                                                 presentation.
+          2          ●​ Create HTML documents with         ●​ Media Magic: Bring Webpages to Life
+                        multimedia elements                   o​ Apply HTML multimedia elements by
+                                                                 embedding images, videos, and audio into a
+                                                                 webpage.
+                                                              o​ How:​
+                                                                 Students create a themed webpage that
+                                                                 includes an image gallery, embedded video,
+                                                                 and background or playable audio using proper
+
+
+                                                                                                       Page 3 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                 HTML tags.
+                                                           ●​ Interactive Showcase: My Multimedia Page
+                                                              o​ Use HTML multimedia features to design an
+                                                                 engaging and interactive web page.
+                                                              o​ Students design a personal or promotional
+                                                                 webpage using images, video clips, and audio
+                                                                 elements to enhance user experience and
+                                                                 presentation.
+                     ●​ Use table elements, attributes,    ●​ Table Titan: Data Grid Challenge
+                        and values in designing web          o​ Apply HTML table elements, attributes, and
+                        pages                                   values to organize information in a structured
+                                                                webpage layout.
+                                                             o​ Students create a webpage table containing
+                                                                sample data, then enhance it using rows,
+                                                                columns, borders, spacing, alignment, and
+                                                                other table attributes.
+                                                           ●​ Schedule Maker: Web Table Designer
+                                                             o​ Use HTML table elements and attributes to
+                                                                design a clear and attractive schedule or
+                                                                planner page.
+                                                             o​ Students build a class schedule or event
+                                                                planner using HTML tables and customize it
+                                                                with proper attributes and values for
+                                                                readability.
+
+
+
+                                                                                                      Page 4 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                     ●​ Create hyperlinks between web      ●​ Link Quest: Connect the Web
+                        pages                                 o​ Apply HTML link tags to connect webpages and
+                                                                 online resources.
+                                                              o​ Create a webpage with text and image links
+                                                                 that open internal pages and external websites.
+                                                           ●​ Navigation Builder
+                                                             o​ Use HTML links to design a simple website
+                                                                 navigation menu.
+                                                             o​ Build a multi-page mini website using
+                                                                 hyperlinks to connect each page.
+          3          ●​ Use frames in designing web        ●​ Frame Fusion: Multi-View Web Design
+                        pages                                o​ Apply HTML frames to organize multiple
+                                                                webpage contents within a single browser
+                                                                window.
+                                                             o​ Create a framed webpage with separate
+                                                                sections for navigation, content, and header.
+                                                           ●​ Split Screen Web Builder”
+                                                             o​ Use HTML frames to design a structured and
+                                                                easy-to-navigate webpage layout.
+                                                             o​ Build a webpage using frames to display linked
+                                                                pages simultaneously in different sections.
+                     ●​ Create HTML form web pages         ●​Form Factory: Build a Smart Input Page”
+                        and provide fields where user       o​ Apply HTML form elements to collect user
+                        can enter data                         information through a webpage.
+
+
+                                                                                                      Page 5 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                          Suggested Activities
+                                                            o​ Create an HTML form with text fields, buttons,
+                                                               checkboxes, and dropdown menus for user
+                                                               input.
+                                                           ●​Survey Creator Challenge”
+                                                            o​ Use HTML forms to design an interactive online
+                                                               survey or registration page.
+                                                            o​ Build a simple survey or registration form using
+                                                               different HTML input elements and submit
+                                                               buttons.
+                     ●​ Perform installation of            ●​ IDE Setup Sprint”
+                        Integrated Development              o​ Apply system requirements and installation
+                        Environment (IDE) application          procedures to successfully set up an Integrated
+                                                               Development Environment (IDE).
+                                                            o​ Check computer specifications and install the
+                                                               assigned IDE following the correct setup
+                                                               procedures.
+                                                           ●​ Tech Ready: Development Environment
+                                                              Challenge”
+                                                            o​ Demonstrate proper IDE installation and
+                                                               configuration for programming development.
+                                                            o​ Install and configure an IDE, then document
+                                                               the system requirements and installation steps
+                                                               performed.
+          4          ●​ Discuss Cascading Style Sheet      ●​ Style Surge: CSS Makeover Challenge
+
+
+                                                                                                      Page 6 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                        (CSS) fundamentals                    o​ Apply CSS fundamentals by using proper
+                                                                 syntax to enhance webpage design and
+                                                                 appearance.
+                                                              o​ Create a simple webpage and apply CSS styles
+                                                                 to change colors, fonts, spacing, and layout.
+                                                           ●​ Design It with CSS
+                                                              o​ One-liner Objective:​
+                                                                 Demonstrate understanding of CSS definition,
+                                                                 role, and syntax through webpage styling.
+                                                              o​ How:​
+                                                                 Develop a styled webpage using basic CSS
+                                                                 rules and explain how CSS improves web
+                                                                 presentation.
+
+
+                     ●​ Apply the different CSS            ●​ Selector Showdown: Class vs ID
+                        Selectors                             o​ Apply CSS class and ID selectors to style
+                                                                 webpage elements effectively.
+                                                              o​ Create a webpage using class and ID selectors
+                                                                 to apply different styles to specific elements.
+                                                           ●​ Style Target Challenge
+                                                             o​ Use CSS selectors to control and customize
+                                                                 webpage design.
+                                                             o​ Design a webpage that demonstrates the
+                                                                 proper use of class and ID selectors for
+
+
+
+                                                                                                       Page 7 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week                     Learning Competency                              Suggested Activities
+                                                                         formatting text and layout.
+                         ●​ Individual Performance Task: Web Developer Bootcamp: From HTML to CSS
+                            Mastery
+                            o​ Apply HTML fundamentals, multimedia, tables, links, frames, forms, IDE setup,
+                               and CSS selectors to create a fully functional styled website.
+                            o​ Install and configure an IDE, then create a multi-page website using HTML elements
+Suggested Performance          (paragraphs, lists, multimedia, tables, links, frames, and forms) and enhance its design
+                               using CSS fundamentals and selectors (class and ID).
+Tasks
+                         ●​ Individual Performance Task: Mini Web Agency Challenge: Build, Style, and Deploy
+                            o​ Collaboratively design and develop a complete interactive website using HTML structure
+                               and CSS styling principles.
+                            o​ In groups, act as a web development team to plan, build, and style a website using HTML
+                               fundamentals, multimedia, tables, links, frames, forms, and CSS selectors, then present
+                               the finished project.
+Performance Standard     The learners create a web portfolio applying Cascading Style Sheet (CSS) rules.
+                         The learners demonstrate an understanding of fundamental principles, syntax, and the
+Content Standard         properties and values of Cascading Style Sheet (CSS) rule in designing and developing
+                         interactive webpages.
+          5                ●​ Apply CSS text, font, and color        ●​ Style Studio: Text Makeover Challenge
+                              in designing web pages                  o​ Apply CSS text, font, and color properties to
+                                                                         enhance webpage readability and design.
+                                                                      o​ Create a webpage and use CSS to change text
+                                                                         styles, font families, sizes, and colors to
+                                                                         improve visual presentation.
+                                                                    ●​Brand Page Builder
+
+
+
+                                                                                                               Page 8 of 33
+                                                                                                 Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                              Suggested Activities
+                                                                o​ Use CSS typography and color styling to design
+                                                                   a themed and visually appealing webpage.
+                                                                o​ Design a simple brand or profile webpage and
+                                                                   apply consistent fonts, text formatting, and
+                                                                   color schemes using CSS.
+                     ●​ Apply CSS gradient and opacity      ●​ Gradient Glow-Up Challenge”
+                                                             o​ Apply CSS gradients and opacity to create
+                                                                 visually appealing webpage designs.
+                                                             o​ Design a webpage section using gradient
+                                                                 backgrounds and opacity effects for images,
+                                                                 text, or containers.
+                                                           ●​ Transparent Trends: Modern Web Styling
+                                                              o​ Use CSS gradient and opacity properties to
+                                                                 enhance webpage depth and visual effects.
+                                                              o​ Create a themed webpage applying linear or
+                                                                 radial gradients and opacity settings to
+                                                                 improve design presentation.
+                     ●​ Create layouts of web pages        ●​     Boxed Up: The CSS Layout Challenge
+                        using the CSS box model                 o​ Apply the CSS box model to organize webpage
+                                                                   elements using margin, border, padding, and
+          6                                                        content properties.
+                                                                o​ Create a webpage layout and style different
+                                                                   sections using box model properties for spacing
+                                                                   and alignment.
+
+
+                                                                                                         Page 9 of 33
+                                                                                           Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                           ●​ Spacing Master: Build the Perfect Web
+                                                              Layout
+                                                             o​ Use the CSS box model to create balanced and
+                                                                visually structured webpage designs.
+                                                             o​ Design a simple webpage and adjust margins,
+                                                                padding, borders, and sizes to improve layout
+                                                                presentation.
+                     ●​ Use the CSS list and link          ●​ Link & List Designer Challenge
+                        properties and values in             o​ Apply CSS list and link properties to create
+                        creating web pages                       organized and interactive webpage navigation.
+                                                             o​ Create a webpage menu using lists and style
+                                                                 links with colors, hover effects, and formatting
+                                                                 using CSS.
+                                                           ●​ Smart Navigation Builder
+                                                              o​ Use CSS to enhance lists and hyperlinks for a
+                                                                 user-friendly web interface.
+                                                              o​ Design a navigation page using styled lists and
+                                                                 customized links for better readability and
+                                                                 interaction.
+          7          ●​ Utilizes CSS Z-index, position,    ●​ Gallery Grid Genius
+                        float properties and values in        o​ Apply CSS techniques to design a structured
+                        designing web pages                      and visually appealing image gallery layout.
+                                                              o​ Create an image gallery webpage using CSS
+                                                                 grid or flexbox to properly arrange and style
+
+
+                                                                                                       Page 10 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                 images.
+                                                           ●​ Visual Showcase Builder
+                                                              o​ Use CSS styling to create an interactive and
+                                                                 responsive image gallery webpage.
+                                                              o​ Design a themed gallery with images and apply
+                                                                 CSS effects such as hover, spacing, and
+                                                                 alignment for presentation.
+                     ●​ Create web pages with a CSS        ●​ Hover Hero: Interactive Style Challenge
+                        image gallery                         o​ Apply CSS pseudo-classes to create interactive
+                                                                 and responsive webpage elements.
+                                                              o​ Create a webpage and use pseudo-classes like
+                                                                 :hover, :active, and :focus to add interactive
+                                                                 effects to buttons, links, and text elements.
+                                                           ●​ Detail Enhancer: Pseudo Magic Web Design
+                                                              o​ Use CSS pseudo-elements to enhance webpage
+                                                                 content and visual presentation.
+                                                              o​ Design a webpage and apply ::before and
+                                                                 ::after pseudo-elements to add decorative
+                                                                 content and improve styling without changing
+                                                                 the HTML structure.
+          8          ●​ Apply CSS pseudo class and         ●​ Hover Hero: Interactive Style Challenge
+                        elements                              o​ Apply CSS pseudo-classes to create interactive
+                                                                 and responsive webpage elements.
+                                                              o​ Create a webpage and use pseudo-classes like
+
+
+                                                                                                      Page 11 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                                 :hover, :active, and :focus to add interactive
+                                                                 effects to buttons, links, and text elements.
+                                                           ●​ “Detail Enhancer: Pseudo Magic Web
+                                                              Design”
+                                                              o​ Use CSS pseudo-elements to enhance webpage
+                                                                 content and visual presentation.
+                                                              o​ Design a webpage and apply ::before and
+                                                                 ::after pseudo-elements to add decorative
+                                                                 content and improve styling without changing
+                                                                 the HTML structure.
+                     ●​ Apply CSS flexbox layout and       ●​ Flex Master: Responsive Layout Builder
+                        media queries in web designs        o​ Apply CSS Flexbox to create flexible and
+                                                                well-aligned webpage layouts.
+                                                            o​ Create a webpage layout using Flexbox to
+                                                                arrange items in rows and columns with proper
+                                                                alignment and spacing.
+                                                           ●​ Responsive Web Hero: Mobile-Ready
+                                                              Design Challenge
+                                                             o​ Use CSS Flexbox and media queries to design a
+                                                                responsive webpage for different screen sizes.
+                                                             o​ Design a webpage and apply media queries to
+                                                                adjust layout, font size, and structure for
+                                                                mobile, tablet, and desktop views.
+          9          ●​ Create responsive websites          ●​ Responsive Grid Master: Build the Adaptive
+
+
+                                                                                                      Page 12 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                        using CSS Responsive Web               Page
+                        Development (RWD) Layouts            o​ Apply RWD principles using CSS grid, media
+                                                                queries, images, and videos to create a
+                                                                responsive webpage layout.
+                                                             o​ Design a webpage using grid view and media
+                                                                queries, integrating properly sized images and
+                                                                videos that adjust across different screen sizes.
+                                                            ●​ Mobile-First Web Designer: Framework &
+                                                               Template Challenge
+                                                             o​ Use responsive web design frameworks and
+                                                                templates to build a mobile-friendly website
+                                                                layout.
+                                                             o​ Create a responsive webpage using a CSS
+                                                                framework or template, integrating images,
+                                                                videos, and layout adjustments for different
+                                                                devices.
+         10         ●​ Discuss the fundamentals of         ●​ JS Time Capsule: Code Through History
+                       JavaScript                            o​ Understand the history, versions, and basic
+                                                                syntax of JavaScript through simple webpage
+                                                                integration.
+                                                             o​ Create a webpage presenting JavaScript history
+                                                                and versions, and include sample scripts
+                                                                demonstrating syntax and comments.
+
+
+
+
+                                                                                                       Page 13 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                              Suggested Activities
+                                                           ●​    First Script Lab: Hello JavaScript
+                                                                o​ Apply JavaScript syntax and comments to
+                                                                   create a basic working script in a webpage.
+                                                                o​ Write a simple JavaScript program embedded
+                                                                   in HTML that uses correct syntax and
+                                                                   comments to display output or messages.
+                    ●​ Demonstrate the structures of       ●​ Logic Builder: From Idea to Flow
+                       statements, algorithm,                o​ Apply statements, algorithms, flowcharts, and
+                       flowchart, and pseudocode                pseudocode to design clear program logic.
+                                                             o​ Create a step-by-step algorithm, convert it into
+                                                                pseudocode, and draw a flowchart for a given
+                                                                problem, then express it using basic
+                                                                programming statements.
+                                                           ●​ Code Planner Challenge: Visual to Text
+                                                              Logic
+                                                             o​ Use flowcharts, pseudocode, and algorithms to
+                                                                develop structured problem-solving solutions.
+                                                             o​ Design a solution for a real-life problem by
+                                                                   creating a flowchart, writing pseudocode, and
+                                                                   translating it into logical programming
+                                                                   statements.
+         11          ●​ Apply variables, data types, and   ●​     Code Starter: Variables in Action
+                        functions in creating web               o​ Apply variables, data types, and functions to
+                        applications                               build simple working JavaScript programs.
+
+
+                                                                                                          Page 14 of 33
+                                                                                            Last Updated June 19, 2026
+Budget of Work      Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week                    Learning Competency                             Suggested Activities
+                                                                   o​ Create a program that uses different variables
+                                                                      and data types, then define and call functions
+                                                                      to process and display results.
+                                                                  ●​ Function Builder Challenge
+                                                                   o​ Use variables, data types, and functions to
+                                                                      solve basic computational problems.
+                                                                   o​ How:​
+                                                                      Design a JavaScript program that accepts
+                                                                      inputs using variables, applies correct data
+                                                                      types, and processes them using functions to
+                                                                      produce output.
+                        ●​ Individual Performance Task: “Full Stack Front-End Builder: Design to Logic
+                           Challenge”
+                         o​ Apply CSS styling, responsive design, and JavaScript fundamentals to create a fully
+                            functional and interactive web application.
+                         o​ Design a complete responsive website using CSS (text, fonts, colors, gradients, box
+                            model, lists, links, positioning, flexbox, grid, pseudo-classes, image gallery, and media
+Suggested Performance       queries). Then integrate JavaScript basics using variables, data types, functions, and
+                            apply structured problem-solving using algorithm, pseudocode, flowchart, and
+Tasks
+                            statements.
+
+                        ●​ Group Individual Performance Task: “Web Development Studio: Build, Style, and
+                           Program”
+                         o​ Collaboratively design and develop a responsive, interactive website integrating CSS
+                             design systems and JavaScript logic.
+                         o​ In groups, plan and build a responsive website using CSS (layout, styling, flexbox, grid,
+
+
+
+                                                                                                             Page 15 of 33
+                                                                                               Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week                     Learning Competency                            Suggested Activities
+                              RWD, and effects) and enhance it with JavaScript using variables, data types, and
+                              functions. Document the system logic using flowcharts, pseudocode, and algorithms, then
+                              present the working prototype.
+                                                    2nd TERM
+Performance Standard    The learners create a web application project using JavaScript and C# programming language.
+                        Demonstrate an understanding of the principles of web responsive development by using
+Content Standard
+                        JavaScript functions and C# programming language.
+          1                ●​ Use JavaScript operators in         ●​ Operator Arena: JS Math Challenge
+                              problem solving                         o​Apply JavaScript operators to perform
+                                                                        calculations and solve logical expressions in
+                                                                        web programs.
+                                                                      o​Create a simple JavaScript program that uses
+                                                                        arithmetic, comparison, and logical operators
+                                                                        to compute results and display outputs on a
+                                                                        webpage.
+                                                                   ●​ Decision Maker: Interactive JS Logic
+                                                                      Builder”
+                                                                     o​ Use JavaScript operators to build interactive
+                                                                        decision-making web applications.
+                                                                     o​ Design a webpage that uses comparison and
+                                                                        logical operators to evaluate user inputs and
+                                                                        display different outcomes based on conditions.
+          2                ●​ Use event handlers and event          ●​ Event Trigger Lab: Make the Web React”
+
+
+
+                                                                                                              Page 16 of 33
+                                                                                                Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                        listeners in creating web            o​ Apply JavaScript events to create interactive
+                        applications                            and responsive web elements.
+                                                             o​ Create a webpage with buttons, inputs, and
+                                                                images that respond to events like click, hover,
+                                                                and keypress using JavaScript.
+                                                            ●​ Interactive Action Page: JS Event Designer
+                                                             o​ Use JavaScript events to build an interactive
+                                                                user-driven webpage.
+                                                             o​ Design a webpage that changes content or
+                                                                style based on user actions such as clicking
+                                                                buttons or typing in input fields.
+          3                                                 ●​ Logic Path Explorer: If-Else Adventure
+                                                             o​ Apply JavaScript control flow to make
+                                                                decisions using conditional statements in web
+                                                                applications.
+                                                             o​ Create a program that uses if-else and switch
+                      ●​ Use conditional and switch             statements to evaluate user input and display
+                         statements in creating web             different outcomes on a webpage.
+                         applications                       ●​ Decision Engine: Smart Web Response
+                                                               System
+                                                             o​ Use control flow structures to build interactive,
+                                                                decision-based web functionality.
+                                                             o​ Design a webpage that responds differently to
+                                                                user actions or inputs using nested conditions
+
+
+
+                                                                                                       Page 17 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+
+                                                               and logical branching.
+
+          4          ●​ Apply loops in creating a          ●​ Loop Lab: Repeat & Render
+                        program using while, do while,       o​ Apply JavaScript loops to generate repeated
+                        and for loops                           outputs and dynamic webpage content.
+                                                             o​ Create a webpage that uses for and while loops
+                                                                to display repeated numbers, text, or list items
+                                                                dynamically.
+                                                           ●​ Iteration Builder: Smart Repetition
+                                                              Challenge
+                                                             o​ Use JavaScript loops to automate repetitive
+                                                                tasks in web applications.
+                                                             o​ Design a webpage that uses loops to generate
+                                                                tables, menus, or patterns based on user input.
+          5          ●​ Use JavaScript arrays in            ●​ Array Adventure: Data Organizer
+                        creating a program                     Challenge”
+                                                             o​ Apply JavaScript arrays to store, manage, and
+                                                                display multiple data values in a webpage.
+                                                             o​ Create a webpage that uses arrays to organize
+                                                                and display lists such as names, products, or
+                                                                scores dynamically.
+                                                            ●​ Smart List Builder: Array in Action
+                                                             o​ Use JavaScript arrays to create interactive and
+                                                                dynamic web content.
+
+
+
+                                                                                                      Page 18 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                          Suggested Activities
+                                                             o​ Design a webpage that allows users to add,
+                                                                remove, or display items stored in an array
+                                                                using JavaScript.
+          6          ●​ Create objects to display the set   ●​ Object Explorer: Build Your Digital Profile
+                        of properties and values             o​ Apply JavaScript objects to organize and
+                                                                manage related data in web applications.
+                                                             o​ Create a webpage that uses JavaScript objects
+                                                                to store and display information such as
+                                                                profiles, products, or inventory details.
+                                                            ●​ Smart Object Creator: Interactive Data
+                                                               Challenge
+                                                             o​ Use JavaScript objects to create dynamic and
+                                                                interactive webpage content.
+                                                             o​ Design a webpage where users can input data
+                                                                that will be stored and displayed using
+                                                                JavaScript object properties and methods.
+
+
+          7          ●​ Apply Document Object Model         ●​ DOM Master: Control the Web Page
+                        (DOM) nodes in creating a web        o​ Apply DOM node manipulation to dynamically
+                        document                                change webpage content and structure.
+                                                             o​ Create a webpage that uses JavaScript DOM
+                                                               methods to add, edit, or remove elements
+                                                               based on user interaction.
+
+
+
+
+                                                                                                      Page 19 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                            ●​ Interactive Node Builder
+                                                            o​ Use DOM nodes to create responsive and
+                                                                interactive webpage features.
+                                                            o​ Design a webpage that dynamically creates
+                                                                and updates text, images, or list items using
+                                                                DOM node manipulation techniques.
+          8          ●​ Discuss the C# fundamentals         ●​ C# Origins to Output: First Code Challenge
+                                                             o​ Understand the history, features, and basic
+                                                                 structure of C# through simple program
+                                                                 creation.
+                                                             o​ Create a basic C# program demonstrating
+                                                                 proper syntax and structure, then present key
+                                                                 features and milestones of C# development.
+                                                            ●​ Build Your First C# App
+                                                              o​ Apply C# fundamentals to write and execute a
+                                                                 simple working program.
+                                                              o​ Develop a simple console application using
+                                                                 correct C# syntax, program structure, and
+                                                                 comments explaining its features.
+          9          ●​ Use C# data types, variables,      ●​ Data Detective: C# Variable Challenge
+                        strings, and constants in            o​ Apply C# data types, variables, strings, and
+                        creating a web application              constants in creating basic console programs.
+                                                             o​ Create a C# program that declares variables,
+                                                                uses different data types, manipulates strings,
+
+
+                                                                                                     Page 20 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                              Suggested Activities
+                                                                and applies constants in calculations or
+                                                                outputs.
+                                                           ●​ String & Variable Builder
+                                                             o​ Use C# variables, strings, and constants to
+                                                                develop interactive program outputs.
+                                                             o​ Design a console application that accepts user
+                                                                input, stores data in variables, processes
+                                                                strings, and displays formatted results.
+         10          ●​ Apply C# operators and             ●​    Decision Engine: C# Logic Builder
+                        decision making in problem              o​ Apply C# operators and decision-making
+                        solving                                    statements to control program flow.
+                                                                o​ Create a C# console program that uses
+                                                                   arithmetic, relational, and logical operators
+                                                                   with if-else or switch statements to make
+                                                                   decisions based on user input.
+
+
+
+                                                           ●​    Smart Choice System: If-Else Challenge
+                                                                o​ Use C# operators and conditional statements
+                                                                   to build interactive decision-based applications.
+                                                                o​ Design a program that evaluates user inputs
+                                                                   using operators and displays different outputs
+                                                                   using nested or multiple decision-making
+                                                                   conditions
+
+
+
+                                                                                                          Page 21 of 33
+                                                                                            Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                              Suggested Activities
+         11          ●​ Use the C# iteration statements    ●​     Loop Lab: Repeat the Logic
+                        in creating a web application           o​ Apply C# loops to automate repetitive tasks in
+                                                                   console applications.
+                                                                o​ Create a C# program that uses for, while, or
+                                                                   do-while loops to display repeated outputs such
+                                                                   as numbers, patterns, or lists.
+
+                                                           ●​     Iteration Challenge: Smart Counter System
+                                                                o​ Use C# iteration structures to solve problems
+                                                                   involving repeated computations.
+                                                                o​ Design a program that uses loops to calculate
+                                                                   totals, generate sequences, or process multiple
+                                                                   user inputs dynamically.
+
+                                             3rd TERM
+          1          ●​ Apply C# classes, methods and      ●​ Class Creator: Build Your First C# Blueprint
+                        structure in creating a web          o​ Apply C# classes, methods, and structures to
+                        application                             organize and execute program logic.
+                                                              o​ Create a C# program that defines a class with
+                                                                 attributes and methods, then use a structure to
+                                                                 organize related data and display outputs.
+
+                                                           ●​ Method Master: Object-Oriented Challenge
+                                                              o​ Use C# classes, methods, and structures to
+                                                                 build modular and reusable programs.
+
+
+                                                                                                        Page 22 of 33
+                                                                                           Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                            Suggested Activities
+                                                             o​ Design a console application that uses multiple
+                                                                methods inside a class and a structure to
+                                                                handle and process user-defined data.
+          2         ●​ Create web application              ●​ Array Explorer: Data in Motion
+                       programs that contains C#              o​ Apply C# arrays to store, process, and display
+                       arrays                                    multiple values in a structured program.
+                                                              o​ Create a C# program that uses arrays to store
+                                                                 a list of values (e.g., names, scores, or items)
+                                                                 and display them using loops.
+
+                                                           ●​ Smart Array System: Dynamic Data Handler
+                                                              o​ Use C# arrays to manage and manipulate
+                                                                 collections of data in a console application.
+                                                              o​ Design a program that allows input of multiple
+                                                                 values into an array, then processes and
+                                                                 outputs result such as sum, average, or
+                                                                 search.
+
+
+          3          ●​ Apply the C# Object-Oriented       ●​ OOP Builder: Code Your Smart System
+                        Programming (OOP) approach            o​ Apply C# OOP concepts (encapsulation,
+                        in creating a web application            inheritance, polymorphism, and interfaces) to
+                                                                 design structured and reusable programs.
+                                                              o​ Create a C# program that defines classes using
+                                                                 encapsulation, extends functionality through
+
+
+                                                                                                       Page 23 of 33
+                                                                                          Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                              Suggested Activities
+                                                                  inheritance, implements interfaces, and
+                                                                  demonstrates polymorphism through method
+                                                                  overriding.
+
+                                                           ●​ Object-Oriented Challenge: Real-World
+                                                              Simulation
+                                                              o​ Use C# OOP principles to model real-world
+                                                                 systems with reusable and flexible code.
+                                                              o​ How:​
+                                                                 Design a console application that simulates a
+                                                                 real-world scenario (e.g., school system or
+                                                                 transport system) using classes, interfaces,
+                                                                 inheritance, encapsulation, and polymorphism.
+          4          ●​ Utilize the C# file input/output   ●​ File Flow: Save & Retrieve Challenge
+                        in creating, deleting, and           o​ Apply C# File Input/Output to read and write
+                        reading web applications                 data using text files in console applications.
+                                                             o​ Create a C# program that writes user input to
+                                                                 a file and retrieves the saved data for display
+                                                                 using file handling methods.
+
+                                                           ●​    Data Logger: File Manager System
+                                                                o​ Use C# File I/O to store, update, and retrieve
+                                                                   structured data from external files.
+                                                                o​ Design a program that logs multiple user
+
+
+
+                                                                                                        Page 24 of 33
+                                                                                           Last Updated June 19, 2026
+Budget of Work         Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week                     Learning Competency                               Suggested Activities
+                                                                         entries into a file and reads them back for
+                                                                         viewing or processing.
+                         ●​ Individual Performance Task: “Full-Stack Logic Builder: JavaScript to C# Web App
+                            Challenge”
+                            o​ Integrate JavaScript programming (operators, control flow, loops, arrays, objects, events,
+                               and DOM) with C# fundamentals, OOP, and file handling to build a functional web
+                               application.
+                            o​ Develop a web application using JavaScript for frontend interactivity (operators, events,
+                               loops, arrays, objects, DOM manipulation, and control flow) and C# for backend logic
+Suggested Performance          (variables, data types, operators, loops, classes, OOP concepts, and file I/O for data
+                               storage and retrieval).
+Tasks
+                         ●​ Group Performance Task “Web Dev Studio: Build, Code, and Store System”
+                            o​ Collaboratively design and develop a web-based system using JavaScript interactivity and
+                               C# backend programming with file management.
+                            o​ In groups, build a complete web application where JavaScript handles UI interaction
+                               (events, DOM, loops, arrays, objects, and control flow) while C# manages backend
+                               processing (OOP, file I/O, data types, classes, and decision logic). Present a working
+                               prototype system with stored and retrieved data.
+                         The learners create a web application following the procedures of managing the list of tasks of
+Performance Standard     Creating, Reading, Updating, and Deleting (CRUD) operations with a database backend,
+                         conversion of web to mobile application, and computation of service costing.
+                         Demonstrate an understanding of the principles of responsive web development by exploring
+Content Standard         features of ASP.NET Model View Controller architecture and back-end database, conversion of
+                         web to mobile application, and computation of service costing
+
+
+
+
+                                                                                                               Page 25 of 33
+                                                                                                  Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+          5          ●​ Discuss the ASP.NET Model          ●​ MVC Explorer: Web App Blueprint Challenge
+                        View Controller (MVC)                 o​ Understand ASP.NET MVC fundamentals by
+                        fundamentals                             identifying its structure, history, advantages,
+                                                                 and pattern components.
+                                                              o​ Create a visual diagram or presentation
+                                                                 explaining ASP.NET history, advantages, and
+                                                                 the MVC pattern (Model, View, Controller) with
+                                                                 real-world examples.
+                                                           ●​ Mini MVC Builder: First Web App Design
+                                                              o​ Apply ASP.NET MVC concepts to design a
+                                                                 simple structured web application.
+                                                              o​ Sketch or prototype a basic MVC-based web
+                                                                 application showing how Model, View, and
+                                                                 Controller interact in a simple system (e.g.,
+                                                                 student or product management).
+                     ●​ Discuss the ASP.NET MVC            ●​ MVC Environment Explorer: Build the Flow
+                        environment and life cycle            Map
+                                                              o​ Understand the ASP.NET MVC environment and
+                                                                 application/request life cycles through visual
+                                                                 mapping.
+                                                              o​ Create a flowchart or diagram showing the
+                                                                 ASP.NET MVC environment, highlighting the
+                                                                 application life cycle and request life cycle
+                                                                 steps.
+
+
+
+                                                                                                      Page 26 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                            Suggested Activities
+                                                            ●​ Life Cycle Simulator: Request to Response”
+                                                               o​ Apply knowledge of ASP.NET MVC life cycles to
+                                                                  trace how a web request is processed.
+                                                               o​ Illustrate a step-by-step scenario of a user
+                                                                  request in an MVC application, showing how it
+                                                                  moves through the application and request life
+                                                                  cycle until a response is generated.
+          6          ●​ Perform configurations of the       ●​ Route Finder: MVC Navigation Challenge
+                        routing process in directing an        o​ Apply ASP.NET MVC routing to understand how
+                        http request in an ASP.NET MVC            URLs connect to controllers and actions.
+                        project using controllers and
+                                                               o​ Create a routing map or diagram that shows
+                        actions
+                                                                  how different URLs are directed to specific
+                                                                  controllers and actions in an MVC application.
+                                                             ●​ Controller Action Builder: Mini Web Flow
+                                                                 o​Use controllers and actions in ASP.NET MVC to
+                                                                   simulate web request handling.
+                                                                 o​Design a simple MVC flow where user
+                                                                   requests are handled by controllers and
+                                                                   actions, then displayed as a step-by-step
+                                                                   process diagram or prototype.
+                     ●​ Use filters, selectors, and views    ●​ View Master: Filter & Display Challenge
+                        in creating projects                  o​ Apply ASP.NET MVC filters, selectors, and views
+                                                                 to control and display web application data.
+                                                              o​ Create a simple MVC page that uses filters and
+
+
+                                                                                                      Page 27 of 33
+                                                                                         Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                          Suggested Activities
+                                                                selectors to process data and display results
+                                                                through a view.
+                                                            ●​ Smart View Builder: MVC Presentation Flow
+                                                             o​ Use MVC filters, selectors, and views to design
+                                                                structured and dynamic web page outputs.
+                                                             o​ Design a workflow showing how data is filtered,
+                                                                selected, and rendered in a view within an
+                                                                ASP.NET MVC application.
+                     ●​ Apply the ASP.NET MVC - data        ●​ Model Builder: Data Structure Challenge
+                        model                                o​ Apply ASP.NET MVC data models to design
+                                                                structured and organized application data.
+                                                             o​ Create a simple data model for a real-world
+                                                                scenario (e.g., student or product system) and
+                                                                define its properties and relationships.
+                                                            ●​ MVC Data Mapper: From Model to View
+                                                             o​ Use ASP.NET MVC data models to connect and
+                                                                display structured data in an application.
+                                                             o​ Design a basic MVC flow where a data model is
+                                                                created and its data is passed to a view for
+                                                                display.
+
+
+          7          ●​ Use ASP.NET MVC – helpers in        ●​ Helper Hero: Build Faster Views
+                        creating realistic HTML controls     o​ Apply ASP.NET MVC HTML helpers to simplify
+                                                                and speed up view creation.
+
+
+                                                                                                     Page 28 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                             Suggested Activities
+                                                                o​ Create a simple MVC view using built-in HTML
+                                                                helpers (e.g., textboxes, labels, and forms) to
+                                                                generate user input pages.
+                                                           ●​ Smart Form Builder: Helper Toolkit
+                                                               Challenge
+                                                             o​ Use ASP.NET MVC helpers to design clean and
+                                                                structured web forms.
+                                                             o​ Design a user registration or data entry form
+                                                                using MVC helpers to automatically generate
+                                                                input fields and validation elements.
+                     ●​ Create bridges between the         ●​  Data Binder Lab: Connect the Form
+                        http request and the action          o​ Apply ASP.NET MVC model binding to
+                        methods (Model Binding)                 automatically map form inputs to data models.
+                                                             o​ Create a simple MVC form where user inputs
+                                                                are automatically bound to a model and
+                                                                displayed after submission.
+                                                           ●​ Smart Input System: Auto Data Mapping
+                                                               Challenge
+                                                             o​ Use model binding in ASP.NET MVC to simplify
+                                                                data input and processing in web applications.
+                                                             o​ Design a data entry page that uses model
+                                                                binding to capture user information and display
+                                                                it in a view without manual assignment.
+
+
+
+
+                                                                                                       Page 29 of 33
+                                                                                          Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+          8          ●​ Discuss the framework of            ●​ Data Guard: MVC Validation Shield
+                        ASP.NET MVC – database and           o​ Apply ASP.NET MVC validation and database
+                        adding validation to a model            integration to ensure accurate and secure data
+                                                                entry.
+                                                             o​ Create a simple MVC form connected to a
+                                                                database and apply validation rules (required
+                                                                fields, formats, and constraints) before saving
+                                                                data.
+                                                            ●​ Smart Records System: Database &
+                                                               Validation Builder
+                                                             o​ Use ASP.NET MVC database connectivity and
+                                                                validation techniques to manage reliable data
+                                                                storage.
+                                                             o​ Design a CRUD-style web page that stores user
+                                                                input in a database with proper validation to
+                                                                ensure clean and accurate records.
+                     ●​ Execute security features in a      ●​ Secure Cache Builder: MVC Safety & Speed
+                        web application                        Challenge
+                                                             o​ Apply ASP.NET MVC security, caching, and data
+                                                                annotations to build a secure and optimized
+                                                                web application.
+                                                             o​ Create an MVC form with data annotations for
+                                                                validation, implement basic security checks,
+                                                                and use caching to improve page performance.
+
+
+
+                                                                                                     Page 30 of 33
+                                                                                        Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                            ●​ NuGet Power App: Smart MVC
+                                                               Enhancement Lab
+                                                             o​ Use NuGet packages, data annotations,
+                                                                security, and caching to enhance an ASP.NET
+                                                                MVC application.
+                                                             o​ Develop a simple MVC project and integrate a
+                                                                NuGet package while applying validation,
+                                                                security rules, and caching for improved
+                                                                functionality.
+          9          ●​ Create ASP.NET MVC - web            ●​ API Explorer: First RESTful Call
+                        application program interface        o​ Understand ASP.NET MVC Web API by creating
+                        (API)                                   and testing basic API endpoints.
+                                                             o​ Create a simple Web API that returns data
+                                                                (e.g., student or product list) and test it using
+                                                                a browser or API testing tool.
+                                                            ●​ Data Exchange Builder: Web API Mini
+                                                               System
+                                                             o​ Apply ASP.NET Web API to enable data
+                                                                communication between client and server.
+                                                             o​ Design a simple API that sends and receives
+                                                               JSON data, simulating real-world data
+                                                               exchange in a web application.
+         10          ●​ Convert website to mobile           ●​ Web-to-App Converter: Mobile Makeover
+                        version                                Challenge
+
+
+                                                                                                        Page 31 of 33
+                                                                                          Last Updated June 19, 2026
+Budget of Work   Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week               Learning Competency                           Suggested Activities
+                                                             o​ Apply third-party tools to convert a website
+                                                                into a functional mobile application.
+                                                             o​ Select a simple website and use Appgeyser,
+                                                                Android Studio, or Web2APK to convert it into a
+                                                                mobile app prototype.
+                                                            ●​ Mobile App Builder: Web Transformation
+                                                               Lab
+                                                             o​ Use web conversion tools to design and deploy
+                                                                a mobile version of an existing website.
+                                                             o​ Redesign a website for mobile use and convert
+                                                                it using a chosen platform, then test its mobile
+                                                                functionality.
+         11          ●​ Compute the service costs for       ●​ Cost Cruncher: Web Project Budgeting
+                        web development, web hosting           Challenge
+                                                             o​ Apply service costing concepts by identifying
+                                                                direct and indirect costs in web development
+                                                                projects.
+                                                             o​ Create a simple web project budget and
+                                                                classify all expenses as direct or indirect costs.
+                                                            ●​ Smart Pricing Planner: Web Dev Cost
+                                                               Breakdown
+                                                             o​ Use costing analysis to compute and organize
+                                                                web development service expenses.
+                                                             o​ Design a cost breakdown sheet for a web
+
+
+
+                                                                                                       Page 32 of 33
+                                                                                          Last Updated June 19, 2026
+Budget of Work      Grade 11 | Tech-Pro: Computer Programming (.Net Technology)
+
+
+
+        Week                  Learning Competency                              Suggested Activities
+                                                                      project showing direct and indirect costs with
+                                                                      brief explanations for each item.
+
+                      ●​ Individual Performance Task: “Full ASP.NET MVC Web Solutions: From Build to
+                         Mobile Deployment”
+                          o​ Apply ASP.NET MVC fundamentals, routing, controllers, views, models, security, APIs,
+                             and deployment concepts to build a complete web application and estimate its
+                             development cost.
+                          o​ Develop an ASP.NET MVC web application implementing routing, controllers, filters,
+                             models, helpers, model binding, validation, security, caching, and Web API, then convert
+                             it into a mobile version using a third-party tool and compute its direct and indirect
+Suggested                    development costs.
+Performance Tasks
+                      ●​ Group Performance Task: “Web Dev Agency Simulation: Design, Build, Secure,
+                         Deploy & Cost”
+                          o​ Collaboratively design and develop a full ASP.NET MVC system with deployment and cost
+                             analysis.
+                          o​ In groups, simulate a web development company by planning and building an
+                             MVC-based application with routing, models, views, APIs, security, and validation,
+                             converting it into a mobile app, and presenting a complete project with computed
+                             service costs (direct and indirect).
+
+
+
+
+                                                                                                            Page 33 of 33
+                                                                                               Last Updated June 19, 2026
+
