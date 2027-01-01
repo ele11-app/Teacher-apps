@@ -280,6 +280,8 @@ export interface Frame {
     preLesson: string[];
     primaryMaterials: string[];
     emergencyAlternatives: string[];
+    /** The same three lists as first written for all sessions, kept while only some sessions are made. */
+    prepAll?: { preLesson: string[]; primaryMaterials: string[]; emergencyAlternatives: string[] };
     integration: { otherAreas: string; specialTopics: string; values: string; technology: string };
     references: string[];
 }

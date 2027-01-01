@@ -493,6 +493,8 @@ export interface ComposedSlide {
     prompt?: string;
     /** Answer slides for a list of questions (e.g., the Quick Check). */
     pairs?: { q: string; a: string }[];
+    /** The number of the first step, when a long solution continues from the slide before. */
+    startAt?: number;
     /** A teacher-led simulation: the slide is shown in several frames (one per click), Morph animating the changes. */
     demo?: Demo;
 }
@@ -673,7 +675,7 @@ export function sameQuestion(q: string, text: string): boolean {
 }
 
 /** Groups items so each slide stays readable: weights add up to at most 1 per slide. */
-function packItems<T>(items: T[], weight: (x: T) => number): T[][] {
+export function packItems<T>(items: T[], weight: (x: T) => number): T[][] {
     const out: T[][] = [];
     let cur: T[] = [];
     let w = 0;

@@ -48,9 +48,12 @@ const askReview = (lesson: string | undefined, input: unknown, source: ReviewSou
     withRetry(() => post<{ review: unknown }>('/api/plan/review', { lesson, input, source, fresh })).then((r) => r.review);
 
 /** One session with everything made for it. */
-export async function checkSession(parts: ReviewParts, o: { lesson?: string; input: unknown; focus: string; objectives: string[]; strategies?: Parameters<typeof reviewSource>[3]; extra?: CheckExtra; fresh?: boolean; quick?: boolean }) {
+export async function checkSession(parts: ReviewParts, o: { lesson?: string; input: unknown; focus: string; objectives: string[]; strategies?: Parameters<typeof reviewSource>[3]; extra?: CheckExtra; fresh?: boolean; quick?: boolean; findings?: string[] }) {
     const quick = o.quick || (!parts.mats && !parts.deck && !parts.diff && !parts.game);
-    const source = (now: ReviewParts, changed: string[]) => ({ ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed, quick });
+    const source = (now: ReviewParts, changed: string[]) => {
+        const s = reviewSource(now, o.focus, o.objectives, o.strategies || []);
+        return { ...s, appFindings: [...(o.findings || []), ...s.appFindings].slice(0, 10), ...(o.extra || {}), changed, quick };
+    };
     const apply = (now: ReviewParts, fixes: ReviewFix[]) => {
         const r = applyReview(now, fixes);
         return { value: r.parts, applied: r.applied };
@@ -225,9 +228,11 @@ function wholeBlocks(p: WholePlan): Block[] {
 
 /** After the corrections: an answer follows its choice when that was reworded, and an item is never left without a usable answer. */
 export function tidyTest(before: WholePlan, draft: WholePlan): void {
-    draft.frame.preLesson = draft.frame.preLesson.filter(Boolean);
-    draft.frame.primaryMaterials = draft.frame.primaryMaterials.filter(Boolean);
-    draft.frame.emergencyAlternatives = (draft.frame.emergencyAlternatives || []).filter(Boolean);
+    // A list is never left empty: then it stays as it was written.
+    const some = (now: string[], was: string[]) => (now.some(Boolean) ? now.filter(Boolean) : was);
+    draft.frame.preLesson = some(draft.frame.preLesson, before.frame.preLesson);
+    draft.frame.primaryMaterials = some(draft.frame.primaryMaterials, before.frame.primaryMaterials);
+    draft.frame.emergencyAlternatives = some(draft.frame.emergencyAlternatives || [], before.frame.emergencyAlternatives || []);
     if (draft.last)
         draft.last.flow.forEach((ph) => {
             ph.teacher = ph.teacher.filter(Boolean);
@@ -325,13 +330,24 @@ export async function solveWhole(p: WholePlan, sessions: (SessionPlan | null)[],
     return applyLines(p, wholeBlocks, answers.flatMap((x) => x.fixes), tidyTest);
 }
 
-/** The short last look: everything together, with the sessions as they are after their own checks. */
-export async function finishWhole(p: WholePlan, sessions: (SessionPlan | null)[], changed: string[], o: WholeAsk): Promise<{ value: WholePlan; applied: Fixed[] }> {
+/** The preparation, the materials and the backups: what the teacher gets ready for the sessions this plan has. */
+const PREPARATION = /^FR\.(?:pre|mat|em)\d/;
+
+/**
+ * The short last look: everything together, with the sessions as they are after their own checks. part: only some sessions
+ * of the plan are made, so the preparation must be for these, and the intentions (they are for all sessions) stay.
+ */
+export async function finishWhole(p: WholePlan, sessions: (SessionPlan | null)[], changed: string[], o: WholeAsk, part = false): Promise<{ value: WholePlan; applied: Fixed[] }> {
+    const made = sessions.map((x, i) => (x ? i + 1 : 0)).filter(Boolean);
+    const use = [
+        'The pre-lesson preparation, materials and backups (FR.pre, FR.mat, FR.em) were written before the sessions. Each line must be for something the sessions above really do: rewrite it to fit, or remove it (text "") when no session above uses it (another activity, chart, station, tool or text).',
+        ...(part ? ['Only Session ' + made.join(', ') + ' of ' + sessions.length + ' is made now. Prepare nothing for the other sessions. Do not change the intention, the scope or the learner context: they are for all sessions.'] : []),
+    ];
     const list = [...changed.slice(0, 24), 'The sessions were checked after the test was written: the intentions, the preparation, the exit ticket and every test item must agree with them as they are now.'];
-    const r = readFixes(await askReview(o.lesson, o.input, wholeSource(p, wholeBlocks(p), sessionsDigest(p.frame, sessions), testFindings(p.assessment), list), o.fresh));
+    const r = readFixes(await askReview(o.lesson, o.input, wholeSource(p, wholeBlocks(p), sessionsDigest(p.frame, sessions), [...use, ...testFindings(p.assessment)], list), o.fresh));
     // Each answer was already solved carefully: this quick look may repair one that cannot be marked, never replace a good one.
     const solved = new Set((p.assessment ? p.assessment.sections : []).flatMap((x, i) => x.items.filter(sound).flatMap((it) => ['a', 'r'].map((k) => 'T' + (i + 1) + '.i' + it.number + k))));
-    return applyLines(p, wholeBlocks, r.fixes.filter((f) => !solved.has(f.id)), tidyTest);
+    return applyLines(p, wholeBlocks, r.fixes.filter((f) => !solved.has(f.id) && (!part || !f.id.startsWith('FR.') || PREPARATION.test(f.id))), tidyTest);
 }
 
 // ---------- Made from a finished plan: PowerPoint, IMs, group activity ----------
@@ -369,12 +385,12 @@ function deckBlocks(d: FreeDeck): Block[] {
 }
 
 /** A presentation, checked against the lesson plan it was made from (or by itself). Never fails. */
-export async function checkDeck(d: FreeDeck, o: { lesson?: string; reference: string; language: string; gradeLevel: string; subject: string; session: number; focus: string }): Promise<{ value: FreeDeck; applied: Fixed[] }> {
+export async function checkDeck(d: FreeDeck, o: { lesson?: string; reference: string; language: string; gradeLevel: string; subject: string; session: number; focus: string; strategies?: ReviewSource['strategies'] }): Promise<{ value: FreeDeck; applied: Fixed[] }> {
     try {
         const input = inputFor({ gradeLevel: o.gradeLevel || d.gradeLevel, learningArea: o.subject || d.subject, language: o.language, title: d.title });
         // One quick look: the slides come from a plan that was already checked. A look with deep thinking cost P5 to P8
         // for each PowerPoint (Jan 2027 prices), more than writing it, and often changed nothing.
-        const source = sourceOf(deckBlocks(d), { session: Math.max(1, o.session), focus: o.focus || d.title, objectives: [], what: 'slides', reference: o.reference.slice(0, 44000), changed: [], quick: true });
+        const source = { strategies: o.strategies, ...sourceOf(deckBlocks(d), { session: Math.max(1, o.session), focus: o.focus || d.title, objectives: [], what: 'slides', reference: o.reference.slice(0, 44000), changed: [], quick: true }) };
         const one = readFixes(await askReview(o.lesson, input, source));
         return applyLines(d, deckBlocks, one.fixes, (_b, x) => x.slides.forEach((sl) => (sl.bullets = sl.bullets.filter(Boolean))));
     } catch {

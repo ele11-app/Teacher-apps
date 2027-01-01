@@ -1,4 +1,5 @@
 // Builds the PowerPoint (.pptx) of one session in the browser from composeDeck (no AI, nothing sent anywhere).
+import { footerText } from './tidyPlan';
 import { mathDeep, mathLinear } from './mathText';
 import { drawSlidesMath } from './mathDraw';
 import { hasDrawnMath } from './mathTex';
@@ -1344,7 +1345,7 @@ function linesOf(text: string, wIn: number, fs: number, widthFactor = 0.53): num
  * number, for steps) beside each item; two columns when there are 4-6 short items and room for them. Longer lists
  * become plain bulleted text sized to fit.
  */
-function addList(slide: Slide, items: string[], x: number, y: number, w: number, h: number, theme: SlideTheme, numbered: boolean, max = 28, shown = Infinity) {
+function addList(slide: Slide, items: string[], x: number, y: number, w: number, h: number, theme: SlideTheme, numbered: boolean, max = 28, shown = Infinity, startAt = 1) {
     if (!items.length) return;
     const plain = items.every((t) => NUMBERED.test(t));
     // Step by step (a simulation's frames): every line is placed, the ones not reached yet are invisible, so the layout
@@ -1354,14 +1355,24 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
         const cols = items.length >= 4 && w > 8 && items.every((t) => t.length <= 70) ? 2 : 1;
         const colGap = 0.4;
         const cw = (w - colGap * (cols - 1)) / cols;
-        const sq = 0.46;
+        let sq = 0.46;
+        let gap = 0.22;
         const tw = cw - sq - 0.25;
         const rowsN = Math.ceil(items.length / cols);
-        const gap = 0.22;
         let fs = Math.min(max, items.length <= 3 ? 26 : 24);
+        // In a low box (a solution under its problem) the squares and the spaces give way first, never the text: the
+        // lines must be read from the back of the room.
+        const top = fs;
+        for (const [s, g] of [[0.46, 0.22], [0.42, 0.14], [0.36, 0.08], [0.3, 0.05]]) {
+            const need = (f: number) => Array.from({ length: rowsN }, (_, r) => Math.max(s + 0.04, ...items.slice(r * cols, r * cols + cols).map((t) => (linesOf(t, tw, f, 0.5) * f * 1.18) / 72 + 0.06))).reduce((a, b) => a + b, 0) + g * (rowsN - 1);
+            let f = top;
+            while (f > 14 && need(f) > h) f -= 1;
+            // Tighter only when the text really gets larger by it.
+            if (s === 0.46 || f > fs + 1) [sq, gap, fs] = [s, g, f];
+            if (fs >= 20) break;
+        }
         const rowH = (f: number) =>
             Array.from({ length: rowsN }, (_, r) => Math.max(sq + 0.04, ...items.slice(r * cols, r * cols + cols).map((t) => (linesOf(t, tw, f, 0.5) * f * 1.18) / 72 + 0.06)));
-        while (fs > 14 && rowH(fs).reduce((a, b) => a + b, 0) + gap * (rowsN - 1) > h) fs -= 1;
         const hs = rowH(fs);
         let iy = y;
         for (let r = 0; r < rowsN; r++) {
@@ -1369,7 +1380,7 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
                 const ix = x + c * (cw + colGap);
                 const i = r * cols + c;
                 const hide = i >= shown;
-                SK.marker(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + 1) : '›', hide);
+                SK.marker(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + startAt) : '›', hide);
                 slide.addText(t, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: SK.ink, transparency: hide ? 100 : 0, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
             });
             iy += hs[r] + gap;
@@ -1427,8 +1438,10 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
     let y = top;
     if (s.prompt) {
         const pf = fitSize([s.prompt], textW, 1.0, 20, 13, 0);
-        slide.addText(s.prompt, { x: left, y, w: textW, h: 1.0, fontFace: FONT, fontSize: pf, italic: true, color: GRAY, valign: 'top', margin: 0, objectName: M.q });
-        y += 1.1;
+        // Only the height it needs: the answer gets the rest.
+        const ph = Math.min(1.0, (linesOf(s.prompt, textW, pf) * pf * 1.2) / 72 + 0.06);
+        slide.addText(s.prompt, { x: left, y, w: textW, h: ph, fontFace: FONT, fontSize: pf, italic: true, color: GRAY, valign: 'top', margin: 0, objectName: M.q });
+        y += ph + 0.12;
     }
     const h = top + bodyH - y;
     // The answer on a white card with a shadow, a chevron at its side.
@@ -1438,7 +1451,7 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
         const fs = fitSize(s.bullets, textW - 1.5, h - 0.4, 34, 18, 0);
         slide.addText(s.bullets[0], { x: left + 1.1, y: y + 0.2, w: textW - 1.4, h: h - 0.4, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, valign: 'middle', margin: 0, objectName: ANIM_SHAPE });
     } else {
-        addList(slide, s.bullets, left + 0.35, y + 0.3, textW - 0.7, h - 0.6, theme, !!s.numbered, 26, shown);
+        addList(slide, s.bullets, left + 0.35, y + 0.3, textW - 0.7, h - 0.6, theme, !!s.numbered, 26, shown, s.startAt);
     }
 }
 
@@ -2274,7 +2287,7 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     // All sessions of a lesson use the same theme: the first session's.
     const first = decks.find((x) => !!x);
     let theme = themeById(first ? first.theme : decks[k - 1] ? (decks[k - 1] as { theme: string }).theme : 'classic');
-    const footer = d.frame.lessonTitle + ' · ' + (d.form.language === 'Filipino' ? 'Sesyon ' : 'Session ') + k;
+    const footer = footerText(d.frame.lessonTitle, (d.form.language === 'Filipino' ? 'Sesyon ' : 'Session ') + k);
     const dk = decks[k - 1];
     let boardPics = ((dk && dk.boardPictures) || []).filter((p) => !!pics[p.id]);
     // No background photo was found (e.g. the photo search ran out of time): the widest of the lesson's own photos

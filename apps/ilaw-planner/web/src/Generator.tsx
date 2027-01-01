@@ -79,6 +79,7 @@ import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
 import { checkSession, finishWhole, solveWhole } from './lib/checkWork';
+import { dueFinding, dueSessionOf, ruleAfterActivity, sameDueDate } from './lib/tidyPlan';
 import type { ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
 import { tidyPlan, tidySession } from './lib/questions';
@@ -1065,6 +1066,15 @@ export default function Generator({
         const complete = mine.length === n;
         const withTest = !!snap.form.includeTest && mine.includes(n);
         const ptRows = ptaskEntries(snap.bow);
+        /** After which session the performance task told in session k is due (null: in a later plan, or none). */
+        const dueOf = (k: number): number | null => {
+            const here = ptRows.filter((e) => {
+                const seg = snap.bow.schedule ? snap.bow.schedule.find((x) => x.id === e.id) : undefined;
+                return !seg || (k >= seg.fromSession && k <= seg.toSession);
+            });
+            const all = here.length ? here : ptRows;
+            return all.length === 1 ? dueSessionOf(snap.bow, all[0], n) : null;
+        };
         const slidesOn = snap.form.includeSlides !== false;
         const gameOn = (i: number) => snap.form.includeGames !== false && !!(fr.sessions[i] && fr.sessions[i].groupGame);
         const keys = [
@@ -1077,11 +1087,13 @@ export default function Generator({
             ...(ptRows.length ? ['pt'] : []),
             ...(withTest ? ['test'] : []),
             // At the very end: the intentions, the preparation and the test against what the finished sessions teach.
-            // (With some sessions still to be made, only the test is checked: the intentions are for all of them.)
-            ...(complete || withTest ? ['whole'] : []),
+            // (With some sessions still to be made, the intentions stay: they are for all of them.)
+            'whole',
         ];
         // A test made again is checked again.
         const run = only ? (only.includes('test') && !only.includes('whole') ? [...only, 'whole'] : only) : keys;
+        // The last check starts from the preparation as first written for all sessions, not as fitted to those made before.
+        if (fr.prepAll && run.includes('whole')) fr = { ...fr, ...fr.prepAll, prepAll: undefined };
         setFrame(fr);
         setLoadedHtml(null);
         setStage('building');
@@ -1429,7 +1441,7 @@ export default function Generator({
             updateTask(key, { status: 'running', error: undefined });
             try {
                 const fs = fr.sessions[i - 1];
-                const res = await checkSession(parts, { lesson: snap.lesson, input, focus: fs ? fs.focus : '', objectives: fs ? fs.objectives : [], strategies: strategiesFor(fr, snap.form, i), fresh });
+                const res = await checkSession(parts, { lesson: snap.lesson, input, focus: fs ? fs.focus : '', objectives: fs ? fs.objectives : [], strategies: strategiesFor(fr, snap.form, i), fresh, findings: dueFinding(parts.sp, dueOf(i)) });
                 const now = res.value;
                 const sp: SessionPlan = { ...now.sp, review: { at: Date.now(), summary: res.summary, fixes: res.applied.map((a) => ({ where: a.where, problem: a.problem })) } };
                 // The check may have fixed what the teacher's strategies still lacked: look again.
@@ -1586,7 +1598,7 @@ export default function Generator({
                     );
                     const flowObj = flowRes.session && typeof flowRes.session === 'object' ? (flowRes.session as Record<string, unknown>) : {};
                     const supportObj = supportRes.session && typeof supportRes.session === 'object' ? (supportRes.session as Record<string, unknown>) : {};
-                    const made = normalizeSession({ ...supportObj, ...flowObj }, i, snap.form.minutes, i === n && snap.form.includeTest ? input.testMinutes : 0);
+                    const made = sameDueDate(ruleAfterActivity(normalizeSession({ ...supportObj, ...flowObj }, i, snap.form.minutes, i === n && snap.form.includeTest ? input.testMinutes : 0), ids.includes('inductive')), dueOf(i));
                     const sp: SessionPlan = ids.length ? { ...made, strategyGaps: majorOf(gaps), strategyNotes: minorOf(gaps) } : made;
                     if (!sp.flow.length) throw new Error('Session ' + i + ' came back empty. Please retry.');
                     finished[i - 1] = sp;
@@ -1680,7 +1692,7 @@ export default function Generator({
                 for (const e of ptRows) {
                     const seg = snap.bow.schedule ? snap.bow.schedule.find((x) => x.id === e.id) : undefined;
                     const given = seg ? (seg.fromDay === 1 ? seg.fromSession : null) : 1;
-                    const due = seg ? (seg.toDay === seg.totalDays ? seg.toSession : null) : n;
+                    const due = dueSessionOf(snap.bow, e, n);
                     const timing =
                         (given ? 'introduced at the end of Session ' + given + ' of this plan' : 'introduced in an earlier part of this competency') +
                         '; ' +
@@ -1733,13 +1745,14 @@ export default function Generator({
                     const start = { ...(one ? one.value : { frame: fr, assessment: test }), last: finished[n - 1] };
                     const early = one ? one.applied : [];
                     // The careful corrections stay even when this short last look cannot be made.
-                    const two = await finishWhole(start, finished, [...early.map((a) => a.where + ': ' + a.problem), ...sessionFixes], wholeAsk).catch((e) => {
+                    const two = await finishWhole(start, finished, [...early.map((a) => a.where + ': ' + a.problem), ...sessionFixes], wholeAsk, !complete).catch((e) => {
                         if (!early.length) throw e;
                         return { value: start, applied: [] };
                     });
                     const r = { value: two.value, applied: [...early, ...two.applied] };
                     if (r.applied.length) {
-                        if (complete) setFrame(r.value.frame);
+                        const { preLesson, primaryMaterials, emergencyAlternatives } = fr;
+                        setFrame(complete ? r.value.frame : { ...r.value.frame, prepAll: { preLesson, primaryMaterials, emergencyAlternatives } });
                         if (r.value.assessment) setAssessment(r.value.assessment);
                         const last = r.value.last;
                         if (last) setSessions((prev) => prev.map((s, j) => (j === n - 1 ? last : s)));
@@ -2013,7 +2026,7 @@ export default function Generator({
         const test = !!snap.form.includeTest && ks.includes(n);
         const game = (k: number) => snap.form.includeGames !== false && !!frame.sessions[k - 1].groupGame;
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        await buildPlan(frame, snap, false, [...ks.map((k) => 's' + k), ...ks.filter(game).map((k) => 'g' + k), ...(snap.form.includeSlides !== false ? ks.map((k) => 'p' + k) : []), ...ks.map((k) => 'r' + k), ...(test ? ['test'] : []), ...(test || all.length === n ? ['whole'] : [])]);
+        await buildPlan(frame, snap, false, [...ks.map((k) => 's' + k), ...ks.filter(game).map((k) => 'g' + k), ...(snap.form.includeSlides !== false ? ks.map((k) => 'p' + k) : []), ...ks.map((k) => 'r' + k), ...(test ? ['test'] : []), 'whole']);
     };
 
     const openExtra = async (key: string) => {
@@ -2516,7 +2529,7 @@ export default function Generator({
                 ...mine.map((k) => 'r' + k),
                 ...(hasPt ? ['pt'] : []),
                 ...(test ? ['test'] : []),
-                ...(test || mine.length === n ? ['whole'] : []),
+                'whole',
             ];
             setTasks(keys.map((k) => ({ key: k, label: taskLabel(k), status: 'done' as TaskStatus })));
         } else {

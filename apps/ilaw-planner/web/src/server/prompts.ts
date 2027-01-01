@@ -365,7 +365,7 @@ function topicFacts(text: string, area: string): string {
         L.push(
             '- FACTS TO GET RIGHT: typhoons need sea water of about 26.5 °C or warmer, moist air, an existing low-pressure disturbance, low wind shear, and the Coriolis effect (so they rarely form within about 5 degrees of the equator). ' +
                 'The Philippines (about 5 to 21 degrees N) is prone to typhoons because it is in the tropics beside the warm western North Pacific, where the most typhoons form, and lies in their usual path as winds (the easterlies) carry them west to northwest. ' +
-                'Never give "near the equator" as the reason. PAGASA calls a tropical cyclone a typhoon when its maximum winds are 118 to 184 km/h (write "at least 118 km/h", never "more than 118"), and a super typhoon from 185 km/h; below these are the tropical depression (up to 61), tropical storm (62 to 88) and severe tropical storm (89 to 117): never skip the severe tropical storm when the categories are given in order. ' +
+                'Never give "near the equator" as the reason. PAGASA calls a tropical cyclone a typhoon when its maximum winds are 118 to 184 km/h (write "118 to 184 km/h", or "at least 118 km/h" alone; never "at least 118 to 184" and never "more than 118"), and a super typhoon from 185 km/h; below these are the tropical depression (up to 61), tropical storm (62 to 88) and severe tropical storm (89 to 117): never skip the severe tropical storm when the categories are given in order. ' +
                 'Near the equator the Coriolis effect is too weak, not absent. It makes the inflowing air spin; the winds get stronger because the heat released by condensation lowers the pressure at the center. The low-pressure disturbance is there first; warm water strengthens it. Never write that the Coriolis effect drives the winds or makes them faster or stronger. ' +
                 'Tropical storms and typhoons in an average year, when a comparison needs them: western North Pacific about 26 (the most); eastern North Pacific off Mexico about 15 (also warm water; most move west to northwest, away from land); North Atlantic about 14; South Atlantic almost none (high wind shear). Give no other numbers. ' +
                 'Always count the existing low-pressure disturbance among the conditions. Never say that people can tell a typhoon is coming from warm sea water, calm seas or humid air: families and fisherfolk rely on PAGASA bulletins and warnings.',
@@ -532,8 +532,9 @@ function ptaskLine(p: PlanInput, k: number): string | null {
     const seg = segmentFor(p, k);
     const first = seg ? seg.fromDay === 1 && k === seg.fromSession : k === 1;
     const last = seg ? seg.toDay === seg.totalDays && k === seg.toSession : k === p.sessions;
+    const due = seg ? (seg.toDay === seg.totalDays ? seg.toSession : 0) : p.sessions;
     return (
-        '- PERFORMANCE TASK (BoW): done OUTSIDE class time, never in this session.' +
+        '- PERFORMANCE TASK (BoW): done OUTSIDE class time, never in this session. ' + (due ? 'It is due after Session ' + due + ' of this plan: when a line tells the due date, write exactly that, never a week number, a day or a date.' : 'It is due in a later part of this competency: give no week number, day or date.') +
         (first
             ? ' At the end of this session, take 2-3 minutes to introduce it: what learners will make, the due date, and the rubric.'
             : last
@@ -632,7 +633,7 @@ export function frameExtrasPrompt(p: PlanInput, refs = ''): string {
         '',
         'INSTRUCTIONS',
         '- learnerContext: realistic for the class profile; link strengths/prior knowledge to the PREVIOUS competency if given. One or two sentences each.',
-        '- preLesson: 3-6 teacher preparation steps for the whole plan (what to prepare ahead, using only available materials).',
+        '- preLesson: 3-6 teacher preparation steps for the whole plan (what to prepare ahead, using only available materials). The sessions are written after this: prepare only what the BoW suggested activity, the teacher\'s design or the competency clearly needs, never an activity of your own (no learning stations, experiment or game unless the teacher chose that strategy).' + (p.sessions > 1 ? ' When a step is for one session only, start it with "Session <number>: ".' : ''),
         p.includeMaterials
             ? '- primaryMaterials: the teacher-made materials in the Appendix of this plan (teacher\'s content notes, learner readings, activity sheets, board/manila paper visuals), plus the physical materials actually needed (only available or free local materials).'
             : '- primaryMaterials: only available or free local materials.',
@@ -939,7 +940,7 @@ export function sessionFlowPrompt(p: PlanInput, f: FrameIn, k: number, mats: Mat
             : null,
         testPhase,
         '- IT MUST FIT ' + p.minutes + ' MINUTES IN A REAL FILIPINO CLASSROOM of mixed abilities, including learners who read slowly or struggle: simple words, one idea at a time, the teacher models before learners try, short tasks with clear steps, and only ONE main activity (no second activity, no station rotation that cannot be finished, no long writing). Leave time to give out and collect materials. Prefer fewer, easier tasks that everyone completes over many hard ones.',
-        '- FACT OR MISCONCEPTION CHECK (once, in Guided Exploration / Modeling, or in Synthesis and Application if it fits better; about 2 minutes): the teacher shows one common misconception about the lesson as a statement and learners decide whether it is a fact or a misconception and say why. ' +
+        '- FACT OR MISCONCEPTION CHECK (once, ' + (order === 'inductive' ? 'in Synthesis and Application, never earlier: its answer explains the rule that learners must first find themselves' : 'in Guided Exploration / Modeling, or in Synthesis and Application if it fits better') + '; about 2 minutes): the teacher shows one common misconception about the lesson as a statement and learners decide whether it is a fact or a misconception and say why. ' +
             (mats && mats.misconceptions && mats.misconceptions.length ? 'Use the FIRST misconception of the Teacher\'s Notes above (the same idea, written as the wrong belief). ' : 'Use a misconception Filipino learners commonly have about THIS session\'s own objective (not about another session\'s). ') +
             'Write it in that phase as: a teacher instruction ("Show the statement and ask: Fact or misconception?"), a guiding question worded exactly "Fact or misconception? \"<the wrong belief>\" Why?", and the student response with the correct answer ("Misconception: <the correct idea>").',
         '- Each phase: 2-4 concrete teacher instructions (what to say, write, show, and how to group) and 2-4 student actions with expected responses (include the correct answers). Keep each bullet under 25 words.',
@@ -1053,7 +1054,7 @@ export function freeDeckPrompt(o: { mode: 'plan' | 'prompt'; text: string; reque
         'SLIDE RULES',
         '- FOR THE AUDIENCE: ' + (o.grade ? o.grade + ' learners' : 'the audience') + ' read these slides. Short words, a title of at most 8 words, at most 5 lines of at most 14 words, one idea per slide. Presenter instructions never go on a slide: put them in the notes.',
         '- SLIDE TYPES (layout): "question" = one question shown big (its answer in "answer", shown on the next slide); "steps" = the steps of an activity or procedure with groups, materials and time; "terms" = up to 4 key terms written "term: meaning"; "truefalse" = a common misconception as a statement to judge (answer in "answer"); "example" = a worked example: the problem in "question" and the solution steps in "bullets", one step per line, the final answer last (never a task, data point or answer of the activity or the test: use other values); "statement" = one key idea; "bullets" = information only, never a question in its title. Do not use "picture".',
-        '- QUESTIONS AND ANSWERS ARE ON SEPARATE SLIDES: a slide that asks something never shows its answer; write the answer in "answer".',
+        '- QUESTIONS AND ANSWERS ARE ON SEPARATE SLIDES: a slide that asks something never shows its answer; write the answer in "answer". The items of a written check (exit ticket, quiz, evaluation) are question slides one after another, with nothing between them: the app shows their answers only after the last one.',
         '- PHOTOS: pictureSearch (2-5 English words) only for slides where a real photo helps (about one slide in three); never for question, steps or example slides.',
         '- Write everything on the slides in ' + (fil ? 'Filipino' : 'English') + '; notes in the same language.',
         '- Accurate facts only. Never invent names, numbers, dates or quotes. Solve every problem again before you answer; each step of a solution must follow from the one before, with its units.',

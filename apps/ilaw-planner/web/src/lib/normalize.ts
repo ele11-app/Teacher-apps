@@ -1,4 +1,5 @@
 import type { GameUse, Assessment, BowEntry, DiffSheets, Experiment, FormState, Frame, ObjDomain, PerformanceTask, SessionMaterials, SessionPlan, Station, StrategyId, TestItem, TestSection } from '../types';
+import { cleanRange, tidyWords } from './tidyPlan';
 import { diagramSummary, readDiagram } from './diagram';
 import type { DiagramSpec } from './diagram';
 import { EVERY_SESSION, PLACED, readStrategies } from '../server/strategies';
@@ -27,7 +28,7 @@ const num = (v: unknown, fallback = 0): number => {
 };
 
 export function normalizeFrame(raw: unknown, count: number, form: FormState): Frame {
-    const r = o(raw);
+    const r = o(tidyWords(raw));
     const lc = o(r.learnerContext);
     const ig = o(r.integration);
     const rawSessions = Array.isArray(r.sessions) ? r.sessions : [];
@@ -224,7 +225,7 @@ export function plainLine(text: string, keepNumber = false): string {
     const label = /^(?:\[?\(?(?:F\d+\.[tsq]\d+|QC\d+|MA\.\w+|EX\d+|DI\.\w+|SY\.\w+|WF\.\w+|FM\.\w+|L\d*\.\w+|FR\.\w+|T\d+\.\w+|S\d+\.[a-z]\d*)\)?\]?\*?\s*:?\s*|\((?:teacher|learners(?: \/ expected response)?|expected response|guiding question|contextualized example|quick check task(?: \(with its answer\))?|exit ticket(?: \(with its expected answer\))?|step \d+|expected output|synthesis question|real-life connection|homework)\)\s*:?\s*)/i;
     for (let i = 0; i < 4 && label.test(t); i++) t = t.replace(label, '').trim();
     if (!keepNumber) t = t.replace(/^\d{1,2}[.)]\s+/, '');
-    return t;
+    return cleanRange(t);
 }
 
 /** A cell the learners fill in is empty on the page, not "[Learner answer]" or "____". */
@@ -240,7 +241,7 @@ function resourceOf(raw: unknown): { resource?: NonNullable<SessionPlan['mainAct
 }
 
 export function normalizeSession(raw: unknown, k: number, minutes: number, testMinutes: number): SessionPlan {
-    const r = o(raw);
+    const r = o(tidyWords(raw));
     const ma = o(r.mainActivity);
     const df = o(r.differentiation);
     const sy = o(r.synthesis);
@@ -336,7 +337,7 @@ function strategyParts(r: Raw, phases: number): Pick<SessionPlan, 'strategyUse' 
 }
 
 export function normalizeAssessment(raw: unknown): Assessment {
-    const r = o(raw);
+    const r = o(tidyWords(raw));
     const sectionsRaw = Array.isArray(r.sections) ? r.sections : [];
     let counter = 0;
     const sections: TestSection[] = sectionsRaw.map((x) => {
@@ -524,7 +525,7 @@ export function pairKey(keys: string[], tasks: string[], rowCount: number): stri
 }
 
 export function normalizeMaterials(raw: unknown, k: number): SessionMaterials {
-    const r = o(raw);
+    const r = o(tidyWords(raw));
     const tn = o(r.teacherNotes);
     const rd = o(r.reading);
     const as = o(r.activitySheet);
@@ -666,7 +667,7 @@ export function taughtSummary(list: (SessionMaterials | null | undefined)[]): st
 }
 
 export function normalizePerformanceTask(raw: unknown, e: BowEntry, givenSession: number | null, dueSession: number | null): PerformanceTask {
-    const r = o(raw);
+    const r = o(tidyWords(raw));
     const rubric = Array.isArray(r.rubric)
         ? r.rubric
               .map((x) => {

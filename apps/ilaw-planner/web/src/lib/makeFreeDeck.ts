@@ -13,6 +13,7 @@ import { composeFree, freeDeckFile, readFreeDeck } from './freeDeck';
 import { subjectOf } from './library';
 import type { FoundPicture } from './pictures';
 import { sessionBrief } from './planScan';
+import { INDUCTIVE_DECK, saysInductive } from './tidyPlan';
 import type { PlanScan } from './planScan';
 import { deckStops } from './slides';
 import type { PictureRef } from '../types';
@@ -49,12 +50,15 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
     const sub0 = plan ? plan.scan.subject : subject;
     const planTerm = plan ? plan.scan.term : '';
     const tagOf = k && plan && plan.scan.sessions.length > 1 ? 'S' + k + ' ' : '';
+    // An inductive lesson: the slides never tell the rule before the learners' own activity.
+    const inductive = upload && saysInductive(text);
+    const asked = inductive ? [request.trim().slice(0, 1200), INDUCTIVE_DECK].filter(Boolean).join('\n') : request;
     say(upload ? 'Writing the slides from your lesson plan…' : 'Planning and writing your slides…');
     const r = await withRetry(() =>
-        post<{ deck: unknown }>('/api/deck/free', { lesson, mode: upload ? 'plan' : 'prompt', text, request, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
+        post<{ deck: unknown }>('/api/deck/free', { lesson, mode: upload ? 'plan' : 'prompt', text, request: asked, language: lang, gradeLevel: gr, subject: sub0, slides: count || 0, session: k && plan ? sessionBrief(plan.scan, k) : undefined }),
     );
     say('Checking every fact and answer…');
-    const fd = (await checkDeck(readFreeDeck(r.deck), { lesson, reference: text || request, language: lang, gradeLevel: gr, subject: sub0, session: k, focus: k && plan ? sessionBrief(plan.scan, k).title : '' })).value;
+    const fd = (await checkDeck(readFreeDeck(r.deck), { lesson, reference: text || request, language: lang, gradeLevel: gr, subject: sub0, session: k, focus: k && plan ? sessionBrief(plan.scan, k).title : '', strategies: inductive ? ['inductive'] : [] })).value;
     if (sub0.trim()) fd.subject = sub0.trim();
     if (gr.trim()) fd.gradeLevel = gr.trim();
     // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
