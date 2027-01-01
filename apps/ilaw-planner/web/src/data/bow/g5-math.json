@@ -1,0 +1,503 @@
+{
+ "id": "g5-math",
+ "version": 1,
+ "grade": "Grade 5",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 5",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g5-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Describe a 12- and 24-hour clock system.",
+   "contentStandard": "The learners should have knowledge and understanding of 12- and 24-hour time, and world time zones.",
+   "performanceStandard": "By the end of the term, the learners are able to use 12- and 24-hour time.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert 12-hour time to 24-hour time, and vice-versa.",
+   "contentStandard": "The learners should have knowledge and understanding of 12- and 24-hour time, and world time zones.",
+   "performanceStandard": "By the end of the term, the learners are able to use 12- and 24-hour time.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-03",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving 12- and 24-hour time.",
+   "contentStandard": "The learners should have knowledge and understanding of 12- and 24-hour time, and world time zones.",
+   "performanceStandard": "By the end of the term, the learners are able to use 12- and 24-hour time.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-04",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Compare the time in different world time zones to the time in the Philippines using a world time zone map.",
+   "contentStandard": "The learners should have knowledge and understanding of 12- and 24-hour time, and world time zones.",
+   "performanceStandard": "By the end of the term, the learners are able to compare the time in world time zones with the time in the Philippines.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-05",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems on comparing the time in different world time zones to the time in the Philippines.",
+   "contentStandard": "The learners should have knowledge and understanding of 12- and 24-hour time, and world time zones.",
+   "performanceStandard": "By the end of the term, the learners are able to compare the time in world time zones with the time in the Philippines.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-06",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Perform three or more different operations by applying the GMDAS rules.",
+   "contentStandard": "The learners should have knowledge and understanding of the GMDAS rules for operations with numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to use the GMDAS rules for 3 or more different operations.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-07",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Multiply fractions using models.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply fractions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-08",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Multiply a fraction by a fraction.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply fractions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-09",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving multiplication of fractions that may or may not also involve addition or subtraction of fractions.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply fractions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-10",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify the height of a parallelogram, triangle, and trapezoid, in different orientations.",
+   "contentStandard": "The learners should have knowledge and understanding of area of a parallelogram, triangle, and trapezoid.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the area of a parallelogram, triangle, and trapezoid.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-math-11",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the area of a parallelogram, triangle, and trapezoid, in sq. cm or sq. m, using formulas.",
+   "contentStandard": "The learners should have knowledge and understanding of area of a parallelogram, triangle, and trapezoid.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the area of a parallelogram, triangle, and trapezoid.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-12",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Estimate the areas of triangles and quadrilaterals (parallelogram, rhombus, trapezoid) using grids.",
+   "contentStandard": "The learners should have knowledge and understanding of area of a parallelogram, triangle, and trapezoid.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the area of a parallelogram, triangle, and trapezoid.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-13",
+   "period": "Term 1, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Divide fractions using models.",
+   "contentStandard": "The learners should have knowledge and understanding of division of fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to divide fractions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-14",
+   "period": "Term 1, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Divide a fraction by a fraction.",
+   "contentStandard": "The learners should have knowledge and understanding of division of fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to divide fractions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-15",
+   "period": "Term 1, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving division of fractions that may or may not involve the other operations with fractions.",
+   "contentStandard": "The learners should have knowledge and understanding of division of fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to divide fractions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-16",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Determine: (a) The place value to thousandths of a digit in a given decimal number b. The value of a digit; (b) The digit of a number, given its place value.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers with decimal parts up to ten thousandths.",
+   "performanceStandard": "By the end of the term, the learners are able to read and write decimals.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-math-17",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Read and write decimal numbers with decimal parts to thousandths.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers with decimal parts up to ten thousandths.",
+   "performanceStandard": "By the end of the term, the learners are able to read and write decimals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-18",
+   "period": "Term 2, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Convert terminating decimals to fractions, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers with decimal parts up to ten thousandths.",
+   "performanceStandard": "By the end of the term, the learners are able to compare, order, and round decimals to the nearest one thousandth.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-19",
+   "period": "Term 2, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Compare and order decimal numbers with decimal parts to thousandths.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers with decimal parts up to ten thousandths.",
+   "performanceStandard": "By the end of the term, the learners are able to compare, order, and round decimals to the nearest one thousandth.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-20",
+   "period": "Term 2, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Round decimal numbers to the nearest thousandths.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers with decimal parts up to ten thousandths.",
+   "performanceStandard": "By the end of the term, the learners are able to compare, order, and round decimals to the nearest one thousandth.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-21",
+   "period": "Term 2, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract decimal numbers with decimal parts of up to 3 decimal places.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to add and subtract decimal numbers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-22",
+   "period": "Term 2, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving addition and/or subtraction of decimals, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to add and subtract decimal numbers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-23",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Number and Algebra",
+   "competency": "Use divisibility rules to find common factors of numbers: (a) divisibility rules for 2, 5, and 10; (b) divisibility rules for 3, 6, and 9; (c) divisibility rules for 4, 8, 11, and 12.",
+   "contentStandard": "The learners should have knowledge and understanding of divisibility rules.",
+   "performanceStandard": "By the end of the term, the learners are able to use divisibility rules.",
+   "estimate": 6,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-math-24",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Number and Algebra",
+   "competency": "Distinguish prime numbers from composite numbers using the Sieve of Eratosthenes.",
+   "contentStandard": "The learners should have knowledge and understanding of prime and composite numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to distinguish prime numbers from composite numbers.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-25",
+   "period": "Term 2, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Collects bivariate data from interview, questionnaire, and other appropriate sources.",
+   "contentStandard": "The learners should have knowledge and understanding of double bar graphs and double line graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to identify, construct, and interpret double bar graphs and double line graphs; draw conclusions and make inferences from data represented in double bar graphs and double line graphs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-26",
+   "period": "Term 2, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Identify the appropriate graph (bar graph or line graph) to represent a given set of data.",
+   "contentStandard": "The learners should have knowledge and understanding of double bar graphs and double line graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to identify, construct, and interpret double bar graphs and double line graphs; draw conclusions and make inferences from data represented in double bar graphs and double line graphs.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-math-27",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Data and Probability",
+   "competency": "Construct double bar graphs and double line graphs.",
+   "contentStandard": "The learners should have knowledge and understanding of double bar graphs and double line graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to identify, construct, and interpret double bar graphs and double line graphs; draw conclusions and make inferences from data represented in double bar graphs and double line graphs.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-28",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Data and Probability",
+   "competency": "Interpret data presented in a double bar graph or a double line graph.",
+   "contentStandard": "The learners should have knowledge and understanding of double bar graphs and double line graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to identify, construct, and interpret double bar graphs and double line graphs; draw conclusions and make inferences from data represented in double bar graphs and double line graphs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-29",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Data and Probability",
+   "competency": "Draw conclusions or make inferences based on data presented in a double bar graph or a double line graph.",
+   "contentStandard": "The learners should have knowledge and understanding of double bar graphs and double line graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to draw conclusions and make inferences from data represented in double bar graphs and double line graphs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-30",
+   "period": "Term 2, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Solve problems using data presented in a double bar graph or a double line graph.",
+   "contentStandard": "The learners should have knowledge and understanding of double bar graphs and double line graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to draw conclusions and make inferences from data represented in double bar graphs and double line graphs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-31",
+   "period": "Term 2, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Describe probability as a measure of the chance of an event occurring.",
+   "contentStandard": "The learners should have knowledge and understanding of theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate theoretical probability.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-math-32",
+   "period": "Term 2, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Calculate the theoretical probability of a simple event by listing all possible outcomes.",
+   "contentStandard": "The learners should have knowledge and understanding of theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate theoretical probability.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-33",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Number and Algebra",
+   "competency": "Estimate each of two decimal numbers to the nearest whole number to estimate their product.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply and divide decimal numbers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-34",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Number and Algebra",
+   "competency": "Multiply decimal numbers with decimal parts of up to 2 decimal places.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply and divide decimal numbers.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-35",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving multiplication of decimals that may or may not also involve addition or subtraction of decimals, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply and divide decimal numbers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-36",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Estimate the quotient when dividing two decimal numbers by estimating the dividend and divisor to the nearest whole number.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply and divide decimal numbers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-37",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Divide: (a) 1- to 2-digit whole numbers resulting in a terminating decimal quotient (e.g., 4 ÷ 5 = 0.8); (b) a decimal of up to 2 decimal places by a 1- to 2-digit whole number, resulting in a terminating decimal quotient of up to 3 decimal places.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply and divide decimal numbers.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-math-38",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving division of decimals that may or may not also involve the other operations with decimals, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of decimal numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to multiply and divide decimal numbers; apply the GMDAS rules with operations with fractions and decimals.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-39",
+   "period": "Term 3, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Perform three or more different operations with fractions and decimals by applying the GMDAS rules.",
+   "contentStandard": "The learners should have knowledge and understanding of GMDAS rules when performing three or more operations with fractions and decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to apply the GMDAS rules with operations with fractions and decimals.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-40",
+   "period": "Term 3, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate different solid figures using concrete and pictorial models.",
+   "contentStandard": "The learners should have knowledge and understanding of surface area of solid figures.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and describe solid figures and their nets; determine the surface area of solid figures.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-41",
+   "period": "Term 3, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Relate plane figures to solid figures using concrete and pictorial models.",
+   "contentStandard": "The learners should have knowledge and understanding of surface area of solid figures.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and describe solid figures and their nets; determine the surface area of solid figures.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-42",
+   "period": "Term 3, Week 7",
+   "topic": "Measurement and Geometry",
+   "competency": "Describe and differentiate prisms and pyramids using their vertices, faces, and/or edges.",
+   "contentStandard": "The learners should have knowledge and understanding of prisms and pyramids.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and describe solid figures and their nets.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-math-43",
+   "period": "Term 3, Week 7",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate and describe solid figures and their nets.",
+   "contentStandard": "The learners should have knowledge and understanding of surface area of solid figures.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and describe solid figures and their nets.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-44",
+   "period": "Term 3, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Make models of solid figures.",
+   "contentStandard": "The learners should have knowledge and understanding of surface area of solid figures.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and describe solid figures and their nets; determine the surface area of solid figures.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-45",
+   "period": "Term 3, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate and find the surface area of solid figures.",
+   "contentStandard": "The learners should have knowledge and understanding of surface area of solid figures.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the surface area of solid figures.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-46",
+   "period": "Term 3, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the surface area of solid figures.",
+   "contentStandard": "The learners should have knowledge and understanding of surface area of solid figures.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the surface area of solid figures.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-math-47",
+   "period": "Term 3, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Describe and distinguish cubes and rectangular prisms.",
+   "contentStandard": "The learners should have knowledge and understanding of cubes and rectangular prisms.",
+   "performanceStandard": "By the end of the term, the learners are able to distinguish between cubes and rectangular prisms, and estimate their volumes.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-math-48",
+   "period": "Term 3, Week 10",
+   "topic": "Measurement and Geometry",
+   "competency": "Estimate the volume of a cube and of a rectangular prism using non-standard units of measurement.",
+   "contentStandard": "The learners should have knowledge and understanding of cubes and rectangular prisms.",
+   "performanceStandard": "By the end of the term, the learners are able to distinguish between cubes and rectangular prisms, and estimate their volumes.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-math-49",
+   "period": "Term 3, Week 10",
+   "topic": "Measurement and Geometry",
+   "competency": "Draw the image of an object after applying rotation about a point given an angle of rotation, clockwise or counterclockwise.",
+   "contentStandard": "The learners should have knowledge and understanding of resulting image after rotation.",
+   "performanceStandard": "By the end of the term, the learners are able to draw the image of an object after applying rotation about a point.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

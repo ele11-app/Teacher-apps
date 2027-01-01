@@ -1,0 +1,214 @@
+{
+ "id": "g10-ap",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Araling Panlipunan",
+  "AP"
+ ],
+ "title": "Araling Panlipunan, Grade 10",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g10-ap-01",
+   "period": "Term 1, Week 1",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Natatalakay ang kahalagahan ng kaalaman sa mga kontemporanyong isyu.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-02",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Nasusuri ang mga sanhi at epekto ng mga suliraning pangkapaligiran ng daigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-03",
+   "period": "Term 1, Week 4",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Natatalakay ang mga programa at inisyatiba upang mapangalagaan ang kapaligiran.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-04",
+   "period": "Term 1, Week 5",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Nasusuri ang pagkakaiba ng top-down at bottom up approach sa pagharap sa suliraning pangkapaligiran.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-05",
+   "period": "Term 1, Week 6",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Nasusuri ang kahalagahan ng Community-Based Disaster Risk Reduction and Management Approach sa pagtugon sa mga hamon at suliraning pangkapaligiran.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-06",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Naipaliliwanag ang kalagayang pang-ekonomiya ng bansa at ang mga isyung kinakaharap nito bunga ng globalisasyon.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-07",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Mga Isyung Pangkapaligiran at Pang-ekonomiya",
+   "competency": "Natataya ang implikasyon ng iba't ibang suliranin sa paggawa, pamumuhay at sa pag-unlad ng ekonomiya ng bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sanhi at implikasyon ng mga hamong pangkapaligiran at mga isyung pang-ekonomiya upang mapaunlad ang kakayahan sa matalinong pagpapasya.",
+   "performanceStandard": "Nakabubuo ng mapanuring papel o plano sa pagtugon sa mga lokal at pandaigdigang hamong pangkapaligiran at isyung pang-ekonomiya na nakakaapekto sa pamumuhay.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-08",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Nasusuri ang mga batas at saligan sa iba't ibang tugon sa pagharap sa hamon at isyung pampolitika.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-09",
+   "period": "Term 2, Week 5",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Natatalakay ang mga uri ng kasarian (gender) at sex.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-10",
+   "period": "Term 2, Week 5",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Nasusuri ang gender roles sa Pilipinas at iba't ibang panig ng daigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-11",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Naipaliliwanag ang iba't ibang salik na nagiging dahilan ng diskriminasyon sa kasarian, sa tahanan, paaralan, trabaho at komunidad.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-12",
+   "period": "Term 2, Week 8",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Nasusuri ang iba't ibang nararanasang karahasan ng lahat ng kasarian.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-13",
+   "period": "Term 2, Week 9",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Naipahahayag ang pananaw tungkol sa nararanasang karahasan ng mga batang babae, kababaihan, at miyembro ng LGBTQIA+.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-14",
+   "period": "Term 2, Week 10",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Nasusuri ang tugon ng iba't ibang samahan (lokal at internasyonal) laban sa karahasan at diskriminasyon.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-15",
+   "period": "Term 2, Week 10",
+   "topic": "Mga Isyung Pampolitika at Pangkasarian",
+   "competency": "Napahahalagahan ang tugon ng pamahalaan at mamamayan ng Pilipinas sa mga isyu ng diskriminasyon at karahasan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga isyu at hamon na may kaugnayan sa pampolitikang kalagayan, kasarian, at lipunan upang maging aktibong tagapagtaguyod ng pagkakapantay-pantay.",
+   "performanceStandard": "Nakagagawa ng gawaing nagsusulong sa pagtanggap, paggalang sa iba't ibang kasarian, at mapanagutang pagtugon sa mga isyung pampolitika ng bansa.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-16",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Pagkamamamayan at Pakikilahok Pansibiko",
+   "competency": "Naipaliliwanag ang mga katangiang dapat taglayin ng isang aktibong mamamayan na nakikilahok sa mga gawain at usaping pansibiko.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagkamamamayan at pakikilahok sa mga gawaing pansibiko tungo sa mapanagutang pagkamamamayan ng daigdig.",
+   "performanceStandard": "Nakagagawa ng panukala kaugnay sa isyu at hamon sa pagkamamamayan at gawaing pansibiko.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-17",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Pagkamamamayan at Pakikilahok Pansibiko",
+   "competency": "Nasusuri ang kahalagahan ng pagsusulong at pangangalaga sa karapatang pantao sa pagtugon sa mga isyu at hamong panlipunan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagkamamamayan at pakikilahok sa mga gawaing pansibiko tungo sa mapanagutang pagkamamamayan ng daigdig.",
+   "performanceStandard": "Nakagagawa ng panukala kaugnay sa isyu at hamon sa pagkamamamayan at gawaing pansibiko.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-18",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Pagkamamamayan at Pakikilahok Pansibiko",
+   "competency": "Natatalakay ang mga isyu at hamon sa pagkamamamayan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagkamamamayan at pakikilahok sa mga gawaing pansibiko tungo sa mapanagutang pagkamamamayan ng daigdig.",
+   "performanceStandard": "Nakagagawa ng panukala kaugnay sa isyu at hamon sa pagkamamamayan at gawaing pansibiko.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-19",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Pagkamamamayan at Pakikilahok Pansibiko",
+   "competency": "Natatalakay ang aktibong pakikilahok ng mamamayan sa mga gawaing pansibiko.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagkamamamayan at pakikilahok sa mga gawaing pansibiko tungo sa mapanagutang pagkamamamayan ng daigdig.",
+   "performanceStandard": "Nakagagawa ng panukala kaugnay sa isyu at hamon sa pagkamamamayan at gawaing pansibiko.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-ap-20",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Pagkamamamayan at Pakikilahok Pansibiko",
+   "competency": "Napahahalagahan ang papel ng mamamayan sa pagkakaroon ng isang mabuting pamamahala.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagkamamamayan at pakikilahok sa mga gawaing pansibiko tungo sa mapanagutang pagkamamamayan ng daigdig.",
+   "performanceStandard": "Nakagagawa ng panukala kaugnay sa isyu at hamon sa pagkamamamayan at gawaing pansibiko.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

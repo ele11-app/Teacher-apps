@@ -1,0 +1,146 @@
+{
+ "id": "g9-music-arts",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Music and Arts",
+  "MAPEH"
+ ],
+ "title": "Music and Arts, Grade 9",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Music and Arts.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g9-music-arts-01",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts of the World and their Cultural Influences in Relation to Filipino Culture",
+   "competency": "Examine emerging concepts, techniques, processes, and/or practices of emerging popular performing and visual arts of the world and their cultural influences in relation to Filipino culture and identity.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-02",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts of the World and their Cultural Influences in Relation to Filipino Culture",
+   "competency": "Explore technology-based mediums used in emerging popular performing and visual arts based on selected emerging concepts, techniques, processes, and/or practices.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-03",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts of the World and their Cultural Influences in Relation to Filipino Culture",
+   "competency": "Discuss the relevant cultural, socio-economic for business, and ethnic considerations and standards in the performing and visual arts industries.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-04",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts of the World and their Cultural Influences in Relation to Filipino Culture",
+   "competency": "Evaluate the relevant concepts, techniques, processes, and/or practices used in their creative works in relation to the appropriate emerging popular performing and visual arts standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-05",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts of the World and their Cultural Influences in Relation to Filipino Culture",
+   "competency": "Produce creative works on selected emerging concepts, techniques, processes, and/or practices of popular performing and visual arts of the world with technology-based mediums in the context of Filipino culture informed by relevant issues.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-music-arts-06",
+   "period": "Term 2",
+   "topic": "Conventional and Modernist Western Music and Arts and Issues and Trends in World Music and Arts in Relation to Filipino Culture (Social Justice and Democracy)",
+   "competency": "Explain how Filipino culture and diversity are represented or challenged in conventional and modernist Western Music and Arts within historical and social contexts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-07",
+   "period": "Term 2",
+   "topic": "Conventional and Modernist Western Music and Arts and Issues and Trends in World Music and Arts in Relation to Filipino Culture (Social Justice and Democracy)",
+   "competency": "Analyze the influence of Western conventional and modernist concepts on Filipino artistic expressions in relation to contemporary issues and global trends in Music and Arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-08",
+   "period": "Term 2",
+   "topic": "Conventional and Modernist Western Music and Arts and Issues and Trends in World Music and Arts in Relation to Filipino Culture (Social Justice and Democracy)",
+   "competency": "Evaluate the relevance of selected Western Music and Arts concepts and practices when applied to Filipino cultural identity and diversity.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-09",
+   "period": "Term 2",
+   "topic": "Conventional and Modernist Western Music and Arts and Issues and Trends in World Music and Arts in Relation to Filipino Culture (Social Justice and Democracy)",
+   "competency": "Apply relevant conventional, contemporary, or emerging concepts, techniques, or processes in guided creative activities that reflect Filipino cultural perspectives.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-music-arts-10",
+   "period": "Term 2",
+   "topic": "Conventional and Modernist Western Music and Arts and Issues and Trends in World Music and Arts in Relation to Filipino Culture (Social Justice and Democracy)",
+   "competency": "Produce a creative work inspired by conventional and modernist Western Music and Arts that meaningfully expresses Filipino culture, identity, and diversity in relation to current world issues and trends.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-music-arts-11",
+   "period": "Term 3",
+   "topic": "Integrative Creative Work of Selected World Music and Arts",
+   "competency": "Analyze the special purposes and applications of conventional, contemporary, and emerging concepts, techniques, processes, and/or practices in world performing and visual arts relevant to Filipino contexts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-music-arts-12",
+   "period": "Term 3",
+   "topic": "Integrative Creative Work of Selected World Music and Arts",
+   "competency": "Produce an integrative creative work about conventional, contemporary, and emerging concepts, techniques, processes, and/or practices of selected world performing and visual arts (i.e. arts for special purposes, contemporary performing and visual arts forms); and",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-music-arts-13",
+   "period": "Term 3",
+   "topic": "Integrative Creative Work of Selected World Music and Arts",
+   "competency": "Assess their skills on the relevant techniques, processes, and/or practices in relation to conventional, contemporary, and emerging performing and visual arts standards of the world in the production of their creative work.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  }
+ ]
+}

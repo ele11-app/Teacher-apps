@@ -1,0 +1,151 @@
+{
+ "id": "g5-pe-health",
+ "version": 1,
+ "grade": "Grade 5",
+ "areas": [
+  "Physical Education and Health",
+  "MAPEH"
+ ],
+ "title": "Physical Education and Health, Grade 5",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Physical Education and Health.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g5-pe-health-01",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Apply various healthy coping strategies to manage stress.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-pe-health-02",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Demonstrate assertive behaviour to prevent and deal with bullying, harassment, discrimination, and violence.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-pe-health-03",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Describe concepts, effects, and ways to manage changes during puberty.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-pe-health-04",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Analyze various family roles in managing changes during puberty.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-05",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Perform physical activities using striking/fielding and or net/wall game concepts with agility, balance, and coordination for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Striking & Fielding Games: Kickball, Syato, Bati-Cobra, Tupa, and/or other variations of unpublished games in the locality\nNet/Wall Games: Pickle Ball, Wall Ball, Ringo",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-pe-health-06",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Explain the proper use of medicines as health products to prevent misuse and harm to the body.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-07",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Analyze the negative effects of gateway drugs on the individual, family, and the community.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-08",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Determine the negative effects of medicine misuse and use of gateway drugs to physical activity and fitness.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Movement Exploration, Fundamental Dance Movements (local context), and Social Dance Mixers (2 4-time)",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-09",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Participate actively in different rhythmic activities and dances for maintaining their movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Movement Exploration, Fundamental Dance Movements (local context), and Social Dance Mixers (2 4-time)",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-10",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Discuss potential hazards and safety guidelines at home, in school, in the community, and outdoors.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-11",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Demonstrate self-management skills for road safety.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-pe-health-12",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Analyze ways to prevent injuries during physical activity participations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Movement Exploration, Fundamental Dance Movements (local context), and Social Dance Mixers (3 4-time)",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-pe-health-13",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Participate actively in different rhythmic activities and dances for maintaining their movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Movement Exploration, Fundamental Dance Movements (local context), and Social Dance Mixers (3 4-time)",
+   "estimate": 4,
+   "why": "explains or discusses"
+  }
+ ]
+}

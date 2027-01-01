@@ -1,0 +1,553 @@
+{
+ "id": "g4-math",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 4",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g4-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate different angles (right, acute, and obtuse) using models.",
+   "contentStandard": "The learners should have knowledge and understanding of measures of angles.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and measure different angles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Measure and draw angles using a protractor.",
+   "contentStandard": "The learners should have knowledge and understanding of measures of angles.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and measure different angles.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-03",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Draw and state the properties of triangles and quadrilaterals.",
+   "contentStandard": "The learners should have knowledge and understanding of properties of triangles and quadrilaterals.",
+   "performanceStandard": "By the end of the term, the learners are able to classify triangles and quadrilaterals, and differentiate quadrilaterals, by applying their properties.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-04",
+   "period": "Term 1, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Classify triangles and quadrilaterals according to sides and angles.",
+   "contentStandard": "The learners should have knowledge and understanding of properties of triangles and quadrilaterals; perimeter of quadrilaterals, and composite figures composed of triangles and quadrilaterals.",
+   "performanceStandard": "By the end of the term, the learners are able to classify triangles and quadrilaterals, and differentiate quadrilaterals, by applying their properties.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-05",
+   "period": "Term 1, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Differentiate different quadrilaterals.",
+   "contentStandard": "The learners should have knowledge and understanding of properties of triangles and quadrilaterals; perimeter of quadrilaterals, and composite figures composed of triangles and quadrilaterals.",
+   "performanceStandard": "By the end of the term, the learners are able to classify triangles and quadrilaterals, and differentiate quadrilaterals, by applying their properties.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-06",
+   "period": "Term 1, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the perimeter of quadrilaterals that are not squares or rectangles.",
+   "contentStandard": "The learners should have knowledge and understanding of perimeter of quadrilaterals, and composite figures composed of triangles and quadrilaterals.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter of quadrilaterals and composite figures composed of triangles and quadrilaterals.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-07",
+   "period": "Term 1, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the perimeter of composite figures composed of triangles and quadrilaterals.",
+   "contentStandard": "The learners should have knowledge and understanding of perimeter of quadrilaterals, and composite figures composed of triangles and quadrilaterals.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter of quadrilaterals and composite figures composed of triangles and quadrilaterals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-08",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Read and write numbers up to 1 000 000 in numerals and in words.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1 000 000.",
+   "performanceStandard": "By the end of the term, the learners are able to read, write, and compare whole numbers up to 1 000 000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-09",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Determine: (a) the place value of a digit in a 6-digit number; (b) the value of a digit; (c) the digit of number, given its place value.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1 000 000.",
+   "performanceStandard": "By the end of the term, the learners are able to read, write, and compare whole numbers up to 1 000 000.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-10",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Compare numbers up to 1 000 000 using =, < and >.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1 000 000.",
+   "performanceStandard": "By the end of the term, the learners are able to read, write, and compare whole numbers up to 1 000 000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-11",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Round numbers to the nearest hundred thousand.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1 000 000.",
+   "performanceStandard": "By the end of the term, the learners are able to read, write, and compare whole numbers up to 1 000 000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-12",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Estimate the sum and difference of two 5- to 6-digit numbers by rounding the addends to the nearest large place value of the numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1 000 000 and subtraction of numbers where both numbers are less than 1 000 000.",
+   "performanceStandard": "By the end of the term, the learners are able to performs addition of numbers with sums up to 1 000 000 and subtraction of numbers where both numbers are less than 1 000 000.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-13",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Add numbers with sums up to 1 000 000 and subtracts numbers where both numbers are less than 1 000 000, with and without regrouping.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1 000 000 and subtraction of numbers where both numbers are less than 1 000 000.",
+   "performanceStandard": "By the end of the term, the learners are able to performs addition of numbers with sums up to 1 000 000 and subtraction of numbers where both numbers are less than 1 000 000.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-14",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Multiply two numbers with and without regrouping: (a) 3- to 4-digit numbers by a 1-digit number; (b) 2- to 3-digit numbers by 2-digit numbers, with products up to 1 000 000.\".",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of whole numbers with products-up to 1 000 000, division of up to 4-digit numbers by up to 2-digit numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication of whole numbers with products up to 1 000 000.",
+   "estimate": 4,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-math-15",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Estimate the result of multiplying two numbers where the product is less than 1 000 000.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of whole numbers with products-up to 1 000 000, division of up to 4-digit numbers by up to 2-digit numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication of whole numbers with products up to 1 000 000.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-16",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving one or more of the four operations with results of calculations up to 1 000 000, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1 000 000; addition of numbers with sums up to 1 000 000 and subtraction of numbers where both numbers are less than 1 000 000; multiplication of whole numbers with products-up to 1 000 000, division of up to 4-digit numbers by up to 2-digit numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to read, write, and compare whole numbers up to 1 000 000; performs addition of numbers with sums up to 1 000 000 and subtraction of numbers where both numbers are less than 1 000 000; perform multiplication of whole numbers with products up to 1 000 000.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-math-17",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Divide two numbers with and without regrouping: (a) 3- to 4-digit numbers by 1-digit numbers; (b) 2- to 3-digit numbers by 2-digit numbers\".",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of whole numbers with products-up to 1 000 000, division of up to 4-digit numbers by up to 2-digit numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform division of up to 4-digit numbers by up to 2-digit numbers.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-18",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Estimate the quotient when dividing 3- to 4-digit dividends by 1- to 2-digit divisors, by first estimating the dividends and divisors using multiples of 10.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication of whole numbers with products-up to 1 000 000, division of up to 4-digit numbers by up to 2-digit numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform division of up to 4-digit numbers by up to 2-digit numbers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-19",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Number and Algebra",
+   "competency": "Represent situations involving one or more of the four operations using a number sentence.",
+   "contentStandard": "The learners should have knowledge and understanding of the MDAS rules; conversion of units of length, mass, capacity, and time; addition and subtraction of similar fractions, including mixed numbers; dissimilar and equivalent fractions; factors and multiples of numbers up to 100.",
+   "performanceStandard": "By the end of the term, the learners are able to perform different operations by applying the MDAS rules.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-20",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Number and Algebra",
+   "competency": "Perform two or more different operations by applying the MDAS rules.",
+   "contentStandard": "The learners should have knowledge and understanding of the MDAS rules.",
+   "performanceStandard": "By the end of the term, the learners are able to perform different operations by applying the MDAS rules.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-math-21",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert common units of measure from larger to smaller units, and vice versa: (a) meter and centimeter; (b) kilometer and meter; (c) kilogram and gram; (d) gram and milligram; (e) liter and milliliter.",
+   "contentStandard": "The learners should have knowledge and understanding of conversion of units of length, mass, capacity, and time.",
+   "performanceStandard": "By the end of the term, the learners are able to convert units of length, mass, capacity, and time.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-22",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert time measures from smaller to larger units, and vice versa: (a) seconds to minutes; (b) minutes to hours; (c) hours to days; (d) days to weeks; (e) weeks to months; (f) months to years.",
+   "contentStandard": "The learners should have knowledge and understanding of conversion of units of length, mass, capacity, and time.",
+   "performanceStandard": "By the end of the term, the learners are able to convert units of length, mass, capacity, and time.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-23",
+   "period": "Term 2, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving conversion of units of length, mass, capacity, and time, including problems involving elapsed time in hours and minutes.",
+   "contentStandard": "The learners should have knowledge and understanding of conversion of units of length, mass, capacity, and time.",
+   "performanceStandard": "By the end of the term, the learners are able to convert units of length, mass, capacity, and time.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-math-24",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Identify proper fractions, improper fractions, and mixed numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of similar fractions, including mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of similar fractions, including mixed numbers.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-math-25",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Rewrite improper fractions into mixed numbers, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of similar fractions, including mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of similar fractions, including mixed numbers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-26",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Plot fraction (proper fractions, improper fractions, and mixed numbers) with denominators 2, 4, 5, and 10 on the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of similar fractions, including mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of similar fractions, including mixed numbers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-27",
+   "period": "Term 2, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract similar fractions: (a) two proper fractions; (b) two mixed numbers; (c) a mixed number and a proper fraction; (d) a whole number and a proper fraction; (e) a whole number and a mixed number.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of similar fractions, including mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of similar fractions, including mixed numbers.",
+   "estimate": 5,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-28",
+   "period": "Term 2, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Represent dissimilar fractions, with denominators up to 10, using models.",
+   "contentStandard": "The learners should have knowledge and understanding of dissimilar and equivalent fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, and order dissimilar fractions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-29",
+   "period": "Term 2, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Compare dissimilar fractions using the symbols =, >, and <.",
+   "contentStandard": "The learners should have knowledge and understanding of dissimilar and equivalent fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, and order dissimilar fractions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-30",
+   "period": "Term 2, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Order dissimilar fractions from smallest to largest, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of dissimilar and equivalent fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, and order dissimilar fractions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-31",
+   "period": "Term 2, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Generate equivalent fractions using models.",
+   "contentStandard": "The learners should have knowledge and understanding of dissimilar and equivalent fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, and order dissimilar fractions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-32",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Determine equivalent fractions.",
+   "contentStandard": "The learners should have knowledge and understanding of dissimilar and equivalent fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, and order dissimilar fractions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-33",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Identify the multiples of given numbers up to 100.",
+   "contentStandard": "The learners should have knowledge and understanding of factors and multiples of numbers up to 100.",
+   "performanceStandard": "By the end of the term, the learners are able to find factors and multiples of numbers up to 100.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-math-34",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Find all the factors of a given number up to 100.",
+   "contentStandard": "The learners should have knowledge and understanding of factors and multiples of numbers up to 100.",
+   "performanceStandard": "By the end of the term, the learners are able to find factors and multiples of numbers up to 100.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-35",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Reduce fractions to simplest form.",
+   "contentStandard": "The learners should have knowledge and understanding of dissimilar and equivalent fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, and order dissimilar fractions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-36",
+   "period": "Term 3, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract dissimilar fractions using models.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of dissimilar fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of dissimilar fractions, including mixed numbers.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-37",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract dissimilar fractions: (a) two proper fractions; (b) two mixed numbers; (c) a mixed number and a proper fraction; (d) a whole number and a proper fraction; (e) a whole number and a mixed number.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of dissimilar fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of dissimilar fractions, including mixed numbers.",
+   "estimate": 5,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-38",
+   "period": "Term 3, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving addition and/or subtraction of fractions.",
+   "contentStandard": "The learners should have knowledge and understanding of addition and subtraction of dissimilar fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition and subtraction of dissimilar fractions, including mixed numbers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-math-39",
+   "period": "Term 3, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify symmetry with respect to a line.",
+   "contentStandard": "The learners should have knowledge and understanding of symmetric figures with respect to a line; resulting images after applying reflection with respect to a line.",
+   "performanceStandard": "By the end of the term, the learners are able to identify symmetry with respect to a line, and create figures that have line symmetry.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-math-40",
+   "period": "Term 3, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Complete a figure that is symmetric with respect to a line.",
+   "contentStandard": "The learners should have knowledge and understanding of symmetric figures with respect to a line.",
+   "performanceStandard": "By the end of the term, the learners are able to identify symmetry with respect to a line, and create figures that have line symmetry.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-41",
+   "period": "Term 3, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Draws the image of an object after applying reflection with respect to a line, including glide reflection.",
+   "contentStandard": "The learners should have knowledge and understanding of resulting images after applying reflection with respect to a line.",
+   "performanceStandard": "By the end of the term, the learners are able to perform reflection with respect to a line, including glide reflection, to obtain images of shapes.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-42",
+   "period": "Term 3, Week 5",
+   "topic": "Data and Probability",
+   "competency": "Collect data with time element using appropriate sources.",
+   "contentStandard": "The learners should have knowledge and understanding of presentation and interpretation of data in tabular form and in single line graph.",
+   "performanceStandard": "By the end of the term, the learners are able to present and interpret data in tabular form and in a single line graph.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-43",
+   "period": "Term 3, Week 5",
+   "topic": "Data and Probability",
+   "competency": "Present data in a tabular form, or in a single line graph.",
+   "contentStandard": "The learners should have knowledge and understanding of presentation and interpretation of data in tabular form and in single line graph.",
+   "performanceStandard": "By the end of the term, the learners are able to present and interpret data in tabular form and in a single line graph.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-44",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Interpret data presented in a tabular form, or in a single line graph.",
+   "contentStandard": "The learners should have knowledge and understanding of presentation and interpretation of data in tabular form and in single line graph.",
+   "performanceStandard": "By the end of the term, the learners are able to present and interpret data in tabular form and in a single line graph.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-45",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Solve problems using data for at most two variables in a tabular form, or in a single line graph.",
+   "contentStandard": "The learners should have knowledge and understanding of presentation and interpretation of data in tabular form and in single line graph.",
+   "performanceStandard": "By the end of the term, the learners are able to present and interpret data in tabular form and in a single line graph.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-math-46",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Describe the rule used to generate a given simple pattern.",
+   "contentStandard": "The learners should have knowledge and understanding of simple patterns.",
+   "performanceStandard": "By the end of the term, the learners are able to generate a simple pattern and describe the rule used.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-math-47",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Complete a number sentence: (a) to represent a property of operations (e.g., 4 + 3 = 3 +) (commutative property of addition); (b) to represent equivalent number facts (e.g., 4 + = 6 + 3).",
+   "contentStandard": "The learners should have knowledge and understanding of number sentences.",
+   "performanceStandard": "By the end of the term, the learners are able to complete number sentences to represent number properties and number facts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-48",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Represent decimal numbers using models and manipulatives to show the relationship to fractions.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, order, and round decimal numbers; convert decimal numbers to fractions and fractions (with denominators 10 or 100) to decimals.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-49",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Number and Algebra",
+   "competency": "Read and write decimal numbers with decimal parts to hundredths.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, order, and round decimal numbers; convert decimal numbers to fractions and fractions (with denominators 10 or 100) to decimals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-50",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Determine: (a) the place value to hundredths of a digit in a given decimal number; (b) the value of a digit; (c) the digit of number, given its place value.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, order, and round decimal numbers; convert decimal numbers to fractions and fractions (with denominators 10 or 100) to decimals.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-math-51",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Convert decimal numbers to fractions, and fractions with denominators 10 or 100 to decimals.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to convert decimal numbers to fractions and fractions (with denominators 10 or 100) to decimals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-52",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Plot decimal numbers with tenth decimal part on the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, order, and round decimal numbers; convert decimal numbers to fractions and fractions (with denominators 10 or 100) to decimals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-53",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Compare and order decimal numbers with decimal parts to hundredths.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, order, and round decimal numbers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-math-54",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Round decimal numbers to the nearest whole number and to the nearest tenth.",
+   "contentStandard": "The learners should have knowledge and understanding of decimal numbers and their relationship to fractions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, compare, order, and round decimal numbers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

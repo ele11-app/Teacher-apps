@@ -1,0 +1,152 @@
+{
+ "id": "g7-pe-health",
+ "version": 1,
+ "grade": "Grade 7",
+ "areas": [
+  "Physical Education and Health",
+  "MAPEH"
+ ],
+ "title": "Physical Education and Health, Grade 7",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Physical Education and Health.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g7-pe-health-01",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Discuss common adolescents' concerns that can affect mental health.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-pe-health-02",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Apply ways to safeguard their mental health.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-pe-health-03",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Apply effective strategies in preventing and managing conflicts in the family.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-pe-health-04",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Perform physical activities by applying principles and concepts of target and or invasion games to solve tactical problems for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Target Games: ○ Unopposed - Golf, Archery, Bowling, Bocce Ball, Darts, ○ Opposed - Billiards, Croquet, Lawn Bowls ○ Combative Sports: Arnis, Taekwondo, Boxing, Fencing, Pencat Silat, Wushu, Muay Thai, Karatedo and/or Sole Fighting (Rapandapanan)\nInvasion Games:Basketball, Football, Floorball, Futsal, Ultimate Frisbee, Handball, Tchoukball, and/or Water Polo (Swimming)",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-pe-health-05",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Execute appropriate skills of sports and the required fitness concepts of chosen target and/or invasion games in responding to tactical problems.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Target Games: ○ Unopposed - Golf, Archery, Bowling, Bocce Ball, Darts, ○ Opposed - Billiards, Croquet, Lawn Bowls ○ Combative Sports: Arnis, Taekwondo, Boxing, Fencing, Pencat Silat, Wushu, Muay Thai, Karatedo and/or Sole Fighting (Rapandapanan)\nInvasion Games:Basketball, Football, Floorball, Futsal, Ultimate Frisbee, Handball, Tchoukball, and/or Water Polo (Swimming)",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-pe-health-06",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Explain the importance of healthy eating during adolescence.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-pe-health-07",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Apply ways to prevent adolescents' nutritional concerns.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-pe-health-08",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Relate healthy eating to physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Christian Dances with Western Influences: e.g., Ba-Ingles, Jota Batangueña, Purpuri, Alcamfor, Kuratsa, Lancero, Mazurka Boholana, Habanera Botolena",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-pe-health-09",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Practice technical and expressive skills to improve proficiency in genre and style-specific techniques in developing movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Christian Dances with Western Influences: e.g., Ba-Ingles, Jota Batangueña, Purpuri, Alcamfor, Kuratsa, Lancero, Mazurka Boholana, Habanera Botolena",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-pe-health-10",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Discuss basic first aid concepts, objectives, principles, and procedures for managing common conditions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-pe-health-11",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Apply self-management skills and practices for road and water safety",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-pe-health-12",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Practice first aid procedures for injuries related to physical activities and other emergency situations; and",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "ASEAN and ASIAN dances (e.g. joget or zapin of Malaysia, pon poo thai of Thailand, bon dance or parasol dance of Japan, fan dance of china and other ASEAN/ASIAN dances), American Dances (e.g. Red River Valley, Oh Susana, Grand March and other square dances), European Dances (e.g. Tarantela, Arkadsky, Minuet, La Cucaracha, Varsovienne, Rheilander for Three and other European dances)",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-pe-health-13",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Perform dances using genre and style specific techniques, expressive ideas and skills to develop movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "ASEAN and ASIAN dances (e.g. joget or zapin of Malaysia, pon poo thai of Thailand, bon dance or parasol dance of Japan, fan dance of china and other ASEAN/ASIAN dances), American Dances (e.g. Red River Valley, Oh Susana, Grand March and other square dances), European Dances (e.g. Tarantela, Arkadsky, Minuet, La Cucaracha, Varsovienne, Rheilander for Three and other European dances)",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  }
+ ]
+}

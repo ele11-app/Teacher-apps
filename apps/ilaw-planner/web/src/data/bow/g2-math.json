@@ -1,0 +1,543 @@
+{
+ "id": "g2-math",
+ "version": 1,
+ "grade": "Grade 2",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 2",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g2-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Represent and describe circles, half circles and quarter circles.",
+   "contentStandard": "The learners should have knowledge and understanding of circles, half circles, quarter circles and composite figures made up of squares, rectangles, triangles, circles, half circles, and quarter circles.",
+   "performanceStandard": "By the end of the term, the learners are able to represent and describe circles, half circles and quarter circles.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Compose and decompose composite figures made up of squares, rectangles, triangles, circles, half circles, and quarter circles, using cut-outs and square grids.",
+   "contentStandard": "The learners should have knowledge and understanding of circles, half circles, quarter circles and composite figures made up of squares, rectangles, triangles, circles, half circles, and quarter circles.",
+   "performanceStandard": "By the end of the term, the learners are able to compose and decompose composite figures made up of squares, rectangles, triangles, circles, half circles, and quarter circles.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-03",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Describe and draw the effect of a one-direction multi-step slide (or translation) in basic shapes and figures.",
+   "contentStandard": "The learners should have knowledge and understanding of one step slides and flips of basic shapes and figures.",
+   "performanceStandard": "By the end of the term, the learners are able to describe and draw the effect of one-step slides or flips in basic shapes and figures.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-04",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Count up to 1000.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to count, recognize, and represent, whole numbers up to 1000.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-05",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Read and write numerals up to 1000.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to count, recognize, and represent, whole numbers up to 1000.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-06",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Recognize and represent numbers up to 1000 using a variety of concrete and pictorial models, and numerals.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to count, recognize, and represent, whole numbers up to 1000.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-07",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Count by 2s, 5s, 10s, 20s, 50s, and 100s (not beyond 1000).",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to count, recognize, and represent, whole numbers up to 1000.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-08",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Order numbers up to 1000 from smallest to largest, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to count, recognize, and represent, whole numbers up to 1000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-09",
+   "period": "Term 1, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Describe the position of objects using ordinal numbers up to 20th.",
+   "contentStandard": "The learners should have knowledge and understanding of ordinal numbers up to 20th.",
+   "performanceStandard": "By the end of the term, the learners are able to use ordinal numbers up to 20th to describe position.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-10",
+   "period": "Term 1, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Determine: (a) the place value of a digit in a 3-digit number; (b) the value of a digit; (c) the digit of a number, given its place value.",
+   "contentStandard": "The learners should have knowledge and understanding of whole numbers up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to count, recognize, and represent, whole numbers up to 1000.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-math-11",
+   "period": "Term 1, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate addition of 2-digit and by 1-digit numbers as \"counting up\" on the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition of numbers with sums up to 1000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-12",
+   "period": "Term 1, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Add numbers with sums up to 1000 in expanded form.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition of numbers with sums up to 1000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-13",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Number and Algebra",
+   "competency": "Add numbers with sums up to 1000, with or without regrouping.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition of numbers with sums up to 1000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-14",
+   "period": "Term 1, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate and apply the following properties of addition using sums up to 1000: (a) the sum of zero and any number is equal to the number; (b) changing the order of the addends does not change the sum; (c) changing the grouping of the addends does not change the sum.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition of numbers with sums up to 1000.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-math-15",
+   "period": "Term 1, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Determine and write the value of a number of bills, or a number of coins, or a combination of bills and coins up to ₱1000 (centavo coins only, peso coins only, peso bills only, combined peso coins and peso bills).",
+   "contentStandard": "The learners should have knowledge and understanding of the denominations and values of Philippine coins and bills up to ₱1000, and the addition of amounts of money with sums up to ₱1000.",
+   "performanceStandard": "By the end of the term, the learners are able to determine, and compare the value of, combinations of Philippine coins and bills up to ₱1000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-16",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Compare the values of different denominations of peso coins and bills up to ₱1000.",
+   "contentStandard": "The learners should have knowledge and understanding of the denominations and values of Philippine coins and bills up to ₱1000, and the addition of amounts of money with sums up to ₱1000.",
+   "performanceStandard": "By the end of the term, the learners are able to determine, and compare the value of, combinations of Philippine coins and bills up to ₱1000.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-17",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving addition with sums up to 1000, including problems involving money, with and without regrouping.",
+   "contentStandard": "The learners should have knowledge and understanding of addition of numbers with sums up to 1000; the denominations and values of Philippine coins and bills up to ₱1000, and the addition of amounts of money with sums up to ₱1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform addition of amounts of money with sums up to ₱1000.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-18",
+   "period": "Term 2, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Measure and compare lengths of objects, in meters (m) or centimeters (cm), and distance in meters, using appropriate measuring tools.",
+   "contentStandard": "The learners should have knowledge and understanding of measurement, comparison, and estimation of length and distance using appropriate tools and units.",
+   "performanceStandard": "By the end of the term, the learners are able to measure, compare, and estimate, length and distance using appropriate units.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-19",
+   "period": "Term 2, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify and use the appropriate unit (m or cm) to measure the length of an object and the distance between two locations.",
+   "contentStandard": "The learners should have knowledge and understanding of measurement, comparison, and estimation of length and distance using appropriate tools and units.",
+   "performanceStandard": "By the end of the term, the learners are able to measure, compare, and estimate, length and distance using appropriate units.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-20",
+   "period": "Term 2, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Estimate length using meters or centimeters, and distance using meters.",
+   "contentStandard": "The learners should have knowledge and understanding of measurement, comparison, and estimation of length and distance using appropriate tools and units.",
+   "performanceStandard": "By the end of the term, the learners are able to measure, compare, and estimate, length and distance using appropriate units.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-21",
+   "period": "Term 2, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving length and distance.",
+   "contentStandard": "The learners should have knowledge and understanding of measurement, comparison, and estimation of length and distance using appropriate tools and units.",
+   "performanceStandard": "By the end of the term, the learners are able to measure, compare, and estimate, length and distance using appropriate units.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-22",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate subtraction of 2-digit by 1-digit on the number line and as an inverse of addition.",
+   "contentStandard": "The learners should have knowledge and understanding of subtraction of numbers where both numbers are less than 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform subtraction of numbers where both numbers are less than 1000.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-23",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Subtract numbers where both numbers are less than 100 with regrouping: (a) 2-digit minus 1-digit numbers; (b) 2-digit minus 2-digit numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of subtraction of numbers where both numbers are less than 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform subtraction of numbers where both numbers are less than 1000.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-math-24",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems (given orally or in pictures) involving subtraction where both numbers are less than 100, with and without regrouping.",
+   "contentStandard": "The learners should have knowledge and understanding of subtraction of numbers where both numbers are less than 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform subtraction of numbers where both numbers are less than 1000.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-25",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Subtract numbers, where both numbers are less than 1000, with and without regrouping.",
+   "contentStandard": "The learners should have knowledge and understanding of subtraction of numbers where both numbers are less than 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform subtraction of numbers where both numbers are less than 1000.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-26",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Solve 1- and 2-step problems involving subtraction where both numbers are less than 1000 (including problems involving money), with and without regrouping.",
+   "contentStandard": "The learners should have knowledge and understanding of subtraction of numbers where both numbers are less than 1000.",
+   "performanceStandard": "By the end of the term, the learners are able to perform subtraction of numbers where both numbers are less than 1000.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-27",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Determine the next term/s in increasing or decreasing patterns, e.g., numbers, letters and rhythmic properties, visual elements in arts, and repetitions.",
+   "contentStandard": "The learners should have knowledge and understanding of increasing patterns and decreasing patterns.",
+   "performanceStandard": "By the end of the term, the learners are able to extend existing increasing patterns and decreasing patterns and create new increasing patterns and decreasing patterns.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-28",
+   "period": "Term 2, Weeks 3-7",
+   "topic": "Number and Algebra",
+   "competency": "Create increasing or decreasing patterns.",
+   "contentStandard": "The learners should have knowledge and understanding of increasing patterns and decreasing patterns.",
+   "performanceStandard": "By the end of the term, the learners are able to extend existing increasing patterns and decreasing patterns and create new increasing patterns and decreasing patterns.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-29",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Data and Probability",
+   "competency": "Present raw data, or data in tabular form, in a pictograph with a scale, or vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of a pictograph with a scale for the representation of data.",
+   "performanceStandard": "By the end of the term, the learners are able to represent and interpret data in a pictograph with a scale.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-30",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Data and Probability",
+   "competency": "Interpret data in tabular form and in a pictograph with or without a scale.",
+   "contentStandard": "The learners should have knowledge and understanding of a pictograph with a scale for the representation of data.",
+   "performanceStandard": "By the end of the term, the learners are able to represent and interpret data in a pictograph with a scale.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-31",
+   "period": "Term 2, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Count the number of concrete objects in a group by repeated addition and create equal groups, using language such as \"5 groups of 3\" and \"5 threes\".",
+   "contentStandard": "The learners should have knowledge and understanding of measurement, comparison, and estimation of length and distance using appropriate tools and units; subtraction of numbers where both numbers are less than 1000; increasing patterns and decreasing patterns; a pictograph with a scale for the representation of data.",
+   "performanceStandard": "By the end of the term, the learners are able to measure, compare, and estimate, length and distance using appropriate units; perform subtraction of numbers where both numbers are less than 1000; extend existing increasing patterns and decreasing patterns and create new increasing patterns and decreasing patterns; represent and interpret data in a pictograph with a scale.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-32",
+   "period": "Term 2, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate and write multiplication as repeated addition, using a variety of concrete and pictorial models and numerals, and using: (a) groups of equal quantities; (b) Arrays; (c) counting by multiples; (d) equal jumps on a number line.",
+   "contentStandard": "The learners should have knowledge and understanding of measurement, comparison, and estimation of length and distance using appropriate tools and units; subtraction of numbers where both numbers are less than 1000; increasing patterns and decreasing patterns; a pictograph with a scale for the representation of data.",
+   "performanceStandard": "By the end of the term, the learners are able to measure, compare, and estimate, length and distance using appropriate units; perform subtraction of numbers where both numbers are less than 1000; extend existing increasing patterns and decreasing patterns and create new increasing patterns and decreasing patterns; represent and interpret data in a pictograph with a scale.",
+   "estimate": 5,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-math-33",
+   "period": "Term 3, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Multiply numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-34",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Solve multiplication problems using the 2, 3, 4, 5, and 10 multiplication tables, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-35",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate division through equal distribution of a number of objects into several groups.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-36",
+   "period": "Term 3, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate and write division expressions using a variety of concrete and pictorial models and numerals, in modelling division as: (a) equal sharing or formation of equal groups of objects; (b) repeated subtraction.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-math-37",
+   "period": "Term 3, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Divide numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-38",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Find the missing number in a number sentence involving multiplication or division by 2, 3, 4, 5, and 10.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-39",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Distinguish even and odd numbers using division by 2.",
+   "contentStandard": "The learners should have knowledge and understanding of odd and even numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to distinguish even and odd numbers.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-40",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve division problems using the 2, 3, 4, 5, and 10 multiplication tables, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "performanceStandard": "By the end of the term, the learners are able to perform multiplication and division of whole numbers using the 2, 3, 4, 5, and 10 multiplication tables.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-41",
+   "period": "Term 3, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Represent and identify unit fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "contentStandard": "The learners should have knowledge and understanding of unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, identify, and order unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-42",
+   "period": "Term 3, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Read and write unit fractions in fraction notation.",
+   "contentStandard": "The learners should have knowledge and understanding of unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, identify, and order unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-43",
+   "period": "Term 3, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Order unit fractions from smallest to largest, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, identify, and order unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-44",
+   "period": "Term 3, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Represent and identify similar fractions with denominators 2, 3, 4, 5, 6, and 8 using groups of objects, fraction charts, fraction tiles, and the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, identify, and order unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-45",
+   "period": "Term 3, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Read and write similar fractions in fraction notation.",
+   "contentStandard": "The learners should have knowledge and understanding of unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, identify, and order unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-46",
+   "period": "Term 3, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Order similar fractions from smallest to largest, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "performanceStandard": "By the end of the term, the learners are able to represent, identify, and order unit fractions and similar fractions with denominators 2, 3, 4, 5, 6, and 8.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-47",
+   "period": "Term 3, Week 7",
+   "topic": "Measurement and Geometry",
+   "competency": "Describe the duration of an event in terms of number of days and/or weeks using a calendar.",
+   "contentStandard": "The learners should have knowledge and understanding of duration of time, elapsed time, and telling and writing time in hours and minutes (using a.m. and p.m.).",
+   "performanceStandard": "By the end of the term, the learners are able to describe duration of time and elapsed time, and tell and write time in hours and minutes.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-48",
+   "period": "Term 3, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Read and write time in hours and minutes, with a.m. and p.m., using an analog clock.",
+   "contentStandard": "The learners should have knowledge and understanding of duration of time, elapsed time, and telling and writing time in hours and minutes (using a.m. and p.m.).",
+   "performanceStandard": "By the end of the term, the learners are able to describe duration of time and elapsed time, and tell and write time in hours and minutes.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-49",
+   "period": "Term 3, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving elapsed time (minutes in an hour, hours in a day, days in a week), including timetables.",
+   "contentStandard": "The learners should have knowledge and understanding of duration of time, elapsed time, and telling and writing time in hours and minutes (using a.m. and p.m.).",
+   "performanceStandard": "By the end of the term, the learners are able to describe duration of time and elapsed time, and tell and write time in hours and minutes.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-math-50",
+   "period": "Term 3, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify and explain the difference between straight and curved lines, and flat and curved surfaces of 3-dimensional objects.",
+   "contentStandard": "The learners should have knowledge and understanding of straight and curved lines, and flat and curved surfaces.",
+   "performanceStandard": "By the end of the term, the learners are able to distinguish between straight and curved lines, and between flat and curved surfaces.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-51",
+   "period": "Term 3, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify and measure the perimeter of a plane figure using appropriate tools.",
+   "contentStandard": "The learners should have knowledge and understanding of the perimeter of triangles, squares, and rectangles.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter of triangles, squares, and rectangles.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-math-52",
+   "period": "Term 3, Week 10",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the perimeter of triangles, squares, and rectangles.",
+   "contentStandard": "The learners should have knowledge and understanding of the perimeter of triangles, squares, and rectangles.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter of triangles, squares, and rectangles.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-math-53",
+   "period": "Term 3, Week 10",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the perimeter of triangles, squares, and rectangles.",
+   "contentStandard": "The learners should have knowledge and understanding of the perimeter of triangles, squares, and rectangles.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter of triangles, squares, and rectangles.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  }
+ ]
+}

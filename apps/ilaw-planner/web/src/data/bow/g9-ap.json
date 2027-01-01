@@ -1,0 +1,314 @@
+{
+ "id": "g9-ap",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Araling Panlipunan",
+  "AP"
+ ],
+ "title": "Araling Panlipunan, Grade 9",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g9-ap-01",
+   "period": "Term 1, Week 1",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Natatalakay ang mga konsepto at batayan ng pag-aaral ng ekonomiks tungo sa likas-kayang pag-unlad.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-02",
+   "period": "Term 1, Week 2",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Natataya ang kahalagahan ng pagsusulong ng likas-kayang pag-unlad bilang mekanismo sa pagtamo ng pambansa at pandaigdigang kaunlaran.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-03",
+   "period": "Term 1, Week 3",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Nasusuri ang ugnayan ng alokasyon at sistemang pang-ekonomiya bilang mekanismo sa pagtugon sa hamon ng kakapusan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-04",
+   "period": "Term 1, Week 4",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Natatalakay ang mga salik ng produksiyon at ang implikasyon nito sa pang-araw-araw na pamumuhay.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-05",
+   "period": "Term 1, Week 5",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Naipaliliwanag ang mga katangian ng isang entreprenyur at mga organisasyon ng negosyo.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-06",
+   "period": "Term 1, Week 6",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Nasusuri ang konsepto at ang mga salik na nakakaapekto sa pagkonsumo.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-07",
+   "period": "Term 1, Week 7",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Naipamamalas ang talino sa pagkonsumo sa pamamagitan ng paggamit ng mga katangian ng isang matalinong mamimili.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-08",
+   "period": "Term 1, Week 7",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Naisusulong ang mga karapatan at mga tungkulin ng isang mamimili.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-09",
+   "period": "Term 1, Week 8",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Natatalakay ang konsepto ng demand.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-10",
+   "period": "Term 1, Week 8",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Nasusuri ang mga salik na nakakaapekto sa demand sa pang-araw-araw na pamumuhay.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-11",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Natatalakay ang konsepto ng suplay.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-12",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Batayang Konsepto ng Ekonomiks at Maykroekonomiks (Demand at Suplay)",
+   "competency": "Nasusuri ang mga salik na nakakaapekto sa suplay sa pang-araw-araw na pamumuhay.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga pangunahing konsepto ng ekonomiks, alokasyon, produksiyon, pagkonsumo, at ang ugnayan ng puwersa ng demand at suplay bilang batayan ng matalinong pagdedesisyon.",
+   "performanceStandard": "Nakabubuo ng presentasyon o pagsusuri tungkol sa epekto ng mga batayang konsepto ng ekonomiks at puwersa ng demand at suplay sa matalinong pagdedesisyon ng sambahayan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-13",
+   "period": "Term 2, Week 1",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Nasusuri ang interaksiyon ng demand at suplay at implikasyon nito sa kalagayan ng presyo at ng pamilihan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-14",
+   "period": "Term 2, Week 2",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Nasusuri ang kahulugan at iba't ibang estruktura ng pamilihan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-15",
+   "period": "Term 2, Week 3",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Napahahalagahan ang papel na ginagampanan ng pamahalaan sa pagsasaayos ng pamilihan sa pagkamit ng kabutihang panlahat.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-16",
+   "period": "Term 2, Week 4",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Naipaliliwanag ang ugnayan ng mga sektor na bumubuo sa modelo ng paikot na daloy ng ekonomiya.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-17",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Naipaliliwanag ang pamamaraan at kahalagahan ng pagsukat ng Pambansang Kita.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-18",
+   "period": "Term 2, Week 7",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Natataya ang kasalukuyang kalagayan ng unemployment at ang mga programa ng pamahalaang tumutugon sa mga suliraning ito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-19",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Natatalakay ang konsepto, dahilan, epekto, at pagtugon sa implasyon.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-20",
+   "period": "Term 2, Week 10",
+   "topic": "Pamilihan at Makroekonomiks (Pambansang Kita, Unemployment, at Implasyon)",
+   "competency": "Nasusuri ang mga dahilan, epekto ng kahirapan (poverty), at ang mga solusyon sa paglutas nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa sistema ng pamilihan, ang paikot na daloy ng ekonomiya, at ang pagsukat ng pambansang kita sa harap ng mga suliranin tulad ng implasyon at unemployment.",
+   "performanceStandard": "Nakapagmumungkahi ng solusyon sa mga napapanahong suliraning pang-ekonomiya tulad ng implasyon at unemployment upang mapatatag ang ekonomiyang pambansa at pamilihan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-21",
+   "period": "Term 3, Week 1",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nasusuri ang konsepto, layunin at pamamaraan ng pagsasakatuparan ng patakarang piskal partikular ang pagbubuwis.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-22",
+   "period": "Term 3, Week 2",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nasusuri ang konsepto, layunin at pamamaraan ng pagsasakatuparan ng patakarang pananalapi.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-23",
+   "period": "Term 3, Week 3",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Napahahalagahan ang ugnayan ng pag-iimpok, pamumuhunan at financial literacy bilang salik sa matalinong pamamahalang pampinansyal.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-24",
+   "period": "Term 3, Week 4",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Natatalakay ang mga palatandaan ng pambansang kaunlaran.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-25",
+   "period": "Term 3, Week 4",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nailalahad ang layunin, paraan at katuturan ng pagsasakatuparan ng Ambisyon Natin 2040.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-26",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nasusuri ang kasalukuyang kalagayan at bahaging ginagampanan ng sektor ng agrikultura sa pambansang ekonomiya.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-27",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nasusuri ang papel ng sektor ng industriya at mga patakrang pang-ekonomiya na nakatutulong dito sa loob at labas ng bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-28",
+   "period": "Term 3, Week 7",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Napahahalagahan ang papel ng sektor ng paglilingkod at ang mga patakarang pang-ekonomiyang nakatutulong dito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-29",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nasusuri ang papel ng impormal na sektor ng ekonomiya at ang mga patakarang pang-ekonomiyang nakatutulong dito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-ap-30",
+   "period": "Term 3, Week 10",
+   "topic": "Patakarang Piskal at Sektor ng Pambansang Ekonomiya",
+   "competency": "Nasusuri ang pang-ekonomikong ugnayan at patakarang panlabas na nakatutulong sa Pilipinas.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel ng patakarang piskal at pananalapi, gayundin ang kontribusyon at mga hamon sa iba't ibang sektor ng ekonomiya tungo sa pambansang kaunlaran.",
+   "performanceStandard": "Nakapagbibigay ng panukala sa pagpapabuti ng mga patakarang pang-ekonomiya at mga sektor ng bansa (agrikultura, industriya, paglilingkod, at kalakalang panlabas).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

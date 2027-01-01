@@ -1,0 +1,230 @@
+{
+ "id": "g2-gmrc",
+ "version": 1,
+ "grade": "Grade 2",
+ "areas": [
+  "GMRC",
+  "Good Manners and Right Conduct"
+ ],
+ "title": "GMRC, Grade 2",
+ "updated": "May 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g2-gmrc-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Pagpapahalaga sa sarili (Valuing oneself)",
+   "competency": "Naipakikita ang pagpapahalaga sa sarili sa pamamagitan ng paggamit ng batayang impormasyon sa mga angkop na situwasyon: (a) Natutukoy ang mga batayang impormasyon tungkol sa sariling pamilya; (b) Napatutunayan na ang mga batayang impormasyon tungkol sa sariling pamilya ay mahalaga sa pagkakaroon ng kamalayan sa sariling pagkakakilanlan; (c) Naipahahayag ang mga batayang impormasyon tungkol sa sariling pamilya (hal. pagguhit ng family portrait at pagkuwento tungkol sa pamilya).",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga batayang (Content impormasyon tungkol sa sariling pamilya. Standard)",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagpapahayag ng mga batayang impormasyon tungkol sa sariling pamilya bilang tanda ng pagpapahalaga sa sarili.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Pagpapahalaga sa sarili (Valuing oneself)",
+   "competency": "Nakapagsasanay sa pagpapahalaga sa sarili sa pamamagitan ng pagtupad sa mga alituntuning pangkalusugan at pangkaligtasan: (a) Natutukoy ang mga paraan ng pangangalaga sa kalusugan na natutuhan sa pamilya; (b) Naipaliliwanag na ang pangangalaga sa kalusugan gabay ang pamilya ay mahalaga sa pagpapanatili ng malusog na isip at katawan; (c) Naisasakilos ang wastong pangangalaga sa kalusugan na gabay ang pamilya.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pangangalaga sa (Content kalusugan gabay ang pamilya. Standard)",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang wastong pangangalaga sa kalusugan na gabay ang pamilya bilang tanda ng pagpapahalaga sa sarili.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Pagiging totoo (Sincerity)",
+   "competency": "Nakapagsasanay sa pagiging totoo sa pamamagitan ng wastong pagpapahayag ng tunay na damdamin sa mga pangyayari o situwasyon: (a) Naiisa-isa ang iba't ibang damdamin; (b) Naiuugnay ang pag-unawa sa sariling damdamin sa paglinang ng pansariling disiplina na makikita sa kaniyang mga kilos at pakikipag-ugnayan; (c) Nailalapat ang mga wastong pagtugon sa iba't ibang nararanasang damdamin.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa sariling damdamin. (Content Standard)",
+   "performanceStandard": "Naisasagawa ang mga wastong pagtanggap at pagtugon sa iba't ibang nararanasang damdamin bilang paglilinang ng pagiging totoo.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Madasalin (Prayerful)",
+   "competency": "Naipakikita ang pagiging madasalin sa pamamagitan ng pagbabahagi ng sariling panalangin: (a) Nakapagbibigay ng mga mabuting dulot ng pansariling panalangin; (b) Napatutunayan na ang pansariling panalangin ay paraan ng pakikipag-ugnayan upang maipahayag ang pagkilala, pasasalamat, at pagmamahal sa Diyos; (c) Nakabubuo ng sariling panalangin para sa ikabubuti ng sarili at kapuwa.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pansariling panalangin. (Content Standard)",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagbuo ng sariling panalangin para sa ikabubuti ng sarili at kapuwa bilang tanda ng pagiging madasalin.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Masinop (Prudent)",
+   "competency": "Nakapagsasanay sa pagiging masinop sa pamamagitan ng pagtitiyak na walang naaaksaya at nasasayang na gamit o mga bagay sa kapaligiran na maaaring mapakinabangan: (a) Nakakikilala ng mga wastong paraan ng pagtitipid na nakabubuti sa kapaligiran; (b) Napatutunayan na ang pagtitipid na nakabubuti sa kapaligiran ay pagganap sa tungkuling gamitin nang wasto at sulitin ang mga bagay; (c) Naisasakilos ang mga wastong paraan ng pagtitipid na nakabubuti sa kapaligiran.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pagtitipid na nakabubuti (Content sa kapaligiran. Standard)",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga wastong paraan ng pagtitipid na nakabubuti sa kapaligiran bilang tanda ng pagiging masinop.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-06",
+   "period": "Term 1, Week 11",
+   "topic": "Masunurin (Obedience)",
+   "competency": "Naipakikita ang pagiging masunurin sa pamamagitan ng pagsunod sa iba't ibang alituntunin sa pamayanan: (a) Natutukoy ang mga tungkulin ng batang Pilipino sa pamayanan; (b) Napatutunayan na ang mga sariling tungkulin ng batang Pilipino sa pamayanan ay makatutulong upang hubugin ang pagmamahal sa kaniyang bayan; (c) Nailalapat ang mga tungkulin sa pamayanan ng batang Pilipino sa iba't ibang situwasyon.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga sariling tungkulin (Content ng batang Pilipino sa pamayanan. Standard)",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga tungkulin sa pamayanan ng batang Pilipino sa iba't ibang situwasyon bilang tanda ng pagiging masunurin.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-07",
+   "period": "Term 1, Weeks 12-13",
+   "topic": "Tiwala sa sarili (Self-confidence)",
+   "competency": "Nakapagsasanay ng tiwala sa sarili sa pamamagitan ng pagpapakita ng kakayahan o talento: (a) Natutukoy ang sariling kakayahan o talento sa tulong ng pamilya; (b) Napatutunayan na ang pagkilala ng sariling kakayahan o talento sa tulong ng pamilya ay naglilinang sa kaniyang taglay na kalakasan tungo sa pagkakaroon ng tiwala sa sarili; (c) Nakapagbabahagi ng sariling kakayahan o talento na natuklasan sa tulong ng pamilya.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pagkilala ng sariling (Content kakayahan o talento sa tulong ng pamilya. Standard)",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagbabahagi ng sariling kakayahan o talento na natuklasan sa tulong ng pamilya na naglilinang ng tiwala sa sarili.",
+   "days": 9
+  },
+  {
+   "id": "g2-gmrc-08",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Mapanagutan (Accountability)",
+   "competency": "Naipakikita ang pagiging mapanagutan sa pakikitungo at pakikipag-usap sa kapuwa: (a) Naiisa-isa ang mga wastong paraan sa pakikipagkapuwa; (b) Napatutunayan na ang wastong paraan sa pakikipagkapuwa ay nakatutulong upang mapaunlad ang pakikipag-ugnayan; (c) Naisasakilos ang wastong paraan sa pakikipagkapuwa tungo sa kabutihan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa wastong paraan ng pakikitungo sa kapuwa.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang wastong paraan sa pakikipagkapuwa upang malinang ang pagiging mapanagutan.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-09",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Mapagmalasakit (Compassion)",
+   "competency": "Naipakikita ang pagiging mapagmalasakit sa pamamagitan ng pagsunod sa mga alituntunin sa loob at labas ng pampublikong pasilidad: (a) Natutukoy ang mga kilos na nagpapakita ng disiplinang pansarili sa paggamit ng pampublikong pasilidad; (b) Napatutunayan na ang disiplinang pansarili sa paggamit ng pampublikong pasilidad ay nakatutulong sa pagpapanatili ng kaayusan at kalinisan alinsunod sa mga panuntunan ng pamayanan; (c) Naisasakilos ang mga wastong paggamit ng pampublikong pasilidad bilang pagpapanatili ng kaayusan at kalinisan alinsunod sa mga panuntunan ng pamayanan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa disiplinang pansarili sa paggamit ng pampublikong pasilidad.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga wastong paggamit ng pampublikong pasilidad bilang pagpapanatili ng kaayusan at kalinisan alinsunod sa mga panuntunan ng pamayanan upang malinang ang pagiging mapagmalasakit.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-10",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Mapagpasensiya (Patience)",
+   "competency": "Naipakikita ang pagiging mapagpasensiya sa pamamagitan ng paggamit ng mga magagalang na pananalita at wastong pagkilos: (a) Nailalarawan ang maayos na pag-uusap sa loob ng pamilyang kinabibilangan; (b) Nakapagbibigay ng patunay na ang maayos na pag-uusap sa loob ng pamilya ay nakapagdudulot ng maayos na ugnayan at pagkakaunawaan ng lahat ng kasapi; (c) Naisasakilos ang mga paraan ng maayos na pakikipag-uusap sa loob ng pamilya bilang bahagi nito.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa maayos na pag-uusap sa loob ng pamilya.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga paraan ng maayos na pakikipag-usap nang may kababaang-loob sa pamilya bilang bahagi nito upang malinang ang pagiging mapagpasensiya.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-11",
+   "period": "Term 2, Week 7",
+   "topic": "Katapatan (Honest)",
+   "competency": "Naipakikita ang katapatan sa pamamagitan ng pagsasabi ng katotohanan sa iba't ibang situwasyon: (a) Naiisa-isa ang mga kabutihang dulot ng pagiging tapat sa pamilya sa pakikipagkapuwa; (b) Napatutunayan na ang katapatan sa pamilya bilang gabay sa pakikipagkapuwa ay nakapagdudulot ng maayos na ugnayan; (c) Naisasakilos ang mga paraan ng katapatan sa pakikipag-ugnayan sa kapuwa na natutuhan sa pamilya.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pagmamahal sa pamilya bilang gabay sa pakikipagkapuwa.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga paraan ng pakikipagkapuwa bunga ng pagmamahal sa pamilya bilang tanda ng katapatan.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-12",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Masunurin (Obedience)",
+   "competency": "Naipakikita ang pagiging masunurin sa pamamagitan ng pakikilahok sa mga gawaing panrelihiyon o paniniwala ng pamilya: (a) Natutukoy ang mga gawaing panrelihiyon o paniniwala ng pamilya; (b) Napatutunayan na ang mga gawaing panrelihiyon o paniniwala ng pamilya ay nakapagbubuklod at nakapagpapatatag dito; (c) Nakapagbabahagi ng mga gawaing panrelihiyon o paniniwala ng pamilyang kinabibilangan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga gawaing panrelihiyon o paniniwala ng pamilya.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagbabahagi ng mga gawaing panrelihiyon o paniniwala ng pamilyang kinabibilangan bilang tanda ng pagiging masunurin.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-13",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Pagkamaayos (Orderliness)",
+   "competency": "Naipakikita ang pagkamaayos sa pamamagitan ng pagsunod sa mga alituntunin at tagubilin ng pamilya sa pagpapanatili ng kalinisan: (a) Natutukoy ang mga paraan ng pagpapanatili ng kalinisan sa tahanan; (b) Napatutunayan na ang kalinisan sa tahanan tungo sa maayos na kapaligiran ay mahalaga upang malinang ang pagkamaayos sa sarili at kapaligiran; (c) Nailalapat ang pagpapanatili ng kalinisan sa tahanan sa iba't ibang gawain at situwasyon.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa kalinisan sa tahanan tungo sa maayos na kapaligiran.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagpapanatili ng kalinisan sa tahanan sa iba't ibang gawain at situwasyon upang malinang ang pagkamaayos.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-14",
+   "period": "Term 2, Week 12",
+   "topic": "Mabuting Pakikitungo (Hospitality)",
+   "competency": "Naipakikita ang mabuting pakikitungo sa pamamagitan ng wastong paraan ng pagtanggap sa mga bisita: (a) Nailalarawan ang mga paraan ng mabuting pagtanggap ng pamilya sa mga bisita; (b) Napatutunayan na ang mga paraan ng mabuting pagtanggap ng pamilya sa mga bisita ay sumasalamin sa mabuting pakikitungo o hospitable at mabuting ugnayan sa pamayanan; (c) Naisasakilos ang mga paraan ng mabuting pagtanggap ng pamilya sa mga bisita.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga paraan ng mabuting pagtanggap ng pamilya sa mga bisita.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga paraan ng mabuting pagtanggap ng pamilya sa mga bisita bilang tanda ng mabuting pakikitungo.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-15",
+   "period": "Term 2, Week 13",
+   "topic": "Mapagmahal (Loving)",
+   "competency": "Naipakikita ang pagiging mapagmahal sa pamamagitan ng pagkukusang tumulong sa kapuwa batay sa sariling kakayahan: (a) Natutukoy ang mga kilos o gawain na nagpapakita ng kabutihan sa kapuwa; (b) Napatutunayan na ang paggawa ng kabutihan sa kapuwa ay naglilinang ng mga gawi tungo sa pagiging mabuting tao; (c) Naisasakilos ang mga paraan ng paggawa ng kabutihan sa kapuwa (halimbawa: pagtutulungan sa mga gawain).",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa paggawa ng kabutihan sa kapuwa.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga paraan ng paggawa ng kabutihan sa kapuwa bilang tanda ng pagiging mapagmahal.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-16",
+   "period": "Term 2, Week 14",
+   "topic": "Mapagpasalamat (Gratitude)",
+   "competency": "Naipakikita ang pagiging mapagpasalamat sa pamamagitan ng iba't ibang paraan ng pagkilala sa mga kabutihang nagawa ng kapuwa: (a) Naiisa-isa ang mga paraan ng pagpapasalamat sa kabutihan ng kapuwa; (b) Napatutunayan na ang pagkilala sa kabutihan ng kapuwa ay pagbibigay-halaga sa kagandahang-loob ng kapuwa tungo sa paglinang ng mga mabuting gawi; (c) Naisasakilos ang mga gawain na nagpapakita ng pasasalamat sa mga kabutihang nagawa ng kapuwa.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pagkilala sa kabutihan ng kapuwa.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga gawain na nagpapakita ng pagkilala sa mga kabutihang nagawa ng kapuwa na naglilinang ng pagiging mapagpasalamat.",
+   "days": 3
+  },
+  {
+   "id": "g2-gmrc-17",
+   "period": "Term 3, Week 1",
+   "topic": "Magalang (Respect)",
+   "competency": "Naipakikita ang pagiging magalang sa pamamagitan ng wastong kilos ng pagkilala sa iba't ibang gawain o simbolo ng relihiyon o paniniwala ng kapuwa: (a) Naiisa-isa ang mga paraan ng paggalang sa iba't ibang relihiyon o paniniwala ng kapuwa; (b) Napatutunayan na ang paggalang sa pagkakaiba-iba ng relihiyon o paniniwala ng kapuwa ay kailangan upang magkaroon ng mabuting ugnayan; (c) Nailalapat ang mga paraan ng paggalang sa iba't ibang relihiyon o paniniwala ng kapuwa.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa paggalang sa iba't ibang relihiyon o paniniwala ng kapuwa.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga paraan ng pagkilala sa iba't ibang relihiyon o paniniwala ng kapuwa upang malinang ang pagiging magalang.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-18",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Mapagmalasakit (Compassion)",
+   "competency": "Naipakikita ang pagiging mapagmalasakit sa pamamagitan ng paglahok sa mga gawaing nagpapabuti sa kapaligiran katuwang ang kapuwa-bata: (a) Natutukoy ang mga paraan ng wastong pangangalaga sa kapaligiran katuwang ang kapuwa-bata; (b) Napatutunayan na ang pangangalaga sa kapaligiran katuwang ang kapuwa-bata ay nakapanghihikayat na magtulungan sa pagpapabuti ng kapaligiran; (c) Naisasakilos ang mga paraan ng wastong pangangalaga sa kapaligiran katuwang ang kapuwa-bata.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pangangalaga sa kapaligiran katuwang ang kapuwa-bata.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga paraan ng wastong pangangalaga sa kapaligiran katuwang ang kapuwa-bata upang malinang ang pagiging mapagmalasakit.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-19",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Matulungin (Helpful)",
+   "competency": "Naipakikita ang pagiging matulungin sa pamamagitan ng pagbabahagi ng sariling kakayahan o anumang tulong sa mga gawain ng pagbabayanihan kasama ang kapuwa-bata: (a) Nailalarawan ang pagbabayanihan ng kapuwa-bata para sa pamayanan; (b) Napatutunayan na ang pagbabayanihan ng kapuwa-bata para sa pamayanan ay nagbibigay ng inspirasyon na makiisa sa mga gawain sa pamayanan; (c) Nakalalahok sa mga gawain ng pagbabayanihan ng kapuwa-bata para sa pamayanan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pagbabayanihan ng kapuwa-bata para sa pamayanan.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga gawain ng pagbabayanihan ng kapuwa-bata para sa pamayanan upang malinang ang pagiging matulungin.",
+   "days": 9
+  },
+  {
+   "id": "g2-gmrc-20",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Mapanagutan (Accountability)",
+   "competency": "Naipakikita ang pagiging mapanagutan sa pamamagitan ng pagtupad sa mga inaasahang kilos na nagpapakita ng pakikiisa ng pamilya sa pamayanan: (a) Nakakikilala ng mga gawain na nagpapakita ng pakikiisa ng pamilya sa pamayanan; (b) Napatutunayan na ang pakikiisa ng pamilya sa pamayanan ay bahagi ng tungkulin nitong panatilihin ang kaayusan ng bayan; (c) Nakapagbabahagi ng mga pansariling gawain na nagpapakita ng pakikiisa ng pamilyang kinabibilangan sa pamayanan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pakikiisa ng pamilya sa pamayanan.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga pansariling gawain na nagpapakita ng pakikiisa ng pamilyang kinabibilangan sa pamayanan bilang tanda ng pagiging mapanagutan.",
+   "days": 10
+  },
+  {
+   "id": "g2-gmrc-21",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Palakaibigan (Friendly)",
+   "competency": "Naipakikita ang pagiging palakaibigan sa pamamagitan ng pakikiisa mga pagdiriwang sa pamayanan: (a) Naiisa-isa ang mga pagdiriwang sa pamayanan na nagpapabuti ng pakikipagkapuwa; (b) Napatutunayan na ang pakikiisa sa mga pagdiriwang sa pamayanan ay nagpapabuti ng pakikipagkapuwa; (c) Nakapagbabahagi ng karanasan ng pakikiisa sa mga pagdiriwang sa pamayanan upang mapabuti ang ugnayan ng mamamayan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga pagdiriwang sa pamayanan na nagpapabuti ng pakikipagkapuwa.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pakikiisa sa pagdiriwang sa pamayanan upang mapabuti ang ugnayan ng mamamayan bilang tanda ng pagiging palakaibigan.",
+   "days": 9
+  },
+  {
+   "id": "g2-gmrc-22",
+   "period": "Term 3, Week 10",
+   "topic": "Pakikiisa (Cooperation)",
+   "competency": "Nakapagsasanay sa pakikiisa sa pamamagitan ng pagtupad ng kaniyang mga tungkulin sa gawain ng kinabibilangang relihiyon o paniniwala: (a) Naiisa-isa ang mga gawain ng iba't ibang relihiyon o paniniwala na nakatutulong sa pamayanan; (b) Napatutunayan na ang mga gawain ng iba't ibang relihiyon o paniniwala na nakatutulong sa pamayanan ay nakalilinang ng pagkakaisa at pagkakaunawaan ng mga mamamayan; (c) Nakapagbabahagi ng mga karanasan sa mga gawaing tumutulong sa pamayanan ng kinabibilangang relihiyon o paniniwala.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga gawain ng iba't ibang relihiyon o paniniwala na nakatutulong sa pamayanan.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagbabahagi ng mga karanasan sa mga gawaing tumutulong sa pamayanan ng kinabibilangang relihiyon o paniniwala upang malinang ang pakikiisa.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-23",
+   "period": "Term 3, Week 11",
+   "topic": "Mapagmalasakit (Compassion)",
+   "competency": "Nakapagsasanay sa pagiging mapagmalasakit sa pamamagitan ng pangangalaga sa kapaligiran ayon sa sariling kakayahan: (a) Natutukoy ang mga gawain ng pamayanan sa pangangalaga sa kapaligiran; (b) Napatutunayan na ang pangangalaga ng kapaligiran ng kinabibilangang pamayanan ay nagdudulot ng ligtas at maayos na pamumuhay; (c) Nakalalahok sa mga gawain ng pangangalaga ng pamayanan sa kapaligiran gamit ang sariling kakayahan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa pangangalaga ng kapaligiran sa kinabibilangang pamayanan",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang mga gawain ng pangangalaga ng kapaligiran sa kinabibilangang pamayanan ayon sa sariling kakayahan upang malinang ang pagiging mapagmalasakit.",
+   "days": 5
+  },
+  {
+   "id": "g2-gmrc-24",
+   "period": "Term 3, Weeks 12-13",
+   "topic": "Pagmamahal sa Bayan (Love of Country)",
+   "competency": "Naipakikita ang pagmamahal sa bayan sa pamamagitan ng mga kilos na nagbibigay-halaga sa mga sakripisyo ng mga bayani sa sariling bayan: (a) Nakakikilala ng mga kabayanihan sa sariling bayan; (b) Napatutunayan na ang mga kabayanihan sa sariling bayan ay kapupulutan ng aral at mabuting halimbawa ng pagmamahal sa bayan; (c) Naisasakilos ang pagkilala sa mga kabayanihan sa sariling bayan.",
+   "contentStandard": "Natututuhan ng mag-aaral ang pag-unawa sa mga kabayanihan sa sariling bayan.",
+   "performanceStandard": "Naisasagawa ng mag-aaral ang pagkilala sa mga kabayanihan sa sariling bayan na naglilinang ng pagmamahal sa bayan.",
+   "days": 10
+  }
+ ]
+}

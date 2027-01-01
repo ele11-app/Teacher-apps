@@ -332,10 +332,10 @@ def values_table(text, warn, name=''):
                         out[i - 1]['lc'] = last[:k] + ([last[k][:at].strip()] if at else [])
                         break
             both = (b['cs'] + ' ' + b['ps']).strip()
-            at = both.find('Naisasagawa ng')
+            at = next((x.start() for x in re.finditer(r'Naisasa(gawa|buhay) ng mag-aaral', both)), both.find('Naisasagawa ng'))
             if at > 0:
                 b['cs'], b['ps'] = both[:at].strip(), both[at:].strip()
-            if not b['cs'].startswith('Natututuhan') or not b['ps'].startswith('Naisasagawa'):
+            if not b['cs'].startswith('Natututuhan') or not b['ps'].startswith(('Naisasagawa', 'Naisasabuhay')):
                 warn.append('%s term %d: standards of %s: %s | %s' % (name, n, b.get('wk'), b['cs'][:50], b['ps'][:50]))
         for b in out:
             main, subs = '', []
@@ -347,7 +347,7 @@ def values_table(text, warn, name=''):
                     subs[-1] = add(subs[-1], t)
                 else:
                     main = add(main, t)
-            main = re.sub(r'^\d+\.\s*', '', main)
+            main = re.sub(r'^\d+\.?\s+', '', main)
             if not b.get('wk') or len(subs) < 2 or not b['cs'] or not b['ps']:
                 warn.append('%s term %d: incomplete block: %s' % (name, n, (b.get('wk'), len(subs), main[:60])))
             res.append({'term': n, 'weeks': b.get('wk', ''), 'days': b.get('days', 0), 'topic': tidy(b['val']), 'competency': text_of({'t': main, 's': subs}), 'cs': tidy(b['cs']), 'ps': tidy(b['ps'])})
@@ -359,10 +359,13 @@ def values_table(text, warn, name=''):
 
 # ---------- MAPEH: no weeks; Music and Arts two days a week, Physical Education and Health two days a week ----------
 
+PE_VERB = '[Aa]nalyze|[Aa]pply|[Cc]reate|[Dd]emonstrate|[Dd]escribe|[Dd]etermine|[Dd]iscuss|[Ee]ngage|[Ee]valuate|[Ee]xamine|[Ee]xecute|[Ee]xplain|[Ff]ormulate|[Ii]ntegrate|[Ll]ead|[Mm]anage|[Mm]anipulate|[Oo]rganize|[Pp]articipate|[Pp]erform|[Pp]ractice|[Rr]efine|[Rr]elate'
+
+
 def mapeh(text, warn, name=''):
     res = []
     for n, lines in terms(lines_of(text)).items():
-        part, theme, its, extra = None, '', [], []
+        part, theme, its, extra, part_col = None, '', [], [], 99
         tail = False
         for l in lines:
             t = l.strip()
@@ -388,7 +391,14 @@ def mapeh(text, warn, name=''):
                     warn.append('%s term %d: before the first part: %s' % (name, n, t[:60]))
                 continue
             # "Suggested Activities" stands in the middle of its cell; its bullets start with the kind of activity and a colon.
-            if t[0] == '●' and re.match(r'^●\s*[A-Z][^:.]{2,60}:', t) and its[-1][0].startswith('Phys'):
+            col = l.find('●')
+            if t[0] == '●' and its[-1][2] and col > part_col + 9 and its[-1][0].startswith('Phys') and not re.match(r'^●\s*(%s)\b' % PE_VERB, t):
+                extra.append(t[1:].strip())
+                tail = True
+                continue
+            if t[0] == '●' and not its[-1][2]:
+                part_col = col
+            if t[0] == '●' and re.match(r'^●\s*(?:e-)?[A-Z][^:.]{2,60}:', t) and its[-1][0].startswith('Phys'):
                 extra.append(t[1:].strip())
                 tail = True
             elif tail and t[0] != '●':
@@ -461,6 +471,8 @@ def filipino(text, warn, name=''):
                     notes.append([t.rstrip(':'), []])
                 elif notes:
                     notes[-1][1].append(t)
+                else:
+                    notes.append([t, []])
             note = '; '.join(a + (': ' + ', '.join(b) if b else '') for a, b in notes)
             for s in r['subs'] or ['']:
                 res.append({'term': n, 'weeks': '', 'stem': stem, 'note': note, 'topic': '', 'competency': tidy(s) if s else stem + ('. ' + note if note else '') + '.', 'sub': bool(s), 'std': std})

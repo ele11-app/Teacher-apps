@@ -9,81 +9,10 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 warn = []
 read = lambda f: open(os.path.join(SRC, 'grade-8', f + '.txt')).read()
 
-LIGHT = re.compile(r'^(Identify|Name|List|Recognize|Familiarize|Define|Describe|Extract|Naiisa-isa|Natutukoy|Nakapipili|Nailalarawan|Nakapagtatala)', re.I)
-HEAVY = re.compile(r'^(Solve|Perform|Create|Investigate|Apply|Construct|Produce|Compose|Publish|Integrate|Completely|Execute|Simplify|Multiply|Demonstrate|Conduct|Nakabubuo|Nakasusulat|Nakapagsasagawa|Nailalapat|Nakapaghahanda)|problems|investigation|experiment', re.I)
-WHY = {2: 'identifies or describes', 3: 'explains or discusses', 4: 'needs practice or a product'}
-
-
-def weight(c):
-    w = 4 if HEAVY.search(c) else 2 if LIGHT.match(c) else 3
-    return w, w + 0.5 * len(re.findall(r'\([a-h]\) ', c))
-
-
-def days(rows, total):
-    """Shares the days of a block by what each competency asks; every one gets at least one."""
-    w = [weight(r['competency'])[1] for r in rows]
-    if len(rows) > total:
-        raise ValueError('more competencies than days')
-    raw = [total * x / sum(w) for x in w]
-    d = [max(1, int(x)) for x in raw]
-    while sum(d) < total:
-        i = max(range(len(d)), key=lambda i: raw[i] - d[i])
-        d[i] += 1
-    while sum(d) > total:
-        i = max((i for i in range(len(d)) if d[i] > 1), key=lambda i: d[i] - raw[i])
-        d[i] -= 1
-    for r, x in zip(rows, d):
-        r['estimate'] = x
-        r['why'] = WHY[weight(r['competency'])[0]] + (', in parts' if '(b)' in r['competency'] else '')
-
-
-def save(id_, areas, title, updated, rows, per_week=5, term_weeks=None, note='', fil=False):
-    out, blocks = [], {}
-    for i, r in enumerate(rows, 1):
-        wk = r.get('weeks', '')
-        o = {'id': '%s-%02d' % (id_, i), 'period': 'Term %d' % r['term'] + (', Week%s %s' % ('s' if '-' in wk else '', wk) if wk else ''), 'topic': r.get('topic', ''), 'competency': r['competency'],
-             'contentStandard': r.get('cs', ''), 'performanceStandard': r.get('ps', '')}
-        if r.get('days'):
-            o['days'] = r['days']
-        for k, f in (('act', 'activities'), ('task', 'performanceTask')):
-            if r.get(k):
-                o[f] = r[k]
-        blocks.setdefault((r['term'], wk), []).append(o)
-        out.append(o)
-    for (t, wk), b in blocks.items():
-        if b[0].get('days'):
-            continue
-        days(b, (len(weeks_of(wk)) if wk else term_weeks) * per_week)
-    meta = {'id': id_, 'version': 1, 'grade': 'Grade 8', 'areas': areas, 'title': title, 'updated': updated}
-    if note:
-        meta['note'] = note
-    if fil:
-        meta['language'] = 'Filipino'
-    data = dict(meta)
-    if per_week != 5:
-        data['daysPerWeek'] = per_week
-    if term_weeks:
-        data['termWeeks'] = term_weeks
-    data['rows'] = out
-    json.dump(data, open(os.path.join(OUT, id_ + '.json'), 'w'), ensure_ascii=False, indent=1)
-    print('%-16s %3d rows  %s' % (id_, len(out), [sum(r['term'] == t for r in rows) for t in (1, 2, 3)]))
-    return meta
-
-
-def updated(f):
-    return re.search(r'(?:Last updated|Huling na-update noong)\s+(\w+ \d+, \d{4})', read(f)).group(1)
-
-
-def whole(std, k):
-    s = std[k]
-    return tidy(' '.join([s['intro']] + s['items']))
-
-
-def pick(std, k, idx):
-    s = std[k]
-    # "able to finds" in the DepEd file
-    return tidy(s['intro'].rstrip('… .') + ' ' + '; '.join(s['items'][i].rstrip('.') for i in idx).replace('finds the volume', 'find the volume') + '.')
-
+import common
+from common import save, whole, pick, updated_in
+common.OUT[0] = OUT
+updated = lambda f: updated_in(read(f))
 
 index = [{'id': 'g8-science', 'version': 2, 'grade': 'Grade 8', 'areas': ['Science'], 'title': 'Science, Grade 8', 'updated': 'April 8, 2026'}]
 
@@ -215,5 +144,5 @@ std = {t: standards(blocks([l for l in ls][:next((i for i, l in enumerate(ls) if
 rows = [{'term': t, 'topic': a, 'competency': c, 'cs': whole(std[t], 'cs'), 'ps': whole(std[t], 'ps')} for t in E8 for a, c in E8[t]]
 index.append(save('g8-english', ['English'], 'English, Grade 8', updated('English'), rows, term_weeks=10, note='DepEd gives no weeks: teachers group the competencies for each week.'))
 
-json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, indent=1)
+common.save_index(index, ['Grade 8'])
 print('\n'.join('!! ' + w for w in warn) or 'no warnings')

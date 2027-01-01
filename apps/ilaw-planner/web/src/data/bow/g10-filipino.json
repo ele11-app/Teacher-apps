@@ -1,0 +1,525 @@
+{
+ "id": "g10-filipino",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 10",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g10-filipino-01",
+   "period": "Term 1",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng Obra Maestra – El Filibusterismo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-02",
+   "period": "Term 1",
+   "topic": "Obra Maestra – El Filibusterismo: Pag-aalay sa El Filibusterismo, Ang GOMBURZA, Mga Tauhan, Pagbabalik-tanaw sa Noli Me Tangere (mahahalagang pangyayari na iniuugnay sa El Filibusterismo), Kabanata 1-10, Kabanata 11-18, Kabanata 19-25, Kabanata 26-32, Kabanata 33-39",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa El Filibusterimo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-03",
+   "period": "Term 1",
+   "topic": "Obra Maestra – El Filibusterismo: Pag-aalay sa El Filibusterismo, Ang GOMBURZA, Mga Tauhan, Pagbabalik-tanaw sa Noli Me Tangere (mahahalagang pangyayari na iniuugnay sa El Filibusterismo), Kabanata 1-10, Kabanata 11-18, Kabanata 19-25, Kabanata 26-32, Kabanata 33-39",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing), pagkakahanay ng mga pangyayari (parallelism and simultaneity), at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa El Filibusterimo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-04",
+   "period": "Term 1",
+   "topic": "Obra Maestra – El Filibusterismo: Pag-aalay sa El Filibusterismo, Ang GOMBURZA, Mga Tauhan, Pagbabalik-tanaw sa Noli Me Tangere (mahahalagang pangyayari na iniuugnay sa El Filibusterismo), Kabanata 1-10, Kabanata 11-18, Kabanata 19-25, Kabanata 26-32, Kabanata 33-39",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng El Filibusterismo batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-05",
+   "period": "Term 1",
+   "topic": "Obra Maestra – El Filibusterismo: Pag-aalay sa El Filibusterismo, Ang GOMBURZA, Mga Tauhan, Pagbabalik-tanaw sa Noli Me Tangere (mahahalagang pangyayari na iniuugnay sa El Filibusterismo), Kabanata 1-10, Kabanata 11-18, Kabanata 19-25, Kabanata 26-32, Kabanata 33-39",
+   "competency": "Nasusuri ang mahalagang pangyayari ng teksto (tuluyan) batay sa konteksto ng panahon, lunan at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-06",
+   "period": "Term 1",
+   "topic": "Obra Maestra – El Filibusterismo: Pag-aalay sa El Filibusterismo, Ang GOMBURZA, Mga Tauhan, Pagbabalik-tanaw sa Noli Me Tangere (mahahalagang pangyayari na iniuugnay sa El Filibusterismo), Kabanata 1-10, Kabanata 11-18, Kabanata 19-25, Kabanata 26-32, Kabanata 33-39",
+   "competency": "Nasusuri ang mga elementong panlingguwistika sa El Filibusterimo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-07",
+   "period": "Term 1",
+   "topic": "Obra Maestra – El Filibusterismo: Pag-aalay sa El Filibusterismo, Ang GOMBURZA, Mga Tauhan, Pagbabalik-tanaw sa Noli Me Tangere (mahahalagang pangyayari na iniuugnay sa El Filibusterismo), Kabanata 1-10, Kabanata 11-18, Kabanata 19-25, Kabanata 26-32, Kabanata 33-39",
+   "competency": "Nakapaghahambing ng mga tekstong hawig sa El Filibusterismo at iba pang nobelang panlipunan na nasusulat sa Pilipinas at sa ibang bansa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-08",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal sa El Filibusterismo",
+   "competency": "Naipaliliwanag ang kahulugan ng tekstong biswal sa Obra Maestra-El Filibusterismo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-09",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal sa El Filibusterismo",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng Obra Maestra-El Filibusterismo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-10",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng tiyak na bahagi ng El Filibusterismo (Nakabubuo ng documentary film tungkol sa pag-unlad ng isang usaping panlipunan na maiuugnay sa El Filibusterismo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-11",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng plano sa paglikha ng documentary film at burador (Nakabubuo ng documentary film tungkol sa pag-unlad ng isang usaping panlipunan na maiuugnay sa El Filibusterismo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-12",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakakukuha ng mga videos ng mga gaganap (Nakabubuo ng documentary film tungkol sa pag-unlad ng isang usaping panlipunan na maiuugnay sa El Filibusterismo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-13",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nalalapatan ng mga sound effects na kailangan sa video (Nakabubuo ng documentary film tungkol sa pag-unlad ng isang usaping panlipunan na maiuugnay sa El Filibusterismo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-14",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nailalapat ang iba pang elementong multimodal (Nakabubuo ng documentary film tungkol sa pag-unlad ng isang usaping panlipunan na maiuugnay sa El Filibusterismo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-15",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nairerebisa ang nabuong documentary film (Nakabubuo ng documentary film tungkol sa pag-unlad ng isang usaping panlipunan na maiuugnay sa El Filibusterismo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-16",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nilikhang tekstong multimodal (documentary film) sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – El Filibusterismo para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan at pagbuo ng mga teksto sa iba't ibang paraan (mutimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng documentary film ng El Filibusterismo na naipakikita ang kaunlaran sa Pamantayan sa usaping panlipunan na isinasaalang-alang ang elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-17",
+   "period": "Term 2",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Kontemporaneong Panahon/ Makabagong Panahon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-18",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Natutukoy ang mahahalagang elemento (persona, sukat at tugma, talinghaga at estilo) at detalye (paksa, nilalaman at kaisipan) ng tula.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-19",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Naipaliliwanag ang nakapaloob na pahiwatig, simbolo, talinghaga, at larawang-diwa/ imahen sa tula.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-20",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (sukat, tono, tugma, at talinghaga) ng tula.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-21",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa tuluyan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-22",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing), pagkakahanay ng mga pangyayari (parallelism and simultaneity), at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa binasang tuluyan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-23",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (bisa ng salita, pahiwatig, idyomatikong pahayag, estilo) ng tuluyan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-24",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng tula at/o tuluyan batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-25",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa tula at/o tuluyan batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-26",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Kontemporaneong Panahon / Makabagong Panahon: Tula, Tuluyan",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa tula at/o tuluyan batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-27",
+   "period": "Term 2",
+   "topic": "Pananaliksik",
+   "competency": "Nauunawaan ang mahahalagang impormasyon sa isang pananaliksik. Kahulugan ng pananaliksik; Mga mananaliksik; Etika ng pananaliksik (plagiarism).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-28",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-29",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (akademiko).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-30",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng paksa (Nakabubuo ng biswal na representasyon mula sa isang sarbey).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-31",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nababalangkas ang mga nakalap na impormasyon (Nakabubuo ng biswal na representasyon mula sa isang sarbey).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-32",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng burador (Nakabubuo ng biswal na representasyon mula sa isang sarbey).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-33",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nailalapat ang biswal at multimodal na mga elemento (Nakabubuo ng biswal na representasyon mula sa isang sarbey).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-34",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang biswal na representasyon mula sa isang sarbey sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan (sa Kontemporaneong Panahon/Makabagong Panahon), impormasyonal, akademiko para sa pagtatamo ng kaunlaran at pagtugon sa pandaigdigang pakikipag-ugnayan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens. Nakabubuo ng isang grapikong representasyon mula sa sarbey na isinasaalang-alang ang Pamantayan sa mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at Pagganap etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-35",
+   "period": "Term 3",
+   "topic": "Pananaliksik",
+   "competency": "Natutukoy ang kahalagahan ng impormasyon, mensahe, at detalye sa kritikal na pagtingin sa isang komunidad (tulad ng paaralan, barangay, lokal na pamahalaan). Mga Kasanayan sa Pananaliksik: Pangangalap ng mga mapagkakatiwalaang sanggunian, Pagtukoy sa katotohanan at opinyon, Pagsusuri sa mapagkakatiwalaang sanggunian at kredibilidad ng may-akda, Pagtukoy sa pangunahin at pangalawang sanggunian, Paggamit ng mga angkop na terminolohiya o salita.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-36",
+   "period": "Term 3",
+   "topic": "Pananaliksik",
+   "competency": "Naiisa-isa ang mga posibleng paksa para sa panukalang pananaliksik.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-37",
+   "period": "Term 3",
+   "topic": "Pananaliksik",
+   "competency": "Natutukoy ang layunin, pamamaraan, resulta at kongklusyon ng isang abstrak.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-38",
+   "period": "Term 3",
+   "topic": "Pananaliksik",
+   "competency": "Nakabubuo ng sintesis sa mga nabasang abstrak.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-39",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Nakabubuo ng panukalang pananaliksik batay sa layunin at target na mambabasa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-40",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-41",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (akademiko).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-42",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nasusuri ang pagkamakatotohanan ng mga mapagkukunang sanggunian (Nakabubuo ng isang konseptuwal na balangkas na nagpapakita ng kahalagahan ng mapagkakatiwalaang mga sanggunian).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-43",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang mga paksa, tema, at gaps (Nakabubuo ng isang konseptuwal na balangkas na nagpapakita ng kahalagahan ng mapagkakatiwalaang mga sanggunian).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-44",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng konseptuwal na balangkas sa pamamagitan ng dayagram (Nakabubuo ng isang konseptuwal na balangkas na nagpapakita ng kahalagahan ng mapagkakatiwalaang mga sanggunian).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-45",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Nakapipili ng paksa ng pananaliksik (Nakabubuo ng isang poster presentation ng isang panukalang pananaliksik tungkol sa isang napapanahong usapin/paksa upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-filipino-46",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Nakapagsasagawa ng paunang pananaliksik (Nakabubuo ng isang poster presentation ng isang panukalang pananaliksik tungkol sa isang napapanahong usapin/paksa upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-47",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Nakapagbabalangkas ng bahagi ng panukalang pananaliksik (layunin, pamaraan, inaasahang bunga at iba pa) (Nakabubuo ng isang poster presentation ng isang panukalang pananaliksik tungkol sa isang napapanahong usapin/paksa upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-48",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Nakasusulat ng burador ng poster presentation (Nakabubuo ng isang poster presentation ng isang panukalang pananaliksik tungkol sa isang napapanahong usapin/paksa upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-49",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Narerebisa ang poster presentation (Nakabubuo ng isang poster presentation ng isang panukalang pananaliksik tungkol sa isang napapanahong usapin/paksa upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-filipino-50",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Nakabubuo ng balangkas ng panukalang pananaliksik sa pamamagitan ng flowchart (Nakabubuo ng isang poster presentation ng isang panukalang pananaliksik tungkol sa isang napapanahong usapin/paksa upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-filipino-51",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng pananaliksik",
+   "competency": "Naibabahagi ang konseptuwal na balangkas at poster presentation ng panukalang pananaliksik sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagtataya sa realidad at pagsasaalang-alang sa mekaniks sa pag-alam sa batayang kaalaman sa tekstong akademiko upang makatugon sa pandaigdigang pakikipag-ugnayan bilang isang makabayang Pilipino. Nakabubuo ng isang konseptuwal na balangkas at poster presentation ng panukalang Pamantayan sa pananaliksik na isinasaalang-alang ang mga elemento ng biswal at multimodal na may Pagganap paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses"
+  }
+ ]
+}

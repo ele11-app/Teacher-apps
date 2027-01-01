@@ -1,0 +1,143 @@
+{
+ "id": "g3-makabansa",
+ "version": 1,
+ "grade": "Grade 3",
+ "areas": [
+  "Makabansa"
+ ],
+ "title": "Makabansa, Grade 3",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g3-makabansa-01",
+   "period": "Term 1, Weeks 1-5",
+   "topic": "Ang Ating Komunidad sa Paglipas ng Panahon",
+   "competency": "Natatalakay ang mahahalagang tao, lugar, at pangyayari na bahagi ng kasaysayan ng pook (hal. barangay, bayan, lungsod, lalawigan, rehiyon) na kinabibilangan.",
+   "contentStandard": "Nauunawaan ang kasaysayan ng kinabibilangang pook bilang bahagi ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng kasaysayan at pagbabagong nagaganap sa kinabibilangang komunidad.",
+   "estimate": 25,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-02",
+   "period": "Term 1, Weeks 6-8",
+   "topic": "Ang Ating Komunidad sa Paglipas ng Panahon",
+   "competency": "Naipaliliwanag ang mga pagbabagong naganap sa kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang kasaysayan ng kinabibilangang pook bilang bahagi ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng kasaysayan at pagbabagong nagaganap sa kinabibilangang komunidad.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-03",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Ang Ating Komunidad sa Paglipas ng Panahon",
+   "competency": "Napahahalagahan ang kasaysayan at pagbabagong nagaganap sa kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang kasaysayan ng kinabibilangang pook bilang bahagi ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng kasaysayan at pagbabagong nagaganap sa kinabibilangang komunidad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-04",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Ang Sining at Kultura ng Ating Mas Malawak na Komunidad",
+   "competency": "Naipaliliwanag ang ugnayan ng kapaligiran at kultura.",
+   "contentStandard": "Nauunawaan ang mayamang sining at kultura ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng pagkakakilanlang kultural.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-05",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Ang Sining at Kultura ng Ating Mas Malawak na Komunidad",
+   "competency": "Natatalakay ang kahulugan ng pagkakakilanlan at sagisag ng kinabibilangang komunidad tulad ng himno, coat of arms, bayaning lokal at iba pa.",
+   "contentStandard": "Nauunawaan ang mayamang sining at kultura ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng pagkakakilanlang kultural.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-06",
+   "period": "Term 2, Weeks 6-8",
+   "topic": "Ang Sining at Kultura ng Ating Mas Malawak na Komunidad",
+   "competency": "Naiuugnay ang kultura sa sariling pagkakakilanlan.",
+   "contentStandard": "Nauunawaan ang mayamang sining at kultura ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng pagkakakilanlang kultural.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-07",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Ang Sining at Kultura ng Ating Mas Malawak na Komunidad",
+   "competency": "Napahahalagahan ang sining at kultura ng mas malawak na komunidad (bayan, lungsod, lalawigan, rehiyon).",
+   "contentStandard": "Nauunawaan ang mayamang sining at kultura ng mas malawak na komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng pagkakakilanlang kultural.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-08",
+   "period": "Term 3, Week 1",
+   "topic": "Tayo Bilang Aktibong Pilipino",
+   "competency": "Naipaliliwanag ang konsepto at mga kaugnay na kaisipan ng pagka-Pilipino.",
+   "contentStandard": "Nauunawaan ang konsepto ng pagka-Pilipino at ang papel ng isang aktibong Pilipino.",
+   "performanceStandard": "Nakalalahok sa isang malikhaing gawain na nagpapakita ng pagkakakilanlan at pagiging aktibong Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-09",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Tayo Bilang Aktibong Pilipino",
+   "competency": "Naiuugnay ang sariling katangian sa pagiging isang Pilipino.",
+   "contentStandard": "Nauunawaan ang konsepto ng pagka-Pilipino at ang papel ng isang aktibong Pilipino.",
+   "performanceStandard": "Nakalalahok sa isang malikhaing gawain na nagpapakita ng pagkakakilanlan at pagiging aktibong Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-10",
+   "period": "Term 3, Week 4",
+   "topic": "Tayo Bilang Aktibong Pilipino",
+   "competency": "Napahahalagahan ang pagkakakilanlan bilang isang Pilipino.",
+   "contentStandard": "Nauunawaan ang konsepto ng pagka-Pilipino at ang papel ng isang aktibong Pilipino.",
+   "performanceStandard": "Nakalalahok sa isang malikhaing gawain na nagpapakita ng pagkakakilanlan at pagiging aktibong Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-11",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Tayo Bilang Aktibong Pilipino",
+   "competency": "Natutukoy ang papel ng pagiging aktibong Pilipino.",
+   "contentStandard": "Nauunawaan ang konsepto ng pagka-Pilipino at ang papel ng isang aktibong Pilipino.",
+   "performanceStandard": "Nakalalahok sa isang malikhaing gawain na nagpapakita ng pagkakakilanlan at pagiging aktibong Pilipino.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-makabansa-12",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Tayo Bilang Aktibong Pilipino",
+   "competency": "Napahahalagahan ang papel ng pagiging aktibong Pilipino.",
+   "contentStandard": "Nauunawaan ang konsepto ng pagka-Pilipino at ang papel ng isang aktibong Pilipino.",
+   "performanceStandard": "Nakalalahok sa isang malikhaing gawain na nagpapakita ng pagkakakilanlan at pagiging aktibong Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-makabansa-13",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Tayo Bilang Aktibong Pilipino",
+   "competency": "Naipamamalas ang pagiging isang aktibo at responsableng batang Pilipino (Pagsasakatuparan ng Panatang Makabayan).",
+   "contentStandard": "Nauunawaan ang konsepto ng pagka-Pilipino at ang papel ng isang aktibong Pilipino.",
+   "performanceStandard": "Nakalalahok sa isang malikhaing gawain na nagpapakita ng pagkakakilanlan at pagiging aktibong Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

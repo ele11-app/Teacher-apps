@@ -1,0 +1,139 @@
+{
+ "id": "g6-pe-health",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "Physical Education and Health",
+  "MAPEH"
+ ],
+ "title": "Physical Education and Health, Grade 6",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Physical Education and Health.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g6-pe-health-01",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Explain the interdependence of the different health dimensions in developing holistic wellness.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-02",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Evaluate how changes in the different health dimensions affect adolescents' well-being.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-03",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Engage in physical and other activities to improve holistic wellness.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-04",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Execute modified physical activities (target/invasion games) by applying its concepts and skills for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Games to be Modified: ○ Target Games: Tatsing, Calahoyo, Tumbang Preso, Tamaang-Tao, Batuhang Bola, Bati-Cobra, Pata, and/or Other Variations of Unpublished Games in the Locality ○ Invasion Games: Agawan Base, Agawan Sulok, Lawin at Sisiw, Ubusang Lahi, Agawan Panyo, Patintero, Langit-Lupa, Araw-Lilim, Kawat-Kawat, and/or other variations of unpublished games in the locality",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-pe-health-05",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Discuss the concepts and benefits of preventing early pregnancy.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-06",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Evaluate the value of the family in helping adolescents deal with sexual and reproductive health concerns, particularly in preventing teenage pregnancy.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-07",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Execute modified physical activities (striking/fielding or net/wall game) by applying the concepts and skills for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Games to be Modified: ○ Striking & Fielding Games: Kickball, Syato, Bati-Cobra, Tupa, and/or other variations of unpublished games in the locality ○ Net/Wall Games: Pickle Ball, Wall Ball, Ringo",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-pe-health-08",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Explain the nature of common communicable diseases.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-09",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Analyze healthful ways of preventing and controlling common communicable diseases.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-10",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Discuss the nature and effects of environmental concerns using the concept of One Health.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-11",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Evaluate basic strategies in managing and promoting environmental health sanitation through community participation and collaboration.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-pe-health-12",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Lead actively in different rhythmic activities and dances in sustaining their movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dance Exercise (i.e., DepEd Galaw Pilipinas), Exercises (with light apparatus), Dance Movements (local street dance and festival) and/or Traditional Dances (With Implements: sticks, scarf, bamboo castanets etc.) or any national dance",
+   "estimate": 4,
+   "why": "explains or discusses"
+  }
+ ]
+}

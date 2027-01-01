@@ -1,0 +1,146 @@
+{
+ "id": "g10-music-arts",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Music and Arts",
+  "MAPEH"
+ ],
+ "title": "Music and Arts, Grade 10",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Music and Arts.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g10-music-arts-01",
+   "period": "Term 1",
+   "topic": "Philippine Creative Industries within the Creative Economy",
+   "competency": "Discuss the emerging Philippine Creative Industries within the Creative Economy using relevant and credible information literatures, emerging concepts, techniques, processes, and practices.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-02",
+   "period": "Term 1",
+   "topic": "Philippine Creative Industries within the Creative Economy",
+   "competency": "Analyze the composition, and quality of selected local creative works based on the domain standards of the Philippine Creative Industries.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-03",
+   "period": "Term 1",
+   "topic": "Philippine Creative Industries within the Creative Economy",
+   "competency": "Assess relevant career options in creative industries based on their career plan analysis.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-04",
+   "period": "Term 1",
+   "topic": "Philippine Creative Industries within the Creative Economy",
+   "competency": "Produce creative works based on emerging concepts, techniques, processes, and practices used in a selected creative industry.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-music-arts-05",
+   "period": "Term 2",
+   "topic": "Challenges and Issues of Selected Creative Industries and Technologies in Philippine Creative Industries",
+   "competency": "Explain how technical and artistic elements, principles, and processes are applied in selected technology-based creative works within the Philippine creative industries.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-06",
+   "period": "Term 2",
+   "topic": "Challenges and Issues of Selected Creative Industries and Technologies in Philippine Creative Industries",
+   "competency": "Analyze the challenges and issues encountered by artists and practitioners in selected Philippine creative industries in relation to the use of available technologies.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-07",
+   "period": "Term 2",
+   "topic": "Challenges and Issues of Selected Creative Industries and Technologies in Philippine Creative Industries",
+   "competency": "Evaluate technology-based creative works based on the effective use of technical and artistic elements, principles, and processes.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-08",
+   "period": "Term 2",
+   "topic": "Challenges and Issues of Selected Creative Industries and Technologies in Philippine Creative Industries",
+   "competency": "Critique proposed strategies or solutions that address identified challenges and issues in the Philippine creative industries in preparation for the learners' intended career.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-09",
+   "period": "Term 3",
+   "topic": "Music and Arts Multimedia Production",
+   "competency": "Determine the relevant contemporary and emerging concepts, processes, techniques, and practices in multimedia production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-10",
+   "period": "Term 3",
+   "topic": "Music and Arts Multimedia Production",
+   "competency": "Explore different roles and functions in a collaborative multimedia production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-11",
+   "period": "Term 3",
+   "topic": "Music and Arts Multimedia Production",
+   "competency": "Execute a collaborative multimedia production based on a given plan and concept. (Note that this is execute. Planning & conceptualization are higher & are not part of this competency. Planning & conceptualization should be done by the teacher or learning partner beforehand.)",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-music-arts-12",
+   "period": "Term 3",
+   "topic": "Music and Arts Multimedia Production",
+   "competency": "Assess a production's strengths and areas for improvement based on technical and artistic elements, principles, and processes.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-music-arts-13",
+   "period": "Term 3",
+   "topic": "Music and Arts Multimedia Production",
+   "competency": "Evaluate their career choices in the creative industries based on their production of technology-based creative works, individual capacities, potentials, contexts, and preferences.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  }
+ ]
+}

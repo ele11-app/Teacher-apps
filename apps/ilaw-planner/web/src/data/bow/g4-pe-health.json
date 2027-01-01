@@ -1,0 +1,161 @@
+{
+ "id": "g4-pe-health",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "Physical Education and Health",
+  "MAPEH"
+ ],
+ "title": "Physical Education and Health, Grade 4",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Physical Education and Health.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g4-pe-health-01",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Explain the concept and importance of personal health for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-pe-health-02",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Demonstrate proper personal hygiene practices.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-pe-health-03",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Relate current health status to body awareness.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-pe-health-04",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Explain the characteristics and importance of promoting a healthy family.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-pe-health-05",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Demonstrate one's roles and responsibilities in promoting family health.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-pe-health-06",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Perform physical activities using target and or invasion game concepts with agility, balance, coordination, and speed for active and healthy living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Target Games: Tatsing, Calahoyo, Tumbang Preso, Tamaang-Tao, Batuhang Bola, Bati-Cobra, Pata, and/or Other Variations of Unpublished Games in the Locality\nInvasion Games: Agawan Base, Agawan Sulok, Lawin at Sisiw, Ubusang Lahi, Agawan Panyo, Patintero, Langit-Lupa, Araw-Lilim, Kawat-Kawat, and/or other variations of unpublished games in the locality",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-pe-health-07",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Discuss the concept and importance of eating safe and healthy food.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-pe-health-08",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Demonstrate healthy and balanced food choices to include essential nutrients.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-pe-health-09",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Describe the benefits of eating a balanced meal when engaging in physical activities.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dance Exercise, Movement Exploration, Fundamental Dance Movements (local context), Fundamental Dance Steps (2 4-time), and/or Social Dance Mixers (2 4-time)",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-pe-health-10",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Engage actively in different rhythmic activities and dances for improving one's movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dance Exercise, Movement Exploration, Fundamental Dance Movements (local context), Fundamental Dance Steps (2 4-time), and/or Social Dance Mixers (2 4-time)",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-pe-health-11",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Discuss child's basic health rights for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-pe-health-12",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Demonstrate ways to be an informed, critical, and responsible Filipino consumer.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-pe-health-13",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Describe the effects of health and fitness facts and fads in physical activity participations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dance Exercise (i.e., DepEd Galaw Pilipinas), Movement Exploration, Fundamental Dance Movements (local context), Fundamental Dance Steps (2 4-time), and/or Social Dance Mixers (2 4-time)",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-pe-health-14",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Engage actively in different rhythmic activities and dances for improving their movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dance Exercise (i.e., DepEd Galaw Pilipinas), Movement Exploration, Fundamental Dance Movements (local context), Fundamental Dance Steps (2 4-time), and/or Social Dance Mixers (2 4-time)",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

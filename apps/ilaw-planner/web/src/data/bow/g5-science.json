@@ -1,0 +1,412 @@
+{
+ "id": "g5-science",
+ "version": 1,
+ "grade": "Grade 5",
+ "areas": [
+  "Science"
+ ],
+ "title": "Science, Grade 5",
+ "updated": "April 8, 2026",
+ "rows": [
+  {
+   "id": "g5-science-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Matter in Daily Life",
+   "competency": "Describe matter as anything that has mass and takes up space.",
+   "contentStandard": "Scientists identify three states of matter based on shape and volume. Temperature can cause changes of state. Planned simple scientific investigations require several steps and processes. An understanding of matter can be applied to solve real world problems. Living things can be grouped as plants, animals, and microorganisms based on their characteristics. The life cycles of plants and animals allow them to survive and reproduce.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-02",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Matter in Daily Life",
+   "competency": "Identify that matter has (exists in) three states called solids, liquids, and gases.",
+   "contentStandard": "Scientists identify three states of matter based on shape and volume.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-03",
+   "period": "Term 1, Weeks 2-4",
+   "topic": "Matter and the Three States",
+   "competency": "Describe the properties of solids, liquids, and gases in terms of shape and volume: a. solids: definite shape and volume: (a) liquids: no definite shape; definite volume; (b) gases: no definite shape or volume.",
+   "contentStandard": "Scientists identify three states of matter based on shape and volume.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 4,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g5-science-04",
+   "period": "Term 1, Weeks 2-4",
+   "topic": "Matter and the Three States",
+   "competency": "Identify objects at home and in the classroom as solid, liquid or gas.",
+   "contentStandard": "Scientists identify three states of matter based on shape and volume.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-05",
+   "period": "Term 1, Weeks 2-4",
+   "topic": "Matter and the Three States",
+   "competency": "Use measuring cylinders or beakers to measure volume using units, such as milliliters (mL), and liters (L).",
+   "contentStandard": "Scientists identify three states of matter based on shape and volume.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-06",
+   "period": "Term 1, Weeks 2-4",
+   "topic": "Matter and the Three States",
+   "competency": "Describe how changes in temperature cause matter to change in state, such as solid to liquid to gas.",
+   "contentStandard": "Temperature can cause changes of state.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-07",
+   "period": "Term 1, Weeks 5-7",
+   "topic": "Scientific Investigation",
+   "competency": "Describe the steps of a simple science investigation: (a) What is the problem?; (b) What materials do you need?; (c) What do you need to do?; (d) What have you found out/learned?.",
+   "contentStandard": "Planned simple scientific investigations require several steps and processes.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 8,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-science-08",
+   "period": "Term 1, Weeks 5-7",
+   "topic": "Scientific Investigation",
+   "competency": "Identify and appropriately use units in simple science activities, such as milligrams (mg,) grams (g), kilograms (kg), and degrees centigrade (oC).",
+   "contentStandard": "Planned simple scientific investigations require several steps and processes.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-09",
+   "period": "Term 1, Weeks 5-7",
+   "topic": "Scientific Investigation",
+   "competency": "Plan simple scientific investigations in answering questions, such as \"Do gases (like air) or liquids (like water) have mass?\", using appropriate simple science equipment, such as a balance, and a thermometer, with appropriate units.",
+   "contentStandard": "Planned simple scientific investigations require several steps and processes.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-10",
+   "period": "Term 1, Weeks 8-10",
+   "topic": "Plants, Animals, and Microorganisms",
+   "competency": "Use a table to show how living things can be classified into groups based on similar characteristics: (a) plants including flowering and non-flowering; (b) animals including mammals, reptiles, insects, birds, fish, amphibians, and reptiles; (c) microorganisms including fungi and bacteria.",
+   "contentStandard": "Living things can be grouped as plants, animals, and microorganisms based on their characteristics.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 7,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-science-11",
+   "period": "Term 1, Weeks 8-10",
+   "topic": "Plants, Animals, and Microorganisms",
+   "competency": "Describe the purpose of specialized structures in plants, such as rhizomes, tubers, thorns, bulbs, and aerial roots.",
+   "contentStandard": "Living things can be grouped as plants, animals, and microorganisms based on their characteristics.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-12",
+   "period": "Term 1, Weeks 8-10",
+   "topic": "Plants, Animals, and Microorganisms",
+   "competency": "Explain how some plants have adapted to unfavorable conditions in the environment, such as lack of rain or floods.",
+   "contentStandard": "Living things can be grouped as plants, animals, and microorganisms based on their characteristics.",
+   "performanceStandard": "By the end of the term, learners plan and carry out simple scientific investigations about matter and its changes using appropriate steps, tools, and units such as milliliters, liters, grams, kilograms, and degrees Celsius. They observe, measure, record, and explain properties of solids, liquids, and gases and how temperature causes changes of state. Learners organize data using tables to classify living things as plants, animals, or microorganisms and explain how specialized structures help plants survive in different environments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-13",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Body Systems in Animals",
+   "competency": "Identify from pictures and labeled diagrams the parts of the digestive system as mouth, gullet, stomach, small intestine, and large intestine, and describe how they work.",
+   "contentStandard": "Animals have systems that help them grow, respond, and reproduce.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-14",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Body Systems in Animals",
+   "competency": "Identify from pictures and diagrams the parts of the respiratory system as the nose, windpipe, and lungs, and describe how they work.",
+   "contentStandard": "Animals have systems that help them grow, respond, and reproduce.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-15",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Body Systems in Animals",
+   "competency": "Identify from pictures and labeled diagrams the parts of the female reproductive system as ovaries, uterus, and vagina and those of the male reproductive system as the prostate, testis, and penis and describe how they work.",
+   "contentStandard": "Animals have systems that help them grow, respond, and reproduce.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-16",
+   "period": "Term 2, Weeks 4-6",
+   "topic": "Life Cycles of Living Things",
+   "competency": "Identify which groups of animals reproduce by giving birth to live young, such as mammals, and which reproduce by laying eggs, such as birds and reptiles.",
+   "contentStandard": "The life cycles of plants and animals allow them.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-17",
+   "period": "Term 2, Weeks 4-6",
+   "topic": "Life Cycles of Living Things",
+   "competency": "Use information from secondary sources to describe examples of how some animals have changed to better suit their environment, such as mimicry or camouflage.",
+   "contentStandard": "The life cycles of plants and animals allow them.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-18",
+   "period": "Term 2, Weeks 4-6",
+   "topic": "Life Cycles of Living Things",
+   "competency": "Compare the life cycles of mammals from birth to adulthood, birds from egg to a mature organism, and plants from seed to a young plant, and then to a mature plant.",
+   "contentStandard": "The life cycles of plants and animals allow them.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-19",
+   "period": "Term 2, Week 7",
+   "topic": "Contact and Non-Contact Forces",
+   "competency": "Carry out simple investigations to demonstrate that contact forces cause objects to move in the same direction as the direction that the force is applied.",
+   "contentStandard": "Forces are pushes or pulls that act in a specific direction. Gravity causes all objects to fall towards the ground.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-20",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Investigating Scientifically: Friction",
+   "competency": "Plan and carry out a scientific investigation to determine the effect of different surfaces on the size of frictional forces.",
+   "contentStandard": "Friction is an everyday force created by two surfaces interacting.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-21",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Investigating Scientifically: Friction",
+   "competency": "Demonstrate how friction can produce heat and investigate ways of reducing and increasing friction.",
+   "contentStandard": "Friction is an everyday force created by two surfaces interacting.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-22",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Investigating Scientifically: Gravity",
+   "competency": "Identify gravity as a non-contact force that affects the behaviors of materials and objects on Earth in predictable ways.",
+   "contentStandard": "Gravity causes all objects to fall towards the ground.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-23",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Investigating Scientifically: Gravity",
+   "competency": "Predict and explain whether heavier objects will fall faster than lighter objects due to the force of gravity.",
+   "contentStandard": "Gravity causes all objects to fall towards the ground.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-24",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Investigating Scientifically: Gravity",
+   "competency": "Observe and describe the effects of gravity to the motion of an object.",
+   "contentStandard": "Gravity causes all objects to fall towards the ground.",
+   "performanceStandard": "By the end of the term, learners use diagrams, models, and information from investigations to explain how body systems help animals grow, respond, and reproduce, and compare the life cycles of plants and animals using tables, charts, or drawings. They plan and carry out fair tests to investigate contact and non-contact forces, friction, and gravity, record observations, and use evidence to explain how forces affect the movement of objects in everyday situations.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-25",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Static Electricity",
+   "competency": "Investigate the effects of static electricity using common materials, such as a comb, plastic and glass rods, and balloons.",
+   "contentStandard": "Static electricity occurs when some materials rub on other materials causing charges to jump.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-26",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Conductors, Insulators, and Simple Circuits",
+   "competency": "Assemble and draw a simple circuit using batteries, wires, switch, and bulb and/or toy motor or buzzer.",
+   "contentStandard": "Electric current requires a pathway for charges to flow.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-27",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Conductors, Insulators, and Simple Circuits",
+   "competency": "Design and construct a simple electrical circuit to identify what materials will conduct electricity and use it to identify materials from the environment that will and will not conduct electricity.",
+   "contentStandard": "Electric current requires a pathway for charges to flow.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-28",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Conductors, Insulators, and Simple Circuits",
+   "competency": "Make a simple electromagnet and observe and record its properties.",
+   "contentStandard": "Electric current requires a pathway for charges to flow.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-29",
+   "period": "Term 3, Weeks 3-5",
+   "topic": "Landforms, Rocks, and Minerals",
+   "competency": "Identify local examples of natural landforms and bodies of water such as mountains, valleys, rivers, and coastlines, and describe how they influence non-living and living components of the environment.",
+   "contentStandard": "Landforms influence living and non-living components of the environment.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-30",
+   "period": "Term 3, Weeks 3-5",
+   "topic": "Landforms, Rocks, and Minerals",
+   "competency": "Explore the school grounds or the local area to observe or collect different types of rocks, describing their similarities or differences in terms of their features, such as texture, color, and grain crystal size.",
+   "contentStandard": "Rocks are composed of grains of minerals that break down to form soil.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-31",
+   "period": "Term 3, Weeks 3-5",
+   "topic": "Landforms, Rocks, and Minerals",
+   "competency": "Classify common rocks from provided samples using a simple rock classification system, such as a dichotomous key.",
+   "contentStandard": "Rocks are composed of grains of minerals that break down to form soil.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-32",
+   "period": "Term 3, Weeks 3-5",
+   "topic": "Landforms, Rocks, and Minerals",
+   "competency": "Explain how soil is formed from rocks and minerals.",
+   "contentStandard": "Rocks are composed of grains of minerals that break down to form soil.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-33",
+   "period": "Term 3, Weeks 3-5",
+   "topic": "Weathering and Erosion",
+   "competency": "Demonstrate how erosion transports Earth materials.",
+   "contentStandard": "Weathering and erosion shape the Earth's surface by breaking down and transporting rocks.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-34",
+   "period": "Term 3, Week 6",
+   "topic": "The Water Cycle and Using Models",
+   "competency": "Explain the role of the water cycle in the environment.",
+   "contentStandard": "The Water Cycle includes processes of evaporation, precipitation and transportation.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-science-35",
+   "period": "Term 3, Week 6",
+   "topic": "The Water Cycle and Using Models",
+   "competency": "Construct a model to communicate some of the key processes in the water cycle.",
+   "contentStandard": "The Water Cycle includes processes of evaporation, precipitation and transportation.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-science-36",
+   "period": "Term 3, Weeks 7-9",
+   "topic": "Weather Disturbances",
+   "competency": "Describe some effects of weather disturbances that occur in or near the Philippines.",
+   "contentStandard": "Weather disturbances feature low pressure, strong winds, and storms.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-37",
+   "period": "Term 3, Weeks 7-9",
+   "topic": "Weather Disturbances",
+   "competency": "Describe the weather conditions according to a Public Storm Warning Signal issued by the Philippine Atmospheric, Geophysical and Astronomical Services Administration (PAGASA).",
+   "contentStandard": "Weather disturbances feature low pressure, strong winds, and storms.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-38",
+   "period": "Term 3, Weeks 7-9",
+   "topic": "Weather Disturbances",
+   "competency": "Describe typical weather conditions before, during and after a tropical cyclone.",
+   "contentStandard": "Weather disturbances feature low pressure, strong winds, and storms.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-39",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "The Solar System",
+   "competency": "Describe the general structure of the solar system, identifying the names of the major celestial objects, their main features, and general composition.",
+   "contentStandard": "The planets and moons vary in physical features and composition.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-science-40",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "The Solar System",
+   "competency": "Make drawings or a simple model to show the motion of the Earth and Moon relative to the Sun to explain the phases of the moon that people see from Earth.",
+   "contentStandard": "Phases of the Moon depend on its position relative to Earth and Sun.",
+   "performanceStandard": "By the end of the term, learners carry out simple investigations and construct models to explain static electricity, electric circuits, and the properties of conductors and insulators, and apply their understanding to practical uses in the home and community. They observe, classify, and describe Earth materials, landforms, and changes caused by weathering, erosion, and the water cycle, and communicate ideas using diagrams, charts, and models. Learners explain weather disturbances in the Philippines and use models to describe the structure of the solar system and the motion of the Earth, Moon, and Sun.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  }
+ ]
+}

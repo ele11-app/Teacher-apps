@@ -1,0 +1,143 @@
+{
+ "id": "g1-makabansa",
+ "version": 1,
+ "grade": "Grade 1",
+ "areas": [
+  "Makabansa"
+ ],
+ "title": "Makabansa, Grade 1",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g1-makabansa-01",
+   "period": "Term 1, Weeks 1-6",
+   "topic": "Ang Bawat Tao ay Natatangi",
+   "competency": "Nailalarawan na ang bawat tao ay may iba't-ibang: (a) Katangiang Pisikal; (b) Pangangailangan; (c) Interes at Kakayahan.",
+   "contentStandard": "Nauunawaan na ang bawat tao ay may indibidwalidad (individuality).",
+   "performanceStandard": "Naipapamalas na ang bawat tao ay may indibidwalidad.",
+   "estimate": 30,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-makabansa-02",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Ang Bawat Tao ay Natatangi",
+   "competency": "Naipaliliwanag ang karapatan at tungkulin ng bawat bata.",
+   "contentStandard": "Nauunawaan na ang bawat tao ay may indibidwalidad (individuality).",
+   "performanceStandard": "Naipapamalas na ang bawat tao ay may indibidwalidad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-03",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Ang Bawat Tao ay Natatangi",
+   "competency": "Napahahalagahan ang indibidwalidad ng bawat tao.",
+   "contentStandard": "Nauunawaan na ang bawat tao ay may indibidwalidad (individuality).",
+   "performanceStandard": "Naipapamalas na ang bawat tao ay may indibidwalidad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-04",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Tayo Bilang Kasapi ng Pamilya",
+   "competency": "Naipaliliwanag ang konsepto ng pamilya batay sa bumubuo nito tulad ng two-parent, solo parent, extended family, at iba pa.",
+   "contentStandard": "Nauunawaan ang mga bahaging ginagampanan at tungkulin bilang kasapi ng pamilya.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng papel at tungkulin ng mga kasapi ng pamilya.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-05",
+   "period": "Term 2, Weeks 4-7",
+   "topic": "Tayo Bilang Kasapi ng Pamilya",
+   "competency": "Naipaliliwanag ang papel at tungkulin ng mga kasapi ng pamilya.",
+   "contentStandard": "Nauunawaan ang mga bahaging ginagampanan at tungkulin bilang kasapi ng pamilya.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng papel at tungkulin ng mga kasapi ng pamilya.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-06",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Tayo Bilang Kasapi ng Pamilya",
+   "competency": "Napahahalagahan ang papel at tungkulin ng mga kasapi ng pamilya.",
+   "contentStandard": "Nauunawaan ang mga bahaging ginagampanan at tungkulin bilang kasapi ng pamilya.",
+   "performanceStandard": "Nakagagawa ng likhang-sining na nagpapakita ng papel at tungkulin ng mga kasapi ng pamilya.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-07",
+   "period": "Term 3, Week 1",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Nailalahad ang mga batayang impormasyon tulad ng pangalan, pinagmulan, laki at lawak, kinaroroonan, at kwento ng sariling paaralan.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-08",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Naipaliliwanag ang tungkulin ng mga taong bumubuo sa paaralan tulad ng punong-guro, guro, doctor, nars, dyanitor, mag-aaral at iba pa.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-09",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Natutukoy ang kahalagahan ng mga palatandaan at estruktura mula sa tahanan patungo sa paaralan.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-makabansa-10",
+   "period": "Term 3, Week 6",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Napahahalagahan ang sariling paaralan bilang bahagi ng pamayanan.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-11",
+   "period": "Term 3, Week 7",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Natutukoy ang iba pang kasapi ng pamayanan na umaagapay sa pamilya at paaralan.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-makabansa-12",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Naipaliliwanag ang papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-makabansa-13",
+   "period": "Term 3, Week 10",
+   "topic": "Tayo Bilang Kasapi ng Paaralan at Pamayanan",
+   "competency": "Napahahalagahan ang papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "contentStandard": "Nauunawaan ang pagkakakilanlan ng sariling paaralan at ng mga taong bumubuo rito, gayundin ang mga papel ng mga kasapi ng kinabibilangang pamayanan.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapahalaga sa kinabibilangang paaralan at pamayanan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

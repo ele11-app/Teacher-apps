@@ -1,0 +1,342 @@
+{
+ "id": "g4-science",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "Science"
+ ],
+ "title": "Science, Grade 4",
+ "updated": "April 8, 2026",
+ "rows": [
+  {
+   "id": "g4-science-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Science Inventions",
+   "competency": "Use information from secondary sources to identify a famous Filipino and/or foreign scientist and their invention/s.",
+   "contentStandard": "Science inventions have brought about major changes to our daily lives.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-02",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Science Inventions",
+   "competency": "Use information from the home or the local community to identify a science invention and explain its impact on their everyday life.",
+   "contentStandard": "Science inventions have brought about major changes to our daily lives.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-03",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Materials and their Uses",
+   "competency": "Describe the chemical properties of materials, such as they can be burnt, react with other materials, or are degradable or biodegradable.",
+   "contentStandard": "Chemical properties of materials determine their uses.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-04",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Materials and their Uses",
+   "competency": "Describe changes in properties of materials when exposed to certain changes in temperature, such as changes when wood or coal are burned.",
+   "contentStandard": "Chemical properties of materials determine their uses.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-05",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Materials and their Uses",
+   "competency": "Demonstrate ways to minimize harmful changes in materials, such as restriction of burning of waste materials, and care in handling reactive materials.",
+   "contentStandard": "Chemical properties of materials determine their uses.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-science-06",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Gathering Scientific Information",
+   "competency": "Identify issues and concerns in the local community and how they could be addressed by science, such as the treatment of waste.",
+   "contentStandard": "Science inventions have brought about major changes to our daily lives. Communication skills and open mindedness are needed in solving environmental issues.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-07",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Gathering Scientific Information",
+   "competency": "Apply science process skills and attitudes in conducting a guided survey about environmental issues and concerns including grouping and classifying, communicating, and open mindedness.",
+   "contentStandard": "Communication skills and open mindedness are needed in solving environmental issues.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-science-08",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Systems in Plants and Animals",
+   "competency": "Describe in simple terms how the following human body systems work: muscular, skeletal, digestive, circulatory, and respiratory.",
+   "contentStandard": "Animals and plants have systems that function to keep them alive.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-09",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Systems in Plants and Animals",
+   "competency": "Observe the root and shoot system in plants and describe why they are important.",
+   "contentStandard": "Animals and plants have systems that function to keep them alive.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-10",
+   "period": "Term 1, Weeks 10-11",
+   "topic": "Plants and Animals and their Habitats",
+   "competency": "Use a drawing or diagram to classify some Philippine animals and plants, based on their habitat: some live on land (terrestrial), live in water (aquatic) or fly in the air (aerial).",
+   "contentStandard": "Animals and plants live in habitats that meet their basic needs.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-11",
+   "period": "Term 1, Weeks 10-11",
+   "topic": "Plants and Animals and their Habitats",
+   "competency": "Make a list or draw up a table with examples of animals and plants in a particular habitat, such as a garden, rice field, seashore, and mangrove swamp.",
+   "contentStandard": "Animals and plants live in habitats that meet their basic needs.",
+   "performanceStandard": "By the end of the term, learners describe chemical properties of materials and changes to them. They demonstrate an understanding that science processes can solve everyday problems and use creativity and determination to provide examples. They exhibit objectivity and open-mindedness in gathering information related to environmental issues and concerns in the community. They identify that plants and animals have systems whose function is to keep them alive. They observe, describe, and create representations to show how living things interact with their habitat, survive, and reproduce in specific environments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-12",
+   "period": "Term 2, Week 1",
+   "topic": "Life Cycles of Animals",
+   "competency": "Use flow charts to compare the different stages in the life cycle of animals, such as a butterfly, frog, chicken, and human.",
+   "contentStandard": "Animals have life cycles that include development and reproduction.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-13",
+   "period": "Term 2, Week 2",
+   "topic": "Animals and the Food they Eat",
+   "competency": "Use information from secondary sources to group animals according to the food they eat. Some are: a. plant eaters (herbivores),: (a) meat eaters (carnivores), and; (b) plant and meat-eaters (omnivores).",
+   "contentStandard": "Animals can be grouped according to the food that they eat.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-science-14",
+   "period": "Term 2, Week 3",
+   "topic": "Food Chains",
+   "competency": "Draw a simple food chain using living things from the Philippines and label them as herbivores, carnivores, and omnivores.",
+   "contentStandard": "Food chains show a series of living things that depend on each other for food.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-15",
+   "period": "Term 2, Weeks 4-9",
+   "topic": "Forces and Movement and Observing, Measuring, and Predicting",
+   "competency": "Participate in guided activities to discover and predict how rigid and soft objects can be moved and/or changed in shape.",
+   "contentStandard": "Pushes and pulls can change the position and shape of objects. Science processes help in observing and predicting how things move.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-16",
+   "period": "Term 2, Weeks 4-9",
+   "topic": "Forces and Movement and Observing, Measuring, and Predicting",
+   "competency": "Determine how forces can change the shape of objects such as when they are pushed, pulled, stretched, bent, twisted, or squeezed.",
+   "contentStandard": "Pushes and pulls can change the position and shape of objects.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-17",
+   "period": "Term 2, Weeks 4-9",
+   "topic": "Forces and Movement and Observing, Measuring, and Predicting",
+   "competency": "Measure accurately the distance and time when things move using simple equipment.",
+   "contentStandard": "Science processes help in observing and predicting how things move.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-18",
+   "period": "Term 2, Weeks 4-9",
+   "topic": "Forces and Movement and Observing, Measuring, and Predicting",
+   "competency": "Identify how far an object moves in a given time is called speed.",
+   "contentStandard": "Science processes help in observing and predicting how things move.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-19",
+   "period": "Term 2, Weeks 4-9",
+   "topic": "Forces and Movement and Observing, Measuring, and Predicting",
+   "competency": "Construct and label simple graphs of different speeds including stationary and uniform speeds, both fast and slow.",
+   "contentStandard": "Science processes help in observing and predicting how things move.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-science-20",
+   "period": "Term 2, Weeks 4-9",
+   "topic": "Forces and Movement and Observing, Measuring, and Predicting",
+   "competency": "Participate in guided activities to demonstrate that pushes and pulls can be used to change the speed and direction of an object including making it go faster, turn it to a different direction, slow it down, and stop it.",
+   "contentStandard": "Pushes and pulls can change the position and shape of objects.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-21",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Magnets and Observing, Measuring, and Predicting",
+   "competency": "Carry out guided investigations to identify the properties of magnets, including how they affect other magnets and objects made of different materials.",
+   "contentStandard": "Magnets affect some objects and materials without touching them.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-science-22",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Magnets and Observing, Measuring, and Predicting",
+   "competency": "Identify examples of how objects can affect other objects even when they are not in contact with each other, such as magnets attracting other objects, light from the sun affecting our eyes, and skin, and loud noises hurting our ears.",
+   "contentStandard": "Science processes help in observing and predicting how things move. Magnets affect some objects and materials without touching them.",
+   "performanceStandard": "By the end of the term, learners use flow charts to compare the different stages in the life cycle of animals and show the feeding relationship among different organisms within a given environment. They use simple equipment and processes to measure and record data related to movement and describe and predict the way things around them move using more scientifically technical language and concepts, such as speed and force. They demonstrate an understanding that science processes are used to gain deeper understanding about forces and energy that cannot be seen directly, including the properties of magnet, light, sound, and heat.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-23",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Sound, Light, and Heat Energy",
+   "competency": "Identify that energy is something that can cause change including light, sound, and heat energy.",
+   "contentStandard": "Energy is present whenever there is movement, sound, light, or heat.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-24",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Sound, Light, and Heat Energy",
+   "competency": "Observe and identify sources and uses of light, sound, and heat energy at school, at home and in the local community.",
+   "contentStandard": "Energy is present whenever there is movement, sound, light, or heat.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-25",
+   "period": "Term 3, Weeks 3-6",
+   "topic": "Soils",
+   "competency": "Participate in guided activities using simple equipment to compare different types of soil including sandy, clay, silt, and loam, including comparing the ability of the soils to hold water.",
+   "contentStandard": "Soil and water resources are needed by plants and animals to live and grow.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-26",
+   "period": "Term 3, Weeks 3-6",
+   "topic": "Soils",
+   "competency": "Recognize that water is one of the basic needs of plants and animals.",
+   "contentStandard": "Soil and water resources are needed by plants and animals to live and grow.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-27",
+   "period": "Term 3, Weeks 3-6",
+   "topic": "Soils",
+   "competency": "Participate in a guided investigation to identify the effect of different types of soil on the growth of plants.",
+   "contentStandard": "Soil and water resources are needed by plants and animals to live and grow.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-science-28",
+   "period": "Term 3, Weeks 6-9",
+   "topic": "Characteristics of Weather",
+   "competency": "Identify some of the basic characteristics used to describe the weather, such as air temperature, air pressure, wind speed, wind direction, humidity, rain, and cloud cover.",
+   "contentStandard": "Characteristics of the weather can be observed and measured.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-29",
+   "period": "Term 3, Weeks 6-9",
+   "topic": "Characteristics of Weather",
+   "competency": "Use weather instruments to measure and record some of the characteristics of weather during a school day.",
+   "contentStandard": "Characteristics of the weather can be observed and measured.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-30",
+   "period": "Term 3, Weeks 6-9",
+   "topic": "Characteristics of Weather",
+   "competency": "Examine a local weather chart to make simple interpretations about the local weather and how it might change and describe and practice safety precautions to use during poor or extreme weather conditions.",
+   "contentStandard": "Characteristics of the weather can be observed and measured.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-science-31",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Characteristics of the Sun",
+   "competency": "Describe some of the overall characteristics of the Sun, such as its composition, its size, and the main energy it radiates.",
+   "contentStandard": "The Sun is a ball of hot gases about 100 times the size of Earth, which radiates light energy needed by living things.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-32",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Characteristics of the Sun",
+   "competency": "Describe the changes in the direction and length of shadows from a shadow stick and use the information to infer why the Sun changes position during a day.",
+   "contentStandard": "Energy is present whenever there is movement, sound, light, or heat. Soil and water resources are needed by plants and animals to live and grow. Characteristics of the weather can be observed and measured. The Sun is a ball of hot gases about 100 times the size of Earth, which radiates light energy needed by living things.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-science-33",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Characteristics of the Sun",
+   "competency": "Make suggestions about the importance of the Sun to living things for a group or class discussion and confirm and record ideas by referring to trustworthy secondary sources of information.",
+   "contentStandard": "The Sun is a ball of hot gases about 100 times the size of Earth, which radiates light energy needed by living things.",
+   "performanceStandard": "By the end of the term, learners apply their observation skills and objectivity to identify where energy is evident in their local communities and how it is used by people. They use simple equipment to identify how types of soil hold water to support the growth of plants. They use instruments and secondary sources to measure and describe the characteristics of weather and use the information to make predictions about weather patterns in their local area. They demonstrate appreciation for the dangers of extreme weather events and use safe practice to protect themselves if they are caught in bad weather. Learners use personal observations and reliable secondary information sources to describe the Sun and explain its importance to life on Earth.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  }
+ ]
+}

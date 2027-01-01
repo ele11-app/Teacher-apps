@@ -1,0 +1,274 @@
+{
+ "id": "g5-ap",
+ "version": 1,
+ "grade": "Grade 5",
+ "areas": [
+  "Araling Panlipunan",
+  "AP"
+ ],
+ "title": "Araling Panlipunan, Grade 5",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g5-ap-01",
+   "period": "Term 1, Week 1",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Naipaliliwanag ang pag-aaral ng kasaysayan at mga batayan nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-02",
+   "period": "Term 1, Week 1",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Natatalakay ang mga pamamaraan at pananaw ng kasaysayan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-03",
+   "period": "Term 1, Week 2",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Natutukoy ang pinagmulan ng Pilipinas batay sa agham, kaalamang bayan, at relihiyon.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-ap-04",
+   "period": "Term 1, Week 3",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Nasusuri ang pinagmulan ng sinaunang tao sa Pilipinas batay sa agham at kaalamang bayan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-05",
+   "period": "Term 1, Week 4",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Nasusuri ang kaugnayan ng lokasyon sa paghubog ng kasaysayan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-06",
+   "period": "Term 1, Week 5",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Nasusuri ang mga sinaunang bayang Pilipino batay sa organisasyong panlipunan, pang-ekonomiya, at pampolitika.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-07",
+   "period": "Term 1, Week 6",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Napahahalagahan ang ginampanan ng kababaihan sa pagbuo ng kalinangan ng sinaunang Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-08",
+   "period": "Term 1, Week 6",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Naipaliliwanag ang konsepto ng kalinangan at uri nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-09",
+   "period": "Term 1, Week 7",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Nasusuri ang mga paniniwala, relihiyon, at tradisyon ng sinaunang bayang Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-10",
+   "period": "Term 1, Week 8",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Natatalakay ang iba't ibang uri ng sinaunang sining, pagpapalamuti at arkitektura ng mga Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-11",
+   "period": "Term 1, Week 9",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Natatalakay ang pagdating at paglaganap ng Islam.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-12",
+   "period": "Term 1, Week 9",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Nasusuri ang mga katuruan ng Islam at pamahalaang sultanato.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-13",
+   "period": "Term 1, Week 10",
+   "topic": "Pinagmulan ng Pilipinas at Sinaunang Kalinangang Bayan",
+   "competency": "Napahahalagahan ang ugnayan ng sinaunang bayang Pilipino sa ilang piling bansa sa Asya.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pinagmulan ng Pilipinas at sa nabuong kalinangan ng sinaunang bayang Pilipino, at ugnayan sa ilang piling bansa sa Asya.",
+   "performanceStandard": "Nakalilikha ng presentasyon at nakapagsasagawa ng gawaing nagpapahalaga sa nabuong kalinangang bayan at ugnayan sa ilang piling bansa sa Asya ng mga sinaunang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-14",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Pagtugon ng Bayan sa Hamon ng Kolonyalismong Espanyol",
+   "competency": "Natutukoy ang kahulugan at mga dahilan ng kolonisasyon.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagtugon at pagpupunyagi ng mga Pilipino sa panahon ng kolonyalismong Espanyol.",
+   "performanceStandard": "Nakapagsasagawa ng presentasyon ukol sa pagpapahalaga at pagmamalaki sa pagpupunyagi ng mga Pilipino sa pagpapanatili ng kasarinlan.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-ap-15",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Pagtugon ng Bayan sa Hamon ng Kolonyalismong Espanyol",
+   "competency": "Nasusuri ang mga paraan sa pagsasailalim sa lipunang Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagtugon at pagpupunyagi ng mga Pilipino sa panahon ng kolonyalismong Espanyol.",
+   "performanceStandard": "Nakapagsasagawa ng presentasyon ukol sa pagpapahalaga at pagmamalaki sa pagpupunyagi ng mga Pilipino sa pagpapanatili ng kasarinlan.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-16",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Pagtugon ng Bayan sa Hamon ng Kolonyalismong Espanyol",
+   "competency": "Nasusuri ang mga patakarang kolonyal na ipinatupad ng Espanya sa bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagtugon at pagpupunyagi ng mga Pilipino sa panahon ng kolonyalismong Espanyol.",
+   "performanceStandard": "Nakapagsasagawa ng presentasyon ukol sa pagpapahalaga at pagmamalaki sa pagpupunyagi ng mga Pilipino sa pagpapanatili ng kasarinlan.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-17",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Pagtugon ng Bayan sa Hamon ng Kolonyalismong Espanyol",
+   "competency": "Nasusuri ang mga paraan ng pag-aangkop at pagtugon ng mga Pilipino sa kolonyalismong Espanyol.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagtugon at pagpupunyagi ng mga Pilipino sa panahon ng kolonyalismong Espanyol.",
+   "performanceStandard": "Nakapagsasagawa ng presentasyon ukol sa pagpapahalaga at pagmamalaki sa pagpupunyagi ng mga Pilipino sa pagpapanatili ng kasarinlan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-18",
+   "period": "Term 2, Week 8",
+   "topic": "Pagtugon ng Bayan sa Hamon ng Kolonyalismong Espanyol",
+   "competency": "Natatalakay ang katayuan ng kababaihan sa panahon ng kolonyalismong Espanyol.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagtugon at pagpupunyagi ng mga Pilipino sa panahon ng kolonyalismong Espanyol.",
+   "performanceStandard": "Nakapagsasagawa ng presentasyon ukol sa pagpapahalaga at pagmamalaki sa pagpupunyagi ng mga Pilipino sa pagpapanatili ng kasarinlan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-19",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Pagtugon ng Bayan sa Hamon ng Kolonyalismong Espanyol",
+   "competency": "Nasusuri ang mga pagpupunyagi, kinahinatnan, at implikasyon ng pagtatanggol ng mga katutubong pangkat kababaihan, at iba pang sektor na mapanatili ang kalayaan sa kolonyalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pagtugon at pagpupunyagi ng mga Pilipino sa panahon ng kolonyalismong Espanyol.",
+   "performanceStandard": "Nakapagsasagawa ng presentasyon ukol sa pagpapahalaga at pagmamalaki sa pagpupunyagi ng mga Pilipino sa pagpapanatili ng kasarinlan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-20",
+   "period": "Term 3, Week 1",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Nasusuri ang konsepto ng nasyonalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-21",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Nasusuri ang pagbabagong dulot ng kaisipang liberal sa pag-usbong ng nasyonalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-22",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Nasusuri ang ambag ng panggitnang uri sa pag-usbing ng nasyonalismong Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-23",
+   "period": "Term 3, Week 6",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Naipaliliwanag ang kilusan para sa sekularisasyon at Pilipinisasyon ng mga Parokya.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-24",
+   "period": "Term 3, Week 7",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Nasusuri ang mga idinulot ng Cavite Mutiny at paggarote sa GOMBURZA sa pag-usbong ng nasyonalismong Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-ap-25",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Naiisa-isa ang mga layunin ng pagkakatatag ng Kilusang Propaganda.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-ap-26",
+   "period": "Term 3, Week 10",
+   "topic": "Pag-usbong ng Nasyonalismong Pilipino",
+   "competency": "Nasusuri ang papel na ginampanan ng Kilusang Propaganda sa pag-usbong ng nasyonalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga salik na nagbigay-daan sa pag-usbong ng nasyonalismong Pilipino at Kilusang Propaganda.",
+   "performanceStandard": "Nakapagsasagawa ng adbokasiya na naglalayong pahalagahan ang pag-usbong ng nasyonalismong Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

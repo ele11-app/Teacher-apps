@@ -1,0 +1,665 @@
+{
+ "id": "g7-filipino",
+ "version": 1,
+ "grade": "Grade 7",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 7",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g7-filipino-01",
+   "period": "Term 1",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Panahon ng Katutubo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-02",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Natutukoy ang mahahalagang elemento (persona, sukat at tugma, talinghaga at estilo) at detalye (paksa, nilalaman at kaisipan) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-03",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Naipaliliwanag ang nakapaloob na pahiwatig, simbolo, talinghaga, at larawang-diwa/ imahen sa tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-04",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (sukat, tugma, tono at talinghaga) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-05",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-06",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Naipaliliwanag ang banghay (katulad ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing) at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa binasang tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-07",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng tula at/o tuluyan batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-08",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa tula at/o tuluyan batay sa konteksto ng panahon, lunan at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-09",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (bisa ng salita, pahiwatig, idyomatikong pahayag, estilo) ng tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-10",
+   "period": "Term 1",
+   "topic": "Mga Tula sa Panahon ng Katutubo: Tula at Karunungang bayan (katulad ng bugtong, tanaga, sawikain, salawikain at kasabihan), Awiting-bayan (katulad ng dalit, oyayi, kundiman, diona, dung-aw, soliranin, talindaw at iba pa), Epikong bayan (katulad ng Alim, Bantugan, Biag ni Lam-ang, Ibalon, Kudaman, Labaw Donggon at iba pa); Mga Tuluyan sa Panahon ng Katutubo: Kuwentong-bayan (katulad ng alamat, pabula at kuwentong posong), Dula (katulad ng katutubong sayaw at rituwal ng babaylan)",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa tula at/o tuluyan batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-11",
+   "period": "Term 1",
+   "topic": "Tekstong ekspositori",
+   "competency": "Natutukoy ang paksa, layon, at ideya sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-12",
+   "period": "Term 1",
+   "topic": "Tekstong ekspositori",
+   "competency": "Nakapagtatala ng mahahalagang impormasyon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-13",
+   "period": "Term 1",
+   "topic": "Tekstong ekspositori",
+   "competency": "Naibabalangkas ang mahahalagang detalye at ideya mula sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-14",
+   "period": "Term 1",
+   "topic": "Tekstong ekspositori",
+   "competency": "Naipaliliwanag ang mahahalagang ideya at detalye gamit ang diksyon, estilo, transisyonal at kohesiyong gramatikal at kaangkupan ng salita at ideya na nais iparating sa mambabasa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-15",
+   "period": "Term 1",
+   "topic": "Tekstong ekspositori",
+   "competency": "Nasusuri ang tekstong ekspositori batay sa estruktura nito. deskripsyon: pagkakaiba at pagkakatulad, sanhi at bunga, suliranin at solusyon, pagkakasunod-sunod at proseso.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-16",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-17",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (panitikan at ekspositori).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-18",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang tiyak na tauhang itatampok sa sanaysay (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-19",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naitatala ang mga tiyak na dayalog at caption sa istrip na makapaglalarawan sa tauhan (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-20",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naiguguhit ang imahen/ larawan ng tauhan batay sa mga pangyayari at dayalog (ilustrasyon ng tauhan, tema, panel, gutter) na kinasangkutan nito (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-21",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng burador ng disenyo at pabalat ng comic book brochure gamit ang mga elementong biswal (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-22",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang tiyak na tipo ng brochure na paglalapatan ng sanaysay (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-23",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabalangkas ang mga tiyak na dayalog, caption (istrip at dayalog) na makapaglalarawan sa tauhan (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-24",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nabuong proseso sa paglikha ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo (story telling), at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Katutubo (Tula at Tuluyan) at tekstong impormasyonal (ekspositori) para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at burador ng comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-25",
+   "period": "Term 2",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Panahon ng Pananakop ng Espanya.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-26",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Espanya: Mga akdang panrelihiyon (gaya ng pasyon, dasal at iba pa), Akdang pangkagandahang-asal, Dula (gaya ng senakulo, tibag, Flores de Mayo, Santacruzan at iba pa), Awit at korido",
+   "competency": "Natutukoy ang mahahalagang elemento at detalye sa mga akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-27",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Espanya: Mga akdang panrelihiyon (gaya ng pasyon, dasal at iba pa), Akdang pangkagandahang-asal, Dula (gaya ng senakulo, tibag, Flores de Mayo, Santacruzan at iba pa), Awit at korido",
+   "competency": "Naipaliliwanag ang mensahe o pahiwatig at kaisipang nakapaloob sa mga akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-28",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Espanya: Mga akdang panrelihiyon (gaya ng pasyon, dasal at iba pa), Akdang pangkagandahang-asal, Dula (gaya ng senakulo, tibag, Flores de Mayo, Santacruzan at iba pa), Awit at korido",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng akda batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-29",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Espanya: Mga akdang panrelihiyon (gaya ng pasyon, dasal at iba pa), Akdang pangkagandahang-asal, Dula (gaya ng senakulo, tibag, Flores de Mayo, Santacruzan at iba pa), Awit at korido",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa teksto (tuluyan) batay sa konteksto ng panahon, lunan at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-30",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Espanya: Mga akdang panrelihiyon (gaya ng pasyon, dasal at iba pa), Akdang pangkagandahang-asal, Dula (gaya ng senakulo, tibag, Flores de Mayo, Santacruzan at iba pa), Awit at korido",
+   "competency": "Nasusuri ang mga elementong panlingguwistika at gamit ng wika sa akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-31",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Espanya: Mga akdang panrelihiyon (gaya ng pasyon, dasal at iba pa), Akdang pangkagandahang-asal, Dula (gaya ng senakulo, tibag, Flores de Mayo, Santacruzan at iba pa), Awit at korido",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa teksto batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-32",
+   "period": "Term 2",
+   "topic": "Tekstong ekspositori",
+   "competency": "Natutukoy ang paksa, layon, at ideya sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-33",
+   "period": "Term 2",
+   "topic": "Tekstong ekspositori",
+   "competency": "Naiisa-isa ang mga platform at katangian ng mga tekstong pampahayagan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-34",
+   "period": "Term 2",
+   "topic": "Tekstong ekspositori",
+   "competency": "Nakapagtatala ng mahahalagang impormasyon (katulad ng narinig at direktang sinabi mula sa interbyu, direktang sipi mula sa nabasa, paraphrasing sa mahahalagang detalye at ideya mula sa teksto).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-35",
+   "period": "Term 2",
+   "topic": "Tekstong ekspositori",
+   "competency": "Naipaliliwanag ang mahahalagang ideya at detalye gamit ang diksyon, estilo, transisyonal at kohesiyong gramatikal at kaangkupan ng salita at ideya na nais iparating sa mambabasa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-36",
+   "period": "Term 2",
+   "topic": "Tekstong ekspositori",
+   "competency": "Natutukoy ang paraan ng pagtutumbas at/o panghihiram ng salita sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-37",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan",
+   "competency": "Nasusuri ang tekstong pampahayagan (balita) batay sa estruktura at katangian nito. pabaligtad na piramide – sumagot sa tanong na Sino, Ano, Kailan, Saan, at Paano; paraan ng pagsulat.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-38",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-39",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (panitikan at ekspositori).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-40",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang tiyak na tauhang itatampok sa sanaysay (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-41",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naitatala ang mga tiyak na dayalog at caption sa istrip na makapaglalarawan sa tauhan (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-42",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naiguguhit ang imahen/ larawan ng tauhan batay sa mga pangyayari at dayalog (ilustrasyon ng tauhan, tema, panel, gutter) na kinasangkutan nito (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-43",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng burador ng disenyo at pabalat ng comic book brochure gamit ang mga elementong biswal (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-44",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang tiyak na tipo ng brochure na paglalapatan ng sanaysay (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-45",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabalangkas ang mga tiyak na dayalog, caption (istrip at dayalog) na makapaglalarawan sa tauhan (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-46",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagsasagawa ng pagdisenyo/ pag-aanyo ng comic book brochure (tipo, sulat, tupi, at kulay) (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-47",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng burador para sa comic book brochure gamit ang mga elementong biswal (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-48",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang mga elemento ng comic book brochure na paglalapatan ng sanaysay (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-49",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagsasagawa ng pinal na pagdisenyo/ pag-aanyo ng comic book brochure batay sa elemento nito (Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa pamamagitan ng tekstong multimodal (katulad ng comic book brochure)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-50",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nilikhang tekstong multimodal ng pinal na comic book brochure tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo (storytelling), at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Espanya, tekstong impormasyonal (ekspositori) at balita para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng sanaysay tungkol sa pinakatampok na mga pangyayari sa buhay ng isang tauhan sa binasang akda at pinal na comic book brochure na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-51",
+   "period": "Term 3",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng Obra Maestra – Ibong Adarna.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-52",
+   "period": "Term 3",
+   "topic": "Obra – Ibong Adarna: Saknong 1-6, Saknong 7-442, Saknong 443-1006, Saknong 1007-1717",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa Ibong Adarna.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-53",
+   "period": "Term 3",
+   "topic": "Obra – Ibong Adarna: Saknong 1-6, Saknong 7-442, Saknong 443-1006, Saknong 1007-1717",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing) at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa Ibong Adarna.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-54",
+   "period": "Term 3",
+   "topic": "Obra – Ibong Adarna: Saknong 1-6, Saknong 7-442, Saknong 443-1006, Saknong 1007-1717",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng Ibong Adarna batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-55",
+   "period": "Term 3",
+   "topic": "Obra – Ibong Adarna: Saknong 1-6, Saknong 7-442, Saknong 443-1006, Saknong 1007-1717",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa teksto batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-56",
+   "period": "Term 3",
+   "topic": "Obra – Ibong Adarna: Saknong 1-6, Saknong 7-442, Saknong 443-1006, Saknong 1007-1717",
+   "competency": "Nasusuri ang mga elementong panlingguwistika sa Ibong Adarna (sukat, tugma, talinghaga, at estilo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-57",
+   "period": "Term 3",
+   "topic": "Obra – Ibong Adarna: Saknong 1-6, Saknong 7-442, Saknong 443-1006, Saknong 1007-1717",
+   "competency": "Nakapaghahambing ng mga tekstong hawig sa Ibong Adarna at iba pang koridong nasusulat sa Pilipinas at sa ibang bansa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-58",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal sa Ibong Adarna",
+   "competency": "Naipaliliwanag ang kahulugan ng tekstong biswal sa Obra Maestra-Ibong Adarna.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-59",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal sa Ibong Adarna",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng Obra Maestra-Ibong Adarna.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-filipino-60",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino (Nakabubuo ng iskrip para sa pagtatanghal ng isang puppet shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-61",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakasusulat ng iskrip para sa shadow play (Nakabubuo ng iskrip para sa pagtatanghal ng isang puppet shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-62",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakasusulat ng plano ng pagtatanghal (Nakabubuo ng iskrip para sa pagtatanghal ng isang puppet shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-63",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Natutukoy ang mga elementong gagamitin sa pagbuo ng mga puppet (Nakabubuo ng iskrip para sa pagtatanghal ng isang puppet shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-filipino-64",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagsasagawa ng shadow play batay sa elemento ng tekstong biswal (Nakabubuo ng iskrip para sa pagtatanghal ng isang puppet shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-filipino-65",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nilikhang tekstong multimodal sa napiling platform na isinasaalang-alang ang mga kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Ibong Adarna para sa paghubog ng kaakuhan at pagpapahalagang Pilipino, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng iskrip para sa shadow play tungkol sa mahahalagang pangyayari sa Ibong Adarna na maiuugnay sa pagiging Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  }
+ ]
+}

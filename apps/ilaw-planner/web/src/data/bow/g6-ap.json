@@ -1,0 +1,244 @@
+{
+ "id": "g6-ap",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "Araling Panlipunan",
+  "AP"
+ ],
+ "title": "Araling Panlipunan, Grade 6",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g6-ap-01",
+   "period": "Term 1, Week 1",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Natatalakay ang pagkakatatag, layunin, aral at paglaganap ng Katipunan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-02",
+   "period": "Term 1, Week 2",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Nasusuri ang mga pangyayaring naganap sa Panahon ng Himagsikang Pilipino (1892-1896).",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-03",
+   "period": "Term 1, Week 3",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Nasusuri ang mga bunga ng pangyayari sa panahon ng Himagsikang Pilipino (1892-1896).",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-04",
+   "period": "Term 1, Week 4",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Napahahalagahan ang deklarasyon ng kasarinlan ng Pilipinas at ang pagkakatatag ng Unang Republika.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-05",
+   "period": "Term 1, Week 5",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Natatalakay ang partisipasyon ng kababaihan sa Himagsikang Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-06",
+   "period": "Term 1, Week 6",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Natatalakay ang konsepto ng imperyalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-07",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Nasusuri ang pakikibaka ng mga Pilipino sa panahon ng Digmaang Pilipino-Amerikano.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-08",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Himagsikang Pilipino at Simula ng Imperyalismong Amerikano",
+   "competency": "Nasusuri ang imperyalistang pamamaraang ginamit ng mga Amerikano sa pananakop sa Pilipinas.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa himagsikang Pilipino at sa pakikibaka ng mga Pilipino na makamtan ang kalayaan laban sa Imperyalismong Amerikano.",
+   "performanceStandard": "Nakabubuo ng presentasyon na nagpapakita ng pagmamalaki sa pagpupunyagi at pagsulong ng kalayaan ng mga Pilipino laban sa mga Espanyol at Amerikano.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-09",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nakabubuo ng kongklusyon tungkol sa pagsusumikap ng mga Pilipino tungo sa pagtatatag ng nagsasariling pamahalaan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-ap-10",
+   "period": "Term 2, Week 3",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nasusuri ang polisiya at programa ng Pamahalaang Komonwelt.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-11",
+   "period": "Term 2, Week 3",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Natataya ang mga kontribusyon ng mga natatanging Pilipinong nakipaglaban para sa kalayaan laban sa mga Amerikano.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-12",
+   "period": "Term 2, Week 4",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Natatalakay ang mga layunin at mahahalagang pangyayari sa pananakip ng mga Hapones.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-13",
+   "period": "Term 2, Week 5",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nasusuri ang mga pagbabagong naidulot sa lipunang Pilipino ng mga polisiya at programang ipinatupad ng mga Hapones.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-14",
+   "period": "Term 2, Week 6",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nakapagsasagawa ng pananaliksik ukol sa kontribusyon ng pagpupunyagi ng mga Pilipino sa pagkamit ng ganap ng kalayaan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-ap-15",
+   "period": "Term 2, Week 7",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nailalarawan ang kaayusang panlipunan sa Pilipinas matatapos ang Ikalawang Digmaang Pandaigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-ap-16",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Natatalakay ang mga patakarang pang-ekonomiya ng Pilipinas mula 1946-1986 na nakatali sa neokolonyalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-17",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nasisiyasat ang layunin ng mga kasunduang militar sa pagitan ng Pilipinas at Amerika.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-18",
+   "period": "Term 2, Week 10",
+   "topic": "Pamahalaang Kolonyal, Pananakop ng Hapones, at mga Hamon ng Neokolonyalismo",
+   "competency": "Nakabubuo ng kongklusyon tungkol sa epekto ng neokolonyalistang pananaw sa kultura at lipunang Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa pamamaraan at mga pagbabago sa lipunan sa ilalim ng Imperyalismong Hapones, at ang mga hamong pampolitika at pang-ekonomiya na kinaharap ng mga Pilipino bilang isang malayang bansa hanggang 1986.",
+   "performanceStandard": "Nakagagawa ng adbokasiya na nagpapakita ng pagmamalaki sa pagpupunyagi ng mga Pilipino laban sa Imperyalismong Hapones at sa mga hamon ng neokolonyalismo.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-ap-19",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Diktadura, Demokrasya, at ang Ikalimang Republika",
+   "competency": "Nasusuri ang mga suliranin at hamon sa kasarinlan at pagkabansa ng mga Pilipino sa ilalim ng Batas Militar.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga suliranin at hamon ng Batas Militar, gayundin sa pagtugon ng mga Pilipino sa mga hamong pangkabuhayan, pampolitika, at panlipunan mula 1987 hanggang kasalukuyan.",
+   "performanceStandard": "Nakabubuo ng panukalang programa na tumutugon sa mga hamong pangkabuhayan, pampolitika, at panlipunan bilang isang malayang bansa, kalakip ang pagpapahalaga sa naipanumbalik na demokrasya.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-20",
+   "period": "Term 3, Week 4",
+   "topic": "Diktadura, Demokrasya, at ang Ikalimang Republika",
+   "competency": "Nabibigyang-halaga ang kontribusyon ng People Power I sa muling pagkamit ng kalayaan at kasarinlan sa mapayapang paraan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga suliranin at hamon ng Batas Militar, gayundin sa pagtugon ng mga Pilipino sa mga hamong pangkabuhayan, pampolitika, at panlipunan mula 1987 hanggang kasalukuyan.",
+   "performanceStandard": "Nakabubuo ng panukalang programa na tumutugon sa mga hamong pangkabuhayan, pampolitika, at panlipunan bilang isang malayang bansa, kalakip ang pagpapahalaga sa naipanumbalik na demokrasya.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-ap-21",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Diktadura, Demokrasya, at ang Ikalimang Republika",
+   "competency": "Nailalarawan ang kaayusang panlipunan matapos ang EDSA 1.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga suliranin at hamon ng Batas Militar, gayundin sa pagtugon ng mga Pilipino sa mga hamong pangkabuhayan, pampolitika, at panlipunan mula 1987 hanggang kasalukuyan.",
+   "performanceStandard": "Nakabubuo ng panukalang programa na tumutugon sa mga hamong pangkabuhayan, pampolitika, at panlipunan bilang isang malayang bansa, kalakip ang pagpapahalaga sa naipanumbalik na demokrasya.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-ap-22",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Diktadura, Demokrasya, at ang Ikalimang Republika",
+   "competency": "Nakabubuo ng kongklusyon ukol sa mga hamong politikal ng Pilipinas mula 1987 hanggang sa kasalukuyan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga suliranin at hamon ng Batas Militar, gayundin sa pagtugon ng mga Pilipino sa mga hamong pangkabuhayan, pampolitika, at panlipunan mula 1987 hanggang kasalukuyan.",
+   "performanceStandard": "Nakabubuo ng panukalang programa na tumutugon sa mga hamong pangkabuhayan, pampolitika, at panlipunan bilang isang malayang bansa, kalakip ang pagpapahalaga sa naipanumbalik na demokrasya.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-ap-23",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Diktadura, Demokrasya, at ang Ikalimang Republika",
+   "competency": "Nasusuri ang mga hamong pang-ekonomiya ng Pilipinas mula 1987 hanggang sa kasalukuyan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga suliranin at hamon ng Batas Militar, gayundin sa pagtugon ng mga Pilipino sa mga hamong pangkabuhayan, pampolitika, at panlipunan mula 1987 hanggang kasalukuyan.",
+   "performanceStandard": "Nakabubuo ng panukalang programa na tumutugon sa mga hamong pangkabuhayan, pampolitika, at panlipunan bilang isang malayang bansa, kalakip ang pagpapahalaga sa naipanumbalik na demokrasya.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

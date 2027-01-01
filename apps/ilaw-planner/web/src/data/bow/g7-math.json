@@ -1,0 +1,533 @@
+{
+ "id": "g7-math",
+ "version": 1,
+ "grade": "Grade 7",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 7",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g7-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Draw and describe regular and irregular polygons with 5, 6, 8, or 10 sides, based on measurements of sides and angles, using a ruler and protractor.",
+   "contentStandard": "The learners should have knowledge and understanding of regular and irregular polygons and their features/properties; determination of measures of angles and number of sides of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to draw, and describe the features/properties of, regular and irregular polygons.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Draw triangles, quadrilaterals, and regular polygons (5, 6, 8, or 10 sides) with given angle measures.",
+   "contentStandard": "The learners should have knowledge and understanding of determination of measures of angles and number of sides of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to draw, and describe the features/properties of, regular and irregular polygons.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-03",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Describe and explain the relationships between angle pairs based on their measures.",
+   "contentStandard": "The learners should have knowledge and understanding of determination of measures of angles and number of sides of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to draw, and describe the features/properties of, regular and irregular polygons.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-04",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Classify polygons according to the number of sides, whether they are regular or irregular, and whether they are convex or non-convex.",
+   "contentStandard": "The learners should have knowledge and understanding of regular and irregular polygons and their features/properties.",
+   "performanceStandard": "By the end of the term, the learners are able to draw, and describe the features/properties of, regular and irregular polygons.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-05",
+   "period": "Term 1, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Deduce the relationship between the exterior angle and adjacent interior angle of a polygon.",
+   "contentStandard": "The learners should have knowledge and understanding of determination of measures of angles and number of sides of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to draw, and describe the features/properties of, regular and irregular polygons.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-06",
+   "period": "Term 1, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine the measures of angles and the number of sides of polygons.",
+   "contentStandard": "The learners should have knowledge and understanding of determination of measures of angles and number of sides of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to draw, and describe the features/properties of, regular and irregular polygons.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-07",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving: (a) percentage increase; (b) percentage decrease.",
+   "contentStandard": "The learners should have knowledge and understanding of application of percentages.",
+   "performanceStandard": "By the end of the term, the learners are able to use percentages in different contexts.",
+   "estimate": 3,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g7-math-08",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve money problems involving percentages (e. g., discount, commission, sales tax, simple interest).",
+   "contentStandard": "The learners should have knowledge and understanding of application of percentages.",
+   "performanceStandard": "By the end of the term, the learners are able to use percentages in different contexts.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-09",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Create a financial plan.",
+   "contentStandard": "The learners should have knowledge and understanding of regular and irregular polygons and their features/properties; determination of measures of angles and number of sides of polygons; application of percentages; use of rates; rational numbers; square roots of perfect squares, cube roots of perfect cubes, and irrational numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to create a financial plan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-10",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Identify and explain the uses of rates.",
+   "contentStandard": "The learners should have knowledge and understanding of use of rates.",
+   "performanceStandard": "By the end of the term, the learners are able to identify and use rates.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-11",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving rates (e.g., speed).",
+   "contentStandard": "The learners should have knowledge and understanding of use of rates.",
+   "performanceStandard": "By the end of the term, the learners are able to identify and use rates.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-12",
+   "period": "Term 1, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Describe given rational numbers as fractions, decimals, or percentages.",
+   "contentStandard": "The learners should have knowledge and understanding of rational numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to describe, order, and perform operations on, rational numbers.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-13",
+   "period": "Term 1, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Order rational numbers on a number line.",
+   "contentStandard": "The learners should have knowledge and understanding of rational numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to describe, order, and perform operations on, rational numbers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-14",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Number and Algebra",
+   "competency": "Perform operations on rational numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of rational numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to describe, order, and perform operations on, rational numbers.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-15",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Determine the square roots of perfect squares and the cube roots of perfect cubes.",
+   "contentStandard": "The learners should have knowledge and understanding of square roots of perfect squares, cube roots of perfect cubes, and irrational numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to determine square roots of perfect squares and cube roots of perfect cubes, and identify irrational numbers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-16",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Identify irrational numbers involving square roots and cube roots, and their locations on the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of square roots of perfect squares, cube roots of perfect cubes, and irrational numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to determine square roots of perfect squares and cube roots of perfect cubes, and identify irrational numbers.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-17",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert units of measure within the International System of Units (SI) and across different systems of measure.",
+   "contentStandard": "The learners should have knowledge and understanding of conversion of units of measure.",
+   "performanceStandard": "By the end of the term, the learners are able to convert units of measure from different systems of measure.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-18",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Explain inductively the volume of a cylinder using the area of a circle, leading to the identification of the formula.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of square and rectangular pyramids, and cylinders.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of square and rectangular pyramids, and the volume of cylinders.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-19",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the volume of a cylinder.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of square and rectangular pyramids, and cylinders.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of square and rectangular pyramids, and the volume of cylinders.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-20",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the volumes of cylinders.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of square and rectangular pyramids, and cylinders.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of square and rectangular pyramids, and the volume of cylinders.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-21",
+   "period": "Term 2, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Explore inductively the volume of square and rectangular pyramids using rectangular prisms, leading to the identification of the formula.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of square and rectangular pyramids, and cylinders.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of square and rectangular pyramids, and the volume of cylinders.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-22",
+   "period": "Term 2, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Estimate volumes of square and rectangular pyramids.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of square and rectangular pyramids, and cylinders.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of square and rectangular pyramids, and the volume of cylinders.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-23",
+   "period": "Term 2, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving volumes of square or rectangular pyramids.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of square and rectangular pyramids, and cylinders.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of square and rectangular pyramids, and the volume of cylinders.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-24",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Describe sets and their subsets, the union of sets, and the intersection of sets",
+   "contentStandard": "The learners should have knowledge and understanding of sets and subsets, and the union and intersection of sets using Venn diagrams.",
+   "performanceStandard": "By the end of the term, the learners are able to describe sets and their subsets, and the union and intersection of sets; illustrates sets and subsets, and union and intersection of sets, using Venn diagrams.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-25",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate sets and their subsets, the union of sets, and the intersection of sets, through the use of Venn diagrams.",
+   "contentStandard": "The learners should have knowledge and understanding of sets and subsets, and the union and intersection of sets using Venn diagrams.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrates sets and subsets, and union and intersection of sets, using Venn diagrams.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-26",
+   "period": "Term 2, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate the different subsets of real numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of subset of real numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to compare and order integers, including through the use of the number line.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-27",
+   "period": "Term 2, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Investigate different data collection and sampling techniques.",
+   "contentStandard": "The learners should have knowledge and understanding of data collection and sampling techniques, and the presentation of data in appropriate tables and graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to collect data, and organize data in a frequency distribution table; represent and interpret data in different types of graphs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-28",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Data and Probability",
+   "competency": "Organize statistical data in a frequency distribution table.",
+   "contentStandard": "The learners should have knowledge and understanding of data collection and sampling techniques, and the presentation of data in appropriate tables and graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to collect data, and organize data in a frequency distribution table.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-29",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Data and Probability",
+   "competency": "Use appropriate graphs to represent organized data: pie graph, bar graph, line graph, and stem-and-leaf plot.",
+   "contentStandard": "The learners should have knowledge and understanding of data collection and sampling techniques, and the presentation of data in appropriate tables and graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to represent and interpret data in different types of graphs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-30",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Data and Probability",
+   "competency": "Interpret statistical graphs.",
+   "contentStandard": "The learners should have knowledge and understanding of interpretation of statistical graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to represent and interpret data in different types of graphs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-31",
+   "period": "Term 2, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Describe the set of integers.",
+   "contentStandard": "The learners should have knowledge and understanding of the set of integers, and comparing and ordering integers.",
+   "performanceStandard": "By the end of the term, the learners are able to compare and order integers, including through the use of the number line.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-32",
+   "period": "Term 2, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Use positive and negative numbers to describe directions or opposites in real-life situations.",
+   "contentStandard": "The learners should have knowledge and understanding of the set of integers, and comparing and ordering integers.",
+   "performanceStandard": "By the end of the term, the learners are able to compare and order integers, including through the use of the number line.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-33",
+   "period": "Term 2, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Locate integers on the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of the set of integers, and comparing and ordering integers.",
+   "performanceStandard": "By the end of the term, the learners are able to compare and order integers, including through the use of the number line.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-34",
+   "period": "Term 2, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Compare and order integers.",
+   "contentStandard": "The learners should have knowledge and understanding of the set of integers, and comparing and ordering integers.",
+   "performanceStandard": "By the end of the term, the learners are able to compare and order integers, including through the use of the number line.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-35",
+   "period": "Term 3, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract integers; using concrete models (e.g., counters, integer chips), pictorial models (e.g., bar models, number lines), and with integers written as numerals.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with integers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with integers.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-36",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Multiply and divide integers.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with integers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with integers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-37",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Simplify numerical expressions involving integers using number properties and the order of operations (GEMDAS).",
+   "contentStandard": "The learners should have knowledge and understanding of simplification of numerical expressions involving integers.",
+   "performanceStandard": "By the end of the term, the learners are able to simplify numerical expressions involving integers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-38",
+   "period": "Term 3, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Identify the absolute value of an integer, and its meaning on the number line.",
+   "contentStandard": "The learners should have knowledge and understanding of absolute value of an integer.",
+   "performanceStandard": "By the end of the term, the learners are able to identify the absolute value of an integer.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-math-39",
+   "period": "Term 3, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Solve simple equations represented by bar models to find unknowns.",
+   "contentStandard": "The learners should have knowledge and understanding of the solution of simple equations.",
+   "performanceStandard": "By the end of the term, the learners are able to solve simple equations.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-40",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Distinguish a variable from a constant in an algebraic expression.",
+   "contentStandard": "The learners should have knowledge and understanding of the evaluation of algebraic expressions following substitution.",
+   "performanceStandard": "By the end of the term, the learners are able to substitute into an algebraic expression to evaluate the expression.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-41",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Evaluate algebraic expressions given the value/s of the variable/s.",
+   "contentStandard": "The learners should have knowledge and understanding of the evaluation of algebraic expressions following substitution.",
+   "performanceStandard": "By the end of the term, the learners are able to substitute into an algebraic expression to evaluate the expression.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-42",
+   "period": "Term 3, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Translate verbal phrases into algebraic expressions.",
+   "contentStandard": "The learners should have knowledge and understanding of the evaluation of algebraic expressions following substitution.",
+   "performanceStandard": "By the end of the term, the learners are able to substitute into an algebraic expression to evaluate the expression.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-43",
+   "period": "Term 3, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate the properties of equality.",
+   "contentStandard": "The learners should have knowledge and understanding of the solution of simple equations.",
+   "performanceStandard": "By the end of the term, the learners are able to solve simple equations.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-44",
+   "period": "Term 3, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Solve one variable in terms of the other variables in a formula.",
+   "contentStandard": "The learners should have knowledge and understanding of the rearrangement of a formula to make a different variable the subject of the formula.",
+   "performanceStandard": "By the end of the term, the learners are able to rearrange a formula to make a different variable the subject of the formula.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-45",
+   "period": "Term 3, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Write equations in algebraic form.",
+   "contentStandard": "The learners should have knowledge and understanding of the solution of simple equations.",
+   "performanceStandard": "By the end of the term, the learners are able to solve simple equations.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-46",
+   "period": "Term 3, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Find the value of an unknown in an equation where the unknown is non-negative.",
+   "contentStandard": "The learners should have knowledge and understanding of the solution of simple equations.",
+   "performanceStandard": "By the end of the term, the learners are able to solve simple equations.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-47",
+   "period": "Term 3, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving algebraic expressions and formulas.",
+   "contentStandard": "The learners should have knowledge and understanding of the evaluation of algebraic expressions following substitution.",
+   "performanceStandard": "By the end of the term, the learners are able to substitute into an algebraic expression to evaluate the expression.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-48",
+   "period": "Term 3, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Collect data from experiments (e.g., number of heads obtained when tossing a coin, a number of times, number of prime numbers obtained when rolling a die a number of times).",
+   "contentStandard": "The learners should have knowledge and understanding of outcomes from experiments.",
+   "performanceStandard": "By the end of the term, the learners are able to gather data from experiments and represent the data in different forms.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-49",
+   "period": "Term 3, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Express outcomes in words and/or symbols, and represent outcomes in tables and/or graphs.",
+   "contentStandard": "The learners should have knowledge and understanding of outcomes from experiments.",
+   "performanceStandard": "By the end of the term, the learners are able to gather data from experiments and represent the data in different forms.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-50",
+   "period": "Term 3, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Solve problems using the outcomes of experiments.",
+   "contentStandard": "The learners should have knowledge and understanding of outcomes from experiments.",
+   "performanceStandard": "By the end of the term, the learners are able to gather data from experiments and represent the data in different forms.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-math-51",
+   "period": "Term 3, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Write numbers in scientific notation to represent very large or very small numbers, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of operations using scientific notation.",
+   "performanceStandard": "By the end of the term, the learners are able to write numbers in scientific notation and perform operations on numbers written in scientific notation.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-math-52",
+   "period": "Term 3, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Perform operations on numbers expressed in scientific notation.",
+   "contentStandard": "The learners should have knowledge and understanding of operations using scientific notation.",
+   "performanceStandard": "By the end of the term, the learners are able to write numbers in scientific notation and perform operations on numbers written in scientific notation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

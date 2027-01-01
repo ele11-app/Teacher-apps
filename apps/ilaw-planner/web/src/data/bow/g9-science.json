@@ -1,0 +1,472 @@
+{
+ "id": "g9-science",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Science"
+ ],
+ "title": "Science, Grade 9",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g9-science-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Newton's Laws, Force, and Energy",
+   "competency": "Identify inertia as the tendency for an object to stay at rest or in motion unless acted on by an unbalanced net force.",
+   "contentStandard": "Newton's laws explain and predict how objects move due to the forces that act on them.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-02",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Newton's Laws, Force, and Energy",
+   "competency": "Demonstrate in practical situations and describe that acceleration is a change in speed and/or direction as the result of a net force.",
+   "contentStandard": "Newton's laws explain and predict how objects move due to the forces that act on them.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-science-03",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Newton's Laws, Force, and Energy",
+   "competency": "Investigate the relationship among force, acceleration, and mass.",
+   "contentStandard": "Newton's laws explain and predict how objects move due to the forces that act on them.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-science-04",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Newton's Laws, Force, and Energy",
+   "competency": "Explain that when any two objects interact, there are equal but opposite forces exerted between them, which is evident in many practical situations and applications.",
+   "contentStandard": "Newton's laws explain and predict how objects move due to the forces that act on them.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-05",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Newton's Laws, Force, and Energy",
+   "competency": "Observe and identify action-reaction pairs in everyday situations such as stepping off a boat, or a book on a table, and draw force diagrams to explain how the pairs affect the motion of objects.",
+   "contentStandard": "Newton's laws explain and predict how objects move due to the forces that act on them.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-06",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Identify that electricity is a flow of electrons and show appreciation for the need to observe safe measures in handling electricity.",
+   "contentStandard": "Electricity is a flow of electrons and can be measured and understood using current, voltage, and resistance in circuits.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-07",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Participate in guided investigations to infer the relationship among current, voltage, and resistance in assembled series and parallel circuits with varying number of loads and battery.",
+   "contentStandard": "Electricity is a flow of electrons and can be measured and understood using current, voltage, and resistance in circuits.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-science-08",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Draw diagrams of and assemble series and parallel circuits, showing switch, battery, loads/resistors, ammeter, and voltmeter.",
+   "contentStandard": "Electricity is a flow of electrons and can be measured and understood using current, voltage, and resistance in circuits.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-09",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Collaborate in a class discussion to recognize the advantages and limitations of using series or parallel circuits.",
+   "contentStandard": "Electricity is a flow of electrons and can be measured and understood using current, voltage, and resistance in circuits.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-10",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Describe electromagnetic radiation (EMR) as energy that is created by the vibrations of electrically charged particles which allows it to travel through materials or space as transverse waves.",
+   "contentStandard": "Electromagnetic radiation travels using transverse waves of different wavelengths.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-11",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Compare the relative wavelengths and frequencies of different types of electromagnetic waves, including radio waves, microwaves, infrared, visible light, ultra-violet, x-rays, and gamma radiation.",
+   "contentStandard": "Electromagnetic radiation travels using transverse waves of different wavelengths. Scientists and engineers use electromagnetic radiation to design modern technologies that benefit people and society.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-12",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Identify practical applications of electromagnetic radiation, such as radio waves used in telecommunications, and x-rays and gamma rays in medicine.",
+   "contentStandard": "Electromagnetic radiation travels using transverse waves of different wavelengths. Scientists and engineers use electromagnetic radiation to design modern technologies that benefit people and society.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-13",
+   "period": "Term 1, Weeks 3-8",
+   "topic": "Electric Current, Electrical Circuits, Interpreting Patterns in Data, and Electromagnetic Waves",
+   "competency": "Gather information from secondary sources to explain the harmful effects that EMR can have on living things.",
+   "contentStandard": "Electromagnetic radiation travels using transverse waves of different wavelengths. Scientists and engineers use electromagnetic radiation to design modern technologies that benefit people and society.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-14",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Plate Boundaries",
+   "competency": "Identify and explain evidence that current continents are separate parts of what was a single continent millions of years ago.",
+   "contentStandard": "Evidence for continents moving includes jig-saw matching of coastlines, rock types, and the presence of similar fossils in places separated by vast distance.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-15",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Plate Boundaries",
+   "competency": "Participate in a collaborative group or class task to examine and describe the topographical and geological evidence for plate boundaries occurring in the area where the Philippines is located.",
+   "contentStandard": "The movement of lithospheric plates provides a theory for understanding Earth's geological history.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-16",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Plate Boundaries",
+   "competency": "Describe the types of plate boundaries found around the Earth.",
+   "contentStandard": "The movement of lithospheric plates provides a theory for understanding Earth's geological history.",
+   "performanceStandard": "By the end of the term, learners demonstrate a practical understanding of Newton's three laws of motion to describe relationships between variables and use these to explain everyday application of Newton's laws. Through practical investigations, learners demonstrate qualitative understanding of the features of electricity and apply their understanding of electrical circuitry in homes. Learners exhibit skills in gathering information from secondary sources to describe the frequencies across the electromagnetic spectrum and identify practical applications and detrimental effects that electromagnetic radiation may have on living things. Also, learners exhibit skills in evaluating information from secondary sources, and draw on their scientific understanding of the location and geological setting of the Philippines to explain its unique landforms and dynamic geologic activity in a global context.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-17",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Scale, Proportion, and Quantity, Structure of the Earth, and Geologic Time",
+   "competency": "Describe how fossils can be used for dating the age of rocks and sediments.",
+   "contentStandard": "The geological time scale organizes major stages in the history of the Earth over more than 4 billion years.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-18",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Scale, Proportion, and Quantity, Structure of the Earth, and Geologic Time",
+   "competency": "Describe how relative and absolute dating techniques are used to determine the subdivisions of geologic time.",
+   "contentStandard": "The geological time scale organizes major stages in the history of the Earth over more than 4 billion years.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-19",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Scale, Proportion, and Quantity, Structure of the Earth, and Geologic Time",
+   "competency": "Explain how the geologic time scale helps to recount the history of the Earth.",
+   "contentStandard": "The geological time scale organizes major stages in the history of the Earth over more than 4 billion years.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-20",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Scale, Proportion, and Quantity, Structure of the Earth, and Geologic Time",
+   "competency": "Describe how seismic wave data has been used to develop a model for the internal structure and composition of the Earth.",
+   "contentStandard": "The geological time scale organizes major stages in the history of the Earth over more than 4 billion years. Radioactive decay of material inside the Earth since it was formed is its internal source of energy. Models represent the size, structure, and relationship of components of the Solar System.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-21",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Scale, Proportion, and Quantity, Structure of the Earth, and Geologic Time",
+   "competency": "Create a scale drawing to represent relative thicknesses of the layers of Earth's interior, including the crust, lithosphere, asthenosphere, mantle, outer core, and inner core.",
+   "contentStandard": "The geological time scale organizes major stages in the history of the Earth over more than 4 billion years. The Earth's interior is made up of layers of varying characteristics. Models represent the size, structure, and relationship of components of the Solar System.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-science-22",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Origin of the Solar System",
+   "competency": "Distinguish among comets, meteoroids, asteroids, and dwarf planets, and describe how they help us to understand the nature and formation of the Earth and the Solar System.",
+   "contentStandard": "Observable evidence and models help explain the nature and origin of the Solar System.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-23",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Origin of the Solar System",
+   "competency": "Gather information from secondary sources to discuss the regular occurrence of meteor showers.",
+   "contentStandard": "Observable evidence and models help explain the nature and origin of the Solar System.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-24",
+   "period": "Term 2, Week 7",
+   "topic": "Space Technologies",
+   "competency": "Explain how modern research about celestial objects uses new space technologies including telescopes and space probes.",
+   "contentStandard": "The geological time scale organizes major stages in the history of the Earth over more than 4 billion years. Radioactive decay of material inside the Earth since it was formed is its internal source of energy. The Earth's interior is made up of layers of varying characteristics. Models represent the size, structure, and relationship of components of the Solar System. Observable evidence and models help explain the nature and origin of the Solar System. High biodiversity means populations are more likely to overcome adverse conditions. Human activities can adversely affect animals and plants in a variety of ecosystems.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-25",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Biodiversity and Endangered Species",
+   "competency": "Explain the advantage of high biodiversity in maintaining the stability of an ecosystem during difficult conditions, such as food shortages, disease, and climate change.",
+   "contentStandard": "High biodiversity means populations are more likely to overcome adverse conditions.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-26",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Biodiversity and Endangered Species",
+   "competency": "Use information from secondary resources to classify animals and plants of the Philippines as critically endangered, endangered, or vulnerable species.",
+   "contentStandard": "Human activities can adversely affect animals and plants in a variety of ecosystems.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-27",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Biodiversity and Endangered Species",
+   "competency": "Discuss as a class how threats to biodiversity can lead to species extinction.",
+   "contentStandard": "High biodiversity means populations are more likely to overcome adverse conditions.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-28",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Biodiversity and Endangered Species",
+   "competency": "Use information from secondary sources to research how to protect and conserve endangered and/or economically important species in the local community.",
+   "contentStandard": "High biodiversity means populations are more likely to overcome adverse conditions.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-29",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Types of Ecosystems in the Philippines",
+   "competency": "Describe using labeled diagrams the biotic and abiotic features of tropical rainforests, swamps, estuaries, mangrove forests, and coral reefs.",
+   "contentStandard": "Human activities can adversely affect animals and plants in a variety of ecosystems.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-30",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Types of Ecosystems in the Philippines",
+   "competency": "Use information from secondary sources to describe the possible effects of human activities, such as deforestation, pollution, and introduction of invasive species, on living things in an ecosystem.",
+   "contentStandard": "Human activities can adversely affect animals and plants in a variety of ecosystems.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-31",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Types of Ecosystems in the Philippines",
+   "competency": "Plan to conduct a survey to explore the possibilities for minimizing the negative impacts of human activities on an ecosystem.",
+   "contentStandard": "Human activities can adversely affect animals and plants in a variety of ecosystems.",
+   "performanceStandard": "By the end of the term, learners demonstrate an appreciation of the size and scale of the Earth and describe evidence for a dynamic Earth over its long geological history as well as the evidence that is used to build a model for the internal structure of the Earth. Learners demonstrate curiosity and open-mindedness in extending their knowledge and understanding of the dynamic Earth to evaluate evidence for theories for the formation of the Solar System. They describe modern scientific processes and technologies that are used by scientists to investigate the nature and evolution of the Solar System and Universe. They also explain that high levels of diversity help to maintain stability of an ecosystem. They research to classify critically endangered plants and animals of the Philippines and to identify strategies to protect and conserve them. They use drawings and diagrams to describe features of typical Philippine ecosystems and they conduct a survey to explore possibilities to minimize the impact of human activities.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-32",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "DNA Replication and Mutations",
+   "competency": "Use models and labeled diagrams to represent the double helix structure of DNA (deoxyribonucleic acid).",
+   "contentStandard": "Transmission of traits is determined by DNA, genes, and chromosomes.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-33",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "DNA Replication and Mutations",
+   "competency": "Explain the role of DNA, genes, and chromosomes in the transmission of traits.",
+   "contentStandard": "Transmission of traits is determined by DNA, genes, and chromosomes.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-34",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "DNA Replication and Mutations",
+   "competency": "Describe mutations as changes in DNA or chromosomes and discuss some of the factors that cause mutations, such as infectious agents, radiation, and chemicals.",
+   "contentStandard": "Transmission of traits is determined by DNA, genes, and chromosomes.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-35",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "DNA Replication and Mutations",
+   "competency": "Use information from secondary sources to explain the beneficial, harmful, and neutral effects of mutations.",
+   "contentStandard": "Transmission of traits is determined by DNA, genes, and chromosomes.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-36",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Valid and Reliable Investigations: Chemical Bonding",
+   "competency": "Carry out a valid and reliable scientific investigation to show the formation of a new substance, such as formation of a carbonate (carbon dioxide in limewater), or formation of a precipitate (from silver nitrate solution).",
+   "contentStandard": "Valid and reliable scientific investigations include identification and control of variables.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-science-37",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Valid and Reliable Investigations: Chemical Bonding",
+   "competency": "Explain that the formation of new bonds or the breaking of existing bonds constitutes a chemical change and the formation of a new substance.",
+   "contentStandard": "Valid and reliable scientific investigations include identification and control of variables. Formation or breaking down of ionic or covalent bonds results in a chemical change.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-38",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Valid and Reliable Investigations: Chemical Bonding",
+   "competency": "Describe a valence electron as an electron in the outer shell of an atom that can take part in formation of bonds.",
+   "contentStandard": "Bonds are formed between atoms either by sharing or transferring of electrons.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-39",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Chemical Bonding: Ionic Compounds and Covalent Compounds",
+   "competency": "Identify the number of valence electrons of oxygen based on its position in the periodic table.",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. The type of bond formed determines whether the result is a covalent or ionic compound.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-science-40",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Chemical Bonding: Ionic Compounds and Covalent Compounds",
+   "competency": "Explain the formation of ions as either the loss or gain of electrons to produce ionic bonds, using examples, such as the formation of sodium chloride.",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. Bonds are formed between atoms either by sharing or transferring of electrons. The type of bond formed determines whether the result is a covalent or ionic compound.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-41",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Chemical Bonding: Ionic Compounds and Covalent Compounds",
+   "competency": "Write the chemical formula and chemical names of some common ionic compounds, including sodium chloride (NaCl), magnesium oxide (MgO), potassium chloride (KCl) and magnesium chloride (MgCl2).",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. The type of bond formed determines whether the result is a covalent or ionic compound. Symbols for the elements are used as a basis for writing chemical formula of compounds.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-42",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Chemical Bonding: Ionic Compounds and Covalent Compounds",
+   "competency": "Explain the formation of covalent bonds using a molecule of water and a molecule of carbon dioxide.",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. The type of bond formed determines whether the result is a covalent or ionic compound.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-43",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Chemical Bonding: Ionic Compounds and Covalent Compounds",
+   "competency": "Write the chemical formula and chemical name of some common covalent compounds, including water (H2O), carbon dioxide (CO2), and ammonia (NH3).",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. The type of bond formed determines whether the result is a covalent or ionic compound. Symbols for the elements are used as a basis for writing chemical formula of compounds.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-44",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Chemical Bonding: Ionic Compounds and Covalent Compounds",
+   "competency": "Show by using models that ionic compounds form crystalline structures whereas covalent compounds form individual molecules.",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. The type of bond formed determines whether the result is a covalent or ionic compound.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-45",
+   "period": "Term 3, Week 11",
+   "topic": "Chemical Bonding: Metallic Bonds",
+   "competency": "Explain properties of metals in terms of their structure and metallic bonding (sea of electrons model).",
+   "contentStandard": "Formation or breaking down of ionic or covalent bonds results in a chemical change. Bonds are formed between atoms either by sharing or transferring of electrons. The properties of pure substances depend on the type of bonding within them.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-science-46",
+   "period": "Term 3, Week 11",
+   "topic": "Valid and Reliable Investigations and Chemical Bonding",
+   "competency": "Investigate the properties of ionic, covalent, and metallic substances, such as melting point, hardness, electrical and thermal conductivity.",
+   "contentStandard": "Transmission of traits is determined by DNA, genes, and chromosomes. High biodiversity means populations are more likely to overcome adverse conditions. Human activities can adversely affect animals and plants in a variety of ecosystems. Valid and reliable scientific investigations include identification and control of variables. Formation or breaking down of ionic or covalent bonds results in a chemical change. Bonds are formed between atoms either by sharing or transferring of electrons. The type of bond formed determines whether the result is a covalent or ionic compound. Symbols for the elements are used as a basis for writing chemical formula of compounds. The properties of pure substances depend on the type of bonding within them.",
+   "performanceStandard": "By the end of the term, learners describe that the transmission of traits is determined by DNA, genes, and chromosomes. Learners also carry out a valid and reliable scientific investigation showing the formation of a new substance. They demonstrate an understanding of the significance of the valence electron of an element in the formation of bonds and identify bonds as ionic, covalent, or metallic. They use their knowledge of the symbols of elements to write the formula for a number of common compounds. They draw models of possible structures of ionic compounds and research the properties of ionic, covalent, and metallic substances. They use cartoons/comic strips to create interesting learning tools.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  }
+ ]
+}

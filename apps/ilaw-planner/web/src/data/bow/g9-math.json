@@ -1,0 +1,523 @@
+{
+ "id": "g9-math",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 9",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g9-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate and describe point, line, ray, line segment, angle, and plane using models and geometric notations.",
+   "contentStandard": "The learners should have knowledge and understanding of simple geometric concepts and notations.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and describe points, lines, rays, line segments, angles, and planes.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Construct perpendicular and parallel lines.",
+   "contentStandard": "The learners should have knowledge and understanding of perpendicular and parallel lines, and angles formed by parallel lines cut by a transversal.",
+   "performanceStandard": "By the end of the term, the learners are able to construct perpendicular and parallel lines.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-03",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify the relationships between angles formed by parallel lines cut by a transversal.",
+   "contentStandard": "The learners should have knowledge and understanding of perpendicular and parallel lines, and angles formed by parallel lines cut by a transversal.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the measure of the angles formed by parallel lines cut by a transversal.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-math-04",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine angle measures involving angle pairs, parallel and perpendicular lines, and parallel lines cut by a transversal.",
+   "contentStandard": "The learners should have knowledge and understanding of perpendicular and parallel lines, and angles formed by parallel lines cut by a transversal.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the measure of the angles formed by parallel lines cut by a transversal.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-05",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Identify relations that are functions based on the definitions of relations and functions.",
+   "contentStandard": "The learners should have knowledge and understanding of relations and functions.",
+   "performanceStandard": "By the end of the term, the learners are able to identify relations and functions.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-math-06",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Determine the domain and the range of a function expressed in different representations.",
+   "contentStandard": "The learners should have knowledge and understanding of graphs of linear functions, and the identification of domain and range, slope, intercepts, and zeros.",
+   "performanceStandard": "By the end of the term, the learners are able to graph a linear function and identify the domain and range, intercepts, slope, and zeros.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-07",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Express the relationship between two variables as a function.",
+   "contentStandard": "The learners should have knowledge and understanding of relations and functions.",
+   "performanceStandard": "By the end of the term, the learners are able to identify relations and functions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-08",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Number and Algebra",
+   "competency": "Determine the slopes (as rate of change) and the zeros of linear functions represented in: (a) graphs; (b) equations; (c) tables of values.",
+   "contentStandard": "The learners should have knowledge and understanding of graphs of linear functions, and the identification of domain and range, slope, intercepts, and zeros.",
+   "performanceStandard": "By the end of the term, the learners are able to graph a linear function and identify the domain and range, intercepts, slope, and zeros.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g9-math-09",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Graph a linear function and determine its: (a) domain; (b) range; (c) intercepts; (d) slope.",
+   "contentStandard": "The learners should have knowledge and understanding of graphs of linear functions, and the identification of domain and range, slope, intercepts, and zeros.",
+   "performanceStandard": "By the end of the term, the learners are able to graph a linear function and identify the domain and range, intercepts, slope, and zeros.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g9-math-10",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Represent linear relationships found in real-life situations using different representations.",
+   "contentStandard": "The learners should have knowledge and understanding of graphs of linear functions, and the identification of domain and range, slope, intercepts, and zeros.",
+   "performanceStandard": "By the end of the term, the learners are able to graph a linear function and identify the domain and range, intercepts, slope, and zeros.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-11",
+   "period": "Term 1, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving linear functions.",
+   "contentStandard": "The learners should have knowledge and understanding of graphs of linear functions, and the identification of domain and range, slope, intercepts, and zeros.",
+   "performanceStandard": "By the end of the term, the learners are able to graph a linear function and identify the domain and range, intercepts, slope, and zeros.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-12",
+   "period": "Term 1, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine conditions that guarantee parallelism and perpendicularity of lines.",
+   "contentStandard": "The learners should have knowledge and understanding of parallelism and perpendicularity of lines.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the conditions for lines to be parallel or perpendicular.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-13",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Measurement and Geometry",
+   "competency": "Classify quadrilaterals based on formal definitions.",
+   "contentStandard": "The learners should have knowledge and understanding of different quadrilaterals and their properties.",
+   "performanceStandard": "By the end of the term, the learners are able to use geometric properties to find unknown sides and angles of quadrilaterals.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-14",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Measurement and Geometry",
+   "competency": "Use properties of parallelograms to find measures of angles, sides, perpendicular height, and diagonals.",
+   "contentStandard": "The learners should have knowledge and understanding of different quadrilaterals and their properties.",
+   "performanceStandard": "By the end of the term, the learners are able to use geometric properties to find unknown sides and angles of quadrilaterals.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-15",
+   "period": "Term 1, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving parallelograms, rectangles, squares, or rhombuses by applying their different properties.",
+   "contentStandard": "The learners should have knowledge and understanding of different quadrilaterals and their properties.",
+   "performanceStandard": "By the end of the term, the learners are able to use geometric properties to find unknown sides and angles of quadrilaterals.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-16",
+   "period": "Term 1, Week 10",
+   "topic": "Measurement and Geometry",
+   "competency": "Prove properties of parallelograms by applying the relevant theorems.",
+   "contentStandard": "The learners should have knowledge and understanding of different quadrilaterals and their properties.",
+   "performanceStandard": "By the end of the term, the learners are able to use geometric properties to find unknown sides and angles of quadrilaterals.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-17",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Measurement and Geometry",
+   "competency": "Derive the properties of trapezoids and kites by exploring the relationship between their parts and secondary parts.",
+   "contentStandard": "The learners should have knowledge and understanding of different quadrilaterals and their properties (same in 1T).",
+   "performanceStandard": "By the end of the term, the learners are able to use geometric properties to find unknown sides and angles of quadrilaterals.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-18",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems on trapezoids and kites by applying their properties.",
+   "contentStandard": "The learners should have knowledge and understanding of different quadrilaterals and their properties (same in 1T).",
+   "performanceStandard": "By the end of the term, the learners are able to use geometric properties to find unknown sides and angles of quadrilaterals.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-19",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Measurement and Geometry",
+   "competency": "Distinguish inductive and deductive reasoning for establishing proofs.",
+   "contentStandard": "The learners should have knowledge and understanding of congruence proofs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct proofs of the congruence of triangles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-20",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "State postulates and theorems about defined and undefined terms in geometry, and formulates proofs involving them.",
+   "contentStandard": "The learners should have knowledge and understanding of congruence proofs.",
+   "performanceStandard": "By the end of the term, the learners are able to apply the triangle congruence postulates and theorems.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-21",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Use the triangle congruence postulates and theorems to illustrate congruence of triangles, including CPCTC (definition of congruent triangles).",
+   "contentStandard": "The learners should have knowledge and understanding of congruence of triangles.",
+   "performanceStandard": "By the end of the term, the learners are able to apply the triangle congruence postulates and theorems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-22",
+   "period": "Term 2, Week 4",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving right triangle congruence theorems, isosceles triangle theorem, perpendicular bisector theorem, and midline theorem.",
+   "contentStandard": "The learners should have knowledge and understanding of congruence of triangles.",
+   "performanceStandard": "By the end of the term, the learners are able to apply the triangle congruence postulates and theorems.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-23",
+   "period": "Term 2, Week 5",
+   "topic": "Measurement and Geometry",
+   "competency": "Construct and justify the construction of segments, angles and triangles, including, but not limited to, the triangle's secondary parts and centers, using the triangle congruence postulates and theorems.",
+   "contentStandard": "The learners should have knowledge and understanding of congruence of triangles.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and justify the construction of segments, angles, and triangles.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-24",
+   "period": "Term 2, Week 5",
+   "topic": "Measurement and Geometry",
+   "competency": "Construct congruence proofs involving triangles or corresponding parts of triangles using a two-column proof.",
+   "contentStandard": "The learners should have knowledge and understanding of congruence of triangles; congruence proofs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct proofs of the congruence of triangles.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-25",
+   "period": "Term 2, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Represent real-life situations that can be modelled using quadratic relationships",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent quadratic relationships.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-26",
+   "period": "Term 2, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Graph equations in two variables to represent quadratic relationships, such as y=ax², y=ax²+b, y=a(x-b)².",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to represent quadratic relationships.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-27",
+   "period": "Term 2, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Interpret features of a parabola such as vertex, axis of symmetry, x–intercepts, opening direction, minimum or maximum value, zeros, and increasing and decreasing intervals.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to sketch the graph of a quadratic function.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-28",
+   "period": "Term 2, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Transform the quadratic functions y=ax², y=ax²+b, y=a(x-b)² and y=ax²+bx+c into the form y=a(x-h)²+k and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to express quadratic functions in different forms.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-29",
+   "period": "Term 2, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Sketch the graph of quadratic functions expressed in equation form.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to sketch the graph of a quadratic function.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-30",
+   "period": "Term 2, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Analyze the effect of changing the values of the parameters on the behavior of its graph and on the properties of the quadratic function y=a(x-h)²+k.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to sketch the graph of a quadratic function.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-31",
+   "period": "Term 2, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Find the zeros of quadratic functions in factored and standard form, graphically and algebraically.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to express quadratic functions in different forms.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-32",
+   "period": "Term 2, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Solve quadratic equations by: (a) extracting square roots; (b) factoring; (c) using the quadratic formula.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions; the solution of quadratic equations.",
+   "performanceStandard": "By the end of the term, the learners are able to solve quadratic equations.",
+   "estimate": 3,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g9-math-33",
+   "period": "Term 2, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving quadratic functions and equations.",
+   "contentStandard": "The learners should have knowledge and understanding of quadratic equations and graphs of quadratic functions.",
+   "performanceStandard": "By the end of the term, the learners are able to solve quadratic equations.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-34",
+   "period": "Term 3, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate similarity of polygon",
+   "contentStandard": "The learners should have knowledge and understanding of similarity of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and apply similarity of polygons, including triangles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-35",
+   "period": "Term 3, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate and apply triangle similarity theorems in different situations.",
+   "contentStandard": "The learners should have knowledge and understanding of similarity of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and apply similarity of polygons, including triangles.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-36",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving triangle similarity.",
+   "contentStandard": "The learners should have knowledge and understanding of similarity of polygons.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and apply similarity of polygons, including triangles.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-37",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving measures of sides and angles of special triangles (30-60-90, 45-45-90).",
+   "contentStandard": "The learners should have knowledge and understanding of special triangles.",
+   "performanceStandard": "By the end of the term, the learners are able to illustrate and apply similarity of polygons, including triangles; apply direct and inverse variation; apply triangle theorems and triangle inequality theorems; apply trigonometric ratios to solve right triangles; interpret and analyze data to assess whether the data may be misleading; determine the probabilities of simple and compound events.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-38",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate real-life situations that involve direct variation and real-life situations that involve inverse variation.",
+   "contentStandard": "The learners should have knowledge and understanding of direct and inverse variation.",
+   "performanceStandard": "By the end of the term, the learners are able to apply direct and inverse variation.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-39",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Translate a relationship between two quantities into a variation statement and/or a mathematical equation, given a table of values or a graph.",
+   "contentStandard": "The learners should have knowledge and understanding of direct and inverse variation.",
+   "performanceStandard": "By the end of the term, the learners are able to apply direct and inverse variation.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-40",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving variation.",
+   "contentStandard": "The learners should have knowledge and understanding of direct and inverse variation.",
+   "performanceStandard": "By the end of the term, the learners are able to apply direct and inverse variation.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-41",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the perpendicular bisector theorem, isosceles triangle theorem, theorems on equilateral triangles, and the midline theorem.",
+   "contentStandard": "The learners should have knowledge and understanding of triangle theorems and triangle inequality theorems.",
+   "performanceStandard": "By the end of the term, the learners are able to apply triangle theorems and triangle inequality theorems.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-42",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Explain theorems on triangle inequalities and apply these theorems in comparing measures in a triangle.",
+   "contentStandard": "The learners should have knowledge and understanding of triangle theorems and triangle inequality theorems.",
+   "performanceStandard": "By the end of the term, the learners are able to apply triangle theorems and triangle inequality theorems.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-43",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine the values of the sine, cosine, and tangent trigonometric ratios corresponding to the angles of the special triangles.",
+   "contentStandard": "The learners should have knowledge and understanding of the trigonometric ratios and their application.",
+   "performanceStandard": "By the end of the term, the learners are able to apply trigonometric ratios to solve right triangles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-44",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the values of the sine, cosine, and tangent ratios of any acute angle.",
+   "contentStandard": "The learners should have knowledge and understanding of the trigonometric ratios and their application.",
+   "performanceStandard": "By the end of the term, the learners are able to apply trigonometric ratios to solve right triangles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-45",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Measurement and Geometry",
+   "competency": "Use the trigonometric ratios in solving right triangles.",
+   "contentStandard": "The learners should have knowledge and understanding of the trigonometric ratios and their application.",
+   "performanceStandard": "By the end of the term, the learners are able to apply trigonometric ratios to solve right triangles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-46",
+   "period": "Term 3, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate angles of elevation and angles of depression.",
+   "contentStandard": "The learners should have knowledge and understanding of the trigonometric ratios and their application.",
+   "performanceStandard": "By the end of the term, the learners are able to apply trigonometric ratios to solve right triangles.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-47",
+   "period": "Term 3, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve real-life problems involving right triangles through the application of the trigonometric ratios.",
+   "contentStandard": "The learners should have knowledge and understanding of the trigonometric ratios and their application.",
+   "performanceStandard": "By the end of the term, the learners are able to apply trigonometric ratios to solve right triangles.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-math-48",
+   "period": "Term 3, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Interpret and analyze data from the digital media that are in tabular or graphical form to assess whether the data may be misleading.",
+   "contentStandard": "The learners should have knowledge and understanding of interpretation and analysis of data to assess whether the data may be misleading.",
+   "performanceStandard": "By the end of the term, the learners are able to interpret and analyze data to assess whether the data may be misleading.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-49",
+   "period": "Term 3, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Illustrate simple and compound events.",
+   "contentStandard": "The learners should have knowledge and understanding of probabilities of simple and compound events.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the probabilities of simple and compound events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-50",
+   "period": "Term 3, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Determine the probabilities of simple and compound events.",
+   "contentStandard": "The learners should have knowledge and understanding of probabilities of simple and compound events.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the probabilities of simple and compound events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-math-51",
+   "period": "Term 3, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Solve problems involving probabilities of simple and compound events.",
+   "contentStandard": "The learners should have knowledge and understanding of probabilities of simple and compound events.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the probabilities of simple and compound events.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  }
+ ]
+}

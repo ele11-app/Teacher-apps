@@ -1,0 +1,136 @@
+{
+ "id": "g6-music-arts",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "Music and Arts",
+  "MAPEH"
+ ],
+ "title": "Music and Arts, Grade 6",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Music and Arts.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g6-music-arts-01",
+   "period": "Term 1",
+   "topic": "Development in Music and Arts in the 19th Century and during the Philippine Revolutionary Period (1801 - 1898) and American Period (1898-1935)",
+   "competency": "Explain how relevant events and principles/ beliefs/ ideas in the Revolutionary and American Period in the Philippines influenced the concepts, processes, and practices in performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-02",
+   "period": "Term 1",
+   "topic": "Development in Music and Arts in the 19th Century and during the Philippine Revolutionary Period (1801 - 1898) and American Period (1898-1935)",
+   "competency": "Discriminate ideas, functions, and practices used in representative creative works between the American Period and the Revolutionary Period.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-03",
+   "period": "Term 1",
+   "topic": "Development in Music and Arts in the 19th Century and during the Philippine Revolutionary Period (1801 - 1898) and American Period (1898-1935)",
+   "competency": "Interpret conventional concepts, processes, and practices in their creative work inspired 19th Century or during the Philippine Revolutionary and American Period performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-04",
+   "period": "Term 1",
+   "topic": "Development in Music and Arts in the 19th Century and during the Philippine Revolutionary Period (1801 - 1898) and American Period (1898-1935)",
+   "competency": "Incorporate conventional concepts, processes, and practices, with their personal preferences in their contemporary creative work inspired by the Philippine performing and visual arts during the Philippine Revolutionary and American Period.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-05",
+   "period": "Term 2",
+   "topic": "Development of Music and Arts during the Commonwealth Period and/or Japanese Occupation (1935 to 1946)",
+   "competency": "Discuss how relevant events and principles/ beliefs/ ideas in the Commonwealth Period and/or Japanese Occupation (1935 – 1946) in the Philippines influenced the concepts, processes, and practices in performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-06",
+   "period": "Term 2",
+   "topic": "Development of Music and Arts during the Commonwealth Period and/or Japanese Occupation (1935 to 1946)",
+   "competency": "Determine how the Filipino identity is expressed in the creative works during the Commonwealth Period and /or Japanese Occupation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-07",
+   "period": "Term 2",
+   "topic": "Development of Music and Arts during the Commonwealth Period and/or Japanese Occupation (1935 to 1946)",
+   "competency": "Assess sample works or their creative works based on the conventions during the during the Commonwealth Period and /or Japanese Occupation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-08",
+   "period": "Term 2",
+   "topic": "Development of Music and Arts during the Commonwealth Period and/or Japanese Occupation (1935 to 1946)",
+   "competency": "Incorporate concepts, processes, and practices, according to their preferences, in their contemporary creative work inspired by the Philippine performing and visual arts during Commonwealth Period, and/or Japanese Occupation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-09",
+   "period": "Term 3",
+   "topic": "My Filipino Identity",
+   "competency": "Determine how Filipino identities are expressed in relevant creative works in terms of culture, history, and nationhood.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-10",
+   "period": "Term 3",
+   "topic": "My Filipino Identity",
+   "competency": "Select appropriate forms, processes/ instruments/ mediums/ technology in making their creative works.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-11",
+   "period": "Term 3",
+   "topic": "My Filipino Identity",
+   "competency": "Assess creative work/s (selected or personal work) based on personal preferences and accepted conventions in performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-music-arts-12",
+   "period": "Term 3",
+   "topic": "My Filipino Identity",
+   "competency": "Produce contemporary creative works depicting their historical/ cultural/ national identities using appropriate and relevant concepts, processes, practices, and technologies in performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  }
+ ]
+}

@@ -1,5 +1,406 @@
 [
  {
+  "id": "g1-math",
+  "version": 1,
+  "grade": "Grade 1",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 1",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g1-makabansa",
+  "version": 1,
+  "grade": "Grade 1",
+  "areas": [
+   "Makabansa"
+  ],
+  "title": "Makabansa, Grade 1",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g1-gmrc",
+  "version": 1,
+  "grade": "Grade 1",
+  "areas": [
+   "GMRC",
+   "Good Manners and Right Conduct"
+  ],
+  "title": "GMRC, Grade 1",
+  "updated": "May 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g2-math",
+  "version": 1,
+  "grade": "Grade 2",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 2",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g2-makabansa",
+  "version": 1,
+  "grade": "Grade 2",
+  "areas": [
+   "Makabansa"
+  ],
+  "title": "Makabansa, Grade 2",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g2-gmrc",
+  "version": 1,
+  "grade": "Grade 2",
+  "areas": [
+   "GMRC",
+   "Good Manners and Right Conduct"
+  ],
+  "title": "GMRC, Grade 2",
+  "updated": "May 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g3-math",
+  "version": 1,
+  "grade": "Grade 3",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 3",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g3-science",
+  "version": 1,
+  "grade": "Grade 3",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 3",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g3-makabansa",
+  "version": 1,
+  "grade": "Grade 3",
+  "areas": [
+   "Makabansa"
+  ],
+  "title": "Makabansa, Grade 3",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g3-gmrc",
+  "version": 1,
+  "grade": "Grade 3",
+  "areas": [
+   "GMRC",
+   "Good Manners and Right Conduct"
+  ],
+  "title": "GMRC, Grade 3",
+  "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g4-math",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 4",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g4-science",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 4",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g4-ap",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 4",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g4-gmrc",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "GMRC",
+   "Good Manners and Right Conduct"
+  ],
+  "title": "GMRC, Grade 4",
+  "updated": "May 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g4-music-arts",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 4",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g4-pe-health",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 4",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g5-math",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 5",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g5-science",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 5",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g5-ap",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 5",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g5-gmrc",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "GMRC",
+   "Good Manners and Right Conduct"
+  ],
+  "title": "GMRC, Grade 5",
+  "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g5-music-arts",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 5",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g5-pe-health",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 5",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g6-math",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 6",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g6-science",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 6",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g6-ap",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 6",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g6-gmrc",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "GMRC",
+   "Good Manners and Right Conduct"
+  ],
+  "title": "GMRC, Grade 6",
+  "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g6-music-arts",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 6",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g6-pe-health",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 6",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g7-math",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 7",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g7-science",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 7",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g7-ap",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 7",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g7-values",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Values Education",
+   "Edukasyon sa Pagpapakatao",
+   "ESP"
+  ],
+  "title": "Values Education, Grade 7",
+  "updated": "May 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g7-music-arts",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 7",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g7-pe-health",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 7",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g7-filipino",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 7",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
   "id": "g8-science",
   "version": 2,
   "grade": "Grade 8",
@@ -113,5 +514,169 @@
   "title": "English, Grade 8",
   "updated": "April 23, 2026",
   "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g9-math",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 9",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g9-science",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 9",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g9-ap",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 9",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g9-values",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Values Education",
+   "Edukasyon sa Pagpapakatao",
+   "ESP"
+  ],
+  "title": "Values Education, Grade 9",
+  "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g9-music-arts",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 9",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g9-pe-health",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 9",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g9-filipino",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 9",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
+  "id": "g10-math",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 10",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g10-science",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 10",
+  "updated": "April 10, 2026"
+ },
+ {
+  "id": "g10-ap",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 10",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g10-values",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Values Education",
+   "Edukasyon sa Pagpapakatao",
+   "ESP"
+  ],
+  "title": "Values Education, Grade 10",
+  "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g10-music-arts",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 10",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g10-pe-health",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 10",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g10-filipino",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 10",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
  }
 ]

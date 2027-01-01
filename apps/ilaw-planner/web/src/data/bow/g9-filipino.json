@@ -1,0 +1,615 @@
+{
+ "id": "g9-filipino",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 9",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g9-filipino-01",
+   "period": "Term 1",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-02",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Natutukoy ang mahahalagang elemento (persona, sukat at tugma, talinghaga at estilo) at detalye (paksa, nilalaman at kaisipan) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-03",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Naipaliliwanag ang nakapaloob na pahiwatig, simbolo, talinghaga, at larawang-diwa/ imahen sa tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-04",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (sukat, tono, tugma, at talinghaga) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-05",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-06",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing), pagkakahanay ng mga pangyayari (parallelism and simultaneity), at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa binasang tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-07",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (bisa ng salita, pahiwatig, idyomatikong pahayag, estilo) ng tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-08",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng tula at/o tuluyan batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-09",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa tula at/o tuluyan batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-10",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar): Tula, Maikling katha, Nobela, Dula, Sanaysay, Mga Panitikan sa Ingles sa Panahon ng Kasarinlan hanggang Aktibismo at Batas-Militar na isinulat ng mga Pilipino",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa tula at/o tuluyan batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-11",
+   "period": "Term 1",
+   "topic": "Tekstong argumentatibo",
+   "competency": "Natutukoy ang paksa, layon, at ideya sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-12",
+   "period": "Term 1",
+   "topic": "Tekstong argumentatibo",
+   "competency": "Natutukoy sa tekstong argumentatibo ang mga impormasyon at detalye na makatotohanan at mayaman sa opinyon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-13",
+   "period": "Term 1",
+   "topic": "Tekstong argumentatibo",
+   "competency": "Nakikilala ang mga pangunahin at pangalawang sanggunian.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-14",
+   "period": "Term 1",
+   "topic": "Tekstong argumentatibo",
+   "competency": "Naitatala ang mahahalagang impormasyon mula sa iba't ibang pinagkukunang sangggunian.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-15",
+   "period": "Term 1",
+   "topic": "Tekstong argumentatibo",
+   "competency": "Naipaliliwanag ang mahahalagang ideya at detalye gamit ang diksyon, estilo, transisyonal at kohesiyong gramatikal at kaangkupan ng salita at ideya na nais iparating sa mambabasa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-16",
+   "period": "Term 1",
+   "topic": "Tekstong argumentatibo",
+   "competency": "Nasusuri ang tekstong argumentatibo batay sa estruktura nito (tesis, proposisyon, datos, pangangatuwiran, at rebuttal).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-17",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-18",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (panitikan at argumentatibo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-19",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng nobela sa Panahon ng Kasarinlan (Nakabubuo ng isang pabalat ng graphic novel hango sa literaring analisis sa sinuring nobela).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-20",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naitatala ang pinakakapana-panabik na bahagi ng nobela na gagamitin sa pabalat ng graphic novel (Nakabubuo ng isang pabalat ng graphic novel hango sa literaring analisis sa sinuring nobela).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-21",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naiguguhit ang imahen/ larawan (ilustrasyon ng tauhan, tema, panel, gutter) ng mga tauhan batay sa mga pangyayari at dayalog na kinasangkutan nila (Nakabubuo ng isang pabalat ng graphic novel hango sa literaring analisis sa sinuring nobela).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-22",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng disenyo at pabalat o cover para sa graphic novel gamit ang mga elementong biswal (Nakabubuo ng isang pabalat ng graphic novel hango sa literaring analisis sa sinuring nobela).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-filipino-23",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nailalapat ang angkop na kulay at teksto sa nabuong imahen/larawan (Nakabubuo ng isang pabalat ng graphic novel hango sa literaring analisis sa sinuring nobela).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-filipino-24",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nasusuri ang kaangkupan ng mga inilapat na elemento sa pabalat ng graphic novel (Nakabubuo ng isang pabalat ng graphic novel hango sa literaring analisis sa sinuring nobela).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-25",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nabuong pabalat ng graphic novel na hango sa literari analisis sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo (advertisement), at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Kasarinlan hanggang Panahon ng Aktibismo at Batas Militar, tekstong impormasyonal (argumentatibo) para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng literaring analisis at pabalat ng graphic novel hango sa nobela na isinasaalang-alang ang mga elementong biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-26",
+   "period": "Term 2",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Panahon ng 1986 hanggang sa pagbubukas ng Bagong Milenyo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-27",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Natutukoy ang mahahalagang elemento (persona, sukat at tugma, talinghaga at estilo) at detalye (paksa, nilalaman at kaisipan) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-28",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Naipaliliwanag ang nakapaloob na pahiwatig, simbolo, talinghaga, at larawang-diwa/ imahen sa tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-29",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (sukat, tono, tugma, at talinghaga) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-30",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-31",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing), pagkakahanay ng mga pangyayari (parallelism and simultaneity), at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa binasang tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-32",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (bisa ng salita, pahiwatig, idyomatikong pahayag, estilo) ng tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-33",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng tula at/o tuluyan batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-34",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa tula at/o tuluyan batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-35",
+   "period": "Term 2",
+   "topic": "Mga Akda mula 1986 hanggang sa Pagbubukas ng Bagong Milenyo: Tula, Maikling kuwento, Nobela, Dula, Pelikula, Sanaysay",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa tula at/o tuluyan batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-36",
+   "period": "Term 2",
+   "topic": "Korespondensiya opisyal: Mga Liham Pantanggapan (gaya ng liham pakiusap, pagtatanong, at aplikasyon); Sulatroniko/Email; Pagbuo ng Resolusyon",
+   "competency": "Natutukoy ang isang korespondensiya opisyal batay sa layon at sitwasyon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-37",
+   "period": "Term 2",
+   "topic": "Korespondensiya opisyal: Mga Liham Pantanggapan (gaya ng liham pakiusap, pagtatanong, at aplikasyon); Sulatroniko/Email; Pagbuo ng Resolusyon",
+   "competency": "Nakapagbabalangkas ng isang korespondensiya opisyal batay sa layon at sitwasyon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-38",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-39",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-40",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng korespondensiya opisyal",
+   "competency": "Natutukoy ang tiyak na logo at letterhead na gagawin para sa isang korespondensiya opisyal (Nakabubuo ng isang korespondensiya opisyal batay sa layunin, gamit ang nilikhang logo at letterhead).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-41",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng korespondensiya opisyal",
+   "competency": "Naitatala ang mga tiyak na larawan, caption at mga tao na kabilang sa letterhead (Nakabubuo ng isang korespondensiya opisyal batay sa layunin, gamit ang nilikhang logo at letterhead).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-42",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng korespondensiya opisyal",
+   "competency": "Nakabubuo ng plano at burador hinggil sa logo at letterhead na gagawin (Nakabubuo ng isang korespondensiya opisyal batay sa layunin, gamit ang nilikhang logo at letterhead).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-filipino-43",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng korespondensiya opisyal",
+   "competency": "Nakasusulat ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead (Nakabubuo ng isang korespondensiya opisyal batay sa layunin, gamit ang nilikhang logo at letterhead).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-filipino-44",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng korespondensiya opisyal",
+   "competency": "Naibabahagi ang nabuong korespondensiya opisyal gamit ang nilikhang logo at letterhead sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo (paggamit ng sulatroniko o email), at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan mula 1986 hanggang sa pagbubukas ng bagong Milenyo, at tekstong transaksyonal para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng isang korespondensiya opisyal gamit ang nilikhang logo at letterhead na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-45",
+   "period": "Term 3",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng Obra Maestra – Noli Me Tangere.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-46",
+   "period": "Term 3",
+   "topic": "Obra Maestra – Noli Me Tangere: Talambuhay ni Dr. Jose P. Rizal, Pagpapakilala ng mga Tauhan, Kabanata 1-18 at 21, Kabanata 19-20, 22-46, Kabanata 47-63",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa Noli Me Tangere.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-47",
+   "period": "Term 3",
+   "topic": "Obra Maestra – Noli Me Tangere: Talambuhay ni Dr. Jose P. Rizal, Pagpapakilala ng mga Tauhan, Kabanata 1-18 at 21, Kabanata 19-20, 22-46, Kabanata 47-63",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing), pagkakahanay ng mga pangyayari (parallelism and simultaneity), at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa Noli Me Tangere.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-48",
+   "period": "Term 3",
+   "topic": "Obra Maestra – Noli Me Tangere: Talambuhay ni Dr. Jose P. Rizal, Pagpapakilala ng mga Tauhan, Kabanata 1-18 at 21, Kabanata 19-20, 22-46, Kabanata 47-63",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng Noli Me Tangere batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-49",
+   "period": "Term 3",
+   "topic": "Obra Maestra – Noli Me Tangere: Talambuhay ni Dr. Jose P. Rizal, Pagpapakilala ng mga Tauhan, Kabanata 1-18 at 21, Kabanata 19-20, 22-46, Kabanata 47-63",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa teksto (tuluyan) batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-50",
+   "period": "Term 3",
+   "topic": "Obra Maestra – Noli Me Tangere: Talambuhay ni Dr. Jose P. Rizal, Pagpapakilala ng mga Tauhan, Kabanata 1-18 at 21, Kabanata 19-20, 22-46, Kabanata 47-63",
+   "competency": "Nasusuri ang mga elementong panlingguwistika sa Noli Me Tangere.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-51",
+   "period": "Term 3",
+   "topic": "Obra Maestra – Noli Me Tangere: Talambuhay ni Dr. Jose P. Rizal, Pagpapakilala ng mga Tauhan, Kabanata 1-18 at 21, Kabanata 19-20, 22-46, Kabanata 47-63",
+   "competency": "Nakapaghahambing ng mga tekstong hawig sa Noli Me Tangere at iba pang nobelang panlipunan ba nasusulat sa Pilipinas at sa ibang bansa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-52",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal sa Noli Me Tangere",
+   "competency": "Naipaliliwanag ang kahulugan ng tekstong biswal sa Obra Maestra-Noli Me Tangere.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-53",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal sa Noli Me Tangere",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng Obra Maestra-Noli Me Tangere.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-54",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng tiyak na bahagi ng Noli Me Tangere (Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang pag-unlad ng usaping panlipunan sa kasalukuyan).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-filipino-55",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng plano sa pagbuo ng trailer at burador (Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang pag-unlad ng usaping panlipunan sa kasalukuyan).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-filipino-56",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakakukuha ng mga videos ng mga gaganap (Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang pag-unlad ng usaping panlipunan sa kasalukuyan).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-57",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nalalapatan ng mga sound effects na kailangan sa video (Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang pag-unlad ng usaping panlipunan sa kasalukuyan).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-58",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nailalapat ang iba pang elementong multimodal (Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang pag-unlad ng usaping panlipunan sa kasalukuyan).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-filipino-59",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nairerebisa ang nabuong video trailer (Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang pag-unlad ng usaping panlipunan sa kasalukuyan).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-filipino-60",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nilikhang tekstong multimodal (video trailer) sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Noli Me Tangere para sa paghubog ng kamalayang panlipunan at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng video trailer ng Noli Me Tangere na naipakikita ang kamalayan sa usaping panlipunan sa Obra Maestra na isinasaalang-alang ang elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "g2-makabansa",
+ "version": 1,
+ "grade": "Grade 2",
+ "areas": [
+  "Makabansa"
+ ],
+ "title": "Makabansa, Grade 2",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g2-makabansa-01",
+   "period": "Term 1, Week 1",
+   "topic": "Ang Ating Komunidad",
+   "competency": "Naipaliliwanag ang konsepto ng komunidad.",
+   "contentStandard": "Nauunawaan ang katangiang heograpikal ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining (mapa) na nagpapakita ng katangiang heograpikal ng kinabibilangang komunidad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-02",
+   "period": "Term 1, Weeks 2-5",
+   "topic": "Ang Ating Komunidad",
+   "competency": "Nailalarawan ang sariling komunidad batay sa: (a) Lokasyon; (b) Lawak o Sukat; (c) Palatandaang heograpikal.",
+   "contentStandard": "Nauunawaan ang katangiang heograpikal ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining (mapa) na nagpapakita ng katangiang heograpikal ng kinabibilangang komunidad.",
+   "estimate": 20,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-makabansa-03",
+   "period": "Term 1, Weeks 6-8",
+   "topic": "Ang Ating Komunidad",
+   "competency": "Nakikilala ang mga bumubuo sa kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang katangiang heograpikal ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining (mapa) na nagpapakita ng katangiang heograpikal ng kinabibilangang komunidad.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-04",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Ang Ating Komunidad",
+   "competency": "Nabibigyang halaga ang mga bumubuo sa kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang katangiang heograpikal ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng likhang-sining (mapa) na nagpapakita ng katangiang heograpikal ng kinabibilangang komunidad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-05",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Ang Kultura ng Ating Komunidad",
+   "competency": "Nabibigyang kahulugan ang kultura.",
+   "contentStandard": "Nauunawaan ang kultura ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng mga likhang-sining na nagpapakita ng pagpapahalaga sa kultura ng kinabibilangang komunidad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-06",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Ang Kultura ng Ating Komunidad",
+   "competency": "Nailalarawan ang kulturang materyal at di-materyal ng kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang kultura ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng mga likhang-sining na nagpapakita ng pagpapahalaga sa kultura ng kinabibilangang komunidad.",
+   "estimate": 15,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-makabansa-07",
+   "period": "Term 2, Weeks 6-8",
+   "topic": "Ang Kultura ng Ating Komunidad",
+   "competency": "Naipaliliwanag ang kaugnayan ng kultura sa paghubog ng pagkakakilanlan.",
+   "contentStandard": "Nauunawaan ang kultura ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng mga likhang-sining na nagpapakita ng pagpapahalaga sa kultura ng kinabibilangang komunidad.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-08",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Ang Kultura ng Ating Komunidad",
+   "competency": "Napahahalagahan ang kultura (materyal at di-materyal) ng kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang kultura ng kinabibilangang komunidad.",
+   "performanceStandard": "Nakagagawa ng mga likhang-sining na nagpapakita ng pagpapahalaga sa kultura ng kinabibilangang komunidad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-09",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Pakikipagkapuwa at Pakikibahagi sa Pamumuhay at mga Serbisyo ng Ating Komunidad",
+   "competency": "Natatalakay ang iba't ibang uri ng kabuhayan tulad ng agrikultural, industriyal, pampinansyal, at panserbisyo.",
+   "contentStandard": "Nauunawaan ang pamumuhay at serbisyo sa kinabibilangang komunidad, gayundin ang konsepto ng pakikipagkapwa at pakikibahagi sa kinabibilangang komunidad.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapakita ng pakikipagkapuwa at pakikibahagi sa kinabibilangang komunidad.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-10",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Pakikipagkapuwa at Pakikibahagi sa Pamumuhay at mga Serbisyo ng Ating Komunidad",
+   "competency": "Nailalarawan ang pamumuhay at mga serbisyo ng kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang pamumuhay at serbisyo sa kinabibilangang komunidad, gayundin ang konsepto ng pakikipagkapwa at pakikibahagi sa kinabibilangang komunidad.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapakita ng pakikipagkapuwa at pakikibahagi sa kinabibilangang komunidad.",
+   "estimate": 15,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-makabansa-11",
+   "period": "Term 3, Week 7",
+   "topic": "Pakikipagkapuwa at Pakikibahagi sa Pamumuhay at mga Serbisyo ng Ating Komunidad",
+   "competency": "Napahahalagahan ang paraan ng pamumuhay at mga serbisyo sa kinabibilangang komunidad.",
+   "contentStandard": "Nauunawaan ang pamumuhay at serbisyo sa kinabibilangang komunidad, gayundin ang konsepto ng pakikipagkapwa at pakikibahagi sa kinabibilangang komunidad.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapakita ng pakikipagkapuwa at pakikibahagi sa kinabibilangang komunidad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-12",
+   "period": "Term 3, Week 8",
+   "topic": "Pakikipagkapuwa at Pakikibahagi sa Pamumuhay at mga Serbisyo ng Ating Komunidad",
+   "competency": "Naipaliliwanag ang konsepto ng pakikipagkapwa at pakikibahagi sa komunidad.",
+   "contentStandard": "Nauunawaan ang pamumuhay at serbisyo sa kinabibilangang komunidad, gayundin ang konsepto ng pakikipagkapwa at pakikibahagi sa kinabibilangang komunidad.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapakita ng pakikipagkapuwa at pakikibahagi sa kinabibilangang komunidad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-13",
+   "period": "Term 3, Week 9",
+   "topic": "Pakikipagkapuwa at Pakikibahagi sa Pamumuhay at mga Serbisyo ng Ating Komunidad",
+   "competency": "Nailalahad ang pamamaraan ng pakikipagkapwa at pakikibahagi sa komunidad.",
+   "contentStandard": "Nauunawaan ang pamumuhay at serbisyo sa kinabibilangang komunidad, gayundin ang konsepto ng pakikipagkapwa at pakikibahagi sa kinabibilangang komunidad.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapakita ng pakikipagkapuwa at pakikibahagi sa kinabibilangang komunidad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-makabansa-14",
+   "period": "Term 3, Week 10",
+   "topic": "Pakikipagkapuwa at Pakikibahagi sa Pamumuhay at mga Serbisyo ng Ating Komunidad",
+   "competency": "Napahahalagahan ang pakikipagkapwa at pakikibahagi sa komunidad.",
+   "contentStandard": "Nauunawaan ang pamumuhay at serbisyo sa kinabibilangang komunidad, gayundin ang konsepto ng pakikipagkapwa at pakikibahagi sa kinabibilangang komunidad.",
+   "performanceStandard": "Nakalalahok sa mga gawaing nagpapakita ng pakikipagkapuwa at pakikibahagi sa kinabibilangang komunidad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+{
+ "id": "g6-math",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 6",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g6-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Explore whether or not a shape tessellates.",
+   "contentStandard": "The learners should have knowledge and understanding of tessellation of shapes; translation, reflection and rotation with shapes.",
+   "performanceStandard": "By the end of the term, the learners are able to tessellate a surface using different shapes.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Tessellate a surface using different shapes, including triangles, squares, and rectangles.",
+   "contentStandard": "The learners should have knowledge and understanding of tessellation of shapes; translation, reflection and rotation with shapes.",
+   "performanceStandard": "By the end of the term, the learners are able to tessellate a surface using different shapes.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-03",
+   "period": "Term 1, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Draw resulting images of shapes that undergo translation, reflection, rotation",
+   "contentStandard": "The learners should have knowledge and understanding of translation, reflection and rotation with shapes.",
+   "performanceStandard": "By the end of the term, the learners are able to tessellate a surface using different shapes.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-04",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract decimals with decimal parts of up to 4 decimal places.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-05",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving addition and/or subtraction of decimals, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-06",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Mentally multiply decimals of up to 2 decimal places by 0.1, 0.01, 0.001, 10, 100, and 1000",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-07",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving multiplication of decimals that may or may not also involve addition or subtraction of decimals, including problems involving money.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-08",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Divide: (a) 1- to 2-digit whole numbers resulting in a repeating (non-terminating) decimal quotient. (e. g., 1/3 = 0.3333 …); (b) a whole number by a decimal of 1 decimal place.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-math-09",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Mentally divide: (a) decimals of up to 4 decimal places by 0.1, 0.01, and 0.001; (b) decimals of up to 2 decimal places by 10, 100, and 1000.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals; the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals; perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-math-10",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving division of decimals that may or may not involve the other operations with decimals and/or whole numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-11",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Number and Algebra",
+   "competency": "Obtain products that result from multiplying different combinations of fractions, whole numbers, and mixed numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-12",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving multiplication that may or may not involve addition or subtraction of different combinations of fractions, whole numbers, and mixed numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-13",
+   "period": "Term 1, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Divide different combinations of fractions, whole numbers, and mixed numbers.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-14",
+   "period": "Term 1, Week 8",
+   "topic": "Number and Algebra",
+   "competency": "Solve multi-step problems involving division of different combinations of fractions, whole numbers, and mixed numbers that may or may not involve any of the other operations of fractions.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with different combinations of fractions, whole numbers, and mixed numbers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-15",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Describe the relationship between quantities using ratio for: (a) part-whole relationships; (b) part-part relationships.\".",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals; the four operations with different combinations of fractions, whole numbers, and mixed numbers; ratio.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals; perform the four operations with different combinations of fractions, whole numbers, and mixed numbers; describe and apply the concepts of ratio.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g6-math-16",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Express one number as a fraction of another given their ratio, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of the four operations with decimals; the four operations with different combinations of fractions, whole numbers, and mixed numbers; ratio.",
+   "performanceStandard": "By the end of the term, the learners are able to perform the four operations with decimals; perform the four operations with different combinations of fractions, whole numbers, and mixed numbers; describe and apply the concepts of ratio.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-17",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Identify and write equivalent ratios.",
+   "contentStandard": "The learners should have knowledge and understanding of ratio.",
+   "performanceStandard": "By the end of the term, the learners are able to describe and apply the concepts of ratio.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-math-18",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving ratio.",
+   "contentStandard": "The learners should have knowledge and understanding of ratio.",
+   "performanceStandard": "By the end of the term, the learners are able to describe and apply the concepts of ratio.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-19",
+   "period": "Term 2, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate ratio and proportion in given situations using tables and/or the double number line model.",
+   "contentStandard": "The learners should have knowledge and understanding of ratio and proportion.",
+   "performanceStandard": "By the end of the term, the learners are able to describe and apply the concepts of ratio and proportion.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-20",
+   "period": "Term 2, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Find how many times one value is larger than another given their ratio, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of ratio and proportion.",
+   "performanceStandard": "By the end of the term, the learners are able to describe and apply the concepts of ratio and proportion.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-21",
+   "period": "Term 2, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving ratio and proportion.",
+   "contentStandard": "The learners should have knowledge and understanding of ratio and proportion.",
+   "performanceStandard": "By the end of the term, the learners are able to describe and apply the concepts of ratio and proportion.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-22",
+   "period": "Term 2, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate and explain the relationships between percentages, fractions, and decimals.",
+   "contentStandard": "The learners should have knowledge and understanding of percentages, and their relationships with fractions and decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to relate percentages to fractions and decimals.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-23",
+   "period": "Term 2, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Identify and explain the uses of percentages.",
+   "contentStandard": "The learners should have knowledge and understanding of percentages, and their relationships with fractions and decimals.",
+   "performanceStandard": "By the end of the term, the learners are able to relate percentages to fractions and decimals.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-math-24",
+   "period": "Term 2, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Write numbers in exponential form e.g., 2 x 2 x 2 = 23 and vice versa, e.g. 23 = 2 x 2 x 2",
+   "contentStandard": "The learners should have knowledge and understanding of exponential form, including calculation using GEMDAS rules.",
+   "performanceStandard": "By the end of the term, the learners are able to evaluate, and perform calculations with, numbers expressed in exponential form.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-25",
+   "period": "Term 2, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Give the value of numbers expressed in exponential form.",
+   "contentStandard": "The learners should have knowledge and understanding of exponential form, including calculation using GEMDAS rules.",
+   "performanceStandard": "By the end of the term, the learners are able to evaluate, and perform calculations with, numbers expressed in exponential form.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-26",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Perform calculations involving numbers in exponential form by applying the GEMDAS rules.",
+   "contentStandard": "The learners should have knowledge and understanding of exponential form, including calculation using GEMDAS rules.",
+   "performanceStandard": "By the end of the term, the learners are able to evaluate, and perform calculations with, numbers expressed in exponential form.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-27",
+   "period": "Term 2, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine appropriate units for measuring volume and capacity.",
+   "contentStandard": "The learners should have knowledge and understanding of units of volume and capacity.",
+   "performanceStandard": "By the end of the term, the learners are able to convert between units of volume and capacity.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-28",
+   "period": "Term 2, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert cu. cm to L, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of units of volume and capacity.",
+   "performanceStandard": "By the end of the term, the learners are able to convert between units of volume and capacity.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-29",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the volume of a cube and of a rectangular prism using standard units of measurement.",
+   "contentStandard": "The learners should have knowledge and understanding of volumes of cubes and rectangular prisms.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of cubes and rectangular prisms.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-30",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving volumes of cubes and rectangular prisms.",
+   "contentStandard": "The learners should have knowledge and understanding of volumes of cubes and rectangular prisms.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of cubes and rectangular prisms.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-31",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving capacity.",
+   "contentStandard": "The learners should have knowledge and understanding of units of volume and capacity.",
+   "performanceStandard": "By the end of the term, the learners are able to convert between units of volume and capacity.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-32",
+   "period": "Term 2, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert sq. cm to sq. m, and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, squares, and rectangles.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, square, and rectangles.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-33",
+   "period": "Term 2, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the area, in sq. m or sq. cm, of composite figures composed of triangles, squares, and rectangles.",
+   "contentStandard": "The learners should have knowledge and understanding of perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, squares, and rectangles.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, square, and rectangles.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-34",
+   "period": "Term 2, Week 10",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, squares, and rectangles.",
+   "contentStandard": "The learners should have knowledge and understanding of perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, squares, and rectangles.",
+   "performanceStandard": "By the end of the term, the learners are able to find the perimeter and area of triangles, parallelograms, trapezoids, and composite figures composed of triangles, square, and rectangles.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-35",
+   "period": "Term 3, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Draw circles with different radii using a pair of compasses.",
+   "contentStandard": "The learners should have knowledge and understanding of parts of a circle, including circumference.",
+   "performanceStandard": "By the end of the term, the learners are able to describe the parts of a circle.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-36",
+   "period": "Term 3, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Identify and describes the parts of a circle.",
+   "contentStandard": "The learners should have knowledge and understanding of parts of a circle, including circumference.",
+   "performanceStandard": "By the end of the term, the learners are able to describe the parts of a circle.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-math-37",
+   "period": "Term 3, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Measure the circumference of circles using appropriate tools.",
+   "contentStandard": "The learners should have knowledge and understanding of parts of a circle, including circumference.",
+   "performanceStandard": "By the end of the term, the learners are able to use pi (𝜋) to calculate the circumference of a circle.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-38",
+   "period": "Term 3, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Approximate the value of pi (𝜋) (the ratio of the circumference to the diameter).",
+   "contentStandard": "The learners should have knowledge and understanding of parts of a circle, including circumference.",
+   "performanceStandard": "By the end of the term, the learners are able to use pi (𝜋) to calculate the circumference of a circle.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-39",
+   "period": "Term 3, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the circumference of a circle using C = 𝜋d or C = 2𝜋r",
+   "contentStandard": "The learners should have knowledge and understanding of parts of a circle, including circumference.",
+   "performanceStandard": "By the end of the term, the learners are able to use pi (𝜋) to calculate the circumference of a circle.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-40",
+   "period": "Term 3, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Explore inductively the area of a circle leading to the formula A=𝜋r2",
+   "contentStandard": "The learners should have knowledge and understanding of area of a circle.",
+   "performanceStandard": "By the end of the term, the learners are able to find the area of a circle.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-41",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the area of a circle using the formula.",
+   "contentStandard": "The learners should have knowledge and understanding of area of a circle.",
+   "performanceStandard": "By the end of the term, the learners are able to find the area of a circle.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-42",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the area of composite figures composed of any two or more of the following: triangle, square, rectangle, circle, and semicircle.",
+   "contentStandard": "The learners should have knowledge and understanding of composite figures composed of any two or more of: triangle, square, rectangle, circle, semi-circle.",
+   "performanceStandard": "By the end of the term, the learners are able to find the area of composite figures composed of any two or more of: triangle, square, rectangle, circle, semi-circle.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-43",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving circumference and area of circles, and composite figures.",
+   "contentStandard": "The learners should have knowledge and understanding of composite figures composed of any two or more of: triangle, square, rectangle, circle, semi-circle.",
+   "performanceStandard": "By the end of the term, the learners are able to find the area of composite figures composed of any two or more of: triangle, square, rectangle, circle, semi-circle.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-44",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Find the angle measures and/or percentages based on the given data for a pie graph.",
+   "contentStandard": "The learners should have knowledge and understanding of pie graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and interpret pie graphs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-45",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Construct a pie graph using appropriate tools.",
+   "contentStandard": "The learners should have knowledge and understanding of pie graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and interpret pie graphs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-46",
+   "period": "Term 3, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Interpret data presented in a pie graph.",
+   "contentStandard": "The learners should have knowledge and understanding of pie graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and interpret pie graphs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-47",
+   "period": "Term 3, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Interpret data from digital media that are presented in tabular or graphical form.",
+   "contentStandard": "The learners should have knowledge and understanding of pie graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and interpret pie graphs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-48",
+   "period": "Term 3, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Draw conclusions or make inferences based on data presented in a pie graph.",
+   "contentStandard": "The learners should have knowledge and understanding of pie graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and interpret pie graphs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-49",
+   "period": "Term 3, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Solve problems using data presented in a pie graph.",
+   "contentStandard": "The learners should have knowledge and understanding of pie graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to construct and interpret pie graphs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-math-50",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Determine the common factors and the greatest common factor (GCF) of two numbers using the following methods: listing, prime factorization, and continuous division.",
+   "contentStandard": "The learners should have knowledge and understanding of common factors, greatest common factors, common multiples, and least common multiples.",
+   "performanceStandard": "By the end of the term, the learners are able to find common factors, greatest common factors, common multiples, and least common multiples.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-51",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Find the common multiples and least common multiple (LCM) of two numbers using the following methods: listing, prime factorization, and continuous division.",
+   "contentStandard": "The learners should have knowledge and understanding of common factors, greatest common factors, common multiples, and least common multiples.",
+   "performanceStandard": "By the end of the term, the learners are able to find common factors, greatest common factors, common multiples, and least common multiples.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-math-52",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving GCF and LCM.",
+   "contentStandard": "The learners should have knowledge and understanding of common factors, greatest common factors, common multiples, and least common multiples.",
+   "performanceStandard": "By the end of the term, the learners are able to find common factors, greatest common factors, common multiples, and least common multiples.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  }
+ ]
+}

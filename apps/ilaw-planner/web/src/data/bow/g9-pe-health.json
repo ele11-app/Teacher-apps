@@ -1,0 +1,140 @@
+{
+ "id": "g9-pe-health",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Physical Education and Health",
+  "MAPEH"
+ ],
+ "title": "Physical Education and Health, Grade 9",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Physical Education and Health.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g9-pe-health-01",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Discuss ways to protect self from intentional injuries",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-02",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Formulate recommendations to prevent intentional injuries; and",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-03",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Create sport/s using target and/or invasion game principles and concepts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Learner Conceptualized Sport/s\nTarget Games: ○ Unopposed - Golf, Archery, Bowling, Bocce Ball, Darts, ○ Opposed - Billiards, Croquet, Lawn Bowls ○ Combative Sports: Arnis, Taekwondo, Boxing, Fencing, Pencat Silat, Wushu, Muay Thai, Karatedo and/or Sole Fighting (Rapandapanan)\nInvasion Games: ○ Basketball, Football, Floorball, Futsal, Ultimate Frisbee, Handball, Tchoukball, and/or Water Polo (Swimming)",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-pe-health-04",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Discuss the importance of responsible parenthood and family planning",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-05",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Formulate strategies for addressing population growth",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-06",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Examine impact of physical activity participation on reproductive process; and",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Learner Conceptualized Sports\nStriking/ Fielding Games: Baseball, Cricket, Softball, Choctaw stickball and/or Kickball\nNet/Wall Games: Table Tennis, Lawn Tennis, Volleyball, Squash, Badminton, Sepak Takraw, and/or Pickleball",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-07",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Create games using striking/fielding and net/wall game principles and concepts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Learner Conceptualized Sports\nStriking/ Fielding Games: Baseball, Cricket, Softball, Choctaw stickball and/or Kickball\nNet/Wall Games: Table Tennis, Lawn Tennis, Volleyball, Squash, Badminton, Sepak Takraw, and/or Pickleball",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-pe-health-08",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Analyze the nature and risk and protective factors for non-communicable diseases.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-09",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Formulate measures and strategies to prevent non-communicable diseases.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-10",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Analyze the nature and effects of hazards and disasters.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-11",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Formulate ways to prepare for or mitigate the effects of hazards and disasters.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-pe-health-12",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Refine technical and expressive skills to develop proficiency in genre and style-specific techniques to master movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dances of the Muslim South: from Maguindanao, Maranao, Tausug, Samal, Bajau, Yakan, Yranon, Sangir, Melabignan, Jama Mapun\nTheatrical Dances: Basic Ballet, Jazz, Tap, Musical Theatre, Lyrical Dance, Contemporary Dance, Interpretative Dance",
+   "estimate": 4,
+   "why": "explains or discusses"
+  }
+ ]
+}

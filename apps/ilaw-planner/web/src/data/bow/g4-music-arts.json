@@ -1,0 +1,146 @@
+{
+ "id": "g4-music-arts",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "Music and Arts",
+  "MAPEH"
+ ],
+ "title": "Music and Arts, Grade 4",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Music and Arts.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g4-music-arts-01",
+   "period": "Term 1",
+   "topic": "My Cultural Identity and My Province",
+   "competency": "Discuss the basic concepts and principles of sound, theater, dance and visual elements based on the representations in the creative works of their province.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-02",
+   "period": "Term 1",
+   "topic": "My Cultural Identity and My Province",
+   "competency": "Describe concepts and ideas about their cultural identity based on the representations in the creative works of their province.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-music-arts-03",
+   "period": "Term 1",
+   "topic": "My Cultural Identity and My Province",
+   "competency": "Explain relevant and/or unique local processes and practices in producing/ performing creative works that reveal their cultural identity.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-04",
+   "period": "Term 1",
+   "topic": "My Cultural Identity and My Province",
+   "competency": "Use relevant, and appropriate local processes and practices in producing/ performing creative works that reveal their cultural identity.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-05",
+   "period": "Term 2",
+   "topic": "Influences of Faiths, Beliefs, Legends, and/or Folklore of the Province on Music and Arts",
+   "competency": "Discuss the concepts, properties, and principles of sound, theater, dance and visual elements based on the representations of local creative works.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-06",
+   "period": "Term 2",
+   "topic": "Influences of Faiths, Beliefs, Legends, and/or Folklore of the Province on Music and Arts",
+   "competency": "Relate faiths, beliefs, and/or narrative/stories based on the representations of local creative works with basic concepts and principles of sound, theater, dance and visual elements.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-07",
+   "period": "Term 2",
+   "topic": "Influences of Faiths, Beliefs, Legends, and/or Folklore of the Province on Music and Arts",
+   "competency": "Compare the musical, theatrical, dance, and visual arts representations of local concepts (i.e. use of range of dynamics, use of colors and symbols) in relevant creative works based on the faiths, and beliefs, and /or legends, and narrative/stories of the province.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-08",
+   "period": "Term 2",
+   "topic": "Influences of Faiths, Beliefs, Legends, and/or Folklore of the Province on Music and Arts",
+   "competency": "Experiment with relevant, appropriate, and available local processes and musical/improvised instruments, theatrical, dance and art materials in producing/ performing creative works that reveal their faiths and beliefs, and /or legends and narratives.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-music-arts-09",
+   "period": "Term 2",
+   "topic": "Influences of Faiths, Beliefs, Legends, and/or Folklore of the Province on Music and Arts",
+   "competency": "Produce a creative work about their personal beliefs and faiths, and /or stories/ narratives in the community using appropriate local concepts, processes, and practices in the sound, theater, dance, and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-music-arts-10",
+   "period": "Term 3",
+   "topic": "Celebrations in my Province and Region",
+   "competency": "Examine the properties of sound, theatrical, dance, visual elements, and design principles observed in selected sample creative works from their province.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-11",
+   "period": "Term 3",
+   "topic": "Celebrations in my Province and Region",
+   "competency": "Distinguish the unique musical, visual, dance and theatrical concepts, processes, and practices in the creative works found in the cultural celebrations of their province/region.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-12",
+   "period": "Term 3",
+   "topic": "Celebrations in my Province and Region",
+   "competency": "Select appropriate practices, choice of themes, mediums, and concepts of celebrations found in their province/region for the production of their creative works.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-music-arts-13",
+   "period": "Term 3",
+   "topic": "Celebrations in my Province and Region",
+   "competency": "Produce creative artworks based on the celebrations of their culture, province, region using available local concepts, processes and practices, and beliefs as the theme.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  }
+ ]
+}

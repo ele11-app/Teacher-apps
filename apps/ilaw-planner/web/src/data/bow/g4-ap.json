@@ -1,0 +1,214 @@
+{
+ "id": "g4-ap",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "Araling Panlipunan",
+  "AP"
+ ],
+ "title": "Araling Panlipunan, Grade 4",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g4-ap-01",
+   "period": "Term 1, Week 1",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Natutukoy ang kinalalagyan ng Pilipinas gamit ang tiyak at relatibong lokasyon.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-ap-02",
+   "period": "Term 1, Week 2",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Natatalakay ang konsepto ng bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-03",
+   "period": "Term 1, Week 2",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Naipaliliwanag ang mga saligan ng lawak at hangganan ng teritoryo ng Pilipinas.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-04",
+   "period": "Term 1, Week 3",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Nailalarawan ang pagkakakilanlang heograpikal ng Pilipinas (Pisikal at Pantao).",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-ap-05",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Nasusuri ang ugnayan ng lokasyon ng Pilipinas sa heograpiya nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-06",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Napahahalagahan ang katangiang heograpikal ng bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-07",
+   "period": "Term 1, Week 6",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Natutukoy ang mga pinagkukunang-yamang matatagpuan sa bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-ap-08",
+   "period": "Term 1, Week 7",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Naipaliliwanag ang iba't-ibang pakinabang pang-ekonomiko ng mga pinagkukunang-yaman ng bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-09",
+   "period": "Term 1, Week 8",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Natatalakay ang mga hamon at pagtugon sa mga gawaing pangkabuhayan ng bansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-10",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Heograpiya at Pambansang Ekonomiya ng Pilipinas",
+   "competency": "Natutukoy ang mga hamon sa pagkamit ng likas-kayang pag-unlad.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa pagkakakilanlan ng bansa ayon sa katangiang heograpikal at ang ugnayan nito sa mga pinagkukunang-yaman tungo sa likas-kayang pag-unlad.",
+   "performanceStandard": "Nakabubuo ng gawaing nagsusulong sa pangangalaga sa heograpiya at matalinong paglinang ng mga pinagkukunang-yaman ng bansa.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-ap-11",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Ang Pambansang Pamahalaan",
+   "competency": "Natatalakay ang kahalagahan ng mga elemento ng pagkabansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel na ginagampanan ng mga pinuno at iba pang naglilingkod sa pamahalaan tungo sa pagkakaisa, kaayusan, at kaunlaran ng bansa.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nanghihikayat sa mga kapuwa mag-aaral sa pagtataguyod at pakikiisa sa mga pinuno at iba pang naglilingkod sa pamahalaan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-12",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Ang Pambansang Pamahalaan",
+   "competency": "Nasusuri ang balangkas o estruktura ng pamahalaan ng Pilipinas.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel na ginagampanan ng mga pinuno at iba pang naglilingkod sa pamahalaan tungo sa pagkakaisa, kaayusan, at kaunlaran ng bansa.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nanghihikayat sa mga kapuwa mag-aaral sa pagtataguyod at pakikiisa sa mga pinuno at iba pang naglilingkod sa pamahalaan.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-13",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Ang Pambansang Pamahalaan",
+   "competency": "Nasusuri ang papel ng pamahalaan at mga programang Pangkalusugan, Pang-edukasyon, Pangkapayapaan, at Pang-ekonomiya.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel na ginagampanan ng mga pinuno at iba pang naglilingkod sa pamahalaan tungo sa pagkakaisa, kaayusan, at kaunlaran ng bansa.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nanghihikayat sa mga kapuwa mag-aaral sa pagtataguyod at pakikiisa sa mga pinuno at iba pang naglilingkod sa pamahalaan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-14",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Ang Pambansang Pamahalaan",
+   "competency": "Nasusuri ang papel ng pamahalaan at mga programang pang-impraestruktura.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel na ginagampanan ng mga pinuno at iba pang naglilingkod sa pamahalaan tungo sa pagkakaisa, kaayusan, at kaunlaran ng bansa.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nanghihikayat sa mga kapuwa mag-aaral sa pagtataguyod at pakikiisa sa mga pinuno at iba pang naglilingkod sa pamahalaan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-15",
+   "period": "Term 2, Week 10",
+   "topic": "Ang Pambansang Pamahalaan",
+   "competency": "Napahahalagahan ang iba't-ibang programa ng pamahalaan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa papel na ginagampanan ng mga pinuno at iba pang naglilingkod sa pamahalaan tungo sa pagkakaisa, kaayusan, at kaunlaran ng bansa.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nanghihikayat sa mga kapuwa mag-aaral sa pagtataguyod at pakikiisa sa mga pinuno at iba pang naglilingkod sa pamahalaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-16",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Pagkakakilanlan at Pagkamamamayang Pilipino",
+   "competency": "Naipaliliwanag ang mga sagisag ng pagkakakilanlang Pilipino.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga sagisag ng pagka-Pilipino, karapatan, at tungkulin tungo sa pagbuo ng pagkakakilanlan at kagalingang pansibiko.",
+   "performanceStandard": "Nakapaglulunsad ng mga gawaing kumikilala at nagsusulong sa karapatan, tungkulin, at pagkakakilanlang Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-17",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Pagkakakilanlan at Pagkamamamayang Pilipino",
+   "competency": "Natutukoy ang konsepto at prinsipyo ng pagkamamamayan.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga sagisag ng pagka-Pilipino, karapatan, at tungkulin tungo sa pagbuo ng pagkakakilanlan at kagalingang pansibiko.",
+   "performanceStandard": "Nakapaglulunsad ng mga gawaing kumikilala at nagsusulong sa karapatan, tungkulin, at pagkakakilanlang Pilipino.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-ap-18",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Pagkakakilanlan at Pagkamamamayang Pilipino",
+   "competency": "Natatalakay ang mga karapatan at tungkulin ng isang mamamayan (Sibil, Politikal, Panlipunan).",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga sagisag ng pagka-Pilipino, karapatan, at tungkulin tungo sa pagbuo ng pagkakakilanlan at kagalingang pansibiko.",
+   "performanceStandard": "Nakapaglulunsad ng mga gawaing kumikilala at nagsusulong sa karapatan, tungkulin, at pagkakakilanlang Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-19",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Pagkakakilanlan at Pagkamamamayang Pilipino",
+   "competency": "Natatalakay ang konsepto ng kagalingang pansibiko.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga sagisag ng pagka-Pilipino, karapatan, at tungkulin tungo sa pagbuo ng pagkakakilanlan at kagalingang pansibiko.",
+   "performanceStandard": "Nakapaglulunsad ng mga gawaing kumikilala at nagsusulong sa karapatan, tungkulin, at pagkakakilanlang Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-ap-20",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Pagkakakilanlan at Pagkamamamayang Pilipino",
+   "competency": "Napahahalagahan ang papel na ginagampanan ng mga mamamayan sa pagtataguyod ng karapatan at tungkulin tungo sa pagtamo ng kagalingang pansibiko.",
+   "contentStandard": "Naipamamalas ang pag-unawa at pagpapahalaga sa mga sagisag ng pagka-Pilipino, karapatan, at tungkulin tungo sa pagbuo ng pagkakakilanlan at kagalingang pansibiko.",
+   "performanceStandard": "Nakapaglulunsad ng mga gawaing kumikilala at nagsusulong sa karapatan, tungkulin, at pagkakakilanlang Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}
