@@ -1,0 +1,463 @@
+{
+ "id": "g8-science",
+ "version": 1,
+ "grade": "Grade 8",
+ "area": "Science",
+ "title": "Science, Grade 8",
+ "updated": "April 8, 2026",
+ "rows": [
+  {
+   "id": "g8-science-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Organ Systems Working Together",
+   "competency": "Using a labeled diagram, trace how food travels through the digestive tract and explain how different digestive processes work, including mechanical processing, secretion, digestion, absorption, and elimination.",
+   "estimate": 4,
+   "why": "five digestive processes to trace and explain",
+   "contentStandard": "Organ systems work together for the growth and survival of the organism.",
+   "performanceStandard": "By the end of the Term, learners demonstrate the use of models, flow charts, and diagrams to illustrate how body systems work together for the growth and survival of an organism.",
+   "activities": "Learners trace the movement of food through the digestive tract using a labeled diagram. They must: label each organ (mouth to anus); explain mechanical processing, secretion, digestion, absorption, elimination."
+  },
+  {
+   "id": "g8-science-02",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Organ Systems Working Together",
+   "competency": "Use models, flow charts, diagrams, and simulations to explain how body systems work together, such as digestion and excretion.",
+   "estimate": 3,
+   "why": "needs a model or flow chart",
+   "contentStandard": "Organ systems work together for the growth and survival of the organism.",
+   "performanceStandard": "By the end of the Term, learners demonstrate the use of models, flow charts, and diagrams to illustrate how body systems work together for the growth and survival of an organism."
+  },
+  {
+   "id": "g8-science-03",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Organ Systems Working Together",
+   "competency": "Describe how plant organs (leaf, stem, roots) work together as the transport system.",
+   "estimate": 3,
+   "why": "three plant organs and how they work together",
+   "contentStandard": "Organ systems work together for the growth and survival of the organism.",
+   "performanceStandard": "By the end of the Term, learners demonstrate the use of models, flow charts, and diagrams to illustrate how body systems work together for the growth and survival of an organism."
+  },
+  {
+   "id": "g8-science-04",
+   "period": "Term 1, Week 3",
+   "topic": "Heredity",
+   "competency": "Represent patterns of inheritance of a simple dominant/recessive characteristic through generations of a family.",
+   "estimate": 2,
+   "why": "one pattern to represent",
+   "contentStandard": "Inherited traits passed from parents to offspring are governed by the rules on the patterns of inheritance.",
+   "performanceStandard": "By the end of the Term, learners represent patterns of inheritance and predict simple ratios of offspring."
+  },
+  {
+   "id": "g8-science-05",
+   "period": "Term 1, Week 3",
+   "topic": "Heredity",
+   "competency": "Predict simple ratios of offspring genotypes and phenotypes in crosses involving dominant/recessive gene pairs.",
+   "estimate": 3,
+   "why": "needs practice with crosses",
+   "contentStandard": "Inherited traits passed from parents to offspring are governed by the rules on the patterns of inheritance.",
+   "performanceStandard": "By the end of the Term, learners represent patterns of inheritance and predict simple ratios of offspring."
+  },
+  {
+   "id": "g8-science-06",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Taxonomic Classification",
+   "competency": "Describe the importance of the six-kingdom system and the three-domain system of classification of living things.",
+   "estimate": 6,
+   "why": "two systems of classification",
+   "contentStandard": "Classification of living things shows life's diversity.",
+   "performanceStandard": "By the end of the Term, learners explain that the classification of living things shows the diversity and unity of living things."
+  },
+  {
+   "id": "g8-science-07",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Taxonomic Classification",
+   "competency": "Explain why humans are classified under Class Mammalia and the Order Primates.",
+   "estimate": 4,
+   "why": "explains with evidence",
+   "contentStandard": "Classification of living things shows life's diversity.",
+   "performanceStandard": "By the end of the Term, learners explain that the classification of living things shows the diversity and unity of living things."
+  },
+  {
+   "id": "g8-science-08",
+   "period": "Term 1, Weeks 6-9",
+   "topic": "Use of Timelines and Charts, Photosynthesis, Respiration and Cycles in Nature",
+   "competency": "Using flow charts and labeled diagrams explain the role of plants and animals in the cycles of nature, such as the carbon, oxygen, and water cycles.",
+   "estimate": 5,
+   "why": "three cycles to explain",
+   "contentStandard": "Photosynthesis and respiration are processes that show how living things obtain energy and nutrients from the environment.",
+   "performanceStandard": "By the end of the Term, learners describe the processes of respiration and photosynthesis and plan and record a scientific investigation to verify the raw materials needed. They use flow charts and diagrams to explain cycles in nature."
+  },
+  {
+   "id": "g8-science-09",
+   "period": "Term 1, Weeks 6-9",
+   "topic": "Use of Timelines and Charts, Photosynthesis, Respiration and Cycles in Nature",
+   "competency": "Describe the process of photosynthesis and respiration, and identify its raw materials needed and products.",
+   "estimate": 6,
+   "why": "two processes with their raw materials and products",
+   "contentStandard": "Photosynthesis and respiration are processes that show how living things obtain energy and nutrients from the environment.",
+   "performanceStandard": "By the end of the Term, learners describe the processes of respiration and photosynthesis and plan and record a scientific investigation to verify the raw materials needed. They use flow charts and diagrams to explain cycles in nature."
+  },
+  {
+   "id": "g8-science-10",
+   "period": "Term 1, Weeks 6-9",
+   "topic": "Use of Timelines and Charts, Photosynthesis, Respiration and Cycles in Nature",
+   "competency": "Using information from secondary sources identify the different parts of the cell where photosynthesis and respiration occur.",
+   "estimate": 3,
+   "why": "identification from sources",
+   "contentStandard": "Photosynthesis and respiration are processes that show how living things obtain energy and nutrients from the environment.",
+   "performanceStandard": "By the end of the Term, learners describe the processes of respiration and photosynthesis and plan and record a scientific investigation to verify the raw materials needed. They use flow charts and diagrams to explain cycles in nature."
+  },
+  {
+   "id": "g8-science-11",
+   "period": "Term 1, Weeks 6-9",
+   "topic": "Use of Timelines and Charts, Photosynthesis, Respiration and Cycles in Nature",
+   "competency": "Plan a scientific investigation to verify the raw materials needed for photosynthesis.",
+   "estimate": 6,
+   "why": "needs an investigation",
+   "contentStandard": "Photosynthesis and respiration are processes that show how living things obtain energy and nutrients from the environment.",
+   "performanceStandard": "By the end of the Term, learners describe the processes of respiration and photosynthesis and plan and record a scientific investigation to verify the raw materials needed. They use flow charts and diagrams to explain cycles in nature.",
+   "performanceTask": "Conduct a scientific investigation to verify the raw materials needed for photosynthesis."
+  },
+  {
+   "id": "g8-science-12",
+   "period": "Term 1, Week 10",
+   "topic": "Use of Timelines and Charts on the Atomic Model",
+   "competency": "Develop a timeline for the historical background of the development of the current Atomic Model that identifies tiny particles as atoms.",
+   "estimate": 3,
+   "why": "makes a timeline",
+   "contentStandard": "The use of timeline and charts can illustrate scientific knowledge of the structure of the atom has evolved over time.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an understanding of the structure of the atom and how our understandings have changed over time. They draw models of the atom and use tables to represent the properties of subatomic particles.",
+   "performanceTask": "Design an illustrated timeline or create a documentary that describes and discusses the development of the models of atomic structure contributed by Dalton, Thomson, Rutherford, and Bohr."
+  },
+  {
+   "id": "g8-science-13",
+   "period": "Term 1, Week 10",
+   "topic": "Use of Timelines and Charts on the Atomic Model",
+   "competency": "Draw the structure of an atom in terms of the nucleus and electron shells.",
+   "estimate": 2,
+   "why": "one drawing skill",
+   "contentStandard": "The use of timeline and charts can illustrate scientific knowledge of the structure of the atom has evolved over time.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an understanding of the structure of the atom and how our understandings have changed over time. They draw models of the atom and use tables to represent the properties of subatomic particles."
+  },
+  {
+   "id": "g8-science-14",
+   "period": "Term 1, Week 11",
+   "topic": "Subatomic Particles",
+   "competency": "Differentiate the subatomic particles protons, neutrons, and electrons in terms of their symbol, mass, charge, and location within an atom.",
+   "estimate": 5,
+   "why": "the only competency of the week",
+   "contentStandard": "The current structure of the atom includes subatomic particles, their symbol, mass, charge, and location.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an understanding of the structure of the atom and how our understandings have changed over time. They draw models of the atom and use tables to represent the properties of subatomic particles.",
+   "activities": "Learners create a comparison table of protons, neutrons, and electrons. They must: include symbol, charge, mass, and location."
+  },
+  {
+   "id": "g8-science-15",
+   "period": "Term 2, Week 1",
+   "topic": "Elements and Compounds",
+   "competency": "Describe the properties of pure substances as: (a) having fixed chemical composition, examples of which are elements and compounds; (b) that all the atoms of an element have a unique number of protons.",
+   "estimate": 5,
+   "why": "the only competency of the week",
+   "contentStandard": "Elements and compounds are identified as pure substances.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods."
+  },
+  {
+   "id": "g8-science-16",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "The Periodic Table",
+   "competency": "Discuss the significant contributions of early scientists in the development of the periodic table.",
+   "estimate": 3,
+   "why": "four scientists on a timeline",
+   "contentStandard": "The periodic table is a useful tool to determine the chemical properties of elements.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods. They design and/or create timelines or documentaries as interesting learning tools.",
+   "activities": "Learners create a timeline showing the major scientists who contributed to the periodic table (Dobereiner, Newlands, Mendeleev, Moseley). They must: summarize each scientist's contribution."
+  },
+  {
+   "id": "g8-science-17",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "The Periodic Table",
+   "competency": "Identify the names and symbols of the first 20 or several common elements of the periodic table.",
+   "estimate": 3,
+   "why": "20 names and symbols to practice",
+   "contentStandard": "The periodic table is a useful tool to determine the chemical properties of elements.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods. They design and/or create timelines or documentaries as interesting learning tools.",
+   "activities": "Learners practice identifying the names and symbols of the first 20 elements using flash cards or memory puzzles. They must: match element symbols to names."
+  },
+  {
+   "id": "g8-science-18",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "The Periodic Table",
+   "competency": "Explain that the arrangement of elements in the periodic table as 7 periods and 18 groups is based on their atomic structure and chemical properties, such as reactivity.",
+   "estimate": 4,
+   "why": "explains the arrangement",
+   "contentStandard": "The periodic table is a useful tool to determine the chemical properties of elements.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods. They design and/or create timelines or documentaries as interesting learning tools."
+  },
+  {
+   "id": "g8-science-19",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "The Periodic Table",
+   "competency": "Explain that the electron structure of an atom determines its position on the periodic table.",
+   "estimate": 4,
+   "why": "links electron structure to position",
+   "contentStandard": "The periodic table is a useful tool to determine the chemical properties of elements.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods. They design and/or create timelines or documentaries as interesting learning tools."
+  },
+  {
+   "id": "g8-science-20",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "The Periodic Table",
+   "competency": "Calculate the number of protons, neutrons, and electrons in the atom of several elements, such as aluminum.",
+   "estimate": 3,
+   "why": "needs practice with problems",
+   "contentStandard": "The periodic table is a useful tool to determine the chemical properties of elements.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods. They design and/or create timelines or documentaries as interesting learning tools."
+  },
+  {
+   "id": "g8-science-21",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "The Periodic Table",
+   "competency": "Explain that the elements within a group in the periodic table have the same number of valence electrons.",
+   "estimate": 3,
+   "why": "one idea with examples",
+   "contentStandard": "The periodic table is a useful tool to determine the chemical properties of elements.",
+   "performanceStandard": "By the end of the Term, learners demonstrate their knowledge and understanding of the periodic table by identifying the elements, their symbols, their valence electrons, and their positions within the groups and periods. They design and/or create timelines or documentaries as interesting learning tools."
+  },
+  {
+   "id": "g8-science-22",
+   "period": "Term 2, Week 6",
+   "topic": "Distribution of the Continents",
+   "competency": "Identify what proportion of the Earth's surface is covered with water as opposed to land.",
+   "estimate": 5,
+   "why": "the only competency of the week",
+   "contentStandard": "The distribution of continents and oceans on Earth is related to the presence of the oceanic crust and continental crust.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an appreciation of the large-scale features of the 'blue planet' Earth and relate those features to the geological characteristics of the upper crustal layers of the Earth."
+  },
+  {
+   "id": "g8-science-23",
+   "period": "Term 2, Weeks 7-11",
+   "topic": "Crustal Features and Interactions",
+   "competency": "Gather information from secondary sources to name and describe the upper crustal layers of the solid earth.",
+   "estimate": 4,
+   "why": "information gathering",
+   "contentStandard": "The distribution of continents and oceans on Earth is related to the presence of the oceanic crust and continental crust. Volcanic terrain is built by the slow accumulation of erupted lava. The earth's surface is made of separate and movable plates.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an appreciation of the large-scale features of the 'blue planet' Earth and relate those features to the geological characteristics of the upper crustal layers of the Earth. They identify and describe the nature and impact of volcanic activity in building new crust and identify that these crust forming processes account for patterns and changes in the distribution of volcanoes, earthquakes, and mountain chains that have occurred over time."
+  },
+  {
+   "id": "g8-science-24",
+   "period": "Term 2, Weeks 7-11",
+   "topic": "Crustal Features and Interactions",
+   "competency": "Describe the different types of volcanoes found around the world according to their: (a) activity; (b) type of eruption; (c) location in the crust.",
+   "estimate": 6,
+   "why": "three ways to classify",
+   "contentStandard": "The distribution of continents and oceans on Earth is related to the presence of the oceanic crust and continental crust. Volcanic terrain is built by the slow accumulation of erupted lava. The earth's surface is made of separate and movable plates.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an appreciation of the large-scale features of the 'blue planet' Earth and relate those features to the geological characteristics of the upper crustal layers of the Earth. They identify and describe the nature and impact of volcanic activity in building new crust and identify that these crust forming processes account for patterns and changes in the distribution of volcanoes, earthquakes, and mountain chains that have occurred over time."
+  },
+  {
+   "id": "g8-science-25",
+   "period": "Term 2, Weeks 7-11",
+   "topic": "Crustal Features and Interactions",
+   "competency": "Relate the shape of a volcano's cone to its composition.",
+   "estimate": 4,
+   "why": "compares cone shapes and magma",
+   "contentStandard": "The distribution of continents and oceans on Earth is related to the presence of the oceanic crust and continental crust. Volcanic terrain is built by the slow accumulation of erupted lava. The earth's surface is made of separate and movable plates.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an appreciation of the large-scale features of the 'blue planet' Earth and relate those features to the geological characteristics of the upper crustal layers of the Earth. They identify and describe the nature and impact of volcanic activity in building new crust and identify that these crust forming processes account for patterns and changes in the distribution of volcanoes, earthquakes, and mountain chains that have occurred over time.",
+   "performanceTask": "Create a volcano comparison chart showing: activity (active, dormant, extinct); eruption type; crust location; cone shape, magma composition."
+  },
+  {
+   "id": "g8-science-26",
+   "period": "Term 2, Weeks 7-11",
+   "topic": "Crustal Features and Interactions",
+   "competency": "Relate the location and distribution of active volcanoes, earthquake epicenters, and major mountain belts to the distribution of oceanic crust and continental crust.",
+   "estimate": 7,
+   "why": "plots three features and explains the patterns",
+   "contentStandard": "The distribution of continents and oceans on Earth is related to the presence of the oceanic crust and continental crust. Volcanic terrain is built by the slow accumulation of erupted lava. The earth's surface is made of separate and movable plates.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an appreciation of the large-scale features of the 'blue planet' Earth and relate those features to the geological characteristics of the upper crustal layers of the Earth. They identify and describe the nature and impact of volcanic activity in building new crust and identify that these crust forming processes account for patterns and changes in the distribution of volcanoes, earthquakes, and mountain chains that have occurred over time.",
+   "activities": "Learners plot active volcanoes, earthquake epicenters, and mountain ranges on a world map to compare their distribution. They must: explain patterns in relation to oceanic and continental crust."
+  },
+  {
+   "id": "g8-science-27",
+   "period": "Term 2, Weeks 7-11",
+   "topic": "Crustal Features and Interactions",
+   "competency": "Identify how oceanic crust and continental crust is associated with the Earth's lithospheric plates.",
+   "estimate": 4,
+   "why": "links crust to plates",
+   "contentStandard": "The distribution of continents and oceans on Earth is related to the presence of the oceanic crust and continental crust. Volcanic terrain is built by the slow accumulation of erupted lava. The earth's surface is made of separate and movable plates.",
+   "performanceStandard": "By the end of the Term, learners demonstrate an appreciation of the large-scale features of the 'blue planet' Earth and relate those features to the geological characteristics of the upper crustal layers of the Earth. They identify and describe the nature and impact of volcanic activity in building new crust and identify that these crust forming processes account for patterns and changes in the distribution of volcanoes, earthquakes, and mountain chains that have occurred over time."
+  },
+  {
+   "id": "g8-science-28",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Typhoons",
+   "competency": "Gather information from secondary sources to explain: (a) how typhoons develop; (b) why the Philippines is prone to typhoons.",
+   "estimate": 3,
+   "why": "two explanations from sources",
+   "contentStandard": "Bodies of water and landforms affect typhoons.",
+   "performanceStandard": "By the end of the Term, learners draw on their understanding of the relationships between landforms and oceans to explain the formation and impacts of typhoons."
+  },
+  {
+   "id": "g8-science-29",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Typhoons",
+   "competency": "Use a map and a record of tracking data to trace the path of typhoons that enter the Philippine Area of Responsibility (PAR).",
+   "estimate": 3,
+   "why": "hands-on plotting",
+   "contentStandard": "Bodies of water and landforms affect typhoons.",
+   "performanceStandard": "By the end of the Term, learners draw on their understanding of the relationships between landforms and oceans to explain the formation and impacts of typhoons.",
+   "activities": "Learners use a map and historical tracking data to trace the path of 3 typhoons that entered the PAR. They must: plot coordinates; label direction and intensity changes."
+  },
+  {
+   "id": "g8-science-30",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Typhoons",
+   "competency": "Discuss how bodies of water and landforms affect typhoons.",
+   "estimate": 2,
+   "why": "compares water and land",
+   "contentStandard": "Bodies of water and landforms affect typhoons.",
+   "performanceStandard": "By the end of the Term, learners draw on their understanding of the relationships between landforms and oceans to explain the formation and impacts of typhoons.",
+   "activities": "Learners compare two typhoon paths—one passing over water, one over land—and describe how landforms and water bodies affected their strength. They must: identify weakening/strengthening points.",
+   "performanceTask": "Design and construct a model house to withstand a simulation of wind speed in a typhoon, test the model, and redesign if needed."
+  },
+  {
+   "id": "g8-science-31",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Typhoons",
+   "competency": "Gather information from the Department of Science and Technology (DOST) and other reliable websites to identify how authorities support communities affected by typhoons.",
+   "estimate": 2,
+   "why": "information gathering",
+   "contentStandard": "Bodies of water and landforms affect typhoons.",
+   "performanceStandard": "By the end of the Term, learners draw on their understanding of the relationships between landforms and oceans to explain the formation and impacts of typhoons."
+  },
+  {
+   "id": "g8-science-32",
+   "period": "Term 3, Week 3",
+   "topic": "Tides",
+   "competency": "Relate the relative movements of the Earth, Moon, and Sun with the occurrence of tides.",
+   "estimate": 3,
+   "why": "needs a model of the three bodies",
+   "contentStandard": "The interaction between the Sun, Earth, and Moon causes tides.",
+   "performanceStandard": "By the end of the Term, learners identify that predictable interactions of the Sun-Earth-Moon system result in tidal effects."
+  },
+  {
+   "id": "g8-science-33",
+   "period": "Term 3, Week 3",
+   "topic": "Tides",
+   "competency": "Draw on information from secondary sources to identify situations where tidal differences could be exploited to generate renewable energy.",
+   "estimate": 2,
+   "why": "information gathering",
+   "contentStandard": "The interaction between the Sun, Earth, and Moon causes tides.",
+   "performanceStandard": "By the end of the Term, learners identify that predictable interactions of the Sun-Earth-Moon system result in tidal effects.",
+   "activities": "Learners research real-world examples of tidal energy plants and explain how tidal differences are used to generate electricity. They must: identify locations and mechanisms."
+  },
+  {
+   "id": "g8-science-34",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Acceleration and Distance-time and Velocity-time Graphs",
+   "competency": "Identify that forces cause objects to accelerate, and that acceleration of an object is its rate of change of velocity.",
+   "estimate": 3,
+   "why": "a new idea with simple problems",
+   "contentStandard": "Forces cause objects to accelerate. An object is accelerating if the magnitude and/or direction of its velocity changes.",
+   "performanceStandard": "By the end of the Term, learners demonstrate understanding of the technical meaning of acceleration and apply their understanding to everyday situations involving motion. They represent and interpret acceleration in distance-time and velocity-time graphs to make predictions about the movement of objects."
+  },
+  {
+   "id": "g8-science-35",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Acceleration and Distance-time and Velocity-time Graphs",
+   "competency": "Observe and describe examples of accelerating objects at school and in the local community, including objects that show uniform circular motion.",
+   "estimate": 3,
+   "why": "needs observation",
+   "contentStandard": "Forces cause objects to accelerate. An object is accelerating if the magnitude and/or direction of its velocity changes.",
+   "performanceStandard": "By the end of the Term, learners demonstrate understanding of the technical meaning of acceleration and apply their understanding to everyday situations involving motion. They represent and interpret acceleration in distance-time and velocity-time graphs to make predictions about the movement of objects."
+  },
+  {
+   "id": "g8-science-36",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Acceleration and Distance-time and Velocity-time Graphs",
+   "competency": "Construct and annotate distance-time graphs and velocity-time graphs to represent uniform and non-uniform acceleration.",
+   "estimate": 4,
+   "why": "two kinds of graphs to construct",
+   "contentStandard": "Forces cause objects to accelerate. An object is accelerating if the magnitude and/or direction of its velocity changes.",
+   "performanceStandard": "By the end of the Term, learners demonstrate understanding of the technical meaning of acceleration and apply their understanding to everyday situations involving motion. They represent and interpret acceleration in distance-time and velocity-time graphs to make predictions about the movement of objects."
+  },
+  {
+   "id": "g8-science-37",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Kinetic Energy and Potential Energy",
+   "competency": "Describe kinetic energy as the movement of objects or particles, and potential energy as energy stored due to the position of objects or particles.",
+   "estimate": 5,
+   "why": "two forms of energy",
+   "contentStandard": "Kinetic energy is the energy of movement, and potential energy is stored energy.",
+   "performanceStandard": "By the end of the Term, learners link motion to kinetic energy and potential energy and explain transformations between them using everyday examples."
+  },
+  {
+   "id": "g8-science-38",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Kinetic Energy and Potential Energy",
+   "competency": "Identify examples of everyday situations that demonstrate: (a) kinetic energy being transformed to potential energy; (b) potential energy being transformed to kinetic energy.",
+   "estimate": 5,
+   "why": "transformations both ways",
+   "contentStandard": "Kinetic energy is the energy of movement, and potential energy is stored energy.",
+   "performanceStandard": "By the end of the Term, learners link motion to kinetic energy and potential energy and explain transformations between them using everyday examples."
+  },
+  {
+   "id": "g8-science-39",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Work and Energy",
+   "competency": "Recognize that work is done when a force causes the displacement of an object.",
+   "estimate": 4,
+   "why": "a new idea with simple problems",
+   "contentStandard": "Kinetic energy is the energy of movement, and potential energy is stored energy.",
+   "performanceStandard": "By the end of the Term, learners link motion to kinetic energy and potential energy and explain transformations between them using everyday examples."
+  },
+  {
+   "id": "g8-science-40",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Work and Energy",
+   "competency": "Recognize that power is the rate of doing work.",
+   "estimate": 3,
+   "why": "one idea with simple problems",
+   "contentStandard": "Kinetic energy is the energy of movement, and potential energy is stored energy.",
+   "performanceStandard": "By the end of the Term, learners link motion to kinetic energy and potential energy and explain transformations between them using everyday examples."
+  },
+  {
+   "id": "g8-science-41",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Work and Energy",
+   "competency": "Explain that the mechanical energy of an object is the sum of the kinetic energy and the potential energy available to do work.",
+   "estimate": 3,
+   "why": "joins two earlier ideas",
+   "contentStandard": "Kinetic energy is the energy of movement, and potential energy is stored energy.",
+   "performanceStandard": "By the end of the Term, learners link motion to kinetic energy and potential energy and explain transformations between them using everyday examples."
+  },
+  {
+   "id": "g8-science-42",
+   "period": "Term 3, Week 10",
+   "topic": "Renewable Energy",
+   "competency": "Describe conservation of energy in everyday situations involving gravity, such as when objects fall.",
+   "estimate": 2,
+   "why": "one idea with examples",
+   "contentStandard": "As an object falls from a height its energy is conserved because its potential energy is transformed to kinetic energy. The resources of the Philippines provide many benefits to its people and their activities.",
+   "performanceStandard": "By the end of the Term, learners relate understanding of kinetic energy and potential energy to an appreciation of the hydro-electric resources of the Philippines for the generation of electricity for use in homes, communities, and industry."
+  },
+  {
+   "id": "g8-science-43",
+   "period": "Term 3, Week 10",
+   "topic": "Renewable Energy",
+   "competency": "Gather information from secondary sources to explain how potential energy stored in lakes and dams in the Philippines is used to produce kinetic energy to generate electricity for use in homes, communities, and industry.",
+   "estimate": 3,
+   "why": "explains a whole process",
+   "contentStandard": "As an object falls from a height its energy is conserved because its potential energy is transformed to kinetic energy. The resources of the Philippines provide many benefits to its people and their activities.",
+   "performanceStandard": "By the end of the Term, learners relate understanding of kinetic energy and potential energy to an appreciation of the hydro-electric resources of the Philippines for the generation of electricity for use in homes, communities, and industry."
+  },
+  {
+   "id": "g8-science-44",
+   "period": "Term 3, Week 11",
+   "topic": "Properties of Light",
+   "competency": "Carry out guided investigations to describe and illustrate the reflection of light using plane and curved mirrors and the refraction of light using transparent blocks, lenses, and prisms with examples from everyday applications.",
+   "estimate": 5,
+   "why": "needs guided investigations",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "performanceTask": "Make a working model of a party light that uses batteries as the power source. Describe the scientific ideas that you have utilized to change the properties of light."
+  }
+ ]
+}

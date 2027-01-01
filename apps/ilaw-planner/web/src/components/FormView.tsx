@@ -342,7 +342,7 @@ export default function FormView(props: Props) {
             <Card
                 step="2"
                 title="Budget of Work and competency"
-                subtitle="Upload your BoW so the plan covers exactly the competency — not less, not beyond."
+                subtitle="Choose the term and the competency, so the plan covers exactly that — not less, not beyond."
             >
                 <BowPanel
                     bow={props.bow}

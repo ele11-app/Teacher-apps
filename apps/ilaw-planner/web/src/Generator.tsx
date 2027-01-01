@@ -79,6 +79,8 @@ import type { PictureNeed, RecheckNeed } from './lib/choosePictures';
 import { deckParts, deckSlideCount, guessTheme, insertPhases, normalizeDeck, slideSource } from './lib/slides';
 import type { SlideDeck } from './lib/slides';
 import { checkSession, finishWhole, solveWhole } from './lib/checkWork';
+import type { DepedBow } from './lib/depedBow';
+import { depedById, depedFor, isDeped, openDeped, sameClass } from './lib/depedBow';
 import { dueFinding, dueSessionOf, ruleAfterActivity, sameDueDate } from './lib/tidyPlan';
 import type { ReviewParts } from './lib/review';
 import { deckPictureIds, downloadDeck } from './lib/pptxExport';
@@ -692,7 +694,7 @@ export default function Generator({
         });
         // Look up what the BoW gives for the selected rows (standards, suggested activities, resources, assessment).
         // Each row is looked up once and kept with the saved BoW.
-        if (bow.chunks.length) {
+        if (bow.chunks.length || isDeped(bow.id)) {
             const req = ++stdRequest.current;
             const rows = sel.slice(0, 4);
             setStdStatus('loading');
@@ -936,7 +938,53 @@ export default function Generator({
         }
     };
 
+    // ---- The DepEd BoWs that come with ILAW ----
+    const deped = depedFor(form.gradeLevel, form.learningArea);
+    const bowNow = useRef(bow);
+    bowNow.current = bow;
+    /** Use the DepEd BoW of this class; the one on this device (with the teacher's own days) when it is there. */
+    const openDepedBow = (b: DepedBow, keepPick = false) => {
+        const from = bowNow.current.id;
+        openDeped(b, loadBowById('deped-' + b.id))
+            .then((next) => {
+                // The teacher went on to another BoW meanwhile.
+                if (bowNow.current.id !== from) return;
+                const hadPick = bowNow.current.selectedIds.length > 0;
+                stdRequest.current += 1;
+                setStdStatus('');
+                setBowState(keepPick ? next : { ...next, selectedIds: [] });
+                if (hadPick && !keepPick) setFormState((f) => ({ ...f, ...NO_COMPETENCY }));
+            })
+            .catch(() => setToast('The Budget of Work could not be opened. Please try again.'));
+    };
+    // Grade level and learning area chosen: its BoW opens by itself (the teacher's own saved one first, then DepEd's).
+    useEffect(() => {
+        const t = setTimeout(() => {
+            const now = bowNow.current;
+            const grade = form.gradeLevel;
+            const area = form.learningArea;
+            if (!grade || !area.trim()) return;
+            const has = now.entries.length > 0 || !!now.rawText;
+            if (has && sameClass(now.readFor, grade, area)) {
+                // A newer version of the same DepEd BoW came with the app.
+                const mine = depedById(now.id);
+                if (mine && mine.version !== now.deped) openDepedBow(mine, true);
+                return;
+            }
+            const saved = loadBowLibrary().items.map((m) => m.id).filter((id) => id !== now.id).map((id) => loadBowById(id)).find((b) => b && b.entries.length && sameClass(b.readFor, grade, area));
+            const found = depedFor(grade, area);
+            if (saved && saved.id && !isDeped(saved.id)) switchBow(saved.id);
+            else if (found.length === 1) openDepedBow(found[0]);
+            // The DepEd list of another class is not left under this one.
+            else if (isDeped(now.id)) addBow();
+        }, 500);
+        return () => clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [form.gradeLevel, form.learningArea]);
+
     const bowLibrary = {
+        deped,
+        onDeped: openDepedBow,
         items: library.items.map((m) => ({ id: m.id, label: m.label + (m.fileName && m.fileName !== m.label ? ' · ' + m.fileName : '') })),
         activeId: bow.id || '',
         onSwitch: switchBow,

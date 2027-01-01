@@ -58,6 +58,7 @@ function parseBow(raw: string | null, id: string): BowState | null {
             termWeeks: readCounts(b.termWeeks, 1, 30),
             reserve: readCounts(b.reserve, 0, 20),
             reader: typeof b.reader === 'number' ? b.reader : undefined,
+            deped: typeof b.deped === 'number' ? b.deped : undefined,
         };
     } catch {
         return null;
@@ -146,6 +147,7 @@ function writeBow(bow: BowState): BowSaveResult {
         termWeeks: bow.termWeeks,
         reserve: bow.reserve,
         reader: bow.reader,
+        deped: bow.deped,
     };
     const key = bowKey(bow.id || '');
     try {

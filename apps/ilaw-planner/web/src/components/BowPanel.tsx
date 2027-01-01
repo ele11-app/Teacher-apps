@@ -4,6 +4,8 @@ import { Check, FileText, Upload, X } from 'lucide-react';
 import type { BowState } from '../types';
 import type { PacingView } from '../lib/bowPacing';
 import type { BowSaveResult } from '../lib/storage';
+import type { DepedBow } from '../lib/depedBow';
+import { depedById } from '../lib/depedBow';
 import { ACCEPTED_FILES, extractTextFromFile } from '../lib/fileText';
 import { BOW_READER, keepIds, mayHaveJoinedRows, parseBow } from '../lib/bowParse';
 import { inputCls, Notice, Spinner } from './ui';
@@ -38,6 +40,9 @@ export interface PlannerActions {
 
 /** The saved BoWs (one per subject or class) and what can be done with them. */
 export interface BowLibraryView {
+    /** DepEd BoWs that come with ILAW for the class chosen in step 1. */
+    deped: DepedBow[];
+    onDeped: (b: DepedBow) => void;
     items: { id: string; label: string }[];
     activeId: string;
     onSwitch: (id: string) => void;
@@ -345,6 +350,9 @@ export default function BowPanel(props: Props) {
 
     const lib = props.bowLibrary;
     const saved = lib.items.length > 0;
+    const mine = depedById(bow.id);
+    /** DepEd BoWs of this class that are not the one in use and not in the list yet. */
+    const offer = lib.deped.filter((d) => 'deped-' + d.id !== bow.id);
     const activeLabel = (lib.items.find((i) => i.id === lib.activeId) || { label: 'this Budget of Work' }).label;
 
     return (
@@ -376,7 +384,21 @@ export default function BowPanel(props: Props) {
                     </select>
                 </div>
             )}
-            {!hasSource && !saved && !busy && (
+            {offer.length > 0 && !busy && (
+                <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                    <p className="text-sm text-emerald-900">
+                        {hasSource ? 'ILAW also has the DepEd Budget of Work for this class.' : 'ILAW already has the DepEd Budget of Work for this class. Nothing to upload.'}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                        {offer.map((d) => (
+                            <button key={d.id} type="button" onClick={() => lib.onDeped(d)} className="rounded-lg bg-navy px-3 py-1.5 text-sm font-semibold text-white">
+                                Use DepEd BoW: {d.title}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
+            {!hasSource && !saved && !offer.length && !busy && (
                 <Notice>
                     <b>Upload your Budget of Work first to start.</b> Its competencies, days, and suggested activities set up the plan. You can add a BoW for each subject you teach.
                 </Notice>
@@ -442,10 +464,15 @@ export default function BowPanel(props: Props) {
                     <div className="flex items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
                         <div className="flex min-w-0 items-center gap-2 text-sm">
                             <FileText className="h-4 w-4 shrink-0 text-navy" />
-                            <span className="truncate font-medium text-stone-800">{bow.fileName}</span>
+                            <span className="truncate font-medium text-stone-800">{mine ? bow.fileName + ': ' + mine.title : bow.fileName}</span>
                             {bow.method && <span className="shrink-0 text-xs text-stone-500">({bow.method})</span>}
                         </div>
-                        {!confirmRemove && (
+                        {mine && (
+                            <button type="button" disabled={busy} onClick={lib.onAdd} className="shrink-0 text-xs font-semibold text-navy underline underline-offset-2">
+                                Use my own BoW
+                            </button>
+                        )}
+                        {!mine && !confirmRemove && (
                             <button
                                 type="button"
                                 disabled={busy}
@@ -469,7 +496,8 @@ export default function BowPanel(props: Props) {
                             </span>
                         </div>
                     )}
-                    {settled && props.saved === 'ok' && !confirmRemove && (
+                    {mine && <p className="text-xs text-stone-600">Three-Term BoW from DepEd, last updated {mine.updated}. The days are estimated by ILAW from the weeks; change them if your class needs more or less time.</p>}
+                    {settled && !mine && props.saved === 'ok' && !confirmRemove && (
                         <p className="flex items-center gap-1.5 text-xs text-emerald-800">
                             <Check className="h-3.5 w-3.5 shrink-0" /> Saved on this device. It stays here, even after you close the app, until you tap Remove.
                         </p>

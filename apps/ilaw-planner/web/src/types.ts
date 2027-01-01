@@ -148,6 +148,8 @@ export interface BowSegment {
 }
 
 export interface BowState {
+    /** A DepEd BoW that comes with ILAW: its version (see lib/depedBow.ts). */
+    deped?: number;
     /** Saved BoWs (one per subject or class) are kept under their id. */
     id?: string;
     entries: BowEntry[];
