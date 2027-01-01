@@ -28,6 +28,8 @@ interface Data {
     daysPerWeek?: number;
     /** School weeks of a term, when DepEd gives no weeks. */
     termWeeks?: number;
+    /** Taken in one term that the school chooses (TLE 9-10, the electives of Grade 12): its rows have no term. */
+    oneTerm?: boolean;
 }
 
 interface Row {
@@ -55,6 +57,8 @@ export const isDeped = (id: string | undefined): boolean => !!id && id.startsWit
 export const sameClass = (a: { grade: string; area: string } | undefined, grade: string, area: string): boolean => !!a && plain(a.grade) === plain(grade) && plain(a.area) === plain(area);
 /** The DepEd BoWs in ILAW for this class (more than one when DepEd has several, as for TLE). */
 export const depedFor = (grade: string, area: string): DepedBow[] => (grade && area.trim() ? (index as DepedBow[]).filter((b) => b.areas.some((a) => sameClass({ grade: b.grade, area: a }, grade, area))) : []);
+/** The subjects of a grade that have a DepEd BoW, for the list of learning areas of Grades 11 and 12. */
+export const depedAreas = (grade: string): string[] => (index as DepedBow[]).filter((b) => b.grade === grade).map((b) => b.areas[0]);
 export const depedById = (id: string | undefined): DepedBow | undefined => (index as DepedBow[]).find((b) => PREFIX + b.id === id);
 
 /**
@@ -65,7 +69,8 @@ export async function openDeped(b: DepedBow, area: string, old?: BowState | null
     const load = files['../data/bow/' + b.id + '.json'];
     if (!load) throw new Error('This Budget of Work is not in the app.');
     const data = (await load()).default;
-    const rows = data.rows;
+    // A one-term subject is listed under every term, so the teacher only picks the term when the class takes it.
+    const rows = data.oneTerm ? [1, 2, 3].flatMap((t) => data.rows.map((r) => ({ ...r, id: r.id + '-t' + t, period: ['Term ' + t, r.period].filter(Boolean).join(', ') }))) : data.rows;
     const entries: BowEntry[] = rows.map((r) => ({
         id: r.id,
         period: r.period,

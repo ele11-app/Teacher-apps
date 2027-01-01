@@ -1,0 +1,185 @@
+{
+ "id": "g12-handicrafts-weaving",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Handicrafts - Weaving"
+ ],
+ "title": "Handicrafts - Weaving, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-handicrafts-weaving-01",
+   "period": "Week 1",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss the principles of basketry.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-02",
+   "period": "Week 1",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss tools and raw materials used for basketry weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-03",
+   "period": "Week 1",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Perform the steps in preparing raw materials for weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-04",
+   "period": "Week 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create basket products following the Occupational Safety and Health standards.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-05",
+   "period": "Week 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Apply techniques in finishing basket products.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-06",
+   "period": "Week 3",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss the methods, techniques, and patterns in mat weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-07",
+   "period": "Week 3",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create mat products using the steps in weaving with safety precautions.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-08",
+   "period": "Weeks 4-5",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create innovative and sustainable basketry products using weaving techniques.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-09",
+   "period": "Weeks 4-5",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Determine the production cost for basketry products.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-10",
+   "period": "Weeks 4-5",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Engage in marketing of basketry products.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-11",
+   "period": "Weeks 6-7",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss the principles of handloom weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-12",
+   "period": "Weeks 6-7",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Determine the usage and maintenance of tools, materials, and devices for handloom weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-13",
+   "period": "Weeks 6-7",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Apply the steps in making handloom devices for textile weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-14",
+   "period": "Week 8",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Explain processes in handloom weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-15",
+   "period": "Week 8",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create mat products using the steps in weaving with safety precautions.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-handicrafts-weaving-16",
+   "period": "Weeks 9-11",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Weave textile using handloom devices.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 8,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-handicrafts-weaving-17",
+   "period": "Weeks 9-11",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Plan post weaving activities of woven textile products.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving. The learners demonstrate understanding the procedures of handloom weaving in making handloom device. The learners demonstrate an understanding on handloom weaving procedure.",
+   "performanceStandard": "The learners craft basketry products. The learners apply the techniques in weaving in creating innovative mat products. The learners apply the procedures in making handloom device for textile weaving. The learners apply the steps in handloom weaving to create sustainable woven textile products. The learners exhibit knowledge in basketry.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  }
+ ]
+}

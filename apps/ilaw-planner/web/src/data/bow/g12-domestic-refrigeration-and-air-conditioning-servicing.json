@@ -1,0 +1,105 @@
+{
+ "id": "g12-domestic-refrigeration-and-air-conditioning-servicing",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Domestic Refrigeration and Air-Conditioning Servicing"
+ ],
+ "title": "Domestic Refrigeration and Air-Conditioning Servicing, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-01",
+   "period": "Week 1",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Discuss overview of Refrigeration and Air Conditioning servicing.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-02",
+   "period": "Week 1",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Discuss refrigeration and air conditioning concepts and principles.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-03",
+   "period": "Weeks 2-3",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Perform pre-installation procedure for an air-conditioning unit.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-04",
+   "period": "Weeks 4-5",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Perform procedures in installing a window-type air-conditioning unit.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-05",
+   "period": "Weeks 6-7",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Perform maintenance of window-type air-conditioning units.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-06",
+   "period": "Weeks 8-9",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Discuss pre-troubleshooting of domestic refrigeration and window-type air conditioning units.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-07",
+   "period": "Weeks 8-9",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Perform troubleshooting of domestic refrigeration and window-type air-conditioning units.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-08",
+   "period": "Weeks 10-11",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Discuss repairing of domestic refrigeration and window-type air conditioning units.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-domestic-refrigeration-and-air-conditioning-servicing-09",
+   "period": "Weeks 10-11",
+   "topic": "Domestic Refrigeration and Air-Conditioning Servicing",
+   "competency": "Perform repairing of domestic refrigeration and window-type air-conditioning units.",
+   "contentStandard": "Understands the concepts and principles of installing domestic refrigeration and air-conditioning units. Understands the concepts and principles of maintaining domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of troubleshooting domestic refrigeration and window-type air-conditioning units. Understands the concepts and principles of repairing domestic refrigeration and window-type air-conditioning units.",
+   "performanceStandard": "The learner performs the installation of domestic refrigeration and air-conditioning units with safety precautions. The learner performs the maintenance of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs troubleshooting of domestic refrigeration and window-type air-conditioning units with safety precautions. The learner performs repairing domestic refrigeration and window-type air-conditioning units with safety precautions.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  }
+ ]
+}

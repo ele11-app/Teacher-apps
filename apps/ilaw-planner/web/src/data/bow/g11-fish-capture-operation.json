@@ -1,0 +1,134 @@
+{
+ "id": "g11-fish-capture-operation",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Fish Capture Operation"
+ ],
+ "title": "Fish Capture Operation, Grade 11",
+ "updated": "June 19, 2026",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-fish-capture-operation-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Fish Capture Operation",
+   "competency": "Discuss the overview of fish capture.",
+   "contentStandard": "The learners perform safe navigation applying the weather information in a simulated environment The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-fish-capture-operation-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Fish Capture Operation",
+   "competency": "Discuss the legal frameworks and regulations that protect the marine environment.",
+   "contentStandard": "The learners perform safe navigation applying the weather information in a simulated environment The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-fish-capture-operation-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Fish Capture Operation",
+   "competency": "Discuss tools, materials, equipment, and safety practices in municipal fishing operations.",
+   "contentStandard": "The learners perform safe navigation applying the weather information in a simulated environment The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-fish-capture-operation-04",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Fish Capture Operation",
+   "competency": "Apply weather information when navigating vessels in a simulated environment.",
+   "contentStandard": "The learners perform safe navigation applying the weather information in a simulated environment The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-fish-capture-operation-05",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Fish Capture Operation",
+   "competency": "Perform maintenance of fishing gears.",
+   "contentStandard": "The learners demonstrate an understanding of types, functions, and maintenance of fishing gears and fish capture operations.",
+   "performanceStandard": "The learners perform maintenance of fishing gears and fish capture operations.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-fish-capture-operation-06",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Fish Capture Operation",
+   "competency": "Perform fish capture operations using different types of fishing gear.",
+   "contentStandard": "The learners demonstrate an understanding of types, functions, and maintenance of fishing gears and fish capture operations.",
+   "performanceStandard": "The learners perform maintenance of fishing gears and fish capture operations.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-fish-capture-operation-07",
+   "period": "Term 2, Weeks 6-8",
+   "topic": "Fish Capture Operation",
+   "competency": "Evaluate the seaworthiness of municipal vessels Ev for fishing operations.",
+   "contentStandard": "The learners demonstrate an understanding of types, functions, and maintenance of fishing gears and fish capture operations.",
+   "performanceStandard": "The learners perform maintenance of fishing gears and fish capture operations.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-fish-capture-operation-08",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Fish Capture Operation",
+   "competency": "Operate vessels of up to 3.0 gross tonnage.",
+   "contentStandard": "The learners demonstrate an understanding of types, functions, and maintenance of fishing gears and fish capture operations.",
+   "performanceStandard": "The learners perform maintenance of fishing gears and fish capture operations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-fish-capture-operation-09",
+   "period": "Term 3",
+   "topic": "Fish Capture Operation",
+   "competency": "Perform safe navigation for municipal vessels.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-fish-capture-operation-10",
+   "period": "Term 3",
+   "topic": "Fish Capture Operation",
+   "competency": "Perform handling and storing of aquatic products adhering to food safety standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-fish-capture-operation-11",
+   "period": "Term 3",
+   "topic": "Fish Capture Operation",
+   "competency": "Perform proper transportation methods for aquatic products.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 14,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-fish-capture-operation-12",
+   "period": "Term 3",
+   "topic": "Fish Capture Operation",
+   "competency": "Record activities in fish capture.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 11,
+   "why": "explains or discusses"
+  }
+ ]
+}

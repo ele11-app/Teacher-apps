@@ -1,0 +1,1055 @@
+{
+ "id": "g2-filipino",
+ "version": 1,
+ "grade": "Grade 2",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 2",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g2-filipino-01",
+   "period": "Term 1",
+   "topic": "Tunog ng Alpabetong Filipino",
+   "competency": "Natutukoy ang tunog ng Alpabetong Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-02",
+   "period": "Term 1",
+   "topic": "Salitang magkakatugma (isa hanggang dalawang pantig)",
+   "competency": "Natutukoy ang mga salitang magkakatugma (isa hanggang dalawang pantig).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-03",
+   "period": "Term 1",
+   "topic": "Pantig sa salita (isa hanggang dalawang pantig)",
+   "competency": "Natutukoy ang mga pantig sa salita (isa hanggang dalawang pantig).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-04",
+   "period": "Term 1",
+   "topic": "Tunog na bumubuo sa salita",
+   "competency": "Natutukoy ang mga tunog na bumubuo sa salita: (a) patinig; (b) katinig.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-05",
+   "period": "Term 1",
+   "topic": "Salitang may diptonggo",
+   "competency": "Natutukoy ang mga salitang may diptonggo.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-06",
+   "period": "Term 1",
+   "topic": "Tunog ng patinig at katinig",
+   "competency": "Nabibigkas ang mga tunog ng patinig at katinig.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-07",
+   "period": "Term 1",
+   "topic": "Pantig na bumubuo sa mga salita",
+   "competency": "Nabibigkas ang mga pantig na bumubuo sa mga salita: (a) Patinig (P); (b) Patinig-Katinig (PK); (c) Katinig-Patinig (KP).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-08",
+   "period": "Term 1",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-09",
+   "period": "Term 1",
+   "topic": "Salitang may",
+   "competency": "Nababasa ang mga salitang may: (a) diptonggo; (b) klaster.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-10",
+   "period": "Term 1",
+   "topic": "Salitang madalas gamitin o high frequency words",
+   "competency": "Natutukoy ang mga salitang madalas gamitin o high frequency words.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-11",
+   "period": "Term 1",
+   "topic": "Salita na high frequency",
+   "competency": "Nagagamit ang mga salita na high frequency tungkol sa: (a) sarili at pamilya; (b) tiyak na paksang may tuon sa nilalaman (hal. sitwasyong pantahanan at ang sarili).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-12",
+   "period": "Term 1",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nakikilala ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-13",
+   "period": "Term 1",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-14",
+   "period": "Term 1",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Natutukoy ang kahulugan ng mga salita ayon sa konteksto: (a) salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: pantangi at pambalana, tiyak, di-tiyak at walang kasarian; (b) salitang pamalit sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: panao; (c) pananong; (d) salitang naglalarawan: ngalan ng tao, bagay, hayop, lugar, at pangyayari; (e) salitang kilos; (f) salitang pangkayarian: salitang pantukoy sa ngalan ng tao, lugar, hayop, bagay at pangyayari (ang, ang mga, si, sina), salitang pang-ugnay (at, o).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-15",
+   "period": "Term 1",
+   "topic": "Letra, salita at pangungusap sa paraang kabit-kabit gamit ang mga natutuhang salita",
+   "competency": "Nakasusulat ng mga letra, salita at pangungusap sa paraang kabit-kabit gamit ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-16",
+   "period": "Term 1",
+   "topic": "Pangungusap at di-pangungusap",
+   "competency": "Natutukoy ang pangungusap at di-pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-17",
+   "period": "Term 1",
+   "topic": "Payak na pangungusap",
+   "competency": "Natutukoy ang payak na pangungusap batay sa gamit: (a) paturol/pasalaysay; (b) patanong.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-18",
+   "period": "Term 1",
+   "topic": "Malaki at maliit na letra at bantas sa payak na pangungusap na",
+   "competency": "Nagagamit ang malaki at maliit na letra at bantas sa payak na pangungusap na: (a) paturol/pasalaysay; (b) patanong.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-19",
+   "period": "Term 1",
+   "topic": "Wastong intonasyon, diin at hinto ang mga nakagawiang pagbati, ekspresyon at angkop na pananalita sa iba't iba",
+   "competency": "Nagagamit nang may wastong intonasyon, diin at hinto ang mga nakagawiang pagbati, ekspresyon at angkop na pananalita sa iba't ibang pansarili at pantahanang sitwasyon: (a) pagpapakilala sa sarili; (b) pangungumusta.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-20",
+   "period": "Term 1",
+   "topic": "Pananda sa teksto",
+   "competency": "Natutukoy ang mga pananda sa teksto: hudyat ng pag-iisa-isa-paglalarawan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-21",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang batayang elemento ng tekstong naratibo: tauhan at suliranin nito, tagpuan, pangyayari (banghay).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-22",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Natutukoy ang damdamin ng tauhan sa mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-23",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Nakikilala ang katangian ng tauhan at tagpuan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-24",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-25",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naisasaayos ang pagkakasunod-sunod ng apat hanggang limang pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-26",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang sanhi at bunga.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-27",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang posibleng wakas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-28",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan): Naibibigay ang apat na mahahalagang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-29",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan): Natutukoy ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-30",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan): Natutukoy ang naglalahad sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-31",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan): Naibibigay ang mahahalagang impormasyon (paksa, pangunahing idea, sumusuportang detalye).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-32",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan): Naibibigay ang nais ipabatid ng awtor.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-33",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala at panuto sa tahanan): Natutukoy ang huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-34",
+   "period": "Term 1",
+   "topic": "Payak na pangungusap na nagsasalaysay ng karanasan",
+   "competency": "Nakabubuo ng payak na pangungusap na nagsasalaysay ng karanasan tungkol sa: (a) sarili at pamilya; (b) tiyak na paksang may tuon sa nilalaman.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g2-filipino-35",
+   "period": "Term 1",
+   "topic": "Payak na pangungusap",
+   "competency": "Nakabubuo ng payak na pangungusap sa pagpapahayag ng reaksiyon sa tauhan at tagpuan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-36",
+   "period": "Term 1",
+   "topic": "Payak na pangungusap",
+   "competency": "Nakabubuo ng payak na pangungusap sa pagpapahayag ng reaksiyon ng paksa at pangunahing idea.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at pamilya na ginagamit sa pang-araw-araw na paksa at sitwasyon.",
+   "performanceStandard": "Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at pamilya, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-37",
+   "period": "Term 2",
+   "topic": "Salitang magkakatugma (isa hanggang tatlong pantig) Natutukoy ang mga pantig sa salita (isa hanggang tatlong p",
+   "competency": "Natutukoy ang mga salitang magkakatugma (isa hanggang tatlong pantig) Natutukoy ang mga pantig sa salita (isa hanggang tatlong pantig).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-38",
+   "period": "Term 2",
+   "topic": "Tunog na bumubuo sa salita",
+   "competency": "Natutukoy ang mga tunog na bumubuo sa salita: (a) patinig; (b) katinig; (c) diptonggo; (d) klaster Nabibigkas ang mga pantig na bumubuo sa mga salita: Katinig-Patinig-Katinig (KPK), Katinig-Katinig-Patinig (KKP).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-39",
+   "period": "Term 2",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-40",
+   "period": "Term 2",
+   "topic": "Salitang may",
+   "competency": "Nababasa ang mga salitang may: (a) diptonggo; (b) klaster.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-41",
+   "period": "Term 2",
+   "topic": "Salitang madalas gamitin o high frequency words",
+   "competency": "Natutukoy ang mga salitang madalas gamitin o high frequency words.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-42",
+   "period": "Term 2",
+   "topic": "Salita na high frequency",
+   "competency": "Nagagamit ang mga salita na high frequency tungkol sa: (a) sarili, paaralan, at komunidad (hal. barangay at lalawigan/ rehiyon); (b) tiyak na paksang may tuon sa nilalaman (hal. sitwasyong pang komunidad at ang sarili).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-43",
+   "period": "Term 2",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nakikilala ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-44",
+   "period": "Term 2",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-45",
+   "period": "Term 2",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Natutukoy ang kahulugan ng mga salita ayon sa konteksto: (a) salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: kongkreto, di-kongkreto; (b) salitang pamalit sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: paari; (c) salitang naglalarawan: ngalan ng tao, bagay, hayop, lugar, at pangyayari; (d) salitang kilos; (e) salitang pangkayarian: salitang pantukoy sa ngalan ng tao, lugar, hayop, bagay at pangyayari (ang, ang mga, si, sina), salitang pang-ugnay (at, o).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-46",
+   "period": "Term 2",
+   "topic": "Letra, salita at pangungusap sa paraang kabit-kabit gamit ang mga natutuhang salita",
+   "competency": "Nakasusulat ng mga letra, salita at pangungusap sa paraang kabit-kabit gamit ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-47",
+   "period": "Term 2",
+   "topic": "Pangungusap at di-pangungusap",
+   "competency": "Natutukoy ang pangungusap at di-pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-48",
+   "period": "Term 2",
+   "topic": "Payak na pangungusap",
+   "competency": "Natutukoy ang payak na pangungusap batay sa gamit: (a) paturol/pasalaysay; (b) patanong; (c) pakiusap/pautos.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-49",
+   "period": "Term 2",
+   "topic": "Malaki at maliit na letra at bantas sa payak na pangungusap na",
+   "competency": "Nagagamit ang malaki at maliit na letra at bantas sa payak na pangungusap na: (a) paturol/pasalaysay; (b) patanong; (c) pakiusap/pautos.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-50",
+   "period": "Term 2",
+   "topic": "Malaki at maliit na letra",
+   "competency": "Nagagamit ang malaki at maliit na letra sa pagbuo ng payak na pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-51",
+   "period": "Term 2",
+   "topic": "Wastong intonasyon, diin at hinto ang mga nakagawiang pagbati, ekspresyon at angkop na pananalita sa iba't iba",
+   "competency": "Nagagamit nang may wastong intonasyon, diin at hinto ang mga nakagawiang pagbati, ekspresyon at angkop na pananalita sa iba't ibang pansarili, pampaaralan at pangkomunidad na sitwasyon: (a) pagpapakilala sa sarili; (b) pangungumusta; (c) pasasalamat.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-52",
+   "period": "Term 2",
+   "topic": "Pananda sa teksto",
+   "competency": "Natutukoy ang mga pananda sa teksto: (a) hudyat ng pag-iisa-isa-paglalarawan; (b) hudyat ng pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-53",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang batayang elemento ng tekstong naratibo: tauhan at suliranin nito, tagpuan, pangyayari (banghay).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-54",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Natutukoy ang damdamin ng tauhan sa mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-55",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Nakikilala ang katangian ng tauhan at tagpuan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-56",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-57",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naisasaayos ang pagkakasunod-sunod ng apat hanggang limang pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-58",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang sanhi at bunga.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-59",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang posibleng wakas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-60",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naiuugnay ang sariling karanasan sa kuwento.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-61",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Naibibigay ang apat na mahahalagang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-62",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Natutukoy ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-63",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Natutukoy ang naglalahad sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-64",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Naibibigay ang mahahalagang impormasyon (paksa, pangunahing idea, sumusuportang detalye).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-65",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Naibibigay ang nais ipabatid ng awtor.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-66",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Natutukoy ang huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan, pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-67",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunida",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (tuntunin, paalala, panuto, patalastas, babala, balita sa komunidad): Naibibigay ang kongklusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-68",
+   "period": "Term 2",
+   "topic": "Salitang natutuhan sa pakikipag-usap (conversational language) nang may paggalang sa iba't ibang sitwasyon (pa",
+   "competency": "Nagagamit ang mga salitang natutuhan sa pakikipag-usap (conversational language) nang may paggalang sa iba't ibang sitwasyon (pamilya at mga tao sa komunidad).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-69",
+   "period": "Term 2",
+   "topic": "Payak na pangungusap na nagsasalaysay ng karanasan",
+   "competency": "Nakabubuo ng payak na pangungusap na nagsasalaysay ng karanasan tungkol sa: (a) sarili at komunidad; (b) tiyak na paksang may tuon sa nilalaman.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g2-filipino-70",
+   "period": "Term 2",
+   "topic": "Payak na pangungusap",
+   "competency": "Nakabubuo ng payak na pangungusap sa pagpapahayag ng reaksiyon sa tauhan at tagpuan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-71",
+   "period": "Term 2",
+   "topic": "Payak pangungusap",
+   "competency": "Nakabubuo ng payak pangungusap sa pagpapahayag ng reaksiyon ng paksa at pangunahing idea gamit ang huwaran ng organisasyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili at komunidad na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-72",
+   "period": "Term 3",
+   "topic": "Salitang magkakatugma (isa hanggang tatlong pantig)",
+   "competency": "Natutukoy ang mga salitang magkakatugma (isa hanggang tatlong pantig).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-73",
+   "period": "Term 3",
+   "topic": "Salitang may",
+   "competency": "Natutukoy ang mga salitang may: (a) diptonggo; (b) klaster Nabibigkas ang mga pantig na bumubuo sa mga salita: Katinig-Patinig-Katinig (KPK), Katinig-Katinig-Patinig (KKP).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-74",
+   "period": "Term 3",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-75",
+   "period": "Term 3",
+   "topic": "Salitang may",
+   "competency": "Nababasa ang mga salitang may: (a) diptonggo; (b) klaster.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-76",
+   "period": "Term 3",
+   "topic": "Salitang madalas gamitin o high frequency words",
+   "competency": "Natutukoy ang mga salitang madalas gamitin o high frequency words.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g2-filipino-77",
+   "period": "Term 3",
+   "topic": "Salita na high frequency",
+   "competency": "Nagagamit ang mga salita na high frequency tungkol sa: (a) sarili at komunidad (hal.paaralan, barangay at lalawigan/ rehiyon) at kapaligiran; (b) tiyak na paksang may tuon sa nilalaman (hal. sitwasyong pangkomunidad, pangkapaligiran at ang sarili).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-78",
+   "period": "Term 3",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nakikilala ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-79",
+   "period": "Term 3",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-80",
+   "period": "Term 3",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Natutukoy ang kahulugan ng mga salita ayon sa konteksto: (a) salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: lansakan, dinaglat; (b) salitang pamalit sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: pamatlig; (c) salitang naglalarawan: ngalan ng tao, bagay, hayop, lugar, at pangyayari; (d) salitang kilos; (e) salitang pangkayarian: salitang pantukoy sa ngalan ng tao, lugar, hayop, bagay at pangyayari (ang, ang mga, si, sina), salitang pang-ugnay (at, o).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-81",
+   "period": "Term 3",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Nakikilala ang kahulugan ng mga salita: (a) magkasalungat; (b) magkasingkahulugan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-82",
+   "period": "Term 3",
+   "topic": "Letra, salita at pangungusap sa paraang kabit-kabit gamit ang mga natutuhang salita",
+   "competency": "Nakasusulat ng mga letra, salita at pangungusap sa paraang kabit-kabit gamit ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-83",
+   "period": "Term 3",
+   "topic": "Payak na pangungusap",
+   "competency": "Natutukoy ang payak na pangungusap batay sa gamit: (a) paturol/pasalaysay; (b) patanong; (c) pakiusap/pautos; (d) padamdam.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-84",
+   "period": "Term 3",
+   "topic": "Malaki at maliit na letra at bantas sa payak na pangungusap na",
+   "competency": "Nagagamit ang malaki at maliit na letra at bantas sa payak na pangungusap na: (a) paturol/pasalaysay; (b) patanong; (c) pakiusap/pautos; (d) padamdam.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-85",
+   "period": "Term 3",
+   "topic": "Bahagi ng payak na pangungusap",
+   "competency": "Natutukoy ang mga bahagi ng payak na pangungusap: (a) simuno; (b) panaguri.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-86",
+   "period": "Term 3",
+   "topic": "Malaki at maliit na letra",
+   "competency": "Nagagamit ang malaki at maliit na letra sa pagbuo ng payak na pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-87",
+   "period": "Term 3",
+   "topic": "Wastong intonasyon, diin at hinto ang mga nakagawiang pagbati, ekspresyon at angkop na pananalita sa iba't iba",
+   "competency": "Nagagamit nang may wastong intonasyon, diin at hinto ang mga nakagawiang pagbati, ekspresyon at angkop na pananalita sa iba't ibang pansarili, pangkomunidad, at pangkapaligirang sitwasyon: pagpapakilala sa sarili: pangungumusta, pasasalamat, paghingi ng paumanhin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-88",
+   "period": "Term 3",
+   "topic": "Pananda sa teksto",
+   "competency": "Natutukoy ang mga pananda sa teksto: (a) hudyat ng pag-iisa-isa-paglalarawan; (b) hudyat ng pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g2-filipino-89",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang batayang elemento ng tekstong naratibo: tauhan at suliranin nito, tagpuan, pangyayari (banghay), Natutukoy ang damdamin ng tauhan sa mga pangyayari, Nakikilala ang katangian ng tauhan at tagpuan, Naibibigay ang suliranin at solusyon, Naisasaayos ang pagkakasunod-sunod ng apat hanggang limang pangyayari, Naibibigay ang sanhi at bunga, Naibibigay ang posibleng wakas, Nakabubuod ng teksto, Naiuugnay ang sariling karanasan sa kuwento.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-90",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Natutukoy ang nagsasalaysay sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-91",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat)",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula at alamat): Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-92",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Naibibigay ang apat hanggang limang mahahalagang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-93",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Natutukoy ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-94",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Natutukoy ang naglalahad sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-95",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Naibibigay ang mahahalagang impormasyon (paksa, pangunahing idea, sumusuportang detalye).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-96",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Naibibigay ang nais ipabatid ng awtor.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-97",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Natutukoy ang huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan, pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-98",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Naibibigay ang kongklusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-99",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita at ulat panahon kaugnay ng kapaligiran): Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-100",
+   "period": "Term 3",
+   "topic": "Salitang natutuhan sa pakikipag-usap (academic language) nang may paggalang sa iba't ibang sitwasyon (sa paara",
+   "competency": "Nagagamit ang mga salitang natutuhan sa pakikipag-usap (academic language) nang may paggalang sa iba't ibang sitwasyon (sa paaralan, komunidad at kapaligiran).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g2-filipino-101",
+   "period": "Term 3",
+   "topic": "Maikling talata na may payak na pangungusap na nagsasalaysay ng karanasan",
+   "competency": "Nakabubuo ng maikling talata na may payak na pangungusap na nagsasalaysay ng karanasan tungkol sa: (a) sarili, komunidad, at kapaligiran; (b) tiyak na paksang may tuon sa nilalaman.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g2-filipino-102",
+   "period": "Term 3",
+   "topic": "Payak na pangungusap",
+   "competency": "Nakabubuo ng payak na pangungusap sa pagpapahayag ng reaksiyon sa paksa at pangunahing idea ng tekstong impormatibo.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g2-filipino-103",
+   "period": "Term 3",
+   "topic": "Idea",
+   "competency": "Nakapagpapahayag ng idea batay sa huwaran ng organisasyon ng tekstong impormatibo: (a) pag-iisa-isa-paglalarawan; (b) pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g2-filipino-104",
+   "period": "Term 3",
+   "topic": "Maikling talata (buod) na may payak na pangungusap na nagsasalaysay ng pangyayari sa tekstong nabasa o napakin",
+   "competency": "Nakabubuo ng maikling talata (buod) na may payak na pangungusap na nagsasalaysay ng pangyayari sa tekstong nabasa o napakinggan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa kamalayang ponolohikal, pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga payak na pangungusap at teksto tungkol sa sarili, komunidad, at kapaligiran na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa kamalayang ponolohikal, pagbigkas ng mga tunog sa pagpapahayag ng idea, karanasan at pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili, komunidad, kapaligiran, at pang-araw-araw na paksang naratibo at impormatibo.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  }
+ ]
+}

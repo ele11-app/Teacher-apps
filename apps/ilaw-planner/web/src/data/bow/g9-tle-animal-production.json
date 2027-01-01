@@ -1,0 +1,186 @@
+{
+ "id": "g9-tle-animal-production",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "AFA: Animal Production",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-animal-production-01",
+   "period": "Weeks 1-2",
+   "topic": "Animal Production",
+   "competency": "Discuss the procedures in maintaining poultry tools, equipment, house, and facilities according to industry standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-02",
+   "period": "Weeks 1-2",
+   "topic": "Animal Production",
+   "competency": "Determine the proper poultry environment management.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-03",
+   "period": "Weeks 1-2",
+   "topic": "Animal Production",
+   "competency": "Perform brooding and growing with safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-animal-production-04",
+   "period": "Weeks 1-2",
+   "topic": "Animal Production",
+   "competency": "Discuss poultry health management.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-05",
+   "period": "Weeks 1-2",
+   "topic": "Animal Production",
+   "competency": "Discuss broiler harvesting technique in accordance with industry standard.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-06",
+   "period": "Weeks 3-5",
+   "topic": "Animal Production",
+   "competency": "Layout housing requirement for weaner, grower, and finisher.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-07",
+   "period": "Weeks 3-5",
+   "topic": "Animal Production",
+   "competency": "Determine the proper maintenance of housing facilities for swine production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-08",
+   "period": "Weeks 3-5",
+   "topic": "Animal Production",
+   "competency": "Discuss swine feeding management according to industry standard.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-09",
+   "period": "Weeks 3-5",
+   "topic": "Animal Production",
+   "competency": "Discuss the characteristics of good weaner.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-10",
+   "period": "Weeks 3-5",
+   "topic": "Animal Production",
+   "competency": "Perform the administration of vitamins.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-animal-production-11",
+   "period": "Week 6",
+   "topic": "Animal Production",
+   "competency": "Prepare beddings for grower/finisher.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-12",
+   "period": "Week 7",
+   "topic": "Animal Production",
+   "competency": "Perform inspections on facilities, tools, equipment, and the surrounding area.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-animal-production-13",
+   "period": "Weeks 8-9",
+   "topic": "Animal Production",
+   "competency": "Discuss the feeding management of small ruminants.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-14",
+   "period": "Weeks 8-9",
+   "topic": "Animal Production",
+   "competency": "Discuss breeding management of small ruminants.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-15",
+   "period": "Weeks 8-9",
+   "topic": "Animal Production",
+   "competency": "Discuss basic health care management in small ruminants.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-animal-production-16",
+   "period": "Weeks 8-9",
+   "topic": "Animal Production",
+   "competency": "Perform raising small ruminants.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-animal-production-17",
+   "period": "Week 10",
+   "topic": "Animal Production",
+   "competency": "Apply waste management in animal production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

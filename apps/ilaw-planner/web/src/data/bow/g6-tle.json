@@ -1,0 +1,273 @@
+{
+ "id": "g6-tle",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "TLE Grade 6: AFA, FCS, IA",
+ "updated": "April 7, 2026",
+ "rows": [
+  {
+   "id": "g6-tle-01",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss fishery arts and its branches/fields.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-02",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss the importance and benefits in fish raising.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-03",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Identify the government agencies and non-government organizations that support fish raising and fisheries.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-tle-04",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss the successful fish raisers in the community and their characteristics.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-05",
+   "period": "Term 1, Week 4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss the requirements for natural fish raising.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-06",
+   "period": "Term 1, Week 4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss the anatomy of fish.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-07",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss the diseases, causes, sign and symptoms, preventions, and control measures of fish diseases.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-08",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Perform the procedure for natural fish raising with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-09",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Perform harvesting fishes with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-10",
+   "period": "Term 1, Week 10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Perform selling of fishes with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the basic concepts and principles of planning the natural way of raising, harvesting, and selling of fish as a source of food and income.",
+   "performanceStandard": "The learners perform the natural way of raising, harvesting, and selling of fish following safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-11",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Identify the different family resources.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-tle-12",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Discuss needs and wants.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-13",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Family and Consumer Science",
+   "competency": "Prepare a simple family budget plan.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-14",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Family and Consumer Science",
+   "competency": "Create a meal plan.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-15",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Family and Consumer Science",
+   "competency": "Discuss kitchen waste disposal.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-16",
+   "period": "Term 2, Week 4",
+   "topic": "Family and Consumer Science",
+   "competency": "Familiarize themselves with basic home kitchen tools and equipment.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-tle-17",
+   "period": "Term 2, Week 5",
+   "topic": "Family and Consumer Science",
+   "competency": "Demonstrate measuring techniques with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-18",
+   "period": "Term 2, Week 6",
+   "topic": "Family and Consumer Science",
+   "competency": "Demonstrate cutting techniques with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-19",
+   "period": "Term 2, Weeks 7-9",
+   "topic": "Family and Consumer Science",
+   "competency": "Perform the method/s of cooking in preparing a simple meal with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-20",
+   "period": "Term 2, Weeks 7-9",
+   "topic": "Family and Consumer Science",
+   "competency": "Perform food preservation with precautions.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-21",
+   "period": "Term 2, Week 10",
+   "topic": "Family and Consumer Science",
+   "competency": "Sell preserved products.",
+   "contentStandard": "Demonstrate an understanding of a simple family budget plan in managing family resources. Demonstrate an understanding of the food preparation. Demonstrate an understanding of the food preservation and food processing.",
+   "performanceStandard": "The learners prepare simple meals following kitchen operations with safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-22",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Family and Consumer Science",
+   "competency": "Perform wood/bamboo works with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the basic principles of making wood or bamboo works. Demonstrate an understanding of the basic principles in performing sheet metal works. Demonstrate an understanding of the basic principles of performing basic electrical works. Demonstrate an understanding of product development and selling.",
+   "performanceStandard": "The learners perform the basic competencies in wood or bamboo works, sheet metal works, and electrical works with safety precautions. The learners develop and sell simple project with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-23",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Family and Consumer Science",
+   "competency": "Perform sheet metal works with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the basic principles of making wood or bamboo works. Demonstrate an understanding of the basic principles in performing sheet metal works. Demonstrate an understanding of the basic principles of performing basic electrical works. Demonstrate an understanding of product development and selling.",
+   "performanceStandard": "The learners perform the basic competencies in wood or bamboo works, sheet metal works, and electrical works with safety precautions. The learners develop and sell simple project with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-24",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Family and Consumer Science",
+   "competency": "Perform basic electrical skills with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the basic principles of making wood or bamboo works. Demonstrate an understanding of the basic principles in performing sheet metal works. Demonstrate an understanding of the basic principles of performing basic electrical works. Demonstrate an understanding of product development and selling.",
+   "performanceStandard": "The learners perform the basic competencies in wood or bamboo works, sheet metal works, and electrical works with safety precautions. The learners develop and sell simple project with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-25",
+   "period": "Term 3, Weeks 7-9",
+   "topic": "Family and Consumer Science",
+   "competency": "Create simple wood/bamboo, metal and/or electrical project with safety precaution.",
+   "contentStandard": "Demonstrate an understanding of the basic principles of making wood or bamboo works. Demonstrate an understanding of the basic principles in performing sheet metal works. Demonstrate an understanding of the basic principles of performing basic electrical works. Demonstrate an understanding of product development and selling.",
+   "performanceStandard": "The learners perform the basic competencies in wood or bamboo works, sheet metal works, and electrical works with safety precautions. The learners develop and sell simple project with safety precautions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-26",
+   "period": "Term 3, Week 10",
+   "topic": "Family and Consumer Science",
+   "competency": "Sell product.",
+   "contentStandard": "Demonstrate an understanding of the basic principles of making wood or bamboo works. Demonstrate an understanding of the basic principles in performing sheet metal works. Demonstrate an understanding of the basic principles of performing basic electrical works. Demonstrate an understanding of product development and selling.",
+   "performanceStandard": "The learners perform the basic competencies in wood or bamboo works, sheet metal works, and electrical works with safety precautions. The learners develop and sell simple project with safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

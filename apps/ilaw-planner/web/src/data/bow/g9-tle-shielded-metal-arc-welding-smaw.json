@@ -1,0 +1,156 @@
+{
+ "id": "g9-tle-shielded-metal-arc-welding-smaw",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "IA: Shielded Metal Arc Welding (SMAW)",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-01",
+   "period": "Week 1",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Discuss the arc welding processes.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-02",
+   "period": "Week 1",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Demonstrate setting-up of welding machine based on required specifications and/or manufacturer's instructions following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-03",
+   "period": "Week 2",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Assemble welding positioner, jigs, and fixtures according to job requirements following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-04",
+   "period": "Week 3",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Differentiate the types of weld joints and procedures.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-05",
+   "period": "Week 3",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Discuss welding codes and standards based on AWS and ASME.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-06",
+   "period": "Week 4",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Distinguish electrodes according to job specifications.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-07",
+   "period": "Week 4",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Distinguish plate welding positions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-08",
+   "period": "Week 5",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Apply plate cutting and edge preparations following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-09",
+   "period": "Week 6",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Distinguish welding defects and inspection methods.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-10",
+   "period": "Week 6",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Explain welding techniques.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-11",
+   "period": "Week 7",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Apply the methods of striking an arc following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-12",
+   "period": "Week 8",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Apply weld beads in flat and horizontal positions following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-13",
+   "period": "Week 9",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Apply weld repairs with safety.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-shielded-metal-arc-welding-smaw-14",
+   "period": "Week 10",
+   "topic": "Shielded Metal Arc Welding (SMAW)",
+   "competency": "Compute the service cost based on the job requirements.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in shielded arc welding works. Demonstrate an understanding of computing cost services.",
+   "performanceStandard": "The learners perform plate cutting and edge preparations. The learners perform Shielded Metal Arc Welding processes and techniques. The learners compute the service cost based on job requirements.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

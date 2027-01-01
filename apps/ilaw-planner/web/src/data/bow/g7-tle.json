@@ -1,0 +1,355 @@
+{
+ "id": "g7-tle",
+ "version": 1,
+ "grade": "Grade 7",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "TLE Grade 7: AFA, FCS, IA",
+ "updated": "April 7, 2026",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g7-tle-01",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss career and business opportunities in agriculture.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-02",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Differentiate agricultural tools, implements, and equipment.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-03",
+   "period": "Term 1, Week 2",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Identify different tools and equipment used in agriculture.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-tle-04",
+   "period": "Term 1, Week 2",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss safety procedures in farm operations.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-05",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss hazards and risks in farm operations.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-06",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Perform agricultural practices in production.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-tle-07",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss care and maintenance of crops.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-08",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Explain farm waste processing.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-09",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Perform basket composting and foliar fertilizer fermentation.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-tle-10",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss harvesting and post-harvesting practices.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-11",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Determine the breeds of farm animals.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-12",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Determine poultry and livestock materials, tools, and equipment and their uses based on industry standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-13",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Illustrate housing requirements for poultry and livestock based on industry standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-14",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss feeding management according to the Philippine National Standard (PNS) for poultry and livestock animals.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-15",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Discuss farm waste management in poultry and livestock production according to Republic Act No 9003 or the Ecological Solid Waste Management Act of 2000.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-16",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Identify products and by products of poultry and livestock production.",
+   "contentStandard": "Demonstrate an understanding of the concepts and skills in agri-crops and animal production.",
+   "performanceStandard": "The learners perform agricultural practices in crop production based on industry standards. The learners illustrate the housing requirements for poultry and livestock based on industry standards.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-tle-17",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Differentiate hospitality and tourism.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-18",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Distinguish the types and forms of tourism and the kinds of tourists.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-19",
+   "period": "Term 2, Week 2",
+   "topic": "Family and Consumer Science",
+   "competency": "Explain the scope of the hospitality industry.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-20",
+   "period": "Term 2, Week 2",
+   "topic": "Family and Consumer Science",
+   "competency": "Identify career and business opportunities in the hotel and tourism industry.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-tle-21",
+   "period": "Term 2, Week 3",
+   "topic": "Family and Consumer Science",
+   "competency": "Examine the issues, challenges, trends, and innovations in the hospitality and tourism industry.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-22",
+   "period": "Term 2, Week 4",
+   "topic": "Family and Consumer Science",
+   "competency": "Discuss the fundamentals of food preparation and service.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-23",
+   "period": "Term 2, Week 5",
+   "topic": "Family and Consumer Science",
+   "competency": "Recognize the seven principles of HACCP in food preparation and service.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-tle-24",
+   "period": "Term 2, Week 6",
+   "topic": "Family and Consumer Science",
+   "competency": "Identify the common tools and equipment used in food preparation and service industry.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-tle-25",
+   "period": "Term 2, Week 7",
+   "topic": "Family and Consumer Science",
+   "competency": "Discuss the care and maintenance of tools and equipment used in food preparation and service industry.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-26",
+   "period": "Term 2, Week 8",
+   "topic": "Family and Consumer Science",
+   "competency": "Demonstrate table napkin folds.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-tle-27",
+   "period": "Term 2, Week 9",
+   "topic": "Family and Consumer Science",
+   "competency": "Discuss the principles of food selections and preparation.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-28",
+   "period": "Term 2, Week 10",
+   "topic": "Family and Consumer Science",
+   "competency": "Convert units of measurement.",
+   "contentStandard": "Demonstrate an understanding of the fundamentals of the hospitality and tourism industry.",
+   "performanceStandard": "The learners apply skills in food preparation and services following safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-29",
+   "period": "Term 3",
+   "topic": "Industrial Arts",
+   "competency": "Discuss the services in industrial arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 9,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-30",
+   "period": "Term 3",
+   "topic": "Industrial Arts",
+   "competency": "Determine career and business opportunities in industrial arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 8,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-31",
+   "period": "Term 3",
+   "topic": "Industrial Arts",
+   "competency": "Discuss the codes and standards for industrial arts services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 8,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-32",
+   "period": "Term 3",
+   "topic": "Industrial Arts",
+   "competency": "Identify the uses and maintenance of hand tools, power tools, instruments, and equipment.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g7-tle-33",
+   "period": "Term 3",
+   "topic": "Industrial Arts",
+   "competency": "Interpret the readings in different measuring instruments.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 8,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-34",
+   "period": "Term 3",
+   "topic": "Industrial Arts",
+   "competency": "Demonstrate measurement and calculations following safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 11,
+   "why": "needs practice or a product"
+  }
+ ]
+}

@@ -1,0 +1,1174 @@
+{
+ "id": "g6-english",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "English"
+ ],
+ "title": "English, Grade 6",
+ "updated": "April 23, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g6-english-01",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-02",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 8 events.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-03",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: flashback.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-04",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: (a) hyperbole; (b) irony.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-05",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: author's purpose, message, target audience.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-06",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: possible ending.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-07",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-08",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-09",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-10",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: learning vicariously from the text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-11",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): inductive-deductive organization (diamond).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-12",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: persuasive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-13",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe; (c) persuade.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-14",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-15",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making generalizations.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-16",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-17",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-18",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying propaganda technique used to persuade audience to further an idea or agenda: (a) name calling or labelling; (b) glittering generalities; (c) transfer.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-19",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: punctuation.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-20",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using general references (print and online): almanac.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-21",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: intransitive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-22",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: perfect: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-23",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using prepositional phrases as adjective (adjectival phrase).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-24",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adverbs: order of adverbs (manner, place, frequency, time, purpose).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-25",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using complement: (a) noun; (b) pronoun; (c) adjective.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-26",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing compound-complex sentences.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-27",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: providing evidence to support information.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-28",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) persuasive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-29",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics; (e) using posture; (f) using proxemics and blocking.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-30",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Create simple survey forms based on purpose: personal data information (print).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-31",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-32",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: analyzing how visual elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-33",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Evaluate cultural appropriateness of visual elements.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-34",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-35",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: video (clip, film, tv ads, slide show, etc.).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-english-36",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: animation (two-dimensional, three-dimensional).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-english-37",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: identifying the author's purpose.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-38",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: analyzing how multimedia elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-39",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: determining ideas that are explicitly used to influence viewers: (a) author's point of view/stand; (b) propaganda technique used.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-40",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Create a multimedia text drawn from multimedia elements learned.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-41",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-42",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 8 events.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-43",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: flashback.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-44",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: irony.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-45",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: author's purpose, message, target audience.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-46",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: possible ending.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-47",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-48",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-49",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-50",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: learning vicariously from the text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-51",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): inductive-deductive organization (diamond).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-52",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: persuasive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-53",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe; (c) persuade.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-54",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-55",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making generalizations.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-56",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-57",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-58",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying propaganda technique used to persuade audience to further an idea or agenda: (a) testimonies/testimonials; (b) plain folks; (c) bandwagon.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-59",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using general references (print and online): Directories (acronyms and abbreviations used by organizations).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-60",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: intransitive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-61",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: perfect: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-62",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using prepositional phrases as adverbs (adverbial phrase).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-63",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using complement: (a) noun; (b) pronoun; (c) adjective.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-64",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing compound-complex sentences.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-65",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: providing evidence to support information.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-66",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) persuasive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-67",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics; (e) using posture; (f) using proxemics and blocking.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-68",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Create simple survey forms based on purpose: (a) open-ended survey forms (print); (b) interview survey forms (oral).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-69",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-70",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: analyzing how visual elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-71",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Evaluate cultural appropriateness of visual elements.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-72",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-73",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: video (clip, film, tv ads, slide show, etc.).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-english-74",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: animation (two-dimensional, three-dimensional).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-english-75",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: identifying the author's purpose.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-76",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: analyzing how multimedia elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-77",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: determining ideas that are explicitly used to influence viewers: (a) author's point of view/stand; (b) propaganda technique used.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-78",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Create a multimedia text drawn from multimedia elements learned.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-79",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-80",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 8 events.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-81",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: flashback.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-82",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: irony.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-83",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: author's purpose, message, target audience.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-84",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: possible ending.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-85",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-86",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-87",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-88",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: learning vicariously from the text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-89",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): inductive-deductive organization (diamond).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-90",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: persuasive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-91",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe; (c) persuade.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-92",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-93",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making generalizations.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-94",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-95",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-96",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying propaganda technique used to persuade audience to further an idea or agenda: (a) fear; (b) half-truths or spin; (c) bad logic/unwarranted extrapolation; (d) card stacking.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-97",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using general references (print and online): handbooks and manuals.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-98",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: intransitive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-99",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: perfect: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-100",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using prepositional phrases as adverbs (adverbial phrase).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-101",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using complement: (a) noun; (b) pronoun; (c) adjective.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g6-english-102",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing compound-complex sentences.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-103",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: providing evidence to support information.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-104",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) persuasive.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-105",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics; (e) using posture; (f) using proxemics and blocking.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-106",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Create simple survey forms based on purpose: online survey forms (digital).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-107",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-108",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: analyzing how visual elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-109",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Evaluate cultural appropriateness of visual elements.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-110",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-english-111",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: video (clip, film, tv ads, slide show, etc.).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-english-112",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: animation (two-dimensional, three-dimensional).",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g6-english-113",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: identifying the author's purpose.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-114",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: analyzing how multimedia elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-english-115",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: determining ideas that are explicitly used to influence viewers: (a) author's point of view/stand; (b) propaganda technique used.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g6-english-116",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Create a multimedia text drawn from multimedia elements learned.",
+   "contentStandard": "The learners demonstrate their word knowledge as used in formal and informal situations; knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; composing and creating text skills; and knowledge of non-verbal cues and propaganda techniques in order to produce culture-based texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts; produce culture-based texts: narrative, expository, and persuasive texts appropriate for their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  }
+ ]
+}

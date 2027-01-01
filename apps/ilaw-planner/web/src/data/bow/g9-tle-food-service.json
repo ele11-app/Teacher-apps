@@ -1,0 +1,156 @@
+{
+ "id": "g9-tle-food-service",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Food Service",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-food-service-01",
+   "period": "Week 1",
+   "topic": "Food Service",
+   "competency": "Discuss the fundamentals of food service.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-service-02",
+   "period": "Week 1",
+   "topic": "Food Service",
+   "competency": "Recognize the attributes of a food service attendant.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-service-03",
+   "period": "Week 2",
+   "topic": "Food Service",
+   "competency": "Explain occupational safety and health standards in food service.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-service-04",
+   "period": "Week 2",
+   "topic": "Food Service",
+   "competency": "Discuss the preparation in the service area.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-service-05",
+   "period": "Week 3",
+   "topic": "Food Service",
+   "competency": "Identify the table implements for table setting.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-service-06",
+   "period": "Week 4",
+   "topic": "Food Service",
+   "competency": "Demonstrate table setting in accordance with industry standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-food-service-07",
+   "period": "Week 4",
+   "topic": "Food Service",
+   "competency": "Execute the sequence of restaurant service following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-food-service-08",
+   "period": "Week 5",
+   "topic": "Food Service",
+   "competency": "Differentiate alcoholic and non-alcoholic beverages.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-service-09",
+   "period": "Week 6",
+   "topic": "Food Service",
+   "competency": "Identify bar tools and equipment.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-service-10",
+   "period": "Week 7",
+   "topic": "Food Service",
+   "competency": "Discuss the types of non-alcoholic beverages.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-service-11",
+   "period": "Week 8",
+   "topic": "Food Service",
+   "competency": "Identify the ingredients used in preparing non-alcoholic beverages.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-service-12",
+   "period": "Week 9",
+   "topic": "Food Service",
+   "competency": "Discuss the mixing methods.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-service-13",
+   "period": "Week 10",
+   "topic": "Food Service",
+   "competency": "Apply the methods of preparing non-alcoholic beverages following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-food-service-14",
+   "period": "Week 10",
+   "topic": "Food Service",
+   "competency": "Conceptualize business ideas.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of food and beverage services. Demonstrate an understanding of the concepts and principles of alcoholic and non alcoholic beverages.",
+   "performanceStandard": "The learners perform basic table setup and sequence of service following the safety precautions. The learners create non-alcoholic beverages following the safety precautions that can be used in generating business.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "id": "g12-tourism-services",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Tourism Services"
+ ],
+ "title": "Tourism Services, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-tourism-services-01",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the scope, types, and history of the travel and tourism industry.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-02",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Explain career opportunities, global, and local trends in tourism services.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-03",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss travel and tourism industry stakeholders and their role.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-04",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss travel intermediaries.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-05",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Design a travel and tour package with itineraries.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-06",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Analyze the legal and ethical considerations in travel service.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-07",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Explain the travel preliminaries.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-08",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the uses and functions of the Global Distribution System used in the tourism industry.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-09",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the process of providing travel service requirements in other travel and tour products.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-10",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate ways of providing solutions and alternatives to address customer concerns.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-11",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the stages involved in processing payments for travel transactions.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-12",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Perform the procedures for providing compensation entitlement to guests affected by flight disruptions.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-13",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the concepts, characteristics of tourism products, and the marketing mix.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-14",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Explain the roles of stakeholders in tourism promotion, trends, and ethical considerations.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-15",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the different sectors of tourism promotion.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-16",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss tourism products and services in tourism promotion.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-17",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss types of tour package.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-18",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate tour packages promotion.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-19",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Perform tourism promotion using promotional tools and techniques.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-20",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate appropriate dealing with customers applying ethical and responsible customer engagement.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-21",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss the health, safety, and security in tourism services.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-22",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Discuss an overview of local guiding services.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-23",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate the characteristics and roles of a tour guide including the Filipino brand of service excellence.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-24",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Differentiate the different types of tourists, the Philippine geography, and its tourism culture.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-25",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate the stages of tour guiding.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-tourism-services-26",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Develop tour commentaries.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-27",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Explain the use of tour logbooks and documents and the importance of tour suppliers.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-tourism-services-28",
+   "period": "",
+   "topic": "Tourism Services",
+   "competency": "Assess risk in tour guiding and implement appropriate procedures in handling unforeseen events.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations. The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel. The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services. The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations. The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox. The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques. Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  }
+ ]
+}

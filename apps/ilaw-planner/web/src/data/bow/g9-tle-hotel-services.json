@@ -1,0 +1,226 @@
+{
+ "id": "g9-tle-hotel-services",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Hotel Services",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-hotel-services-01",
+   "period": "Week 1",
+   "topic": "Hotel Services",
+   "competency": "Discuss the organizational structures of the hotel and their services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-02",
+   "period": "Week 1",
+   "topic": "Hotel Services",
+   "competency": "Discuss career opportunities in the front office.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-03",
+   "period": "Week 2",
+   "topic": "Hotel Services",
+   "competency": "Explain the duties and functions of the front office department.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-04",
+   "period": "Week 2",
+   "topic": "Hotel Services",
+   "competency": "Explain front office operations.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-05",
+   "period": "Week 2",
+   "topic": "Hotel Services",
+   "competency": "Discuss the operational structure of a front office.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-06",
+   "period": "Week 3",
+   "topic": "Hotel Services",
+   "competency": "Discuss the front office personnel's responsibilities, attributes, and skills.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-07",
+   "period": "Week 3",
+   "topic": "Hotel Services",
+   "competency": "Discuss the hotel guest cycle.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-08",
+   "period": "Week 4",
+   "topic": "Hotel Services",
+   "competency": "Explain the importance of occupational safety and health standards in hotels.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-09",
+   "period": "Week 4",
+   "topic": "Hotel Services",
+   "competency": "Perform the hotel reservation following the safety standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-hotel-services-10",
+   "period": "Week 5",
+   "topic": "Hotel Services",
+   "competency": "Discuss the housekeeping organization.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-11",
+   "period": "Week 5",
+   "topic": "Hotel Services",
+   "competency": "Discuss the role and functions of a housekeeping personnel.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-12",
+   "period": "Week 6",
+   "topic": "Hotel Services",
+   "competency": "Discuss career opportunities in the housekeeping department.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-13",
+   "period": "Week 6",
+   "topic": "Hotel Services",
+   "competency": "Discuss the functions of the different housekeeping sections.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-14",
+   "period": "Week 7",
+   "topic": "Hotel Services",
+   "competency": "Classify guest rooms.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-15",
+   "period": "Week 7",
+   "topic": "Hotel Services",
+   "competency": "Familiarize themselves with room status.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-hotel-services-16",
+   "period": "Week 8",
+   "topic": "Hotel Services",
+   "competency": "Explain the standard procedures of hotel housekeeping.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-17",
+   "period": "Week 8",
+   "topic": "Hotel Services",
+   "competency": "Discuss housekeeping tools, supplies, and equipment.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-18",
+   "period": "Week 9",
+   "topic": "Hotel Services",
+   "competency": "Discuss correct handling, storage, and disposal of used chemicals.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-hotel-services-19",
+   "period": "Week 9",
+   "topic": "Hotel Services",
+   "competency": "Recognize the importance of 5R's in waste management.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-hotel-services-20",
+   "period": "Week 10",
+   "topic": "Hotel Services",
+   "competency": "Identify the public area section in housekeeping department.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-hotel-services-21",
+   "period": "Week 10",
+   "topic": "Hotel Services",
+   "competency": "Demonstrate the procedures in maintaining public areas in a hotel.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hotel services. Demonstrate an understanding of the concepts and principles of housekeeping operation.",
+   "performanceStandard": "The learners perform the hotel reservation following standards. The learners perform cleaning and maintaining public areas.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  }
+ ]
+}

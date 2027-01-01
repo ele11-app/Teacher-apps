@@ -1,0 +1,136 @@
+{
+ "id": "g10-tle-computer-systems-servicing",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "ICT: Computer Systems Servicing",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-computer-systems-servicing-01",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss career and business opportunities in computer systems servicing.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-02",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss tools and equipment in computer systems servicing.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-03",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss the parts and functions of the computer system unit.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-04",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss system software, its types, functions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-05",
+   "period": "Week 2",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss application software, its types, and functions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-06",
+   "period": "Week 2",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform computer assembly with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-07",
+   "period": "Week 3",
+   "topic": "Computer Systems Servicing",
+   "competency": "Create bootable device.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-08",
+   "period": "Week 4",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of operating system with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-09",
+   "period": "Week 5",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of drivers, application, and utility software with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-10",
+   "period": "Week 6",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform testing, updating, and checking of peripheral drivers and application software with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-11",
+   "period": "Weeks 7-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairing of the computer system unit with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-systems-servicing-12",
+   "period": "Weeks 9-10",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform computer maintenance with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of career opportunities in computer systems servicing. Demonstrate an understanding of the types and functions of tools and equipment in computer systems servicing. Demonstrate an understanding of the parts of the computer system unit. Demonstrate an understanding of the types and functions of computer software. Demonstrate an understanding of the procedures in setting up computer system.",
+   "performanceStandard": "The learners perform the procedures in assembling and setting up computers with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

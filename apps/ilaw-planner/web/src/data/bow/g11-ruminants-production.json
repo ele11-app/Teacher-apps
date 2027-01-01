@@ -1,0 +1,173 @@
+{
+ "id": "g11-ruminants-production",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Ruminants Production"
+ ],
+ "title": "Ruminants Production, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-ruminants-production-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Ruminants Production",
+   "competency": "Discuss the overview of ruminants production.",
+   "contentStandard": "The learners demonstrate understanding on the overview, occupational safety and health standards, use and maintenance of the different tools, materials, implements, and equipment, housing, fixtures, and facilities, and forage production raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in using and maintaining of different tools, materials, implements, Performance Standard and equipment, farm layout, housing, fixtures and facilities and forage production in raising dairy and meat-type ruminants in following occupational safety and health standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ruminants-production-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Ruminants Production",
+   "competency": "Discuss the use and maintenance of the different tools, materials, implements, and equipment in ruminants production.",
+   "contentStandard": "The learners demonstrate understanding on the overview, occupational safety and health standards, use and maintenance of the different tools, materials, implements, and equipment, housing, fixtures, and facilities, and forage production raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in using and maintaining of different tools, materials, implements, Performance Standard and equipment, farm layout, housing, fixtures and facilities and forage production in raising dairy and meat-type ruminants in following occupational safety and health standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ruminants-production-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Ruminants Production",
+   "competency": "Demonstrate occupational safety and health standards in ruminants production.",
+   "contentStandard": "The learners demonstrate understanding on the overview, occupational safety and health standards, use and maintenance of the different tools, materials, implements, and equipment, housing, fixtures, and facilities, and forage production raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in using and maintaining of different tools, materials, implements, Performance Standard and equipment, farm layout, housing, fixtures and facilities and forage production in raising dairy and meat-type ruminants in following occupational safety and health standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Ruminants Production",
+   "competency": "Discuss the maintenance of housing, fixtures, and facilities for ruminants production based on industry standards.",
+   "contentStandard": "The learners demonstrate understanding on the overview, occupational safety and health standards, use and maintenance of the different tools, materials, implements, and equipment, housing, fixtures, and facilities, and forage production raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in using and maintaining of different tools, materials, implements, Performance Standard and equipment, farm layout, housing, fixtures and facilities and forage production in raising dairy and meat-type ruminants in following occupational safety and health standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ruminants-production-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Ruminants Production",
+   "competency": "Perform forage production for feeding ruminants.",
+   "contentStandard": "The learners demonstrate understanding on the overview, occupational safety and health standards, use and maintenance of the different tools, materials, implements, and equipment, housing, fixtures, and facilities, and forage production raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in using and maintaining of different tools, materials, implements, Performance Standard and equipment, farm layout, housing, fixtures and facilities and forage production in raising dairy and meat-type ruminants in following occupational safety and health standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-06",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Ruminants Production",
+   "competency": "Demonstrate the procedures in silage preparation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in preparation of silage and breeding in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform silage making and breeding in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-07",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Ruminants Production",
+   "competency": "Discuss breeds and selection of stocks in ruminants.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in preparation of silage and breeding in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform silage making and breeding in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ruminants-production-08",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Ruminants Production",
+   "competency": "Perform breeding of ruminants.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in preparation of silage and breeding in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform silage making and breeding in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-09",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Ruminants Production",
+   "competency": "Perform feeding of ruminants.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in feeding and care and management in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform feeding, caring and management in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-10",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Ruminants Production",
+   "competency": "Perform care and management of ruminants with the assistance of license veterinarian or license animal science technician.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in feeding and care and management in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform feeding, caring and management in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-11",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Ruminants Production",
+   "competency": "Perform handling of dairy animals based on industry practices.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in feeding and care and management in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform feeding, caring and management in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-12",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Ruminants Production",
+   "competency": "Apply management practices on rearing dairy-breeder animals.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in feeding and care and management in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform feeding, caring and management in raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-13",
+   "period": "Term 3, Week 5",
+   "topic": "Ruminants Production",
+   "competency": "Apply management practices of meat-type ruminants.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in management practices, pre-selling activities and marketing in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in management practices, pre-selling activities and marketing of raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-14",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Ruminants Production",
+   "competency": "Perform waste disposal management in ruminants production.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in management practices, pre-selling activities and marketing in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in management practices, pre-selling activities and marketing of raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-15",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Ruminants Production",
+   "competency": "Perform marketing of ruminant products.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in management practices, pre-selling activities and marketing in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in management practices, pre-selling activities and marketing of raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ruminants-production-16",
+   "period": "Term 3, Week 10",
+   "topic": "Ruminants Production",
+   "competency": "Perform record management in ruminant's production.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in management practices, pre-selling activities and marketing in raising dairy and meat-type ruminants.",
+   "performanceStandard": "The learners perform activities in management practices, pre-selling activities and marketing of raising dairy and meat-type ruminants in accordance with industry practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

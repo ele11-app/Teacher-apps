@@ -1,0 +1,193 @@
+{
+ "id": "g11-event-management-services",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Event Management Services"
+ ],
+ "title": "Event Management Services, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-event-management-services-01",
+   "period": "Term 1, Weeks 1-4",
+   "topic": "Event Management Services",
+   "competency": "Discuss the history and evolution of event management.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-02",
+   "period": "Term 1, Weeks 5-7",
+   "topic": "Event Management Services",
+   "competency": "Identify career opportunities in events management.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 15,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-event-management-services-03",
+   "period": "Term 1, Week 8",
+   "topic": "Event Management Services",
+   "competency": "Explain the importance of event concepts and themes in preparing an event proposal.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-04",
+   "period": "Term 1, Week 9",
+   "topic": "Event Management Services",
+   "competency": "Prepare a SOAR analysis for the event proposal.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-05",
+   "period": "Term 1, Week 10",
+   "topic": "Event Management Services",
+   "competency": "Prepare a budget allocation for an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-06",
+   "period": "Term 1, Week 11",
+   "topic": "Event Management Services",
+   "competency": "Apply the key elements of event branding in preparing an event proposal.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-event-management-services-07",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Event Management Services",
+   "competency": "Prepare an event proposal based on the client's preference.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-08",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Event Management Services",
+   "competency": "Develop a contingency plan for potential risks in an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-09",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Event Management Services",
+   "competency": "Simulate event proposals and bidding.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-10",
+   "period": "Term 2, Week 7",
+   "topic": "Event Management Services",
+   "competency": "Developing an event program in preparing for an event.",
+   "contentStandard": "The learner demonstrates an understanding of developing event programs and selecting appropriate venues.",
+   "performanceStandard": "The learner applies knowledge on developing event programs and selecting appropriate venues.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-11",
+   "period": "Term 2, Week 8",
+   "topic": "Event Management Services",
+   "competency": "Site a venue selection checklist for events.",
+   "contentStandard": "The learner demonstrates an understanding of developing event programs and selecting appropriate venues.",
+   "performanceStandard": "The learner applies knowledge on developing event programs and selecting appropriate venues.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-12",
+   "period": "Term 2, Week 9",
+   "topic": "Event Management Services",
+   "competency": "Discuss the legal and regulatory requirements of different events.",
+   "contentStandard": "The learner demonstrates an understanding of developing event programs and selecting appropriate venues.",
+   "performanceStandard": "The learner applies knowledge on developing event programs and selecting appropriate venues.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-13",
+   "period": "Term 2, Week 10",
+   "topic": "Event Management Services",
+   "competency": "Explain the ethical considerations in event management.",
+   "contentStandard": "The learner demonstrates an understanding of developing event programs and selecting appropriate venues.",
+   "performanceStandard": "The learner applies knowledge on developing event programs and selecting appropriate venues.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-14",
+   "period": "Term 2, Week 11",
+   "topic": "Event Management Services",
+   "competency": "Develop checklist of legal documents for an event.",
+   "contentStandard": "The learner demonstrates an understanding of developing event programs and selecting appropriate venues.",
+   "performanceStandard": "The learner applies knowledge on developing event programs and selecting appropriate venues.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-15",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Event Management Services",
+   "competency": "Discuss managing contractors for an event.",
+   "contentStandard": "The learners manage an event The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-16",
+   "period": "Term 3, Weeks 3-6",
+   "topic": "Event Management Services",
+   "competency": "Execute an even following contractor.",
+   "contentStandard": "The learners manage an event The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-event-management-services-17",
+   "period": "Term 3, Weeks 7-9",
+   "topic": "Event Management Services",
+   "competency": "Prepare a portfolio of an event.",
+   "contentStandard": "The learners manage an event The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-event-management-services-18",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Event Management Services",
+   "competency": "Manage an event.",
+   "contentStandard": "The learners manage an event The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

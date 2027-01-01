@@ -1,0 +1,165 @@
+{
+ "id": "g12-bakery-operations",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Bakery Operations"
+ ],
+ "title": "Bakery Operations, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-bakery-operations-01",
+   "period": "Week 1",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the overview of the baking industry.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-02",
+   "period": "Week 1",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the fundamentals in baking.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-03",
+   "period": "Week 2",
+   "topic": "Bakery Operations",
+   "competency": "Prepare bread products following safety.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-04",
+   "period": "Week 3",
+   "topic": "Bakery Operations",
+   "competency": "Select appropriate packaging and marketing strategies of bakery products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-05",
+   "period": "Week 4",
+   "topic": "Bakery Operations",
+   "competency": "Explain the fundamentals of pastry making.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-06",
+   "period": "Week 4",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the characteristics of pastries.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-07",
+   "period": "Week 5",
+   "topic": "Bakery Operations",
+   "competency": "Prepare crust, fillings and coating for pastry products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-08",
+   "period": "Week 6",
+   "topic": "Bakery Operations",
+   "competency": "Prepare traditional and contemporary pastry products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-09",
+   "period": "Week 7",
+   "topic": "Bakery Operations",
+   "competency": "Perform costing and marketing of pastry products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-bakery-operations-10",
+   "period": "Week 8",
+   "topic": "Bakery Operations",
+   "competency": "Explain the fundamentals of cake production.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-11",
+   "period": "Week 8",
+   "topic": "Bakery Operations",
+   "competency": "Classify cakes and icing based on ingredients used.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-12",
+   "period": "Week 9",
+   "topic": "Bakery Operations",
+   "competency": "Produce and store cakes following industry standards.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-bakery-operations-13",
+   "period": "Week 10",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the function of petit fours.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-bakery-operations-14",
+   "period": "Week 10",
+   "topic": "Bakery Operations",
+   "competency": "Describe the characteristics of traditional and modern petit fours.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-bakery-operations-15",
+   "period": "Week 11",
+   "topic": "Bakery Operations",
+   "competency": "Produce traditional and modern petit fours.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products. The learners demonstrate understanding of pastry products. The learners demonstrate understanding on cake products. The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads. The learners apply skills in preparing pastry products. The learners apply skills in producing cakes and cake products. The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

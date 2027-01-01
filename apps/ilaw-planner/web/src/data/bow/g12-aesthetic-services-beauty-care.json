@@ -1,0 +1,185 @@
+{
+ "id": "g12-aesthetic-services-beauty-care",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Aesthetic Services - Beauty Care"
+ ],
+ "title": "Aesthetic Services - Beauty Care, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-aesthetic-services-beauty-care-01",
+   "period": "Week 1",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss principles of beauty care services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-02",
+   "period": "Week 1",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss beauty care services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-03",
+   "period": "Week 2",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Explain the importance of understanding the nail anatomy.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-04",
+   "period": "Week 2",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the importance of safety and hygiene practices.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-05",
+   "period": "Week 3",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Perform spa and nail care procedures following industry standards.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-06",
+   "period": "Week 4",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss skincare concepts and safety considerations for skincare services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-07",
+   "period": "Week 5",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss tools, equipment, and products used in skincare services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-08",
+   "period": "Week 6",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Explain the different skincare procedures.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-09",
+   "period": "Week 6",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Perform basic skincare procedures by following safety industry standards.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-10",
+   "period": "Week 7",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss key concepts of makeup services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-11",
+   "period": "Week 7",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the functions of makeup products, tools, and equipment.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-12",
+   "period": "Week 8",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Demonstrate makeup application techniques following safety guidelines in makeup services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-13",
+   "period": "Week 9",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the of basic hairstyling.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-14",
+   "period": "Week 9",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Explain the function and use of hairstyling tools equipment, accessories, and consumables.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-15",
+   "period": "Week 10",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the preparation techniques for hairstyling services.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-16",
+   "period": "Week 10",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Perform hairstyling technique.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-aesthetic-services-beauty-care-17",
+   "period": "Week 11",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the different hairstyling services according to client needs.",
+   "contentStandard": "The learners understand the principles of nail care services. The learners demonstrate an understanding of skincare services. The learners demonstrate an understanding of the basic concepts in makeup services. The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform skincare services. The learners perform simple makeup and special occasion makeup following safety guidelines in makeup services. The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "g11-organic-agriculture-production",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Organic Agriculture Production"
+ ],
+ "title": "Organic Agriculture Production, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-organic-agriculture-production-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Organic Agriculture Production",
+   "competency": "Discuss the overview of Organic Agriculture Production.",
+   "contentStandard": "The learners demonstrate understanding of principles in overview of organic agriculture production, maintenance of farm tools, materials and equipment, establish nursery for organic vegetable production, planting, and harvest and post-harvest handling operation following industry practices.",
+   "performanceStandard": "The learners perform maintenance of farm tools, materials and equipment, nursery establishment, planting operation and harvest and post-harvest handling operation following safety precautions.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-organic-agriculture-production-02",
+   "period": "Term 1, Weeks 4-7",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform maintenance of farm tools, materials, and equipment following safety precautions.",
+   "contentStandard": "The learners demonstrate understanding of principles in overview of organic agriculture production, maintenance of farm tools, materials and equipment, establish nursery for organic vegetable production, planting, and harvest and post-harvest handling operation following industry practices.",
+   "performanceStandard": "The learners perform maintenance of farm tools, materials and equipment, nursery establishment, planting operation and harvest and post-harvest handling operation following safety precautions.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-03",
+   "period": "Term 1, Weeks 8-10",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform nursery operations for organic vegetable production.",
+   "contentStandard": "The learners demonstrate understanding of principles in overview of organic agriculture production, maintenance of farm tools, materials and equipment, establish nursery for organic vegetable production, planting, and harvest and post-harvest handling operation following industry practices.",
+   "performanceStandard": "The learners perform maintenance of farm tools, materials and equipment, nursery establishment, planting operation and harvest and post-harvest handling operation following safety precautions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-04",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform planting operations.",
+   "contentStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices The learners demonstrate understanding of principles in producing organic fertilizer and organic concoctions in accordance with industry practices.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-05",
+   "period": "Term 2, Weeks 4-6",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform harvest and post-harvest handling operations.",
+   "contentStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices The learners demonstrate understanding of principles in producing organic fertilizer and organic concoctions in accordance with industry practices.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-06",
+   "period": "Term 2, Weeks 7-10",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform activities in producing organic fertilizers based on production practices.",
+   "contentStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices The learners demonstrate understanding of principles in producing organic fertilizer and organic concoctions in accordance with industry practices.",
+   "performanceStandard": "",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-07",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform the procedures of producing organic concoctions and extracts based on the Philippine National Standard in organic agriculture.",
+   "contentStandard": "The learners demonstrate understanding of principles in producing organic fertilizer and organic concoctions in accordance with industry practices.",
+   "performanceStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-08",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform activities in raising organic chicken.",
+   "contentStandard": "The learners demonstrate understanding of principles in producing organic fertilizer and organic concoctions in accordance with industry practices.",
+   "performanceStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-09",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform activities in raising organic hogs based on industry practices.",
+   "contentStandard": "The learners demonstrate understanding of principles in raising organic hogs in accordance with industry practices.",
+   "performanceStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-organic-agriculture-production-10",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Organic Agriculture Production",
+   "competency": "Perform activities in raising organic small ruminants.",
+   "contentStandard": "The learners demonstrate understanding principles in raising organic small ruminants in accordance with industry practices.",
+   "performanceStandard": "The learners perform activities in producing organic concoctions and extracts and organic fertilizer in accordance with industry practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

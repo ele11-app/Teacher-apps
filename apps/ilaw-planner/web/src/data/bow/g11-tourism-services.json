@@ -1,0 +1,293 @@
+{
+ "id": "g11-tourism-services",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Tourism Services"
+ ],
+ "title": "Tourism Services, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-tourism-services-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Tourism Services",
+   "competency": "Discuss the scope, types, and history of the travel and tourism industry.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Tourism Services",
+   "competency": "Explain career opportunities, global, and local trends in tourism services.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Tourism Services",
+   "competency": "Discuss travel and tourism industry stakeholders and their role.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Tourism Services",
+   "competency": "Discuss travel intermediaries.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Tourism Services",
+   "competency": "Design a travel and tour package with itineraries.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-06",
+   "period": "Term 1, Week 11",
+   "topic": "Tourism Services",
+   "competency": "Analyze the legal and ethical considerations in travel service.",
+   "contentStandard": "The learners will develop comprehensive travel intermediaries, attractions and activities by proposing well-structured itineraries that showcase the unique offerings of the Philippines at specific destinations.",
+   "performanceStandard": "The learner will design travel intermediaries to promote attractions, tourism, culture and activities of specific places that highlight the Philippines' unique offerings at specific destinations.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-07",
+   "period": "Term 2, Week 1",
+   "topic": "Tourism Services",
+   "competency": "Explain the travel preliminaries.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-08",
+   "period": "Term 2, Week 2",
+   "topic": "Tourism Services",
+   "competency": "Discuss the uses and functions of the Global Distribution System used in the tourism industry.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-09",
+   "period": "Term 2, Week 3",
+   "topic": "Tourism Services",
+   "competency": "Discuss the process of providing travel service requirements in other travel and tour products.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-10",
+   "period": "Term 2, Week 4",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate ways of providing solutions and alternatives to address customer ticket concerns.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-11",
+   "period": "Term 2, Week 5",
+   "topic": "Tourism Services",
+   "competency": "Discuss the stages involved in processing payments for travel transactions.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-12",
+   "period": "Term 2, Week 6",
+   "topic": "Tourism Services",
+   "competency": "Perform the procedures for providing compensation entitlement to guests affected by flight disruptions.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-13",
+   "period": "Term 2, Week 7",
+   "topic": "Tourism Services",
+   "competency": "Discuss the concepts, characteristics of tourism products, and the marketing mix.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-14",
+   "period": "Term 2, Week 8",
+   "topic": "Tourism Services",
+   "competency": "Explain the roles of stakeholders in tourism promotion, trends, and ethical considerations.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-15",
+   "period": "Term 2, Week 9",
+   "topic": "Tourism Services",
+   "competency": "Discuss the different sectors of tourism promotion.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-16",
+   "period": "Term 2, Week 10",
+   "topic": "Tourism Services",
+   "competency": "Discuss tourism products and services in tourism promotion.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-17",
+   "period": "Term 2, Week 11",
+   "topic": "Tourism Services",
+   "competency": "Discuss types of tour package.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-18",
+   "period": "Term 2, Week 11",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate tour packages promotion.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-19",
+   "period": "Term 2, Week 11",
+   "topic": "Tourism Services",
+   "competency": "Perform tourism promotion using promotional tools and techniques.",
+   "contentStandard": "The learner demonstrates solutions and alternatives to address a customer's ticket concerns, integrate the process of ticketing for travel transactions, and performs the procedures for providing compensation entitlements to guests affected by travel disruptions aligned with ASEAN MRA Toolbox The learner understands travel preliminaries, the ticketing process, completing travel service transactions, and crisis management in travel.",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-20",
+   "period": "Term 3, Week 1",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate appropriate dealing with customers applying ethical and responsible customer engagement.",
+   "contentStandard": "The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services.",
+   "performanceStandard": "The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-21",
+   "period": "Term 3, Week 1",
+   "topic": "Tourism Services",
+   "competency": "Discuss the health, safety, and security in tourism services.",
+   "contentStandard": "The learners understand the key concepts of tourism promotions, products and services, tour packages, ways of promoting tourism, dealing with customers, and the health, safety, and security of tourism services.",
+   "performanceStandard": "The learners will be able to develop tour packages, appropriately dealing with customers, in performing product marketing using promotional tools and techniques.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-22",
+   "period": "Term 3, Week 2",
+   "topic": "Tourism Services",
+   "competency": "Discuss an overview of local guiding services.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-23",
+   "period": "Term 3, Week 2",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate the characteristics and roles of a tour guide including the Filipino brand of service excellence.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-24",
+   "period": "Term 3, Week 3",
+   "topic": "Tourism Services",
+   "competency": "Differentiate the different types of tourists, the Philippine geography, and its tourism culture.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-25",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Tourism Services",
+   "competency": "Demonstrate the stages of tour guiding.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-tourism-services-26",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Tourism Services",
+   "competency": "Develop tour commentaries.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-27",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Tourism Services",
+   "competency": "Explain the use of tour logbooks and documents and the importance of tour suppliers.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-tourism-services-28",
+   "period": "Term 3, Week 11",
+   "topic": "Tourism Services",
+   "competency": "Assess risk in tour guiding and implement appropriate procedures in handling unforeseen events.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of local guiding services, tour guiding as a profession, tourism in the Philippines, the different stages of tour guiding, tour documents, logbooks, and suppliers, and Risk Management in Tour Guiding.",
+   "performanceStandard": "Learners show the characteristics and roles of a tour guide, the Filipino brand of service excellence, the stages of tour guiding, and the ability to assess risks in tour guiding and implement appropriate procedures for handling unforeseen events.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

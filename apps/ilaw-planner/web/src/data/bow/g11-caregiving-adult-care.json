@@ -1,0 +1,203 @@
+{
+ "id": "g11-caregiving-adult-care",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Caregiving - Adult Care"
+ ],
+ "title": "Caregiving - Adult Care, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-caregiving-adult-care-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Discuss career opportunities, occupational health, safety policies, and legal and ethical issues of adult care.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-adult-care-02",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Compare therapeutic with non-therapeutic communication.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-adult-care-03",
+   "period": "Term 1, Weeks 6-9",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform infection control techniques in accordance with industry practices.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-04",
+   "period": "Term 1, Weeks 10-11",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Demonstrate first aid and basic life support standards in accordance with Philippine Red Cross procedures.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-05",
+   "period": "Term 1, Weeks 10-11",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Create a caregiving plan using SMARTER (Specific, Measurable, Attainable, Realistic, Time-bound, Evaluate, Re-evaluate) approach.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-06",
+   "period": "Term 2, Week 1",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Discuss the phases of body system in relation to aging process.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-adult-care-07",
+   "period": "Term 2, Week 2",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform the procedure in taking the vital signs.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-08",
+   "period": "Term 2, Week 3",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform feeding techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-09",
+   "period": "Term 2, Week 4",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform basics of toileting and elimination procedure.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-10",
+   "period": "Term 2, Week 5",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform bathing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-11",
+   "period": "Term 2, Week 6",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform perineal/genital care techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-12",
+   "period": "Term 2, Week 7",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform oral care procedure.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-13",
+   "period": "Term 2, Weeks 8-11",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform hospital bed making techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs.",
+   "performanceStandard": "The learners perform taking vital signs.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-14",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform safe ambulation and transfer techniques.",
+   "contentStandard": "",
+   "performanceStandard": "The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-15",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform basic wound care techniques.",
+   "contentStandard": "",
+   "performanceStandard": "The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-16",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform heat/cold therapy techniques.",
+   "contentStandard": "",
+   "performanceStandard": "The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-17",
+   "period": "Term 3, Week 7",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Discuss palliative care.",
+   "contentStandard": "",
+   "performanceStandard": "The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-adult-care-18",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform medication administration assistance.",
+   "contentStandard": "",
+   "performanceStandard": "The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-adult-care-19",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Calculate the service cost in providing caregiving services.",
+   "contentStandard": "",
+   "performanceStandard": "The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

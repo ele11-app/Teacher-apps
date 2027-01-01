@@ -389,6 +389,24 @@ export default function BowPanel(props: Props) {
                     <p className="text-sm text-emerald-900">
                         {hasSource ? 'ILAW also has the DepEd Budget of Work for this class.' : 'ILAW already has the DepEd Budget of Work for this class. Nothing to upload.'}
                     </p>
+                    {offer.length > 4 ? (
+                        <select
+                            className="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm text-stone-900"
+                            value=""
+                            onChange={(e) => {
+                                const d = offer.find((x) => x.id === e.target.value);
+                                if (d) lib.onDeped(d);
+                            }}
+                            aria-label="Choose the DepEd BoW"
+                        >
+                            <option value="">Choose yours ({offer.length})...</option>
+                            {offer.map((d) => (
+                                <option key={d.id} value={d.id}>
+                                    {d.title}
+                                </option>
+                            ))}
+                        </select>
+                    ) : (
                     <div className="flex flex-wrap gap-2">
                         {offer.map((d) => (
                             <button key={d.id} type="button" onClick={() => lib.onDeped(d)} className="rounded-lg bg-navy px-3 py-1.5 text-sm font-semibold text-white">
@@ -396,6 +414,7 @@ export default function BowPanel(props: Props) {
                             </button>
                         ))}
                     </div>
+                    )}
                 </div>
             )}
             {!hasSource && !saved && !offer.length && !busy && (

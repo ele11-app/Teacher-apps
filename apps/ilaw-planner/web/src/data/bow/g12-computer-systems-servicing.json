@@ -1,0 +1,265 @@
+{
+ "id": "g12-computer-systems-servicing",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Computer Systems Servicing"
+ ],
+ "title": "Computer Systems Servicing, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-computer-systems-servicing-01",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss fundamental concepts of computer systems servicing.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-systems-servicing-02",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss elements of computer systems.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-systems-servicing-03",
+   "period": "Week 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform disassembly and assembly of computer hardware.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-04",
+   "period": "Week 2",
+   "topic": "Computer Systems Servicing",
+   "competency": "Create portable bootable device.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-05",
+   "period": "Week 2",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of system software and application software.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-06",
+   "period": "Weeks 3-4",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform computer testing and documentation,.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-07",
+   "period": "Weeks 3-4",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss the concepts of computer network.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-systems-servicing-08",
+   "period": "Weeks 3-4",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform network testing and documentation.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-09",
+   "period": "Week 5",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss the concepts of server management.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-systems-servicing-10",
+   "period": "Week 5",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform server installation.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-11",
+   "period": "Weeks 6-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of Active Directory Domain Services (ADDS).",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-12",
+   "period": "Weeks 6-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of Domain Name System (DNS) services.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-13",
+   "period": "Weeks 6-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation and configuration of Dynamic Host Configuration Protocol (DHCP) services.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-14",
+   "period": "Weeks 6-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation and configuration of File and Storage Services.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-15",
+   "period": "Weeks 6-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation and configuration of web servers Internet Information Services (IIS).",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-16",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of print and document services.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-17",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of remote desktop services.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-18",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairs of computer systems.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-19",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairs of computer network.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-20",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairs of computer server.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-21",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform maintenance of computer systems.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-22",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform maintenance of computer networks.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-23",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform maintenance of computer servers.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-systems-servicing-24",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Prepare documentation and reporting on maintenance of computer systems, servers, and networks.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-systems-servicing-25",
+   "period": "Weeks 9-11",
+   "topic": "Computer Systems Servicing",
+   "competency": "Develop a business plan proposal.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and principles in setting up computer systems. The learners demonstrate an understanding of the principles of setting up a computer network. The learners demonstrate an understanding of principles in setting up computer servers. The learners demonstrate an understanding of the principles of troubleshooting, repairing and maintaining computer systems, network and servers.",
+   "performanceStandard": "The learners perform setting up computer systems, adhering to occupational health and safety standards. The learners perform installation, configuration and testing of computer networks, adhering to occupational health and safety standards. The learners perform the setting up of a computer server. The learners perform the process of troubleshooting, repairing and maintaining computer systems, networks and servers.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "g12-contact-center-services",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Contact Center Services"
+ ],
+ "title": "Contact Center Services, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-contact-center-services-01",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Discuss concepts in contact center industry.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-02",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Discuss the contact center jargons.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-03",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Perform procedures using the tools and equipment in the contact center industry.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-contact-center-services-04",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Discuss common cultural variables.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-05",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Apply the technical aspects of voice for effective communication.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-contact-center-services-06",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Use English colloquialism and idiomatic expressions in communication.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-07",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Perform call listening skills specifically tailored for phone interactions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-contact-center-services-08",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Analyze probing questions specifically tailored for phone transactions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-09",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Discuss the potential products, services, and markets in the contact center industry.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-10",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Perform inbound call simulations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-contact-center-services-11",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Perform outbound call simulations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-contact-center-services-12",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Discuss non-voice products and service handling processes.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-contact-center-services-13",
+   "period": "",
+   "topic": "Contact Center Services",
+   "competency": "Perform non-voice simulations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

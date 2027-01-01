@@ -1,0 +1,1165 @@
+{
+ "id": "g3-filipino",
+ "version": 1,
+ "grade": "Grade 3",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 3",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g3-filipino-01",
+   "period": "Term 1",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-02",
+   "period": "Term 1",
+   "topic": "Salitang madalas gamitin o high frequency words",
+   "competency": "Natutukoy nang wasto ang mga salitang madalas gamitin o high frequency words.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-03",
+   "period": "Term 1",
+   "topic": "Salita na high frequency",
+   "competency": "Nagagamit ang mga salita na high frequency tungkol sa: (a) sarili at bansa; (b) tiyak na paksang may tuon sa nilalaman (hal. sitwasyong pambansa).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-04",
+   "period": "Term 1",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-05",
+   "period": "Term 1",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Natutukoy ang kahulugan ng mga salita ayon sa konteksto: (a) salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: dinaglat; (b) salitang pamalit sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: pamatlig; (c) salitang naglalarawan: ngalan ng tao, bagay, hayop, lugar, at pangyayari; (d) salitang kilos; (e) salitang pangkayarian: pangatnig, pang-angkop.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-06",
+   "period": "Term 1",
+   "topic": "Natutuhang salita",
+   "competency": "Nababasa nang wasto ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-07",
+   "period": "Term 1",
+   "topic": "Natutuhang salita",
+   "competency": "Naisusulat nang maayos at wasto ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-08",
+   "period": "Term 1",
+   "topic": "Salitang-ugat ng mga natutuhang salita na high frequency o madalas gamitin",
+   "competency": "Natutukoy ang salitang-ugat ng mga natutuhang salita na high frequency o madalas gamitin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-09",
+   "period": "Term 1",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Nakikilala ang kahulugan ng mga salita: (a) magkasingkahulugan; (b) magkasalungat.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-10",
+   "period": "Term 1",
+   "topic": "Bahagi ng payak na pangungusap",
+   "competency": "Natutukoy ang mga bahagi ng payak na pangungusap: (a) simuno; (b) panaguri.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-11",
+   "period": "Term 1",
+   "topic": "Sugnay na nakapag-iisa sa tambalang pangungusap",
+   "competency": "Natutukoy ang sugnay na nakapag-iisa sa tambalang pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-12",
+   "period": "Term 1",
+   "topic": "Pananda sa teksto",
+   "competency": "Natutukoy ang mga pananda sa teksto: (a) hudyat ng pag-iisa-isa-paglalarawan; (b) hudyat ng pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-13",
+   "period": "Term 1",
+   "topic": "Tatas (may damdamin at tamang bilis) ang mga pangungusap",
+   "competency": "Nababasa nang may tatas (may damdamin at tamang bilis) ang mga pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-14",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang elemento ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-15",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Natutukoy ang damdamin ng tauhan sa mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-16",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Nakikilala ang katangian ng tauhan at tagpuan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-17",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-18",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naisasaayos ang pagkakasunod-sunod ng lima hanggang anim pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-19",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang sanhi at bunga.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-20",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang posibleng wakas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-21",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Nakabubuod ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-22",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naiuugnay ang sariling karanasan sa kuwento.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-23",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Natutukoy ang nagsasalaysay sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-24",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-25",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Naibibigay ang limang mahahalagang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-26",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Natutukoy ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-27",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Natutukoy ang naglalahad sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-28",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Naibibigay ang mahahalagang impormasyon (paksa, pangunahing idea, sumusuportang detalye).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-29",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Naibibigay ang nais ipabatid ng awtor.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-30",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Natutukoy ang huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan, pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-31",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Naibibigay ang kongklusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-32",
+   "period": "Term 1",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkal",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon, at pangyayaring pangkalikasan sa bansa: Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-33",
+   "period": "Term 1",
+   "topic": "Magagalang na pananalita sa pagbati at ekspresyon sa iba't ibang sitwasyon",
+   "competency": "Nagagamit ang magagalang na pananalita sa pagbati at ekspresyon sa iba't ibang sitwasyon: wikang ginagamit sa pakikipag-usap sa paaralan (academic language).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-34",
+   "period": "Term 1",
+   "topic": "Salita na high frequency at mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salita na high frequency at mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA) sa pagbuo ng maikling talata.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-35",
+   "period": "Term 1",
+   "topic": "Maikling talatang naglalarawan ng karanasan",
+   "competency": "Nakabubuo ng maikling talatang naglalarawan ng karanasan tungkol sa: (a) sarili at bansa; (b) tiyak na paksang may tuon sa nilalaman.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g3-filipino-36",
+   "period": "Term 1",
+   "topic": "Maikling talata gamit ang payak at tambalang pangungusap",
+   "competency": "Nakabubuo ng maikling talata gamit ang payak at tambalang pangungusap sa pagpapahayag ng reaksiyon sa mga pangyayari sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-37",
+   "period": "Term 1",
+   "topic": "Maikling talata",
+   "competency": "Nakabubuo ng maikling talata sa pagpapahayag ng reaksiyon sa paksa, pangunahing idea at sumusuportang detalye sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-38",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo",
+   "competency": "Nakabubuod ng tekstong naratibo.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-39",
+   "period": "Term 1",
+   "topic": "Idea",
+   "competency": "Nakapagpapahayag ng idea batay sa huwaran ng organisasyon ng tekstong impormatibo: (a) pag-iisa-isa-paglalarawan; (b) pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-40",
+   "period": "Term 2",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-41",
+   "period": "Term 2",
+   "topic": "Nang wasto ang mga salitang madalas gamitin o high frequency words",
+   "competency": "Natutukoy ang nang wasto ang mga salitang madalas gamitin o high frequency words.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-42",
+   "period": "Term 2",
+   "topic": "Salita na high frequency",
+   "competency": "Nagagamit ang mga salita na high frequency tungkol sa: (a) sarili at bansa; (b) tiyak na paksang may tuon sa nilalaman (hal. sitwasyong pambansa).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-43",
+   "period": "Term 2",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-44",
+   "period": "Term 2",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Natutukoy ang kahulugan ng mga salita ayon sa konteksto: (a) salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: dinaglat; (b) salitang naglalarawan: sa paraan, panahon, at pinangyarihan ng kilos; (c) salitang pangkayarian: pangatnig, pang-angkop, pang-ukol.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-45",
+   "period": "Term 2",
+   "topic": "Natutuhang salita",
+   "competency": "Nababasa nang wasto ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-46",
+   "period": "Term 2",
+   "topic": "Natutuhang salita",
+   "competency": "Naisusulat nang maayos at wasto ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-47",
+   "period": "Term 2",
+   "topic": "Salitang-ugat ng mga natutuhang salita na high frequency o madalas gamitin",
+   "competency": "Natutukoy ang salitang-ugat ng mga natutuhang salita na high frequency o madalas gamitin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-48",
+   "period": "Term 2",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Nakikilala ang kahulugan ng mga salita: (a) magkasingkahulugan; (b) magkasalungat.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-49",
+   "period": "Term 2",
+   "topic": "Sugnay na nakapag-iisa sa tambalang pangungusap",
+   "competency": "Natutukoy ang sugnay na nakapag-iisa sa tambalang pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-50",
+   "period": "Term 2",
+   "topic": "Pananda sa teksto",
+   "competency": "Natutukoy ang mga pananda sa teksto: (a) hudyat ng pag-iisa-isa-paglalarawan; (b) hudyat ng pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-51",
+   "period": "Term 2",
+   "topic": "Tatas (may damdamin at tamang bilis) ang mga pangungusap",
+   "competency": "Nababasa nang may tatas (may damdamin at tamang bilis) ang mga pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-52",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang elemento ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-53",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Natutukoy ang damdamin ng tauhan sa mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-54",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Nakikilala ang katangian ng tauhan at tagpuan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-55",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-56",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naisasaayos ang pagkakasunod-sunod ng anim na pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-57",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang sanhi at bunga.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-58",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang posibleng wakas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-59",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Nakabubuod ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-60",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naiuugnay ang sariling karanasan sa kuwento.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-61",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Natutukoy ang nagsasalaysay sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-62",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-63",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang lima hanggang anim na mahahalagang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-64",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Natutukoy ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-65",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Natutukoy ang naglalahad sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-66",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang mahahalagang impormasyon (paksa, pangunahing idea, sumusuportang detalye).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-67",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang nais ipabatid ng awtor.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-68",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Natutukoy ang huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan, pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-69",
+   "period": "Term 2",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang kongklusyon: Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-70",
+   "period": "Term 2",
+   "topic": "Magagalang na pananalita sa pagbati at ekspresyon sa iba't ibang sitwasyon",
+   "competency": "Nagagamit ang magagalang na pananalita sa pagbati at ekspresyon sa iba't ibang sitwasyon: wikang ginagamit sa pakikipag-usap sa paaralan (academic language).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-71",
+   "period": "Term 2",
+   "topic": "Salita na high frequency at mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salita na high frequency at mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA) sa pagbuo ng maikling talata.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-72",
+   "period": "Term 2",
+   "topic": "Maikling talata gamit ang tambalang pangungusap na naglalarawan ng karanasan",
+   "competency": "Nakabubuo ng maikling talata gamit ang tambalang pangungusap na naglalarawan ng karanasan tungkol sa: (a) sarili at bansa; (b) tiyak na paksang may tuon sa nilalaman.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g3-filipino-73",
+   "period": "Term 2",
+   "topic": "Maikling talata",
+   "competency": "Nakabubuo ng maikling talata sa pagpapahayag ng reaksiyon sa mga suliranin sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-74",
+   "period": "Term 2",
+   "topic": "Maikling talata",
+   "competency": "Nakabubuo ng maikling talata sa pagpapahayag ng reaksiyon sa paksa, pangunahing idea, sumusuportang detalye at suliranin sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-75",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo",
+   "competency": "Nakabubuod ng tekstong naratibo.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-76",
+   "period": "Term 2",
+   "topic": "Idea",
+   "competency": "Nakapagpapahayag ng idea batay sa huwaran ng organisasyon ng tekstong impormatibo: (a) pag-iisa-isa-paglalarawan; (b) pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-77",
+   "period": "Term 3",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-78",
+   "period": "Term 3",
+   "topic": "Sight words na kabilang sa Filipino",
+   "competency": "Natutukoy ang sight words na kabilang sa Filipino.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-79",
+   "period": "Term 3",
+   "topic": "Salitang madalas gamitin o high frequency words",
+   "competency": "Natutukoy nang wasto ang mga salitang madalas gamitin o high frequency words.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-80",
+   "period": "Term 3",
+   "topic": "Salita na high frequency",
+   "competency": "Nagagamit ang mga salita na high frequency tungkol sa: (a) sarili at bansa; (b) tiyak na paksang may tuon sa nilalaman (hal. sitwasyong pambansa).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-81",
+   "period": "Term 3",
+   "topic": "Salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-82",
+   "period": "Term 3",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Natutukoy ang kahulugan ng mga salita ayon sa konteksto: (a) salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar, at pangyayari: dinaglat; (b) salitang naglalarawan: sa paraan, panahon, at pinangyarihan ng kilos; (c) salitang pangkayarian: pangatnig, pang-angkop, pang-ukol.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-83",
+   "period": "Term 3",
+   "topic": "Natutuhang salita",
+   "competency": "Nababasa nang wasto ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-84",
+   "period": "Term 3",
+   "topic": "Natutuhang salita",
+   "competency": "Naisusulat nang maayos at wasto ang mga natutuhang salita.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-85",
+   "period": "Term 3",
+   "topic": "Salitang-ugat ng mga natutuhang salita na high frequency o madalas gamitin",
+   "competency": "Natutukoy ang salitang-ugat ng mga natutuhang salita na high frequency o madalas gamitin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-86",
+   "period": "Term 3",
+   "topic": "Kahulugan ng mga salita",
+   "competency": "Nakikilala ang kahulugan ng mga salita: denotasyon (b) konotasyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-filipino-87",
+   "period": "Term 3",
+   "topic": "Hugnayang pangungusap",
+   "competency": "Natutukoy ang hugnayang pangungusap batay sa mga panandang nag-uugnay sa sugnay na nakapag-iisa.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-filipino-88",
+   "period": "Term 3",
+   "topic": "Pananda sa teksto",
+   "competency": "Natutukoy ang mga pananda sa teksto: (a) hudyat ng pag-iisa-isa-paglalarawan; (b) hudyat ng pagsusunod-sunod; (c) pagpapaliwanag.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-filipino-89",
+   "period": "Term 3",
+   "topic": "Tatas (may damdamin at tamang bilis) ang mga pangungusap",
+   "competency": "Nababasa nang may tatas (may damdamin at tamang bilis) ang mga pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-90",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang elemento ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-91",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Natutukoy ang damdamin ng tauhan sa mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-92",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Nakikilala ang katangian ng tauhan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-93",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-94",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naisasaayos ang pagkakasunod-sunod ng anim hanggang pitong pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-95",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang sanhi at bunga.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-96",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang posibleng wakas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-97",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Nakabubuod ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-98",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naiuugnay ang sariling karanasan sa kuwento.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-99",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Natutukoy ang nagsasalaysay sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-100",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong naratibo (kuwentong pambata, kuwentong-bayan, pabula, alamat, at parabula mula sa Banal na Aklat): Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-101",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang anim na mahahalagang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-102",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Natutukoy ang suliranin at solusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-103",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Natutukoy ang naglalahad sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-104",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang mahahalagang impormasyon (paksa, pangunahing idea, sumusuportang detalye).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-105",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang nais ipabatid ng awtor.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-106",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Natutukoy ang huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan, pagsusunod-sunod, pagpapaliwanag.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-107",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang kongklusyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-108",
+   "period": "Term 3",
+   "topic": "Pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikas",
+   "competency": "Nauunawaan ang pinakinggan o binasang tekstong impormatibo (patalastas, babala, balita, ulat-panahon/pangyayaring pangkalikasan, grap at mapa na ginagamit sa bansa): Naibibigay ang mensahe ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-109",
+   "period": "Term 3",
+   "topic": "Magagalang na pananalita sa pagbati at ekspresyon sa iba't ibang sitwasyon",
+   "competency": "Nagagamit ang magagalang na pananalita sa pagbati at ekspresyon sa iba't ibang sitwasyon: wikang ginagamit sa pakikipag-usap sa paaralan (academic language).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-110",
+   "period": "Term 3",
+   "topic": "Salita na high frequency at mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA)",
+   "competency": "Nagagamit ang mga salita na high frequency at mga salitang may tiyak na tuong pangnilalaman (GMRC at MAKABANSA) sa pagbuo ng maikling talata.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-filipino-111",
+   "period": "Term 3",
+   "topic": "Maikling talata gamit ang tambalan at hugnayang pangungusap na naglalarawan ng karanasan",
+   "competency": "Nakabubuo ng maikling talata gamit ang tambalan at hugnayang pangungusap na naglalarawan ng karanasan tungkol sa: (a) sarili at bansa; (b) tiyak na paksang may tuon sa nilalaman.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g3-filipino-112",
+   "period": "Term 3",
+   "topic": "Maikling talata",
+   "competency": "Nakabubuo ng maikling talata sa pagpapahayag ng reaksiyon sa mga tema at suliranin sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-113",
+   "period": "Term 3",
+   "topic": "Maikling talata",
+   "competency": "Nakabubuo ng maikling talata sa pagpapahayag ng reaksiyon sa paksa, pangunahing idea, sumusuportang detalye at suliranin sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-114",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo",
+   "competency": "Nakabubuod ng tekstong naratibo.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-filipino-115",
+   "period": "Term 3",
+   "topic": "Idea",
+   "competency": "Nakapagpapahayag ng idea batay sa huwaran ng organisasyon ng tekstong impormatibo: pag-iisa-isa-paglalarawan (b) pagsusunod-sunod.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagbigkas at pag-aaral ng mga tunog at salita tungo sa papaunlad na kasanayang panggramatika, pag-unawa at pagsusuri ng tekstong naratibo at impormatibo na magiging daan sa pagbuo ng mga tambalan at hugnayang pangungusap at teksto tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa pagbigkas ng mga salita, pagbasa ng mga pangungusap nang may kawastuhan, katatasan at tamang ekspresyon tungkol sa sarili at bansa na ginagamit sa pang-araw-araw na paksa at sitwasyon. Nagiging daan din ito sa pagbuo ng tekstong naratibo at impormatibo sa pagpapahayag ng idea at karanasan gamit ang mga natutuhan sa gramatika.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  }
+ ]
+}

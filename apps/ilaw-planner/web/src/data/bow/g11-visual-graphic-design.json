@@ -1,0 +1,174 @@
+{
+ "id": "g11-visual-graphic-design",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Visual Graphic Design"
+ ],
+ "title": "Visual Graphic Design, Grade 11",
+ "updated": "June 19, 2026",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-visual-graphic-design-01",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of visual graphic design.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-02",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss trends in visual graphic designing.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-03",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of creating logo designs.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-04",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Create logo designs.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-05",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of print media design.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-06",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Create print media designs.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-07",
+   "period": "Term 1",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of user experience (UX) design.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-08",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Visual Graphic Design",
+   "competency": "Create User Experience (UX) design.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-09",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of visual graphic design.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-10",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Visual Graphic Design",
+   "competency": "Create User Interface (UI) designs.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-11",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of product packaging design.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-12",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Visual Graphic Design",
+   "competency": "Create product packaging design.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-13",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Visual Graphic Design",
+   "competency": "Discuss the fundamental principles of booths and product window/ display design.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-visual-graphic-design-14",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Visual Graphic Design",
+   "competency": "Create 2D booth and product window/ display designs.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-15",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Visual Graphic Design",
+   "competency": "Create 2D booth and product window/ display designs.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-visual-graphic-design-16",
+   "period": "Term 3, Week 10",
+   "topic": "Visual Graphic Design",
+   "competency": "Compute for design costs in visual graphics design.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

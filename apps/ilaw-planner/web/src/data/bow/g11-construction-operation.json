@@ -1,0 +1,194 @@
+{
+ "id": "g11-construction-operation",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Construction Operation"
+ ],
+ "title": "Construction Operation, Grade 11",
+ "updated": "June 19, 2026",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-construction-operation-01",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Discuss overview in masonry.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-construction-operation-02",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Discuss masonry materials, tools and equipment.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-construction-operation-03",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Perform procedure in site preparations.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-04",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Perform procedure in excavation for foundation works.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-05",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in formworks preparation.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-06",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in re-bars preparation.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-07",
+   "period": "Term 1",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in scaffoldings preparation.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in masonry.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-08",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in preparing concrete for pouring.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing masonry works.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-09",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in backfilling and compaction.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing masonry works.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-10",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in laying block/ bricks.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing masonry works.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-11",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Construction Operation",
+   "competency": "Perform procedures in plastering concrete surfaces.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing masonry works.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-12",
+   "period": "Term 2, Weeks 9-11",
+   "topic": "Construction Operation",
+   "competency": "Perform pre-cast balusters and handrails installation.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing masonry works.",
+   "performanceStandard": "The learners perform masonry works based on industry and safety standards.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-13",
+   "period": "Term 3, Week 1",
+   "topic": "Construction Operation",
+   "competency": "Prepare common plumbing materials, tools and equipment for installation.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing plumbing works.",
+   "performanceStandard": "The learners perform plumbing works based on industry and safety standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-construction-operation-14",
+   "period": "Term 3, Weeks 2-4",
+   "topic": "Construction Operation",
+   "competency": "Perform plumbing installation based on lay-out plan.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing plumbing works.",
+   "performanceStandard": "The learners perform plumbing works based on industry and safety standards.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-15",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Construction Operation",
+   "competency": "Perform piping joints and connections based on job specifications.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in performing plumbing works.",
+   "performanceStandard": "The learners perform plumbing works based on industry and safety standards.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-16",
+   "period": "Term 3, Week 8",
+   "topic": "Construction Operation",
+   "competency": "Discuss the basic concept of construction management.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in basic construction management.",
+   "performanceStandard": "The learners perform project cost and estimates for basic construction services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-construction-operation-17",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Construction Operation",
+   "competency": "Perform basic project cost and estimates for construction services.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in basic construction management.",
+   "performanceStandard": "The learners perform project cost and estimates for basic construction services.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-construction-operation-18",
+   "period": "Term 3, Week 11",
+   "topic": "Construction Operation",
+   "competency": "Simulate basic cost and estimates for basic construction projects.",
+   "contentStandard": "Demonstrate an understanding of concepts and principles in basic construction management.",
+   "performanceStandard": "The learners perform project cost and estimates for basic construction services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

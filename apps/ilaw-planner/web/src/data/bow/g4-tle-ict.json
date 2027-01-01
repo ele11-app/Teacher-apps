@@ -1,0 +1,114 @@
+{
+ "id": "g4-tle-ict",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "EPP",
+  "Edukasyong Pantahanan at Pangkabuhayan"
+ ],
+ "title": "EPP Grade 4: ICT",
+ "updated": "April 7, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g4-tle-ict-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Information and Communications Technology",
+   "competency": "Naipaliliwanag ang kahalagahan ng computer at iba pang computing device.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan, bahagi, at basic operation ng computer. Naipamamalas ang pag-unawa sa digital health and wellness at online security and safety.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Information and Communications Technology",
+   "competency": "Natatalakay ang mga bahagi at gamit ng computer at peripherals nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan, bahagi, at basic operation ng computer. Naipamamalas ang pag-unawa sa digital health and wellness at online security and safety.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Information and Communications Technology",
+   "competency": "Natatalakay ang basic computer operations.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan, bahagi, at basic operation ng computer. Naipamamalas ang pag-unawa sa digital health and wellness at online security and safety.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Information and Communications Technology",
+   "competency": "Natatalakay ang wastong posisyon, layo, at oras sa paggamit ng computer at iba pang computing devices.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan, bahagi, at basic operation ng computer. Naipamamalas ang pag-unawa sa digital health and wellness at online security and safety.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Naipaliliwanag ang mga panuntunang pangkaligtasan sa paggamit ng Internet.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan, bahagi, at basic operation ng computer. Naipamamalas ang pag-unawa sa digital health and wellness at online security and safety.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-06",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Information and Communications Technology",
+   "competency": "Nakagagawa ng word document.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa paggamit ng productivity software.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-07",
+   "period": "Term 2, Weeks 4-6",
+   "topic": "Information and Communications Technology",
+   "competency": "Nakagagawa ng presentation document.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa paggamit ng productivity software.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-08",
+   "period": "Term 2, Weeks 7-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Naakagagawa ng desktop publishing document.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa paggamit ng productivity software.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng iba't ibang dokumento gamit ang computing devices at productivity tools.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-09",
+   "period": "Term 3, Weeks 1-4",
+   "topic": "Information and Communications Technology",
+   "competency": "Nakagagawa ng spreadsheet document.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa paggamit ng productivity software.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng algorithm at basic process flow chart bilang bahagi ng block coding.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-ict-10",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Information and Communications Technology",
+   "competency": "Nakagagawa ng algorithm para sa mga gawaing pang-araw-araw.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa paggamit ng productivity software.",
+   "performanceStandard": "Ang mga mag-aaral ay nakagagawa ng algorithm at basic process flow chart bilang bahagi ng block coding.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "id": "g11-ships-catering-services",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Ships Catering Services"
+ ],
+ "title": "Ships Catering Services, Grade 11",
+ "updated": "",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-ships-catering-services-01",
+   "period": "Term 1, Week 1",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the regulatory bodies and conventions in the shipping industry.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-02",
+   "period": "Term 1, Week 2",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the stressors and emotional challenges of seafarers.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-03",
+   "period": "Term 1, Week 3",
+   "topic": "Ships Catering Services",
+   "competency": "Identify the career paths and their roles in the ship's catering services.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-ships-catering-services-04",
+   "period": "Term 1, Week 4",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the types of vessels, their parts, and the terminologies used for ship navigation and direction.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-05",
+   "period": "Term 1, Week 4",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the history of catering practices in maritime contexts and ship's catering operations.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-06",
+   "period": "Term 1, Week 5",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the cultural diversity in the ship's catering.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-07",
+   "period": "Term 1, Week 5",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss ships galley personnel.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-08",
+   "period": "Term 1, Week 6",
+   "topic": "Ships Catering Services",
+   "competency": "Explain the importance of HACCP, OSH, and MLC 2006 aboard vessels.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-09",
+   "period": "Term 1, Week 6",
+   "topic": "Ships Catering Services",
+   "competency": "Explain the importance of Marine Pollution (MARPOL) regulations in protecting the marine environment from ship-generated waste.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-10",
+   "period": "Term 1, Week 7",
+   "topic": "Ships Catering Services",
+   "competency": "Identify the special areas under MARPOL Annex and the garbage disposal procedures.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-ships-catering-services-11",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Ships Catering Services",
+   "competency": "Demonstrate waste disposal practices in compliance with MARPOL regulations to ensure environmental sustainability.",
+   "contentStandard": "The learners demonstrate comprehensive knowledge and understanding of the international and national maritime regulatory frameworks, environmental sustainability protocols, cultural diversity, and the organizational structure and operations of shipboard catering services.",
+   "performanceStandard": "The learners independently demonstrate waste disposal practices in compliance with MARPOL regulations.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-12",
+   "period": "Term 1, Week 9",
+   "topic": "Ships Catering Services",
+   "competency": "Explain the importance of ship provisioning and the roles of ship chandlers in ensuring the efficient supply of provisions for maritime operations.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-13",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the process and importance of receiving, inspecting and storing of provisions and supplies.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-14",
+   "period": "Term 1, Week 10",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the types of mess halls.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-15",
+   "period": "Term 2, Week 1",
+   "topic": "Ships Catering Services",
+   "competency": "Apply the steps in the mess hall table setting.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-16",
+   "period": "Term 2, Week 2",
+   "topic": "Ships Catering Services",
+   "competency": "Apply the steps in providing food service in mess halls.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-17",
+   "period": "Term 2, Week 3",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the importance of replenishing the pantry area.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-18",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Ships Catering Services",
+   "competency": "Demonstrate good housekeeping onboard the vessels.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-19",
+   "period": "Term 2, Week 5",
+   "topic": "Ships Catering Services",
+   "competency": "Compare the types of cabins based on purpose, size, and amenities.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-20",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Ships Catering Services",
+   "competency": "Apply the procedures and standards for cabin housekeeping services.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-21",
+   "period": "Term 2, Week 7",
+   "topic": "Ships Catering Services",
+   "competency": "Apply cleaning techniques for public areas.",
+   "contentStandard": "The learners demonstrate an understanding of ship provisioning and storage, mess hall operations, pantry and housekeeping management, and sanitation practices onboard vessels.",
+   "performanceStandard": "The learners perform food service in various mess hall settings, replenishing pantry items, and carrying out housekeeping procedures in cabins and public areas in accordance with industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-22",
+   "period": "Term 2, Week 8",
+   "topic": "Ships Catering Services",
+   "competency": "Explain the significance of victualing of maritime operations.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-23",
+   "period": "Term 2, Week 8",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the considerations of menu planning.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-24",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Ships Catering Services",
+   "competency": "Perform quantification and reduction of recipes for meal preparations.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-25",
+   "period": "Term 3, Week 1",
+   "topic": "Ships Catering Services",
+   "competency": "Analyze the functions of galley in maritime operations.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-26",
+   "period": "Term 3, Week 1",
+   "topic": "Ships Catering Services",
+   "competency": "Describe different galley layouts based on operational efficiency and safety.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-ships-catering-services-27",
+   "period": "Term 3, Week 1",
+   "topic": "Ships Catering Services",
+   "competency": "Identify the tools and equipment used in catering operations aboard ships.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-ships-catering-services-28",
+   "period": "Term 3, Weeks 2-3",
+   "topic": "Ships Catering Services",
+   "competency": "Perform methods of cooking based on the planned menu.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental principles of victualing (budgeting and consumption management) and galley and catering operations.",
+   "performanceStandard": "The learners apply the methods and techniques in preparing the menu in accordance with industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-ships-catering-services-29",
+   "period": "Term 3, Week 5",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the fundamentals in baking.",
+   "contentStandard": "The learners demonstrate an understanding on production of bakery and pastry products.",
+   "performanceStandard": "The learners prepare and present a range of bread and pastry products in accordance with industry standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-30",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Ships Catering Services",
+   "competency": "Prepare bread products following safety.",
+   "contentStandard": "The learners demonstrate an understanding on production of bakery and pastry products.",
+   "performanceStandard": "The learners prepare and present a range of bread and pastry products in accordance with industry standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-31",
+   "period": "Term 3, Week 7",
+   "topic": "Ships Catering Services",
+   "competency": "Discuss the characteristics of pastries.",
+   "contentStandard": "The learners demonstrate an understanding on production of bakery and pastry products.",
+   "performanceStandard": "The learners prepare and present a range of bread and pastry products in accordance with industry standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-ships-catering-services-32",
+   "period": "Term 3, Weeks 8-11",
+   "topic": "Ships Catering Services",
+   "competency": "Prepare crust, fillings and coating for pastry products.",
+   "contentStandard": "The learners demonstrate an understanding on production of bakery and pastry products.",
+   "performanceStandard": "The learners prepare and present a range of bread and pastry products in accordance with industry standard.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  }
+ ]
+}

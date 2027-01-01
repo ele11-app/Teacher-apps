@@ -1,0 +1,104 @@
+{
+ "id": "g7-tle-ict",
+ "version": 1,
+ "grade": "Grade 7",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "TLE Grade 7: ICT",
+ "updated": "April 7, 2026",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g7-tle-ict-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Information and Communications Technology",
+   "competency": "Analyze the various sectors of ICT and evaluate the potential career and business prospects relevant to their future career choices.",
+   "contentStandard": "Demonstrate an understanding of ICT sectors, as well as the potential career and business opportunities these sectors offer in relation to their chosen career in the future.",
+   "performanceStandard": "The learners convert number systems in practical scenarios.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-ict-02",
+   "period": "Term 1, Weeks 4-7",
+   "topic": "Information and Communications Technology",
+   "competency": "Discuss the emerging trends and issues in ICT.",
+   "contentStandard": "Demonstrate an understanding of ICT sectors, as well as the potential career and business opportunities these sectors offer in relation to their chosen career in the future.",
+   "performanceStandard": "The learners convert number systems in practical scenarios.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-ict-03",
+   "period": "Term 1, Weeks 8-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Discuss the qualities of successful entrepreneurs in the field of ICT.",
+   "contentStandard": "Demonstrate an understanding of ICT sectors, as well as the potential career and business opportunities these sectors offer in relation to their chosen career in the future.",
+   "performanceStandard": "The learners convert number systems in practical scenarios.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-ict-04",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Information and Communications Technology",
+   "competency": "Discuss Occupational Safety and Health (OSH) standards in ICT environments.",
+   "contentStandard": "Demonstrate an understanding of the Occupational Safety and Health (OSH) standards in ICT environments. Demonstrate an understanding of the computer number systems. Demonstrate an understanding of conversion of computer number systems.",
+   "performanceStandard": "The learners convert number systems in practical scenarios.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-ict-05",
+   "period": "Term 2, Weeks 4-7",
+   "topic": "Information and Communications Technology",
+   "competency": "Differentiate the various computer number systems.",
+   "contentStandard": "Demonstrate an understanding of the Occupational Safety and Health (OSH) standards in ICT environments. Demonstrate an understanding of the computer number systems. Demonstrate an understanding of conversion of computer number systems.",
+   "performanceStandard": "The learners convert number systems in practical scenarios.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g7-tle-ict-06",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Apply conversion of computer number systems.",
+   "contentStandard": "Demonstrate an understanding of the Occupational Safety and Health (OSH) standards in ICT environments. Demonstrate an understanding of the computer number systems. Demonstrate an understanding of conversion of computer number systems.",
+   "performanceStandard": "The learners convert number systems in practical scenarios.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-tle-ict-07",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Information and Communications Technology",
+   "competency": "Create word documents with page breaks, auto tables of contents, mail merge, and references.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform the utilization of productivity tools in a safe and responsible manner.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-tle-ict-08",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Information and Communications Technology",
+   "competency": "Create presentations with a master slide, motion paths, hyperlinks, and action buttons.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform the utilization of productivity tools in a safe and responsible manner.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g7-tle-ict-09",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Create spreadsheets with conditional formatting and data analysis.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform the utilization of productivity tools in a safe and responsible manner.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  }
+ ]
+}

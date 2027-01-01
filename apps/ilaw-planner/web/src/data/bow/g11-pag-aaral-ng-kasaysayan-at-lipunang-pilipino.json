@@ -1,0 +1,203 @@
+{
+ "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Pag-aaral ng Kasaysayan at Lipunang Pilipino"
+ ],
+ "title": "Pag-aaral ng Kasaysayan at Lipunang Pilipino, Grade 11",
+ "updated": "",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "",
+   "competency": "Natatalakay ang kahulugan at katuturan ng kamalayang pangkasaysayan.",
+   "contentStandard": "Naipamamalas ang mapanuring pag-unawa at pagpapahalaga sa pagkahubog ng kamalayang pangkasaysayan at ugnayan ng heograpiya sa pagkakakilanlang Pilipino.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nagpapamalas ng kamalayang pangkasaysayan na angkop sa kontekstong lokal at sariling karanasan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "",
+   "competency": "Nasusuri ang ugnayan ng heograpiya at kultura sa kamalayang pangkasaysayan gamit ang piling mga pamayanan (hal.",
+   "contentStandard": "Naipamamalas ang mapanuring pag-unawa at pagpapahalaga sa pagkahubog ng kamalayang pangkasaysayan at ugnayan ng heograpiya sa pagkakakilanlang Pilipino.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nagpapamalas ng kamalayang pangkasaysayan na angkop sa kontekstong lokal at sariling karanasan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "",
+   "competency": "Naiuugnay ang mga kultura at kamalayang pangkasaysayan sa sariling konteksto at karanasan.",
+   "contentStandard": "Naipamamalas ang mapanuring pag-unawa at pagpapahalaga sa pagkahubog ng kamalayang pangkasaysayan at ugnayan ng heograpiya sa pagkakakilanlang Pilipino.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nagpapamalas ng kamalayang pangkasaysayan na angkop sa kontekstong lokal at sariling karanasan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "",
+   "competency": "Nasusuri ang umiiral na paniniwala at pananampalataya ng kalinangang Pilipino mula sa lipunang barangay.",
+   "contentStandard": "Naipamamalas ang mapanuring pag-unawa at pagpapahalaga sa pagkahubog ng kamalayang pangkasaysayan at ugnayan ng heograpiya sa pagkakakilanlang Pilipino.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nagpapamalas ng kamalayang pangkasaysayan na angkop sa kontekstong lokal at sariling karanasan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "",
+   "competency": "Naiuugnay ang personal at panlipunang paniniwala at pananampalataya sa kamalayang pangkasaysayan.",
+   "contentStandard": "Naipamamalas ang mapanuring pag-unawa at pagpapahalaga sa pagkahubog ng kamalayang pangkasaysayan at ugnayan ng heograpiya sa pagkakakilanlang Pilipino.",
+   "performanceStandard": "Nakapagsasagawa ng proyektong nagpapamalas ng kamalayang pangkasaysayan na angkop sa kontekstong lokal at sariling karanasan.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-06",
+   "period": "Term 2, Week 1",
+   "topic": "",
+   "competency": "Naipaliliwanag ang kahulugan at katuturan ng pakikibaka bilang salik sa pag-usbong ng kamalayang Pilipino.",
+   "contentStandard": "Naipamamalas ang masusing pag-unawa sa iba't ibang anyo ng pakikibaka bilang salik sa pag-usbong at pagpapatibay ng kamalayang Pilipino.",
+   "performanceStandard": "Nakapagpapahayag ng paninindigan (hal. posisyong papel o pahayag adbokasiya) na nagsusuri sa karanasan ng mga Pilipino laban sa iba't ibang anyo ng opresyon.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-07",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "",
+   "competency": "Nasusuri ang mga kolektibong karanasan ng pakikibaka laban sa mga dayuhan gamit ang piling kaso (cases) sa kasaysayan.",
+   "contentStandard": "Naipamamalas ang masusing pag-unawa sa iba't ibang anyo ng pakikibaka bilang salik sa pag-usbong at pagpapatibay ng kamalayang Pilipino.",
+   "performanceStandard": "Nakapagpapahayag ng paninindigan (hal. posisyong papel o pahayag adbokasiya) na nagsusuri sa karanasan ng mga Pilipino laban sa iba't ibang anyo ng opresyon.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-08",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "",
+   "competency": "Natataya ang bunga ng mga kilusang panlipunan tulad ng kilusang agraryo, propaganda, at himagsikan sa pagsusulong ng kamalayang Pilipino.",
+   "contentStandard": "Naipamamalas ang masusing pag-unawa sa iba't ibang anyo ng pakikibaka bilang salik sa pag-usbong at pagpapatibay ng kamalayang Pilipino.",
+   "performanceStandard": "Nakapagpapahayag ng paninindigan (hal. posisyong papel o pahayag adbokasiya) na nagsusuri sa karanasan ng mga Pilipino laban sa iba't ibang anyo ng opresyon.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-09",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "",
+   "competency": "Nasusuri ang kolektibong karanasan ng pakikiangkop sa panahon ng pagsasarili gamit ang piling kaso (cases).",
+   "contentStandard": "Naipamamalas ang masusing pag-unawa sa iba't ibang anyo ng pakikibaka bilang salik sa pag-usbong at pagpapatibay ng kamalayang Pilipino.",
+   "performanceStandard": "Nakapagpapahayag ng paninindigan (hal. posisyong papel o pahayag adbokasiya) na nagsusuri sa karanasan ng mga Pilipino laban sa iba't ibang anyo ng opresyon.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-10",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "",
+   "competency": "Natataya ang bunga ng pakikiangkop ng mga Pilipino sa pagsulong ng kamalayang Pilipino.",
+   "contentStandard": "Naipamamalas ang masusing pag-unawa sa iba't ibang anyo ng pakikibaka bilang salik sa pag-usbong at pagpapatibay ng kamalayang Pilipino.",
+   "performanceStandard": "Nakapagpapahayag ng paninindigan (hal. posisyong papel o pahayag adbokasiya) na nagsusuri sa karanasan ng mga Pilipino laban sa iba't ibang anyo ng opresyon.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-11",
+   "period": "Term 2, Week 10",
+   "topic": "",
+   "competency": "Naiuugnay ang personal sa pangkalahatang karanasan ng pakikibaka at pakikiangkop.",
+   "contentStandard": "Naipamamalas ang masusing pag-unawa sa iba't ibang anyo ng pakikibaka bilang salik sa pag-usbong at pagpapatibay ng kamalayang Pilipino.",
+   "performanceStandard": "Nakapagpapahayag ng paninindigan (hal. posisyong papel o pahayag adbokasiya) na nagsusuri sa karanasan ng mga Pilipino laban sa iba't ibang anyo ng opresyon.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-12",
+   "period": "Term 3, Week 1",
+   "topic": "",
+   "competency": "Natatalakay ang mga konseptong kaugnay ng likás-kayang pag-unlad.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-13",
+   "period": "Term 3, Week 2",
+   "topic": "",
+   "competency": "Nasusuri ang mga opisyal na dokumentong nagsusulong ng likás-kayang pag-unlad.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-14",
+   "period": "Term 3, Week 3",
+   "topic": "",
+   "competency": "Nasusuri ang mga piling programang panlipunang nagsusulong ng likás-kayang pag-unlad.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-15",
+   "period": "Term 3, Week 4",
+   "topic": "",
+   "competency": "Napahahalagahan ang likás-kayang pag-unlad bilang pundasyon ng pagsasakatuparan ng katarungang panlipunan.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-16",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "",
+   "competency": "Natatalakay ang mga kaisipang kaugnay sa pagkamamamayan.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-17",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "",
+   "competency": "Nasusuri ang pangkalahatang karapatan at tungkulin ng mamamayan sa pagtatamo ng pambansang kaunlaran.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-18",
+   "period": "Term 3, Week 9",
+   "topic": "",
+   "competency": "Nakapagsasagawa ng mga hakbang ng pakikiisa tungo sa pambansang kaunlaran.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino-19",
+   "period": "Term 3, Week 10",
+   "topic": "",
+   "competency": "Napahahalagahan ang bahagi ng bawat mamamayan sa pagtatamo ng pambansang kaunlaran.",
+   "contentStandard": "Naipamamalas ang kritikal na pagsusuri at pagpapahalaga sa kamalayang panlikás-kayang pag-unlad na tumutugon sa pangangailangang panlipunan, gayundin ang malalim na pagsusuri at pagpapahalaga sa kamalayan sa pagkamamayang Pilipino at global tungo sa pagiging mapanagutan at aktibong mamamayan ng bansa at daigdig.",
+   "performanceStandard": "Nakabubuo ng angkop na panukalang proyektong pangkomunidad bilang adbokasiya sa mga kasalukuyang plano ng pag-unlad tungo sa pagtatamo ng kolektibong pangarap ng sambayanang Pilipino.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

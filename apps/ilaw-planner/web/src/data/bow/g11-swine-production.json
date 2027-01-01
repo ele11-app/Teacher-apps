@@ -1,0 +1,163 @@
+{
+ "id": "g11-swine-production",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Swine Production"
+ ],
+ "title": "Swine Production, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-swine-production-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Swine Production",
+   "competency": "Discuss the overview of Swine Production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-swine-production-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Swine Production",
+   "competency": "Identify the different tools, materials, and equipment in swine production and its functions in accordance with the industry standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-swine-production-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Swine Production",
+   "competency": "Perform waste management in swine production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Swine Production",
+   "competency": "Design housing based on the selected stage of swine production.",
+   "contentStandard": "The learners demonstrate an understanding in swine housing, breed selection, and breeding management for efficient and sustainable production of industry standards.",
+   "performanceStandard": "The learners perform breeding management of sows and boars according to industry standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-swine-production-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Swine Production",
+   "competency": "Identify the breeds of swines and consideration for breed selection in the Philippines.",
+   "contentStandard": "The learners demonstrate an understanding in swine housing, breed selection, and breeding management for efficient and sustainable production of industry standards.",
+   "performanceStandard": "The learners perform breeding management of sows and boars according to industry standards.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-swine-production-06",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Swine Production",
+   "competency": "Perform breeding management of sows and boars.",
+   "contentStandard": "The learners demonstrate an understanding in swine housing, breed selection, and breeding management for efficient and sustainable production of industry standards.",
+   "performanceStandard": "The learners perform breeding management of sows and boars according to industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-07",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Swine Production",
+   "competency": "Perform health and care management on the different stages of swine production.",
+   "contentStandard": "The learners demonstrate an understanding of health and care management practices across the stages of swine production.",
+   "performanceStandard": "The learners perform health and care management on the different stages of swine production according to industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-08",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Swine Production",
+   "competency": "Perform farrowing care activities.",
+   "contentStandard": "The learners demonstrate an understanding of health and care management practices across the stages of swine production.",
+   "performanceStandard": "The learners perform health and care management on the different stages of swine production according to industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-09",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Swine Production",
+   "competency": "Discuss lactating management practices of sows and suckling.",
+   "contentStandard": "The learners demonstrate an understanding of health and care management practices across the stages of swine production.",
+   "performanceStandard": "The learners perform health and care management on the different stages of swine production according to industry standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-swine-production-10",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Swine Production",
+   "competency": "Manage weaning of piglets.",
+   "contentStandard": "The learners demonstrate an understanding of health and care management practices across the stages of swine production.",
+   "performanceStandard": "The learners perform health and care management on the different stages of swine production according to industry standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-swine-production-11",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Swine Production",
+   "competency": "Perform proper care and management of growing and finishing phase of pigs.",
+   "contentStandard": "The learners demonstrate an understanding of health and care management practices across the stages of swine production.",
+   "performanceStandard": "The learners perform health and care management on the different stages of swine production according to industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-12",
+   "period": "Term 3, Weeks 3-6",
+   "topic": "Swine Production",
+   "competency": "Perform health management in swine production with the supervision of veterinarians.",
+   "contentStandard": "The learners demonstrate an understanding of Health Management, Record Keeping, Harvesting and post-harvest Management and Marketing in swine production in compliance with industry requirements.",
+   "performanceStandard": "The learners perform health management, harvesting and post harvesting, record keeping and marketing in swine production according to industry standard.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-13",
+   "period": "Term 3, Week 7",
+   "topic": "Swine Production",
+   "competency": "Record activities in swine production.",
+   "contentStandard": "The learners demonstrate an understanding of Health Management, Record Keeping, Harvesting and post-harvest Management and Marketing in swine production in compliance with industry requirements.",
+   "performanceStandard": "The learners perform health management, harvesting and post harvesting, record keeping and marketing in swine production according to industry standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-swine-production-14",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Swine Production",
+   "competency": "Perform harvesting and post-harvesting activities of swine production.",
+   "contentStandard": "The learners demonstrate an understanding of Health Management, Record Keeping, Harvesting and post-harvest Management and Marketing in swine production in compliance with industry requirements.",
+   "performanceStandard": "The learners perform health management, harvesting and post harvesting, record keeping and marketing in swine production according to industry standard.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-swine-production-15",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Swine Production",
+   "competency": "Perform marketing in swine production.",
+   "contentStandard": "The learners demonstrate an understanding of Health Management, Record Keeping, Harvesting and post-harvest Management and Marketing in swine production in compliance with industry requirements.",
+   "performanceStandard": "The learners perform health management, harvesting and post harvesting, record keeping and marketing in swine production according to industry standard.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

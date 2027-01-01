@@ -1,0 +1,223 @@
+{
+ "id": "g11-driving-and-automotive-servicing",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Driving and Automotive Servicing"
+ ],
+ "title": "Driving and Automotive Servicing, Grade 11",
+ "updated": "May 21, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-driving-and-automotive-servicing-01",
+   "period": "Term 1, Week 1",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Discuss the overview of driving vehicles.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-02",
+   "period": "Term 1, Week 2",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Identify traffic laws/rules and regulations.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-03",
+   "period": "Term 1, Week 3",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Identify appropriate responses to road emergencies.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-04",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Demonstrate the role of service personnel in moving and positioning light vehicles.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-05",
+   "period": "Term 1, Week 6",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Identify the type of vehicle and the appropriate maintenance according to specifications and power source.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-06",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Perform the procedures of operating vehicle lifting and support equipment in servicing vehicles.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-07",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Perform driving procedures for light vehicles.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of driving a light vehicle.",
+   "performanceStandard": "The learners perform procedures for moving and positioning vehicles, operating vehicle lifting and support equipment, and driving light vehicles, employing appropriate safety precautions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-08",
+   "period": "Term 2, Week 1",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Discuss the pre-delivery inspection (PDI) in automotive servicing.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-09",
+   "period": "Term 2, Week 2",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Identify required items for pre-delivery inspection (PDI) service.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-10",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Perform the pre-delivery inspection procedures.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-11",
+   "period": "Term 2, Week 5",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Discuss the periodic maintenance services (PMS) for vehicle component parts (engine).",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-12",
+   "period": "Term 2, Week 6",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Explore career and business opportunities for periodic maintenance services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-13",
+   "period": "Term 2, Week 7",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Discuss the latest trends and advanced technology for PMS.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-14",
+   "period": "Term 2, Week 8",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Identify required items for PMS of vehicle component parts (engine).",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-15",
+   "period": "Term 2, Weeks 9-11",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Perform the procedure of periodic maintenance servicing for vehicle component parts (engine).",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of pre-delivery inspection (PDI) in automotive servicing.",
+   "performanceStandard": "The learners perform procedures of pre-delivery inspection in automotive servicing employing appropriate safety precautions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-16",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Explain the operating principles of vehicle components parts.",
+   "contentStandard": "Demonstrate an understanding of the concepts of automotive periodic maintenance services (PMS) for the vehicle's component parts (drive train, brake system, suspension system, and steering system).",
+   "performanceStandard": "The learners perform automotive periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system) by employing appropriate safety precautions and conduct vehicle release and service cost calculations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-17",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Discuss the periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system).",
+   "contentStandard": "Demonstrate an understanding of the concepts of automotive periodic maintenance services (PMS) for the vehicle's component parts (drive train, brake system, suspension system, and steering system).",
+   "performanceStandard": "The learners perform automotive periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system) by employing appropriate safety precautions and conduct vehicle release and service cost calculations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-18",
+   "period": "Term 3, Week 5",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Identify required items for periodic maintenance service on the vehicle.",
+   "contentStandard": "Demonstrate an understanding of the concepts of automotive periodic maintenance services (PMS) for the vehicle's component parts (drive train, brake system, suspension system, and steering system).",
+   "performanceStandard": "The learners perform automotive periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system) by employing appropriate safety precautions and conduct vehicle release and service cost calculations.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-19",
+   "period": "Term 3, Weeks 6-8",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Perform the procedure of periodic maintenance servicing for vehicle component parts (drive train, brake system, suspension system, and steering system).",
+   "contentStandard": "Demonstrate an understanding of the concepts of automotive periodic maintenance services (PMS) for the vehicle's component parts (drive train, brake system, suspension system, and steering system).",
+   "performanceStandard": "The learners perform automotive periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system) by employing appropriate safety precautions and conduct vehicle release and service cost calculations.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-20",
+   "period": "Term 3, Week 9",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Discuss vehicle releasing procedures of the vehicle.",
+   "contentStandard": "Demonstrate an understanding of the concepts of automotive periodic maintenance services (PMS) for the vehicle's component parts (drive train, brake system, suspension system, and steering system).",
+   "performanceStandard": "The learners perform automotive periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system) by employing appropriate safety precautions and conduct vehicle release and service cost calculations.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-driving-and-automotive-servicing-21",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Driving and Automotive Servicing",
+   "competency": "Calculate service cost for PMS.",
+   "contentStandard": "Demonstrate an understanding of the concepts of automotive periodic maintenance services (PMS) for the vehicle's component parts (drive train, brake system, suspension system, and steering system).",
+   "performanceStandard": "The learners perform automotive periodic maintenance services (PMS) for the vehicle component parts (drive train, brake system, suspension system, and steering system) by employing appropriate safety precautions and conduct vehicle release and service cost calculations.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

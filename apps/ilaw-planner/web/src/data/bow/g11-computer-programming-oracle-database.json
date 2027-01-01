@@ -1,0 +1,254 @@
+{
+ "id": "g11-computer-programming-oracle-database",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Computer Programming - Oracle Database"
+ ],
+ "title": "Computer Programming - Oracle Database, Grade 11",
+ "updated": "",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-computer-programming-oracle-database-01",
+   "period": "Term 1, Week 1",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Discuss fundamental concepts and components of Oracle Database system.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-02",
+   "period": "Term 1, Week 2",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Discuss installation procedure of IDE for Oracle Database.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-03",
+   "period": "Term 1, Week 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Construct basic SQL syntax.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-04",
+   "period": "Term 1, Week 4",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply LIMIT rows syntax retrieved by a query.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-05",
+   "period": "Term 1, Week 5",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply SORT rows syntax retrieved by a query.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-06",
+   "period": "Term 1, Week 6",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply single row functions.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-07",
+   "period": "Term 1, Week 7",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply multiple row functions.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-08",
+   "period": "Term 1, Week 8",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply JOIN syntax in retrieving and displaying from multiple tables.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-09",
+   "period": "Term 1, Week 9",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply subqueries for complex data retrieval and manipulation.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-10",
+   "period": "Term 1, Week 10",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply substitution variables in SQL.",
+   "contentStandard": "The learners demonstrate an understanding of concepts and components of database management systems and use of SQL basic syntax for data manipulation.",
+   "performanceStandard": "The learners execute basic SQL syntax for data manipulation.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-11",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply DML commands in manipulating data for table attributes.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-12",
+   "period": "Term 2, Week 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Create tables for managing data.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-13",
+   "period": "Term 2, Week 4",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply constraint commands for data validation.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-14",
+   "period": "Term 2, Week 5",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply VIEW syntax in accessing specific data.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-15",
+   "period": "Term 2, Week 6",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply database object functions for storing or referencing data.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-16",
+   "period": "Term 2, Week 7",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply database control in managing user access.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-17",
+   "period": "Term 2, Week 8",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply SET operators in data manipulation.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-18",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Execute GROUP BY clause commands for data manipulation.",
+   "contentStandard": "The learners demonstrate an understanding of Data Manipulation Language (DML) commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "performanceStandard": "The learners apply DML commands in creating and managing database using constraints, views, database objects, managing user access roles and set operators to combine query results.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-19",
+   "period": "Term 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Perform connection of PL to SQL for program application.",
+   "contentStandard": "The learners demonstrate an understanding in connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "performanceStandard": "The learners create an application by connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-20",
+   "period": "Term 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply SQL syntax to programming.net or Java for storing or retrieval of data.",
+   "contentStandard": "The learners demonstrate an understanding in connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "performanceStandard": "The learners create an application by connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-21",
+   "period": "Term 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Evaluate bugs using exception handling in programming.net or Java for debugging process.",
+   "contentStandard": "The learners demonstrate an understanding in connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "performanceStandard": "The learners create an application by connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-22",
+   "period": "Term 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply store procedures on PL/SQL.",
+   "contentStandard": "The learners demonstrate an understanding in connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "performanceStandard": "The learners create an application by connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-23",
+   "period": "Term 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Create the PL/SQL code framework.",
+   "contentStandard": "The learners demonstrate an understanding in connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "performanceStandard": "The learners create an application by connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-oracle-database-24",
+   "period": "Term 3",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply the advanced interface methods on PL/SQL framework.",
+   "contentStandard": "The learners demonstrate an understanding in connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "performanceStandard": "The learners create an application by connecting programming language (PL) to a SQL database, effectively performing Create, Read, Update and Delete (CRUD) operations.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  }
+ ]
+}

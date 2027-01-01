@@ -1,0 +1,263 @@
+{
+ "id": "g11-hairdressing-services",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Hairdressing Services"
+ ],
+ "title": "Hairdressing Services, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-hairdressing-services-01",
+   "period": "Term 1, Week 1",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the concept of hairdressing.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-02",
+   "period": "Term 1, Week 2",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the fundamentals of hairdressing.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-03",
+   "period": "Term 1, Week 3",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the theory & chemistry of hair.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-04",
+   "period": "Term 1, Week 4",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the proper handling of chemicals, tools, materials, and equipment used in hairdressing.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-05",
+   "period": "Term 1, Week 5",
+   "topic": "Hairdressing Services",
+   "competency": "Perform pre and post-hair services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hairdressing-services-06",
+   "period": "Term 1, Week 6",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the steps of client consultation for haircutting services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-07",
+   "period": "Term 1, Week 7",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the characteristics and procedures of the different haircutting techniques.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-08",
+   "period": "Term 1, Week 8",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss haircutting materials, tools, equipment, and use.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-09",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Hairdressing Services",
+   "competency": "Apply haircutting techniques and aftercare services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting.",
+   "performanceStandard": "The learners perform haircutting techniques.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hairdressing-services-10",
+   "period": "Term 2, Week 1",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the principles of hair treatment.",
+   "contentStandard": "The learners perform hair treatment following the quality standards of hairdressing The learner demonstrates an understanding of the principles of hair treatments.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-11",
+   "period": "Term 2, Week 2",
+   "topic": "Hairdressing Services",
+   "competency": "Differentiate hair treatment products and services.",
+   "contentStandard": "The learners perform hair treatment following the quality standards of hairdressing The learner demonstrates an understanding of the principles of hair treatments.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-12",
+   "period": "Term 2, Week 3",
+   "topic": "Hairdressing Services",
+   "competency": "Identify different treatment tools and equipment needed.",
+   "contentStandard": "The learners perform hair treatment following the quality standards of hairdressing The learner demonstrates an understanding of the principles of hair treatments.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-hairdressing-services-13",
+   "period": "Term 2, Weeks 4-6",
+   "topic": "Hairdressing Services",
+   "competency": "Perform hair treatment procedures.",
+   "contentStandard": "The learners perform hair treatment following the quality standards of hairdressing The learner demonstrates an understanding of the principles of hair treatments.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hairdressing-services-14",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Hairdressing Services",
+   "competency": "Plan follow-up services for clients.",
+   "contentStandard": "The learners perform hair treatment following the quality standards of hairdressing The learner demonstrates an understanding of the principles of hair treatments.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-15",
+   "period": "Term 2, Week 9",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the importance of hair bleaching and coloring.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-16",
+   "period": "Term 2, Week 10",
+   "topic": "Hairdressing Services",
+   "competency": "Explain factors to consider in applying hair color.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-17",
+   "period": "Term 2, Week 11",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the different hair-coloring techniques.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-18",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Hairdressing Services",
+   "competency": "Perform procedures of hair bleaching and coloring.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hairdressing-services-19",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Hairdressing Services",
+   "competency": "Perform aftercare services.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hairdressing-services-20",
+   "period": "Term 3, Week 6",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the principles of hair perming and rebonding.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-21",
+   "period": "Term 3, Week 7",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the effects of rebonding and perming products.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-22",
+   "period": "Term 3, Week 8",
+   "topic": "Hairdressing Services",
+   "competency": "Identify tools, materials, and equipment used in perming and rebonding.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-hairdressing-services-23",
+   "period": "Term 3, Week 9",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the factors to consider in applying hair perming and rebonding.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hairdressing-services-24",
+   "period": "Term 3, Week 10",
+   "topic": "Hairdressing Services",
+   "competency": "Conduct pre-assessment procedures in rebonding and perming.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hairdressing-services-25",
+   "period": "Term 3, Week 11",
+   "topic": "Hairdressing Services",
+   "competency": "Explain aftercare services.",
+   "contentStandard": "The learner demonstrates an understanding of the principles of hair bleaching and coloring.",
+   "performanceStandard": "The learners perform bleaching and coloring services following the quality standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "g11-carpentry",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Carpentry"
+ ],
+ "title": "Carpentry, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-carpentry-01",
+   "period": "Term 1, Week 1",
+   "topic": "Carpentry",
+   "competency": "Identify principles of structural carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-carpentry-02",
+   "period": "Term 1, Weeks 2-4",
+   "topic": "Carpentry",
+   "competency": "Prepare tools, equipment, consumables and PPEs used in structural carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Carpentry",
+   "competency": "Discuss specifications and tolerance in structural carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Carpentry",
+   "competency": "Discuss the purpose of structural carpentry temporary structures.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-05",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Carpentry",
+   "competency": "Perform basic 4-corner batter board set up.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-06",
+   "period": "Term 2, Week 1",
+   "topic": "Carpentry",
+   "competency": "Discuss importance and applications of formworks.",
+   "contentStandard": "Understand procedures in formworks preparations in rough carpentry.",
+   "performanceStandard": "The learners perform procedures in wooden foundation and column formworks with safety.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-07",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Carpentry",
+   "competency": "Prepare tools, materials and equipment in wooden formwork.",
+   "contentStandard": "Understand procedures in formworks preparations in rough carpentry.",
+   "performanceStandard": "The learners perform procedures in wooden foundation and column formworks with safety.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-08",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Carpentry",
+   "competency": "Perform working drawing plan for wooden form.",
+   "contentStandard": "Understand procedures in formworks preparations in rough carpentry.",
+   "performanceStandard": "The learners perform procedures in wooden foundation and column formworks with safety.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-09",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Carpentry",
+   "competency": "Prepare wooden foundation and column form for fabrication.",
+   "contentStandard": "Understand procedures in formworks preparations in rough carpentry.",
+   "performanceStandard": "The learners perform procedures in wooden foundation and column formworks with safety.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-10",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Carpentry",
+   "competency": "Apply wooden foundation and column form process.",
+   "contentStandard": "Understand procedures in formworks preparations in rough carpentry.",
+   "performanceStandard": "The learners perform procedures in wooden foundation and column formworks with safety.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-11",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Carpentry",
+   "competency": "Strip/disassembly column form.",
+   "contentStandard": "Understand procedures in formworks preparations in rough carpentry.",
+   "performanceStandard": "The learners perform procedures in wooden foundation and column formworks with safety.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-carpentry-12",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Carpentry",
+   "competency": "Perform operations for walling works.",
+   "contentStandard": "Demonstrate an understanding of concepts in carpentry.",
+   "performanceStandard": "The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-13",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Carpentry",
+   "competency": "Apply flooring installation procedures.",
+   "contentStandard": "Demonstrate an understanding of concepts in carpentry.",
+   "performanceStandard": "The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-14",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Carpentry",
+   "competency": "Perform doors, windows, and trim installation.",
+   "contentStandard": "Demonstrate an understanding of concepts in carpentry.",
+   "performanceStandard": "The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-15",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Carpentry",
+   "competency": "Perform operations for roofing works.",
+   "contentStandard": "Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-16",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Carpentry",
+   "competency": "Perform process in ceiling works.",
+   "contentStandard": "Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-carpentry-17",
+   "period": "Term 3, Week 11",
+   "topic": "Carpentry",
+   "competency": "Perform build – in cabinet fabrication.",
+   "contentStandard": "Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

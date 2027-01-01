@@ -1,0 +1,173 @@
+{
+ "id": "g11-poultry-production-chicken",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Poultry Production - Chicken"
+ ],
+ "title": "Poultry Production - Chicken, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-poultry-production-chicken-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Discuss the overview of poultry production-chicken.",
+   "contentStandard": "The learners demonstrate understanding on the overview of poultry production-chicken, pre-operational activities, farm input requirements, and maintenance of farm facilities for poultry production-chicken.",
+   "performanceStandard": "The learners perform pre-operational activities and maintenance of farm facilities in poultry production-chicken in accordance with Occupational Safety and Health Standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-poultry-production-chicken-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform pre-operational activities in poultry production chicken in accordance with the Environmental Compliance Certificate.",
+   "contentStandard": "The learners demonstrate understanding on the overview of poultry production-chicken, pre-operational activities, farm input requirements, and maintenance of farm facilities for poultry production-chicken.",
+   "performanceStandard": "The learners perform pre-operational activities and maintenance of farm facilities in poultry production-chicken in accordance with Occupational Safety and Health Standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Discuss farm inputs in poultry production-chicken.",
+   "contentStandard": "The learners demonstrate understanding on the overview of poultry production-chicken, pre-operational activities, farm input requirements, and maintenance of farm facilities for poultry production-chicken.",
+   "performanceStandard": "The learners perform pre-operational activities and maintenance of farm facilities in poultry production-chicken in accordance with Occupational Safety and Health Standards.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-poultry-production-chicken-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform maintenance of the poultry house and facilities according to ethical and standard practices.",
+   "contentStandard": "The learners demonstrate understanding on the overview of poultry production-chicken, pre-operational activities, farm input requirements, and maintenance of farm facilities for poultry production-chicken.",
+   "performanceStandard": "The learners perform pre-operational activities and maintenance of farm facilities in poultry production-chicken in accordance with Occupational Safety and Health Standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform flock selection and culling of chicken.",
+   "contentStandard": "The learners demonstrate understanding on the overview of poultry production-chicken, pre-operational activities, farm input requirements, and maintenance of farm facilities for poultry production-chicken.",
+   "performanceStandard": "The learners perform pre-operational activities and maintenance of farm facilities in poultry production-chicken in accordance with Occupational Safety and Health Standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-06",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Discuss health and care management in poultry production -chicken.",
+   "contentStandard": "The learners demonstrate understanding the principles in poultry breeds and strain in the Philippines and health and care management in poultry production-chicken.",
+   "performanceStandard": "The learners perform flock selection and culling, brooding of chicks and beak trimming in accordance with Animal Welfare Act.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-poultry-production-chicken-07",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform brooding of chicks.",
+   "contentStandard": "The learners demonstrate understanding the principles in poultry breeds and strain in the Philippines and health and care management in poultry production-chicken.",
+   "performanceStandard": "The learners perform flock selection and culling, brooding of chicks and beak trimming in accordance with Animal Welfare Act.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-08",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform beak trimming following Animal Welfare Act.",
+   "contentStandard": "The learners demonstrate understanding the principles in poultry breeds and strain in the Philippines and health and care management in poultry production-chicken.",
+   "performanceStandard": "The learners perform flock selection and culling, brooding of chicks and beak trimming in accordance with Animal Welfare Act.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-09",
+   "period": "Term 2, Weeks 7-10",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform growing of chicken-broilers/layers.",
+   "contentStandard": "The learners demonstrate understanding the principles in poultry breeds and strain in the Philippines and health and care management in poultry production-chicken.",
+   "performanceStandard": "The learners perform flock selection and culling, brooding of chicks and beak trimming in accordance with Animal Welfare Act.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-10",
+   "period": "Term 3, Week 1",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Discuss pre-laying and laying activities of ready-to-lay pullets.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-poultry-production-chicken-11",
+   "period": "Term 3, Week 2",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Discuss breeding activities according to the enterprise production requirements.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-poultry-production-chicken-12",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform harvest and post-harvest of eggs according to standard procedure.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-13",
+   "period": "Term 3, Week 5",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Discuss the harvesting and post-harvesting activities of broiler.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-poultry-production-chicken-14",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform dressing of chicken.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-15",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Perform marketing of poultry product based on market demand.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-poultry-production-chicken-16",
+   "period": "Term 3, Week 10",
+   "topic": "Poultry Production - Chicken",
+   "competency": "Evaluate records of poultry products for the expansion of production.",
+   "contentStandard": "The learners demonstrate understanding the principle in growing of broilers and layers, pre-laying and laying activities of ready to lay-pullets, poultry-chicken breeding activities.",
+   "performanceStandard": "The learners perform growing of chicken-broilers and layers and collection of eggs according to enterprise production requirements.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "id": "g11-computer-programming-java",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Computer Programming - Java"
+ ],
+ "title": "Computer Programming - Java, Grade 11",
+ "updated": "",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-computer-programming-java-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Computer Programming - Java",
+   "competency": "Discuss the fundamental concepts of Java.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments.",
+   "performanceStandard": "They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-02",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Computer Programming - Java",
+   "competency": "Perform the steps in setting up the development environment.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments.",
+   "performanceStandard": "They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-03",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Computer Programming - Java",
+   "competency": "Discuss Java basic structures and syntax.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments.",
+   "performanceStandard": "They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-04",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop algorithms for designing a program or system.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments.",
+   "performanceStandard": "They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-05",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop flowcharts for designing a program or system.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments.",
+   "performanceStandard": "They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-06",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop pseudocodes for designing a program or system.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments.",
+   "performanceStandard": "They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-07",
+   "period": "Term 1, Weeks 6-11",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply operators in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems.",
+   "performanceStandard": "The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-08",
+   "period": "Term 1, Weeks 6-11",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java Flow Control Structures in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems.",
+   "performanceStandard": "The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-09",
+   "period": "Term 1, Weeks 6-11",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java Arrays in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems.",
+   "performanceStandard": "The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-10",
+   "period": "Term 1, Weeks 6-11",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply sorting algorithms in a Java program that organizes customer transaction data stored in an array.",
+   "contentStandard": "The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems.",
+   "performanceStandard": "The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-11",
+   "period": "Term 2, Week 1",
+   "topic": "Computer Programming - Java",
+   "competency": "Discuss Object-Oriented Programming (OOP) Language in Java.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-12",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply OOP principles in a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-13",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply exception handling in the Java program.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-14",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java Collections Framework in writing Java programs.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-15",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply the java.io package and java file operations in a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-16",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply reading and writing classes in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-17",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply threads in creating a Java program using both the Thread class and Runnable interface.",
+   "contentStandard": "The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management.",
+   "performanceStandard": "The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-18",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Computer Programming - Java",
+   "competency": "Create a Java program that effectively integrates CountDownLatch, CyclicBarrier, Semaphore.",
+   "contentStandard": "The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "They incorporate market analysis to ensure their solutions meet industry demands and customer needs. The learners will develop a creative GUI-based Java application that demonstrates innovative solutions to real-world problems.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-19",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Computer Programming - Java",
+   "competency": "Create simple GUI applications by using JFrame, JLabel, JButton, and JTextField while handling events with ActionListeners.",
+   "contentStandard": "The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "They incorporate market analysis to ensure their solutions meet industry demands and customer needs. The learners will develop a creative GUI-based Java application that demonstrates innovative solutions to real-world problems.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-20",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Computer Programming - Java",
+   "competency": "Create user interfaces in Java using layout managers such as FlowLayout, BorderLayout, and GridLayout, while effectively nesting components within multiple JPanels.",
+   "contentStandard": "The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "They incorporate market analysis to ensure their solutions meet industry demands and customer needs. The learners will develop a creative GUI-based Java application that demonstrates innovative solutions to real-world problems.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-21",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Computer Programming - Java",
+   "competency": "Create interactive Java applications by leveraging advanced UI components and handling complex user interactions to enhance user experience and interface responsiveness.",
+   "contentStandard": "The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "They incorporate market analysis to ensure their solutions meet industry demands and customer needs. The learners will develop a creative GUI-based Java application that demonstrates innovative solutions to real-world problems.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-programming-java-22",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop business plans for a system proposal.",
+   "contentStandard": "The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "They incorporate market analysis to ensure their solutions meet industry demands and customer needs. The learners will develop a creative GUI-based Java application that demonstrates innovative solutions to real-world problems.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-programming-java-23",
+   "period": "Term 3, Week 11",
+   "topic": "Computer Programming - Java",
+   "competency": "Create designs of a GUI Java application showcasing creativity to solve real-world problems.",
+   "contentStandard": "The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "They incorporate market analysis to ensure their solutions meet industry demands and customer needs. The learners will develop a creative GUI-based Java application that demonstrates innovative solutions to real-world problems.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "id": "g11-broadband-installation",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Broadband Installation"
+ ],
+ "title": "Broadband Installation, Grade 11",
+ "updated": "",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-broadband-installation-01",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Discuss the fundamentals of broadband installation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-02",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Discuss Fixed Wireless System.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-03",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Discuss preparations for mast installation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-04",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Perform installations of mast and accessories.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-05",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Discuss preparations for cable layout and installation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-06",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Perform cable layouts and installations layout scenario (e.g., building or campus).",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-07",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Discuss the principles of Customer Premises Equipment (CPE).",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-08",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Perform installations of Customer Premises Equipment (CPE) in accordance with industry standards.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-09",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Perform configurations of Customer Premises Equipment (CPE) in accordance with industry standards.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-10",
+   "period": "Term 1",
+   "topic": "Broadband Installation",
+   "competency": "Perform testing and adjustment of Customer Premises Equipment (CPE) in accordance with the industry's installer manual.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, tools, safety procedures, and technical requirements necessary for the proper installation of mast, guy, and accessories in accordance with industry standards.",
+   "performanceStandard": "The learners perform mast and cable installation in accordance with technical specifications and industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-11",
+   "period": "Term 2, Week 1",
+   "topic": "Broadband Installation",
+   "competency": "Discuss the fundamentals of fiber broadband.",
+   "contentStandard": "The learners perform installation and maintenance of fiber optic networks, achieving high signal quality, low loss, and reliable system operation, while adhering to the industry's best practices and safety standards The learners demonstrate an understanding of the fundamentals of fiber optic broadband network installation, maintenance, and quality assurance.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-12",
+   "period": "Term 2, Week 2",
+   "topic": "Broadband Installation",
+   "competency": "Discuss preparation for fiber optic cable layout and installation.",
+   "contentStandard": "The learners perform installation and maintenance of fiber optic networks, achieving high signal quality, low loss, and reliable system operation, while adhering to the industry's best practices and safety standards The learners demonstrate an understanding of the fundamentals of fiber optic broadband network installation, maintenance, and quality assurance.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-13",
+   "period": "Term 2, Week 3",
+   "topic": "Broadband Installation",
+   "competency": "Discuss preparation for fiber optic cable for splicing and joining.",
+   "contentStandard": "The learners perform installation and maintenance of fiber optic networks, achieving high signal quality, low loss, and reliable system operation, while adhering to the industry's best practices and safety standards The learners demonstrate an understanding of the fundamentals of fiber optic broadband network installation, maintenance, and quality assurance.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-broadband-installation-14",
+   "period": "Term 2, Week 4",
+   "topic": "Broadband Installation",
+   "competency": "Perform splicing/joining fibers and installing protection sleeves using a fusion machine explain how to improve splice quality and performance.",
+   "contentStandard": "The learners perform installation and maintenance of fiber optic networks, achieving high signal quality, low loss, and reliable system operation, while adhering to the industry's best practices and safety standards The learners demonstrate an understanding of the fundamentals of fiber optic broadband network installation, maintenance, and quality assurance.",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-15",
+   "period": "Term 2, Weeks 5-7",
+   "topic": "Broadband Installation",
+   "competency": "Perform splicing/joining fibers and installation of protection sleeves using the mechanical method.",
+   "contentStandard": "The learners perform installation and maintenance of fiber optic networks, achieving high signal quality, low loss, and reliable system operation, while adhering to the industry's best practices and safety standards The learners demonstrate an understanding of the fundamentals of fiber optic broadband network installation, maintenance, and quality assurance.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-16",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Broadband Installation",
+   "competency": "Perform installation of aerial cable closure and support.",
+   "contentStandard": "The learners perform installation and maintenance of fiber optic networks, achieving high signal quality, low loss, and reliable system operation, while adhering to the industry's best practices and safety standards The learners demonstrate an understanding of the fundamentals of fiber optic broadband network installation, maintenance, and quality assurance.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-17",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Broadband Installation",
+   "competency": "Perform installation of underground cable closure and support.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-18",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Broadband Installation",
+   "competency": "Perform connection of fiber to the premises.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-broadband-installation-19",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Broadband Installation",
+   "competency": "Perform testing & activation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  }
+ ]
+}

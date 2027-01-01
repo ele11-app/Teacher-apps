@@ -1,0 +1,135 @@
+{
+ "id": "g12-animation",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Animation"
+ ],
+ "title": "Animation, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-animation-01",
+   "period": "Week 1",
+   "topic": "Animation",
+   "competency": "Discuss animation fundamentals.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-animation-02",
+   "period": "Week 1",
+   "topic": "Animation",
+   "competency": "Use tools, equipment, and materials in traditional animation.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-animation-03",
+   "period": "Week 1",
+   "topic": "Animation",
+   "competency": "Apply traditional hand drawing techniques in animation.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-04",
+   "period": "Week 2",
+   "topic": "Animation",
+   "competency": "Create character designs for traditional animation.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-05",
+   "period": "Week 3",
+   "topic": "Animation",
+   "competency": "Create traditional cleaned-up drawings.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-06",
+   "period": "Weeks 4-6",
+   "topic": "Animation",
+   "competency": "Discuss in-between drawing concepts.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-animation-07",
+   "period": "Weeks 4-6",
+   "topic": "Animation",
+   "competency": "Create in-between drawings.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-08",
+   "period": "Week 7",
+   "topic": "Animation",
+   "competency": "Create storyboards.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-09",
+   "period": "Week 7",
+   "topic": "Animation",
+   "competency": "Discuss animation tools and techniques.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-animation-10",
+   "period": "Weeks 8-9",
+   "topic": "Animation",
+   "competency": "Create digital clean-ups and in-between drawing/key extremes and breakdown.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-11",
+   "period": "Weeks 10-11",
+   "topic": "Animation",
+   "competency": "Create digital animations.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-animation-12",
+   "period": "Weeks 10-11",
+   "topic": "Animation",
+   "competency": "Calculate animation costs.",
+   "contentStandard": "The learners demonstrate understanding of the concepts and principles of creating character design using traditional hand drawing techniques. The learners demonstrate understanding of the concepts and principles of creating cleaned-up drawings in traditional animation and storyboard. The learners demonstrate an understanding of the concepts of creating in-between drawings/key extremes and breakdown using digital drawing techniques. The learners demonstrate understanding of the principles in creating digital animation and calculate animation cost based on industry standards.",
+   "performanceStandard": "The learners create character designs using hand drawing techniques. The learners create cleaned-up drawings for traditional animation and storyboard. The learners create clean up and in-between drawings/key extremes and breakdown using digital drawing techniques. Learners create digital animation output and calculate animation cost based on industry standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  }
+ ]
+}

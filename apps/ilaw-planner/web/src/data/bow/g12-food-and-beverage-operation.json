@@ -1,0 +1,245 @@
+{
+ "id": "g12-food-and-beverage-operation",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Food and Beverage Operation"
+ ],
+ "title": "Food and Beverage Operation, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-food-and-beverage-operation-01",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Discuss the overview of the food and beverage industry.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-02",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate proper use, maintenance and handling of tools, equipment and materials.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-03",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Discuss principles of service for food and beverage operation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-04",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Discuss the importance of legislation and safety measures in food and beverage operation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-05",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Develop a menu for restaurant and room services.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-06",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate effective customer handling in the food service.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-07",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate the correct sequence of the reservation process.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-08",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Discuss opening and closing procedures in food and beverage.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-09",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate proper handling and serving techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-10",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate table settings and presentations.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-11",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Discuss the types of beverage services.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-12",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate the pre- and post-service sequence in the restaurant.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-13",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate in-room dining service.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-14",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Discuss the basic coffee knowledge.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-15",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Identify the career opportunities related to coffee.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-16",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Perform proper use, cleaning and maintenance of tools, equipment, and accessories used in a barista operation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-17",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate procedures in calibrating espresso and grin.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-18",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Demonstrate brewing methods used in different equipment.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-19",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Perform procedures in operating espresso machines.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-20",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Apply process in preparing coffee.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-21",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Prepare coffee-based beverages.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-22",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Perform the skills in preparing non-coffee-based beverages.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-food-and-beverage-operation-23",
+   "period": "",
+   "topic": "Food and Beverage Operation",
+   "competency": "Perform basic cashiering, general control procedures and beverage costing.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of providing food and beverage operations. The learners demonstrate an understanding of the principles of providing food and beverage operations related to alcoholic and non-alcoholic beverages, beverage service, restaurant service, and in-room dining service. The learners demonstrate an understanding of the preparation of coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate understanding in preparing non-coffee beverages. The learners demonstrate an understanding of basic steps in cashiering, general control procedures and beverage costing. Learners demonstrate comprehensive skills in providing food and beverage services operations.",
+   "performanceStandard": "The learners demonstrate the skills of preparing a variety of coffee-based beverages. Learners demonstrate skills in providing food and beverage services. The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices. The learners demonstrate skills in preparing and presenting varieties of coffee beverages. The learners perform skills in preparing and presenting non-coffee beverages. The learners perform basic cashiering, general control procedures and beverage costing.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  }
+ ]
+}

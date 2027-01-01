@@ -1,0 +1,205 @@
+{
+ "id": "g12-caregiving-adult-care",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Caregiving - Adult Care"
+ ],
+ "title": "Caregiving - Adult Care, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-caregiving-adult-care-01",
+   "period": "Week 1",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Discuss career opportunities, occupational health, safety policies, and legal and ethical issues of adult care.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-adult-care-02",
+   "period": "Week 2",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Compare therapeutic with non-therapeutic communication.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-adult-care-03",
+   "period": "Week 3",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform infection control techniques in accordance with industry practices.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-04",
+   "period": "Week 3",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Demonstrate first aid and basic life support standards in accordance with Philippine Red Cross procedures.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-05",
+   "period": "Week 4",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Create a caregiving plan using SMARTER (Specific, Measurable, Attainable, Realistic, Time-bound, Evaluate, Re-evaluate) approach.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-06",
+   "period": "Week 4",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Discuss the phases of body system in relation to aging process.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-adult-care-07",
+   "period": "Week 5",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform the procedure in taking the vital signs.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-08",
+   "period": "Week 5",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform feeding techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-09",
+   "period": "Week 6",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform basics of toileting and elimination procedure.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-10",
+   "period": "Week 6",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform bathing techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-11",
+   "period": "Week 7",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform perineal/genital care techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-12",
+   "period": "Week 7",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform oral care procedure.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-13",
+   "period": "Week 8",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform hospital bed making techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-14",
+   "period": "Week 8",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform safe ambulation and transfer techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-15",
+   "period": "Week 9",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform basic wound care techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-16",
+   "period": "Week 9",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform heat/cold therapy techniques.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-17",
+   "period": "Week 10",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Discuss palliative care.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-adult-care-18",
+   "period": "Week 10",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Perform medication administration assistance.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-adult-care-19",
+   "period": "Week 11",
+   "topic": "Caregiving - Adult Care",
+   "competency": "Calculate the service cost in providing caregiving services.",
+   "contentStandard": "The learners demonstrate understanding in the career opportunities, occupational health and safety, legal and ethical issues in adult care, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate an understanding of the phases of the aging process and of the importance of taking vital signs. The learners demonstrate an understanding of the food pyramid and therapeutic diet, feeding techniques, proper storage and disposal of left-over food, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate an understanding of safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, palliative care, and medication administration assistance.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, basic life support in accordance with Philippine National Red Cross and care plan. The learners perform taking vital signs. The learners perform feeding techniques, left-over food storage and disposal, basics of toileting and elimination, bathing techniques, perineal/genital care, oral care procedure and bed making procedure. The learners demonstrate safe ambulation and transfer techniques, basic wound care techniques, heat/cold therapy techniques, and medication administration assistance.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

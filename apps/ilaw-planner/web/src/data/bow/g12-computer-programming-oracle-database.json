@@ -1,0 +1,265 @@
+{
+ "id": "g12-computer-programming-oracle-database",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Computer Programming - Oracle Database"
+ ],
+ "title": "Computer Programming - Oracle Database, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-computer-programming-oracle-database-01",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Discuss fundamental concepts and components of Oracle Database system.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-02",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Discuss installation procedure of IDE for Oracle Database.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-03",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Construct basic SQL syntax.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-04",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply LIMIT rows syntax retrieved by a query.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-05",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply SORT rows syntax retrieved by a query.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-06",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply single row functions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-07",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply multiple row functions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-08",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply JOIN syntax in retrieving and displaying from multiple tables.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-09",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply subqueries for complex data retrieval and manipulation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-10",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply substitution variables in SQL.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-11",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply DML commands in manipulating data for table attributes.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-12",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Create tables for managing data.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-13",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply constraint commands for data validation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-14",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply VIEW syntax in accessing specific data.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-15",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply database object functions for storing or referencing data.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-16",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply database control in managing user access.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-17",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply SET operators in data manipulation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-18",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Execute GROUP BY clause commands for data manipulation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-19",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Perform connection of PL to SQL for program application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-20",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply SQL syntax to programming.net or Java for storing or retrieval of data.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-21",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Evaluate bugs using exception handling in programming.net or Java for debugging process.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-22",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply store procedures on PL/SQL.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-23",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Create the PL/SQL code framework.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-24",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply the advanced interface methods on PL/SQL framework.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-oracle-database-25",
+   "period": "",
+   "topic": "Computer Programming - Oracle Database",
+   "competency": "Apply performance and tuning using PL/SQL code.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "id": "g12-carpentry",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Carpentry"
+ ],
+ "title": "Carpentry, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-carpentry-01",
+   "period": "Week 1",
+   "topic": "Carpentry",
+   "competency": "Identify principles structural carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-carpentry-02",
+   "period": "Week 1",
+   "topic": "Carpentry",
+   "competency": "Prepare tools, equipment, consumables and PPEs used in structural carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-03",
+   "period": "Week 2",
+   "topic": "Carpentry",
+   "competency": "Discuss specifications and tolerance in structural carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-04",
+   "period": "Week 2",
+   "topic": "Carpentry",
+   "competency": "Discuss the purpose structural carpentry temporary structures.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-05",
+   "period": "Week 3",
+   "topic": "Carpentry",
+   "competency": "Perform basic 4-corner batter board set up.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-06",
+   "period": "Week 3",
+   "topic": "Carpentry",
+   "competency": "Discuss importance and applications of formworks.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-07",
+   "period": "Week 4",
+   "topic": "Carpentry",
+   "competency": "Prepare tools, materials and equipment in wooden formwork.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-08",
+   "period": "Week 4",
+   "topic": "Carpentry",
+   "competency": "Perform working drawing plan for wooden form.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-09",
+   "period": "Week 5",
+   "topic": "Carpentry",
+   "competency": "Prepare wooden foundation and column form for fabrication.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-10",
+   "period": "Week 6",
+   "topic": "Carpentry",
+   "competency": "Apply wooden foundation and column form process.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-11",
+   "period": "Week 6",
+   "topic": "Carpentry",
+   "competency": "Strip / disassembly wooden foundation and column form.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-carpentry-12",
+   "period": "Week 7",
+   "topic": "Carpentry",
+   "competency": "Perform operations for walling works.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-13",
+   "period": "Week 8",
+   "topic": "Carpentry",
+   "competency": "Apply flooring installation procedures.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-14",
+   "period": "Week 8",
+   "topic": "Carpentry",
+   "competency": "Perform doors, windows, and trim installation.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-15",
+   "period": "Week 9",
+   "topic": "Carpentry",
+   "competency": "Perform operations for roofing works.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-16",
+   "period": "Week 10",
+   "topic": "Carpentry",
+   "competency": "Perform process in ceiling works.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-carpentry-17",
+   "period": "Week 11",
+   "topic": "Carpentry",
+   "competency": "Perform build – in cabinet fabrication.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in structural carpentry. Understand procedures in formworks preparations in rough carpentry. Demonstrate an understanding of concepts in carpentry. Understand the concepts and principles in structural carpentry.",
+   "performanceStandard": "The learners perform a batter board set up in structural carpentry with safety practices. The learners perform procedures in wooden foundation and column formworks with safety. The learners perform procedures for installation of framing works (wall, floor, window and jambs) with safety practices. The learners perform construction process for roof, ceiling, and build – in cabinet in structural carpentry with safety practices.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

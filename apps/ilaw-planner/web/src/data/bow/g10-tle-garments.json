@@ -1,0 +1,116 @@
+{
+ "id": "g10-tle-garments",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Garments",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-garments-01",
+   "period": "Week 1",
+   "topic": "Garments",
+   "competency": "Discuss the concepts related to the garment industry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-garments-02",
+   "period": "Week 2",
+   "topic": "Garments",
+   "competency": "Identify the types, styles, and parts of upper garments.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-garments-03",
+   "period": "Week 3",
+   "topic": "Garments",
+   "competency": "Explain the procedures for drafting and cutting patterns.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-garments-04",
+   "period": "Week 4",
+   "topic": "Garments",
+   "competency": "Discuss the procedures for preparing and cutting fabric.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-garments-05",
+   "period": "Week 5",
+   "topic": "Garments",
+   "competency": "Explain the procedures for assembling upper garments.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-garments-06",
+   "period": "Week 6",
+   "topic": "Garments",
+   "competency": "Discuss procedures in making upper garments and finishing touches.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-garments-07",
+   "period": "Week 7",
+   "topic": "Garments",
+   "competency": "Produce upper garments or mini dresses with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-garments-08",
+   "period": "Week 8",
+   "topic": "Garments",
+   "competency": "Identify the types, styles, and parts of lower garments.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-garments-09",
+   "period": "Week 9",
+   "topic": "Garments",
+   "competency": "Apply procedures in making lower garments following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-garments-10",
+   "period": "Week 10",
+   "topic": "Garments",
+   "competency": "Perform selling of finished garment products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of making upper garments. Demonstrate an understanding of the concepts and principles of making lower garments. Demonstrate an understanding of the concepts and principles of selling finished garment products.",
+   "performanceStandard": "The learners make upper garments following the safety precautions. The learners make a lower garment following the safety precautions. The learners sell finished garment products.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

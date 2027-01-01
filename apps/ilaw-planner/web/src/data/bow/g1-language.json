@@ -1,0 +1,614 @@
+{
+ "id": "g1-language",
+ "version": 1,
+ "grade": "Grade 1",
+ "areas": [
+  "Language"
+ ],
+ "title": "Language, Grade 1",
+ "updated": "April 23, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g1-language-01",
+   "period": "Term 1",
+   "topic": "Interacting with others",
+   "competency": "Talk about one's personal experiences: oneself and family.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-02",
+   "period": "Term 1",
+   "topic": "Interacting with others",
+   "competency": "Participate in classroom interactions using verbal and non-verbal responses: (a) Respond to teacher's instructions; (b) Ask and respond to questions.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-03",
+   "period": "Term 1",
+   "topic": "Interacting with others",
+   "competency": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions: (a) Make requests; (b) Offer information; (c) Communicate needs; (d) Clarify information; (e) Seek help; (f) Take part in or take turns in conversation or discussion.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-04",
+   "period": "Term 1",
+   "topic": "Interacting with others",
+   "competency": "Use common and socially acceptable expressions (e.g., greetings, leave-taking): (a) Use simple and appropriate personal greetings; (b) Use familiar terms of address; (c) Greet and respond appropriately to greetings.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-05",
+   "period": "Term 1",
+   "topic": "Interacting with others",
+   "competency": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-06",
+   "period": "Term 1",
+   "topic": "Developing and expressing ideas",
+   "competency": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles): oneself and family.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-07",
+   "period": "Term 1",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use words to represent ideas and events: (a) words that represent people, animals and objects, locations (naming words); (b) words that represent activities and situations (action words); (c) words that represent qualities or attributes (describing words).",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-08",
+   "period": "Term 1",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use high-frequency and content-specific words: oneself and family.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-09",
+   "period": "Term 1",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use language to express connections between ideas: (a) Express compare and contrast; (b) Express cause and effect; (c) Use time words to relate ideas.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-10",
+   "period": "Term 1",
+   "topic": "Developing and expressing ideas",
+   "competency": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-11",
+   "period": "Term 1",
+   "topic": "Appreciating languages",
+   "competency": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-12",
+   "period": "Term 1",
+   "topic": "Appreciating languages",
+   "competency": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions: (a) Recognize the difference between statements, questions, commands and exclamations; (b) Respond to change of tones and cues through facial expressions, gestures and actions.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-language-13",
+   "period": "Term 1",
+   "topic": "Appreciating languages",
+   "competency": "Recognize how language reflects cultural practices and norms: (a) Share about the language(s) spoken at home; (b) Share words and phrases in their language; (c) Notice how local names of streets, places and landmarks have origins in their language; (d) Explore local terms for food and their origins.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-language-14",
+   "period": "Term 1",
+   "topic": "Interacting with texts",
+   "competency": "View and listen to a range of texts for enjoyment and interest.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-15",
+   "period": "Term 1",
+   "topic": "Interacting with texts",
+   "competency": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-language-16",
+   "period": "Term 1",
+   "topic": "Interacting with texts",
+   "competency": "Engage with or respond to a range of texts: (a) View or listen to spoken texts; (b) Identify a variety of purposes for viewing and listening to texts; (c) Discuss what is interesting or entertaining in a text; (d) Express personal preferences.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-17",
+   "period": "Term 1",
+   "topic": "Interacting with texts",
+   "competency": "Give reason/s for choosing books/texts for enjoyment and interest.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-18",
+   "period": "Term 1",
+   "topic": "Creating texts",
+   "competency": "Record and report ideas and events using some learnt vocabulary: (a) Note and report main points; (b) Sequence up to key three (3) key events; (c) Relate ideas or events to one's experience.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-19",
+   "period": "Term 1",
+   "topic": "Creating texts",
+   "competency": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-20",
+   "period": "Term 1",
+   "topic": "Creating texts",
+   "competency": "Draw and discuss information or ideas from a range of texts (e.g., stories, images, digital texts): (a) Note and describe main points (e.g., main characters and events); (b) Sequence up to key three (3) key events; (c) Infer the character's feelings and traits; (d) Predict possible endings; (e) Relate ideas or events to one's experience.",
+   "contentStandard": "The learners demonstrate developmentally-appropriate language for interacting with others and expressing ideas and feelings about familiar topics; they engage with and enjoy listening to a range of texts; and they recognize familiar images, icons, and symbols in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to talk about themselves; they follow teacher's instructions and answer questions; they listen to and respond to stories; and they identify images, icons, and symbols from the environment and familiar texts.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-21",
+   "period": "Term 2",
+   "topic": "Interacting with others",
+   "competency": "Talk about one's personal experiences: oneself and family.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-22",
+   "period": "Term 2",
+   "topic": "Interacting with others",
+   "competency": "Participate in classroom interactions using verbal and non-verbal responses: (a) Respond to teacher's instructions; (b) Ask and respond to questions.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-23",
+   "period": "Term 2",
+   "topic": "Interacting with others",
+   "competency": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions: (a) Make requests; (b) Offer information; (c) Communicate needs; (d) Clarify information; (e) Seek help; (f) Take part in or take turns in conversation or discussion.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-24",
+   "period": "Term 2",
+   "topic": "Interacting with others",
+   "competency": "Use common and socially acceptable expressions (e.g., greetings, leave-taking): (a) Use simple and appropriate personal greetings; (b) Use familiar terms of address; (c) Greet and respond appropriately to greetings.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-25",
+   "period": "Term 2",
+   "topic": "Interacting with others",
+   "competency": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-26",
+   "period": "Term 2",
+   "topic": "Developing and expressing ideas",
+   "competency": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles): oneself and family.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-27",
+   "period": "Term 2",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use words to represent ideas and events: (a) words that represent people, animals and objects, locations (naming words); (b) words that represent activities and situations (action words); (c) words that represent qualities or attributes (describing words).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-28",
+   "period": "Term 2",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use high-frequency and content-specific words: oneself and family.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-29",
+   "period": "Term 2",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use language to express connections between ideas: (a) Express compare and contrast; (b) Express cause and effect; (c) Use time words to relate ideas.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-30",
+   "period": "Term 2",
+   "topic": "Developing and expressing ideas",
+   "competency": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-31",
+   "period": "Term 2",
+   "topic": "Appreciating languages",
+   "competency": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-32",
+   "period": "Term 2",
+   "topic": "Appreciating languages",
+   "competency": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions: (a) Recognize the difference between statements, questions, commands and exclamations; (b) Respond to change of tones and cues through facial expressions, gestures and actions.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-language-33",
+   "period": "Term 2",
+   "topic": "Appreciating languages",
+   "competency": "Recognize how language reflects cultural practices and norms: (a) Share about the language(s) spoken at home; (b) Share words and phrases in their language; (c) Notice how local names of streets, places and landmarks have origins in their language; (d) Explore local terms for food and their origins.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-language-34",
+   "period": "Term 2",
+   "topic": "Interacting with texts",
+   "competency": "View and listen to a range of texts for enjoyment and interest.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-35",
+   "period": "Term 2",
+   "topic": "Interacting with texts",
+   "competency": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-language-36",
+   "period": "Term 2",
+   "topic": "Interacting with texts",
+   "competency": "Engage with or respond to a range of texts: (a) View or listen to spoken texts; (b) Identify a variety of purposes for viewing and listening to texts; (c) Discuss what is interesting or entertaining in a text; (d) Express personal preferences.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-37",
+   "period": "Term 2",
+   "topic": "Interacting with texts",
+   "competency": "Give reason/s for choosing books/texts for enjoyment and interest.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-38",
+   "period": "Term 2",
+   "topic": "Creating texts",
+   "competency": "Record and report ideas and events using some learnt vocabulary: (a) Note and report main points; (b) Sequence up to key three (3) key events; (c) Relate ideas or events to one's experience.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-39",
+   "period": "Term 2",
+   "topic": "Creating texts",
+   "competency": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-40",
+   "period": "Term 2",
+   "topic": "Creating texts",
+   "competency": "Draw and discuss information or ideas from a range of texts (e.g., stories, images, digital texts): (a) Note and describe main points (e.g., main characters and events); (b) Sequence up to key three (3) key events; (c) Infer the character's feelings and traits; (d) Predict possible endings; (e) Relate ideas or events to one's experience.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they express ideas and feelings about one's family and everyday topics (narrative and informational); and they recognize features of their language and other languages in their environment.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, respond to instructions, ask questions, and express ideas; and share personal experiences about one's family.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-41",
+   "period": "Term 3",
+   "topic": "Interacting with others",
+   "competency": "Talk about one's personal experiences: (a) school; (b) community.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-42",
+   "period": "Term 3",
+   "topic": "Interacting with others",
+   "competency": "Participate in classroom interactions using verbal and non-verbal responses: (a) Respond to teacher's instructions; (b) Ask and respond to questions.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-43",
+   "period": "Term 3",
+   "topic": "Interacting with others",
+   "competency": "Interact purposely and participate in conversations and discussions, in pairs, in groups, or in whole-class discussions: (a) Make requests; (b) Offer information; (c) Communicate needs; (d) Clarify information; (e) Seek help; (f) Take part in or take turns in conversation or discussion.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-44",
+   "period": "Term 3",
+   "topic": "Interacting with others",
+   "competency": "Use common and socially acceptable expressions (e.g., greetings, leave-taking): (a) Use simple and appropriate personal greetings; (b) Use familiar terms of address; (c) Greet and respond appropriately to greetings.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-45",
+   "period": "Term 3",
+   "topic": "Interacting with others",
+   "competency": "Share confidently thoughts, preferences, needs, feelings, and ideas with peers, teachers, and other adults.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-46",
+   "period": "Term 3",
+   "topic": "Developing and expressing ideas",
+   "competency": "Express ideas using a variety of symbols (e.g., drawings, emojis, scribbles): (a) school; (b) community.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-47",
+   "period": "Term 3",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use words to represent ideas and events: (a) words that represent people, animals and objects, locations (naming words); (b) words that represent activities and situations (action words); (c) words that represent qualities or attributes (describing words).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-48",
+   "period": "Term 3",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use high-frequency and content-specific words: (a) School; (b) Community.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-49",
+   "period": "Term 3",
+   "topic": "Developing and expressing ideas",
+   "competency": "Use language to express connections between ideas: (a) Express compare and contrast; (b) Express cause and effect; (c) Use time words to relate ideas.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-50",
+   "period": "Term 3",
+   "topic": "Developing and expressing ideas",
+   "competency": "Participate in and contribute to group oral language activities (e.g., singing, chanting, sabayang bigkas).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-51",
+   "period": "Term 3",
+   "topic": "Appreciating languages",
+   "competency": "Notice the features (e.g., sounds, intonation, signs) of their first language and other languages in familiar contexts.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-52",
+   "period": "Term 3",
+   "topic": "Appreciating languages",
+   "competency": "Recognize how a change in intonation (volume, pitch) and body language can change the meanings of utterances/expressions: (a) Recognize the difference between statements, questions, commands and exclamations; (b) Respond to change of tones and cues through facial expressions, gestures and actions.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-language-53",
+   "period": "Term 3",
+   "topic": "Appreciating languages",
+   "competency": "Recognize how language reflects cultural practices and norms: (a) Share about the language(s) spoken at home; (b) Share words and phrases in their language; (c) Notice how local names of streets, places and landmarks have origins in their language; (d) Explore local terms for food and their origins.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-language-54",
+   "period": "Term 3",
+   "topic": "Interacting with texts",
+   "competency": "View and listen to a range of texts for enjoyment and interest.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-55",
+   "period": "Term 3",
+   "topic": "Interacting with texts",
+   "competency": "Recognize icons and symbols in various texts found in familiar contexts (e.g., printed and digital texts, books, magazines, environmental print).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-language-56",
+   "period": "Term 3",
+   "topic": "Interacting with texts",
+   "competency": "Engage with or respond to a range of texts: (a) View or listen to spoken texts; (b) Identify a variety of purposes for viewing and listening to texts; (c) Discuss what is interesting or entertaining in a text; (d) Express personal preferences.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-57",
+   "period": "Term 3",
+   "topic": "Interacting with texts",
+   "competency": "Give reason/s for choosing books/texts for enjoyment and interest.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-58",
+   "period": "Term 3",
+   "topic": "Creating texts",
+   "competency": "Record and report ideas and events using some learnt vocabulary: (a) Note and report main points; (b) Sequence up to key three (3) key events; (c) Relate ideas or events to one's experience.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-language-59",
+   "period": "Term 3",
+   "topic": "Creating texts",
+   "competency": "Use own words in retelling information from various texts (e.g., legends, fables, and jokes).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-language-60",
+   "period": "Term 3",
+   "topic": "Creating texts",
+   "competency": "Draw and discuss information or ideas from a range of texts (e.g., stories, images, digital texts): (a) Note and describe main points (e.g., main characters and events); (b) Sequence up to key three (3) key events; (c) Infer the character's feelings and traits; (d) Predict possible endings; (e) Relate ideas or events to one's experience.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding images, symbols, and high-frequency vocabulary; they understand and create simple sentences; they infer information from texts; they express ideas and feelings about one's community and everyday topics (narrative and informational); and they recognize how languages and culture are interrelated.",
+   "performanceStandard": "The learners use their developing vocabulary to communicate with others, participate in classroom interactions, draw and discuss information from texts; and share personal experiences in relation to the texts they viewed or listened to, their school and community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  }
+ ]
+}

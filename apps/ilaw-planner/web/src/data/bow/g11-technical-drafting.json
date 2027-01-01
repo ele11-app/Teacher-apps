@@ -1,0 +1,214 @@
+{
+ "id": "g11-technical-drafting",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Technical Drafting"
+ ],
+ "title": "Technical Drafting, Grade 11",
+ "updated": "June 19, 2026",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-technical-drafting-01",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Discuss technical drafting fundamentals.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-technical-drafting-02",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Explain tools, materials and equipment in manual drafting.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-technical-drafting-03",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Perform mensuration and calculation.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-04",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Perform manual drafting conversions.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-05",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Create architectural layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-06",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Create structural layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-07",
+   "period": "Term 1",
+   "topic": "Technical Drafting",
+   "competency": "Create electrical and electronic layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-08",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Technical Drafting",
+   "competency": "Create sanitary and plumbing layout and details.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-09",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Technical Drafting",
+   "competency": "Create mechanical layout and details.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-10",
+   "period": "Term 2, Week 5",
+   "topic": "Technical Drafting",
+   "competency": "Perform installation and exploration of the Computer-Aided Design (CAD) Software.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-11",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D geometries and shapes.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-12",
+   "period": "Term 2, Week 7",
+   "topic": "Technical Drafting",
+   "competency": "Discuss 3D Computer Aided Design User Interface.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-technical-drafting-13",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Technical Drafting",
+   "competency": "Create 3D Geometry.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-14",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D architectural layout and details.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-15",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D structural layout and details.",
+   "contentStandard": "Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical).",
+   "performanceStandard": "The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-16",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D electrical and electronic layout and details.",
+   "contentStandard": "Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-17",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D sanitary and plumbing layout and details.",
+   "contentStandard": "Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-18",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Technical Drafting",
+   "competency": "Create a 2D mechanical layout and details.",
+   "contentStandard": "Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-19",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Technical Drafting",
+   "competency": "Create 3D architectural model.",
+   "contentStandard": "Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-technical-drafting-20",
+   "period": "Term 3, Week 11",
+   "topic": "Technical Drafting",
+   "competency": "Compute project cost estimation.",
+   "contentStandard": "Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

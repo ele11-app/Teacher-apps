@@ -1,0 +1,133 @@
+{
+ "id": "g11-hotel-operations-front-office-services",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Hotel Operations - Front Office Services"
+ ],
+ "title": "Hotel Operations - Front Office Services, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-hotel-operations-front-office-services-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Discuss the overview of the hotel front office and organization.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-02",
+   "period": "Term 1, Weeks 4-7",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Apply the principles of service quality and guestology.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-03",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the organizational structure and personnel's duties and responsibilities.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-04",
+   "period": "Term 1, Week 10",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Describe the various areas of the front office and operational structure.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-05",
+   "period": "Term 1, Week 11",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Categorize different guestrooms, amenities, safety and security measures, technology and cultural considerations in a guestroom.",
+   "contentStandard": "The learners demonstrate understanding on guestrooms, hotel guest cycle, and reservations.",
+   "performanceStandard": "The learners perform stages of the guest cycle.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-06",
+   "period": "Term 2, Weeks 1-4",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Demonstrate the different guest cycle in a hotel.",
+   "contentStandard": "The learners demonstrate understanding on guestrooms, hotel guest cycle, and reservations.",
+   "performanceStandard": "The learners perform stages of the guest cycle.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-07",
+   "period": "Term 2, Weeks 5-7",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Analyze the various types of reservations, reservation systems and technology, and reservation process and policies.",
+   "contentStandard": "The learners demonstrate understanding on guestrooms, hotel guest cycle, and reservations.",
+   "performanceStandard": "The learners perform stages of the guest cycle.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-08",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the importance of guest accounting and cashiering.",
+   "contentStandard": "The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management.",
+   "performanceStandard": "The learners demonstrate billing procedures, cashiering functions, payment processing methods.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-09",
+   "period": "Term 2, Week 10",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Demonstrate a step-by-step understanding of night audit procedures.",
+   "contentStandard": "The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management.",
+   "performanceStandard": "The learners demonstrate billing procedures, cashiering functions, payment processing methods.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-10",
+   "period": "Term 2, Week 11",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Apply the principles of yield management.",
+   "contentStandard": "The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management.",
+   "performanceStandard": "The learners demonstrate billing procedures, cashiering functions, payment processing methods.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-11",
+   "period": "Term 3, Week 1",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the importance of private branch exchange and uniformed service in hotel front office operations.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-hotel-operations-front-office-services-12",
+   "period": "Term 3, Weeks 2-11",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Demonstrate techniques for handling guest complaints.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform procedures in preparing coffee based and non-coffee-based beverages based on the industry practices The learners exhibit customer service relation skills.",
+   "estimate": 50,
+   "why": "needs practice or a product"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "g6-tle-ict",
+ "version": 1,
+ "grade": "Grade 6",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "TLE Grade 6: ICT",
+ "updated": "April 7, 2026",
+ "rows": [
+  {
+   "id": "g6-tle-ict-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Information and Communications Technology",
+   "competency": "Perform web conferencing in a safe and responsible manner.",
+   "contentStandard": "Demonstrate understanding of utilizing web conferencing. Demonstrate an understanding of utilizing online form builders. Demonstrate an understanding of utilizing cloud storage.",
+   "performanceStandard": "The learners perform the utilization of online and productivity tools in a safe and responsible manner.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-ict-02",
+   "period": "Term 1, Weeks 4-6",
+   "topic": "Information and Communications Technology",
+   "competency": "Use online forms builder in a safe and responsible manner.",
+   "contentStandard": "Demonstrate understanding of utilizing web conferencing. Demonstrate an understanding of utilizing online form builders. Demonstrate an understanding of utilizing cloud storage.",
+   "performanceStandard": "The learners perform the utilization of online and productivity tools in a safe and responsible manner.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-ict-03",
+   "period": "Term 1, Weeks 7-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Perform uploading and sharing of files in cloud storage in a safe and responsible manner.",
+   "contentStandard": "Demonstrate understanding of utilizing web conferencing. Demonstrate an understanding of utilizing online form builders. Demonstrate an understanding of utilizing cloud storage.",
+   "performanceStandard": "The learners perform the utilization of online and productivity tools in a safe and responsible manner.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-ict-04",
+   "period": "Term 2, Weeks 1-5",
+   "topic": "Information and Communications Technology",
+   "competency": "Create word documents with watermark, page color, page borders, page numbers, and header and footer.",
+   "contentStandard": "Demonstrate an understanding of using productivity tools. Demonstrate an understanding of applying slide recording.",
+   "performanceStandard": "The learners perform the utilization of online and productivity tools in a safe and responsible manner.",
+   "estimate": 25,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-ict-05",
+   "period": "Term 2, Weeks 6-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Nakagagawa ng presentation document.",
+   "contentStandard": "Demonstrate an understanding of using productivity tools. Demonstrate an understanding of applying slide recording.",
+   "performanceStandard": "The learners perform the utilization of online and productivity tools in a safe and responsible manner.",
+   "estimate": 25,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g6-tle-ict-06",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Information and Communications Technology",
+   "competency": "Perform slide recording.",
+   "contentStandard": "Demonstrate an understanding of using productivity tools. Demonstrate an understanding of using block codes.",
+   "performanceStandard": "The learners perform the utilization of block codes to create animations/games/digital story.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-ict-07",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Information and Communications Technology",
+   "competency": "Create spreadsheets with charts and data validation features.",
+   "contentStandard": "Demonstrate an understanding of using productivity tools. Demonstrate an understanding of using block codes.",
+   "performanceStandard": "The learners perform the utilization of block codes to create animations/games/digital story.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g6-tle-ict-08",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Information and Communications Technology",
+   "competency": "Use block codes to create animations/games/digital story.",
+   "contentStandard": "Demonstrate an understanding of using productivity tools. Demonstrate an understanding of using block codes.",
+   "performanceStandard": "The learners perform the utilization of block codes to create animations/games/digital story.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  }
+ ]
+}

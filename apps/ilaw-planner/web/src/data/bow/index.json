@@ -1,5 +1,17 @@
 [
  {
+  "id": "g0-kindergarten",
+  "version": 1,
+  "grade": "Kindergarten",
+  "areas": [
+   "Kindergarten Learning Domains",
+   "Kindergarten"
+  ],
+  "title": "Kindergarten",
+  "updated": "April 20, 2026",
+  "note": "DepEd gives subthemes, not weeks; competencies come back in several subthemes."
+ },
+ {
   "id": "g1-math",
   "version": 1,
   "grade": "Grade 1",
@@ -34,6 +46,28 @@
   "language": "Filipino"
  },
  {
+  "id": "g1-language",
+  "version": 1,
+  "grade": "Grade 1",
+  "areas": [
+   "Language"
+  ],
+  "title": "Language, Grade 1",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g1-reading",
+  "version": 1,
+  "grade": "Grade 1",
+  "areas": [
+   "Reading and Literacy"
+  ],
+  "title": "Reading and Literacy, Grade 1",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
   "id": "g2-math",
   "version": 1,
   "grade": "Grade 2",
@@ -65,6 +99,29 @@
   ],
   "title": "GMRC, Grade 2",
   "updated": "May 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g2-english",
+  "version": 1,
+  "grade": "Grade 2",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 2",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g2-filipino",
+  "version": 1,
+  "grade": "Grade 2",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 2",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
   "language": "Filipino"
  },
  {
@@ -109,6 +166,29 @@
   ],
   "title": "GMRC, Grade 3",
   "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g3-english",
+  "version": 1,
+  "grade": "Grade 3",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 3",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g3-filipino",
+  "version": 1,
+  "grade": "Grade 3",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 3",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
   "language": "Filipino"
  },
  {
@@ -181,6 +261,53 @@
   "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
  },
  {
+  "id": "g4-english",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 4",
+  "updated": "April 20, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g4-filipino",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 4",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
+  "id": "g4-tle",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "EPP",
+   "Edukasyong Pantahanan at Pangkabuhayan"
+  ],
+  "title": "EPP Grade 4: AFA, FCS, IA",
+  "updated": "April 7, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g4-tle-ict",
+  "version": 1,
+  "grade": "Grade 4",
+  "areas": [
+   "EPP",
+   "Edukasyong Pantahanan at Pangkabuhayan"
+  ],
+  "title": "EPP Grade 4: ICT",
+  "updated": "April 7, 2026",
+  "language": "Filipino"
+ },
+ {
   "id": "g5-math",
   "version": 1,
   "grade": "Grade 5",
@@ -250,6 +377,53 @@
   "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
  },
  {
+  "id": "g5-english",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 5",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g5-filipino",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 5",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
+  "id": "g5-tle",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "EPP",
+   "Edukasyong Pantahanan at Pangkabuhayan"
+  ],
+  "title": "EPP Grade 5: AFA, FCS, IA",
+  "updated": "April 7, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g5-tle-ict",
+  "version": 1,
+  "grade": "Grade 5",
+  "areas": [
+   "EPP",
+   "Edukasyong Pantahanan at Pangkabuhayan"
+  ],
+  "title": "EPP Grade 5: ICT",
+  "updated": "April 7, 2026",
+  "language": "Filipino"
+ },
+ {
   "id": "g6-math",
   "version": 1,
   "grade": "Grade 6",
@@ -317,6 +491,51 @@
   "title": "Physical Education and Health, Grade 6",
   "updated": "April 17, 2026",
   "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g6-english",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 6",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g6-filipino",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 6",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
+  "id": "g6-tle",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "TLE Grade 6: AFA, FCS, IA",
+  "updated": "April 7, 2026"
+ },
+ {
+  "id": "g6-tle-ict",
+  "version": 1,
+  "grade": "Grade 6",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "TLE Grade 6: ICT",
+  "updated": "April 7, 2026"
  },
  {
   "id": "g7-math",
@@ -399,6 +618,40 @@
   "updated": "April 17, 2026",
   "note": "DepEd gives no weeks: teachers group the competencies for each week.",
   "language": "Filipino"
+ },
+ {
+  "id": "g7-english",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 7",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g7-tle",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "TLE Grade 7: AFA, FCS, IA",
+  "updated": "April 7, 2026",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g7-tle-ict",
+  "version": 1,
+  "grade": "Grade 7",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "TLE Grade 7: ICT",
+  "updated": "April 7, 2026"
  },
  {
   "id": "g8-science",
@@ -598,6 +851,293 @@
   "language": "Filipino"
  },
  {
+  "id": "g9-english",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 9",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g9-tle-agricultural-crop-production",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Agricultural Crop Production",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-animal-production",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Animal Production",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-aquaculture-fish-culture",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Aquaculture (Fish Culture)",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-fish-capture",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Fish Capture",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-food-and-beverage-processing",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Food and Beverage Processing",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-beauty-care-services",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Beauty Care Services",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-food-preparation",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Food Preparation",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-food-service",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Food Service",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-garments",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Garments",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-handicraft",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Handicraft",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-health-and-wellness-massage",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Health and Wellness Massage",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-hotel-services",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Hotel Services",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-tourism-services",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Tourism Services",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-automotive-and-small-engine-servicing",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Automotive and Small Engine Servicing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-electrical-and-electronics-servicing",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Electrical and Electronics Servicing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-residential-carpentry",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Residential Carpentry",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-residential-masonry-and-tile-setting",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Residential Masonry and Tile Setting",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-residential-plumbing",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Residential Plumbing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-shielded-metal-arc-welding-smaw",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Shielded Metal Arc Welding (SMAW)",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-computer-programming",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Computer Programming",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-computer-systems-servicing",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Computer Systems Servicing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-telecommunications",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Telecommunications",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g9-tle-visual-arts",
+  "version": 1,
+  "grade": "Grade 9",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Visual Arts",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
   "id": "g10-math",
   "version": 1,
   "grade": "Grade 10",
@@ -678,5 +1218,1172 @@
   "updated": "April 17, 2026",
   "note": "DepEd gives no weeks: teachers group the competencies for each week.",
   "language": "Filipino"
+ },
+ {
+  "id": "g10-english",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 10",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g10-tle-agricultural-crop-production",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Agricultural Crop Production",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-animal-production",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Animal Production",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-aquaculture-fish-culture",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Aquaculture (Fish Culture)",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-fish-capture",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Fish Capture",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-food-and-beverage-processing",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "AFA: Food and Beverage Processing",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-beauty-care-services",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Beauty Care Services",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-food-preparation",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Food Preparation",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-food-service",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Food Service",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-garments",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Garments",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-handicraft",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Handicraft",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-health-and-wellness-massage",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Health and Wellness Massage",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-hotel-services",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Hotel Services",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-tourism-services",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "FCS: Tourism Services",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-automotive-and-small-engine-servicing",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Automotive and Small Engine Servicing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-electrical-and-electronics-servicing",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Electrical and Electronics Servicing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-residential-carpentry",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Residential Carpentry",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-residential-masonry-and-tile-setting",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Residential Masonry and Tile Setting",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-residential-plumbing",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Residential Plumbing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-shielded-metal-arc-welding-smaw",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "IA: Shielded Metal Arc Welding (SMAW)",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-computer-programming",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Computer Programming",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-computer-systems-servicing",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Computer Systems Servicing",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-telecommunications",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Telecommunications",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g10-tle-visual-arts",
+  "version": 1,
+  "grade": "Grade 10",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "ICT: Visual Arts",
+  "updated": "April 7, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g11-general-mathematics",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "General Mathematics"
+  ],
+  "title": "General Mathematics, Grade 11",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g11-general-science",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "General Science"
+  ],
+  "title": "General Science, Grade 11",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g11-life-and-career-skills",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Life and Career Skills"
+  ],
+  "title": "Life and Career Skills, Grade 11",
+  "updated": "April 7, 2026"
+ },
+ {
+  "id": "g11-pag-aaral-ng-kasaysayan-at-lipunang-pilipino",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Pag-aaral ng Kasaysayan at Lipunang Pilipino"
+  ],
+  "title": "Pag-aaral ng Kasaysayan at Lipunang Pilipino, Grade 11",
+  "updated": "",
+  "language": "Filipino"
+ },
+ {
+  "id": "g11-effective-communication",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Effective Communication"
+  ],
+  "title": "Effective Communication, Grade 11",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ },
+ {
+  "id": "g11-mabisang-komunikasyon",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Mabisang Komunikasyon"
+  ],
+  "title": "Mabisang Komunikasyon, Grade 11",
+  "updated": "April 8, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
+  "id": "g11-aesthetic-services-beauty-care",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Aesthetic Services - Beauty Care"
+  ],
+  "title": "Aesthetic Services - Beauty Care, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-agricultural-crops-production",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Agricultural Crops Production"
+  ],
+  "title": "Agricultural Crops Production, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-agro-entrepreneurship",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Agro-Entrepreneurship"
+  ],
+  "title": "Agro-Entrepreneurship, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-animation",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Animation"
+  ],
+  "title": "Animation, Grade 11",
+  "updated": "July 31, 2026"
+ },
+ {
+  "id": "g11-aquaculture",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Aquaculture"
+  ],
+  "title": "Aquaculture, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-bakery-operations",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Bakery Operations"
+  ],
+  "title": "Bakery Operations, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-broadband-installation",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Broadband Installation"
+  ],
+  "title": "Broadband Installation, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-caregiving-adult-care",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Caregiving - Adult Care"
+  ],
+  "title": "Caregiving - Adult Care, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-caregiving-child-care",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Caregiving - Child Care"
+  ],
+  "title": "Caregiving - Child Care, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-carpentry",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Carpentry"
+  ],
+  "title": "Carpentry, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-computer-programming-net-technology",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Computer Programming - .Net Technology"
+  ],
+  "title": "Computer Programming - .Net Technology, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-computer-programming-java",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Computer Programming - Java"
+  ],
+  "title": "Computer Programming - Java, Grade 11",
+  "updated": ""
+ },
+ {
+  "id": "g11-computer-programming-oracle-database",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Computer Programming - Oracle Database"
+  ],
+  "title": "Computer Programming - Oracle Database, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-computer-systems-servicing",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Computer Systems Servicing"
+  ],
+  "title": "Computer Systems Servicing, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-construction-operation",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Construction Operation"
+  ],
+  "title": "Construction Operation, Grade 11",
+  "updated": "June 19, 2026",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-contact-center-services",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Contact Center Services"
+  ],
+  "title": "Contact Center Services, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-domestic-refrigeration-and-air-conditioning-servicing",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Domestic Refrigeration and Air-Conditioning Servicing"
+  ],
+  "title": "Domestic Refrigeration and Air-Conditioning Servicing, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-driving-and-automotive-servicing",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Driving and Automotive Servicing"
+  ],
+  "title": "Driving and Automotive Servicing, Grade 11",
+  "updated": "May 21, 2026"
+ },
+ {
+  "id": "g11-electrical-installation-and-maintenance",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Electrical Installation and Maintenance"
+  ],
+  "title": "Electrical Installation and Maintenance, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-electronic-products-assembly-and-servicing",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Electronic Products Assembly and Servicing"
+  ],
+  "title": "Electronic Products Assembly and Servicing, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-event-management-services",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Event Management Services"
+  ],
+  "title": "Event Management Services, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-fish-capture-operation",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Fish Capture Operation"
+  ],
+  "title": "Fish Capture Operation, Grade 11",
+  "updated": "June 19, 2026",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-food-processing",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Food Processing"
+  ],
+  "title": "Food Processing, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-food-and-beverage-operation",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Food and Beverage Operation"
+  ],
+  "title": "Food and Beverage Operation, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-garments-artisanry",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Garments Artisanry"
+  ],
+  "title": "Garments Artisanry, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-hairdressing-services",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Hairdressing Services"
+  ],
+  "title": "Hairdressing Services, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-handicrafts-weaving",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Handicrafts - Weaving"
+  ],
+  "title": "Handicrafts - Weaving, Grade 11",
+  "updated": "June 19, 2026",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-hotel-operations-front-office-services",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Hotel Operations - Front Office Services"
+  ],
+  "title": "Hotel Operations - Front Office Services, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-illustration",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Illustration"
+  ],
+  "title": "Illustration, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-kitchen-operations",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Kitchen Operations"
+  ],
+  "title": "Kitchen Operations, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-manual-metal-arc-welding",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Manual Metal Arc Welding"
+  ],
+  "title": "Manual Metal Arc Welding, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-maritime-engineering-at-the-support-level",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Maritime Engineering at the Support Level"
+  ],
+  "title": "Maritime Engineering at the Support Level, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-maritime-transportation-at-the-support-level",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Maritime Transportation at the Support Level"
+  ],
+  "title": "Maritime Transportation at the Support Level, Grade 11",
+  "updated": "",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-motorcycle-and-small-engine-servicing",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Motorcycle and Small Engine Servicing"
+  ],
+  "title": "Motorcycle and Small Engine Servicing, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-organic-agriculture-production",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Organic Agriculture Production"
+  ],
+  "title": "Organic Agriculture Production, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-photovoltaic-systems-installation",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Photovoltaic Systems Installation"
+  ],
+  "title": "Photovoltaic Systems Installation, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-poultry-production-chicken",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Poultry Production - Chicken"
+  ],
+  "title": "Poultry Production - Chicken, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-ruminants-production",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Ruminants Production"
+  ],
+  "title": "Ruminants Production, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-ships-catering-services",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Ships Catering Services"
+  ],
+  "title": "Ships Catering Services, Grade 11",
+  "updated": ""
+ },
+ {
+  "id": "g11-swine-production",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Swine Production"
+  ],
+  "title": "Swine Production, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-technical-drafting",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Technical Drafting"
+  ],
+  "title": "Technical Drafting, Grade 11",
+  "updated": "June 19, 2026",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g11-tourism-services",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Tourism Services"
+  ],
+  "title": "Tourism Services, Grade 11",
+  "updated": "June 19, 2026"
+ },
+ {
+  "id": "g11-visual-graphic-design",
+  "version": 1,
+  "grade": "Grade 11",
+  "areas": [
+   "Visual Graphic Design"
+  ],
+  "title": "Visual Graphic Design, Grade 11",
+  "updated": "June 19, 2026",
+  "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-aesthetic-services-beauty-care",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Aesthetic Services - Beauty Care"
+  ],
+  "title": "Aesthetic Services - Beauty Care, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-animation",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Animation"
+  ],
+  "title": "Animation, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-bakery-operations",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Bakery Operations"
+  ],
+  "title": "Bakery Operations, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-caregiving-adult-care",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Caregiving - Adult Care"
+  ],
+  "title": "Caregiving - Adult Care, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-caregiving-child-care",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Caregiving - Child Care"
+  ],
+  "title": "Caregiving - Child Care, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-carpentry",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Carpentry"
+  ],
+  "title": "Carpentry, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-computer-programming-net-technology",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Computer Programming - .Net Technology"
+  ],
+  "title": "Computer Programming - .Net Technology, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-computer-programming-java",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Computer Programming - Java"
+  ],
+  "title": "Computer Programming - Java, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-computer-programming-oracle-database",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Computer Programming - Oracle Database"
+  ],
+  "title": "Computer Programming - Oracle Database, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-computer-systems-servicing",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Computer Systems Servicing"
+  ],
+  "title": "Computer Systems Servicing, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-construction-operation",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Construction Operation"
+  ],
+  "title": "Construction Operation, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-contact-center-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Contact Center Services"
+  ],
+  "title": "Contact Center Services, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-domestic-refrigeration-and-air-conditioning-servicing",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Domestic Refrigeration and Air-Conditioning Servicing"
+  ],
+  "title": "Domestic Refrigeration and Air-Conditioning Servicing, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-driving-and-automotive-servicing",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Driving and Automotive Servicing"
+  ],
+  "title": "Driving and Automotive Servicing, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-electrical-installation-and-maintenance",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Electrical Installation and Maintenance"
+  ],
+  "title": "Electrical Installation and Maintenance, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-electronic-products-assembly-and-servicing",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Electronic Products Assembly and Servicing"
+  ],
+  "title": "Electronic Products Assembly and Servicing, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-events-management-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Event Management Services"
+  ],
+  "title": "Event Management Services, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-food-and-beverage-operation",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Food and Beverage Operation"
+  ],
+  "title": "Food and Beverage Operation, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-garments-artisanry",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Garments Artisanry"
+  ],
+  "title": "Garments Artisanry, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-hairdressing-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Hairdressing Services"
+  ],
+  "title": "Hairdressing Services, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-handicrafts-weaving",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Handicrafts - Weaving"
+  ],
+  "title": "Handicrafts - Weaving, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-hotel-operations-front-office-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Hotel Operations - Front Office Services"
+  ],
+  "title": "Hotel Operations - Front Office Services, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-hotel-operations-housekeeping-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Hotel Operations - Housekeeping Services"
+  ],
+  "title": "Hotel Operations - Housekeeping Services, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-illustration",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Illustration"
+  ],
+  "title": "Illustration, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-kitchen-operations",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Kitchen Operations"
+  ],
+  "title": "Kitchen Operations, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-manual-metal-arc-welding",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Manual Metal Arc Welding"
+  ],
+  "title": "Manual Metal Arc Welding, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-maritime-engineering-at-the-support-level",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Maritime Engineering at the Support Level"
+  ],
+  "title": "Maritime Engineering at the Support Level, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-maritime-transportation-at-the-support-level",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Maritime Transportation at the Support Level"
+  ],
+  "title": "Maritime Transportation at the Support Level, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-motorcycle-and-small-engine-servicing",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Motorcycle and Small Engine Servicing"
+  ],
+  "title": "Motorcycle and Small Engine Servicing, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-photovoltaic-systems-installation",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Photovoltaic Systems Installation"
+  ],
+  "title": "Photovoltaic Systems Installation, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-ships-catering-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Ships Catering Services"
+  ],
+  "title": "Ships Catering Services, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-technical-drafting",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Technical Drafting"
+  ],
+  "title": "Technical Drafting, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it."
+ },
+ {
+  "id": "g12-tourism-services",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Tourism Services"
+  ],
+  "title": "Tourism Services, Grade 12",
+  "updated": "June 10, 2026",
+  "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term."
+ },
+ {
+  "id": "g12-visual-graphic-design",
+  "version": 1,
+  "grade": "Grade 12",
+  "areas": [
+   "Visual Graphic Design"
+  ],
+  "title": "Visual Graphic Design, Grade 12",
+  "updated": "",
+  "note": "For one term: choose the term when your class takes it."
  }
 ]

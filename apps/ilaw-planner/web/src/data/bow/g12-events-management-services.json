@@ -1,0 +1,195 @@
+{
+ "id": "g12-events-management-services",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Event Management Services"
+ ],
+ "title": "Event Management Services, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-events-management-services-01",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Discuss the history and evolution of event management.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-02",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Identify career opportunities in events management.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-events-management-services-03",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Explain the importance of event concepts and themes in preparing an event proposal.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-04",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Prepare a SOAR analysis for the event proposal.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-05",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Prepare a budget allocation for an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-06",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Apply the key elements of event branding in preparing an event proposal.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-events-management-services-07",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Prepare an event proposal based on the client's preference.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-08",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Develop a contingency plan for potential risks in an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-09",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Simulate event proposals and bidding.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-10",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Developing an event program in preparing for an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-11",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Site a venue selection checklist for events.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-12",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Discuss the legal and regulatory requirements of different events.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-13",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Explain the ethical considerations in event management.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-14",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Develop checklist of legal documents for an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-15",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Discuss managing contractors for an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-16",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Execute an event following contractor plan.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-events-management-services-17",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Prepare a portfolio of an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-events-management-services-18",
+   "period": "",
+   "topic": "Event Management Services",
+   "competency": "Manage an event.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamental concepts, processes, and roles within the event management industry. The learner demonstrates an understanding of developing event programs and selecting appropriate venues. The learners demonstrate an understanding of legal regulatory requirements in managing events. The learners demonstrate an understanding of managing events.",
+   "performanceStandard": "The learners conceptualize event plans by preparing event proposals and budgets. The learner applies knowledge on developing event programs and selecting appropriate venues. The learners prepare legal documents needed in managing events. The learners manage an event.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  }
+ ]
+}

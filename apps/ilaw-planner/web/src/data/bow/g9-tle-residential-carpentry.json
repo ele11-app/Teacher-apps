@@ -1,0 +1,186 @@
+{
+ "id": "g9-tle-residential-carpentry",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "IA: Residential Carpentry",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-residential-carpentry-01",
+   "period": "Week 1",
+   "topic": "Residential Carpentry",
+   "competency": "Discuss principles and concepts in carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-02",
+   "period": "Week 1",
+   "topic": "Residential Carpentry",
+   "competency": "Discuss career/business opportunities in carpentry.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-03",
+   "period": "Week 1",
+   "topic": "Residential Carpentry",
+   "competency": "Discuss the wood lumber, bamboo, and rattan classification.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-04",
+   "period": "Week 1",
+   "topic": "Residential Carpentry",
+   "competency": "Recognize the use of carpentry byproducts.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-05",
+   "period": "Week 2",
+   "topic": "Residential Carpentry",
+   "competency": "Discuss the principles and concepts related to forestry regulatory laws.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-06",
+   "period": "Week 2",
+   "topic": "Residential Carpentry",
+   "competency": "Apply wood lumber calculation and pricing.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-07",
+   "period": "Week 3",
+   "topic": "Residential Carpentry",
+   "competency": "Demonstrate the use of power tools and equipment following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-08",
+   "period": "Week 3",
+   "topic": "Residential Carpentry",
+   "competency": "Demonstrate the maintenance of power tools and equipment.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-09",
+   "period": "Week 4",
+   "topic": "Residential Carpentry",
+   "competency": "Discuss the handling and storing of consumables.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-10",
+   "period": "Week 4",
+   "topic": "Residential Carpentry",
+   "competency": "Demonstrate procedure in wood joints safely.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-11",
+   "period": "Week 5",
+   "topic": "Residential Carpentry",
+   "competency": "Prepare a project plan.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-12",
+   "period": "Week 5",
+   "topic": "Residential Carpentry",
+   "competency": "Apply procedures in wood/bamboo/rattan projects following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-13",
+   "period": "Week 6",
+   "topic": "Residential Carpentry",
+   "competency": "Apply procedures in wood/bamboo/rattan finishing following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-14",
+   "period": "Week 7",
+   "topic": "Residential Carpentry",
+   "competency": "Discuss the importance of carpentry works in residential structure.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-15",
+   "period": "Week 8",
+   "topic": "Residential Carpentry",
+   "competency": "Classify materials and consumables for residential carpentry repairs following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-16",
+   "period": "Week 9",
+   "topic": "Residential Carpentry",
+   "competency": "Prepare an estimate of residential repair cost-based outputs.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-carpentry-17",
+   "period": "Week 10",
+   "topic": "Residential Carpentry",
+   "competency": "Apply procedures in residential carpentry repairs with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in carpentry works. Demonstrate an understanding of the concepts and principles of carpentry works in residential structures.",
+   "performanceStandard": "The learners perform making wood joints following the safety precautions. The learners perform wood/bamboo/rattan project fabrication following the safety precautions. The learners perform residential carpentry repairs following the safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

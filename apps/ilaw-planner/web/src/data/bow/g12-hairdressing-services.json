@@ -1,0 +1,265 @@
+{
+ "id": "g12-hairdressing-services",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Hairdressing Services"
+ ],
+ "title": "Hairdressing Services, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-hairdressing-services-01",
+   "period": "Week 1",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the concept of hairdressing.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-02",
+   "period": "Week 1",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the fundamentals of hairdressing.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-03",
+   "period": "Week 1",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the theory & chemistry of hair.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-04",
+   "period": "Week 1",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the proper handling of chemicals, tools, materials, and equipment used in hairdressing.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-05",
+   "period": "Week 2",
+   "topic": "Hairdressing Services",
+   "competency": "Perform pre and post-hair services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hairdressing-services-06",
+   "period": "Week 2",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the steps of client consultation for haircutting services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-07",
+   "period": "Week 2",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the characteristics and procedures of the different haircutting techniques.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-08",
+   "period": "Week 3",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss haircutting materials, tools, equipment, and use.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-09",
+   "period": "Week 3",
+   "topic": "Hairdressing Services",
+   "competency": "Apply haircutting techniques and aftercare services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hairdressing-services-10",
+   "period": "Week 4",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the principles of hair treatment.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-11",
+   "period": "Week 4",
+   "topic": "Hairdressing Services",
+   "competency": "Differentiate hair treatment products and services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-12",
+   "period": "Week 4",
+   "topic": "Hairdressing Services",
+   "competency": "Identify different treatment tools equipment needed.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-hairdressing-services-13",
+   "period": "Week 5",
+   "topic": "Hairdressing Services",
+   "competency": "Perform hair treatment procedures.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hairdressing-services-14",
+   "period": "Week 5",
+   "topic": "Hairdressing Services",
+   "competency": "Plan follow-up services for clients.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-15",
+   "period": "Week 6",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the importance of hair bleaching and coloring.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-16",
+   "period": "Week 6",
+   "topic": "Hairdressing Services",
+   "competency": "Explain factors to consider in applying hair color.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-17",
+   "period": "Week 6",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the different hair-coloring techniques.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-18",
+   "period": "Weeks 7-8",
+   "topic": "Hairdressing Services",
+   "competency": "Perform procedures of hair bleaching and coloring.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hairdressing-services-19",
+   "period": "Weeks 7-8",
+   "topic": "Hairdressing Services",
+   "competency": "Perform aftercare services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hairdressing-services-20",
+   "period": "Week 9",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the principles of hair perming and rebonding.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-21",
+   "period": "Week 9",
+   "topic": "Hairdressing Services",
+   "competency": "Discuss the effects of rebonding and perming products.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-22",
+   "period": "Weeks 10-11",
+   "topic": "Hairdressing Services",
+   "competency": "Identify tools, materials, and equipment used in perming and rebonding.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-hairdressing-services-23",
+   "period": "Weeks 10-11",
+   "topic": "Hairdressing Services",
+   "competency": "Explain the factors to consider in applying hair perming and rebonding.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hairdressing-services-24",
+   "period": "Weeks 10-11",
+   "topic": "Hairdressing Services",
+   "competency": "Conduct pre-assessment procedures in rebonding and perming.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hairdressing-services-25",
+   "period": "Weeks 10-11",
+   "topic": "Hairdressing Services",
+   "competency": "Explain aftercare services.",
+   "contentStandard": "The learner demonstrates an understanding of the concepts and principles of haircutting. The learner demonstrates an understanding of the principles of hair treatments. The learner demonstrates an understanding of the principles of hair bleaching and coloring. The learner demonstrates an understanding of the principles of hair rebonding and perming.",
+   "performanceStandard": "The learners perform haircutting techniques. The learners perform hair treatment following the quality standards of hairdressing. The learners perform bleaching and coloring services following the quality standards. The learners perform rebonding and perming services and safety considerations and industry standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "id": "g11-agro-entrepreneurship",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Agro-Entrepreneurship"
+ ],
+ "title": "Agro-Entrepreneurship, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-agro-entrepreneurship-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Discuss the overview of Agro-Entrepreneurship.",
+   "contentStandard": "The learners develop marketing plans for farm products and services The learners demonstrate an understanding of the principles in Agro-Entrepreneurship And potential market opportunities of farm products and services.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Analyze potential market opportunities in the locality.",
+   "contentStandard": "The learners develop marketing plans for farm products and services The learners demonstrate an understanding of the principles in Agro-Entrepreneurship And potential market opportunities of farm products and services.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Identify farm products and services to be marketed in the locality.",
+   "contentStandard": "The learners develop marketing plans for farm products and services The learners demonstrate an understanding of the principles in Agro-Entrepreneurship And potential market opportunities of farm products and services.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Develop a marketing plan for farm products and/or services.",
+   "contentStandard": "The learners develop marketing plans for farm products and services The learners demonstrate an understanding of the principles in Agro-Entrepreneurship And potential market opportunities of farm products and services.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-05",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Discuss value-adding activities on farm products D and services.",
+   "contentStandard": "The learners develop marketing plans for farm products and services The learners demonstrate an understanding of the principles in Agro-Entrepreneurship And potential market opportunities of farm products and services.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-06",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Design supply chain diagram for farm products and services.",
+   "contentStandard": "The learners demonstrate an understanding in the preparation of business plan.",
+   "performanceStandard": "The learners develop a business plan for farm products and/or services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-07",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Develop a production plan for farm products and/or services available in the locality.",
+   "contentStandard": "The learners demonstrate an understanding in the preparation of business plan.",
+   "performanceStandard": "The learners develop a business plan for farm products and/or services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-08",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Discuss the farm budget plan.",
+   "contentStandard": "The learners demonstrate an understanding in the preparation of business plan.",
+   "performanceStandard": "The learners develop a business plan for farm products and/or services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-09",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Discuss business plan.",
+   "contentStandard": "The learners demonstrate an understanding in the preparation of business plan.",
+   "performanceStandard": "The learners develop a business plan for farm products and/or services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-10",
+   "period": "Term 2, Weeks 9-11",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Develop business plans for farm products and/or services.",
+   "contentStandard": "The learners demonstrate an understanding in the preparation of business plan.",
+   "performanceStandard": "The learners develop a business plan for farm products and/or services.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-11",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Discuss price monitoring and types of buyers.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-12",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Apply strategies in selling farm products and services based on the locality.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-13",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Create a customer's agreement form for farm products and services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-14",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Perform the product delivery process and post-delivery services of farm product.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-15",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Prepare financial reports on farm products and/or services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agro-entrepreneurship-16",
+   "period": "Term 3, Week 11",
+   "topic": "Agro-Entrepreneurship",
+   "competency": "Analyze the record for expansion of the agri-business operation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

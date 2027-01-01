@@ -1,0 +1,254 @@
+{
+ "id": "g11-maritime-engineering-at-the-support-level",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Maritime Engineering at the Support Level"
+ ],
+ "title": "Maritime Engineering at the Support Level, Grade 11",
+ "updated": "",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-01",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the shipping industry and its career opportunities.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-02",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the regulatory bodies and conventions in the shipping industry.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-03",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the stressors and emotional challenges of seafarers.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-04",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the shipboard organization and its functions according to the level of responsibility.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-05",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the type of ships and operations, parts, dimensions and terminologies used in ships direction.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-06",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the purpose charter party agreement in ship's trading services.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-07",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss the safety and security code for the protection of personnel, ship, cargo, and the environment.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-08",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss shipboard machinery and equipment.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-09",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform gauge measurement.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-10",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Illustrate the different piping system in the engine room.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the safe engineering watch through monitoring and controlling the operation of a main propulsion and auxiliary machineries; the correct water level and steam pressure of the boiler; emergency procedures and emergency equipment in machinery spaces especially in the engine room operation including communication relevant to engine watchkeeping and the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in the engine room piping system based on the Maritime industry standard.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-11",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Use communication equipment relevant to engine room watchkeeping operations.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-12",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Demonstrate emergency duties in response to emergency situations onboard as stated in the station bill.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-13",
+   "period": "Term 1",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform the operations of emergency equipment in the engine room in accordance with the standard safety procedures.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-14",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Discuss watchkeeping duties for proper relief, maintenance, and handover of the watch.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-15",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform monitoring, maintaining, and recording the safe operating parameters of the marine steam boiler.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-16",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform monitoring and controlling of an engine room watch.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-17",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform safe working practices in shipboard in accordance with Safety Management System (SMS) manual.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-18",
+   "period": "Term 2, Weeks 8-11",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform safe use of electrical equipment on shipboard maintenance and repair.",
+   "contentStandard": "The learners demonstrate understanding of maintaining the correct water level and steam pressure of the boiler, emergency procedures in machinery spaces, operation of emergency equipment, safe engineering watch, communication relevant to engine watchkeeping, monitoring and controlling of an engine room watch, and understanding of the safe working practices and use of electrical equipment.",
+   "performanceStandard": "The learners demonstrate the skills in maintaining a safe engineering watch and safe working practices on the different shipboard scenarios.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-19",
+   "period": "Term 3, Weeks 1-5",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform shipboard maintenance and repair of main and auxiliary machinery and equipment.",
+   "contentStandard": "The learners demonstrate understanding of the shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform shipboard maintenance and repair.",
+   "estimate": 25,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-20",
+   "period": "Term 3, Week 6",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Apply procedures in the prevention of pollution of the marine environment.",
+   "contentStandard": "The learners apply procedure in prevention of pollution, safe operation of equipment and machinery, fueling and oil transfer operations, bilge and ballast operations, and handling of stores The learners demonstrate understanding of anti-pollution equipment, operation of equipment and machinery, fueling and oil transfer operations, operating procedures of bilge and ballast system transfer operations, and handling of stores.",
+   "performanceStandard": "The learners perform shipboard maintenance and repair.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-21",
+   "period": "Term 3, Week 7",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform safe operation of equipment and machinery in accordance of manufacturers manual.",
+   "contentStandard": "The learners apply procedure in prevention of pollution, safe operation of equipment and machinery, fueling and oil transfer operations, bilge and ballast operations, and handling of stores The learners demonstrate understanding of anti-pollution equipment, operation of equipment and machinery, fueling and oil transfer operations, operating procedures of bilge and ballast system transfer operations, and handling of stores.",
+   "performanceStandard": "The learners perform shipboard maintenance and repair.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-22",
+   "period": "Term 3, Week 8",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform fueling and oil transfer operations in accordance with standard safety procedures.",
+   "contentStandard": "The learners apply procedure in prevention of pollution, safe operation of equipment and machinery, fueling and oil transfer operations, bilge and ballast operations, and handling of stores The learners demonstrate understanding of anti-pollution equipment, operation of equipment and machinery, fueling and oil transfer operations, operating procedures of bilge and ballast system transfer operations, and handling of stores.",
+   "performanceStandard": "The learners perform shipboard maintenance and repair.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-23",
+   "period": "Term 3, Week 9",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform bilge and ballast operations in accordance with standard safety procedures.",
+   "contentStandard": "The learners apply procedure in prevention of pollution, safe operation of equipment and machinery, fueling and oil transfer operations, bilge and ballast operations, and handling of stores The learners demonstrate understanding of anti-pollution equipment, operation of equipment and machinery, fueling and oil transfer operations, operating procedures of bilge and ballast system transfer operations, and handling of stores.",
+   "performanceStandard": "The learners perform shipboard maintenance and repair.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-maritime-engineering-at-the-support-level-24",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Maritime Engineering at the Support Level",
+   "competency": "Perform handling of stores in accordance with standard safety procedures.",
+   "contentStandard": "The learners apply procedure in prevention of pollution, safe operation of equipment and machinery, fueling and oil transfer operations, bilge and ballast operations, and handling of stores The learners demonstrate understanding of anti-pollution equipment, operation of equipment and machinery, fueling and oil transfer operations, operating procedures of bilge and ballast system transfer operations, and handling of stores.",
+   "performanceStandard": "The learners perform shipboard maintenance and repair.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

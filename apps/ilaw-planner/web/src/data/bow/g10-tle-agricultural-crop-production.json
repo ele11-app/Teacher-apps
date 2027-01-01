@@ -1,0 +1,146 @@
+{
+ "id": "g10-tle-agricultural-crop-production",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "AFA: Agricultural Crop Production",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-agricultural-crop-production-01",
+   "period": "Weeks 1-2",
+   "topic": "Agricultural Crop Production",
+   "competency": "Prepare records of the different materials, tools, and equipment used in agricultural crop production.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-02",
+   "period": "Weeks 1-2",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform nursery operations according to Occupational Safety and Health Standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-03",
+   "period": "Week 3",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform plant propagation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-04",
+   "period": "Week 4",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform seed testing.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-05",
+   "period": "Week 5",
+   "topic": "Agricultural Crop Production",
+   "competency": "Prepare growing media.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-06",
+   "period": "Week 6",
+   "topic": "Agricultural Crop Production",
+   "competency": "Discuss systems of planting.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-07",
+   "period": "Week 6",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform field layout.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-08",
+   "period": "Week 7",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform agricultural practices in planting crops according to natural farming.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-09",
+   "period": "Week 7",
+   "topic": "Agricultural Crop Production",
+   "competency": "Apply fertilizer according to plant requirements and OSH standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-10",
+   "period": "Weeks 8-9",
+   "topic": "Agricultural Crop Production",
+   "competency": "Apply prevention and control of common pests and diseases according to OSH standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-11",
+   "period": "Week 10",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform harvesting and post-harvest handling practice.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-12",
+   "period": "Week 10",
+   "topic": "Agricultural Crop Production",
+   "competency": "Perform selling of products.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-agricultural-crop-production-13",
+   "period": "Week 10",
+   "topic": "Agricultural Crop Production",
+   "competency": "Prepare cost and return analysis.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  }
+ ]
+}

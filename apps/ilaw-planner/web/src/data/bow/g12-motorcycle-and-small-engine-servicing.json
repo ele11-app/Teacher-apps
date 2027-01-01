@@ -1,0 +1,225 @@
+{
+ "id": "g12-motorcycle-and-small-engine-servicing",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Motorcycle and Small Engine Servicing"
+ ],
+ "title": "Motorcycle and Small Engine Servicing, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-01",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss overview of motorcycle driving.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-02",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Perform procedures in maintaining and servicing motorcycle.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-03",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Apply procedures in pre-starting and warm-up of motorcycles.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-04",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Identify traffic rules and regulations.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-05",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss appropriate responses to road emergencies.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-06",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Perform procedures in motorcycle driving.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-07",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss overview of motorcycle/small engine services.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-08",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss motorcycle/small engine services.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-09",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss motorcycle/small engine system and common troubles procedures.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-10",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Perform procedures in servicing the motorcycle/small engine system.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-11",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss concepts and principles of electrical system and chassis servicing motorcycle/small engine repair.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-12",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss electrical system components.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-13",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Identify electrical system components' malfunction using tools and equipment.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-14",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Perform assembling/disassembling procedures in electrical system components.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-15",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss the component parts of the motorcycle/small engine chassis.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-16",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Apply the procedures in diagnosing and troubleshooting chassis faults in motorcycles and small engine.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-17",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss procedures in motorcycle/small engine overhauling based on the service manual.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-18",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Perform procedures in overhauling motorcycle engine.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-19",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Perform procedures in testing and inspections of engine performance.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-20",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Discuss service cost of motorcycle/small engine servicing.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-motorcycle-and-small-engine-servicing-21",
+   "period": "",
+   "topic": "Motorcycle and Small Engine Servicing",
+   "competency": "Calculate total labor and materials costs for motorcycle/small engine servicing.",
+   "contentStandard": "Demonstrate an understanding of principles in motorcycle driving. Demonstrate an understanding of the principles in motorcycles/small engine systems. Demonstrate an understanding of the principles in servicing electrical system and chassis in motorcycle/small engine repair. The learners demonstrate an understanding of the principles in overhauling and elements of costing for motorcycles/small engine services.",
+   "performanceStandard": "The learners perform driving procedures in motorcycles employing safety precautions. The learners perform procedures in servicing of motorcycle/small engine systems following safety precautions. The learners perform procedures in electrical system servicing, and chassis servicing in motorcycle/small engine employing safety precautions. The learners perform procedures for overhauling motorcycle engines with safety precautions and compute servicing total costs for the motorcycle/small engine services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

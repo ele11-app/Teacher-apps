@@ -1,0 +1,455 @@
+{
+ "id": "g11-mabisang-komunikasyon",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Mabisang Komunikasyon"
+ ],
+ "title": "Mabisang Komunikasyon, Grade 11",
+ "updated": "April 8, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g11-mabisang-komunikasyon-01",
+   "period": "Term 1",
+   "topic": "Pagbibigay-kahulugan sa mga tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, konteksto, mga pagpapahalaga, at mga pamantayang panlipunan",
+   "competency": "Natutukoy kung paano ginagamit nang may layunin ang wika at tono sa pagtalakay ng iba't ibang personal at interpersonal na paksa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-02",
+   "period": "Term 1",
+   "topic": "Pagbibigay-kahulugan sa mga tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, konteksto, mga pagpapahalaga, at mga pamantayang panlipunan",
+   "competency": "Nahihinuha ang mga pangunahing idea mula sa mga tekstong pasalita, pasulat, at multimodal (hal. naitala at aktuwal na personal na interaksyon).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-03",
+   "period": "Term 1",
+   "topic": "Pagbibigay-kahulugan sa mga tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, konteksto, mga pagpapahalaga, at mga pamantayang panlipunan",
+   "competency": "Nasusuri ang nilalaman at layunin ng personal at interpersonal na komunikasyon, gaya ng pag-uusap at korespondensiya.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-04",
+   "period": "Term 1",
+   "topic": "Pagbibigay-kahulugan sa mga tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, konteksto, mga pagpapahalaga, at mga pamantayang panlipunan",
+   "competency": "Naipaliliwanag ang mga nakapaloob na saloobin, paniniwala, o pananaw sa mga paksang sosyal at kultural sa iba't ibang sitwasyong pangkomunikasyon (hal. talumpati, brodkast pangmidya, kultural na pagtatanghal).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-05",
+   "period": "Term 1",
+   "topic": "Pagbibigay-kahulugan sa mga tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, konteksto, mga pagpapahalaga, at mga pamantayang panlipunan",
+   "competency": "Nagagamit ang iba't ibang estratehiya sa kritikal na pakikinig, pagbasa, at panonood, kabilang ang kamalayang kultural at sensibilidad upang bigyang-kahulugan ang iba't ibang anyo ng panitikan, midya, at komunikasyong dihital.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-06",
+   "period": "Term 1",
+   "topic": "Pagbibigay-kahulugan sa mga tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, konteksto, mga pagpapahalaga, at mga pamantayang panlipunan",
+   "competency": "Nahihinuha ang pangunahing mensahe, ipinahihiwatig na kahulugan, at pagkiling o bias sa mga komunikasyong pampubliko, sibiko, o kultural (hal. social media post, podcast, art exhibit, pista o festival).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-07",
+   "period": "Term 1",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon gamit ang angkop na berbal at di-berbal na mga estratehiya",
+   "competency": "Nakagagamit ng angkop na wika, tono, at estruktura ayon sa awdyens, layon at konteksto sa pagtalakay ng iba't ibang personal at interpersonal na paksa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-08",
+   "period": "Term 1",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon gamit ang angkop na berbal at di-berbal na mga estratehiya",
+   "competency": "Nakagagamit ng magagalang na pananalita at mga estratehiya sa pagpapadaloy ng usapan (hal. pagpapasimula ng paksa, pagpapalit o pagkontrol ng daloy ng usapan, turn-taking, pagbibigay ng kumpirmasyon o back-channeling, pagbibigay ng tugon, at pagtatapos ng usapan). *.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-09",
+   "period": "Term 1",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon gamit ang angkop na berbal at di-berbal na mga estratehiya",
+   "competency": "Nakagagamit ng angkop na di-berbal na mga estratehiya upang mapahusay ang kalidad ng komunikasyong personal at interpersonal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-10",
+   "period": "Term 1",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon gamit ang angkop na berbal at di-berbal na mga estratehiya",
+   "competency": "Nakagagamit ng angkop na berbal at di-berbal na mga estratehiya (hal. magagalang na pananalita, hudyat at estratehiya sa pagpapadaloy ng usapan) upang mabisang makipag-ugnayan tungkol sa iba't ibang kontekstong sosyal at kultural.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-11",
+   "period": "Term 1",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon gamit ang angkop na berbal at di-berbal na mga estratehiya",
+   "competency": "Naipakikita ang sensibilidad sa mga panlipunang gampanin, pangkatang dinamika at kultural na pagkakakilanlan sa mga interaksyong face-to-face at online.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-12",
+   "period": "Term 1",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga ideya sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng maayos na personal at interpersonal na komunikasyon na nagpapakita ng malinaw na layunin at pag-unawa sa awdyens (hal. pagtatanong, pagkukwento, paglalahad ng obserbasyon, pagsasalaysay ng karanasan, o pagpapahayag ng opinyon).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-13",
+   "period": "Term 1",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga ideya sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakalalahok sa komunikasyong intrapersonal (hal. pagsulat ng talaarawan o dyornal, pagbuo ng social media profile) upang mapagnilayan ang mga natutuhan at karanasan, makapagtakda ng layunin, at makagawa ng online na presensiya habang pinoprotektahan ang mga pribadong datos.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-14",
+   "period": "Term 1",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga ideya sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakagagamit ng angkop at mabisang wika at estruktura (hal. paggamit ng mga panandang kohesyong gramatikal) sa iba't ibang layunin.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-15",
+   "period": "Term 1",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga ideya sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng mga tekstong public-facing (hal. blog, komentaryo, adbokasiyang post sa social media, o maikling opinyon o kolum) na nagsusulong ng pagiging ingklusibo, pagkakapantay-pantay, o kamalayang panlipunan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-16",
+   "period": "Term 1",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga ideya sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng mga mapanuring rebyu ng mga tekstong may kabuluhang kultural (hal. pelikula, maikling kuwento, tula, serye sa telebisyon).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-17",
+   "period": "Term 1",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga ideya sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng magkakaugnay na argumento o naratibong sumasalamin sa pag-unawa sa panlipunang pananagutan, pagkakaiba-iba, at mga kaugalian.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-18",
+   "period": "Term 1",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa personal, interpersonal, sosyal, at kultural na komunikasyon",
+   "competency": "Naipaliliwanag ang mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa mga personal, interpersonal, sosyal, at kultural na konteksto na nagpapamalas ng kamalayan sa kanilang layunin. *.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-19",
+   "period": "Term 1",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa personal, interpersonal, sosyal, at kultural na komunikasyon",
+   "competency": "Nakasusuri ng sariling pakikilahok sa komunikasyong personal, interpersonal, sosyal, at kultural na may pagtukoy sa mga kalakasan at mga aspektong nangangailangan pa ng paglinang upang mapaunlad ang kakayahang komunikatibo.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-20",
+   "period": "Term 1",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa personal, interpersonal, sosyal, at kultural na komunikasyon",
+   "competency": "Naipaliliwanag kung paano nakaaapekto ang kamalayang kultural at sensibilidad sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa iba't ibang kontekstong panlipunan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa personal, interpersonal, sosyal at kultural na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nilang ang mga padron ng interaksyon ay naiaangkop, kolaboratibo, sumasalamin sa gampaning panlipunan, mga panlipunang pamantayan at dinamika, at kultural na pagkakaiba-iba; at ang pagkakaroon ng tiwala, emosyonal na pagtugon, pag-unawa sa konteksto, pagiging bukas, pagkakaroon ng sensibilidad sa kultura, paggamit ng ingklusibong wika, at mga etikal na konsiderasyon ay nagpapalalim ng makakabuluhang ugnayan at pakikipagpalagayang-loob sa malalim na pag-unawa sa iba't ibang komunidad, sa parehong pampubliko at dihital na espasyo.",
+   "performanceStandard": "Nagagampanan ng mga mag-aaral ang mga tiyak na papel sa mga kontrolado at di-kontroladong personal, interpersonal, sosyal, at kultural na sitwasyong komunikatibo; nakikibahagi sa komunikasyong intrapersonal kabilang ang pagtatakda ng layunin, pagninilay, at pagsusulat sa talaarawan; nakalalahok sa mahahabang usapan at talakayan hinggil sa iba't ibang paksang personal, interpersonal, sosyal, at kultural; nakapagbibigay ng maiikli at mahahabang tugon sa mga tanong na may kaugnayan sa nilalaman at layunin ng mga pag-uusap at korespondensiya; nakalilikha ng maiikli at mahahabang personal at interpersonal na korespondensiya sa mga anyong gaya ng liham, email, text o chat, at mga post sa social media; nakikilahok sa mga sitwasyong komunikatibo na kinabibilangan ng iba't ibang pangkat panlipunan at kultural nang may sensibilidad sa mga pamantayang kultural at gawi: at nakalilikha ng mga tekstong pasalita, pasulat, at multimodal tulad ng mga anunsiyong panserbisyo publiko, lathalain o opinyon, naratibong kultural, blog ng komunidad, at mapagnilay na komentaryong nagtataguyod ng inklusibo at etikal na komunikasyong panlipunan. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-21",
+   "period": "Term 2",
+   "topic": "Pagbibigay-kahulugan sa mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, at konteksto",
+   "competency": "Natutukoy kung paanong ang nilalaman, estruktura, at wika ng mga pasalita, pasulat, o multimodal na tekstong akademiko at teknikal ay hinuhubog ng awdyens, layon, at konteksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-22",
+   "period": "Term 2",
+   "topic": "Pagbibigay-kahulugan sa mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, at konteksto",
+   "competency": "Nagagamit ang iba't ibang estratehiya sa kritikal na pakikinig, pagbasa, at panonood upang maunawaan ang mga tekstong akademiko at teknikal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-23",
+   "period": "Term 2",
+   "topic": "Pagbibigay-kahulugan sa mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, at konteksto",
+   "competency": "Nabibigyang-kahulugan ang datos na nakalarawan sa mga multimodal na anyo (hal. tsart, talahanayan, pigura, atbp.).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-24",
+   "period": "Term 2",
+   "topic": "Pagbibigay-kahulugan sa mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, at konteksto",
+   "competency": "Nagagamit ang angkop na mga estratehiya sa pag-unawa ng mga salitang di-pamilyar, kabilang na ang espesyalisadong termino.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-25",
+   "period": "Term 2",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong akademiko at pampagsasanay",
+   "competency": "Nakagagamit ng angkop na wika, tono, at estruktura ayon sa awdyens, layon at konteksto sa pagtalakay ng iba't ibang paksang akademiko at teknikal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-26",
+   "period": "Term 2",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong akademiko at pampagsasanay",
+   "competency": "Nakasusunod sa mga pamamaraan, panuto, o proseso sa anyong pasalita, pasulat, o multimodal (hal. pigura, dayagram, tsart, atbp.) upang matagumpay na maisakatuparan ang layunin o matamo ang inaasahang resulta.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-27",
+   "period": "Term 2",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong akademiko at pampagsasanay",
+   "competency": "Nakikilahok nang may kabuluhan sa mga akademiko o teknikal na lektura, presentasyon, o diskusyon sa pamamagitan ng pagtatanong, pagbibigay ng puna o mungkahi, at angkop na pagtugon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-28",
+   "period": "Term 2",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong akademiko at pampagsasanay",
+   "competency": "Nakikibahagi sa kolaboratibong gawaing akademiko at teknikal (hal. panukalang proyekto, teknikal na ulat, lektura, manwal, atbp.) upang magamit ang kaalaman at kakayahan ng bawat isa at makamit ang kolektibong layunin.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-29",
+   "period": "Term 2",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng maayos na tekstong akademiko at teknikal na nagpapamalas ng kamalayan at pagsasaalang-alang sa awdyens at layon (hal. presentasyong may visual aid, sanaysay, ulat sa pananaliksik at pagsusuri, atbp.).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-30",
+   "period": "Term 2",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Naipaliliwanag ang mga konsepto gamit ang angkop na bokabularyo at wikang akademiko at teknikal at representasyong multimodal (hal. dayagram, grap, tsart, infographic, atbp.).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-31",
+   "period": "Term 2",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakagagawa ng dayagram, tsart, balangkas, buod, sinopsis, o paraphrase mula sa mga tekstong pasalita, pasulat, o multimodal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-32",
+   "period": "Term 2",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakagagamit ng mga etikal na pamantayan (hal. wastong pagsipi, deklarasyon ng paggamit ng AI, pag-iwas sa plagiarism, atbp.) sa pagbuo ng mas mahahabang akademiko at teknikal na tekstong pasalita, pasulat at multimodal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-33",
+   "period": "Term 2",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa kontekstong akademiko at pampagsasanay",
+   "competency": "Naipaliliwanag ang mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa mga kontekstong akademiko at pampagsasanay na nagpapamalas ng kamalayan sa kanilang layunin.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-34",
+   "period": "Term 2",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa kontekstong akademiko at pampagsasanay",
+   "competency": "Nakasusuri ng sariling pakikilahok sa kontekstong akademiko at pampagsasanay na may pagtukoy sa mga kalakasan at mga aspektong nangangailangan ng paglinang upang mapaunlad ang pagganap at mahubog ang panghabambuhay na pagkatuto[.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang mabisang komunikasyon sa mga akademiko at pampagsasanay na konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon sa ganitong konteksto ay pormal, may estruktura, at batay sa partikular na disiplina, at na ang integridad sa intelektuwal na gawain, tapat at magalang na pagpuna, at ingklusibong wika ay nagpapalalim ng makabuluhang pakikilahok sa mga akademiko at pampagsasanay na konteksto.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng mga akademiko at teknikal na tekstong pasalita, pasulat, at multimodal para sa tiyak na layon at awdyens, gaya ng artikulo, ulat-pananaliksik, presentasyon, rebyu, at podcast; nakapaghahanda ng mga tala at listahan ng mapagkakatiwalaang sanggunian bilang batayan ng mga tekstong ito; nailalapat ang mga tekstong ito sa anyong presentasyon na ginagamitan ng di-berbal na komunikasyon at multimedia; at nakapagbibigay ng tugon at nakatatanggap ng puna hinggil sa nilalaman, estruktura, at wika upang mapaunlad ang pagganap. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-35",
+   "period": "Term 3",
+   "topic": "Pagbibigay-kahulugan sa mga propesyonal at pantrabahong tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, at konteksto",
+   "competency": "Natutukoy ang paggamit ng wika at tono nang may layunin sa pagtalakay ng iba't ibang propesyonal at pantrabahong paksa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-36",
+   "period": "Term 3",
+   "topic": "Pagbibigay-kahulugan sa mga propesyonal at pantrabahong tekstong pasalita, pasulat, at multimodal at kung paano ito hinuhubog ng awdyens, layon, at konteksto",
+   "competency": "Nakikinig nang aktibo sa komunikasyong pantrabaho at propesyonal (hal. mga pulong, tawag sa telepono, presentasyon, panuto, atbp.) upang makapagtala ng tumpak at organisadong impormasyon bilang batayan sa pagsasakatuparan ng gawain at sanggunian sa hinaharap.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-37",
+   "period": "Term 3",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong pantrabaho at propesyonal",
+   "competency": "Nakagagamit ng angkop na wika, tono, at estruktura ayon sa awdyens, layon at konteksto sa pagtalakay ng iba't ibang usaping propesyonal o pantrabaho. *.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-38",
+   "period": "Term 3",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong pantrabaho at propesyonal",
+   "competency": "Nakikilahok nang may kabuluhan sa komunikasyong propesyonal o pantrabaho (hal. mga panayam, pulong, negosasyon, sesyon ng pagbibigay ng puna, atbp.) sa pamamagitan ng pagtatanong, pagbibigay ng puna o mungkahi, at angkop na pagtugon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-39",
+   "period": "Term 3",
+   "topic": "Mabisang pakikilahok sa interaktibong komunikasyon sa kontekstong pantrabaho at propesyonal",
+   "competency": "Nakikibahagi sa mga kolaboratibong gawaing pantrabaho o propesyonal (hal. paggawa ng panukala, ulat, presentasyon, o proyekto) upang magamit ang kaalaman at kakayahan ng bawat isa at makamit ang kolektibong layunin.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-40",
+   "period": "Term 3",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng maayos na komunikasyong propesyonal o pantrabaho na nagpapamalas ng kamalayan sa awdyens at layon (hal. presentasyon na may visual aid, email, ulat, atbp.). *.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-41",
+   "period": "Term 3",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nagagamit ang angkop na kumbensiyon sa pagsulat (hal. anyo at disenyo, font, bulleting at numbering, bolding, italicization, atbp.) at tiyak at malinaw na wika upang makapagpahayag ng mabisang komunikasyong propesyonal at pantrabaho.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-42",
+   "period": "Term 3",
+   "topic": "Malinaw at maayos na pagpapahayag ng mga idea sa anyong pasalita, pasulat, at multimodal para sa tiyak na layon, awdyens, at konteksto",
+   "competency": "Nakabubuo ng mga propesyonal na profile, resumé, at aplikasyon sa trabaho o kolehiyo na angkop sa layon at awdyens.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-43",
+   "period": "Term 3",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa komunikasyong propesyonal at pantrabaho",
+   "competency": "Naipaliliwanag ang mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa mga kontekstong propesyonal at pantrabaho na nagpapamalas ng kamalayan sa kanilang layunin.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-mabisang-komunikasyon-44",
+   "period": "Term 3",
+   "topic": "Pagninilay sa mga proseso ng pagbibigay-kahulugan, pakikilahok, at pagpapahayag sa komunikasyong propesyonal at pantrabaho",
+   "competency": "Nasusuri ang sariling kahandaang makilahok sa komunikasyong propesyonal at pantrabaho na may pagtukoy sa mga kalakasan at mga aspektong nangangailangan ng paglinang para sa aktuwal na aplikasyon sa mundo ng trabaho.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayan sa mabisang komunikasyon sa mga propesyonal at pantrabahong konteksto sa anyong pasalita, pasulat, at multimodal; nauunawaan nila na ang mga padron ng interaksyon ay batay sa konteksto at layon, at maikli; at na ang kalinawan, pormalidad, kaalaman sa hirarkiya, regulasyon ng emosyon, kultural na sensibilidad, at etikal na pananagutan ay nagpapalalim ng mabisang propesyonal at pantrabahong ugnayan.",
+   "performanceStandard": "Nakabubuo ang mga mag-aaral ng iba't ibang uri ng korespondensiya alinsunod sa mga kumbensiyon sa pagsulat; nakagagawa ng mga propesyonal na profiles at resumés na akma sa layon at awdyens; nakasusulat ng mga case studies, panukalang proyekto, at ulat-pangnegosyo; nakapagmumungkahi ng mga lathalang pantrabaho, publikasyong korporatibo, o artikulo para sa industriya alinsunod sa pagkakakilanlan ng organisasyon; at nakikilahok sa makabuluhang mga panayam, pulong, talakayan, at negosasyon. ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

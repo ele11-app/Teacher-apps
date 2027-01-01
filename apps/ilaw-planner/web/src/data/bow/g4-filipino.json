@@ -1,0 +1,805 @@
+{
+ "id": "g4-filipino",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 4",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g4-filipino-01",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo (alamat, pabula, parabula, at anekdota)",
+   "competency": "Nauunawaan ang tekstong naratibo (alamat, pabula, parabula, at anekdota): Napagsusunod-sunod ang mga pangyayaring hindi bababa sa anim.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-02",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo (alamat, pabula, parabula, at anekdota)",
+   "competency": "Nauunawaan ang tekstong naratibo (alamat, pabula, parabula, at anekdota): Nasusuri ang katangian at kilos ng tauhan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-03",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo (alamat, pabula, parabula, at anekdota)",
+   "competency": "Nauunawaan ang tekstong naratibo (alamat, pabula, parabula, at anekdota): Nakikilala ang realidad at pantasya.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-04",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo (alamat, pabula, parabula, at anekdota)",
+   "competency": "Nauunawaan ang tekstong naratibo (alamat, pabula, parabula, at anekdota): Naibibigay ang natuklasang kaalaman sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-05",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo (alamat, pabula, parabula, at anekdota)",
+   "competency": "Nauunawaan ang tekstong naratibo (alamat, pabula, parabula, at anekdota): Nakapagbibigay ng angkop na pamagat ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-06",
+   "period": "Term 1",
+   "topic": "Tekstong naratibo (alamat, pabula, parabula, at anekdota)",
+   "competency": "Nauunawaan ang tekstong naratibo (alamat, pabula, parabula, at anekdota): Nakapagbibigay ng sariling pagwawakas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-07",
+   "period": "Term 1",
+   "topic": "Tayutay (onomatopeya) sa pagbibigay-kahulugan ng pahayag sa binasa o napakinggang teksto",
+   "competency": "Natutukoy ang tayutay (onomatopeya) sa pagbibigay-kahulugan ng pahayag sa binasa o napakinggang teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-filipino-08",
+   "period": "Term 1",
+   "topic": "Kaisipan ng akda sa sariling karanasan",
+   "competency": "Naiuugnay ang kaisipan ng akda sa sariling karanasan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-09",
+   "period": "Term 1",
+   "topic": "Tekstong impormatibo (pag-iisa-paglalarawan)",
+   "competency": "Nauunawaan ang tekstong impormatibo (pag-iisa-paglalarawan): Natutukoy ang mahahalagang impormasyon ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-10",
+   "period": "Term 1",
+   "topic": "Tekstong impormatibo (pag-iisa-paglalarawan)",
+   "competency": "Nauunawaan ang tekstong impormatibo (pag-iisa-paglalarawan): Nakikilala ang paksa, pangunahin, at mga pansuportang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-11",
+   "period": "Term 1",
+   "topic": "Tekstong impormatibo (pag-iisa-paglalarawan)",
+   "competency": "Nauunawaan ang tekstong impormatibo (pag-iisa-paglalarawan): Nakapagbibigay ng sariling reaksiyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-12",
+   "period": "Term 1",
+   "topic": "Layon ng teksto",
+   "competency": "Nasusuri ang layon ng teksto: (a) magsalaysay (alamat, pabula, parabula, anekdota); (b) maglahad (pag-iisa-isa-paglalarawan).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-13",
+   "period": "Term 1",
+   "topic": "Salitang may denotasyon at konotasyong kahulugan",
+   "competency": "Nagagamit ang mga salitang may denotasyon at konotasyong kahulugan sa pagbuo ng pangungusap: (a) panandang konteksto: kasingkahulugan, kasalungat, pagbibigay ng halimbawa; (b) tayutay: onomatopeya.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-14",
+   "period": "Term 1",
+   "topic": "Angkop na diksiyon (kaangkupan ng salita/retorika at estilo)",
+   "competency": "Nagagamit ang angkop na diksiyon (kaangkupan ng salita/retorika at estilo) sa pagpapahayag ayon sa: (a) layon (magsalaysay at maglahad); (b) kahulugan; (c) tagapakinig/tagapanood/mambabasa; (d) konteksto (salusalo, kaarawan, binyagan, at kasalan); (e) tono at damdamin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-15",
+   "period": "Term 1",
+   "topic": "Pahayag gamit ang hugnayang pangungusap",
+   "competency": "Nakabubuo ng pahayag gamit ang hugnayang pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-filipino-16",
+   "period": "Term 1",
+   "topic": "Panlapi at bahagi ng panalita",
+   "competency": "Nagagamit ang mga panlapi at bahagi ng panalita sa pagpapahayag: (a) Gamit ng Panlapi: unlapi, gitlapi, hulapi, kabilaan, laguhan; (b) Pangatnig: pangatnig na nag-uugnay ng magkatimbang, pangatnig na nag-uugnay ng di-magkatimbang; (c) Pangngalan: uri ng pangngalan (pantangi), uri ng pangngalan (pambalana: tahas/kongkreto, basal/di-kongkreto, at lansakan), kayarian ng pangngalan (payak at maylapi); (d) Panghalip: panao, pamatlig; (e) Pang-uring Panlarawan: kayarian ng pang-uri (payak at maylapi); (f) Pang-abay: pamanahon, panlunan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-17",
+   "period": "Term 1",
+   "topic": "Pangkalahatang kayarian ng teksto",
+   "competency": "Nagagamit ang pangkalahatang kayarian ng teksto sa pagbuo ng diskurso: (a) magsalaysay (alamat, pabula, parabula, anekdota); (b) maglahad (pag-iisa-isa-paglalarawan).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-18",
+   "period": "Term 1",
+   "topic": "Tekstong may mga panandang nag-uugnay ng mga idea",
+   "competency": "Nakabubuo ng tekstong may mga panandang nag-uugnay ng mga idea ayon sa layon, kahulugan, tagapakinig/mambabasa, at konteksto: (a) tekstong naratibo (alamat, pabula, parabula at anekdota); (b) tekstong impormatibo (pag-iisa-isa-paglalarawan).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-filipino-19",
+   "period": "Term 1",
+   "topic": "Angkop na wika",
+   "competency": "Nagagamit ang angkop na wika sa pagpapahayag na isinasaalang-alang ang edad, kasarian, paksa, at kultura sa iba't ibang sitwasyon: pakikipag-usap sa kasapi ng pamilya (pagpapaalam, pag-uutos, paghingi ng paumanhin, pagsali sa usapan ng may edad).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-20",
+   "period": "Term 1",
+   "topic": "Angkop na mga nakagawiang di-berbal na hudyat",
+   "competency": "Nagagamit ang angkop na mga nakagawiang di-berbal na hudyat sa pagpapahayag: (a) kilos at galaw ng katawan (kumpas, padyak, tayo, atbp.); (b) ekspresyon ng mukha.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-21",
+   "period": "Term 1",
+   "topic": "Angkop na wika",
+   "competency": "Nagagamit ang angkop na wika sa pagpapahayag na isinasaalang-alang ang edad, kasarian, paksa, at kultura tuwing may salusalo, pagdiriwang ng kaarawan, binyagan at kasalan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-22",
+   "period": "Term 1",
+   "topic": "Teksto",
+   "competency": "Nakabubuo ng teksto batay sa iba't ibang layon at transaksiyonal na teksto: liham pangkaibigan (paanyaya).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-filipino-23",
+   "period": "Term 1",
+   "topic": "Bahagi ng aklat bilang isa sa pangkalahatang sanggunian (pabalat, pahina ng pamagat, pahina ng karapatang sipi",
+   "competency": "Nagagamit ang mga bahagi ng aklat bilang isa sa pangkalahatang sanggunian (pabalat, pahina ng pamagat, pahina ng karapatang sipi, paunang salita).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-24",
+   "period": "Term 1",
+   "topic": "Elementong biswal (linya, hugis, kulay, espasyo, pag-aanyo at direksyon (directional)) at ang kahulugan nito",
+   "competency": "Natutukoy ang mga elementong biswal (linya, hugis, kulay, espasyo, pag-aanyo at direksyon (directional)) at ang kahulugan nito.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-filipino-25",
+   "period": "Term 1",
+   "topic": "Tekstong biswal (teksto, memes, logo, icons, barcode, QR Code, atbp,) na namasid at napanood",
+   "competency": "Nabibigyang-kahulugan ang mga tekstong biswal (teksto, memes, logo, icons, barcode, QR Code, atbp,) na namasid at napanood batay sa mga elemento nito.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-26",
+   "period": "Term 1",
+   "topic": "Ipinahihiwatig na kahulugan ng mga elementong biswal (linya, hugis, kulay, espasyo, pag-aanyo at direksyon (di",
+   "competency": "Nailalarawan ang ipinahihiwatig na kahulugan ng mga elementong biswal (linya, hugis, kulay, espasyo, pag-aanyo at direksyon (directional)) na nasa tekstong namasid o napanood.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (alamat, pabula, parabula, at anekdota) at tekstong impormatibo (pag-iisa-paglalarawan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa pagsasalaysay ng nakawiwiling pangyayari na naglalarawan ng isang lokal na komunidad o bansa na karanasan (anekdota).",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-filipino-27",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan)",
+   "competency": "Nauunawaan ang tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan): Natutukoy ang mga bahagi ng teksto (simula, gitna, wakas).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-28",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan)",
+   "competency": "Nauunawaan ang tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan): Naibibigay ang kahulugan sa kilos at pahayag ng tauhan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-29",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan)",
+   "competency": "Nauunawaan ang tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan): Natutukoy ang magkakaugnay na pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-30",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan)",
+   "competency": "Nauunawaan ang tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan): Naibibigay ang opinyon at reaksiyon sa ikinilos ng tauhan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-31",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan)",
+   "competency": "Nauunawaan ang tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan): Nababago ang katangian o pag-uugali ng mga tauhan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-32",
+   "period": "Term 2",
+   "topic": "Tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan)",
+   "competency": "Nauunawaan ang tekstong naratibo (anekdota, tulang pambata, at kuwentong bayan): Nahuhulaan ang posibleng kalalabasan ng pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-33",
+   "period": "Term 2",
+   "topic": "Tayutay (asonansiya at aliterasyon) sa pagbibigay-kahulugan ng pahayag sa binasa o napakinggang teksto",
+   "competency": "Natutukoy ang tayutay (asonansiya at aliterasyon) sa pagbibigay-kahulugan ng pahayag sa binasa o napakinggang teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-filipino-34",
+   "period": "Term 2",
+   "topic": "Kaisipan ng akda sa sariling karanasan",
+   "competency": "Naiuugnay ang kaisipan ng akda sa sariling karanasan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-35",
+   "period": "Term 2",
+   "topic": "Tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at bi",
+   "competency": "Nauunawaan ang tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa): Natutukoy ang mahahalagang impormasyon ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-36",
+   "period": "Term 2",
+   "topic": "Tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at bi",
+   "competency": "Nauunawaan ang tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa): Natutukoy ang katotohanan at opinyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-37",
+   "period": "Term 2",
+   "topic": "Tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at bi",
+   "competency": "Nauunawaan ang tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa): Nakikilala ang paksa, pangunahin, at mga pansuportang detalye.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-38",
+   "period": "Term 2",
+   "topic": "Tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at bi",
+   "competency": "Nauunawaan ang tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan, talambuhay ng sarili o autobiography at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa): Naibabalangkas ang mahahalagang impormasyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-39",
+   "period": "Term 2",
+   "topic": "Layon ng teksto",
+   "competency": "Nasusuri ang layon ng teksto: (a) magsalaysay (anekdota, tulang pambata, kuwentong-bayan); (b) maglahad muli (recount – talaarawan, talambuhay ng sarili at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-40",
+   "period": "Term 2",
+   "topic": "Salitang may denotasyon at konotasyong kahulugan",
+   "competency": "Nagagamit ang mga salitang may denotasyon at konotasyong kahulugan sa pagbuo ng pangungusap: (a) panandang konteksto: kasingkahulugan, kasalungat, pagbibigay ng halimbawa; (b) tayutay: asonansiya, aliterasyon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-41",
+   "period": "Term 2",
+   "topic": "Angkop na diksiyon (kaangkupan ng salita/retorika at estilo)",
+   "competency": "Nagagamit ang angkop na diksiyon (kaangkupan ng salita/retorika at estilo) sa pagpapahayag ayon sa: (a) layon (magsalaysay at maglahad); (b) kahulugan; (c) tagapakinig/tagapanood/mambabasa; (d) konteksto (lamay at pulong); (e) tono at damdamin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-42",
+   "period": "Term 2",
+   "topic": "Pahayag gamit ang hugnayang pangungusap",
+   "competency": "Nakabubuo ng pahayag gamit ang hugnayang pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-filipino-43",
+   "period": "Term 2",
+   "topic": "Bahagi ng panalita",
+   "competency": "Nagagamit ang mga bahagi ng panalita sa pagpapahayag: (a) Pangatnig: pangatnig na nag-uugnay ng magkatimbang, pangatnig na nag-uugnay ng di-magkatimbang; (b) Pangngalan: kayarian ng pangngalan (inuulit at tambalan); (c) Panghalip: pananong, panaklaw; (d) Pang-uri: Panlarawan -kayarian (inuulit at tambalan), Pamilang (patakaran at panunuran); (e) Pang-abay: pamaraan, panggaano; (f) Pandiwa: aspekto (pawatas, naganap/perpektibo, at katatapos).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-44",
+   "period": "Term 2",
+   "topic": "Pangkalahatang kayarian ng teksto",
+   "competency": "Nagagamit ang pangkalahatang kayarian ng teksto sa pagbuo ng diskurso: (a) nagsasalaysay (anekdota, tulang pambata, kuwentong-bayan); (b) naglalahad (recount – talaarawan, talambuhay ng sarili at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-45",
+   "period": "Term 2",
+   "topic": "Tekstong may mga panandang nag-uugnay ng mga idea",
+   "competency": "Nakabubuo ng tekstong may mga panandang nag-uugnay ng mga idea ayon sa layon, kahulugan, tagapakinig/mambabasa, at konteksto: (a) tekstong naratibo (anekdota, tulang pambata, kuwentong-bayan); (b) tekstong impormatibo (recount – talaarawan, talambuhay ng sarili at biography ng taong may makabuluhang ambag sa lipunan gaya ng mga bayani, manggagawa, dalubhasa at iba pa).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-filipino-46",
+   "period": "Term 2",
+   "topic": "Angkop na wika",
+   "competency": "Nagagamit ang angkop na wika sa pagpapahayag na isinasaalang-alang ang edad, kasarian, paksa, at kultura sa iba't ibang sitwasyon: pakikipag-usap sa kasapi ng pamilya (pagpapaalam, pag-uutos, paghingi ng paumanhin, pagsali sa usapan ng may edad).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-47",
+   "period": "Term 2",
+   "topic": "Angkop na mga nakagawiang di-berbal na hudyat",
+   "competency": "Nagagamit ang angkop na mga nakagawiang di-berbal na hudyat sa pagpapahayag: (a) kilos at galaw ng katawan (kumpas, padyak, tayo, atbp.); (b) ekspresyon ng mukha.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-48",
+   "period": "Term 2",
+   "topic": "Angkop na wika",
+   "competency": "Nagagamit ang angkop na wika sa pagpapahayag na isinasaalang-alang ang edad, kasarian, paksa, at kultura tuwing may lamay at pulong.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-49",
+   "period": "Term 2",
+   "topic": "Teksto",
+   "competency": "Nakabubuo ng teksto batay sa iba't ibang layon at transaksiyonal na teksto: liham pangkaibigan (pakikiramay).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-filipino-50",
+   "period": "Term 2",
+   "topic": "Bahagi ng aklat bilang isa sa pangkalahatang sanggunian (talaan ng nilalaman, katawan ng aklat)",
+   "competency": "Nagagamit ang mga bahagi ng aklat bilang isa sa pangkalahatang sanggunian (talaan ng nilalaman, katawan ng aklat).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-51",
+   "period": "Term 2",
+   "topic": "Kahulugan ng mga tekstong biswal na makikita sa mga babala, anunsiyo, at patalastas",
+   "competency": "Napaghahambing ang kahulugan ng mga tekstong biswal na makikita sa mga babala, anunsiyo, at patalastas.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-52",
+   "period": "Term 2",
+   "topic": "Kaangkupan ng elementong biswal at simbolong kultural na ginamit",
+   "competency": "Nasusuri ang kaangkupan ng elementong biswal at simbolong kultural na ginamit sa pagbuo ng teksto (teksto, memes, logo, icons, barcode, QR Code, cartooning, atbp.).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-53",
+   "period": "Term 2",
+   "topic": "Layon ng mga tekstong biswal (babala, anunsiyo, patalastas, atbp.)",
+   "competency": "Naibibigay ang layon ng mga tekstong biswal (babala, anunsiyo, patalastas, atbp.).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (anekdota, tulang pambata, at kuwentong-bayan) at tekstong impormatibo (paglalahad muli (recount) gaya ng talaarawan at talambuhay ng sarili o biography ng taong may makabuluhang ambag sa lipunan), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng salaysay ng karanasan sa isang lokal na komunidad o bansa tungkol sa sarili (talambuhay ng sarili o autobiography) o talambuhay (biography) ng mga Pilipinong may makabuluhang ambag sa lipunang lokal o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-54",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Natutukoy ang nagsasalita/nagsasalaysay.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-55",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Naibibigay ang sariling solusyon sa suliranin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-56",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Nahihinuha ang susunod na pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-57",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Naibibigay ang opinyon at reaksiyon sa pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-58",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Naiiba o nababago ang mga pangyayari sa teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-59",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Natutukoy ang sanhi at bunga ng mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-60",
+   "period": "Term 3",
+   "topic": "Tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan)",
+   "competency": "Nauunawaan ang tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan): Naibibigay ang pagkakaiba at pagkakatulad ng mga pangyayari.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-61",
+   "period": "Term 3",
+   "topic": "Tayutay (simili o pagtutulad) sa pagbibigay-kahulugan ng pahayag sa binasa o napakinggang teksto",
+   "competency": "Natutukoy ang tayutay (simili o pagtutulad) sa pagbibigay-kahulugan ng pahayag sa binasa o napakinggang teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-filipino-62",
+   "period": "Term 3",
+   "topic": "Kaisipan ng akda sa sariling karanasan",
+   "competency": "Naiuugnay ang kaisipan ng akda sa sariling karanasan.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-63",
+   "period": "Term 3",
+   "topic": "Tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso)",
+   "competency": "Nauunawaan ang tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso): Naisasaayos ang mga hakbang at proseso gamit ang balangkas at dayagram.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-64",
+   "period": "Term 3",
+   "topic": "Tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso)",
+   "competency": "Nauunawaan ang tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso): Naipakikita ang nakalap na impormasyon gamit ang balangkas o dayagram.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-65",
+   "period": "Term 3",
+   "topic": "Tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso)",
+   "competency": "Nauunawaan ang tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso): Naibibigay ang lagom ng teksto.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-66",
+   "period": "Term 3",
+   "topic": "Layon ng teksto",
+   "competency": "Nasusuri ang layon ng teksto: (a) magsalaysay (mito, epiko, tulang pambata, at kuwentong kababalaghan); (b) maglahad muli (pagsunod-sunod sa panuto, hakbang at proseso).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-67",
+   "period": "Term 3",
+   "topic": "Salitang may denotasyon at konotasyong kahulugan",
+   "competency": "Nagagamit ang mga salitang may denotasyon at konotasyong kahulugan sa pagbuo ng pangungusap: (a) panandang konteksto: kasingkahulugan, kasalungat, pagbibigay ng halimbawa; (b) tayutay: simili o pagtutulad.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-68",
+   "period": "Term 3",
+   "topic": "Angkop na diksiyon (kaangkupan ng salita/retorika at estilo)",
+   "competency": "Nagagamit ang angkop na diksiyon (kaangkupan ng salita/retorika at estilo) sa pagpapahayag ayon sa: (a) layon (magsalaysay at maglahad); (b) kahulugan; (c) tagapakinig/tagapanood/mambabasa; (d) konteksto (Kapistahan at Pambansang Pistang Opisyal); (e) tono at damdamin.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-69",
+   "period": "Term 3",
+   "topic": "Pahayag gamit ang hugnayang pangungusap",
+   "competency": "Nakabubuo ng pahayag gamit ang hugnayang pangungusap.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-filipino-70",
+   "period": "Term 3",
+   "topic": "Bahagi ng panalita",
+   "competency": "Nagagamit ang mga bahagi ng panalita sa pagpapahayag: (a) Pangatnig: pangatnig na nag-uugnay ng magkatimbang, pangatnig na nag-uugnay ng di-magkatimbang; (b) Pangngalan: kayarian ng pangngalan (inuulit at tambalan); (c) Panghalip: pamanggit; (d) Pang-uri: pamilang (pamahagi); (e) kaantasan (lantay); (f) Pang-abay: pang-agam, kataga o ingklitik; (g) Pandiwa: aspekto (nagaganap/imperpektibo) at (magaganap/kontemplatibo).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-71",
+   "period": "Term 3",
+   "topic": "Pangkalahatang kayarian ng teksto",
+   "competency": "Nagagamit ang pangkalahatang kayarian ng teksto sa pagbuo ng diskurso: (a) nagsasalaysay (mito, epiko, tulang pambata, at kuwentong kababalaghan); (b) naglalahad (pagsunod-sunod sa panuto, hakbang at proseso).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-72",
+   "period": "Term 3",
+   "topic": "Tekstong may mga panandang nag-uugnay ng mga idea",
+   "competency": "Nakabubuo ng tekstong may mga panandang nag-uugnay ng mga idea ayon sa layon, kahulugan, tagapakinig/mambabasa, at konteksto: (a) tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan); (b) tekstong impormatibo (pagsunod-sunod sa panuto, hakbang at proseso).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 3,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-filipino-73",
+   "period": "Term 3",
+   "topic": "Angkop na wika",
+   "competency": "Nagagamit ang angkop na wika sa pagpapahayag na isinasaalang-alang ang edad, kasarian, paksa, at kultura sa iba't ibang sitwasyon: pakikipag-usap sa kasapi ng pamilya (pagpapaalam, pag-uutos, paghingi ng paumanhin, pagsali sa usapan ng may edad).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-74",
+   "period": "Term 3",
+   "topic": "Angkop na mga nakagawiang di-berbal na hudyat",
+   "competency": "Nagagamit ang angkop na mga nakagawiang di-berbal na hudyat sa pagpapahayag: (a) kilos at galaw ng katawan (kumpas, padyak, tayo, atbp.); (b) ekspresyon ng mukha.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-filipino-75",
+   "period": "Term 3",
+   "topic": "Angkop na wika",
+   "competency": "Nagagamit ang angkop na wika sa pagpapahayag na isinasaalang-alang ang edad, kasarian, paksa, at kultura tuwing may kapistahan at pambansang pistang opisyal.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-76",
+   "period": "Term 3",
+   "topic": "Teksto",
+   "competency": "Nakabubuo ng teksto batay sa iba't ibang layon at transaksiyonal na teksto: liham pangkaibigan (pagbati at pasasalamat).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-filipino-77",
+   "period": "Term 3",
+   "topic": "Bahagi ng aklat bilang isa sa pangkalahatang sanggunian (glosari, bibliyograpiya, indeks, at apendiks)",
+   "competency": "Nagagamit ang mga bahagi ng aklat bilang isa sa pangkalahatang sanggunian (glosari, bibliyograpiya, indeks, at apendiks).",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-78",
+   "period": "Term 3",
+   "topic": "Angkop na elemento at simbolong kultural",
+   "competency": "Nagagamit ang mga angkop na elemento at simbolong kultural sa pagbuo ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-filipino-79",
+   "period": "Term 3",
+   "topic": "Tekstong biswal (babala, anunsiyo, patalastas, atbp.)",
+   "competency": "Nakabubuo ng tekstong biswal (babala, anunsiyo, patalastas, atbp.) batay sa layon.",
+   "contentStandard": "Naipamamalas ng mag-aaral ang kahusayan sa pagpapalawak ng bokabolaryo, kamalayan sa gramatika (denotasyon, konotasyon), pag-unawa sa tekstong naratibo (mito, epiko, tulang pambata, at kuwentong kababalaghan) at tekstong impormatibo (pagsusunod-sunod sa panuto, hakbang, at proseso), paglinang ng mga kasanayang produktibo gamit ang wika, paggamit ng mga elementong biswal sa pagsusuri, paglalarawan, at pagpapakahulugan upang makalikha ng tekstong tumatalakay sa mga paksang patungkol sa lokal na komunidad at bansa na naaangkop sa edad, nagsasaalang-alang sa kasarian, paksa, at kultura batay sa layunin, konteksto, at target na madla. Nagagamit ng mag-aaral ang pagkakaroon ng kahusayan sa wastong gramatika, kaangkupan ng salita/retorika, estilo, at estruktura sa paggawa ng tekstong naglalahad ng proseso ng isang gawain sa lokal na komunidad o bansa.",
+   "performanceStandard": ".",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  }
+ ]
+}

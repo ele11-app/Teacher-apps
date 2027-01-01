@@ -1,0 +1,116 @@
+{
+ "id": "g10-tle-automotive-and-small-engine-servicing",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "IA: Automotive and Small Engine Servicing",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-01",
+   "period": "Week 1",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Interpret the fundamentals in automotive and small engine services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-02",
+   "period": "Week 2",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Discuss tools, materials, consumables, and equipment.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-03",
+   "period": "Week 3",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Distinguish the component parts of automotive and small engine systems.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-04",
+   "period": "Week 4",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Draw a diagram of an engine electrical system.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-05",
+   "period": "Week 5",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Describe the parts and functions of the ignition system.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-06",
+   "period": "Week 6",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Apply servicing of the ignition system following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-07",
+   "period": "Week 7",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Differentiate types of engine operation.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-08",
+   "period": "Week 8",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Describe engine construction.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-09",
+   "period": "Week 9",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Apply engine servicing following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-automotive-and-small-engine-servicing-10",
+   "period": "Week 10",
+   "topic": "Automotive and Small Engine Servicing",
+   "competency": "Calculate labor and material costs for services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of ignition system servicing in automotive and small engines.",
+   "performanceStandard": "The learners perform ignition system servicing following the safety precautions. The learners perform engine servicing with safety precautions. The learners compute costs for labor and materials for services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

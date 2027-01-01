@@ -1,0 +1,722 @@
+{
+ "id": "g11-general-mathematics",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "General Mathematics"
+ ],
+ "title": "General Mathematics, Grade 11",
+ "updated": "April 8, 2026",
+ "rows": [
+  {
+   "id": "g11-general-mathematics-01",
+   "period": "Term 1, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Calculate weekly or monthly wages from an annual salary, wages from an hourly rate, including situations involving overtime and other allowances, and earnings based on commission or piecework.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-02",
+   "period": "Term 1, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving salaries, wages, benefits, and deductions (tax computations, overtime pay, and gross and net incomes) using appropriate technology.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-03",
+   "period": "Term 1, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Apply a percentage increase or decrease in various contexts: (a) determining the impact of inflation on costs and wages over time; (b) calculating percentage mark-ups and discounts; (c) calculating VAT; (d) calculating profit or loss in both absolute and percentage terms.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-04",
+   "period": "Term 1, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving salaries, wages, benefits, and deductions (tax computations, overtime pay, and gross and net incomes) using appropriate technology.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-05",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Describe patterns by inspection, including patterns in art and nature.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-mathematics-06",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Determine the next term of a given pattern, including the Fibonacci sequence.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-07",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Identify the rule of a given pattern.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-mathematics-08",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate the attributes of arithmetic and geometric sequences.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-09",
+   "period": "Term 1, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving arithmetic and geometric sequences.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-10",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Differentiate sequences from series.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-11",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate arithmetic and geometric series.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-12",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Represent series using sigma notation and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-13",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Find the sum of arithmetic and geometric series.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-14",
+   "period": "Term 1, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving arithmetic and geometric series.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-15",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Apply sequences and series to solve financial problems, such as periodic payments for loans and mortgages.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-16",
+   "period": "Term 1, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Determine the accumulated values of investment over time using sequences and series.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-17",
+   "period": "Term 1, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine and apply the appropriate metric units for various contexts, such as units for small and large quantities and scientific measurements.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-18",
+   "period": "Term 1, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Convert measurements with different units in the same system and between different systems.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-19",
+   "period": "Term 1, Week 7",
+   "topic": "Measurement and Geometry",
+   "competency": "Determine the surface area of three-dimensional objects, such as prisms, pyramids, cylinders, cones, spheres, and combinations of these.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-20",
+   "period": "Term 1, Week 7",
+   "topic": "Measurement and Geometry",
+   "competency": "Calculate the volume of prisms, pyramids, cylinders, cones, spheres, and combinations of these.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-21",
+   "period": "Term 1, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Use a scale to interpret and compare distances on maps, blueprints, and sketches.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-22",
+   "period": "Term 1, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the conversion of currencies.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-23",
+   "period": "Term 1, Week 8",
+   "topic": "Measurement and Geometry",
+   "competency": "Apply time conversions in various real-world scenarios such as travel planning, project management, and daily routine schedules for personal and business transactions.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-24",
+   "period": "Term 1, Week 9",
+   "topic": "Measurement and Geometry",
+   "competency": "Apply temperature conversions to real-world scenarios such as recipe adjustments, weather reports, scientific experiments, storage conditions, and energy efficiency.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-25",
+   "period": "Term 1, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Classify functions based on their graphs and/or equations to determine if they are linear, absolute value, quadratic, square root, or cube root.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-26",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Sketch the graph of the following functions: linear, absolute value, quadratic, square root, or cube root with or without technology.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-27",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Apply the functions to model and solve real-life problems.",
+   "contentStandard": "The learners should have knowledge and understanding of business and finance through problems involving earning money, buying, and selling; patterns, arithmetic and geometric sequences and series; financial application of sequence and series; measurement and conversion; functions and its graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to Prepare accurate payrolls and digital payslips with correct gross pay, deductions, and net income; Create and present a digital financial report with graphs, equations, and justified real-life decisions; Design and present a practical measurement or conversion solution with a concrete or visual model.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-28",
+   "period": "Term 2, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate a piecewise function in practical contexts (i.e., fare rates, purchasing, and income tax).",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-29",
+   "period": "Term 2, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Solve practical problems involving piecewise functions.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-30",
+   "period": "Term 2, Week 2",
+   "topic": "Data and Probability",
+   "competency": "Identify different types of data.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-mathematics-31",
+   "period": "Term 2, Week 2",
+   "topic": "Data and Probability",
+   "competency": "Classify a given set of data according to its level of measurement.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-32",
+   "period": "Term 2, Week 2",
+   "topic": "Data and Probability",
+   "competency": "Identify the appropriate measure of central tendency and measures of variability of a given data set for different purposes.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-mathematics-33",
+   "period": "Term 2, Week 2",
+   "topic": "Data and Probability",
+   "competency": "Use appropriate technologies (e.g., calculator, Excel, Jamovi, Geogebra, etc.) to calculate measures of central tendency and variability.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-34",
+   "period": "Term 2, Week 2",
+   "topic": "Data and Probability",
+   "competency": "Interpret the computed measures of central tendency and variability.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-35",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate the trigonometric ratios in a right-angled triangle using a real-life object or figure.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-36",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve practical problems involving: (a) right and oblique triangles; (b) angles of elevation and depression; (c) the use of bearings in navigation.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 5,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-37",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Measurement and Geometry",
+   "competency": "Illustrate the area of oblique triangles (i.e., Heron's Formula and the rule Area=½ abSinC).",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-38",
+   "period": "Term 2, Week 5",
+   "topic": "Measurement and Geometry",
+   "competency": "Estimate and measure lengths and distances (e.g,, floor dimensions, measuring fabric for clothing).",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-39",
+   "period": "Term 2, Week 5",
+   "topic": "Measurement and Geometry",
+   "competency": "Calculate the area and perimeter of residential spaces (e.g., room renovations, garden layouts).",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-40",
+   "period": "Term 2, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Calculate the volume and capacity of three-dimensional objects (e.g., water tanks, rice storage containers, balik-bayan boxes).",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-41",
+   "period": "Term 2, Week 6",
+   "topic": "Measurement and Geometry",
+   "competency": "Apply volume and capacity in cost estimation (e.g., amount of flour needed for bread production, paint needed for walls).",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-42",
+   "period": "Term 2, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Differentiate between discrete and continuous random variables and describe their uses.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-43",
+   "period": "Term 2, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Calculate the expected value, variance, and standard deviation of discrete random variables.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-44",
+   "period": "Term 2, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Illustrate a normal random variable and its characteristics.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-45",
+   "period": "Term 2, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Convert a normal random variable to a standard normal variable and vice versa.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-46",
+   "period": "Term 2, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Compute probabilities and percentiles involving the standard normal distribution using a Z-distribution table or appropriate technologies.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-47",
+   "period": "Term 2, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Solve problems involving normal distribution.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-48",
+   "period": "Term 2, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Illustrate random sampling.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-49",
+   "period": "Term 2, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Determine the appropriate sample size for a specific investigation.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-50",
+   "period": "Term 2, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Distinguish between parameter and statistic, and probability and nonprobability sampling techniques.",
+   "contentStandard": "The learners should have knowledge and understanding of piecewise functions; statistical variables; basic trigonometry; practical applications of measurements; random variables and sampling.",
+   "performanceStandard": "By the end of the term, the learners are able to model and represent real-world situations using piecewise functions, and solve practical problems while explaining the reasonableness of results; Collect, analyze, and interpret data to make decisions using spreadsheets, graphs, and statistical visualizations; Apply trigonometry and geometry to design and construct 3D objects, showing models or prototypes; Calculate and analyze random variables, normal distributions, and present data with graphs and tables.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-51",
+   "period": "Term 3, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving compound interest, including maturity value, future value, nominal rates, and number of terms.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-52",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate simple annuity, general annuity, and deferred annuity.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-53",
+   "period": "Term 3, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving annuities.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-54",
+   "period": "Term 3, Week 3",
+   "topic": "Number and Algebra",
+   "competency": "Calculate the fair market value of a cash flow stream that includes an annuity.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-55",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Differentiate between business and consumer loans and their characteristics, such as repayment terms, requirements, purpose, and interest rates.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-56",
+   "period": "Term 3, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving business and consumer loans (e.g., amortization, mortgage).",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-57",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Illustrate: (a) null hypothesis; (b) alternative hypothesis; (c) level of significance; (d) types of error.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-58",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Formulate the null and alternative hypotheses of a given problem.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-59",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Determine the: (a) level of significance; (b) types of error appropriate to a given hypothesis.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-60",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Test hypotheses for one and two population means using technology employing the following statistical tools: (a) z-test for known standard deviation; (b) z-test for unknown standard deviation; (c) one-sample t-test; (d) independent samples t-test; (e) paired samples t-test.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-61",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Conclude from the results of hypothesis testing on: (a) one and two population means using t-test and z-test; (b) relationship using Pearson r correlations.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-62",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Construct a scatter plot and estimate the strength of association between variables.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-mathematics-63",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Data and Probability",
+   "competency": "Draw the line of best fit for a scatter plot.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-64",
+   "period": "Term 3, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Determine the degree of relationship between two variables using Pearson's r correlation.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-65",
+   "period": "Term 3, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Conclude from the results of hypothesis testing on: (a) one and two population means using t-test and z-test; (b) relationship using Pearson r correlations.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g11-general-mathematics-66",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Number and Algebra",
+   "competency": "Identify logical propositions.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-mathematics-67",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Number and Algebra",
+   "competency": "Differentiate simple from compound propositions.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-68",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate basic logical operations.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-69",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate the different forms of conditional propositions.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-70",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate different types of tautologies and contradictions using practical situations.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-mathematics-71",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Number and Algebra",
+   "competency": "Determine the truth values of propositions in a practical situation.",
+   "contentStandard": "The learners should have knowledge and understanding of compound interest; simple and general annuities; and business and consumer loans; basic concepts of: a. statistical hypothesis testing b. test of difference (parametric or non-parametric) c. test of relationships d. simple linear regression; logical propositions, syllogisms, and fallacies.",
+   "performanceStandard": "By the end of the term, the learners are able to Develop and present a digital financial proposal comparing investments with data, graphs, and evidence-based recommendations; Design, conduct, and present a data investigation applying statistical tests and visualizations to real-life datasets; Apply logical propositions and fallacies, demonstrating truth values and reasoning through tables, charts, and examples.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

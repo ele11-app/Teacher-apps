@@ -1,0 +1,163 @@
+{
+ "id": "g11-bakery-operations",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Bakery Operations"
+ ],
+ "title": "Bakery Operations, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-bakery-operations-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the overview of the baking industry.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-02",
+   "period": "Term 1, Weeks 4-6",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the fundamentals in baking.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-03",
+   "period": "Term 1, Weeks 7-9",
+   "topic": "Bakery Operations",
+   "competency": "Prepare bread products following safety.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-04",
+   "period": "Term 1, Weeks 10-11",
+   "topic": "Bakery Operations",
+   "competency": "Select appropriate packaging and marketing strategies of bakery products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of baking bread and other baked products.",
+   "performanceStandard": "The learners demonstrate fundamental skills in baking breads.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-05",
+   "period": "Term 2, Week 1",
+   "topic": "Bakery Operations",
+   "competency": "Explain the fundamentals of pastry making.",
+   "contentStandard": "The learners demonstrate understanding of pastry products.",
+   "performanceStandard": "The learners apply skills in preparing pastry products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-06",
+   "period": "Term 2, Week 2",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the characteristics of pastries.",
+   "contentStandard": "The learners demonstrate understanding of pastry products.",
+   "performanceStandard": "The learners apply skills in preparing pastry products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-07",
+   "period": "Term 2, Weeks 3-6",
+   "topic": "Bakery Operations",
+   "competency": "Prepare crust, fillings and coating for pastry products.",
+   "contentStandard": "The learners demonstrate understanding of pastry products.",
+   "performanceStandard": "The learners apply skills in preparing pastry products.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-08",
+   "period": "Term 2, Weeks 7-9",
+   "topic": "Bakery Operations",
+   "competency": "Prepare traditional and contemporary pastry products.",
+   "contentStandard": "The learners demonstrate understanding of pastry products.",
+   "performanceStandard": "The learners apply skills in preparing pastry products.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-09",
+   "period": "Term 2, Weeks 10-11",
+   "topic": "Bakery Operations",
+   "competency": "Perform costing and marketing of pastry products.",
+   "contentStandard": "The learners demonstrate understanding of pastry products.",
+   "performanceStandard": "The learners apply skills in preparing pastry products.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-bakery-operations-10",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Bakery Operations",
+   "competency": "Explain the fundamentals of cake production.",
+   "contentStandard": "The learners apply skills in producing cakes and cake products The learners demonstrate understanding on cake products.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-11",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Bakery Operations",
+   "competency": "Classify cakes and icing based on ingredients used.",
+   "contentStandard": "The learners apply skills in producing cakes and cake products The learners demonstrate understanding on cake products.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-12",
+   "period": "Term 3, Weeks 5-7",
+   "topic": "Bakery Operations",
+   "competency": "Produce and store cakes following industry standards.",
+   "contentStandard": "The learners apply skills in producing cakes and cake products The learners demonstrate understanding on cake products.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-bakery-operations-13",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Bakery Operations",
+   "competency": "Discuss the function of petit fours.",
+   "contentStandard": "The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-bakery-operations-14",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Bakery Operations",
+   "competency": "Describe the characteristics of traditional and modern petit fours.",
+   "contentStandard": "The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-bakery-operations-15",
+   "period": "Term 3, Weeks 10-11",
+   "topic": "Bakery Operations",
+   "competency": "Produce traditional and modern petit fours.",
+   "contentStandard": "The learners demonstrate understanding on producing traditional and contemporary petit fours.",
+   "performanceStandard": "The learners apply the skills in producing traditional and contemporary petit fours.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

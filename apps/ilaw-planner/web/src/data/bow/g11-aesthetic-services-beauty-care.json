@@ -1,0 +1,183 @@
+{
+ "id": "g11-aesthetic-services-beauty-care",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Aesthetic Services - Beauty Care"
+ ],
+ "title": "Aesthetic Services - Beauty Care, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-aesthetic-services-beauty-care-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss principles of beauty care services.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform nail care procedures.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss beauty care services.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform nail care procedures.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Explain the importance of understanding the nail anatomy.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform nail care procedures.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the importance of safety and hygiene practices.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform nail care procedures.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-05",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Perform spa and nail care procedures following industry standards.",
+   "contentStandard": "",
+   "performanceStandard": "The learners perform nail care procedures. The learners perform nail care procedures.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-06",
+   "period": "Term 2, Week 1",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss skincare concepts and safety considerations for skincare services.",
+   "contentStandard": "The learners demonstrate an understanding of skincare services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-07",
+   "period": "Term 2, Week 2",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss tools, equipment, and products used in skincare services.",
+   "contentStandard": "The learners demonstrate an understanding of skincare services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-08",
+   "period": "Term 2, Week 3",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Explain the different skincare procedures.",
+   "contentStandard": "The learners demonstrate an understanding of skincare services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-09",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Perform basic skincare procedures by following safety industry standards.",
+   "contentStandard": "The learners demonstrate an understanding of skincare services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-10",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss key concepts of makeup services.",
+   "contentStandard": "The learners demonstrate an understanding of the basic concepts in makeup services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-11",
+   "period": "Term 2, Week 10",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the functions of makeup products, tools, and equipment.",
+   "contentStandard": "The learners demonstrate an understanding of the basic concepts in makeup services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-12",
+   "period": "Term 2, Week 11",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Demonstrate makeup application techniques following safety guidelines in makeup services.",
+   "contentStandard": "The learners demonstrate an understanding of the basic concepts in makeup services.",
+   "performanceStandard": "The learners perform skincare services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-13",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the of basic hairstyling.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-14",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Explain the function and use of hairstyling tools equipment, accessories, and consumables.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-15",
+   "period": "Term 3, Week 5",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the preparation techniques for hairstyling services.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-16",
+   "period": "Term 3, Weeks 6-10",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Perform hairstyling technique.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 25,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-aesthetic-services-beauty-care-17",
+   "period": "Term 3, Week 11",
+   "topic": "Aesthetic Services - Beauty Care",
+   "competency": "Discuss the different hairstyling services according to client needs.",
+   "contentStandard": "The learners demonstrate an understanding of the principles, knowledge, skills, and attitude in hairstyling.",
+   "performanceStandard": "The learners perform hairstyling following safety guidelines in hairstyling services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

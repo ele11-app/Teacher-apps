@@ -1,0 +1,233 @@
+{
+ "id": "g11-agricultural-crops-production",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Agricultural Crops Production"
+ ],
+ "title": "Agricultural Crops Production, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-agricultural-crops-production-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Agricultural Crops Production",
+   "competency": "Discuss the overview in crops production.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-02",
+   "period": "Term 1, Week 3",
+   "topic": "Agricultural Crops Production",
+   "competency": "Discuss the safety standards in agricultural crops production.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-03",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Agricultural Crops Production",
+   "competency": "Classify the different farm tools, implements, and equipment according to work requirements.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-04",
+   "period": "Term 1, Week 6",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform pre-operative checking of tools, farm implements and equipment in accordance with the manufacturer's manual the parts and contents of a manufacturer's manual.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-05",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Agricultural Crops Production",
+   "competency": "Identify good quality planting materials according to kinds meaning, importance, and uses of planting materials in crop production.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-agricultural-crops-production-06",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Agricultural Crops Production",
+   "competency": "Identify varieties of crops produced in their locality - Discuss the economic, nutritional, and environmental importance of crops produced in the locality.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-agricultural-crops-production-07",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Agricultural Crops Production",
+   "competency": "Prepare a comparative display of planting materials showing characteristics of quality seeds, seedlings, and cuttings.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-08",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Agricultural Crops Production",
+   "competency": "Identify varieties of crops produced in the locality.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-agricultural-crops-production-09",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Agricultural Crops Production",
+   "competency": "Conduct a community crop survey and present findings through charts, posters, or PowerPoint presentations.",
+   "contentStandard": "The learners demonstrate an understanding of the overview of fish capture, legal bases in protecting the marine environment, tools, materials, and equipment in fish capture operations and safe navigation information.",
+   "performanceStandard": "The learners perform safe navigation applying the weather information in a simulated environment.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-10",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Agricultural Crops Production",
+   "competency": "Prepare growing media according to prescribed.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of growing media, nursery operation and planting of crops, plant care management and irrigation system in accordance with good Agricultural Practices.",
+   "performanceStandard": "The learners perform growing media preparation, nursery operation and planting of crops based on industry practices and Phil. Good Agricultural Practices.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-11",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform nursery operations according to industry standards.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of growing media, nursery operation and planting of crops, plant care management and irrigation system in accordance with good Agricultural Practices.",
+   "performanceStandard": "The learners perform growing media preparation, nursery operation and planting of crops based on industry practices and Phil. Good Agricultural Practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-12",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform planting of crops based on enterprise protocols.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of growing media, nursery operation and planting of crops, plant care management and irrigation system in accordance with good Agricultural Practices.",
+   "performanceStandard": "The learners perform growing media preparation, nursery operation and planting of crops based on industry practices and Phil. Good Agricultural Practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-13",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform plant care management practices.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of growing media, nursery operation and planting of crops, plant care management and irrigation system in accordance with good Agricultural Practices.",
+   "performanceStandard": "The learners perform growing media preparation, nursery operation and planting of crops based on industry practices and Phil. Good Agricultural Practices.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-14",
+   "period": "Term 2, Week 9",
+   "topic": "Agricultural Crops Production",
+   "competency": "Discuss irrigation system in crops production.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of growing media, nursery operation and planting of crops, plant care management and irrigation system in accordance with good Agricultural Practices.",
+   "performanceStandard": "The learners perform growing media preparation, nursery operation and planting of crops based on industry practices and Phil. Good Agricultural Practices.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-15",
+   "period": "Term 2, Week 10",
+   "topic": "Agricultural Crops Production",
+   "competency": "Design irrigation system based on plant requirements.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of growing media, nursery operation and planting of crops, plant care management and irrigation system in accordance with good Agricultural Practices.",
+   "performanceStandard": "The learners perform growing media preparation, nursery operation and planting of crops based on industry practices and Phil. Good Agricultural Practices.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-16",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform fertilizer application based on needed nutrients in crops production.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-17",
+   "period": "Term 3, Week 3",
+   "topic": "Agricultural Crops Production",
+   "competency": "Analyze plant pests and diseases in crops production.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-agricultural-crops-production-18",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Agricultural Crops Production",
+   "competency": "Apply prevention and control of pests and diseases in crops production.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-19",
+   "period": "Term 3, Week 5",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform harvesting operations in crop production I.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-20",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform post-harvest in crop production.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-21",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Agricultural Crops Production",
+   "competency": "Perform selling of harvested crops in the locality.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-agricultural-crops-production-22",
+   "period": "Term 3, Week 10",
+   "topic": "Agricultural Crops Production",
+   "competency": "Prepare crops production report in accordance with enterprise reporting procedures.",
+   "contentStandard": "The learners demonstrate understanding on fertilizer application, pest and diseases management in crops production.",
+   "performanceStandard": "The learners perform fertilization and pest control in crops production based on Good Agricultural Practices (GAP).",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

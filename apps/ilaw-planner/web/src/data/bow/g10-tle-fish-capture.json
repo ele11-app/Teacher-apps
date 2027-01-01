@@ -1,0 +1,156 @@
+{
+ "id": "g10-tle-fish-capture",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "AFA: Fish Capture",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-fish-capture-01",
+   "period": "Week 1",
+   "topic": "Fish Capture",
+   "competency": "Discuss the background of fish capture.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-02",
+   "period": "Week 1",
+   "topic": "Fish Capture",
+   "competency": "Discuss protecting the marine environment.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-03",
+   "period": "Week 1",
+   "topic": "Fish Capture",
+   "competency": "Discuss safety measures in fish capture operations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-04",
+   "period": "Week 1",
+   "topic": "Fish Capture",
+   "competency": "Discuss the weather information for safe navigation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-05",
+   "period": "Week 2",
+   "topic": "Fish Capture",
+   "competency": "Discuss different parts and types of nets and its function, and applicability based on national law and local ordinances.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-06",
+   "period": "Week 2",
+   "topic": "Fish Capture",
+   "competency": "Discuss fishing strategies.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-07",
+   "period": "Week 3",
+   "topic": "Fish Capture",
+   "competency": "Perform net weaving with safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-fish-capture-08",
+   "period": "Weeks 4-5",
+   "topic": "Fish Capture",
+   "competency": "Perform net mending with safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-fish-capture-09",
+   "period": "Week 6",
+   "topic": "Fish Capture",
+   "competency": "Perform net casting with safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-fish-capture-10",
+   "period": "Weeks 7-9",
+   "topic": "Fish Capture",
+   "competency": "Discuss pots and traps.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-11",
+   "period": "Weeks 7-9",
+   "topic": "Fish Capture",
+   "competency": "Operate tools and equipment in fish capture in accordance with OSH standard.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-12",
+   "period": "Weeks 7-9",
+   "topic": "Fish Capture",
+   "competency": "Discuss the different types of fishing vessels, its parts and function, and its maintenance.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-13",
+   "period": "Week 10",
+   "topic": "Fish Capture",
+   "competency": "Discuss the characteristics and structural design of a municipal fishing vessels and the applicable fishing regulations.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-fish-capture-14",
+   "period": "Week 10",
+   "topic": "Fish Capture",
+   "competency": "Discuss handling practices in fish capture with the OSH standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

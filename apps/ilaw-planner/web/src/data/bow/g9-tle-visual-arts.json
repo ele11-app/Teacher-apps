@@ -1,0 +1,146 @@
+{
+ "id": "g9-tle-visual-arts",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "ICT: Visual Arts",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-visual-arts-01",
+   "period": "Week 1",
+   "topic": "Visual Arts",
+   "competency": "Discuss current trends, skills, tools and equipment, career, and business opportunities in visual arts sector.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-visual-arts-02",
+   "period": "Week 1",
+   "topic": "Visual Arts",
+   "competency": "Draw simple figures and objects by applying the elements and principles of design.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-visual-arts-03",
+   "period": "Week 2",
+   "topic": "Visual Arts",
+   "competency": "Apply drawing enhancement techniques.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-04",
+   "period": "Week 3",
+   "topic": "Visual Arts",
+   "competency": "Draw a human face.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-visual-arts-05",
+   "period": "Week 3",
+   "topic": "Visual Arts",
+   "competency": "Discuss basics of animation, cleaned up, and in-between simple drawings.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-visual-arts-06",
+   "period": "Week 4",
+   "topic": "Visual Arts",
+   "competency": "Produce cleaned-up simple key drawings.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-07",
+   "period": "Week 5",
+   "topic": "Visual Arts",
+   "competency": "Produce in-between drawings.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-08",
+   "period": "Week 6",
+   "topic": "Visual Arts",
+   "competency": "Navigate illustration software.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-visual-arts-09",
+   "period": "Week 6",
+   "topic": "Visual Arts",
+   "competency": "Produce simple objects using illustration software.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-10",
+   "period": "Week 7",
+   "topic": "Visual Arts",
+   "competency": "Produce digitized drawing using illustration software.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-11",
+   "period": "Week 8",
+   "topic": "Visual Arts",
+   "competency": "Produce enhanced drawing using illustration software.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-12",
+   "period": "Week 9",
+   "topic": "Visual Arts",
+   "competency": "Produce vectorized drawing using illustration software.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-visual-arts-13",
+   "period": "Week 10",
+   "topic": "Visual Arts",
+   "competency": "Produce simple animations.",
+   "contentStandard": "Demonstrate an understanding of the current trends, skills, tools and equipment, career, and business opportunities in the visual arts sector. Demonstrate an understanding of the elements and principles of design, types of illustrations, drawing enhancement techniques, proportion, expression, and movements as applied in drawing the human face. Demonstrate an understanding of the basics of animation, cleaned-up, and in-between simple drawings. Demonstrate an understanding of the digitizing, enhancing, and vectorizing, human face using illustration software. Demonstrate an understanding of the animation, software, system requirements, and animation techniques.",
+   "performanceStandard": "The learners apply the design principles and techniques in creating vectorized drawing and simple animated video clips. Discuss basics of animation, cleaned-up, and in-between simple drawings.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

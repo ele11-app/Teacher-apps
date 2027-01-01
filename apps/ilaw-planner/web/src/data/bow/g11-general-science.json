@@ -1,0 +1,462 @@
+{
+ "id": "g11-general-science",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "General Science"
+ ],
+ "title": "General Science, Grade 11",
+ "updated": "April 8, 2026",
+ "rows": [
+  {
+   "id": "g11-general-science-01",
+   "period": "Term 1, Week 1",
+   "topic": "Physics in Daily Life",
+   "competency": "Identify various ways physics enhances our quality of life across different areas, including household activities, health and safety, work productivity, and leisure.",
+   "contentStandard": "Physics principles apply to numerous aspects of everyday living. Understanding linear and angular quantities to describe motion helps in the design of efficient machines. The efficiency of simple and compound machines can be improved by applying basic physics principles. Hydraulic systems exploit the relationship between pressure, force, and area to multiply forces and perform tasks. Analysis of electricity generation, consumption patterns, and energy-efficiency practices can lead to better energy supply and management. An understanding of the properties of light and sound leads to their safe and productive application. Past research in the field of chemistry provides the foundations for the development of helpful products and processes. Household and personal care products contain chemical substances that determine their properties and guide their proper use and disposal.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-02",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Applications of Translational and Rotational Motion",
+   "competency": "Compare and contrast translational and rotational motion in terms of their respective linear and angular quantities.",
+   "contentStandard": "Understanding linear and angular quantities to describe motion helps in the design of efficient machines.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-03",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Applications of Translational and Rotational Motion",
+   "competency": "Demonstrate through simple activities the relationship between linear and angular quantities: (a) human movement (e.g., exercises, dance, and gymnastics); (b) ergonomic designs (e.g., buildings, vehicles, furniture, and toys).",
+   "contentStandard": "Understanding linear and angular quantities to describe motion helps in the design of efficient machines.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 4,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g11-general-science-04",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Simple and Compound Machines",
+   "competency": "Apply concepts of translational and rotational motion to design and build prototypes of efficient simple and compound machines.",
+   "contentStandard": "Understanding linear and angular quantities to describe motion helps in the design of efficient machines.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-05",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Simple and Compound Machines",
+   "competency": "Explain the characteristics of efficient simple and compound machines.",
+   "contentStandard": "Understanding linear and angular quantities to describe motion helps in the design of efficient machines. The efficiency of simple and compound machines can be improved by applying basic physics principles.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-06",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "The Physics of Fluids",
+   "competency": "Explain how simple hydraulic systems use fluid principles to enhance simple and compound machines.",
+   "contentStandard": "The efficiency of simple and compound machines can be improved by applying basic physics principles.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-07",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "The Physics of Fluids",
+   "competency": "Identify applications of Archimedes' principle and Pascal's principle in various contexts, such as home, community, businesses, and transportation.",
+   "contentStandard": "Physics principles apply to numerous aspects of everyday living. The efficiency of simple and compound machines can be improved by applying basic physics principles.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-08",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "The Physics of Fluids",
+   "competency": "Design simple practical activities or models to determine how variations in physical properties, such as shape, mass, and volume, affect an object's ability to float in a fluid.",
+   "contentStandard": "Physics principles apply to numerous aspects of everyday living. Understanding linear and angular quantities to describe motion helps in the design of efficient machines. The efficiency of simple and compound machines can be improved by applying basic physics principles. Hydraulic systems exploit the relationship between pressure, force, and area to multiply forces and perform tasks. Analysis of electricity generation, consumption patterns, and energy-efficiency practices can lead to better energy supply and management. An understanding of the properties of light and sound leads to their safe and productive application. Past research in the field of chemistry provides the foundations for the development of helpful products and processes. Household and personal care products contain chemical substances that determine their properties and guide their proper use and disposal.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-09",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Utilization of Electricity",
+   "competency": "Discuss safety practices in dealing with electrical hazards, such as overloading, damaged insulation, damp electrical conditions, faulty wiring, and electrocution.",
+   "contentStandard": "Analysis of electricity generation, consumption patterns, and energy-efficiency practices can lead to better energy supply and management.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-10",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Utilization of Electricity",
+   "competency": "Propose ways to minimize energy loss and energy wastage in homes, schools, local businesses, and other parts of society.",
+   "contentStandard": "Analysis of electricity generation, consumption patterns, and energy-efficiency practices can lead to better energy supply and management.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-11",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Understanding and Using Light and Sound",
+   "competency": "Discuss properties of light and sound waves related to communications technology, navigation, medicine, and entertainment; and.",
+   "contentStandard": "An understanding of the properties of light and sound leads to their safe and productive application.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-12",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Understanding and Using Light and Sound",
+   "competency": "Identify innovations related to sound and light, such as soundproofing, sound amplifiers, LEDs, holograms, and lasers.",
+   "contentStandard": "An understanding of the properties of light and sound leads to their safe and productive application.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-13",
+   "period": "Term 1, Week 9",
+   "topic": "Chemists and How they Have Made an Impact on our Lives",
+   "competency": "Use information from secondary resources to report how Louis Pasteur combined research from the fields of chemistry and biology, which has helped scientists to understand the cause of some diseases and prevent infection.",
+   "contentStandard": "Past research in the field of chemistry provides the foundations for the development of helpful products and processes.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-14",
+   "period": "Term 1, Week 10",
+   "topic": "Application of Chemical Substances in Household and Personal Care Products",
+   "competency": "Construct a table using product labels that describe the function of the different substances (elements or compounds) present in household products such as those in bleach, detergents, baking powder, and personal care products such as shampoo, soaps, and toothpaste.",
+   "contentStandard": "Household and personal care products contain chemical substances that determine their properties and guide their proper use and disposal.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-15",
+   "period": "Term 1, Week 10",
+   "topic": "Application of Chemical Substances in Household and Personal Care Products",
+   "competency": "Explain the benefits and potential risks of using and disposing of household and personal care products, by considering their chemical composition, environmental impact, and human health effects, referring to the Department of Trade and Industry (DTI), Food and Drugs Authority (FDA), and the Department of Environment and Natural Resources (DENR).",
+   "contentStandard": "Household and personal care products contain chemical substances that determine their properties and guide their proper use and disposal.",
+   "performanceStandard": "By the end of the term, learners identify general physics principles and their applications in daily life. They use scientific principles to solve problems, make informed decisions, and illustrate the applications of physics for self, society, and the environment. They design simple and compound machines and hydraulic systems to demonstrate applications of force, torque, center of mass, and hydraulic-related principles. They evaluate energy-efficient practices in electricity supply and consumption at home and local businesses and explore the advantages and drawbacks of light and sound in medical imaging, security, communication, and entertainment.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-16",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Chemical Reactions in Everyday Lives",
+   "competency": "Explain some of the common types of chemical reactions and provide examples for the following: decomposition, acid on carbonates, acids on metals, and combustion.",
+   "contentStandard": "Chemical reactions are part of human activities and present in the environment.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-17",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Chemical Reactions in Everyday Lives",
+   "competency": "Identify the type of chemical reactions that occur in our daily activities, including baking, cleaning, and burning.",
+   "contentStandard": "Chemical reactions are part of human activities and present in the environment.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-18",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Chemical Reactions in Everyday Lives",
+   "competency": "Use chemical equations to show biological and environmental processes such as photosynthesis and respiration.",
+   "contentStandard": "Chemical reactions are part of human activities and present in the environment. Chemicals should be handled safely, and solutions can have beneficial and harmful environmental effects.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-19",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Chemical Reactions in Everyday Lives",
+   "competency": "Describe the chemical reactions that take place in our body cells, which are referred to as metabolism, and explain their significance.",
+   "contentStandard": "Chemical reactions are part of human activities and present in the environment.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-20",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Solutions in the Environment",
+   "competency": "Explain the characteristics of solutions and their examples in household products, industry, and environmental science;.",
+   "contentStandard": "Chemicals should be handled safely, and solutions can have beneficial and harmful environmental effects.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-21",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Solutions in the Environment",
+   "competency": "Apply best practices in the proper handling, storage, and disposal of chemicals;.",
+   "contentStandard": "Chemicals should be handled safely, and solutions can have beneficial and harmful environmental effects.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-22",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Solutions in the Environment",
+   "competency": "Investigate how much salt dissolved in water will prevent the growth of a simple garden plant;.",
+   "contentStandard": "Chemical reactions are part of human activities and present in the environment. Chemicals should be handled safely, and solutions can have beneficial and harmful environmental effects.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-23",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Solutions in the Environment",
+   "competency": "Create a table to show how solutions of saltwater and wastewater can affect local ecosystems and recommend ways to minimize their negative impact on the environment.",
+   "contentStandard": "Climate change affects ecosystems and the organisms living in them.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-24",
+   "period": "Term 2, Week 5",
+   "topic": "Unifying Themes of Life Science",
+   "competency": "Explain using photographs or videos of simple plants or animals as examples how life forms operate as systems of related parts working together.",
+   "contentStandard": "All levels of life have systems of related parts. Organ systems work together to carry out essential functions of an organism.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-25",
+   "period": "Term 2, Week 5",
+   "topic": "Unifying Themes of Life Science",
+   "competency": "Create a diagram to show the relationship between the structural components of a biological system and their functions.",
+   "contentStandard": "All levels of life have systems of related parts. Structures and functions are related at all levels of the organization of life. Organ systems work together to carry out essential functions of an organism.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-26",
+   "period": "Term 2, Week 6",
+   "topic": "The Importance of Cells in Living Things",
+   "competency": "Describe how cells obtain nutrients from food and convert them into energy through cellular processes to sustain life in plants and animals.",
+   "contentStandard": "Climate change affects ecosystems and the organisms living in them.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-27",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Organ Systems Working Together",
+   "competency": "Explain how various plant organs interact to facilitate the transport of materials throughout the plant system.",
+   "contentStandard": "Organ systems work together to carry out essential functions of an organism.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-28",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Organ Systems Working Together",
+   "competency": "Describe how a damaged part in a system affects the organism using the case of a torn ACL (skeletal and muscular) and an asthma attack (respiratory and circulatory).",
+   "contentStandard": "Organ systems work together to carry out essential functions of an organism.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-29",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Organ Systems Working Together",
+   "competency": "Explain how the nervous and endocrine systems work together to regulate body temperature in response to stimuli.",
+   "contentStandard": "Organ systems work together to carry out essential functions of an organism.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-30",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Organ Systems Working Together",
+   "competency": "Explain how vaccines work by relating to the functions of the immune system and lymphatic system in protecting an organism against infectious diseases.",
+   "contentStandard": "Organ systems work together to carry out essential functions of an organism.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-31",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Philippine Ecosystems",
+   "competency": "Describe what is meant by the term 'climate change'.",
+   "contentStandard": "Climate change affects ecosystems and the organisms living in them.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-32",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Philippine Ecosystems",
+   "competency": "Describe how biological systems respond to climate change and contribute to understanding its effects on living organisms in the Philippines.",
+   "contentStandard": "Climate change affects ecosystems and the organisms living in them.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-33",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Philippine Ecosystems",
+   "competency": "Explain how climate change impacts Philippine ecosystems.",
+   "contentStandard": "Climate change affects ecosystems and the organisms living in them.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-34",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Philippine Ecosystems",
+   "competency": "Propose ways to adapt and mitigate the impacts of climate change on local biodiversity.",
+   "contentStandard": "Climate change affects ecosystems and the organisms living in them.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-35",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Philippine Ecosystems",
+   "competency": "Analyze information from secondary sources to evaluate the adverse effects of overpopulation locally and globally.",
+   "contentStandard": "Chemicals should be handled safely, and solutions can have beneficial and harmful environmental effects. Climate change affects ecosystems and the organisms living in them. Ecosystems are finite and have limited resources.",
+   "performanceStandard": "By the end of the term, learners apply research skills to discover how scientists have impacted our lives. They recognize the significant role of different agencies in the Philippines, such as DOST and DTI, in scientific innovation and development. They show critical thinking in explaining the different substances in household and personal care products, including their benefits and potential risks of using and disposing of them. They demonstrate appropriate and safe handling and use of chemicals. They explain that chemical reactions occur in human activities and the environment, and that several chemical solutions pose a threat to the community. They use examples to describe the relationships among living systems and their components and how the structure of a part relates to its function. They explain the role of cells in perpetuating life and how organ systems work together to maintain optimal health. They conduct investigations on the effects of climate change on local ecosystems.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-36",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Uniqueness of the Planet Earth",
+   "competency": "Explain the characteristics of Earth that support life in comparison with the other planets of the Solar System.",
+   "contentStandard": "Planet Earth is currently the only planet in the Solar System that can support life; and an appropriate amount of greenhouse gases helps regulate Earth's temperature, making it suitable for life.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-37",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Uniqueness of the Planet Earth",
+   "competency": "Describe how the greenhouse effect regulates Earth's temperature, making it suitable for life.",
+   "contentStandard": "Planet Earth is currently the only planet in the Solar System that can support life; and an appropriate amount of greenhouse gases helps regulate Earth's temperature, making it suitable for life.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-38",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Uniqueness of the Philippines",
+   "competency": "Demonstrate how the Philippine archipelago was formed.",
+   "contentStandard": "Planet Earth is currently the only planet in the Solar System that can support life; and an appropriate amount of greenhouse gases helps regulate Earth's temperature, making it suitable for life. The Philippines is a unique country in terms of its landforms, bodies of water, climate, and biodiversity. Earth materials are commonly used in human activity and industry. The Philippines is continuously shaped and reshaped by geologic and hydrometeorological processes. Human activities have contributed to the modification of landforms and bodies of water. Impacts of natural hazards need prevention and mitigation strategies and adaptive measures to reduce risks and strengthen resilience.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-general-science-39",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Uniqueness of the Philippines",
+   "competency": "Explain using suitable resources, including images, maps, and cross-sections the unique landforms, climate, and life forms of the Philippines Archipelago that have developed due to its geographical and geological location on Earth.",
+   "contentStandard": "The Philippines is a unique country in terms of its landforms, bodies of water, climate, and biodiversity.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-40",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Uses of Earth Materials by People",
+   "competency": "Describe the distinctive properties and local availability of earth materials, including rocks, minerals, and soils, and how they are harnessed to support human activities and industries.",
+   "contentStandard": "Earth materials are commonly used in human activity and industry.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-41",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Geologic Processes and Hydrometeorological Processes That Shape the Philippines",
+   "competency": "Describe geological and hydrometeorological hazards, such as volcanic eruptions, earthquakes, tsunamis, typhoons, floods, and landslides, and slowly acting processes, such as soil erosion and saltwater intrusion.",
+   "contentStandard": "The Philippines is continuously shaped and reshaped by geologic and hydrometeorological processes.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-42",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Natural Hazards, Disasters, Prevention and Mitigation, Preparedness, and Adaptation",
+   "competency": "Use evidence from secondary resources to describe how human activities have contributed to the modification of landforms and bodies of water of the Philippines since the beginning of the Neolithic Period (~6,000 BCE).",
+   "contentStandard": "Human activities have contributed to the modification of landforms and bodies of water.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-43",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Natural Hazards, Disasters, Prevention and Mitigation, Preparedness, and Adaptation",
+   "competency": "Assess geological and hydrometeorological hazards (e.g., tropical cyclones, ipo-ipo, thunderstorms, coastal storm surges, and heat waves) in terms of risks and prevention and mitigation strategies.",
+   "contentStandard": "Impacts of natural hazards need prevention and mitigation strategies and adaptive measures to reduce risks and strengthen resilience.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-general-science-44",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Natural Hazards, Disasters, Prevention and Mitigation, Preparedness, and Adaptation",
+   "competency": "Describe how the PAGASA iHEAT (Heat Index) maps provide Filipinos with the knowledge they need to take proactive measures to protect themselves from heat related illnesses.",
+   "contentStandard": "Impacts of natural hazards need prevention and mitigation strategies and adaptive measures to reduce risks and strengthen resilience.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g11-general-science-45",
+   "period": "Term 3, Weeks 8-10",
+   "topic": "Natural Hazards, Disasters, Prevention and Mitigation, Preparedness, and Adaptation",
+   "competency": "Develop family preparedness plans and community-based disaster risk reduction and management plans to prepare for, respond to, and recover from geological and hydrometeorological hazards that affect the Philippines.",
+   "contentStandard": "Impacts of natural hazards need prevention and mitigation strategies and adaptive measures to reduce risks and strengthen resilience.",
+   "performanceStandard": "By the end of the term, learners use evidence from secondary sources to explain the uniqueness of planet Earth compared to other planets in the Solar System. They use models to describe and illustrate the distinctiveness of the Philippine Archipelago, showing how islands are formed through geological processes. They investigate the properties of rocks, minerals, and soil and apply their findings to using earth materials in the Philippines. They integrate ideas, experiences, understanding, and skills to explain geological and hydrometeorological hazards affecting the Philippines. They propose sound, viable, and sustainable mechanisms for hazard mitigation and adaptation.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  }
+ ]
+}

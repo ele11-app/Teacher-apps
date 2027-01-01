@@ -1,0 +1,614 @@
+{
+ "id": "g1-reading",
+ "version": 1,
+ "grade": "Grade 1",
+ "areas": [
+  "Reading and Literacy"
+ ],
+ "title": "Reading and Literacy, Grade 1",
+ "updated": "April 23, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g1-reading-01",
+   "period": "Term 1",
+   "topic": "Phonological awareness",
+   "competency": "Chant rhymes and poems.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-02",
+   "period": "Term 1",
+   "topic": "Phonological awareness",
+   "competency": "Segment a two to three syllable word into its syllabic parts.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-03",
+   "period": "Term 1",
+   "topic": "Phonological awareness",
+   "competency": "Identify rhyming words in nursery rhymes, poems, and chants.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-04",
+   "period": "Term 1",
+   "topic": "Phonological awareness",
+   "competency": "Say two or three words that rhyme.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-05",
+   "period": "Term 1",
+   "topic": "Phonological awareness",
+   "competency": "Identify initial sounds (vowels, consonants, and semi-vowels, if any).",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-06",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Produce the sound of the letters of L1.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g1-reading-07",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Identify the letters in L1.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-08",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-09",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Substitute individual sounds in simple words to make new words.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-10",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Sound out words accurately.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-11",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use vocabulary referring to self, family, school, community, and environment.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-12",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions (naming and describing words): (a) words that label persons, places, things, animals, actions, situations, ideas, and emotions; (b) words that describe persons, places, things, animals, actions, situations, ideas, and emotions.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-reading-13",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read high-frequency words accurately for meaning.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-14",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-15",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Write words legibly and correctly.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-16",
+   "period": "Term 1",
+   "topic": "Book and print knowledge",
+   "competency": "Recognize environmental print (symbols).",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-17",
+   "period": "Term 1",
+   "topic": "Book and print knowledge",
+   "competency": "Recognize the parts of the book (cover page, title page, etc.).",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-18",
+   "period": "Term 1",
+   "topic": "Book and print knowledge",
+   "competency": "Recognize proper eye movement skills in reading: (a) left to right; (b) top to bottom; (c) return sweep.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-reading-19",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories:: (a) Note important details in stories (character, setting, and events); (b) Sequence events in stories; (c) Infer the character's feelings and traits; (d) Predict possible ending; (e) Relate story events to one's experience.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 4,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-20",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational text:: (a) Note significant details in informational texts (list and describe); (b) Identify problem and solution.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-21",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Narrate one's personal experiences: oneself and family.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-22",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Use own words in retelling myths, legends, fables, and narrative poems.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-23",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas about: oneself and family.",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-24",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+   "contentStandard": "The learners demonstrate phonological awareness in decoding developmentally- and grade level-appropriate words; understand and create simple sentences to express meaning about oneself (narrative and informational).",
+   "performanceStandard": "The learners use phonological and alphabetic knowledge to read/write words accurately with/for meaning and narrate personal experiences.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-25",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Produce the sound of the letters of L1.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g1-reading-26",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Identify the letters in L1.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-27",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-28",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Substitute individual sounds in simple words to make new words.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-29",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Sound out words accurately.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-30",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use vocabulary referring to self, family, school, community, and environment.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-31",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions (naming and describing words): (a) words that label persons, places, things, animals, actions, situations, ideas, and emotions; (b) words that describe persons, places, things, animals, actions, situations, ideas, and emotions.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-reading-32",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read high-frequency words accurately for meaning.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-33",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-34",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Write words legibly and correctly.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-35",
+   "period": "Term 2",
+   "topic": "Book and print knowledge",
+   "competency": "Recognize environmental print (symbols).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-36",
+   "period": "Term 2",
+   "topic": "Book and print knowledge",
+   "competency": "Recognize the parts of the book (cover page, title page, etc.).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-37",
+   "period": "Term 2",
+   "topic": "Book and print knowledge",
+   "competency": "Recognize proper eye movement skills in reading: (a) left to right; (b) top to bottom; (c) return sweep.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-reading-38",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories:: (a) Note important details in stories (character, setting, and events); (b) Sequence events in stories; (c) Infer the character's feelings and traits; (d) Predict possible ending; (e) Relate story events to one's experience; (f) Identify cause and effect of events.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 5,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-39",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational text:: (a) Note significant details in informational texts (list and describe); (b) Identify problem and solution.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-40",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Narrate one's personal experiences: oneself and family.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-41",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Use own words in retelling myths, legends, fables, and narrative poems.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-42",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas about: oneself and family.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-43",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's family (narrative and informational).",
+   "performanceStandard": "The learners use their developing word knowledge in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; and narrate personal experiences with one's family.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-44",
+   "period": "Term 3",
+   "topic": "Phonics and word study",
+   "competency": "Produce the sound of the letters of L1.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g1-reading-45",
+   "period": "Term 3",
+   "topic": "Phonics and word study",
+   "competency": "Identify the letters in L1.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g1-reading-46",
+   "period": "Term 3",
+   "topic": "Phonics and word study",
+   "competency": "Isolate sounds (consonants and vowels) in a word (beginning and/or ending).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-47",
+   "period": "Term 3",
+   "topic": "Phonics and word study",
+   "competency": "Substitute individual sounds in simple words to make new words.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-48",
+   "period": "Term 3",
+   "topic": "Phonics and word study",
+   "competency": "Sound out words accurately.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-49",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use vocabulary referring to self, family, school, community, and environment.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-50",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions (naming and describing words): (a) words that label persons, places, things, animals, actions, situations, ideas, and emotions; (b) words that describe persons, places, things, animals, actions, situations, ideas, and emotions.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g1-reading-51",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read high-frequency words accurately for meaning.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-52",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read content-specific words (Math, Makabansa, and GMRC) accurately for meaning.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-53",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Write words legibly and correctly.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-54",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Read sentences with appropriate speed, accuracy, and expression.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-55",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories:: (a) Note important details in stories (character, setting, and events); (b) Sequence events in stories; (c) Infer the character's feelings and traits; (d) Predict possible ending; (e) Relate story events to one's experience; (f) Identify cause and effect of events; (g) Identify problem and solution in stories.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 6,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-56",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational text:: (a) Note significant details in informational texts (list and describe); (b) Identify problem and solution.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-57",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Narrate one's personal experiences: (a) school; (b) community.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-58",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Use own words in retelling myths, legends, fables, and narrative poems.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g1-reading-59",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas about: (a) school; (b) community.",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 3,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g1-reading-60",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Respond creatively to texts (myths, legends, fables, and narrative poems).",
+   "contentStandard": "The learners demonstrate ongoing development in decoding high frequency words and content-specific vocabulary; understand and create simple sentences in getting and expressing meaning about one's community (narrative and informational).",
+   "performanceStandard": "The learners use their ongoing development in automatically recognizing sight words; decode high frequency words and content-specific vocabulary and use them to express ideas; read sentences and narrate personal experience with one's community.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

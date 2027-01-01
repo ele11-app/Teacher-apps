@@ -1,0 +1,293 @@
+{
+ "id": "g11-electronic-products-assembly-and-servicing",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Electronic Products Assembly and Servicing"
+ ],
+ "title": "Electronic Products Assembly and Servicing, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-01",
+   "period": "Term 1, Week 1",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Explain the overview of Electronic Systems Servicing.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-02",
+   "period": "Term 1, Week 2",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss electronic components identification.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-03",
+   "period": "Term 1, Week 2",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Demonstrate procedures in testing electronic components.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-04",
+   "period": "Term 1, Week 3",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the procedures for PCB designing, including design software and layout transfer techniques.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-05",
+   "period": "Term 1, Week 3",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss soldering and desoldering.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-06",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the different types of power supplies.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-07",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform variable regulated power supply assembly.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-08",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the procedures in servicing appliances with electric motors.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-09",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Apply procedures in servicing appliances with electric motors.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-10",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the procedures in servicing appliances with heating components.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-11",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Apply procedure in servicing appliances with heating components.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-12",
+   "period": "Term 1, Week 10",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the procedures in servicing rechargeable and electronic-controlled lighting units.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-13",
+   "period": "Term 1, Weeks 10-11",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Demonstrate the procedure in servicing electronic controlled lighting units.",
+   "contentStandard": "The learners demonstrate understanding of the principles in electronic systems assembling and servicing, identification of electronic components, PCB designing, soldering and desoldering, and assembly of electronic products.",
+   "performanceStandard": "The learners perform procedures in assembling and testing of electronic components, and power supply assembly following existing standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-14",
+   "period": "Term 2, Week 1",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the principles of Closed-Circuit Television (CCTV) system.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of Closed-Circuit Television (CCTV) systems, and fire alarm systems.",
+   "performanceStandard": "The learners perform servicing of Closed-Circuit Television (CCTV) systems, and fire alarm systems ensuring adherence to safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-15",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Demonstrate the procedure in CCTV system installation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of Closed-Circuit Television (CCTV) systems, and fire alarm systems.",
+   "performanceStandard": "The learners perform servicing of Closed-Circuit Television (CCTV) systems, and fire alarm systems ensuring adherence to safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-16",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform CCTV system servicing.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of Closed-Circuit Television (CCTV) systems, and fire alarm systems.",
+   "performanceStandard": "The learners perform servicing of Closed-Circuit Television (CCTV) systems, and fire alarm systems ensuring adherence to safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-17",
+   "period": "Term 2, Week 6",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss the principles of fire alarm systems.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of Closed-Circuit Television (CCTV) systems, and fire alarm systems.",
+   "performanceStandard": "The learners perform servicing of Closed-Circuit Television (CCTV) systems, and fire alarm systems ensuring adherence to safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-18",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform the procedure in fire alarm system installation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of Closed-Circuit Television (CCTV) systems, and fire alarm systems.",
+   "performanceStandard": "The learners perform servicing of Closed-Circuit Television (CCTV) systems, and fire alarm systems ensuring adherence to safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-19",
+   "period": "Term 2, Weeks 9-11",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform the procedure in fire alarm system servicing.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of Closed-Circuit Television (CCTV) systems, and fire alarm systems.",
+   "performanceStandard": "The learners perform servicing of Closed-Circuit Television (CCTV) systems, and fire alarm systems ensuring adherence to safety precautions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-20",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss audio products and systems.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-21",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform the installation and operation of audio products and systems.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-22",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform procedure in servicing audio products and systems.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-23",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss television.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-24",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform the procedure in servicing television.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-25",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss control boards and motor controllers.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-26",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform the procedure in servicing control boards and motor controllers.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-27",
+   "period": "Term 3, Week 9",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Discuss sensors and actuators.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electronic-products-assembly-and-servicing-28",
+   "period": "Term 3, Weeks 9-11",
+   "topic": "Electronic Products Assembly and Servicing",
+   "competency": "Perform the procedure in servicing sensors and actuators.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of audio products and systems, television, control boards and motor controllers, sensors and actuators.",
+   "performanceStandard": "The learners perform procedures in servicing audio products and systems, control boards and motor controllers, and sensors and actuators ensuring adherence to safety precautions.",
+   "estimate": 9,
+   "why": "needs practice or a product"
+  }
+ ]
+}

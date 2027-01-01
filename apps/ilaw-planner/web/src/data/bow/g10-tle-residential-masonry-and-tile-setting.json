@@ -1,0 +1,136 @@
+{
+ "id": "g10-tle-residential-masonry-and-tile-setting",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "IA: Residential Masonry and Tile Setting",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-01",
+   "period": "Week 1",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Identify masonry works.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-02",
+   "period": "Week 1",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Differentiate materials, consumables, tools, equipment, and special tools in masonry works.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-03",
+   "period": "Week 2",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Illustrate a single-storey residential plan.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-04",
+   "period": "Week 3",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Apply site preparation following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-05",
+   "period": "Week 4",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Identify types of steel bar.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-06",
+   "period": "Week 4",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Apply procedures in concrete reinforcement following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-07",
+   "period": "Week 5",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Apply procedures in formworks assembly and disassembly following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-08",
+   "period": "Week 6",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Apply procedures in concrete preparation following safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-09",
+   "period": "Week 7",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Discuss the classification of tiles.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-10",
+   "period": "Week 8",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Demonstrate the use of tools, equipment, and materials for residential tile setting.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-11",
+   "period": "Week 9",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Apply procedures in tile installation following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-residential-masonry-and-tile-setting-12",
+   "period": "Week 10",
+   "topic": "Residential Masonry and Tile Setting",
+   "competency": "Compute masonry/tile setting service cost.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in masonry works. Demonstrate an understanding of the concepts and principles in tile setting works. Demonstrate an understanding of masonry/tile installation services computation.",
+   "performanceStandard": "The learners perform concrete preparations following the safety precautions. The learners perform tile installation following the safety precautions. The learners compute masonry and tile setting service cost.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

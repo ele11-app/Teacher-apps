@@ -1,0 +1,1274 @@
+{
+ "id": "g4-english",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "English"
+ ],
+ "title": "English, Grade 4",
+ "updated": "April 20, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g4-english-01",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-02",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying author's/speaker's point of view: (a) first person; (b) second person; (c) third person (omniscient).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-03",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 6 events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-04",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: sequential.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-05",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing sound devices: (a) onomatopoeia; (b) alliteration.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-06",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: setting, theme, genre.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-07",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: outcomes of events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-08",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-09",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-10",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-11",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: differentiating fantasy from reality.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-12",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: relating story to one's experiences.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-13",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): inductive organization (pyramid).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-14",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: enumeration-description.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-15",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-16",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-17",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-18",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: (a) synonyms; (b) antonyms.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-19",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: root words.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-20",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: prefixes: un-, in-, il-, ir-, im-, mis-, dis-.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-21",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: suffixes: -able, -en, -ful, -ion, -less, -er, -or, ly, -ible, -ness.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-22",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: compound words.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-23",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use tone and mood appropriately for one's purpose, context, and target audience: informal.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-24",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: number of nouns: regular.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-25",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: kinds of nouns: mass, count.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-26",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: subject pronouns: personal.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-27",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: action.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-28",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: simple: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-29",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using active and passive voices.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-30",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adjectives: descriptive/qualitative or attributive.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-31",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing complex sentences.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-32",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: using introduction, body, and conclusion.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-33",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) enumeration-description.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-34",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using friendly letters (e.g., excuse, invitation, gratitude, etc.).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-35",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-36",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify visual elements: using lines: (a) straight; (b) diagonal and zigzag; (c) thin, thick, broken, and dotted.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g4-english-37",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting lines, shapes, and colors used to convey meaning.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-38",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting images/ideas that are explicitly used to influence viewers (symbolism).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-39",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-40",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify real or make-believe, fact or non-fact images.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-41",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: text (headlines, subtitles, slogans).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge and grammatical awareness, comprehension of literary and informational texts, and composing and creating processes; and their receptive and productive skills in order to produce age-appropriate and gender-responsive texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply comprehension of literary and informational texts and produce narrative and expository texts (enumeration-description, time order: chronology and procedural) based on their purpose, context (mealtimes and birthdays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-42",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-43",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying author's/speaker's point of view: (a) first person; (b) second person; (c) third person (omniscient).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-44",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 6 events.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-45",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: sequential.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-46",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing sound devices: (a) onomatopoeia; (b) alliteration; (c) assonance.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-47",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: simile.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-48",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: setting, theme, genre.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-49",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: outcomes of events.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-50",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-51",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-52",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-53",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: differentiating fantasy from reality.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-54",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: relating story to one's experiences.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-55",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): inductive organization (pyramid).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-56",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: (a) enumeration-description; (b) time order: chronology; (c) time order: procedural.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-57",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-58",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-59",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-60",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: (a) definition; (b) exemplification.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-61",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: root words.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-62",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: prefixes: non-, anti-, de-, mal-, sub-, a-, under-.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-63",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: suffixes: (a) -dom, -ity/-ty, -ment, -ship, -wise, al, -age, -ious/-ous; (b) noun-forming suffixes.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-64",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use tone and mood appropriately for one's purpose, context, and target audience: informal.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-65",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: number of nouns: irregular.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-66",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: kinds of nouns: collective, concrete, abstract.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-67",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: subject pronouns: (a) indefinite; (b) possessive.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-68",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: (a) action; (b) helping.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-69",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: simple: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-70",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using active and passive voices.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-71",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adjectives: (a) quantitative/numeral; (b) degrees of regular adjectives; (c) degrees of irregular adjectives.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-72",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing complex sentences.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-73",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: using introduction, body, and conclusion.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-74",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) time order: chronology; (c) time order: procedural.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-75",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using friendly letters (e.g., excuse, invitation, gratitude, etc.).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-76",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-77",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify visual elements: using shapes: (a) geometric; (b) Organic; (c) Abstract.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g4-english-78",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting lines, shapes, and colors used to convey meaning.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-79",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting images/ideas that are explicitly used to influence viewers (symbolism).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-80",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-81",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify real or make-believe, fact or non-fact images.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-82",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: graphics (photographs, drawings, graphs, illustrations, icons, etc.).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (time order: chronology and procedural, recount) based on their purpose, context (christenings and weddings), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-83",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-84",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying author's/speaker's point of view: (a) first person; (b) second person; (c) third person (omniscient).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-85",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 6 events.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-86",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: sequential.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-87",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing sound devices: (a) onomatopoeia; (b) alliteration; (c) assonance; (d) consonance.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-88",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: (a) simile; (b) metaphor.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-89",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: setting, theme, genre.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-90",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: outcomes of events.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-91",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-92",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-93",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-94",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: differentiating fantasy from reality.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-95",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: relating story to one's experiences.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-96",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): inductive organization (pyramid).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-97",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: recount.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-98",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-99",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-100",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-101",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-102",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: exemplification.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-103",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: root words.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-104",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: prefixes: (a) re-, ex-, super-, inter-, intra-, mid-; (b) pre-, post-, semi-, over-, fore-, trans-; (c) uni-, mono-, bi-, tri-, quad-, multi-, poly-.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-105",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: suffixes: adjective-forming suffixes.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-106",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use tone and mood appropriately for one's purpose, context, and target audience: informal.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-107",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: number of nouns: irregular.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-108",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: kinds of nouns: collective, concrete, abstract.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-109",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: subject pronouns: (a) possessive; (b) demonstrative.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-110",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: (a) action; (b) helping; (c) linking (and sense).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-111",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: simple: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g4-english-112",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using active and passive voices.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-113",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adjectives: series (quality, size, shape, color).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-114",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing complex sentences.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-115",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: using introduction, body, and conclusion.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-116",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) recount.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-117",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using friendly letters (e.g., excuse, invitation, gratitude, etc.).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-118",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g4-english-119",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify visual elements: using colors (general meaning of colors).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-120",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify visual elements: using space (three-dimensional, fourdimensional, and proportional).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-121",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting lines, shapes, and colors used to convey meaning.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-122",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting images/ideas that are explicitly used to influence viewers (symbolism).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-123",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-english-124",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify real or make-believe, fact or non-fact images.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-english-125",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-english-126",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: graphics (photographs, drawings, graphs, illustrations, icons, etc.).",
+   "contentStandard": "The learners demonstrate their expanding knowledge of vocabulary and grammatical structures, literal and inferential comprehension of literary and informational texts, and composing and creating processes; and apply their receptive and productive skills in order to produce culture-specific texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal and inferential comprehension of literary and informational texts and produce culture-specific narrative and expository texts (recount) based on their purpose, context (funerals and symposia), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  }
+ ]
+}

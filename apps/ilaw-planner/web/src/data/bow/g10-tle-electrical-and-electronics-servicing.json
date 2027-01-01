@@ -1,0 +1,96 @@
+{
+ "id": "g10-tle-electrical-and-electronics-servicing",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "IA: Electrical and Electronics Servicing",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-01",
+   "period": "Week 1",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Discuss electrical and electronics services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-02",
+   "period": "Week 2",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Differentiate the types of materials and/or components for electrical installation and electronics servicing and repair.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-03",
+   "period": "Week 3",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Draft a circuit diagram.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-04",
+   "period": "Weeks 4-5",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Apply procedures in household electrical installation following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-05",
+   "period": "Weeks 6-7",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Apply procedures in power supply assembly with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-06",
+   "period": "Week 8",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Differentiate the two kinds of refrigeration systems.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-07",
+   "period": "Week 9",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Apply preventive maintenance servicing procedures following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-electrical-and-electronics-servicing-08",
+   "period": "Week 10",
+   "topic": "Electrical and Electronics Servicing",
+   "competency": "Calculate labor and material costs for services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in electrical, electronics, and domestic refrigerant system services.",
+   "performanceStandard": "The learners create a circuit diagram. The learners perform household electrical installation and electronic product assembly procedures following the safety precautions. The learners perform preventive maintenance servicing following the safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "id": "g12-illustration",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Illustration"
+ ],
+ "title": "Illustration, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-illustration-01",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Discuss the fundamentals of illustration.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-02",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Discuss the laws related to visual arts industry.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-03",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Classify the tools and materials required for traditional drawings.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-04",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Discuss workplace ergonomics.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-05",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Apply different traditional drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-06",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create basic shapes with illusion of volume using traditional drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-07",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create figures and objects from basic shapes using traditional drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-08",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create human figures using traditional drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-09",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Discuss the tools and equipment for digital drawing.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-10",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Apply the different digital drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-11",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create digital drawings of basic shapes with illusion of volume.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-12",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create digital drawings of figures and objects using basic shapes.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-13",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create vector art using digital drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-14",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Perform gathering of information from common sources for concept art.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-15",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Analyze design requirements for concept art based on a given theme or idea.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-16",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create concept art using appropriate digital drawing techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-17",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Analyze illustration styles.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-18",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Analyze design briefs for digital illustration.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-illustration-19",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Create illustrations which represent the ideas from the design briefs using appropriate illustration styles.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-illustration-20",
+   "period": "",
+   "topic": "Illustration",
+   "competency": "Compute for design costs for illustration.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of illustration and drawing techniques required to create basic shapes with the illusion of volume, figures, objects, and human figures using traditional drawing techniques. The learners demonstrate an understanding of drawing techniques for creating digital drawings of basic shapes with the illusion of volume, figures, objects, and vector art using illustration software. The learners demonstrate an understanding of gathering and analyzing information for concept art and the application of digital drawing techniques to create visually appealing concept art using appropriate digital media. The learners demonstrate an understanding of various illustration styles, analyzing design briefs, applying appropriate styles and techniques to create illustrations that effectively convey intended ideas using digital media, and to compute for design cost in illustration.",
+   "performanceStandard": "The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration. The learners create accurate digital drawings of basic shapes with the illusion of volume, figures, objects and vector art by applying various drawing techniques using illustration software. The learners create visually appealing concept art using appropriate digital media and drawing techniques to convey intended ideas. The learners create illustrations that represent intended ideas by analyzing design briefs and applying appropriate illustration styles and techniques using digital media and compute for design cost in illustration.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

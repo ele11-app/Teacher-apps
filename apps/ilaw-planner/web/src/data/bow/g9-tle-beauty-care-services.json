@@ -1,0 +1,156 @@
+{
+ "id": "g9-tle-beauty-care-services",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Beauty Care Services",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-beauty-care-services-01",
+   "period": "Week 1",
+   "topic": "Beauty Care Services",
+   "competency": "Explain different nail care services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-02",
+   "period": "Week 1",
+   "topic": "Beauty Care Services",
+   "competency": "Discuss diseases and conditions of the nails.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-03",
+   "period": "Week 2",
+   "topic": "Beauty Care Services",
+   "competency": "Discuss the benefits of hand and foot spa.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-04",
+   "period": "Week 2",
+   "topic": "Beauty Care Services",
+   "competency": "Identify the pressure points applied in hand and foot massage.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-05",
+   "period": "Week 3",
+   "topic": "Beauty Care Services",
+   "competency": "Demonstrate the different techniques in hand and foot massage following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-06",
+   "period": "Week 4",
+   "topic": "Beauty Care Services",
+   "competency": "Perform the steps in the hand and foot spa, and massage following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-07",
+   "period": "Week 5",
+   "topic": "Beauty Care Services",
+   "competency": "Perform manicure and pedicure following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-08",
+   "period": "Week 6",
+   "topic": "Beauty Care Services",
+   "competency": "Discuss the haircutting services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-09",
+   "period": "Week 6",
+   "topic": "Beauty Care Services",
+   "competency": "Determine career and business opportunities in haircutting services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-10",
+   "period": "Week 6",
+   "topic": "Beauty Care Services",
+   "competency": "Explain the steps in pre- and posthaircutting services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-11",
+   "period": "Week 7",
+   "topic": "Beauty Care Services",
+   "competency": "Perform pre-haircutting services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-12",
+   "period": "Week 8",
+   "topic": "Beauty Care Services",
+   "competency": "Perform steps in haircutting services following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-13",
+   "period": "Week 9",
+   "topic": "Beauty Care Services",
+   "competency": "Perform post-haircutting procedures.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-beauty-care-services-14",
+   "period": "Week 10",
+   "topic": "Beauty Care Services",
+   "competency": "Calculate labor, materials, and cost of the service.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing beauty care services. Demonstrate an understanding of the concepts and principles of haircutting services.",
+   "performanceStandard": "The learners provide nail care services following the safety precautions. The learners perform haircutting services following the safety precautions. The learners calculate the labor cost of each services.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

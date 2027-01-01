@@ -1,0 +1,173 @@
+{
+ "id": "g11-electrical-installation-and-maintenance",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Electrical Installation and Maintenance"
+ ],
+ "title": "Electrical Installation and Maintenance, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-electrical-installation-and-maintenance-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Explain the overview of Electrical System Installation.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/ building wiring systems.",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the electrical plans, tools and requirements for roughing-in, wiring and cabling works.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/ building wiring systems.",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-03",
+   "period": "Term 1, Weeks 5-7",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in installing electrical non-metallic and metallic conduits.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/ building wiring systems.",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-04",
+   "period": "Term 1, Weeks 8-10",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in electrical cable pulling.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/ building wiring systems.",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-05",
+   "period": "Term 1, Week 11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/ building wiring systems.",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-06",
+   "period": "Term 2, Week 1",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the protective devices for single-phase distribution.",
+   "contentStandard": "Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems.",
+   "performanceStandard": "The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-07",
+   "period": "Term 2, Weeks 2-5",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in installing electrical protective devices.",
+   "contentStandard": "Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems.",
+   "performanceStandard": "The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-08",
+   "period": "Term 2, Week 6",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the wiring devices for floor and wall mount orientation.",
+   "contentStandard": "Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems.",
+   "performanceStandard": "The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-09",
+   "period": "Term 2, Weeks 7-10",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in installing wiring devices for floor and wall mount orientation.",
+   "contentStandard": "Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems.",
+   "performanceStandard": "The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-10",
+   "period": "Term 2, Week 11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems.",
+   "performanceStandard": "The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-11",
+   "period": "Term 3, Week 1",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the devices and wiring diagrams for FDAS.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS).",
+   "performanceStandard": "The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-12",
+   "period": "Term 3, Weeks 2-4",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform installation procedures for FDAS.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS).",
+   "performanceStandard": "The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-13",
+   "period": "Term 3, Week 5",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS).",
+   "performanceStandard": "The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-14",
+   "period": "Term 3, Week 6",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the devices and wiring diagrams for CCTV.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-15",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform installation procedures for CCTV.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-electrical-installation-and-maintenance-16",
+   "period": "Term 3, Week 11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

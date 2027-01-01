@@ -1,0 +1,1264 @@
+{
+ "id": "g3-english",
+ "version": 1,
+ "grade": "Grade 3",
+ "areas": [
+  "English"
+ ],
+ "title": "English, Grade 3",
+ "updated": "April 23, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g3-english-01",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Identify sight words: Grade 3 level-appropriate.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-02",
+   "period": "Term 1",
+   "topic": "Phonics and word study",
+   "competency": "Read words accurately and automatically according to word patterns (initial, final, medial): (a) CVCC words; (b) CCVC words (clusters and diphthongs); (c) VCV words; (d) VCCV words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-03",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify high-frequency words accurately.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-04",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use vocabulary referring to: (a) regional themes; (b) content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-05",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use content-specific words: (a) Mathematics (basic symbols and terminologies); (b) Science (basic terminologies).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-06",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that label actions (doing words - verbs).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-07",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that describe persons, places, things, animals, events, ideas, and emotions (describing words - adjectives).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-08",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that replace persons, places, things, animals, events, ideas, and emotions: (a) personal pronouns; (b) interrogative pronouns; (c) possessive pronouns; (d) demonstrative pronouns.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-09",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify the synonyms and antonyms of words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-10",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read words correctly for meaning (based on word patterns).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-11",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Write words legibly and correctly (based on word patterns).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-12",
+   "period": "Term 1",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify roots of high frequency words (nouns, verbs, and adjectives).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-13",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify sentences and non-sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-14",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use simple sentences to express ideas about oneself, family, school, community, physical environment, regional themes, national themes, and content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-15",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use simple sentences with proper intonation (pitch, juncture, rhythm).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-16",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Sequence words to represent meaning in simple sentences: (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-17",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify the parts of simple sentences: (who/what, what are they doing, when/where/how): (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-18",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use correct capitalization and punctuation for simple sentences: (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-19",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify in a compound sentence: (a) the two independent clauses in a compound sentence; (b) the joining word in a compound sentence (coordinating conjunction); (c) the doers and the actions in the two clauses.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-20",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use correct capitalization and punctuation in compound sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-21",
+   "period": "Term 1",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify discourse markers for a given text type: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-22",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Read grade level sentences with appropriate speed, accuracy, and expression.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-23",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Note important elements from stories (characters, setting, events).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-24",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Sequence events: at least 5 events.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-25",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Identify the problem and solution in stories.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-26",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Infer the character's feelings and traits.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-27",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Relate story events to one's experience.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-28",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Identify cause and effect of events.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-29",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Predict possible ending.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-30",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Give a summary.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-31",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Note significant details in grade-level informational texts: at least 5 details.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-32",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Identify problem and solution.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-33",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Identify text types: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-34",
+   "period": "Term 1",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Draw conclusions.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-35",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Use common expressions and polite greetings appropriate to a given situation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-36",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Use own words in retelling myths, legends, fables, and narrative poems.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-37",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas about one's experiences: (a) regional themes; (b) content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-38",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Use basic sight words, high frequency, and content-specific words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-39",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Compose texts to react to the character, setting, or events in a story.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-english-40",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Compose texts to react to a topic.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-english-41",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Make a summary of narrative text.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-42",
+   "period": "Term 1",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas using text types: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-43",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Identify sight words: Grade 3 level-appropriate.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-44",
+   "period": "Term 2",
+   "topic": "Phonics and word study",
+   "competency": "Read words accurately and automatically according to word patterns (initial, final, medial): (a) VCV words; (b) VCCV words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-45",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify high-frequency words accurately.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-46",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use vocabulary referring to: (a) regional themes; (b) content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-47",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use content-specific words: (a) Mathematics (basic symbols and terminologies); (b) Science (basic terminologies).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-48",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that label actions (doing words - verbs).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-49",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that describe persons, places, things, animals, events, ideas, and emotions (describing words - adjectives).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-50",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that replace persons, places, things, animals, events, ideas, and emotions: (a) personal pronouns; (b) demonstrative pronouns.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-51",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify the synonyms and antonyms of words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-52",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read words correctly for meaning (based on word patterns).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-53",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Write words legibly and correctly (based on word patterns).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-54",
+   "period": "Term 2",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify roots of high frequency words (nouns, verbs, and adjectives).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-55",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify sentences and non-sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-56",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use simple sentences to express ideas about oneself, family, school, community, physical environment, regional themes, national themes, and content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-57",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use simple sentences with proper intonation (pitch, juncture, rhythm).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-58",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Sequence words to represent meaning in simple sentences: (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-59",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify the parts of simple sentences: (who/what, what are they doing, when/where/how): (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-60",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use correct capitalization and punctuation for simple sentences: (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-61",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify in a compound sentence: (a) the two independent clauses in a compound sentence; (b) the joining word in a compound sentence (coordinating conjunction); (c) the doers and the actions in the two clauses.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-62",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use correct capitalization and punctuation in compound sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-63",
+   "period": "Term 2",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify discourse markers for a given text type: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-64",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Read grade level sentences with appropriate speed, accuracy, and expression.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-65",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Note important elements from stories (characters, setting, events).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-66",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Sequence events: at least 5 events.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-67",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Identify the problem and solution in stories.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-68",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Infer the character's feelings and traits.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-69",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Relate story events to one's experience.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-70",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Identify cause and effect of events.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-71",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Predict possible ending.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-72",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Give a summary.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-73",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Note significant details in grade-level informational texts: at least 5 details.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-74",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Identify problem and solution.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-75",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Identify text types: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-76",
+   "period": "Term 2",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Draw conclusions.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-77",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Use common expressions and polite greetings appropriate to a given situation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-78",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Use own words in retelling myths, legends, fables, and narrative poems.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-79",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas about one's experiences: (a) regional themes; (b) content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-80",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Use basic sight words, high frequency, and content-specific words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-81",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Compose texts to react to the character, setting, or events in a story.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-english-82",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Compose texts to react to a topic.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-english-83",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Make a summary of narrative text.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-84",
+   "period": "Term 2",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas using text types: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about regional themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-85",
+   "period": "Term 3",
+   "topic": "Phonics and word study",
+   "competency": "Identify sight words: Grade 3 level-appropriate.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-86",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify high-frequency words accurately.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-87",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use vocabulary referring to: (a) national themes; (b) content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-88",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Use content-specific words: (a) Mathematics (basic symbols and terminologies); (b) Science (basic terminologies).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-89",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that label actions (doing words - verbs).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-90",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that describe persons, places, things, animals, events, ideas, and emotions (describing words - adjectives).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-91",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify words with different functions: words that replace persons, places, things, animals, events, ideas, and emotions: personal pronouns.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-92",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify the synonyms and antonyms of words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-93",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Read words correctly for meaning (based on word patterns).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-94",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Write words legibly and correctly (based on word patterns).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-95",
+   "period": "Term 3",
+   "topic": "Vocabulary and word knowledge",
+   "competency": "Identify roots of high frequency words (nouns, verbs, and adjectives).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-96",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify sentences and non-sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g3-english-97",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use simple sentences to express ideas about oneself, family, school, community, physical environment, regional themes, national themes, and content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-98",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use simple sentences with proper intonation (pitch, juncture, rhythm).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-99",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Sequence words to represent meaning in simple sentences: (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-100",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify the parts of simple sentences: (who/what, what are they doing, when/where/how): (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-101",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use correct capitalization and punctuation for simple sentences: (a) telling sentences (declarative); (b) asking sentences (interrogative); (c) commanding and requesting sentences (imperative); (d) exclamatory sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-102",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify in a compound sentence: (a) the two independent clauses in a compound sentence; (b) the joining word in a compound sentence (coordinating conjunction); (c) the doers and the actions in the two clauses.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-103",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Use correct capitalization and punctuation in compound sentences.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-104",
+   "period": "Term 3",
+   "topic": "Grammar awareness and grammatical structures",
+   "competency": "Identify discourse markers for a given text type: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "identifies or describes, in parts"
+  },
+  {
+   "id": "g3-english-105",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Read grade level sentences with appropriate speed, accuracy, and expression.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-106",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Note important elements from stories (characters, setting, events).",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-107",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Sequence events: at least 5 events.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-108",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Identify the problem and solution in stories.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-109",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Infer the character's feelings and traits.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-110",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Relate story events to one's experience.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-111",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Identify cause and effect of events.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-112",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Predict possible ending.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-113",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend stories: Give a summary.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-114",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Note significant details in grade-level informational texts: at least 5 details.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-115",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Identify problem and solution.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-116",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Identify text types: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-117",
+   "period": "Term 3",
+   "topic": "Comprehending and analyzing texts",
+   "competency": "Comprehend informational texts: Draw conclusions.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-118",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Use common expressions and polite greetings appropriate to a given situation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-119",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Use own words in retelling myths, legends, fables, and narrative poems.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-120",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas about one's experiences: (a) national themes; (b) content-specific topics.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g3-english-121",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Use basic sight words, high frequency, and content-specific words.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-122",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Compose texts to react to the character, setting, or events in a story.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-english-123",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Compose texts to react to a topic.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g3-english-124",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Make a summary of narrative text.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g3-english-125",
+   "period": "Term 3",
+   "topic": "Creating and composing texts",
+   "competency": "Express ideas using text types: (a) time order and procedural; (b) description; (c) explanation.",
+   "contentStandard": "The learners demonstrate expanding vocabulary and understanding of high frequency words and content-specific vocabulary; understand and create simple and compound sentences for comprehending, analyzing, creating, and composing texts about regional themes and content-specific topics.",
+   "performanceStandard": "The learners use their expanding vocabulary of high-frequency and content-specific words, and simple and compound sentences to comprehend, create, and compose narrative and informational texts about national themes and content-specific topics; and read grade level texts with appropriate speed, accuracy, and expression.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  }
+ ]
+}

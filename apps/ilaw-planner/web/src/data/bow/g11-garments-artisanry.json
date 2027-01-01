@@ -1,0 +1,233 @@
+{
+ "id": "g11-garments-artisanry",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Garments Artisanry"
+ ],
+ "title": "Garments Artisanry, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-garments-artisanry-01",
+   "period": "Term 1, Week 1",
+   "topic": "Garments Artisanry",
+   "competency": "Discuss the key components of dressmaking, tailoring, and fashion design following Occupational Health and Safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-garments-artisanry-02",
+   "period": "Term 1, Weeks 2-3",
+   "topic": "Garments Artisanry",
+   "competency": "Discuss the considerations in designing garments.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-garments-artisanry-03",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Garments Artisanry",
+   "competency": "Create own designs of ladies' blouse and men's polo.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-04",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Garments Artisanry",
+   "competency": "Perform pattern drafting for created designs following Occupational Health and Safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-05",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Garments Artisanry",
+   "competency": "Perform sewing and assembling of sustainable upper garments.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-06",
+   "period": "Term 1, Week 10",
+   "topic": "Garments Artisanry",
+   "competency": "Apply post-garment construction procedures.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-07",
+   "period": "Term 1, Week 11",
+   "topic": "Garments Artisanry",
+   "competency": "Discuss marketing strategy.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable upper garments following occupational health and safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing and assembling upper garments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-garments-artisanry-08",
+   "period": "Term 2, Week 1",
+   "topic": "Garments Artisanry",
+   "competency": "Discuss the types and parts of lower garments.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable lower garments following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling lower garments.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-garments-artisanry-09",
+   "period": "Term 2, Weeks 2-3",
+   "topic": "Garments Artisanry",
+   "competency": "Create own designs of skirts and shorts based on standards.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable lower garments following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling lower garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-10",
+   "period": "Term 2, Weeks 4-5",
+   "topic": "Garments Artisanry",
+   "competency": "Perform pattern drafting for created designs following Occupational Health and Safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable lower garments following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling lower garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-11",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Garments Artisanry",
+   "competency": "Perform sewing and assembling and creating sustainable designs for lower garments.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable lower garments following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling lower garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-12",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Garments Artisanry",
+   "competency": "Apply post-garment construction procedures.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable lower garments following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling lower garments.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-13",
+   "period": "Term 2, Week 10",
+   "topic": "Garments Artisanry",
+   "competency": "Discuss the types and parts of blazers and trousers.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create blazers and trousers following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-garments-artisanry-14",
+   "period": "Term 2, Week 11",
+   "topic": "Garments Artisanry",
+   "competency": "Create own designs of blazers and trousers.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create blazers and trousers following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-15",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Garments Artisanry",
+   "competency": "Perform pattern drafting for created designs following Occupational Health and Safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-16",
+   "period": "Term 3, Weeks 3-4",
+   "topic": "Garments Artisanry",
+   "competency": "Perform sewing and assembling sustainable blazers and trousers.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-17",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Garments Artisanry",
+   "competency": "Apply post-garment construction procedures.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-18",
+   "period": "Term 3, Week 7",
+   "topic": "Garments Artisanry",
+   "competency": "Discuss the types and parts of sleeping garments and children's wear.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-garments-artisanry-19",
+   "period": "Term 3, Week 8",
+   "topic": "Garments Artisanry",
+   "competency": "Create own designs of sleeping garment and children's wear.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-20",
+   "period": "Term 3, Week 9",
+   "topic": "Garments Artisanry",
+   "competency": "Perform pattern drafting for sleeping garments and children's wear.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-21",
+   "period": "Term 3, Week 10",
+   "topic": "Garments Artisanry",
+   "competency": "Perform sewing and assembling of sustainable sleeping garments and children's wear.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-garments-artisanry-22",
+   "period": "Term 3, Week 11",
+   "topic": "Garments Artisanry",
+   "competency": "Apply post-garment construction procedures.",
+   "contentStandard": "",
+   "performanceStandard": "The learners create sustainable sleeping garments and children's wear following Occupational Health and Safety precautions. The learners demonstrate essential knowledge and skills in designing, sewing, and assembling blazers and trousers.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

@@ -19,7 +19,8 @@ def days(rows, total):
     """Shares the days of a block by what each competency asks; every one gets at least one."""
     w = [weight(r['competency'])[1] for r in rows]
     if len(rows) > total:
-        raise ValueError('more competencies than days')
+        # DepEd put more of them in the week than it has days (General Science): one day each, taken together by the teacher.
+        total = len(rows)
     raw = [total * x / sum(w) for x in w]
     d = [max(1, int(x)) for x in raw]
     while sum(d) < total:
@@ -40,7 +41,7 @@ def save(id_, areas, title, updated, rows, per_week=5, term_weeks=None, note='',
         # Small slips of DepEd's file: a small first letter, a list's semicolon at the end, a word twice.
         c = re.sub(r'\b(mga|the|ng|sa|of|and) \1\b', r'\1', r['competency'])
         r['competency'] = (c[:1].upper() + c[1:]).rstrip('; ') if c[-1:] == ';' else c[:1].upper() + c[1:]
-        o = {'id': '%s-%02d' % (id_, i), 'period': 'Term %d' % r['term'] + (', Week%s %s' % ('s' if '-' in wk else '', wk) if wk else ''), 'topic': r.get('topic', ''), 'competency': r['competency'],
+        o = {'id': '%s-%02d' % (id_, i), 'period': ', '.join(x for x in ('Term %d' % r['term'] if r['term'] else '', 'Week%s %s' % ('s' if '-' in wk else '', wk) if wk else '') if x), 'topic': r.get('topic', ''), 'competency': r['competency'],
              'contentStandard': r.get('cs', ''), 'performanceStandard': r.get('ps', '')}
         if r.get('days'):
             o['days'] = r['days']
@@ -71,10 +72,13 @@ def save(id_, areas, title, updated, rows, per_week=5, term_weeks=None, note='',
         data['daysPerWeek'] = per_week
     if term_weeks:
         data['termWeeks'] = term_weeks
+    if not rows[0]['term']:
+        # Taken in one term, the school chooses which: the app shows it under the term that the teacher picks.
+        data['oneTerm'] = True
     data['rows'] = out
     json.dump(data, open(os.path.join(OUT[0], id_ + '.json'), 'w'), ensure_ascii=False, indent=1)
     if show:
-        print('%-16s %3d rows  %s' % (id_, len(out), [sum(r['term'] == t for r in rows) for t in (1, 2, 3)]))
+        print('%-16s %3d rows  %s' % (id_, len(out), [sum(r['term'] == t for r in rows) for t in ((1, 2, 3) if rows[0]['term'] else (None,))]))
     return meta
 
 

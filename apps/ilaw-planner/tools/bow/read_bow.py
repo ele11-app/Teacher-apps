@@ -5,7 +5,7 @@ import re
 
 TERM = re.compile(r'^\s*(First|Second|Third|Unang|Ikalawang|Ikatlong)\s+(Term|Termino)\s*$')
 NUM = {'First': 1, 'Second': 2, 'Third': 3, 'Unang': 1, 'Ikalawang': 2, 'Ikatlong': 3}
-JUNK = re.compile(r'^\s*(Page \d+ of \d+|Pahina \d+ ng \d+|Last updated.*|Huling na-update.*|`|Budget of Work\b.*\|.*|\d+sss)\s*$')
+JUNK = re.compile(r'^\s*`?\s*(Page \d+ of \d+|Pahina \d+ ng \d+|Last updated.*|Huling na-update.*|`|Budget of Work\b.*\|.*|\d+sss)\s*$')
 WEEK = re.compile(r'^(\s{0,20})(\d{1,2}(?:\s*(?:to|-|–|and)\s*\d{1,2})?)(?=\s{2,}\S|\s*$)')
 HEAD = re.compile(r'^\s*(Week|Linggo|Subdomain)\b.*(ompetenc|asanayan)')
 BUL = '●○■▪•'

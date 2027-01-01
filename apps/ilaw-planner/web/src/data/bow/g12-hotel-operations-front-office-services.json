@@ -1,0 +1,155 @@
+{
+ "id": "g12-hotel-operations-front-office-services",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Hotel Operations - Front Office Services"
+ ],
+ "title": "Hotel Operations - Front Office Services, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-hotel-operations-front-office-services-01",
+   "period": "Week 1",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Discuss the overview of the hotel front office and organization.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-02",
+   "period": "Week 1",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Apply the principles of service quality and guestology.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-03",
+   "period": "Week 2",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the organizational structure and personnel's duties and responsibilities.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-04",
+   "period": "Week 2",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Describe the various areas of the front office and operational structure.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-05",
+   "period": "Week 3",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the organizational structure and personnel's duties and responsibilities.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-06",
+   "period": "Week 3",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Describe the various areas of the front office and operational structure.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-07",
+   "period": "Week 3",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Categorize different guestrooms, amenities, safety and security measures, technology and cultural considerations in a guestroom.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-08",
+   "period": "Week 4",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Demonstrate the different guest cycle in a hotel.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-09",
+   "period": "Week 5",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Analyze the various types of reservations, reservation systems and technology, and reservation process and policies.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-10",
+   "period": "Week 6",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the importance of guest accounting and cashiering.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-11",
+   "period": "Week 7",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Demonstrate a step-by-step understanding of night audit procedures.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-12",
+   "period": "Week 8",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Apply the principles of yield management.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-13",
+   "period": "Week 9",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Explain the importance of private branch exchange and uniformed service in hotel front office operations.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-hotel-operations-front-office-services-14",
+   "period": "Weeks 10-11",
+   "topic": "Hotel Operations - Front Office Services",
+   "competency": "Demonstrate techniques for handling guest complaints.",
+   "contentStandard": "The learner demonstrates an understanding of the hotel front office and its organization and the importance of occupational safety and health standards in hotel operations. The learners demonstrate understanding on guest accounting and cashiering, night audit and yield management. The learners demonstrate understanding of PBX (Private Branch Exchange), uniformed services, service excellence, and guest recovery.",
+   "performanceStandard": "The learner will create an organizational chart for the front office department, detailing the roles and responsibilities of front office personnel. The learners perform stages of the guest cycle. The learners demonstrate billing procedures, cashiering functions, payment processing methods. The learners exhibit customer service relation skills.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

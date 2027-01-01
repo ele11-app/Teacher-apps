@@ -1,0 +1,274 @@
+{
+ "id": "g11-computer-systems-servicing",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Computer Systems Servicing"
+ ],
+ "title": "Computer Systems Servicing, Grade 11",
+ "updated": "",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-computer-systems-servicing-01",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss fundamental concepts of computer systems servicing.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-systems-servicing-02",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss elements of computer systems.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-systems-servicing-03",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform disassembly and assembly of computer hardware.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-04",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Create portable bootable device.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-05",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of system software and application software.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-06",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform computer testing and documentation,.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-07",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss the concepts of computer network.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-systems-servicing-08",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform setting up of computer network.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-09",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform network testing and documentation.",
+   "contentStandard": "The learners demonstrate understanding of fundamental principles and trends of visual graphic design needed in creating logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "performanceStandard": "The learners create logo designs and print media design using appropriate software, tools, and materials based on industry standards.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-10",
+   "period": "Term 1",
+   "topic": "Computer Systems Servicing",
+   "competency": "Discuss the concepts of server management.",
+   "contentStandard": "The learners demonstrate an understanding of the principles of setting up a computer network.",
+   "performanceStandard": "The learners perform the setting up of a computer server.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-systems-servicing-11",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform server installation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-12",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of Active Directory Domain Services (ADDS).",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-13",
+   "period": "Term 2, Weeks 5-6",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of Domain Name System (DNS) services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-14",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation and configuration of Dynamic Host Configuration Protocol (DHCP) services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-15",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation and configuration of File and Storage Services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-16",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation and configuration of web servers Internet Information Services (IIS).",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-17",
+   "period": "Term 3, Week 4",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of print and document services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-18",
+   "period": "Term 3, Week 5",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform installation of remote desktop services.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-19",
+   "period": "Term 3, Week 6",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairs of computer network.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-20",
+   "period": "Term 3, Week 7",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairs of computer network.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-21",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform troubleshooting and repairs of computer network.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-22",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform maintenance of computer systems.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-23",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform maintenance of computer networks.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-24",
+   "period": "Term 3, Week 10",
+   "topic": "Computer Systems Servicing",
+   "competency": "Perform maintenance of computer servers.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-computer-systems-servicing-25",
+   "period": "Term 3, Week 10",
+   "topic": "Computer Systems Servicing",
+   "competency": "Prepare documentation and reporting on maintenance of computer systems, servers, and networks.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-computer-systems-servicing-26",
+   "period": "Term 3, Week 10",
+   "topic": "Computer Systems Servicing",
+   "competency": "Develop a business plan proposal.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  }
+ ]
+}

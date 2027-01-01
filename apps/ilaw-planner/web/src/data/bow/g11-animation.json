@@ -1,0 +1,143 @@
+{
+ "id": "g11-animation",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Animation"
+ ],
+ "title": "Animation, Grade 11",
+ "updated": "July 31, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-animation-01",
+   "period": "Term 1, Week 1",
+   "topic": "Animation",
+   "competency": "Discuss animation fundamentals.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-animation-02",
+   "period": "Term 1, Week 2",
+   "topic": "Animation",
+   "competency": "Demonstrate the use of tools, equipment, and materials in drawings/illustrations with safety precautions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-03",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Animation",
+   "competency": "Apply drawing techniques.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-04",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Animation",
+   "competency": "Create character designs for animation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-05",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Animation",
+   "competency": "Create storyboards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-06",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Animation",
+   "competency": "Create images following the drawing principles of Animation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-07",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Animation",
+   "competency": "Discuss digital animation tools, equipment.",
+   "contentStandard": "The learners create convincing animation. he learners demonstrate understanding of the fundamental concepts and Animation T principles of creating convincing animation.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-animation-08",
+   "period": "Term 2, Weeks 3-5",
+   "topic": "Animation",
+   "competency": "Create digital cleaned-up key drawings.",
+   "contentStandard": "The learners create convincing animation. he learners demonstrate understanding of the fundamental concepts and Animation T principles of creating convincing animation.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-09",
+   "period": "Term 2, Weeks 6-8",
+   "topic": "Animation",
+   "competency": "Create digital in-between drawing/key extremes and breakdown.",
+   "contentStandard": "The learners create convincing animation. he learners demonstrate understanding of the fundamental concepts and Animation T principles of creating convincing animation.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-10",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Animation",
+   "competency": "Apply color using digital tools to the cleaned-up and in-between drawings.",
+   "contentStandard": "The learners create convincing animation. he learners demonstrate understanding of the fundamental concepts and Animation T principles of creating convincing animation.",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-11",
+   "period": "Term 3, Weeks 1-3",
+   "topic": "Animation",
+   "competency": "Create drawings that show movement.",
+   "contentStandard": "The learners create digital animation output for demo reel / portfolio. he learners demonstrate understanding of the principles in creating digital animation for T demo reel / portfolio.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-12",
+   "period": "Term 3, Weeks 4-6",
+   "topic": "Animation",
+   "competency": "Apply Postproduction techniques for digitally colored drawings/animations.",
+   "contentStandard": "The learners create digital animation output for demo reel / portfolio. he learners demonstrate understanding of the principles in creating digital animation for T demo reel / portfolio.",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-animation-13",
+   "period": "Term 3, Weeks 7-10",
+   "topic": "Animation",
+   "competency": "Create demo reel / portfolio.",
+   "contentStandard": "The learners create digital animation output for demo reel / portfolio. he learners demonstrate understanding of the principles in creating digital animation for T demo reel / portfolio.",
+   "performanceStandard": "",
+   "estimate": 20,
+   "why": "needs practice or a product"
+  }
+ ]
+}

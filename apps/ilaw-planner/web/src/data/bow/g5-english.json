@@ -1,0 +1,1264 @@
+{
+ "id": "g5-english",
+ "version": 1,
+ "grade": "Grade 5",
+ "areas": [
+  "English"
+ ],
+ "title": "English, Grade 5",
+ "updated": "April 23, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g5-english-01",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-02",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 7 events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-03",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: sequential.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-04",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing sound devices: (a) onomatopoeia; (b) alliteration; (c) assonance; (d) consonance.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-05",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: (a) simile; (b) metaphor; (c) personification.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-06",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: character's feelings and traits.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-07",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: character's possible decision/action.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-08",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-09",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-10",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-11",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: evaluating possibility of an event happening in real life.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-12",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): deductive organization (inverted pyramid).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-13",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: (a) explanation; (b) news report.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-14",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-15",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-16",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making generalizations.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-17",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-18",
+   "period": "Term 1",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-19",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: analogy.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-20",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: suffixes: verb-forming suffixes.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-21",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using general references (print and online): dictionary.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-22",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use tone and mood appropriately for one's purpose, context, and target audience: formal.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-23",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: kinds of nouns: (a) collective, concrete, abstract; (b) possessive, compound.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-24",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: subject pronouns: (a) demonstrative; (b) relative.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-25",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: (a) helping; (b) linking (and sense); (c) transitive.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-26",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: progressive: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-27",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adjectives: series (determiner, quantity, quality, size, shape, color).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-28",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adverbs: (a) manner; (b) time.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-29",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using complement: noun.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-30",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing compound-complex sentences.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-31",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: giving relevant information on a given topic.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-32",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) explanation; (c) news report.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-33",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using friendly letters (e.g., excuse, invitation, gratitude, etc.).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-34",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics; (e) using posture; (f) using proxemics and blocking.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-35",
+   "period": "Term 1",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Fill out forms accurately: (a) personal data forms; (b) school forms.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-36",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify visual elements: using layout (margin, grid, header, slide bar).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-english-37",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting tone and mood (colors, space, layout, directionality).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-38",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-39",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: analyzing how visual elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-40",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting images/ideas that are explicitly used to influence viewers: (a) stereotypes on age and gender; (b) stereotypes on socio-economic status.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-41",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Evaluate cultural appropriateness of visual elements.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-42",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-43",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: audio (dialogue, recorded narration, music, sound effects).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-english-44",
+   "period": "Term 1",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: identifying the author's purpose.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (national holidays), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-45",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-46",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 7 events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-47",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: flashback.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-48",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: (a) metaphor; (b) personification; (c) hyperbole.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-49",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: character's feelings and traits.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-50",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: character's possible decision/action.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-51",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-52",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-53",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-54",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: evaluating possibility of an event happening in real life.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-55",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): deductive organization (inverted pyramid).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-56",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: (a) explanation; (b) news report.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-57",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-58",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-59",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making generalizations.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-60",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-61",
+   "period": "Term 2",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-62",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: (a) analogy; (b) appositive.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-63",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using structural analysis: suffixes: adverb-forming suffixes.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-64",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using general references (print and online): glossary.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-65",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use tone and mood appropriately for one's purpose, context, and target audience: formal.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-66",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: kinds of nouns: possessive, compound.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-67",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: subject pronouns: relative.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-68",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: (a) linking (and sense); (b) transitive.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-69",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: progressive: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-70",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adverbs: (a) place; (b) frequency; (c) intensity.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-71",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using complement: (a) noun; (b) pronoun.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-72",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing compound-complex sentences.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-73",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: giving relevant information on a given topic.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-74",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) explanation; (c) news report.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-75",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using friendly letters (e.g., excuse, invitation, gratitude, etc.).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-76",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics; (e) using posture; (f) using proxemics and blocking.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-77",
+   "period": "Term 2",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Fill out forms accurately: (a) bank forms; (b) composite/government forms.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-78",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify visual elements: using directionality (linear, overlapping shapes).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-english-79",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting tone and mood (colors, space, layout, directionality).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-80",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-81",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: analyzing how visual elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-82",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting images/ideas that are explicitly used to influence viewers: (a) stereotypes on age and gender; (b) stereotypes on socio-economic status.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-83",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Evaluate cultural appropriateness of visual elements.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-84",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-85",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: video (clip, film, tv ads, slide show, etc.).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-english-86",
+   "period": "Term 2",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: identifying the author's purpose.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Ramadan and Chinese New Year), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-87",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: noting important elements (story grammar).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-88",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: sequencing events: at least 7 events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-89",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying type of plot: flashback.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-90",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: analyzing figures of speech to get and clarify meaning: (a) personification; (b) hyperbole.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-91",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: inferring: character's feelings and traits.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-92",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: making predictions: character's possible decision/action.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-93",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-94",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: identifying the main idea.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-95",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: summarizing story events.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-96",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend literary texts: applying the important story elements to one's schema: evaluating possibility of an event happening in real life.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-97",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: noting important information through outlining (topic, main idea, supporting details): deductive organization (inverted pyramid).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-98",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying text types: (a) explanation; (b) news report.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-99",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: identifying author's purpose: (a) entertain; (b) inform, explain, describe.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-100",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: drawing conclusions.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-101",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making generalizations.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-102",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: making a summary.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-103",
+   "period": "Term 3",
+   "topic": "Listening and reading (receptive skills)",
+   "competency": "Comprehend informational texts: distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-104",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using context clues: (a) analogy; (b) appositive; (c) general gist/sense; (d) punctuation.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-105",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use words with literal (denotative) and implied (connotative) meanings in sentences: using general references (print and online): encyclopedia.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-106",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use tone and mood appropriately for one's purpose, context, and target audience: formal.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-107",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using subject-verb agreement: subject pronouns: reflexive.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-108",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using kinds of verbs: transitive.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-109",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using tenses of verbs: progressive: (a) present; (b) past; (c) future.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-110",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using adverbs: (a) degrees of regular adverbs; (b) degrees of irregular adverbs.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-111",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: using complement: (a) noun; (b) pronoun; (c) adjective.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g5-english-112",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Compose appropriate sentences for clarity and coherence: composing compound-complex sentences.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-113",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Produce text with introduction, body, and conclusion in conveying ideas: giving relevant information on a given topic.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-114",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using text types: (a) narrative; (b) explanation; (c) news report.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-115",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Express ideas appropriately (age-appropriate, gender-responsive, culture sensitive) for one's purpose, context, and target audience: using friendly letters (e.g., excuse, invitation, gratitude, etc.).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-116",
+   "period": "Term 3",
+   "topic": "Speaking and writing (productive skills)",
+   "competency": "Use appropriate non-verbal cues for clarity of context, purpose, and meaning: (a) using facial expressions; (b) using gestures; (c) using eye contact; (d) using haptics; (e) using posture; (f) using proxemics and blocking.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 2,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-117",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting tone and mood (colors, space, layout, directionality).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-118",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: identifying the purpose of the visual text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-119",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: analyzing how visual elements contribute to the meaning of a text.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-120",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning based on the visual elements: interpreting images/ideas that are explicitly used to influence viewers: (a) stereotypes on age and gender; (b) stereotypes on socio-economic status.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g5-english-121",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Evaluate cultural appropriateness of visual elements.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-122",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Create a visual text drawn from visual elements learned.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g5-english-123",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Identify multimedia elements: video (clip, film, tv ads, slide show, etc.).",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-english-124",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Derive meaning for multimedia elements learned: identifying the author's purpose.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-english-125",
+   "period": "Term 3",
+   "topic": "Viewing and representing",
+   "competency": "Create a multimedia text drawn from multimedia elements learned.",
+   "contentStandard": "The learners demonstrate their expanding vocabulary knowledge as used in formal and informal situations; growing knowledge of grammatical structures; literal, inferential, and critical comprehension of literary and informational texts; and developing skills in composing and creating text in order to produce culture-appropriate texts based on their purpose, context, and target audience.",
+   "performanceStandard": "The learners apply literal, inferential, and critical comprehension of literary and informational texts and produce culture-appropriate texts: narrative and expository texts (explanation, news report) based on their purpose, context (Indigenous People and regional celebrations), and target audience using simple, compound, and complex sentences, and age-appropriate and gender-sensitive language.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  }
+ ]
+}

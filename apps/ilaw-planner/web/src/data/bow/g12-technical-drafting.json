@@ -1,0 +1,215 @@
+{
+ "id": "g12-technical-drafting",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Technical Drafting"
+ ],
+ "title": "Technical Drafting, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-technical-drafting-01",
+   "period": "Week 1",
+   "topic": "Technical Drafting",
+   "competency": "Discuss technical drafting fundamentals.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-technical-drafting-02",
+   "period": "Week 1",
+   "topic": "Technical Drafting",
+   "competency": "Explain tools, materials and equipment in manual drafting.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-technical-drafting-03",
+   "period": "Week 1",
+   "topic": "Technical Drafting",
+   "competency": "Perform mensuration and calculation.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-04",
+   "period": "Week 2",
+   "topic": "Technical Drafting",
+   "competency": "Perform manual drafting conversions.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-05",
+   "period": "Week 2",
+   "topic": "Technical Drafting",
+   "competency": "Create architectural layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-06",
+   "period": "Week 3",
+   "topic": "Technical Drafting",
+   "competency": "Create structural layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-07",
+   "period": "Week 3",
+   "topic": "Technical Drafting",
+   "competency": "Create electrical and electronic layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-08",
+   "period": "Week 4",
+   "topic": "Technical Drafting",
+   "competency": "Create sanitary and plumbing layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-09",
+   "period": "Week 4",
+   "topic": "Technical Drafting",
+   "competency": "Create mechanical layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-10",
+   "period": "Week 5",
+   "topic": "Technical Drafting",
+   "competency": "Perform installation and exploration of the Computer-Aided Design (CAD) Software.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-11",
+   "period": "Week 5",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D geometries and shapes.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-12",
+   "period": "Week 6",
+   "topic": "Technical Drafting",
+   "competency": "Discuss 3D Computer Aided Design User Interface.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-technical-drafting-13",
+   "period": "Week 6",
+   "topic": "Technical Drafting",
+   "competency": "Create 3D Geometry.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-14",
+   "period": "Week 7",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D architectural layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-15",
+   "period": "Week 7",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D structural layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-16",
+   "period": "Week 8",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D electrical and electronic layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-17",
+   "period": "Week 8",
+   "topic": "Technical Drafting",
+   "competency": "Create 2D sanitary and plumbing layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-18",
+   "period": "Week 9",
+   "topic": "Technical Drafting",
+   "competency": "Create a 2D mechanical layout and details.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-19",
+   "period": "Week 10",
+   "topic": "Technical Drafting",
+   "competency": "Create 3D architectural model.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-technical-drafting-20",
+   "period": "Week 11",
+   "topic": "Technical Drafting",
+   "competency": "Compute project cost estimation.",
+   "contentStandard": "Demonstrate understanding of the fundamentals of technical drafting, tools and materials in manual drafting, mensuration and calculation, drafting conventions, architectural symbols, and details in producing architectural plans. Demonstrate an understanding of drafting principles, techniques, and industry standards including mastering manual drafting, knowledge of various disciplines (architectural, structural, electrical, plumbing, mechanical). Demonstrate an understanding of CAD software installation, interface navigation, creation of 2D and 3D geometries, and produce accurate 2D architectural and structural plans in CAD. Demonstrate an understanding in using Computer-Aided Design (CAD) software to create detailed 2D and 3D drawings of various building systems, and compute project cost estimates align to the industry standards.",
+   "performanceStandard": "The learners create accurate technical drawings, and architectural plans observing relevant building codes, standards, and conventions. The learners create manual Structural, Electrical, Electronic, and Mechanical plans projects observing relevant building codes, standards, and conventions. The learners create 2D and 3D geometries, and detailed 2D architectural and structural plans projects using CAD software observing relevant building codes, standards, and conventions. The learners create 2D and 3D Computer-Aided Design (CAD) layouts project integrating Electrical, Electronic, Mechanical plans, Architectural Model and compute project cost estimate observing relevant building codes, standards, and conventions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

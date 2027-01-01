@@ -1,0 +1,142 @@
+{
+ "id": "g11-life-and-career-skills",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Life and Career Skills"
+ ],
+ "title": "Life and Career Skills, Grade 11",
+ "updated": "April 7, 2026",
+ "rows": [
+  {
+   "id": "g11-life-and-career-skills-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Understanding and Strengthening the Self",
+   "competency": "Examine their own sense of self through understanding key developmental stages, tasks, and protective and risk factors of late adolescence and early adulthood.",
+   "contentStandard": "The learners demonstrate understanding of the interconnectedness of developmental tasks, protective and risk factors, sense of self, and health and wellness in their transition from late adolescence to early adulthood. The learners demonstrate understanding of the value of interpersonal effectiveness in achieving social competence.",
+   "performanceStandard": "The learners reflect on their personal experiences as adolescents in terms of developmental tasks, protective and risk factors, sense of self, and health and wellness. The learners engage in collaborative work that showcases interpersonal effectiveness. Self-awareness, self-acceptance, self-regulation, problem-solving, decision-making, Essential Life Skills optimism, goal setting, grit, and self-determination, effective communication, empathy, fair treatment, conflict resolution, collaboration.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Promoting Physiological Development and Well-being",
+   "competency": "Exhibit understanding of fitness routines that promote physiological development, health, personal development and well-being.",
+   "contentStandard": "The learners demonstrate understanding of the interconnectedness of developmental tasks, protective and risk factors, sense of self, and health and wellness in their transition from late adolescence to early adulthood. The learners demonstrate understanding of the value of interpersonal effectiveness in achieving social competence.",
+   "performanceStandard": "The learners reflect on their personal experiences as adolescents in terms of developmental tasks, protective and risk factors, sense of self, and health and wellness. The learners engage in collaborative work that showcases interpersonal effectiveness. Self-awareness, self-acceptance, self-regulation, problem-solving, decision-making, Essential Life Skills optimism, goal setting, grit, and self-determination, effective communication, empathy, fair treatment, conflict resolution, collaboration.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-03",
+   "period": "Term 1, Week 5",
+   "topic": "Applying Life Skills to Different Domains",
+   "competency": "Reflect on one's experiences that support self-awareness, self-acceptance, and self-regulation.",
+   "contentStandard": "The learners demonstrate understanding of the interconnectedness of developmental tasks, protective and risk factors, sense of self, and health and wellness in their transition from late adolescence to early adulthood. The learners demonstrate understanding of the value of interpersonal effectiveness in achieving social competence.",
+   "performanceStandard": "The learners reflect on their personal experiences as adolescents in terms of developmental tasks, protective and risk factors, sense of self, and health and wellness. The learners engage in collaborative work that showcases interpersonal effectiveness. Self-awareness, self-acceptance, self-regulation, problem-solving, decision-making, Essential Life Skills optimism, goal setting, grit, and self-determination, effective communication, empathy, fair treatment, conflict resolution, collaboration.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-04",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Understanding the Nature and Dynamics of Social Relationships",
+   "competency": "Articulate the importance of having healthy relationships.",
+   "contentStandard": "The learners demonstrate understanding of the interconnectedness of developmental tasks, protective and risk factors, sense of self, and health and wellness in their transition from late adolescence to early adulthood. The learners demonstrate understanding of the value of interpersonal effectiveness in achieving social competence.",
+   "performanceStandard": "The learners reflect on their personal experiences as adolescents in terms of developmental tasks, protective and risk factors, sense of self, and health and wellness. The learners engage in collaborative work that showcases interpersonal effectiveness. Self-awareness, self-acceptance, self-regulation, problem-solving, decision-making, Essential Life Skills optimism, goal setting, grit, and self-determination, effective communication, empathy, fair treatment, conflict resolution, collaboration.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-05",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Applying Interpersonal Effectiveness at Home, School, and Community in Philippine Context",
+   "competency": "Apply interpersonal effectiveness principles and practices in different social situations.",
+   "contentStandard": "The learners demonstrate understanding of the interconnectedness of developmental tasks, protective and risk factors, sense of self, and health and wellness in their transition from late adolescence to early adulthood. The learners demonstrate understanding of the value of interpersonal effectiveness in achieving social competence.",
+   "performanceStandard": "The learners reflect on their personal experiences as adolescents in terms of developmental tasks, protective and risk factors, sense of self, and health and wellness. The learners engage in collaborative work that showcases interpersonal effectiveness. Self-awareness, self-acceptance, self-regulation, problem-solving, decision-making, Essential Life Skills optimism, goal setting, grit, and self-determination, effective communication, empathy, fair treatment, conflict resolution, collaboration.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-life-and-career-skills-06",
+   "period": "Term 1, Week 10",
+   "topic": "Participating Effectively in Collaborative Activities",
+   "competency": "Apply skills in enhancing social interaction through different social activities.",
+   "contentStandard": "The learners demonstrate understanding of the interconnectedness of developmental tasks, protective and risk factors, sense of self, and health and wellness in their transition from late adolescence to early adulthood. The learners demonstrate understanding of the value of interpersonal effectiveness in achieving social competence.",
+   "performanceStandard": "The learners reflect on their personal experiences as adolescents in terms of developmental tasks, protective and risk factors, sense of self, and health and wellness. The learners engage in collaborative work that showcases interpersonal effectiveness. Self-awareness, self-acceptance, self-regulation, problem-solving, decision-making, Essential Life Skills optimism, goal setting, grit, and self-determination, effective communication, empathy, fair treatment, conflict resolution, collaboration.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-life-and-career-skills-07",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Understanding Factors Affecting Career Planning",
+   "competency": "Discuss the importance of considering personal, social, and environmental factors in career planning.",
+   "contentStandard": "The learners value the importance of career planning based on the understanding of the different factors affecting the development of career competence.",
+   "performanceStandard": "The learners design a career action plan aligned to their personal values, interests, skills, and workplace aspirations. Problem solving, effective communication, time management, adaptability, safety Essential Life Skills awareness, teamwork, and collaboration.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-08",
+   "period": "Term 2, Weeks 3-6",
+   "topic": "Understanding Workplace Considerations for Career Success",
+   "competency": "Analyze the importance of workplace considerations on career success.",
+   "contentStandard": "The learners value the importance of career planning based on the understanding of the different factors affecting the development of career competence.",
+   "performanceStandard": "The learners design a career action plan aligned to their personal values, interests, skills, and workplace aspirations. Problem solving, effective communication, time management, adaptability, safety Essential Life Skills awareness, teamwork, and collaboration.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-09",
+   "period": "Term 2, Weeks 7-8",
+   "topic": "",
+   "competency": "Examine the importance of desirable work behaviors that impact the development of career.",
+   "contentStandard": "The learners value the importance of career planning based on the understanding of the different factors affecting the development of career competence.",
+   "performanceStandard": "The learners design a career action plan aligned to their personal values, interests, skills, and workplace aspirations. Problem solving, effective communication, time management, adaptability, safety Essential Life Skills awareness, teamwork, and collaboration.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-10",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Promoting Work-Life Balance Engagement through Physical Fitness Activities",
+   "competency": "Demonstrate ability to incorporate physical activities that promote work-life balance.",
+   "contentStandard": "The learners value the importance of career planning based on the understanding of the different factors affecting the development of career competence.",
+   "performanceStandard": "The learners design a career action plan aligned to their personal values, interests, skills, and workplace aspirations. Problem solving, effective communication, time management, adaptability, safety Essential Life Skills awareness, teamwork, and collaboration.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-life-and-career-skills-11",
+   "period": "Term 3, Weeks 1-4",
+   "topic": "Exploring Various Career Pathways",
+   "competency": "Evaluate requirements of different pathways for various career opportunities.",
+   "contentStandard": "The learners demonstrate understanding of the opportunities, procedures, and strategies in preparation for a future career.",
+   "performanceStandard": "The learners create a portfolio that showcases personal agency and career readiness. Self-determination, adaptability, resilience, responsibility, decision-making, research, Essential Life Skills leadership, digital skills, resource management, entrepreneurship, and interpersonal effectiveness.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-12",
+   "period": "Term 3, Weeks 5-8",
+   "topic": "Preparing for Various Career Pathways",
+   "competency": "Engage in career readiness activities.",
+   "contentStandard": "The learners demonstrate understanding of the opportunities, procedures, and strategies in preparation for a future career.",
+   "performanceStandard": "The learners create a portfolio that showcases personal agency and career readiness. Self-determination, adaptability, resilience, responsibility, decision-making, research, Essential Life Skills leadership, digital skills, resource management, entrepreneurship, and interpersonal effectiveness.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-life-and-career-skills-13",
+   "period": "Term 3, Weeks 9-10",
+   "topic": "Surveying Sources of Information for Career Readiness",
+   "competency": "Survey different sources of information for career readiness.",
+   "contentStandard": "The learners demonstrate understanding of the opportunities, procedures, and strategies in preparation for a future career.",
+   "performanceStandard": "The learners create a portfolio that showcases personal agency and career readiness. Self-determination, adaptability, resilience, responsibility, decision-making, research, Essential Life Skills leadership, digital skills, resource management, entrepreneurship, and interpersonal effectiveness.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  }
+ ]
+}

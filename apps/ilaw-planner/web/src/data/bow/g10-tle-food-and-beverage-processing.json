@@ -1,0 +1,126 @@
+{
+ "id": "g10-tle-food-and-beverage-processing",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "AFA: Food and Beverage Processing",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-food-and-beverage-processing-01",
+   "period": "Week 1",
+   "topic": "Food and Beverage Processing",
+   "competency": "Identify the economic demands/ potentials in the area.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-02",
+   "period": "Week 1",
+   "topic": "Food and Beverage Processing",
+   "competency": "Discuss the process of selecting, receiving, and handling raw materials, and supplies.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-03",
+   "period": "Weeks 2-3",
+   "topic": "Food and Beverage Processing",
+   "competency": "Perform food processing.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-04",
+   "period": "Week 4",
+   "topic": "Food and Beverage Processing",
+   "competency": "Perform packaging and labeling.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-05",
+   "period": "Week 4",
+   "topic": "Food and Beverage Processing",
+   "competency": "Perform product costing of processed foods.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-06",
+   "period": "Week 5",
+   "topic": "Food and Beverage Processing",
+   "competency": "Discuss strategies in marketing processed foods.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-07",
+   "period": "Week 5",
+   "topic": "Food and Beverage Processing",
+   "competency": "Perform selling finished products.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-08",
+   "period": "Week 6",
+   "topic": "Food and Beverage Processing",
+   "competency": "Discuss types of fruit juices and beverages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-09",
+   "period": "Week 6",
+   "topic": "Food and Beverage Processing",
+   "competency": "Discuss appropriate methods for juice processing.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-10",
+   "period": "Weeks 7-9",
+   "topic": "Food and Beverage Processing",
+   "competency": "Perform processing of fruit juices following the Occupation Health and Safety standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-food-and-beverage-processing-11",
+   "period": "Week 10",
+   "topic": "Food and Beverage Processing",
+   "competency": "Perform selling finished products.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

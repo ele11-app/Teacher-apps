@@ -1,3 +1,4 @@
+import { depedAreas } from '../lib/depedBow';
 import SessionChoice from './SessionChoice';
 import { useState } from 'react';
 import { BookOpen, Check, Presentation, Sparkles } from 'lucide-react';
@@ -286,7 +287,7 @@ export default function FormView(props: Props) {
                         />
                     </Field>
                     <Field label="Learning area" required htmlFor="area" hint="Pick from the list or type it.">
-                        <ComboBox id="area" value={form.learningArea} onChange={(v) => set('learningArea', v)} options={LEARNING_AREAS} placeholder="e.g., Science" />
+                        <ComboBox id="area" value={form.learningArea} onChange={(v) => set('learningArea', v)} options={/Grade 1[12]/.test(form.gradeLevel) ? depedAreas(form.gradeLevel) : LEARNING_AREAS} placeholder="e.g., Science" />
                     </Field>
                     <Field label="Language of the plan">
                         <select className={inputCls} value={form.language} onChange={(e) => set('language', e.target.value as FormState['language'])}>

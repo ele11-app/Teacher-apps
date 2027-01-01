@@ -1,0 +1,444 @@
+{
+ "id": "g4-tle",
+ "version": 1,
+ "grade": "Grade 4",
+ "areas": [
+  "EPP",
+  "Edukasyong Pantahanan at Pangkabuhayan"
+ ],
+ "title": "EPP Grade 4: AFA, FCS, IA",
+ "updated": "April 7, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g4-tle-01",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang kahulugan ng agrikultura, mga sangay nito sa paghahalaman.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-02",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga pamamaraan ng pagtatanim ng halaman.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-03",
+   "period": "Term 1, Week 2",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Nakikilala ang iba't-ibang alternatibong paraan ng paghahalaman.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-04",
+   "period": "Term 1, Week 2",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga kahalagahan at kabutihang dulot ng paghahalaman sa tao, hayop, at kalikasan o kapaligiran.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-05",
+   "period": "Term 1, Week 2",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga batas, lokal na ordinansa, ahensya ng gobyerno at mga non-government organization (NGO), at serbisyong kanilang naibibigay ukol sa paghahalaman.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-06",
+   "period": "Term 1, Week 3",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Nakikilala ang mga taong naging matagumpay sa paghahalaman sa komunidad at ang mga katangiang kanilang taglay.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-07",
+   "period": "Term 1, Week 3",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Nakagagawa ng compost, organikong pataba, at natural na pestisidyo na magagamit sa paghahanda ng lupa at pangangalaga ng mga pananim.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-08",
+   "period": "Term 1, Week 4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga salik na dapat isaalang-alang sa paghahalaman.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-09",
+   "period": "Term 1, Week 4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naisasagawa ang pagtatanim ng piniling halaman sa natural na pamamaraan nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-10",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naipakikita ang mga paraan ng pangangalaga ng mga pananim (pre-care, during, post-care).",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-11",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naipakikita ang pagpaparami ng halaman sa paraang sekswal at asekswal.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-12",
+   "period": "Term 1, Week 6",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natutukoy ang mga palatandaan o indikasyon na dapat isaalang-alang sa pag-aani.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-tle-13",
+   "period": "Term 1, Week 7",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naipakikita ang mga paraan ng pag-aani.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-14",
+   "period": "Term 1, Week 8",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naisasagawa ang mga paraan ng pag-aani, pag-iimbak at pangangalaga ng inaning tanim.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-15",
+   "period": "Term 1, Week 9",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naisasagawa nang wasto ang pagbebenta ng mga inani.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-16",
+   "period": "Term 1, Week 10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naisasagawa ang pagtutuos ng kinita at tubo gamit ang manwal na pagkukwenta o electronic spreadsheet tool.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, gulay, at punong-prutas.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang natural na pamamaraan nang pagtatanim, pangangalaga, pagpaparami, pag-aani, at pagbebenta ng halamang ornamental, halamang-gulay, at punong-prutas.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-17",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga pagbabagong pisikal.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-tle-18",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Naipalliwanag ang mga kagamitan at consumables at gamit nito sa pangangalaga sa sarili.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-19",
+   "period": "Term 2, Week 2",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga paraan sa pag-aayos at pangangalaga ng sarili.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-20",
+   "period": "Term 2, Week 3",
+   "topic": "Family and Consumer Science",
+   "competency": "Naipapakita ang tamang pagkilos sa panahon ng pagdadalaga at pagbibinata.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-21",
+   "period": "Term 2, Week 3",
+   "topic": "Family and Consumer Science",
+   "competency": "NAkapipili ng angkop na pananamit sa panahon ng pagdadalaga at pagbibinata.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-tle-22",
+   "period": "Term 2, Week 4",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga kagamitan sa pagsasaing ng bigas.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-tle-23",
+   "period": "Term 2, Week 5",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga hakbang sa pagsasaing nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-24",
+   "period": "Term 2, Week 6",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga hakbang sa paghuhugas ng pinaglutuan at pinagkainan nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-25",
+   "period": "Term 2, Week 7",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga kagamitan at consumable sa paglilinis ng tahanan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-tle-26",
+   "period": "Term 2, Week 7",
+   "topic": "Family and Consumer Science",
+   "competency": "Naipaliliwanag ang mga pamamaraanng pagliligpit ng mga kagamitan at consumable nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-27",
+   "period": "Term 2, Week 8",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga hakbang sa paglilinis ng tahanan at iba pang bahagi nito nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-28",
+   "period": "Term 2, Week 9",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga hakbang sa paglalaba nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-29",
+   "period": "Term 2, Week 10",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga kagamitan sa pamamalantsa (conventional at makabagong pamamaraan).",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g4-tle-30",
+   "period": "Term 2, Week 10",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga hakbang sa pamamalantsa nang may pag-iingat at gabay ng nakatatanda.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa kahalagahan ng pag-aayos, pangangalaga sa sarili, angkop na pagkilos at pananamit sa panahon ng pagdadalaga at pagbibinata. Naipapamalas ang pag-unawa sa mga tungkuling pantahanan.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang mga gawaing pantahanan nang may pag-iingat. Naisasagawa ng mag-aaral ang paglalapat ng mga paraan ng wastong pakikipag-ugnayan sa kapwa bilang tanda ng pagiging magalang.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-31",
+   "period": "Term 3, Week 1",
+   "topic": "Industrial Arts",
+   "competency": "Nakikilala ang mga kasangkapan at materyales sa pagguhit.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-32",
+   "period": "Term 3, Week 1",
+   "topic": "Industrial Arts",
+   "competency": "Nakikilala ang mga kasangkapan at materyales sa pagbuo ng proyekto.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-33",
+   "period": "Term 3, Week 2",
+   "topic": "Industrial Arts",
+   "competency": "Naisasagawa ang kasanayan sa pagsusukat.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-34",
+   "period": "Term 3, Week 3",
+   "topic": "Industrial Arts",
+   "competency": "Naisasagawa ang hakbang sa pagguhit ng larawan gamit ang basic sketching, outlining, and shading.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-35",
+   "period": "Term 3, Week 4",
+   "topic": "Industrial Arts",
+   "competency": "Naisusulat ang mga letra gamit ang lettering styles.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-36",
+   "period": "Term 3, Week 4",
+   "topic": "Industrial Arts",
+   "competency": "Naiguguhit ang alphabet of lines.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-37",
+   "period": "Term 3, Week 5",
+   "topic": "Industrial Arts",
+   "competency": "Nakikilala ang orthographic views.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-38",
+   "period": "Term 3, Week 6",
+   "topic": "Industrial Arts",
+   "competency": "Naisasagawa ang orthographic drawing.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-39",
+   "period": "Term 3, Week 7",
+   "topic": "Industrial Arts",
+   "competency": "Naisasagawa ang pagguhit ng isometric drawing.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-40",
+   "period": "Term 3, Week 8",
+   "topic": "Industrial Arts",
+   "competency": "Naipaliliwanag ang kahalagahan ng pagre-recycle.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-41",
+   "period": "Term 3, Week 8",
+   "topic": "Industrial Arts",
+   "competency": "Nakagagawa ng plano ng proyekto.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g4-tle-42",
+   "period": "Term 3, Week 9",
+   "topic": "Industrial Arts",
+   "competency": "Nakabubuo ng recycled projects nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g4-tle-43",
+   "period": "Term 3, Week 10",
+   "topic": "Industrial Arts",
+   "competency": "Natutuos ang gastos, presyo, at posibleng kita ng nabuong proyekto manually o gamit ang spreadsheet.",
+   "contentStandard": "Naipamamalas ang mga kaalaman sa mga kasangkapan at materyales sa pagbuo ng proyekto mula sa recyclable materials. Naipamamalas ang kaalaman sa pagsusukat. Naipamamalas ang pang-unawa sa basic sketching, outlining, and shading. Naipamamalas ang pang-unawa sa pagsulat ng letra gamit ang mga lettering styles at pagguhit ng alphabet of lines. Naipamamalas ang pang-unawa sa orthographic at isometric drawing. Naipamamalas ang pang-unawa sa pagre-recycle at pagtutuos ng nabuong proyekto.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang pagguhit ng free-hand drawing, orthographic, at isometric drawing. Ang mga mag-aaral ay nakagagawa ng proyekto mula sa recyclable materials na maaaring pagkakitaan.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,1065 @@
+{
+ "id": "g0-kindergarten",
+ "version": 1,
+ "grade": "Kindergarten",
+ "areas": [
+  "Kindergarten Learning Domains",
+  "Kindergarten"
+ ],
+ "title": "Kindergarten",
+ "updated": "April 20, 2026",
+ "note": "DepEd gives subthemes, not weeks; competencies come back in several subthemes.",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g0-kindergarten-01",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: I belong to a Kindergarten Class (Transition Week, first 2 weeks)",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-02",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: I belong to a Kindergarten Class (Transition Week, first 2 weeks)",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-03",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: I belong to a Kindergarten Class (Transition Week, first 2 weeks)",
+   "competency": "Use polite greetings and courteous expressions in appropriate situations.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-04",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We are unique",
+   "competency": "Express oneself through music, arts, and movement.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-05",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We are unique",
+   "competency": "Identify one's given name, friends' names, their family members, and common things they use that are found at home.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-06",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We are unique",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-07",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have feelings",
+   "competency": "Express oneself through music, arts, and movement.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-08",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have feelings",
+   "competency": "Create artworks using local and available materials.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-09",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have feelings",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-10",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have different body parts and senses",
+   "competency": "Identify the body parts and their functions.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-11",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have different body parts and senses",
+   "competency": "Describe objects based on attributes (shapes, sizes, uses, etc.) using senses and body parts.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-12",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have different body parts and senses",
+   "competency": "Demonstrate locomotor and non-locomotor movements.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-13",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We can do many things with our body",
+   "competency": "Practice ways of caring for and protecting one's body.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-14",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We can do many things with our body",
+   "competency": "Demonstrate locomotor and non-locomotor movements.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-15",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We belong to a family",
+   "competency": "Recognize one's rights as a child.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-16",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We belong to a family",
+   "competency": "Identify one's given name, friends' names, their family members, and common things they use that are found at home.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-17",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We belong to a family",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-18",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We belong to a family",
+   "competency": "Use polite greetings and courteous expressions in appropriate situations.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-19",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We belong to a family",
+   "competency": "Recognize the importance of having a positive attitude in dealing with different circumstances.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-20",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We belong to a family",
+   "competency": "Participate in dialogues or conversations about familiar events.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-21",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have basic needs",
+   "competency": "Recognize one's rights as a child.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-22",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have basic needs",
+   "competency": "Identify one's given name, friends' names, their family members, and common things they use that are found at home.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-23",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We have basic needs",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-24",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We celebrate special occasions",
+   "competency": "Demonstrate respectful attitude towards oneself, parents, and other members of the family.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-25",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We celebrate special occasions",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-26",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We celebrate special occasions",
+   "competency": "Use polite greetings and courteous expressions in appropriate situations.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-27",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We celebrate special occasions",
+   "competency": "Recognize the importance of having a positive attitude in dealing with different circumstances.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-28",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We celebrate special occasions",
+   "competency": "Participate in dialogues or conversations about familiar events.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-29",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We are healthy and safe",
+   "competency": "Identify one's given name, friends' names, their family members, and common things they use that are found at home.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-30",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: We are healthy and safe",
+   "competency": "Practice ways of caring for and protecting one's body.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-31",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Produce the sound of the letter it stands for.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-32",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Write the letters of the alphabet in uppercase and lowercase form.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-33",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Recognize that sounding off letters form words.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-34",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Use polite greetings and courteous expressions in appropriate situations.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-35",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Use communication tools properly and technology appropriately.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-36",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Match numerals to a set of concrete objects around me.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-37",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Compare quantities using one-to-one correspondence to determine which has more, less, or equal.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-38",
+   "period": "Term 1",
+   "topic": "Knowing Who We Are and Our Families: Literacy and Numeracy-Focused",
+   "competency": "Use non-standard measuring tools.",
+   "contentStandard": "The learners demonstrate understanding of attitude, emotions, similarities, and differences of oneself and others, including the concept of family, and the importance of physical health, safety, and appropriate movement concepts.",
+   "performanceStandard": "The learners manage emotions, make decisions, recognize similarities and differences of people, and express oneself based on personal experiences; participate actively in various physical activities; use hands in creating models; perform coordinated body movements; and take care of one's physical health and safety.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-39",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a class",
+   "competency": "Follow rules and regulations in going to different places.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-40",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a class",
+   "competency": "Express oneself through music, arts, and movement.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-41",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a class",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-42",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We love our school",
+   "competency": "Demonstrate proper ways of caring and protecting one's community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-43",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We love our school",
+   "competency": "Identify the positions (in, on, over, under, top, and bottom) and directions (left and right, front and back) of objects in one's environment.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-44",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We love our school",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-45",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We love our school",
+   "competency": "Identify familiar sounds in the environment.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-46",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a community",
+   "competency": "Describe the different places and persons belonging in one's community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-47",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a community",
+   "competency": "Identify the positions (in, on, over, under, top, and bottom) and directions (left and right, front and back) of objects in one's environment.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-48",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a community",
+   "competency": "Classify common objects in the environment according to colors and shapes.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-49",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a community",
+   "competency": "Create own patterns using local concrete objects.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-50",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a community",
+   "competency": "Demonstrate proper behavior in various situations and places in the community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-51",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We belong to a community",
+   "competency": "Show appreciation of one's culture and traditions.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-52",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We go to different places",
+   "competency": "Describe the different places and persons belonging in one's community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-53",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We go to different places",
+   "competency": "Demonstrate proper ways of caring and protecting one's community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-54",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We go to different places",
+   "competency": "Recognize different modes of transportation on land, water, and air used in the community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-55",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: We go to different places",
+   "competency": "Demonstrate proper behavior in various situations and places in the community.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-56",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Produce the sound of the letter it stands for.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-57",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Write the letters of the alphabet in uppercase and lowercase form.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-58",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Recognize that sounding off letters form words.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-59",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Use communication tools properly and technology appropriately.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-60",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Give the correct sequence of events in a local text listened to.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-61",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Tell the names of the days in a week and months in a year.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-62",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Create own patterns using local concrete objects.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-63",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Match numerals to a set of concrete objects around me.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-64",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Compare quantities using one-to-one correspondence to determine which has more, less, or equal.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-65",
+   "period": "Term 2",
+   "topic": "Exploring Our Community: Literacy and Numeracy-Focused",
+   "competency": "Use non-standard measuring tools.",
+   "contentStandard": "The learners understand the value of discipline, honesty, respect, friendship, and care and concern.",
+   "performanceStandard": "The learners demonstrate proper discipline, honesty, respect, friendship, and care towards other people.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-66",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Demonstrate awareness of uniqueness including but not limited to language, gender, color, culture, status in life, and ability.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-67",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Show respect and concern for our country.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-68",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Participate in dialogues or conversations about familiar events.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-69",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Express oneself through music, arts, and movement.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-70",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Demonstrate locomotor and non-locomotor movements.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-71",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Create artworks using local and available materials.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-72",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-73",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are Filipino children",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-74",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We can see plants everywhere",
+   "competency": "Appreciate the natural and physical environment in the country.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-75",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We can see plants everywhere",
+   "competency": "Show ways of caring for and protecting our environment.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-76",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We can see plants everywhere",
+   "competency": "Demonstrate locomotor and non-locomotor movements.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-77",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We can see plants everywhere",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-78",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We know animals around us",
+   "competency": "Recognize Philippine coins and bills and their importance.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-79",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We know animals around us",
+   "competency": "Show ways of caring for and protecting our environment.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-80",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We know animals around us",
+   "competency": "Demonstrate locomotor and non-locomotor movements.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-81",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We know animals around us",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-82",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Show ways of caring for and protecting our environment.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-83",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Observe the changes in the weather daily (temperature, time, etc.).",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-84",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Classify objects based on observable properties.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-85",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Create visual representations of simple concepts (pictographs, pictures, illustrations, etc.).",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-86",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Participate in dialogues or conversations about familiar events.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-87",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Identify solutions to a problem based on a local text listened to.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-88",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Demonstrate locomotor and non-locomotor movements.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-89",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We live in a beautiful world",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-90",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are citizens of the world",
+   "competency": "Show ways of caring for and protecting our environment.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-91",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are citizens of the world",
+   "competency": "Demonstrate awareness of uniqueness including but not limited to language, gender, color, culture, status in life, and ability.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-92",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are citizens of the world",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-93",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We are citizens of the world",
+   "competency": "Create artworks using local and available materials.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-94",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We care for our world",
+   "competency": "Predict outcomes based on any given situation.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-95",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We care for our world",
+   "competency": "Demonstrate preparedness during emergencies and disasters.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-96",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We care for our world",
+   "competency": "Demonstrate ability to respond appropriately in different situations and events.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-97",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: We care for our world",
+   "competency": "Narrate one's personal experiences.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-98",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Produce the sound of the letter it stands for.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-99",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Write the letters of the alphabet in uppercase and lowercase form.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-100",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Recognize that sounding off letters form words.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g0-kindergarten-101",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Use communication tools properly and technology appropriately.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-102",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Apply basic mathematical operations (formal and non-formal applications) using locally available materials.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g0-kindergarten-103",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Match numerals to a set of concrete objects around me.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-104",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Compare quantities using one-to-one correspondence to determine which has more, less, or equal.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g0-kindergarten-105",
+   "period": "Term 3",
+   "topic": "Caring for Our Country and Our World: Literacy and Numeracy-Focused",
+   "competency": "Use non-standard measuring tools.",
+   "contentStandard": "The learners demonstrate understanding of one's identity, rights, and responsibilities as a Filipino citizen. The learners appreciate the beauty of the environment through creative expressions.",
+   "performanceStandard": "The learners show appreciation for one's culture; understand one's right as a Filipino citizen; and demonstrate a sense of responsibility as a Filipino citizen. The learners express thoughts, feelings, attitudes, and imagination through creative expressions.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  }
+ ]
+}

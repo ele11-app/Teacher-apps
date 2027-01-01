@@ -1,0 +1,206 @@
+{
+ "id": "g10-tle-computer-programming",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "ICT: Computer Programming",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-computer-programming-01",
+   "period": "Week 1",
+   "topic": "Computer Programming",
+   "competency": "Discuss the current trends, business/career opportunities, and skills needed in Computer Programming.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-02",
+   "period": "Week 1",
+   "topic": "Computer Programming",
+   "competency": "Discuss computer ergonomics.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-03",
+   "period": "Week 2",
+   "topic": "Computer Programming",
+   "competency": "Distinguish HTML structure, elements, and attributes.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-04",
+   "period": "Week 2",
+   "topic": "Computer Programming",
+   "competency": "Utilize an HTML editor in creating HTML documents.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-05",
+   "period": "Week 3",
+   "topic": "Computer Programming",
+   "competency": "Apply heading, paragraph, styles and formatting elements in HTML document.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-06",
+   "period": "Week 4",
+   "topic": "Computer Programming",
+   "competency": "Embed multimedia elements in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-07",
+   "period": "Week 4",
+   "topic": "Computer Programming",
+   "competency": "Perform adding list in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-08",
+   "period": "Week 4",
+   "topic": "Computer Programming",
+   "competency": "Create a table in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-09",
+   "period": "Week 5",
+   "topic": "Computer Programming",
+   "competency": "Utilize HTML form, types, and elements in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-10",
+   "period": "Week 5",
+   "topic": "Computer Programming",
+   "competency": "Apply links to images, email, button, and text in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-11",
+   "period": "Week 6",
+   "topic": "Computer Programming",
+   "competency": "Develop a website.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-12",
+   "period": "Week 7",
+   "topic": "Computer Programming",
+   "competency": "Discuss syntax, selectors, and types of cascading style sheets.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-13",
+   "period": "Week 7",
+   "topic": "Computer Programming",
+   "competency": "Apply CSS Colors, backgrounds, fonts, and text into a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-14",
+   "period": "Week 8",
+   "topic": "Computer Programming",
+   "competency": "Apply CSS borders, margins, and paddings.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-15",
+   "period": "Week 8",
+   "topic": "Computer Programming",
+   "competency": "Apply CSS icons, links, list and tables.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-16",
+   "period": "Week 8",
+   "topic": "Computer Programming",
+   "competency": "Apply CSS animation and transition in webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-computer-programming-17",
+   "period": "Week 9",
+   "topic": "Computer Programming",
+   "competency": "Utilize CSS box model in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-18",
+   "period": "Week 9",
+   "topic": "Computer Programming",
+   "competency": "Utilize CSS box shadow and transform in a webpage.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-computer-programming-19",
+   "period": "Week 10",
+   "topic": "Computer Programming",
+   "competency": "Create an interactive website.",
+   "contentStandard": "Demonstrate an understanding of the current trends, opportunities, computer ergonomics, and HTML elements. Demonstrate an understanding of the computer ergonomics in relation to health and risk hazards in the workplace. Demonstrate understanding of the Hypertext Mark-up Language structure and syntax. Demonstrate an understanding of the HTML document editors. Demonstrate an understanding of the HTML heading, paragraph, styles, and formatting. Demonstrate an understanding of the multimedia elements in a webpage. Demonstrate an understanding of the HTML list types and attributes. Demonstrate an understanding of the HTML table elements and attributes. Demonstrate an understanding of the HTML form types, attributes, and elements. Demonstrate an understanding of the HTML links.",
+   "performanceStandard": "The learners develop website using HTML in a safe and responsible manner.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

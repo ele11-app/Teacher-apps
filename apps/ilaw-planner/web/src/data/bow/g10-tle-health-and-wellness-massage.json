@@ -1,0 +1,116 @@
+{
+ "id": "g10-tle-health-and-wellness-massage",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Health and Wellness Massage",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-health-and-wellness-massage-01",
+   "period": "Week 1",
+   "topic": "Health and Wellness Massage",
+   "competency": "Discuss the origin of wellness and its services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-02",
+   "period": "Week 2",
+   "topic": "Health and Wellness Massage",
+   "competency": "Explain the health benefits of wellness massage.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-03",
+   "period": "Week 3",
+   "topic": "Health and Wellness Massage",
+   "competency": "Determine the workplace requirements and policies for a wellness facility.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-04",
+   "period": "Week 4",
+   "topic": "Health and Wellness Massage",
+   "competency": "Discuss the different types of massage.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-05",
+   "period": "Week 5",
+   "topic": "Health and Wellness Massage",
+   "competency": "Discuss the pre-massage services.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-06",
+   "period": "Week 6",
+   "topic": "Health and Wellness Massage",
+   "competency": "Apply the steps in providing wellness massage with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-07",
+   "period": "Week 7",
+   "topic": "Health and Wellness Massage",
+   "competency": "Discuss the concepts and principles in caregiving.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-08",
+   "period": "Week 8",
+   "topic": "Health and Wellness Massage",
+   "competency": "Discuss workplace policy and procedures in providing care to clientele.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-09",
+   "period": "Week 9",
+   "topic": "Health and Wellness Massage",
+   "competency": "Explain the procedures for providing care and support to clientele.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-health-and-wellness-massage-10",
+   "period": "Week 10",
+   "topic": "Health and Wellness Massage",
+   "competency": "Apply the appropriate caregiving procedures to newborns, infants, and toddlers without special needs.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of providing wellness massage services. Demonstrate an understanding of the concepts and principles of providing care and support to newborns, infants, and toddlers without special needs. demonstrate an understanding of providing care and support to newborns, infants, and toddlers without special needs.",
+   "performanceStandard": "The learners perform wellness massage service following the safety precautions. The learners perform care and support to infants and toddlers without special needs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  }
+ ]
+}

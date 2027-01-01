@@ -1,0 +1,146 @@
+{
+ "id": "g9-tle-aquaculture-fish-culture",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "AFA: Aquaculture (Fish Culture)",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-aquaculture-fish-culture-01",
+   "period": "Week 1",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Discuss hatchery, nursery, and grow-out culture.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-02",
+   "period": "Week 1",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Identify suitable location for fish grow-out culture in the locality based on selected species.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-03",
+   "period": "Week 2",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Layout perspective plan of fish grow-out facilities.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-04",
+   "period": "Week 3",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Prepare fish grow-out facility based on identified species in accordance with OSH standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-05",
+   "period": "Week 4",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Perform stocking of fingerlings.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-06",
+   "period": "Week 5",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Perform feeding of stocks.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-07",
+   "period": "Week 6",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Perform the procedure in sampling of stocks.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-08",
+   "period": "Week 7",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Perform maintaining water quality for fish grow-out culture.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-09",
+   "period": "Weeks 8-9",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Apply health management to avoid mortality.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-10",
+   "period": "Weeks 8-9",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Perform harvesting of cultured fish.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-11",
+   "period": "Weeks 8-9",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Perform post-harvest handling of fish in accordance with industry standards.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-12",
+   "period": "Week 10",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Sell harvested stocks.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-aquaculture-fish-culture-13",
+   "period": "Week 10",
+   "topic": "Aquaculture (Fish Culture)",
+   "competency": "Prepare report based on cost and return analysis.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

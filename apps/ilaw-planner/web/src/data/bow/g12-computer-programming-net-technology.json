@@ -1,0 +1,515 @@
+{
+ "id": "g12-computer-programming-net-technology",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Computer Programming - .Net Technology"
+ ],
+ "title": "Computer Programming - .Net Technology, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-computer-programming-net-technology-01",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss the HTML fundamentals.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-02",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use paragraph formatting elements.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-03",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply list attributes and values in web page designs.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-04",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create HTML documents with multimedia elements.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-05",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use table elements, attributes, and values in designing web pages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-06",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create hyperlinks between web pages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-07",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use frames in designing web pages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-08",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create HTML form web pages and provide fields where user can enter data.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-09",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Perform installation of Integrated Development Environment (IDE) application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-10",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss Cascading Style Sheet (CSS) fundamentals.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-11",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply the different CSS Selectors.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-12",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply CSS text, font, and color in designing web pages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-13",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply CSS gradient and opacity.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-14",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create layouts of web pages using the CSS box model.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-15",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use the CSS list and link properties and values in creating web pages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-16",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Utilizes CSS Z-index, position, float properties and values in designing web pages.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-17",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create web pages with a CSS image gallery.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-18",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply CSS pseudo class and elements.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-19",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply CSS flexbox layout and media queries in web designs.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-20",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create responsive websites using CSS Responsive Web Development (RWD) Layouts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-21",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss the fundamentals of JavaScript.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-22",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Demonstrate the structures of statements, algorithm, flowchart, and pseudocode.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-23",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply variables, data types, and functions in creating web applications.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-24",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use JavaScript operators in problem solving.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-25",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use event handlers and event listeners in creating web applications.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-26",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use conditional and switch statements in creating web applications.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-27",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply loops in creating a program using while, do while, and for loops.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-28",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use JavaScript arrays in creating a program.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-29",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create objects to display the set of properties and values.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-30",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply Document Object Model (DOM) nodes in creating a web document.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-31",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss the C# fundamentals.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-32",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use C# data types, variables, strings, and constants in creating a web application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-33",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply C# operators and decision making in problem solving.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-34",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use the C# iteration statements in creating a web application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-35",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply C# classes, methods and structure in creating a web application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-36",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create web application programs that contains C# arrays.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-37",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply the C# Object-Oriented Programming (OOP) approach in creating a web application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-38",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Utilize the C# file input/output in creating, deleting, and reading web applications.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-39",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss the ASP.NET Model View Controller (MVC).",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-40",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss the ASP.NET MVC environment and life cycle.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-41",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Perform configurations of the routing process in directing an http request in an ASP.NET MVC project using controllers and actions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-42",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use filters, selectors, and views in creating projects.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-43",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Apply the ASP.NET MVC - data model.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-44",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Use ASP.NET MVC – helpers in creating realistic HTML controls.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-45",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create bridges between the http request and the action methods (Model Binding).",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-46",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Discuss the framework of ASP.NET MVC – database and adding validation to a model.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-47",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Execute security features in a web application.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-48",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Create ASP.NET MVC - web application program interface (API).",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-49",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Convert website to mobile version.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-net-technology-50",
+   "period": "",
+   "topic": "Computer Programming - .Net Technology",
+   "competency": "Compute the service costs for web development, web hosting.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 1,
+   "why": "explains or discusses"
+  }
+ ]
+}

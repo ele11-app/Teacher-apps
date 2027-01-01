@@ -1,0 +1,174 @@
+{
+ "id": "g11-handicrafts-weaving",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Handicrafts - Weaving"
+ ],
+ "title": "Handicrafts - Weaving, Grade 11",
+ "updated": "June 19, 2026",
+ "note": "Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-handicrafts-weaving-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss the principles of basketry.",
+   "contentStandard": "",
+   "performanceStandard": "The learners craft basketry products. The learners exhibit knowledge in basketry.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss tools and raw materials used for basketry weaving.",
+   "contentStandard": "",
+   "performanceStandard": "The learners craft basketry products. The learners exhibit knowledge in basketry.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Perform the steps in preparing raw materials for weaving.",
+   "contentStandard": "",
+   "performanceStandard": "The learners craft basketry products. The learners exhibit knowledge in basketry.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-handicrafts-weaving-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create basket products following the Occupational Safety and Health standards.",
+   "contentStandard": "",
+   "performanceStandard": "The learners craft basketry products. The learners exhibit knowledge in basketry.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-handicrafts-weaving-05",
+   "period": "Term 1, Week 9",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Apply techniques in finishing basket products.",
+   "contentStandard": "",
+   "performanceStandard": "The learners craft basketry products. The learners exhibit knowledge in basketry.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-handicrafts-weaving-06",
+   "period": "Term 1, Week 10",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss the methods, techniques, and patterns in mat weaving.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-07",
+   "period": "Term 1, Week 11",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create mat products using the steps in weaving with safety precautions.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-handicrafts-weaving-08",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Create innovative and sustainable basketry products using weaving techniques.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-handicrafts-weaving-09",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Determine the production cost for basketry products.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-10",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Engage in marketing of basketry products.",
+   "contentStandard": "The learners demonstrate understanding of the techniques, pattern, and steps in mat weaving.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-11",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Discuss the principles of handloom weaving.",
+   "contentStandard": "The learners demonstrate understanding the procedures of handloom weaving in making.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-12",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Determine the usage and maintenance of tools, materials, and devices for handloom weaving.",
+   "contentStandard": "The learners demonstrate understanding the procedures of handloom weaving in making.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-13",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Apply the steps in making handloom devices for textile weaving.",
+   "contentStandard": "The learners demonstrate understanding the procedures of handloom weaving in making.",
+   "performanceStandard": "The learners apply the techniques in weaving in creating innovative mat products.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-handicrafts-weaving-14",
+   "period": "Term 2",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Explain processes in handloom weaving.",
+   "contentStandard": "The learners demonstrate an understanding of handloom weaving procedure.",
+   "performanceStandard": "The learners apply the steps in handloom weaving to create sustainable woven textile products.",
+   "estimate": 7,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-15",
+   "period": "Term 3, Weeks 1-5",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Weave textile using handloom devices.",
+   "contentStandard": "The learners demonstrate an understanding of handloom weaving procedure.",
+   "performanceStandard": "The learners apply the steps in handloom weaving to create sustainable woven textile products.",
+   "estimate": 25,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-handicrafts-weaving-16",
+   "period": "Term 3, Weeks 6-11",
+   "topic": "Handicrafts - Weaving",
+   "competency": "Plan post weaving activities of woven textile products.",
+   "contentStandard": "The learners demonstrate an understanding of handloom weaving procedure.",
+   "performanceStandard": "The learners apply the steps in handloom weaving to create sustainable woven textile products.",
+   "estimate": 30,
+   "why": "explains or discusses"
+  }
+ ]
+}

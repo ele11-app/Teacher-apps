@@ -1,0 +1,146 @@
+{
+ "id": "g9-tle-residential-plumbing",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "IA: Residential Plumbing",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-residential-plumbing-01",
+   "period": "Week 1",
+   "topic": "Residential Plumbing",
+   "competency": "Discuss the residential plumbing system and its components.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-02",
+   "period": "Week 1",
+   "topic": "Residential Plumbing",
+   "competency": "Discuss the different features of a residential floor plan with plumbing layout.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-03",
+   "period": "Week 2",
+   "topic": "Residential Plumbing",
+   "competency": "Draft the floor plan with the plumbing layout.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-04",
+   "period": "Week 3",
+   "topic": "Residential Plumbing",
+   "competency": "Draft the fixtures, signs, and symbols on the floor plan with plumbing layout and its diagram.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-05",
+   "period": "Week 4",
+   "topic": "Residential Plumbing",
+   "competency": "Label the floor plan with plumbing layout and its diagram with dimensions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-06",
+   "period": "Week 4",
+   "topic": "Residential Plumbing",
+   "competency": "Discuss the handling and storing of consumables.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-07",
+   "period": "Week 5",
+   "topic": "Residential Plumbing",
+   "competency": "Demonstrate the use of hand tools and equipment following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-08",
+   "period": "Week 6",
+   "topic": "Residential Plumbing",
+   "competency": "Demonstrate the maintenance of hand tools following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-09",
+   "period": "Week 7",
+   "topic": "Residential Plumbing",
+   "competency": "Apply procedures in pipe installation with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-10",
+   "period": "Week 8",
+   "topic": "Residential Plumbing",
+   "competency": "Apply procedures in testing pipe installation with safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-11",
+   "period": "Week 9",
+   "topic": "Residential Plumbing",
+   "competency": "Apply procedures in pipeline testing and troubleshooting following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-12",
+   "period": "Week 10",
+   "topic": "Residential Plumbing",
+   "competency": "Apply procedures in pipeline repair following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-residential-plumbing-13",
+   "period": "Week 10",
+   "topic": "Residential Plumbing",
+   "competency": "Compute repair service cost.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in residential plumbing works. Demonstrate an understanding in repair service cost.",
+   "performanceStandard": "The learners draft floor plan with plumbing layout and its diagram with dimensions. The learners perform pipeline services following the safety precautions. The learners compute pipeline services cost.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

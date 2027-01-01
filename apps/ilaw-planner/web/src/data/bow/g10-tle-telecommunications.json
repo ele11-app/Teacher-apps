@@ -1,0 +1,136 @@
+{
+ "id": "g10-tle-telecommunications",
+ "version": 1,
+ "grade": "Grade 10",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "ICT: Telecommunications",
+ "updated": "April 7, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g10-tle-telecommunications-01",
+   "period": "Week 1",
+   "topic": "Telecommunications",
+   "competency": "Discuss Contact Center Industry and its career opportunities.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-02",
+   "period": "Week 1",
+   "topic": "Telecommunications",
+   "competency": "Discuss jargons in the Contact Center Industry.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-03",
+   "period": "Week 2",
+   "topic": "Telecommunications",
+   "competency": "Differentiate inbound from outbound calls.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-04",
+   "period": "Week 2",
+   "topic": "Telecommunications",
+   "competency": "Discuss the duties and responsibilities of a Contact Center employee.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-05",
+   "period": "Week 3",
+   "topic": "Telecommunications",
+   "competency": "Discuss the skills and attributes needed for a Contact Center Employee.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-06",
+   "period": "Week 3",
+   "topic": "Telecommunications",
+   "competency": "Discuss the types of services offered in a Contact Center.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-07",
+   "period": "Week 4",
+   "topic": "Telecommunications",
+   "competency": "Demonstrate phone etiquette in handling calls.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-telecommunications-08",
+   "period": "Week 5",
+   "topic": "Telecommunications",
+   "competency": "Discuss common metrics.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-09",
+   "period": "Week 6",
+   "topic": "Telecommunications",
+   "competency": "Apply accuracy and fluency in communication in handling inbound and outbound calls either voice or non-voice.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-telecommunications-10",
+   "period": "Weeks 7-8",
+   "topic": "Telecommunications",
+   "competency": "Discuss local and international accounts catered in a Contact Center.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g10-tle-telecommunications-11",
+   "period": "Weeks 7-8",
+   "topic": "Telecommunications",
+   "competency": "Perform procedures in call handling.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g10-tle-telecommunications-12",
+   "period": "Weeks 9-10",
+   "topic": "Telecommunications",
+   "competency": "Perform a call flow.",
+   "contentStandard": "Demonstrate an understanding of the nature of Contact Center Industry.",
+   "performanceStandard": "The learners perform phone etiquette in handling call and call flow.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  }
+ ]
+}

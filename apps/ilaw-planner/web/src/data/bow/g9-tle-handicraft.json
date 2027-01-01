@@ -1,0 +1,176 @@
+{
+ "id": "g9-tle-handicraft",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Handicraft",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-handicraft-01",
+   "period": "Week 1",
+   "topic": "Handicraft",
+   "competency": "Discuss the concepts in needlecraft.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-02",
+   "period": "Week 1",
+   "topic": "Handicraft",
+   "competency": "Discuss the different techniques used in needlecraft.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-03",
+   "period": "Week 1",
+   "topic": "Handicraft",
+   "competency": "Determine the products of Quilting and Calado.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-04",
+   "period": "Week 2",
+   "topic": "Handicraft",
+   "competency": "Identify the styles, techniques, designs and patterns used in quilting.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-handicraft-05",
+   "period": "Week 2",
+   "topic": "Handicraft",
+   "competency": "Perform the steps in quilting following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-handicraft-06",
+   "period": "Week 3",
+   "topic": "Handicraft",
+   "competency": "Identify the techniques used in Calado.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-handicraft-07",
+   "period": "Week 3",
+   "topic": "Handicraft",
+   "competency": "Describe the characteristics and designs of Calado.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-handicraft-08",
+   "period": "Week 4",
+   "topic": "Handicraft",
+   "competency": "Apply Calado designs on fabric following the safety precautions.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-handicraft-09",
+   "period": "Week 5",
+   "topic": "Handicraft",
+   "competency": "Discuss marketing needlecraft products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-10",
+   "period": "Week 5",
+   "topic": "Handicraft",
+   "competency": "Sell finished products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-11",
+   "period": "Week 6",
+   "topic": "Handicraft",
+   "competency": "Explain the fundamentals of leathercraft.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-12",
+   "period": "Week 7",
+   "topic": "Handicraft",
+   "competency": "Discuss the methods of preparing leather.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-13",
+   "period": "Week 7",
+   "topic": "Handicraft",
+   "competency": "Discuss the stitches use in leather crafting.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-14",
+   "period": "Week 8",
+   "topic": "Handicraft",
+   "competency": "Familiarize the patterns in different leather products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-handicraft-15",
+   "period": "Week 9",
+   "topic": "Handicraft",
+   "competency": "Follow steps in producing leathercraft products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-handicraft-16",
+   "period": "Week 10",
+   "topic": "Handicraft",
+   "competency": "Sell finished leathercraft products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles in needlecrafts. Demonstrates an understanding of the concepts and principles in marketing needlecraft products. Demonstrate an understanding of the concepts and principles in leathercraft.",
+   "performanceStandard": "The learners perform Calado and Quilting in creating/designing products. The learners apply the technique of Calado and Quilting in creating products and designs. The learners apply the technique of Calado and Quilting in creating products and designs.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

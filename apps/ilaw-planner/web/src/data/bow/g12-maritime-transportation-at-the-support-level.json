@@ -1,0 +1,285 @@
+{
+ "id": "g12-maritime-transportation-at-the-support-level",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Maritime Transportation at the Support Level"
+ ],
+ "title": "Maritime Transportation at the Support Level, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-01",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the shipping industry and its career opportunities.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-02",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the regulatory bodies and conventions in the maritime industry.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-03",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the stressors, and emotional challenges of seafarers.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-04",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the shipboard organization and its functions according to the level of responsibility.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-05",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the types of ships and operations, parts, dimensions, and terminologies used in ships direction.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-06",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the purpose of charter party agreement in the ship's trading services.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-07",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the safety and security code for the protection of personnel, ships, cargo and environment.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-08",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the purpose of bridge equipment and instruments used during ship navigation.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-09",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Analyze the common factors affecting the ship's stability.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-10",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Compare the duties of the deck watchkeepers for security and safety operation of the ship at sea, anchor, and port.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-11",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform fire patrolling onboard ship at the support level.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-12",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Use communication equipment for shipboard operations.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-13",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform ship steering.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-14",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform procedures in the relief, maintenance, and handover of the watch in conformity with industry standards.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-15",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform reporting of detected targets, sound or light signals, shapes, or other objects.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-16",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Demonstrate emergency duties in response to emergency situations.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-17",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss the purpose of pyrotechnic, EPIRB and SART as used for distress signals.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-18",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform mooring operations in accordance with established safety practices and equipment operating instructions.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-19",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform safe handling of stowage and securing of cargoes and stores.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-20",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform safe working practices and use of appropriate safety and protective equipment to the identified task prior commencement of work.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-21",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform safe operations of deck equipment and machinery.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-22",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform rigging and unrigging.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-23",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform seamanship skills.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-24",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform hoisting and dipping flags.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-25",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss prevention of pollution of the marine environment.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-26",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Discuss survival techniques.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-maritime-transportation-at-the-support-level-27",
+   "period": "",
+   "topic": "Maritime Transportation at the Support Level",
+   "competency": "Perform deck maintenance and repair activities in accordance with technical, safety, and procedural specifications.",
+   "contentStandard": "The learners demonstrate an understanding of the principles in shipping industry and safe navigational watch in navigating vessels. The learners demonstrate an understanding of the procedure in mooring operations and handling of cargo and stores. The learners demonstrate an understanding of the procedure in safe operations of deck equipment and machinery, occupational health and safety precautions, prevention of pollution of the marine environment, and survival crafts and rescue boats. The learners demonstrate an understanding of the procedure in shipboard maintenance and repair.",
+   "performanceStandard": "The learners perform look-out, handover and relief of the watch in conformity with acceptable practices and procedures. The learners carry out mooring operations, safe handling of stowage, securing of cargoes, and stores including dangerous, hazardous, and harmful substances and liquids. The learners operate deck equipment and machinery, apply occupational health and safety precautions, apply precautions and contribute to the prevention of pollution of the marine environment, and operate survival crafts and rescue boats.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  }
+ ]
+}

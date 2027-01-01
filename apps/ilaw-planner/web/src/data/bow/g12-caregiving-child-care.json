@@ -1,0 +1,195 @@
+{
+ "id": "g12-caregiving-child-care",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Caregiving - Child Care"
+ ],
+ "title": "Caregiving - Child Care, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-caregiving-child-care-01",
+   "period": "Week 1",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the occupational safety and health policies and procedures (OHS), and career opportunities in caregiving.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-02",
+   "period": "Week 1",
+   "topic": "Caregiving - Child Care",
+   "competency": "Compare the therapeutic and non-therapeutic communication.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-03",
+   "period": "Week 1",
+   "topic": "Caregiving - Child Care",
+   "competency": "Create a caregiving care plan using the SMARTER (Specific, Measurable, Attainable, Realistic, Time-bound, Evaluate, Re-evaluate) approach.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-04",
+   "period": "Weeks 2-3",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform infection control procedures in accordance with the industry practices.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-05",
+   "period": "Weeks 2-3",
+   "topic": "Caregiving - Child Care",
+   "competency": "Demonstrate first aid and basic life support standards in accordance with the Philippine Red Cross.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-06",
+   "period": "Weeks 4-6",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform the procedures in taking the vital signs.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-07",
+   "period": "Week 7",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the pre-natal and post-natal care.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-08",
+   "period": "Week 7",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the appropriateness of breast feeding techniques and positions.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-09",
+   "period": "Week 7",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the newborn screening test.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-10",
+   "period": "Week 8",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the common types of vaccines and side effects in newborns up to preschoolers.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-11",
+   "period": "Week 8",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the different stages of growth and development of infants to preschoolers.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-12",
+   "period": "Week 8",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform bathing procedures.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-13",
+   "period": "Week 8",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform the appropriate feeding techniques.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 1,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-14",
+   "period": "Week 9",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the different sleeping habits.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-15",
+   "period": "Week 10",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the different behavioral patterns.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-16",
+   "period": "Week 10",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform the common routine activities.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-caregiving-child-care-17",
+   "period": "Week 11",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the principles of medication administration.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-caregiving-child-care-18",
+   "period": "Week 11",
+   "topic": "Caregiving - Child Care",
+   "competency": "Calculate the service cost in providing caregiving services.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support. The learners demonstrate understanding in taking vital signs. The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits. The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross. The learners perform taking vital signs. The learners perform bathing and feeding procedures. The learners perform common routines in child care.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "id": "g5-tle",
+ "version": 1,
+ "grade": "Grade 5",
+ "areas": [
+  "EPP",
+  "Edukasyong Pantahanan at Pangkabuhayan"
+ ],
+ "title": "EPP Grade 5: AFA, FCS, IA",
+ "updated": "April 7, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g5-tle-01",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang kahulugan ng animal production at mga sangay nito.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-02",
+   "period": "Term 1, Week 1",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang kahalagahan at kabutihang dulot sa pag-aalaga ng poultry animals sa natural na pamamaraan.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-03",
+   "period": "Term 1, Week 2",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naipaliliwanag ang mga piling batas, local na ordinansa, at mga ahensya ng gobyerno at non-government organization (NGOs), at serbisyong naibibigay sa pag-aalaga ng poultry animals.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-04",
+   "period": "Term 1, Week 3",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Nakikilala ang mga tao sa pamayanan/buong bansa na nagtagumpay sa pag-alaga ng poultry animals at ang mga katangiang taglay nila.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-05",
+   "period": "Term 1, Week 4",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga salik na dapat isaalang-alang sa pag-aalaga ng poultry animals sa natural na paraan.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-06",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga karaniwang uri at lahi ng poultry animals na makikita sapamayanan na maaaring alagaan.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-07",
+   "period": "Term 1, Week 5",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang mga karaniwang sakit, sanhi, palatandaan, pamaraan sa pag iwas at panlunas sa mga sakit ng poultry animals.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-08",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Naisasagawa ang pag-aalaga at pangangasiwa ng poultry animals sa natural na pamamaraan.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-09",
+   "period": "Term 1, Week 8",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Natatalakay ang pag-aani ng alagang poultry animals at mga produkto nito.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-10",
+   "period": "Term 1, Weeks 9-10",
+   "topic": "Agriculture and Fishery Arts",
+   "competency": "Nakapagbebenta ng mga inaning poultry animals at produkto nito.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa maingat na pangangalaga, pagpaparami, pag-aani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapakipakinabang at mapagkakakitaang gawain.",
+   "performanceStandard": "Ang mga mag-aaral ay naisasagawa ang maingat na pangangalaga, pagpaparami, pagaani, pag-iimbak at pagbebenta ng poultry animals sa masistemang pamamaraan bilang isang kapaki-pakinabang at mapagkakakitaang gawain.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-11",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Natatalakay ang kahalagahan ng pananahi.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-12",
+   "period": "Term 2, Week 1",
+   "topic": "Family and Consumer Science",
+   "competency": "Nakikilala ang iba't ibang kagamitan sa pananahi.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-13",
+   "period": "Term 2, Week 2",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang mga basic hand stitch nang may pag-iingat.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-14",
+   "period": "Term 2, Week 3",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga payak na sira ng kasuotan.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-15",
+   "period": "Term 2, Week 3",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang angkop na pagkukumpuni ng mga simpleng sira ng kasuotan gamit ang basic hand stitch nang may pag-iingat.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-16",
+   "period": "Term 2, Week 4",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga bahagi ng makina at wastong gamit nito.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-17",
+   "period": "Term 2, Week 4",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga materyales sa pagbuo ng mga kagamitang pambahay.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-18",
+   "period": "Term 2, Week 5",
+   "topic": "Family and Consumer Science",
+   "competency": "Natatalakay ang mga solusyon sa mga karaniwang suliraning nararanasan sa pananahi gamit ang makina.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-19",
+   "period": "Term 2, Week 5",
+   "topic": "Family and Consumer Science",
+   "competency": "Nasusunod ang mga hakbang sa paggamit ng makina.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-20",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Family and Consumer Science",
+   "competency": "Nakagagawa ng simpleng kagamitang pambahay gamit ang makina nang may pag-iingat.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-21",
+   "period": "Term 2, Week 8",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga kagamitan sa embroidery stitches.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-22",
+   "period": "Term 2, Week 8",
+   "topic": "Family and Consumer Science",
+   "competency": "Nasusunod ang mga wastong pamamaraan ng pagbuo ng embroidery stitches.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-23",
+   "period": "Term 2, Week 8",
+   "topic": "Family and Consumer Science",
+   "competency": "Natutukoy ang mga kagamitan sa crochet stitches.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-24",
+   "period": "Term 2, Week 9",
+   "topic": "Family and Consumer Science",
+   "competency": "Nakagagawa ng crochet stitches.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-25",
+   "period": "Term 2, Week 10",
+   "topic": "Family and Consumer Science",
+   "competency": "Naisasagawa ang pagbebenta ng kagamitang pambahay.",
+   "contentStandard": "Naipapamalas ang pag-unawa sa mga panuntunan ng netiquette.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-26",
+   "period": "Term 3, Week 1",
+   "topic": "Industrial Arts",
+   "competency": "Natatalakay ang mga karaniwang sira at pamamaraan ng pagkukumpuni ng mga produktong yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-27",
+   "period": "Term 3, Week 2",
+   "topic": "Industrial Arts",
+   "competency": "Naipaliliwanag ang maingat na paggamit ng mga kasangkapan sa pagkukumpuni.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-28",
+   "period": "Term 3, Week 2",
+   "topic": "Industrial Arts",
+   "competency": "Natutukoy ang mga uri ng materyales sa pagkukumpuni.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-29",
+   "period": "Term 3, Week 3",
+   "topic": "Industrial Arts",
+   "competency": "Natutukoy ang wastong pangangalaga at pagsisinop ng kasangkapan at materyales sa pagkukumpuni.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g5-tle-30",
+   "period": "Term 3, Weeks 4-5",
+   "topic": "Industrial Arts",
+   "competency": "Pagkukumpuni ng mga kagamitang yari sa kahoy o kawayan nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-31",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Industrial Arts",
+   "competency": "Pagkukumpuni ng mga kagamitang yari sa metal nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-32",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Industrial Arts",
+   "competency": "Pagkukumpuni ng mga kagamitang de-kuryente nang may pag-iingat.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g5-tle-33",
+   "period": "Term 3, Week 10",
+   "topic": "Industrial Arts",
+   "competency": "Natutuos ang service cost sa inayos na kagamitan manually o gamit ang spreadsheet.",
+   "contentStandard": "Naipamamalas ang pang-unawa sa pagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "performanceStandard": "Ang mga mag-aaral ay nakapagkukumpuni ng mga kagamitang may sira na yari sa kahoy, kawayan, metal, produktong de-kuryente, at iba pa.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

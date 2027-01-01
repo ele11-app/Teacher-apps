@@ -1,0 +1,136 @@
+{
+ "id": "g9-tle-tourism-services",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Tourism Services",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-tourism-services-01",
+   "period": "Weeks 1-2",
+   "topic": "Tourism Services",
+   "competency": "Explain the concepts of tourism.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-tourism-services-02",
+   "period": "Weeks 1-2",
+   "topic": "Tourism Services",
+   "competency": "Discuss the historical development of the tourism industry in the Philippines.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-tourism-services-03",
+   "period": "Weeks 3-4",
+   "topic": "Tourism Services",
+   "competency": "Identify the key roles of the various agencies in tourism services.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 4,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-tourism-services-04",
+   "period": "Weeks 3-4",
+   "topic": "Tourism Services",
+   "competency": "Examine the sectors of the tourism industry.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 6,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-tourism-services-05",
+   "period": "Weeks 5-6",
+   "topic": "Tourism Services",
+   "competency": "Identify the career opportunities in the tourism sectors.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 10,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-tourism-services-06",
+   "period": "Week 7",
+   "topic": "Tourism Services",
+   "competency": "Discuss the attributes of an ideal tour guide.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-tourism-services-07",
+   "period": "Week 7",
+   "topic": "Tourism Services",
+   "competency": "Interpret the contents of tourist map.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-tourism-services-08",
+   "period": "Weeks 8-9",
+   "topic": "Tourism Services",
+   "competency": "Identify the different attractions, events, and festivals of the regions.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-tourism-services-09",
+   "period": "Weeks 8-9",
+   "topic": "Tourism Services",
+   "competency": "Familiarize with the sources of tourism information.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-tourism-services-10",
+   "period": "Week 10",
+   "topic": "Tourism Services",
+   "competency": "Identify tangible and intangible tourism products and services.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-tourism-services-11",
+   "period": "Week 10",
+   "topic": "Tourism Services",
+   "competency": "Apply ethical standards in promoting tourism products and services.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-tourism-services-12",
+   "period": "Week 10",
+   "topic": "Tourism Services",
+   "competency": "Recite tour guide commentary/script.",
+   "contentStandard": "Demonstrate an understanding of the concepts of the tourism industry in the Philippines. Demonstrate an understanding of the attributes of an ideal tour guide. Demonstrate an understanding of the elements of tourist maps, types of attractions, events, and festivals. Demonstrate an understanding of gathering tourism information sources. Demonstrate an understanding of tourism products and services. Demonstrate an understanding of the tools used in promoting tourism products and services. Demonstrate an understanding the concepts of a tour commentary.",
+   "performanceStandard": "The learners discuss the various tourism sectors and their functions. The learners perform competencies of a tour guide.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

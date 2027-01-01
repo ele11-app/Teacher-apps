@@ -1,0 +1,175 @@
+{
+ "id": "g12-electrical-installation-and-maintenance",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Electrical Installation and Maintenance"
+ ],
+ "title": "Electrical Installation and Maintenance, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-electrical-installation-and-maintenance-01",
+   "period": "Week 1",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Explain the overview of Electrical System Installation.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-02",
+   "period": "Week 1",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the electrical plans, tools and requirements for roughing-in, wiring and cabling works.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-03",
+   "period": "Weeks 2-4",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in installing electrical non-metallic and metallic conduits.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 8,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-04",
+   "period": "Weeks 2-4",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in electrical cable pulling.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 7,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-05",
+   "period": "Weeks 5-6",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-06",
+   "period": "Weeks 5-6",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the protective devices for single-phase distribution.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-07",
+   "period": "Weeks 5-6",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in installing electrical protective devices.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-08",
+   "period": "Weeks 5-6",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the wiring devices for floor and wall mount orientation.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-09",
+   "period": "Week 7",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform procedures in installing wiring devices for floor and wall mount orientation.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-10",
+   "period": "Week 8",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-11",
+   "period": "Week 8",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the devices and wiring diagrams for FDAS.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-12",
+   "period": "Week 9",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform installation procedures for FDAS.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-13",
+   "period": "Weeks 10-11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-14",
+   "period": "Weeks 10-11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Discuss the devices and wiring diagrams for CCTV.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-15",
+   "period": "Weeks 10-11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Perform installation procedures for CCTV.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-electrical-installation-and-maintenance-16",
+   "period": "Weeks 10-11",
+   "topic": "Electrical Installation and Maintenance",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of roughing-in activities for residential/building wiring systems. Demonstrate an understanding of the installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems. Demonstrate an understanding of the concepts and principles of Fire Detection and Alarm Systems (FDAS). The learners demonstrate an understanding of the concepts and principles of Closed-Circuit Television (CCTV).",
+   "performanceStandard": "The learners perform roughing-in activities for residential/building in accordance with PEC standard. The learners perform installation and termination of wiring fixtures, as well as the use of protective devices in residential/building wiring systems according to PEC standard. The learners perform installation of Fire Detection and Alarm Systems (FDAS) according to PEC standard. The learners perform installation of Closed-Circuit Television (CCTV) according to PEC standard.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

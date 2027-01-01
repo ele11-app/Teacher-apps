@@ -1,0 +1,153 @@
+{
+ "id": "g11-kitchen-operations",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Kitchen Operations"
+ ],
+ "title": "Kitchen Operations, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-kitchen-operations-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Kitchen Operations",
+   "competency": "Discuss the fundamentals of culinary arts.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-02",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Kitchen Operations",
+   "competency": "Perform knife skills.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-kitchen-operations-03",
+   "period": "Term 1, Weeks 6-7",
+   "topic": "Kitchen Operations",
+   "competency": "Perform conversion and food costing of provided recipe.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-kitchen-operations-04",
+   "period": "Term 1, Week 8",
+   "topic": "Kitchen Operations",
+   "competency": "Discuss presenting, packaging, labeling and storing of the products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-05",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of stocks, soups, and sauces.",
+   "contentStandard": "The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces.",
+   "performanceStandard": "The learners prepare a variety of stocks, soup and sauces.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-06",
+   "period": "Term 2, Weeks 1-5",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of soup and appetizers.",
+   "contentStandard": "The learners demonstrate an understanding of preparing, presenting and storing appetizers.",
+   "performanceStandard": "The learners prepare a variety of appetizers.",
+   "estimate": 25,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-07",
+   "period": "Term 2, Weeks 6-8",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of sandwiches.",
+   "contentStandard": "The learners demonstrate an understanding of preparing, presenting and storing appetizers.",
+   "performanceStandard": "The learners prepare a variety of appetizers.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-08",
+   "period": "Term 2, Weeks 9-11",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of salads.",
+   "contentStandard": "The learners demonstrate an understanding of preparing, presenting and storing appetizers.",
+   "performanceStandard": "The learners prepare a variety of appetizers.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-09",
+   "period": "Term 3, Weeks 1-4",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare various types of egg, cereal, and starch dishes.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 20,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-10",
+   "period": "Term 3, Weeks 5-6",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of vegetable dishes following appropriate cooking methods.",
+   "contentStandard": "The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes.",
+   "performanceStandard": "The learners prepare and cook a variety of vegetable dishes.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-11",
+   "period": "Term 3, Weeks 7-8",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare variety of seafood dishes.",
+   "contentStandard": "The learners prepare and cook a variety of seafood dishes The learners demonstrate an understanding of preparing, presenting and storing seafood dishes.",
+   "performanceStandard": "The learners prepare and cook a variety of vegetable dishes.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-12",
+   "period": "Term 3, Week 9",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare variety of meat dishes.",
+   "contentStandard": "The learners prepare and cook a variety of meat dishes The learners demonstrate an understanding of preparing, presenting and storing meat dishes.",
+   "performanceStandard": "The learners prepare and cook a variety of vegetable dishes.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-13",
+   "period": "Term 3, Week 10",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of desserts.",
+   "contentStandard": "The learners demonstrate an understanding of preparing, presenting and storing desserts.",
+   "performanceStandard": "The learners prepare a variety of desserts.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-kitchen-operations-14",
+   "period": "Term 3, Week 11",
+   "topic": "Kitchen Operations",
+   "competency": "Organize and manage a kitchen entrepreneur food bazaar.",
+   "contentStandard": "The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

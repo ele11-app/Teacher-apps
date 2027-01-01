@@ -1,0 +1,133 @@
+{
+ "id": "g11-photovoltaic-systems-installation",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Photovoltaic Systems Installation"
+ ],
+ "title": "Photovoltaic Systems Installation, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-photovoltaic-systems-installation-01",
+   "period": "Term 1, Weeks 1-3",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Discuss the concepts and principles related to Photovoltaic Systems Installation.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of solar energy systems in Photovoltaic (PV) Systems Installation.",
+   "performanceStandard": "The learners perform site assessment with safety precautions.",
+   "estimate": 15,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-02",
+   "period": "Term 1, Weeks 4-5",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Discuss checklist for installation parameters.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of solar energy systems in Photovoltaic (PV) Systems Installation.",
+   "performanceStandard": "The learners perform site assessment with safety precautions.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-03",
+   "period": "Term 1, Weeks 6-9",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Perform site assessment procedures.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of solar energy systems in Photovoltaic (PV) Systems Installation.",
+   "performanceStandard": "The learners perform site assessment with safety precautions.",
+   "estimate": 17,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-04",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of solar energy systems in Photovoltaic (PV) Systems Installation.",
+   "performanceStandard": "The learners perform site assessment with safety precautions.",
+   "estimate": 13,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-05",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Perform inspection of PV components, materials and measuring instruments compliance.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of solar energy system in Photovoltaic (PV) Systems Installation.",
+   "performanceStandard": "The learners perform PV components inspection with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-06",
+   "period": "Term 2, Weeks 3-4",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Conduct reporting of test results of PV components and materials.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of solar energy system in Photovoltaic (PV) Systems Installation.",
+   "performanceStandard": "The learners perform PV components inspection with safety precautions.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-07",
+   "period": "Term 2, Week 5",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Discuss safety protocols for PV systems installation.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Photovoltaic (Solar Energy) Systems Installation.",
+   "performanceStandard": "The learners perform PV components inspection with safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-08",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Determine the PV installation layout, tools, and materials.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Photovoltaic (Solar Energy) Systems Installation.",
+   "performanceStandard": "The learners perform PV components inspection with safety precautions.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-09",
+   "period": "Term 2, Weeks 8-10",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Perform installation of photovoltaic systems.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Photovoltaic (Solar Energy) Systems Installation.",
+   "performanceStandard": "The learners perform PV components inspection with safety precautions.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-10",
+   "period": "Term 2, Week 11",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Report completion of work.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Photovoltaic (Solar Energy) Systems Installation.",
+   "performanceStandard": "The learners perform PV components inspection with safety precautions.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-11",
+   "period": "Term 3, Weeks 1-5",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Apply commissioning procedures on wiring, grounding, and system components.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Photovoltaic (Solar Energy) Systems.",
+   "performanceStandard": "The learners perform commissioning of photovoltaic (solar energy) system with safety precautions.",
+   "estimate": 25,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-photovoltaic-systems-installation-12",
+   "period": "Term 3, Weeks 6-11",
+   "topic": "Photovoltaic Systems Installation",
+   "competency": "Manage the results of commissioning photovoltaic systems.",
+   "contentStandard": "The learners demonstrate an understanding of the concepts and principles of Photovoltaic (Solar Energy) Systems.",
+   "performanceStandard": "The learners perform commissioning of photovoltaic (solar energy) system with safety precautions.",
+   "estimate": 30,
+   "why": "explains or discusses"
+  }
+ ]
+}

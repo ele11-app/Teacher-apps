@@ -1,0 +1,196 @@
+{
+ "id": "g9-tle-food-preparation",
+ "version": 1,
+ "grade": "Grade 9",
+ "areas": [
+  "Technology and Livelihood Education (TLE)",
+  "TLE"
+ ],
+ "title": "FCS: Food Preparation",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 10,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g9-tle-food-preparation-01",
+   "period": "Week 1",
+   "topic": "Food Preparation",
+   "competency": "Differentiate a hot kitchen from the cold kitchen.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-02",
+   "period": "Week 1",
+   "topic": "Food Preparation",
+   "competency": "Discuss the kitchen brigade system.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-03",
+   "period": "Week 1",
+   "topic": "Food Preparation",
+   "competency": "Explain the importance of occupational safety and health in kitchen operations.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-04",
+   "period": "Week 1",
+   "topic": "Food Preparation",
+   "competency": "Familiarize themselves to each component/element of a recipe.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-preparation-05",
+   "period": "Week 2",
+   "topic": "Food Preparation",
+   "competency": "Perform recipe costing.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-food-preparation-06",
+   "period": "Week 3",
+   "topic": "Food Preparation",
+   "competency": "Perform cutting techniques following the occupational safety and health standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g9-tle-food-preparation-07",
+   "period": "Week 3",
+   "topic": "Food Preparation",
+   "competency": "Prepare salad and salad dressing following the safety standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-08",
+   "period": "Week 4",
+   "topic": "Food Preparation",
+   "competency": "Discuss stocks (fond).",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-09",
+   "period": "Week 4",
+   "topic": "Food Preparation",
+   "competency": "Identify the types of stocks.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-preparation-10",
+   "period": "Week 4",
+   "topic": "Food Preparation",
+   "competency": "Discuss the steps of preparing stocks.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-11",
+   "period": "Week 5",
+   "topic": "Food Preparation",
+   "competency": "Prepare soup following the safety standards.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-12",
+   "period": "Week 6",
+   "topic": "Food Preparation",
+   "competency": "Discuss types of baked products.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-13",
+   "period": "Week 6",
+   "topic": "Food Preparation",
+   "competency": "Familiarize themselves with the different baking ingredients and their substitutes.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-preparation-14",
+   "period": "Week 7",
+   "topic": "Food Preparation",
+   "competency": "Identify oven temperature requirement for each baked product.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g9-tle-food-preparation-15",
+   "period": "Week 7",
+   "topic": "Food Preparation",
+   "competency": "Explain the mixing methods used in baking.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-16",
+   "period": "Week 8",
+   "topic": "Food Preparation",
+   "competency": "Discuss the different types of bread.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-17",
+   "period": "Week 9",
+   "topic": "Food Preparation",
+   "competency": "Prepare bread product.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g9-tle-food-preparation-18",
+   "period": "Week 10",
+   "topic": "Food Preparation",
+   "competency": "Conceptualize business ideas in baking.",
+   "contentStandard": "Demonstrate an understanding of the concepts and principles of hot and cold kitchens. Demonstrate an understanding of the concepts and principles of preparing quick bread and yeast bread. Demonstrate an understanding of the concepts and principles in business ideas.",
+   "performanceStandard": "The learners prepare salad and soup following the safety standards. The learners prepare bread following the safety standards. The learners conceptualize business ideas in baking.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

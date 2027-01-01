@@ -1,0 +1,255 @@
+{
+ "id": "g12-computer-programming-java",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Computer Programming - Java"
+ ],
+ "title": "Computer Programming - Java, Grade 12",
+ "updated": "",
+ "note": "For one term: choose the term when your class takes it. Some weeks are not clear in the DepEd file: ILAW shares the days over the term.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-computer-programming-java-01",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Discuss the fundamental concepts of Java.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-02",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Perform the steps in setting up the development environment.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-03",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Discuss Java basic structures and syntax.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-04",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop algorithms for designing a program or system.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-05",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop flowcharts for designing a program or system.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-06",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop pseudocodes for designing a program or system.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-07",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply operators in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-08",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java I/O classes to read and write data files in Java programs.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-09",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java Flow Control Structures in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-10",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java Arrays in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-11",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply sorting algorithms in a Java program that organizes customer transaction data stored in an array.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-12",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Discuss Object-Oriented Programming (OOP) Language in Java.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-13",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply OOP principles in a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-14",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply exception handling in the Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-15",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply Java Collections Framework in writing Java programs.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-16",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply the java.io package and java file operations in a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-17",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply reading and writing classes in writing a Java program.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-18",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Apply threads in creating a Java program using both the Thread class and Runnable interface.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-19",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Create a Java program that effectively integrates CountDownLatch, CyclicBarrier, Semaphore.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-20",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Create simple GUI applications by using JFrame, JLabel, JButton, and JTextField while handling events with ActionListeners.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-21",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Create user interfaces in Java using layout managers such as FlowLayout, BorderLayout, and GridLayout, while effectively nesting components within multiple JPanels.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-22",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Create interactive Java applications by leveraging advanced UI components and handling complex user interactions to enhance user experience and interface responsiveness.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-computer-programming-java-23",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Develop business plans for a system proposal.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-computer-programming-java-24",
+   "period": "",
+   "topic": "Computer Programming - Java",
+   "competency": "Create designs of a GUI Java application showcasing creativity to solve real-world problems.",
+   "contentStandard": "The learners demonstrate an understanding of Java programming, including basic structure, syntax, data types, variables, and comments. The learners demonstrate an understanding of Java Operators, Input/Output (I/O) classes, flow control structures, and arrays to solve real-world problems. The learners demonstrate an understanding of object-oriented Java programming principles, procedures to manage errors with exception handling, and the Java Collections Framework for efficient data management. The learners showcase their grasp of Java's multithreading principles, graphical user interface (GUI) development, and efficient component structuring to build interactive and responsive applications.",
+   "performanceStandard": "The learners perform procedures in setting up the Integrated Development Environment (IDE) and in creating algorithms, flowcharts, and pseudocode to plan and visualize their code. The learners create a well-structured program using Java Operators, input and output classes, flow control structures, and arrays. The learners create a well-structured and efficient program using Java flow control structures, Java arrays, and Java Object-Oriented Programming (OOP) language. They also develop skills in creating algorithms, flowcharts, and pseudocode to plan and visualize their code before implementation. They incorporate market analysis to ensure their solutions meet industry demands and customer needs.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  }
+ ]
+}

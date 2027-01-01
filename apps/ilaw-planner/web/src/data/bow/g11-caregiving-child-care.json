@@ -1,0 +1,183 @@
+{
+ "id": "g11-caregiving-child-care",
+ "version": 1,
+ "grade": "Grade 11",
+ "areas": [
+  "Caregiving - Child Care"
+ ],
+ "title": "Caregiving - Child Care, Grade 11",
+ "updated": "June 19, 2026",
+ "termWeeks": 11,
+ "rows": [
+  {
+   "id": "g11-caregiving-child-care-01",
+   "period": "Term 1, Weeks 1-2",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the occupational safety and health policies and procedures (OHS), and career opportunities in caregiving.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-02",
+   "period": "Term 1, Weeks 3-4",
+   "topic": "Caregiving - Child Care",
+   "competency": "Compare the therapeutic and non-therapeutic communication.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-03",
+   "period": "Term 1, Weeks 5-6",
+   "topic": "Caregiving - Child Care",
+   "competency": "Create a caregiving care plan using the SMARTER (Specific, Measurable, Attainable, Realistic, Time-bound, Evaluate, Re-evaluate) approach.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-child-care-04",
+   "period": "Term 1, Weeks 7-8",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform infection control procedures in accordance with the industry practices.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-child-care-05",
+   "period": "Term 1, Weeks 9-11",
+   "topic": "Caregiving - Child Care",
+   "competency": "Demonstrate first aid and basic life support standards in accordance with the Philippine Red Cross.",
+   "contentStandard": "The learners demonstrate understanding in occupational safety and health policies and procedures (OHS), career and business opportunities, therapeutic and non-therapeutic communication, care plan, infection control procedures, standard first aid, and basic life support.",
+   "performanceStandard": "The learners perform infection control procedures, standard first aid, and basic life support in accordance with the Philippine National Red Cross.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-child-care-06",
+   "period": "Term 2, Weeks 1-3",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform the procedures in taking the vital signs.",
+   "contentStandard": "The learners demonstrate understanding in taking vital signs.",
+   "performanceStandard": "The learners perform the procedures in taking vital signs.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-child-care-07",
+   "period": "Term 2, Week 4",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the pre-natal and post-natal care.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-08",
+   "period": "Term 2, Week 5",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the appropriateness of breast feeding techniques and positions.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-09",
+   "period": "Term 2, Week 6",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the newborn screening test.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-10",
+   "period": "Term 2, Week 7",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the common types of vaccines and side effects in newborns up to preschoolers.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-11",
+   "period": "Term 2, Week 8",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the different stages of growth and development of infants to preschoolers.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-12",
+   "period": "Term 2, Weeks 9-10",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform bathing procedures.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 10,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-child-care-13",
+   "period": "Term 2, Week 11",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the different sleeping habits.",
+   "contentStandard": "The learners demonstrate understanding in pre-natal and post-natal care, breast feeding techniques and position, new born screening test, common types of vaccines and side effects, different stages of growth and development, bathing procedures, and feeding techniques and sleeping habits.",
+   "performanceStandard": "The learners perform bathing and feeding procedures.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-14",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the different behavioral patterns.",
+   "contentStandard": "The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform common routines in child care.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-15",
+   "period": "Term 3, Weeks 3-5",
+   "topic": "Caregiving - Child Care",
+   "competency": "Perform the common routine activities.",
+   "contentStandard": "The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform common routines in child care.",
+   "estimate": 15,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g11-caregiving-child-care-16",
+   "period": "Term 3, Weeks 6-7",
+   "topic": "Caregiving - Child Care",
+   "competency": "Discuss the principles of medication administration.",
+   "contentStandard": "The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform common routines in child care.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g11-caregiving-child-care-17",
+   "period": "Term 3, Weeks 8-11",
+   "topic": "Caregiving - Child Care",
+   "competency": "Calculate the service cost in providing caregiving services.",
+   "contentStandard": "The learners demonstrate understanding the different behavioral patterns, common routines and principles of medication administration.",
+   "performanceStandard": "The learners perform common routines in child care.",
+   "estimate": 20,
+   "why": "explains or discusses"
+  }
+ ]
+}

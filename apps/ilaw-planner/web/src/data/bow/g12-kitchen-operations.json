@@ -1,0 +1,165 @@
+{
+ "id": "g12-kitchen-operations",
+ "version": 1,
+ "grade": "Grade 12",
+ "areas": [
+  "Kitchen Operations"
+ ],
+ "title": "Kitchen Operations, Grade 12",
+ "updated": "June 10, 2026",
+ "note": "For one term: choose the term when your class takes it.",
+ "termWeeks": 11,
+ "oneTerm": true,
+ "rows": [
+  {
+   "id": "g12-kitchen-operations-01",
+   "period": "Week 1",
+   "topic": "Kitchen Operations",
+   "competency": "Discuss the fundamentals of culinary arts.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-02",
+   "period": "Week 1",
+   "topic": "Kitchen Operations",
+   "competency": "Perform knife skills.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-kitchen-operations-03",
+   "period": "Week 2",
+   "topic": "Kitchen Operations",
+   "competency": "Perform conversion and food costing of provided recipe.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g12-kitchen-operations-04",
+   "period": "Week 2",
+   "topic": "Kitchen Operations",
+   "competency": "Discuss presenting, packaging, labeling and storing of food products.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-05",
+   "period": "Weeks 3-4",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of stocks, soups, and sauces.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-06",
+   "period": "Week 5",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of soup and appetizers.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-07",
+   "period": "Week 6",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of sandwiches.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-08",
+   "period": "Week 7",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of salads.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-09",
+   "period": "Week 8",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare various types of egg, cereal, and starch dishes.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-10",
+   "period": "Week 9",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of vegetable dishes following appropriate cooking methods.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-11",
+   "period": "Week 10",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare variety of seafood dishes.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-12",
+   "period": "Week 10",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare various poultry and game dishes.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-13",
+   "period": "Week 10",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare variety of meat dishes.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-14",
+   "period": "Week 10",
+   "topic": "Kitchen Operations",
+   "competency": "Prepare a variety of desserts.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g12-kitchen-operations-15",
+   "period": "Week 11",
+   "topic": "Kitchen Operations",
+   "competency": "Organize and manage a kitchen entrepreneur food bazaar.",
+   "contentStandard": "The learners demonstrate an understanding of the fundamentals of culinary arts. The learners demonstrate an understanding of preparing, presenting and storing stocks, soup and sauces. The learners demonstrate an understanding of preparing, presenting and storing sandwiches. The learners demonstrate an understanding of preparing, presenting and storing salads and dressings. The learners demonstrate an understanding of preparing, presenting and storing, egg, cereal, and starch dishes. The learners demonstrate an understanding of preparing, presenting and storing vegetable dishes. The learners demonstrate an understanding of preparing, presenting and storing seafood dishes. The learners demonstrate an understanding of preparing, presenting and storing poultry and game dishes. The learners demonstrate an understanding of preparing, presenting and storing meat dishes. The learners demonstrate an understanding of preparing, presenting and storing desserts. The learners demonstrate an understanding of entrepreneurship in the food industry.",
+   "performanceStandard": "The learners demonstrate fundamental skills in culinary arts. The learners prepare a variety of stocks, soup and sauces. The learners prepare a variety of appetizers. The learners prepare a variety of salads and dressings. The learners prepare and cook a variety of egg, cereal, and starch dishes. The learners prepare and cook a variety of vegetable dishes. The learners prepare and cook a variety of seafood, poultry, meat dishes and desserts. The learners collaborate to organize and manage a kitchenpreneur bazaar.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}
