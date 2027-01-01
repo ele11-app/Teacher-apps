@@ -109,7 +109,7 @@ function PacingPanel(props: {
                         onChange={(e) => props.onPerWeek(Number(e.target.value))}
                         aria-label="School days per week"
                     >
-                        {[3, 4, 5, 6].map((d) => (
+                        {[1, 2, 3, 4, 5, 6].map((d) => (
                             <option key={d} value={d}>
                                 {d}
                             </option>
@@ -464,7 +464,7 @@ export default function BowPanel(props: Props) {
                     <div className="flex items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
                         <div className="flex min-w-0 items-center gap-2 text-sm">
                             <FileText className="h-4 w-4 shrink-0 text-navy" />
-                            <span className="truncate font-medium text-stone-800">{mine ? bow.fileName + ': ' + mine.title : bow.fileName}</span>
+                            <span className="truncate font-medium text-stone-800">{bow.fileName}</span>
                             {bow.method && <span className="shrink-0 text-xs text-stone-500">({bow.method})</span>}
                         </div>
                         {mine && (
@@ -496,7 +496,7 @@ export default function BowPanel(props: Props) {
                             </span>
                         </div>
                     )}
-                    {mine && <p className="text-xs text-stone-600">Three-Term BoW from DepEd, last updated {mine.updated}. The days are estimated by ILAW from the weeks; change them if your class needs more or less time.</p>}
+                    {mine && <p className="text-xs text-stone-600">Three-Term BoW from DepEd, last updated {mine.updated}. {mine.note ? mine.note + ' ' : ''}{bow.entries.some((e) => e.days) ? 'The days are from DepEd.' : 'The days are estimated by ILAW; change them if your class needs more or less time.'}</p>}
                     {settled && !mine && props.saved === 'ok' && !confirmRemove && (
                         <p className="flex items-center gap-1.5 text-xs text-emerald-800">
                             <Check className="h-3.5 w-3.5 shrink-0" /> Saved on this device. It stays here, even after you close the app, until you tap Remove.

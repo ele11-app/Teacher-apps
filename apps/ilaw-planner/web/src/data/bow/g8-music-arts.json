@@ -1,0 +1,146 @@
+{
+ "id": "g8-music-arts",
+ "version": 1,
+ "grade": "Grade 8",
+ "areas": [
+  "Music and Arts",
+  "MAPEH"
+ ],
+ "title": "Music and Arts, Grade 8",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Music and Arts.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g8-music-arts-01",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts in Asia and their Cultural Influences",
+   "competency": "Explore the emerging popular performing and visual arts in selected Asian countries.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-02",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts in Asia and their Cultural Influences",
+   "competency": "Analyze the cultural influences, relationships, and characteristics (similarities and differences) of emerging and contemporary concepts, techniques, processes and/or practices in various Asian popular performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-03",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts in Asia and their Cultural Influences",
+   "competency": "Evaluate representative creative works based on concepts, techniques, processes, and/or practices of emerging and contemporary Asian popular performing and visual arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-04",
+   "period": "Term 1",
+   "topic": "Emerging Popular Music and Arts in Asia and their Cultural Influences",
+   "competency": "Integrate relevant concepts, techniques, processes, and/or practices of emerging and contemporary Asian popular performing and visual arts in the production of their creative work.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-music-arts-05",
+   "period": "Term 2",
+   "topic": "Conventional Significant Folk and /or Court Music and Arts of Asia",
+   "competency": "Explain the cultural meanings, artistic purposes, and aesthetic principles of significant folk and /or court Music and Arts of selected Asian countries in relation to their historical and social contexts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-06",
+   "period": "Term 2",
+   "topic": "Conventional Significant Folk and /or Court Music and Arts of Asia",
+   "competency": "Discuss the concepts, techniques, processes, and practices used in Asian folk and /or court Music and Arts, highlighting how these shape artistic form, function, and expression.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-07",
+   "period": "Term 2",
+   "topic": "Conventional Significant Folk and /or Court Music and Arts of Asia",
+   "competency": "Apply selected conventional and emerging concepts, techniques, and processes from Asian folk and /or court Music and Arts through guided creative activities.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-music-arts-08",
+   "period": "Term 2",
+   "topic": "Conventional Significant Folk and /or Court Music and Arts of Asia",
+   "competency": "Evaluate their own or others' skills in producing creative works based on selected conventional and emerging concepts, techniques, and processes from Asian folk and /or court Music and Arts.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-09",
+   "period": "Term 2",
+   "topic": "Conventional Significant Folk and /or Court Music and Arts of Asia",
+   "competency": "Produce an integrated creative work inspired by Asian folk and/or court Music and Arts using appropriate concepts, techniques, processes, and practices.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-music-arts-10",
+   "period": "Term 3",
+   "topic": "Integrative Creative Works of Selected Asian Music and Arts",
+   "competency": "Examine representative integrative creative works using relevant conventional and emerging concepts, techniques, processes, and/or practices in selected Asian performing and visual arts festivals/productions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-11",
+   "period": "Term 3",
+   "topic": "Integrative Creative Works of Selected Asian Music and Arts",
+   "competency": "Distinguish the cultural influences (e.g. geography, religion, entertainment, customs, and traditions) of selected Asian performing and visual arts festivals and productions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-12",
+   "period": "Term 3",
+   "topic": "Integrative Creative Works of Selected Asian Music and Arts",
+   "competency": "Assess their competency in the production of integrative creative work based on concepts, processes, techniques, and/or practices of selected Asian performing and visual arts festivals/productions.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-music-arts-13",
+   "period": "Term 3",
+   "topic": "Integrative Creative Works of Selected Asian Music and Arts",
+   "competency": "Integrate relevant conventional and emerging concepts, techniques, processes, and/or practices of selected Asian performing and visual arts festivals/productions in their creative works.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  }
+ ]
+}

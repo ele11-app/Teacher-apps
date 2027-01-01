@@ -945,7 +945,7 @@ export default function Generator({
     /** Use the DepEd BoW of this class; the one on this device (with the teacher's own days) when it is there. */
     const openDepedBow = (b: DepedBow, keepPick = false) => {
         const from = bowNow.current.id;
-        openDeped(b, loadBowById('deped-' + b.id))
+        openDeped(b, form.learningArea, loadBowById('deped-' + b.id))
             .then((next) => {
                 // The teacher went on to another BoW meanwhile.
                 if (bowNow.current.id !== from) return;
@@ -957,6 +957,17 @@ export default function Generator({
             })
             .catch(() => setToast('The Budget of Work could not be opened. Please try again.'));
     };
+    // Araling Panlipunan, Filipino and Values Education are taught in Filipino: so is their plan, and back to English for the
+    // next class. A language the teacher set by hand since the last class stays.
+    const lastClass = useRef({ grade: form.gradeLevel, area: form.learningArea, language: form.language });
+    const followLanguage = (grade: string, area: string) => {
+        const last = lastClass.current;
+        const inFilipino = (g: string, a: string) => depedFor(g, a).some((b) => b.language);
+        const [was, is] = [inFilipino(last.grade, last.area), inFilipino(grade, area)];
+        const language = form.language === last.language && was !== is ? (is ? 'Filipino' : 'English') : form.language;
+        lastClass.current = { grade, area, language };
+        if (language !== form.language) setFormState((f) => ({ ...f, language }));
+    };
     // Grade level and learning area chosen: its BoW opens by itself (the teacher's own saved one first, then DepEd's).
     useEffect(() => {
         const t = setTimeout(() => {
@@ -964,6 +975,7 @@ export default function Generator({
             const grade = form.gradeLevel;
             const area = form.learningArea;
             if (!grade || !area.trim()) return;
+            followLanguage(grade, area);
             const has = now.entries.length > 0 || !!now.rawText;
             if (has && sameClass(now.readFor, grade, area)) {
                 // A newer version of the same DepEd BoW came with the app.
@@ -975,6 +987,8 @@ export default function Generator({
             const found = depedFor(grade, area);
             if (saved && saved.id && !isDeped(saved.id)) switchBow(saved.id);
             else if (found.length === 1) openDepedBow(found[0]);
+            // Several for this class (TLE, MAPEH): the one the teacher used before.
+            else if (saved && depedById(saved.id)) openDepedBow(depedById(saved.id) as DepedBow);
             // The DepEd list of another class is not left under this one.
             else if (isDeped(now.id)) addBow();
         }, 500);

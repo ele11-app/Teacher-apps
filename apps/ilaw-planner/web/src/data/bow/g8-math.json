@@ -1,0 +1,523 @@
+{
+ "id": "g8-math",
+ "version": 1,
+ "grade": "Grade 8",
+ "areas": [
+  "Mathematics",
+  "Math"
+ ],
+ "title": "Mathematics, Grade 8",
+ "updated": "April 17, 2026",
+ "rows": [
+  {
+   "id": "g8-math-01",
+   "period": "Term 1, Week 1",
+   "topic": "Data and Probability",
+   "competency": "Determine measures of central tendency of ungrouped data.",
+   "contentStandard": "The learners should have knowledge and understanding of measures of central tendency of ungrouped data.",
+   "performanceStandard": "By the end of the term, the learners are able to determine measures of central tendency of ungrouped data and use the measures to draw conclusions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-02",
+   "period": "Term 1, Week 1",
+   "topic": "Data and Probability",
+   "competency": "Draw conclusions from statistical data using the measures of central tendency.",
+   "contentStandard": "The learners should have knowledge and understanding of measures of central tendency of ungrouped data.",
+   "performanceStandard": "By the end of the term, the learners are able to determine measures of central tendency of ungrouped data and use the measures to draw conclusions.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-03",
+   "period": "Term 1, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Model real-life situations using algebraic expressions.",
+   "contentStandard": "The learners should have knowledge and understanding of algebraic expressions and operations with monomials, binomials, and multinomials.",
+   "performanceStandard": "By the end of the term, the learners are able to add and subtract monomials, and multiply combinations of monomials, binomials, and multinomials.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-04",
+   "period": "Term 1, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Add and subtract simple monomials.",
+   "contentStandard": "The learners should have knowledge and understanding of algebraic expressions and operations with monomials, binomials, and multinomials.",
+   "performanceStandard": "By the end of the term, the learners are able to add and subtract monomials, and multiply combinations of monomials, binomials, and multinomials.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-05",
+   "period": "Term 1, Week 2",
+   "topic": "Number and Algebra",
+   "competency": "Multiply and divide simple monomials, leading to the derivation of the laws of exponents.",
+   "contentStandard": "The learners should have knowledge and understanding of algebraic expressions and operations with monomials, binomials, and multinomials.",
+   "performanceStandard": "By the end of the term, the learners are able to add and subtract monomials, and multiply combinations of monomials, binomials, and multinomials.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-06",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Number and Algebra",
+   "competency": "Multiply simple monomials and binomials with simple binomials and multinomials, using the distributive property with various techniques and models.",
+   "contentStandard": "The learners should have knowledge and understanding of algebraic expressions and operations with monomials, binomials, and multinomials.",
+   "performanceStandard": "By the end of the term, the learners are able to add and subtract monomials, and multiply combinations of monomials, binomials, and multinomials.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-07",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Number and Algebra",
+   "competency": "Use special product patterns to multiply binomials.",
+   "contentStandard": "The learners should have knowledge and understanding of special products for binomials, and factorization of polynomials.",
+   "performanceStandard": "By the end of the term, the learners are able to obtain special binomial products.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-08",
+   "period": "Term 1, Weeks 3-5",
+   "topic": "Number and Algebra",
+   "competency": "Completely factor different types of polynomials (polynomials with common monomial factor; difference of two squares; quadratic trinomials, including perfect square trinomials).",
+   "contentStandard": "The learners should have knowledge and understanding of special products for binomials, and factorization of polynomials.",
+   "performanceStandard": "By the end of the term, the learners are able to factorize different types of polynomials.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-09",
+   "period": "Term 1, Weeks 6-8",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving special products and factors of polynomials.",
+   "contentStandard": "The learners should have knowledge and understanding of special products for binomials, and factorization of polynomials.",
+   "performanceStandard": "By the end of the term, the learners are able to obtain special binomial products; factorize different types of polynomials.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-10",
+   "period": "Term 1, Weeks 6-8",
+   "topic": "Number and Algebra",
+   "competency": "Simplify rational algebraic expressions.",
+   "contentStandard": "The learners should have knowledge and understanding of rational algebraic expressions and equations.",
+   "performanceStandard": "By the end of the term, the learners are able to simplify, and operate with, rational algebraic expressions and solve simple rational algebraic equations.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-11",
+   "period": "Term 1, Weeks 6-8",
+   "topic": "Number and Algebra",
+   "competency": "Perform operations on rational algebraic expressions.",
+   "contentStandard": "The learners should have knowledge and understanding of rational algebraic expressions and equations.",
+   "performanceStandard": "By the end of the term, the learners are able to simplify, and operate with, rational algebraic expressions and solve simple rational algebraic equations.",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-12",
+   "period": "Term 1, Weeks 6-8",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving simple rational algebraic equations (using cross-multiplication).",
+   "contentStandard": "The learners should have knowledge and understanding of rational algebraic expressions and equations.",
+   "performanceStandard": "By the end of the term, the learners are able to simplify, and operate with, rational algebraic expressions and solve simple rational algebraic equations.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-13",
+   "period": "Term 1, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Formulate the rule for finding the next term in a sequence by looking for patterns.",
+   "contentStandard": "The learners should have knowledge and understanding of rules for obtaining terms in sequences.",
+   "performanceStandard": "By the end of the term, the learners are able to obtain the rule for finding the next term in a sequence.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-14",
+   "period": "Term 1, Week 9",
+   "topic": "Number and Algebra",
+   "competency": "Illustrate and describe the Cartesian coordinate plane.",
+   "contentStandard": "The learners should have knowledge and understanding of plotting points, and finding distance and the midpoint of line segments on the Cartesian coordinate plane.",
+   "performanceStandard": "By the end of the term, the learners are able to plot points, find the distance between two points, and find the midpoint of line segments, on the Cartesian coordinate plane.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-15",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Plot points on the Cartesian coordinate plane and determine the coordinates of a point on the plane.",
+   "contentStandard": "The learners should have knowledge and understanding of plotting points, and finding distance and the midpoint of line segments on the Cartesian coordinate plane.",
+   "performanceStandard": "By the end of the term, the learners are able to plot points, find the distance between two points, and find the midpoint of line segments, on the Cartesian coordinate plane.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-16",
+   "period": "Term 1, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving distance between two points and midpoint of a line segment on the Cartesian coordinate plane.",
+   "contentStandard": "The learners should have knowledge and understanding of plotting points, and finding distance and the midpoint of line segments on the Cartesian coordinate plane.",
+   "performanceStandard": "By the end of the term, the learners are able to plot points, find the distance between two points, and find the midpoint of line segments, on the Cartesian coordinate plane.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-17",
+   "period": "Term 2, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Explore inductively the volume of pyramids other than square and rectangular pyramids.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of pyramids (other than square and rectangular pyramids), cones, and spheres.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of pyramids other than square and rectangular pyramids, and the volumes of cones and spheres.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-18",
+   "period": "Term 2, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the volume of pyramids other than square and rectangular pyramids.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of pyramids (other than square and rectangular pyramids), cones, and spheres.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of pyramids other than square and rectangular pyramids, and the volumes of cones and spheres.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-19",
+   "period": "Term 2, Week 1",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the volume of pyramids.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of pyramids (other than square and rectangular pyramids), cones, and spheres.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of pyramids other than square and rectangular pyramids, and the volumes of cones and spheres.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-20",
+   "period": "Term 2, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Explore inductively the volumes of cones and spheres, leading to their formulas.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of pyramids (other than square and rectangular pyramids), cones, and spheres.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of pyramids other than square and rectangular pyramids, and the volumes of cones and spheres.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-21",
+   "period": "Term 2, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Find the volumes of cones and spheres.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of pyramids (other than square and rectangular pyramids), cones, and spheres.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of pyramids other than square and rectangular pyramids, and the volumes of cones and spheres.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-22",
+   "period": "Term 2, Week 2",
+   "topic": "Measurement and Geometry",
+   "competency": "Solve problems involving the volume of cones and spheres.",
+   "contentStandard": "The learners should have knowledge and understanding of volume of pyramids (other than square and rectangular pyramids), cones, and spheres.",
+   "performanceStandard": "By the end of the term, the learners are able to find the volume of pyramids other than square and rectangular pyramids, and the volumes of cones and spheres.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-23",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Apply the Pythagorean Theorem in finding the missing side of a right triangle, and its converse in classifying triangles.",
+   "contentStandard": "The learners should have knowledge and understanding of the Pythagorean Theorem.",
+   "performanceStandard": "By the end of the term, the learners are able to use the Pythagorean theorem to find sides in right triangles and its converse to classify triangles.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-24",
+   "period": "Term 2, Week 3",
+   "topic": "Measurement and Geometry",
+   "competency": "Apply the triangle inequality theorems to establish results for angles and sides in triangles.",
+   "contentStandard": "The learners should have knowledge and understanding of triangle inequality theorems.",
+   "performanceStandard": "By the end of the term, the learners are able to use the triangle inequality theorems to establish results for angles and sides in triangles.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-25",
+   "period": "Term 2, Week 4",
+   "topic": "Number and Algebra",
+   "competency": "Solve financial problems involving: (a) earning money; (b) profit and loss; (c) buying amounts of products that represent the best value ('best buys'); (d) buying on terms ('instalment plan').",
+   "contentStandard": "The learners should have knowledge and understanding of earning money, profit and loss, 'best buys', buying on terms.",
+   "performanceStandard": "By the end of the term, the learners are able to solve financial problems involving earning money, profit and loss, \"best buys,\" and buying on terms.",
+   "estimate": 5,
+   "why": "needs practice or a product, in parts"
+  },
+  {
+   "id": "g8-math-26",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Solve linear equations in one variable.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in one variable.",
+   "performanceStandard": "By the end of the term, the learners are able to solve linear equations and linear inequalities in one variable.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-27",
+   "period": "Term 2, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems (e.g., number problems, geometry problems, and money problems) involving linear equations in one variable.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in one variable.",
+   "performanceStandard": "By the end of the term, the learners are able to solve linear equations and linear inequalities in one variable.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-28",
+   "period": "Term 2, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Solve linear inequalities in one variable.",
+   "contentStandard": "The learners should have knowledge and understanding of linear inequalities in one variable and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to solve linear equations and linear inequalities in one variable.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-29",
+   "period": "Term 2, Week 6",
+   "topic": "Number and Algebra",
+   "competency": "Graph on a number line the solution of linear inequalities in one variable.",
+   "contentStandard": "The learners should have knowledge and understanding of linear inequalities in one variable and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to graph linear inequalities in one variable.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-30",
+   "period": "Term 2, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving linear inequalities in one variable.",
+   "contentStandard": "The learners should have knowledge and understanding of linear inequalities in one variable and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to solve linear equations and linear inequalities in one variable.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-31",
+   "period": "Term 2, Week 7",
+   "topic": "Number and Algebra",
+   "competency": "Describe a linear equation in two variables and express its solution using ordered pairs.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in two variables and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to graph linear equations in two variables.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-math-32",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Number and Algebra",
+   "competency": "Define and determine the slope and intercepts of a line.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in two variables and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to graph linear equations in two variables.",
+   "estimate": 3,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-math-33",
+   "period": "Term 2, Weeks 8-9",
+   "topic": "Number and Algebra",
+   "competency": "Find the equation of a line given: (a) two points; (b) the slope and a point; (c) the slope and y-intercept; (d) the x– and y– intercepts.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in two variables and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to graph linear equations in two variables.",
+   "estimate": 7,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g8-math-34",
+   "period": "Term 2, Week 10",
+   "topic": "Number and Algebra",
+   "competency": "Sketch the graph (straight line) of a linear equation given: (a) any two points on the line; (b) the x– and y– intercepts; (c) the slope and a point on the line.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in two variables and their graphs.",
+   "performanceStandard": "By the end of the term, the learners are able to graph linear equations in two variables.",
+   "estimate": 5,
+   "why": "explains or discusses, in parts"
+  },
+  {
+   "id": "g8-math-35",
+   "period": "Term 3, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Define and illustrate a system of linear equations in two variables.",
+   "contentStandard": "The learners should have knowledge and understanding of systems of linear equations in two variables.",
+   "performanceStandard": "By the end of the term, the learners are able to solve a system of linear equations graphically and algebraically.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-math-36",
+   "period": "Term 3, Week 1",
+   "topic": "Number and Algebra",
+   "competency": "Solve a system of linear equations (with integer solutions) by graphing.",
+   "contentStandard": "The learners should have knowledge and understanding of linear equations in two variables and their graphs; systems of linear equations in two variables.",
+   "performanceStandard": "By the end of the term, the learners are able to graph linear equations in two variables; solve a system of linear equations graphically and algebraically.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-37",
+   "period": "Term 3, Weeks 2-4",
+   "topic": "Number and Algebra",
+   "competency": "Classify the types of systems of linear equations based on the number of solutions.",
+   "contentStandard": "The learners should have knowledge and understanding of systems of linear equations in two variables.",
+   "performanceStandard": "By the end of the term, the learners are able to solve a system of linear equations graphically and algebraically.",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-38",
+   "period": "Term 3, Weeks 2-4",
+   "topic": "Number and Algebra",
+   "competency": "Solve algebraically a system of linear equations in two variables.",
+   "contentStandard": "The learners should have knowledge and understanding of systems of linear equations in two variables.",
+   "performanceStandard": "By the end of the term, the learners are able to solve a system of linear equations graphically and algebraically.",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-39",
+   "period": "Term 3, Weeks 2-4",
+   "topic": "Number and Algebra",
+   "competency": "Solve problems involving systems of linear equations in two variables.",
+   "contentStandard": "The learners should have knowledge and understanding of systems of linear equations in two variables.",
+   "performanceStandard": "By the end of the term, the learners are able to solve a system of linear equations graphically and algebraically.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-40",
+   "period": "Term 3, Week 5",
+   "topic": "Number and Algebra",
+   "competency": "Recognize and solve problems involving linear inequalities in two variables.",
+   "contentStandard": "The learners should have knowledge and understanding of linear inequalities in two variables.",
+   "performanceStandard": "By the end of the term, the learners are able to use linear inequalities in two variables in the solution of problems.",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-41",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Calculate the measures of variability (range, mean deviation, and standard deviation) for ungrouped data.",
+   "contentStandard": "The learners should have knowledge and understanding of measures of variability for ungrouped data.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate measures of variability for ungrouped data.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-42",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Draw conclusions from statistical data using the measures of variability.",
+   "contentStandard": "The learners should have knowledge and understanding of measures of variability for ungrouped data.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate measures of variability for ungrouped data.",
+   "estimate": 1,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-43",
+   "period": "Term 3, Week 6",
+   "topic": "Data and Probability",
+   "competency": "Investigate, interpret, and analyze graphs from primary data (e.g., examination scores).",
+   "contentStandard": "The learners should have knowledge and understanding of interpretation and analysis of graphs from primary and secondary data.",
+   "performanceStandard": "By the end of the term, the learners are able to interpret and analyze graphs from primary and secondary data.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-44",
+   "period": "Term 3, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Investigate, interpret, and analyze graphs from secondary data.",
+   "contentStandard": "The learners should have knowledge and understanding of interpretation and analysis of graphs from primary and secondary data.",
+   "performanceStandard": "By the end of the term, the learners are able to interpret and analyze graphs from primary and secondary data.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-45",
+   "period": "Term 3, Week 7",
+   "topic": "Data and Probability",
+   "competency": "Differentiate theoretical from experimental probability by conducting an experiment or an investigation.",
+   "contentStandard": "The learners should have knowledge and understanding of experimental and theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate the probability of a single event and the probability of simple combined events.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-46",
+   "period": "Term 3, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Describe the sample space of an experiment.",
+   "contentStandard": "The learners should have knowledge and understanding of experimental and theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the number of possible outcomes of an experiment using the Fundamental Counting Principle.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-47",
+   "period": "Term 3, Week 8",
+   "topic": "Data and Probability",
+   "competency": "Use the Fundamental Counting Principle to determine the number of possible outcomes of an experiment.",
+   "contentStandard": "The learners should have knowledge and understanding of the Fundamental Counting Principle.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the number of possible outcomes of an experiment using the Fundamental Counting Principle.",
+   "estimate": 2,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-math-48",
+   "period": "Term 3, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Calculate the theoretical probability of a single event by listing all possible outcomes.",
+   "contentStandard": "The learners should have knowledge and understanding of experimental and theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate the probability of a single event and the probability of simple combined events.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-49",
+   "period": "Term 3, Week 9",
+   "topic": "Data and Probability",
+   "competency": "Describe probability as a measure of the chance of an event occurring.",
+   "contentStandard": "The learners should have knowledge and understanding of experimental and theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate the probability of a single event and the probability of simple combined events.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-math-50",
+   "period": "Term 3, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Calculate the probability of simple combined events by listing, or by possibility diagrams or tree diagrams.",
+   "contentStandard": "The learners should have knowledge and understanding of experimental and theoretical probability.",
+   "performanceStandard": "By the end of the term, the learners are able to calculate the probability of a single event and the probability of simple combined events.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-math-51",
+   "period": "Term 3, Week 10",
+   "topic": "Data and Probability",
+   "competency": "Solve problems involving experimental probability and/or theoretical probability using the Fundamental Counting Principle.",
+   "contentStandard": "The learners should have knowledge and understanding of experimental and theoretical probability; the Fundamental Counting Principle.",
+   "performanceStandard": "By the end of the term, the learners are able to determine the number of possible outcomes of an experiment using the Fundamental Counting Principle; calculate the probability of a single event and the probability of simple combined events.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  }
+ ]
+}

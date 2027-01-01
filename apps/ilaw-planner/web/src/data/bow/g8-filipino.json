@@ -1,0 +1,665 @@
+{
+ "id": "g8-filipino",
+ "version": 1,
+ "grade": "Grade 8",
+ "areas": [
+  "Filipino"
+ ],
+ "title": "Filipino, Grade 8",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+ "language": "Filipino",
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g8-filipino-01",
+   "period": "Term 1",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Panahon ng Propaganda at Himagsikan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-02",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Natutukoy ang mahahalagang elemento (persona, sukat at tugma, talinghaga at estilo) at detalye (paksa, nilalaman at kaisipan) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-03",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Naipaliliwanag ang nakapaloob na pahiwatig, simbolo, talinghaga, at larawang-diwa/ imahen sa tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-04",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (sukat, tono, tugma, at talinghaga) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-05",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Natutukoy ang mahahalagang elemento (paksa, anyo, kaisipan, damdamin, himig at estilo) at detalye sa sanaysay.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-06",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (anyo, damdamin, himig at wika) ng sanaysay.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-07",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Naiuugnay ang mahahalagang kaisipan sa tula at/o sanaysay batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-08",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa tula at/o sanaysay batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-09",
+   "period": "Term 1",
+   "topic": "Mga Akda sa Panahon ng Propaganda at Himagsikan: Tula, Sanaysay",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa tula at/o sanaysay batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-10",
+   "period": "Term 1",
+   "topic": "Tekstong persweysib (adbertisment, sanaysay, talumpati, editoryal at rebyu ng aklat)",
+   "competency": "Natutukoy ang paksa, layon, at ideya sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-11",
+   "period": "Term 1",
+   "topic": "Tekstong persweysib (adbertisment, sanaysay, talumpati, editoryal at rebyu ng aklat)",
+   "competency": "Nakapagtatala ng mahahalagang impormasyon (pagtukoy sa ideya, paglalarawan ng sipi, paggalugad sa iba pang detalye, pag-aanalisa, at pagtataya ng mga mapanghikayat na salita at pahayag).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-12",
+   "period": "Term 1",
+   "topic": "Tekstong persweysib (adbertisment, sanaysay, talumpati, editoryal at rebyu ng aklat)",
+   "competency": "Naibabalangkas ang mahahalagang detalye at ideya mula sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-13",
+   "period": "Term 1",
+   "topic": "Tekstong persweysib (adbertisment, sanaysay, talumpati, editoryal at rebyu ng aklat)",
+   "competency": "Naipaliliwanag ang mahahalagang ideya at detalye gamit ang diksyon, estilo, transisyonal at kohesiyong gramatikal kaangkupan ng salita at ideya na nais iparating sa mambabasa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-14",
+   "period": "Term 1",
+   "topic": "Tekstong persweysib (adbertisment, sanaysay, talumpati, editoryal at rebyu ng aklat)",
+   "competency": "Nasusuri ang tekstong persweysib batay sa estruktura nito (punto, ebidensya, at analisis).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-15",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal (video o animasyon)",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-16",
+   "period": "Term 1",
+   "topic": "Mga tekstong biswal (video o animasyon)",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (panitikan at persweysib).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-17",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng sanaysay tungkol sa Kalinangang Pilipino mula sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan (Nakabubuo ng burador ng sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-18",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagtatala ng mga detalye tungkol sa binasang sanaysay (Nakabubuo ng burador ng sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-19",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakasusulat ng panimulang iskrip batay sa haba at frame ng gagawing video o animasyon (Nakabubuo ng burador ng sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-20",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng burador ng sanaysay na may paglalapat ng mga elementong biswal sa ilustrasyon na gagamitin sa video o animasyon (Nakabubuo ng burador ng sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-21",
+   "period": "Term 1",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nabuong proseso sa paglikha ng burador ng sanaysay sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo (pag-uulat), at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Propaganda hanggang sa Panahon ng Himagsikan at tekstong impormasyonal (persweysib) para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng burador ng sanaysay tungkol sa Kalinangang Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-22",
+   "period": "Term 2",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos hanggang sa Pananakop ng Hapon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-23",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay na tuon sa tunggalian) at detalye sa tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-24",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing) at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa binasang tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-25",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (bisa ng salita, pahiwatig, idyomatikong pahayag, estilo) ng tuluyan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-26",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Natutukoy ang mahahalagang elemento (persona, sukat at tugma, talinghaga at estilo) at detalye (paksa, nilalaman at kaisipan) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-27",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Naipaliliwanag ang nakapaloob na pahiwatig, simbolo, talinghaga, at larawang-diwa/ imahen sa tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-28",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Nasusuri ang mga elementong panlingguwistika (sukat, tono, tugma, at talinghaga) ng tula.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-29",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Naiuugnay ang mahahalagang kaisipan sa tula at/o tuluyan batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-30",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa tula at/o tuluyan batay sa konteksto ng panahon, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-31",
+   "period": "Term 2",
+   "topic": "Mga Akda sa Panahon ng Pananakop ng Estados Unidos: Mga dulang makabayan, Mga rehiyonal na akdang pampanitikan; Mga Akda sa Panahon ng Pananakop ng Hapon: Tanaga, Haiku, Tanka",
+   "competency": "Nasusuri ang kultural na elemento (simbolo, wika, norms, pagpapahalaga at arketipo) na nakapaloob sa tula at/o tuluyan batay sa konteksto ng panahon.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-32",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan (editoryal)",
+   "competency": "Natutukoy ang paksa, layon, at ideya sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-33",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan (editoryal)",
+   "competency": "Naiisa-isa ang mga platform at katangian ng mga tekstong pampahayagan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-34",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan (editoryal)",
+   "competency": "Nakapagtatala ng mahahalagang impormasyon (gaya ng narinig at direktang sinabi mula sa interbyu, direktang sipi mula sa nabasa, paraphrasing sa mga mahahalagang detalye at ideya mula sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-35",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan (editoryal)",
+   "competency": "Naipaliliwanag ang mahahalagang ideya at detalye gamit ang diksyon, estilo, transisyonal at kohesiyong gramatikal at kaangkupan ng salita at ideya na nais iparating sa mambabasa, kritisismo, interpretasyon, panghikayat at papuri.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-36",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan (editoryal)",
+   "competency": "Natutukoy ang paraan ng pagtutumbas at/o panghihiram ng salita at pahayag sa teksto.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 1,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-37",
+   "period": "Term 2",
+   "topic": "Tekstong pampahayagan (editoryal)",
+   "competency": "Nasusuri ang tekstong pampahayagan (editoryal) batay sa estruktura at katangian nito.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-38",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal (video o animasyon)",
+   "competency": "Naipaliliwanag ang mga elemento ng tekstong biswal.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-39",
+   "period": "Term 2",
+   "topic": "Mga tekstong biswal (video o animasyon)",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng teksto (panitikan at persweysib).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-40",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng karagdagang detalye tungkol sa Kalinangang Pilipino sa Panahon ng Pananakop ng Estados Unidos hanggang sa Panahon ng Pananakop ng Hapon para sa burador ng sanaysay (Nakabubuo ng pinal na sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-41",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagpaplano ng visual representation at audio na gagamitin sa video o animasyon (Nakabubuo ng pinal na sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-42",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabalangkas ang mga tiyak na dayalog, caption at sound sa video o animasyon (Nakabubuo ng pinal na sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-43",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nailalapat ang mga elemento ng video o animasyon sa pagbuo ng multimodal (Nakabubuo ng pinal na sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-44",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakabubuo ng inisyal na video o animasyon ng isang sanaysay (Nakabubuo ng pinal na sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-45",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagsasagawa ng pinal na pagdisenyo/ pag-aanyo ng video o animasyon ng sanaysay batay sa elemento nito (Nakabubuo ng pinal na sanaysay sa pamamagitan ng tekstong multimodal (gaya ng video o animasyon)).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-46",
+   "period": "Term 2",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nilikhang tekstong multimodal (pinal na sanaysay na nasa anyong video o animasyon) sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo (pag-uulat), at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng mga tekstong pampanitikan sa Panahon ng Pananakop ng Estados Unidos at Hapon at tekstong impormasyonal (persweysib) at editoryal para sa pagpapahalaga sa sariling kalinangan, at pagbuo ng mga teksto sa iba't ibang paraan (multimodal) para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakabubuo ng pinal na sanaysay tungkol sa Kalinangan Pilipino sa anyong video o animasyon na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-47",
+   "period": "Term 3",
+   "topic": "Kaligirang pangkasaysayan",
+   "competency": "Naiisa-isa ang mahahalagang pangyayari sa kaligirang pangkasaysayan ng Obra Maestra – Florante at Laura.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-48",
+   "period": "Term 3",
+   "topic": "Florante at Laura",
+   "competency": "Nasusuri ang mga kaugnay na impormasyon hinggil sa Obrang Maestra – Florante at Laura. Talambuhay ng May-akda; Apat na Himagsik ni Balagtas; Kay Selya; Sa Babasa Nito.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-49",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Natutukoy ang mahahalagang elemento (tauhan, tagpuan, banghay, na tuon sa tunggalian) at detalye sa Florante at Laura.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-50",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Naipaliliwanag ang banghay (gaya ng pagkakasunod-sunod ng pangyayari; pagyuyugto ng mga pangyayari (foreshadowing), pagkakahanay ng mga pangyayari (parallelism and simultaneity), at pagbabalik-tanaw sa mga pangyayari (in medias res), mensahe, pahiwatig at kaisipan sa Florante at Laura.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-51",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Naiuugnay ang mahahalagang kaisipan ng Florante at Laura batay sa sariling pananaw, moral, katangian at karanasan ng tao.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-52",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Nasusuri ang mahahalagang pangyayari ng teksto (tuluyan) batay sa konteksto ng panahon, sosyo-kultural, lunan, at may-akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-53",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Nasusuri ang mga elementong panlingguwistika sa Florante at Laura (sukat, tugma, talinghaga at estilo).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-54",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Nakapaghahambing ng mga tekstong hawig sa Florante at Laura at iba pang awit na nasusulat sa Pilipinas at sa ibang bansa.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-55",
+   "period": "Term 3",
+   "topic": "Obra – Florante at Laura: Saknong 1-68, Saknong 69-172, Saknong 173-257, Saknong 258-399",
+   "competency": "Naipahahayag ang sariling saloobin, pananaw at damdamin tungkol sa ilang napapanahong isyu kaugnay ng mga usaping tinalakay sa akda.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-56",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal sa Florante at Laura",
+   "competency": "Naipaliliwanag ang kahulugan ng tekstong biswal (gaya ng alegorya sa Florante at Laura: puno ng higuera, mababangis na hayop, gubat na mapanglaw at kasuotan ng mga piling tauhan sa Obra Maestra-Florante at Laura.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-57",
+   "period": "Term 3",
+   "topic": "Mga tekstong biswal sa Florante at Laura",
+   "competency": "Naiuugnay ang mga elemento ng tekstong biswal sa pag-unawa ng Obra Maestra-Florante at Laura.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-58",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapipili ng angkop na mga salita (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-filipino-59",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakasusulat ng burador ng tula para sa spoken word poetry (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-60",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nagagamit ang matalinghagang salita at elemento ng tula sa pagbuo ng spoken word poetry (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-61",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nairerebisa ang piyesa para sa spoken word poetry (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-62",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naisasapinal ang nagawang spoken word poetry (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-filipino-63",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapaghahanda ng pagtatanghal ng isang spoken word poetry (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-64",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Nakapagsasagawa ng pagtatanghal ng isang spoken word poetry (Nakabubuo ng tula para sa pagtatanghal ng isang spoken word poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng kalinangang Pilipino).",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 3,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-filipino-65",
+   "period": "Term 3",
+   "topic": "Paglikha at presentasyon ng tekstong multimodal",
+   "competency": "Naibabahagi ang nilikhang tekstong multimodal (spoken word poetry) sa napiling platform na isinasaalang-alang ang kasanayang komunikatibo, at etikal na kasanayan at pananagutan.",
+   "contentStandard": "Naipamamalas ng mga mag-aaral ang kasanayang komunikatibo, pagiging malikhain, at kritikal na pag-unawa at pagsusuri ng Obra Maestra – Florante at Laura para sa pagpapahalaga sa sariling kalinangan at pagbuo ng mga teksto sa iba't ibang paraan para sa tiyak na layunin, pagpapakahulugan, at target na babasa o awdiyens.",
+   "performanceStandard": "Nakalilikha ang mag-aaral ng spoken poetry na nagtatampok sa Apat na Himagsik ni Balagtas na maiuugnay sa panunumbalik ng Kalinangang Pilipino na isinasaalang-alang ang mga elemento ng biswal at multimodal na may paglalapat ng kasanayang komunikatibo at etikal na kasanayan at pananagutan.",
+   "estimate": 2,
+   "why": "explains or discusses"
+  }
+ ]
+}

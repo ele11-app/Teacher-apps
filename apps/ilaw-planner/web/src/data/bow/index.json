@@ -1,1 +1,117 @@
-[{ "id": "g8-science", "version": 1, "grade": "Grade 8", "area": "Science", "title": "Science, Grade 8", "updated": "April 8, 2026" }]
+[
+ {
+  "id": "g8-science",
+  "version": 2,
+  "grade": "Grade 8",
+  "areas": [
+   "Science"
+  ],
+  "title": "Science, Grade 8",
+  "updated": "April 8, 2026"
+ },
+ {
+  "id": "g8-math",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Mathematics",
+   "Math"
+  ],
+  "title": "Mathematics, Grade 8",
+  "updated": "April 17, 2026"
+ },
+ {
+  "id": "g8-ap",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Araling Panlipunan",
+   "AP"
+  ],
+  "title": "Araling Panlipunan, Grade 8",
+  "updated": "April 8, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g8-values",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Values Education",
+   "Edukasyon sa Pagpapakatao",
+   "ESP"
+  ],
+  "title": "Values Education, Grade 8",
+  "updated": "April 10, 2026",
+  "language": "Filipino"
+ },
+ {
+  "id": "g8-tle",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "TLE Grade 8: AFA, FCS, IA",
+  "updated": "April 7, 2026"
+ },
+ {
+  "id": "g8-tle-ict",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Technology and Livelihood Education (TLE)",
+   "TLE"
+  ],
+  "title": "TLE Grade 8: ICT",
+  "updated": "April 7, 2026"
+ },
+ {
+  "id": "g8-music-arts",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Music and Arts",
+   "MAPEH"
+  ],
+  "title": "Music and Arts, Grade 8",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Music and Arts."
+ },
+ {
+  "id": "g8-pe-health",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Physical Education and Health",
+   "MAPEH"
+  ],
+  "title": "Physical Education and Health, Grade 8",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: two days a week are for Physical Education and Health."
+ },
+ {
+  "id": "g8-filipino",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "Filipino"
+  ],
+  "title": "Filipino, Grade 8",
+  "updated": "April 17, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week.",
+  "language": "Filipino"
+ },
+ {
+  "id": "g8-english",
+  "version": 1,
+  "grade": "Grade 8",
+  "areas": [
+   "English"
+  ],
+  "title": "English, Grade 8",
+  "updated": "April 23, 2026",
+  "note": "DepEd gives no weeks: teachers group the competencies for each week."
+ }
+]

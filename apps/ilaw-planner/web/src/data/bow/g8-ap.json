@@ -1,0 +1,264 @@
+{
+ "id": "g8-ap",
+ "version": 1,
+ "grade": "Grade 8",
+ "areas": [
+  "Araling Panlipunan",
+  "AP"
+ ],
+ "title": "Araling Panlipunan, Grade 8",
+ "updated": "April 8, 2026",
+ "language": "Filipino",
+ "rows": [
+  {
+   "id": "g8-ap-01",
+   "period": "Term 1, Week 1",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Nailalarawan ang katangiang pisikal ng daigdig at implikasyon nito sa pamumuhay ng mga tao.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-ap-02",
+   "period": "Term 1, Week 2",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Nasusuri ang kalagayang heograpikal ng mga sinaunang kabihasnan sa Asya at iba pang bahagi ng daigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-03",
+   "period": "Term 1, Week 3",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Napatutunayan ang kahalagahan ng pakikipag-ugnayan ng mga tao sa pag-unlad ng mga kabihasnan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-04",
+   "period": "Term 1, Week 4",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Natataya ang epekto ng estrukturang panlipunan sa pag-unlad ng pamumuhay ng tao.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-05",
+   "period": "Term 1, Week 5",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Naipaliliwanag ang papel ng relihiyon at ibang paniniwala sa paghubog sa pagkakakilanlang kultural ng tao.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-06",
+   "period": "Term 1, Week 6",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Napahahalagahan ang interaksiyon ng tao sa kaniyang kapaligiran.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-07",
+   "period": "Term 1, Week 7",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Natatalakay ang mahahalagang pangyayari noong ika-15 at ika-16 siglo bago ang panahon ng paggalugad ng mga lupain.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-08",
+   "period": "Term 1, Weeks 8-9",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Nasusuri ang mga pangyayari at kinahinatnan ng paggalugad at kolonyalismo ng mga Europeo sa mga bagong lupain sa America.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-09",
+   "period": "Term 1, Week 10",
+   "topic": "Heograpiya, Sinaunang Kabihasnan, at Panahon ng Paggalugad",
+   "competency": "Nasusuri ang mga naging unang tugon ng mga Asyano sa panahon ng paggalugad at kolonyalismo.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa interaksiyon ng tao sa kaniyang kapaligiran na nagbigay-daan sa mga sinaunang kabihasnan at ang naging tugon sa panahon ng paggalugad at unang yugto ng kolonyalismo.",
+   "performanceStandard": "Nakagagawa ng presentasyon na nagpapatunay ng kahalagahan ng interaksiyon ng tao at kapaligiran mula sa mga sinaunang kabihasnan hanggang sa panahon ng paggalugad.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-10",
+   "period": "Term 2, Weeks 1-2",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Nasusuri ang imperyalismong Europeo at Japan sa Asya at Africa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-11",
+   "period": "Term 2, Week 3",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Naiuugnay ang Enlightenment at Rebolusyong Amerikano sa paglinang ng nasyonalismo at pagkabansa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-12",
+   "period": "Term 2, Week 4",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Nasusuri ang mahahalagang pangyayari sa panahon ng Rebolusyong Pranses at pagtatag ng mga bansang estado.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-13",
+   "period": "Term 2, Week 5",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Nasusuri ang naging tugon ng ilang bansa sa Asya, Africa at Latin America sa imperyalismong Europeo.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-14",
+   "period": "Term 2, Weeks 6-7",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Natatalakay ang mga sanhi, pangyayari, at pagbabagong dulot ng Unang Digmaang Pandaigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-15",
+   "period": "Term 2, Week 8",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Nabibigyang katuwiran ang naging tugon ng mga bansa sa pagharap sa iba't ibang suliranin pagkaraan ng digmaan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-16",
+   "period": "Term 2, Week 9",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Nasusuri ang ideolohiyang totalitaryanismo bilang banta sa demokratikong pamamahala.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-17",
+   "period": "Term 2, Week 10",
+   "topic": "Imperyalismo, Rebolusyon, at mga Digmaang Pandaigdig",
+   "competency": "Natataya ang mga sanhi, pangyayari, at pagbabagong dulot ng Ikalawang Digmaang Pandaigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa hamon ng imperyalismo, mga rebolusyong nagpatatag ng nasyonalismo, at ang mga isyung pampolitika noong Unang at Ikalawang Digmaang Pandaigdig na humubog sa daigdig.",
+   "performanceStandard": "Nakabubuo ng mungkahing solusyon sa mga napapanahong isyung may kaugnayan sa nasyonalismo at pagkabansa, batay sa mga aral ng mga rebolusyon at digmaang pandaigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-18",
+   "period": "Term 3, Weeks 1-2",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Naipaliliwanag ang mga pangyayaring nagbigay-daan sa Cold War at ang mga tunggaliang dulot nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-19",
+   "period": "Term 3, Week 3",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Nasusuri ang epekto ng Cold War sa Asya at Africa.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-20",
+   "period": "Term 3, Week 4",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Natataya ang kalagayan ng daigdig sa pagwawakas ng Cold War.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-21",
+   "period": "Term 3, Week 5",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Napahahalagahan ang bahaging ginampanan ng iba't ibang kilusan sa pagtaguyod ng demokratikong lipunan.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-22",
+   "period": "Term 3, Week 6",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Nailalarawan ang United Nations at ang Pilipinas bilang kasapi nito.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 5,
+   "why": "identifies or describes"
+  },
+  {
+   "id": "g8-ap-23",
+   "period": "Term 3, Week 7",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Nasusuri ang mga isyung panlipunan na kinakaharap ng daigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-24",
+   "period": "Term 3, Weeks 8-9",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Nasusuri ang mga isyung pampolitika, pangkabuhayan, at pangkalikasang kinakaharap ng daigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 10,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-ap-25",
+   "period": "Term 3, Week 10",
+   "topic": "Cold War, Mga Kilusan, at Ugnayang Pandaigdig",
+   "competency": "Napahahalagahan ang pagiging mapanagutang mamamayan ng daigdig.",
+   "contentStandard": "Naipamamalas ang pag-unawa sa mga adhikain ng mga kilusang demokratiko, epekto ng Cold War, at kontribusyon ng mga pandaigdigang samahan upang matugunan ang mga napapanahong isyu ng daigdig.",
+   "performanceStandard": "Nakagagawa ng pananaliksik na nakapagtataya sa mga napapanahong isyu sa komunidad na nagpapakita ng pagtugon bilang mapanagutang mamamayan ng bansa at daigdig.",
+   "estimate": 5,
+   "why": "explains or discusses"
+  }
+ ]
+}

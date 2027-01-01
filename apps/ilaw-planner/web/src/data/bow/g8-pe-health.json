@@ -1,0 +1,172 @@
+{
+ "id": "g8-pe-health",
+ "version": 1,
+ "grade": "Grade 8",
+ "areas": [
+  "Physical Education and Health",
+  "MAPEH"
+ ],
+ "title": "Physical Education and Health, Grade 8",
+ "updated": "April 17, 2026",
+ "note": "DepEd gives no weeks: two days a week are for Physical Education and Health.",
+ "daysPerWeek": 2,
+ "termWeeks": 10,
+ "rows": [
+  {
+   "id": "g8-pe-health-01",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Explain the importance of values in building a healthy and positive sexuality and preventing gender-based issues.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-02",
+   "period": "Term 1",
+   "topic": "Health",
+   "competency": "Discuss sexually transmitted infections and their preventive measures.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-03",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Perform physical activities by applying principles and concepts of striking/fielding games to solve tactical problems for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Striking/ Fielding Games: Baseball, Cricket, Softball, Choctaw stickball and/or Kickball",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-pe-health-04",
+   "period": "Term 1",
+   "topic": "Physical Education",
+   "competency": "Execute appropriate skills of sports and the required fitness abilities of chosen striking/fielding games in responding to tactical problems.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Striking/ Fielding Games: Baseball, Cricket, Softball, Choctaw stickball and/or Kickball",
+   "estimate": 6,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-pe-health-05",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Discuss the characteristics of friendships, long-term commitments, marriage, and parenting.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-06",
+   "period": "Term 2",
+   "topic": "Health",
+   "competency": "Evaluate the various ways to show affection in relationships.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-07",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Demonstrate effective self-regulation skills to avoid inappropriate or non-consensual physical contact in all physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Net/Wall Games: Table Tennis, Lawn Tennis, Volleyball, Squash, Badminton, Sepak Takraw, and/or Pickleball",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-pe-health-08",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Perform safely physical activities by applying principles and concepts of net/wall games to solve tactical problems for active living.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Net/Wall Games: Table Tennis, Lawn Tennis, Volleyball, Squash, Badminton, Sepak Takraw, and/or Pickleball",
+   "estimate": 5,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-pe-health-09",
+   "period": "Term 2",
+   "topic": "Physical Education",
+   "competency": "Execute safely appropriate skills of sports and the required fitness abilities of chosen net/wall games in responding to tactical problems.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Net/Wall Games: Table Tennis, Lawn Tennis, Volleyball, Squash, Badminton, Sepak Takraw, and/or Pickleball",
+   "estimate": 4,
+   "why": "needs practice or a product"
+  },
+  {
+   "id": "g8-pe-health-10",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Explain the nature, general effects of and preventive measures against the use of psychoactive substances.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-11",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Evaluate interventions, laws, and policies to prevent the use of psychoactive substances.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 4,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-12",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Discuss ways to be an informed consumer.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-13",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Examine health information, health products, health services, and health care providers.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-14",
+   "period": "Term 3",
+   "topic": "Health",
+   "competency": "Analyze various forms of quackery and fraudulent health services and their associated risks.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "estimate": 3,
+   "why": "explains or discusses"
+  },
+  {
+   "id": "g8-pe-health-15",
+   "period": "Term 3",
+   "topic": "Physical Education",
+   "competency": "Practice technical and expressive skills to develop proficiency in genre and style-specific techniques to enhance movement competence and physical activity participation.",
+   "contentStandard": "",
+   "performanceStandard": "",
+   "activities": "Dances of the Northern Highlands: from Abra, Apayao, Benguet, Ifugao, Kalinga, Mountain Province, Nueva Ecija, and Nueva Vizcaya",
+   "estimate": 3,
+   "why": "explains or discusses"
+  }
+ ]
+}
