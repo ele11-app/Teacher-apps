@@ -48,15 +48,16 @@ const askReview = (lesson: string | undefined, input: unknown, source: ReviewSou
     withRetry(() => post<{ review: unknown }>('/api/plan/review', { lesson, input, source, fresh })).then((r) => r.review);
 
 /** One session with everything made for it. */
-export async function checkSession(parts: ReviewParts, o: { lesson?: string; input: unknown; focus: string; objectives: string[]; strategies?: Parameters<typeof reviewSource>[3]; extra?: CheckExtra; fresh?: boolean }) {
-    const planOnly = !parts.mats && !parts.deck && !parts.diff && !parts.game;
-    const source = (now: ReviewParts, changed: string[]) => ({ ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed, quick: planOnly });
+export async function checkSession(parts: ReviewParts, o: { lesson?: string; input: unknown; focus: string; objectives: string[]; strategies?: Parameters<typeof reviewSource>[3]; extra?: CheckExtra; fresh?: boolean; quick?: boolean }) {
+    const quick = o.quick || (!parts.mats && !parts.deck && !parts.diff && !parts.game);
+    const source = (now: ReviewParts, changed: string[]) => ({ ...reviewSource(now, o.focus, o.objectives, o.strategies || []), ...(o.extra || {}), changed, quick });
     const apply = (now: ReviewParts, fixes: ReviewFix[]) => {
         const r = applyReview(now, fixes);
         return { value: r.parts, applied: r.applied };
     };
-    // A lesson plan's session: one quick look. Deep thinking about every line cost more than writing the whole plan.
-    if (planOnly) {
+    // A lesson plan's session, and IMs made from a checked plan: one quick look. Deep thinking about every line cost
+    // more than writing the work itself.
+    if (quick) {
         const one = readFixes(await askReview(o.lesson, o.input, source(parts, []), o.fresh));
         return { ...apply(parts, one.fixes), summary: one.summary };
     }
@@ -371,11 +372,11 @@ function deckBlocks(d: FreeDeck): Block[] {
 export async function checkDeck(d: FreeDeck, o: { lesson?: string; reference: string; language: string; gradeLevel: string; subject: string; session: number; focus: string }): Promise<{ value: FreeDeck; applied: Fixed[] }> {
     try {
         const input = inputFor({ gradeLevel: o.gradeLevel || d.gradeLevel, learningArea: o.subject || d.subject, language: o.language, title: d.title });
-        return await twoLooks(
-            d,
-            (now, changed) => askReview(o.lesson, input, sourceOf(deckBlocks(now), { session: Math.max(1, o.session), focus: o.focus || d.title, objectives: [], what: 'slides', reference: o.reference.slice(0, 44000), changed })),
-            (now, fixes) => applyLines(now, deckBlocks, fixes, (_b, x) => x.slides.forEach((sl) => (sl.bullets = sl.bullets.filter(Boolean)))),
-        );
+        // One quick look: the slides come from a plan that was already checked. A look with deep thinking cost P5 to P8
+        // for each PowerPoint (Jan 2027 prices), more than writing it, and often changed nothing.
+        const source = sourceOf(deckBlocks(d), { session: Math.max(1, o.session), focus: o.focus || d.title, objectives: [], what: 'slides', reference: o.reference.slice(0, 44000), changed: [], quick: true });
+        const one = readFixes(await askReview(o.lesson, input, source));
+        return applyLines(d, deckBlocks, one.fixes, (_b, x) => x.slides.forEach((sl) => (sl.bullets = sl.bullets.filter(Boolean))));
     } catch {
         return { value: d, applied: [] };
     }
@@ -399,7 +400,7 @@ type FromPlan = { lesson?: string; input: unknown; reference: string; session: n
 /** The IMs of a session, checked against its lesson plan. Never fails. */
 export async function checkIms(m: SessionMaterials, o: FromPlan): Promise<SessionMaterials> {
     try {
-        const r = await checkSession({ sp: emptySession(o.session), mats: m, deck: null, diff: null }, { ...o, extra: { what: 'ims', reference: o.reference.slice(0, 44000) } });
+        const r = await checkSession({ sp: emptySession(o.session), mats: m, deck: null, diff: null }, { ...o, quick: true, extra: { what: 'ims', reference: o.reference.slice(0, 44000) } });
         return r.value.mats || m;
     } catch {
         return m;
