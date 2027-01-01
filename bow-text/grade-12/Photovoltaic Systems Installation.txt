@@ -1,0 +1,485 @@
+               Page 1 of 14
+Last Updated June 10, 2026
+                                                      TECHNICAL-PROFESSIONAL
+                                                     INDUSTRIAL TECHNOLOGIES
+                                                             Grade 12
+
+                                                         Three-Term Budget Of Work
+                                                         For Learning Competencies
+
+
+Please note that each Tech-Pro elective is completed within one term if delivered at Grade 12.
+
+
+                                                                     Term Plan
+
+           Elective                Photovoltaic Systems Installation
+
+                                   The learners perform site assessment with safety precautions. The learners perform PV
+                                   components inspection with safety precautions. The learners perform photovoltaic (solar
+ Performance Standard
+                                   energy) systems installation with safety precautions. The learners perform commissioning of
+                                   photovoltaic (solar energy) systems with safety precautions.
+
+                                       ●​ The learners demonstrate an understanding of the concepts and principles of solar
+                                          energy systems in Photovoltaic (PV) Systems Installation.
+                                       ●​ The learners demonstrate an understanding of the concepts and principles of solar
+                                          energy system in Photovoltaic (PV) Systems Installation.
+     Content Standard
+                                       ●​ The learners demonstrate an understanding of the concepts and principles of
+                                          Photovoltaic (Solar Energy) Systems Installation.
+                                       ●​ The learners demonstrate an understanding of the concepts and principles of
+                                          Photovoltaic (Solar Energy) Systems Installation.
+
+
+
+
+                                                                                                                       Page 1 of 14
+                                                                                                        Last Updated June 10, 2026
+Budget of Work               Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week                       Learning Competency                                      Suggested Activities
+                 ●​ Discuss the concepts and principles related to     ●​ Solar Energy System Exploration
+                    Photovoltaic Systems Installation.                       ○​ Learners examine the basic components
+                                                                                of a photovoltaic (PV) system (solar
+                                                                                panels, inverter, charge controller,
+                                                                                battery, and wiring) and understand how
+                                                                                sunlight is converted into electrical
+                                                                                energy.
+                                                                             ○​ Present a PV system diagram or actual
+                                                                                components and ask learners to explain
+                                                                                the function of each part and how
+    1
+                                                                                energy flows through the system.
+                                                                       ●​ Solar Power Application Case Study
+                                                                             ○​ Learners analyze real-life applications of
+                                                                                photovoltaic systems in homes, schools,
+                                                                                and communities to understand their
+                                                                                advantages and limitations.
+                                                                             ○​ Assign groups to study a PV installation
+                                                                                example and present how the system
+                                                                                generates electricity and supports
+                                                                                energy needs.
+                 ●​ Discuss checklist for installation parameters.     ●​ PV Installation Checklist Development
+                                                                            ○​ Learners identify key installation
+    2
+                                                                               parameters such as location, roof
+                                                                               orientation, shading, structural safety,
+
+
+
+                                                                                                                  Page 2 of 14
+                                                                                                   Last Updated June 10, 2026
+Budget of Work              Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week                      Learning Competency                                      Suggested Activities
+                                                                               and electrical requirements.
+                                                                            ○​ Ask learners to create a step-by-step
+                                                                               installation checklist based on standard
+                                                                               PV system installation guidelines.
+                                                                      ●​ Installation Readiness Inspection Activity
+                                                                            ○​ Learners simulate the inspection of a
+                                                                               site using a prepared checklist to
+                                                                               determine if the location meets
+                                                                               photovoltaic installation requirements.
+                                                                            ○​ Provide a sample site scenario and guide
+                                                                               learners in completing an installation
+                                                                               parameter checklist.
+                 ●​ Perform site assessment procedures.               ●​ School-Based Solar Site Assessment
+                                                                            ○​ Learners conduct a practical site
+                                                                               assessment within the school campus to
+                                                                               identify suitable areas for solar panel
+                                                                               installation.
+                                                                            ○​ Using a guide sheet, instruct learners to
+    3
+                                                                               evaluate roof direction, shading
+                                                                               conditions, and available installation
+                                                                               space.
+                                                                      ●​ Solar Measurement and Data Collection
+                                                                         Activity
+                                                                            ○​ Learners measure and record
+
+
+
+                                                                                                                 Page 3 of 14
+                                                                                                  Last Updated June 10, 2026
+Budget of Work              Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week                       Learning Competency                                     Suggested Activities
+                                                                               environmental factors such as sunlight
+                                                                               exposure, tilt angle, and potential
+                                                                               shading using simple tools.
+                                                                            ○​ Provide measuring tools and have
+                                                                               learners document site data needed for
+                                                                               photovoltaic system planning.
+                 ●​ Report completion of work.                        ●​ PV Installation Work Documentation
+                 ●​ Perform inspection of PV components, materials         ○​ Learners prepare a structured report
+                    and measuring instruments compliance.                     summarizing the steps performed during
+                                                                              the simulated installation or site
+                                                                              assessment activity.
+                                                                           ○​ Ask learners to complete a work
+                                                                              accomplishment report including
+                                                                              procedures performed, tools used, and
+                                                                              observations.
+  4 to 5
+                                                                      ●​ Technical Presentation of Work Output
+                                                                           ○​ Learners present the results of their PV
+                                                                              installation or site assessment activity to
+                                                                              demonstrate understanding of the
+                                                                              process and outcomes.
+                                                                           ○​ In groups, instruct learners to present
+                                                                              their completed work report and explain
+                                                                              the procedures followed and findings.
+                                                                      ●​ PV Components Compliance Inspection
+
+
+
+                                                                                                                Page 4 of 14
+                                                                                                  Last Updated June 10, 2026
+Budget of Work   Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week           Learning Competency                                      Suggested Activities
+                                                                ○​ Learners examine photovoltaic system
+                                                                   components such as solar panels,
+                                                                   mounting structures, cables, connectors,
+                                                                   and protective devices to verify if they
+                                                                   meet basic installation and safety
+                                                                   standards. The activity helps students
+                                                                   become familiar with identifying
+                                                                   compliant and non-compliant materials
+                                                                   used in PV installations.
+                                                                ○​ Provide sample PV components and an
+                                                                   inspection checklist, then ask learners to
+                                                                   inspect each item and record whether it
+                                                                   meets the required specifications and
+                                                                   safety standards.
+                                                           ●​ Measuring Instruments Accuracy Check
+                                                                ○​ Learners inspect and verify the condition
+                                                                   and functionality of measuring
+                                                                   instruments commonly used in PV
+                                                                   installations such as multimeters, clamp
+                                                                   meters, and solar irradiance meters.
+                                                                   This activity strengthens learners’
+                                                                   understanding of proper tool handling
+                                                                   and calibration awareness.
+                                                                ○​ Demonstrate proper instrument use and
+
+
+
+                                                                                                      Page 5 of 14
+                                                                                       Last Updated June 10, 2026
+Budget of Work               Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week                       Learning Competency                                      Suggested Activities
+                                                                                 have learners check the operational
+                                                                                 condition, safety features, and accuracy
+                                                                                 of assigned measuring tools using a
+                                                                                 verification checklist.
+                 ●​ Conduct reporting of test results of PV            ●​ PV Testing Data Recording and Analysis
+                    components and materials.                               ○​ Learners perform simple tests on PV
+                 ●​ Discuss safety protocols for PV systems                    components such as measuring voltage
+                    installation.                                              output, continuity of cables, or
+                                                                               resistance of connectors, then record
+                                                                               and interpret the results using a
+                                                                               structured reporting format.
+                                                                            ○​ After conducting the test procedures,
+                                                                               instruct learners to document the
+                                                                               measurements, interpret the results,
+    6
+                                                                               and summarize their findings in a
+                                                                               standard test report form.
+                                                                       ●​ Technical Reporting and Presentation
+                                                                            ○​ Learners prepare and present a brief
+                                                                               technical report explaining the test
+                                                                               procedures conducted, results obtained,
+                                                                               and whether the components passed or
+                                                                               failed inspection criteria.
+                                                                            ○​ Ask learners to prepare a short written
+                                                                               report and present their test findings to
+
+
+
+                                                                                                                 Page 6 of 14
+                                                                                                   Last Updated June 10, 2026
+Budget of Work   Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week           Learning Competency                                      Suggested Activities
+                                                                    the class using charts, tables, or
+                                                                    diagrams.
+                                                           ●​ PV Installation Safety Scenario Analysis
+                                                                 ○​ Learners analyze common workplace
+                                                                    hazards during photovoltaic system
+                                                                    installation such as electrical shock, falls
+                                                                    from height, improper tool use, and
+                                                                    weather-related risks, and identify
+                                                                    appropriate safety protocols and
+                                                                    personal protective equipment (PPE).
+                                                                 ○​ Present several safety scenarios related
+                                                                    to PV installation and ask learners to
+                                                                    identify the hazard and recommend the
+                                                                    correct safety protocol and PPE.
+                                                           ●​ Safety Demonstration and PPE Inspection
+                                                                 ○​ Learners examine and demonstrate the
+                                                                    proper use of safety equipment used in
+                                                                    PV installations such as gloves, safety
+                                                                    harness, helmet, insulated tools, and
+                                                                    lockout procedures.
+                                                                 ○​ Provide PPE and safety tools and ask
+                                                                    learners to demonstrate the correct
+                                                                    safety preparation steps before starting
+                                                                    a PV installation task.
+
+
+
+                                                                                                       Page 7 of 14
+                                                                                        Last Updated June 10, 2026
+Budget of Work               Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week                       Learning Competency                                      Suggested Activities
+                 ●​ Determine the PV installation layout, tools, and   ●​ PV System Layout Planning Activity
+                    materials.                                              ○​ Learners design a simple photovoltaic
+                                                                                installation layout for a small house or
+                                                                                building, identifying panel placement,
+                                                                                wiring routes, inverter location, and
+                                                                                mounting structures.
+                                                                            ○​ Provide a sample house or roof plan and
+                                                                                ask learners to draw and label the
+                                                                                proposed PV installation layout.
+                                                                       ●​ Tools and Materials Identification
+    7
+                                                                          Workshop
+                                                                            ○​ Learners identify and classify the tools,
+                                                                                materials, and equipment required for
+                                                                                photovoltaic system installation such as
+                                                                                solar panels, mounting brackets, cables,
+                                                                                multimeters, and connectors.
+                                                                            ○​ Display various installation tools and
+                                                                                materials and instruct learners to
+                                                                                categorize them according to their
+                                                                                function in the PV installation process.
+                 ●​ Perform installation of photovoltaic systems.      ●​ Simulated PV System Assembly
+                 ●​ Report completion of work.                               ○​ Learners perform a step-by-step
+  8 to 9
+                                                                                assembly of a basic photovoltaic system
+                                                                                setup including panel connection,
+
+
+
+                                                                                                                 Page 8 of 14
+                                                                                                   Last Updated June 10, 2026
+Budget of Work   Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week           Learning Competency                                      Suggested Activities
+                                                                    mounting structure preparation, and
+                                                                    wiring connections in a controlled
+                                                                    learning environment.
+                                                                 ○​ In groups, instruct learners to assemble
+                                                                    a basic PV system model following the
+                                                                    standard installation procedure and
+                                                                    safety guidelines.
+                                                           ●​ Wiring and Connection Practice
+                                                                 ○​ Learners practice connecting PV
+                                                                    components such as panels, charge
+                                                                    controllers, batteries, and inverters
+                                                                    using proper wiring techniques.
+                                                                 ○​ Provide PV training kits and guide
+                                                                    learners in completing the required
+                                                                    electrical connections based on a given
+                                                                    system diagram.
+                                                           ●​ Installation Work Accomplishment Report
+                                                                 ○​ Learners prepare a formal work
+                                                                    completion report summarizing the
+                                                                    installation steps performed, tools used,
+                                                                    materials installed, and challenges
+                                                                    encountered during the activity.
+                                                                 ○​ Ask learners to complete a structured
+                                                                    work report template documenting the
+
+
+
+                                                                                                     Page 9 of 14
+                                                                                       Last Updated June 10, 2026
+Budget of Work              Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week                      Learning Competency                                      Suggested Activities
+                                                                               installation process and results.
+                                                                      ●​ Post-Installation Technical Presentation
+                                                                           ○​ Learners present the completed PV
+                                                                               installation activity to demonstrate
+                                                                               understanding of the procedures and
+                                                                               evaluate the success of the installation
+                                                                               process.
+                                                                           ○​ In groups, instruct learners to present
+                                                                               their installation output and explain the
+                                                                               steps performed, safety measures
+                                                                               followed, and system functionality.
+                 ●​ Apply commissioning procedures on wiring,         ●​ PV System Commissioning Simulation
+                    grounding, and system components.                      ○​ Learners perform a simulated
+                 ●​ Manage the results of commissioning                       commissioning process on a small
+                    photovoltaic systems.                                     photovoltaic (PV) training setup,
+                                                                              checking wiring connections, grounding
+                                                                              continuity, polarity, and component
+ 10 to 11                                                                     installation based on a standard
+                                                                              commissioning checklist.
+                                                                           ○​ Provide learners with a PV training kit
+                                                                              and commissioning checklist and let
+                                                                              them inspect wiring, grounding, and
+                                                                              components before documenting
+                                                                              whether the system passes
+
+
+
+                                                                                                                Page 10 of 14
+                                                                                                  Last Updated June 10, 2026
+Budget of Work   Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week           Learning Competency                                      Suggested Activities
+                                                                    commissioning standards.
+                                                           ●​ Fault Detection and Correction Activity
+                                                                ○​ The instructor intentionally installs
+                                                                    common wiring and grounding faults in
+                                                                    a PV training setup, and learners identify
+                                                                    and correct these issues using proper
+                                                                    commissioning procedures and testing
+                                                                    tools.
+                                                                ○​ Ask learners to test the PV system using
+                                                                    a multimeter and inspection checklist to
+                                                                    locate faults in wiring, grounding, or
+                                                                    components and correct them following
+                                                                    commissioning procedures.
+                                                           ●​ Commissioning Report Preparation
+                                                                ○​ Learners analyze the results gathered
+                                                                    during system commissioning and
+                                                                    prepare a professional commissioning
+                                                                    report summarizing test results, system
+                                                                    performance, identified issues, and
+                                                                    recommended actions.
+                                                                ○​ Provide a commissioning data template
+                                                                    and instruct students to organize
+                                                                    collected inspection and test results into
+                                                                    a formal PV system commissioning
+
+
+
+                                                                                                     Page 11 of 14
+                                                                                       Last Updated June 10, 2026
+Budget of Work       Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week               Learning Competency                                      Suggested Activities
+                                                                       report.
+                                                               ●​ Commissioning Results Presentation and
+                                                                  Evaluation
+                                                                    ○​ Learners present their commissioning
+                                                                       findings to the class, explain system
+                                                                       performance, and propose corrective
+                                                                       actions or maintenance
+                                                                       recommendations.
+                                                                    ○​ Let each group present their
+                                                                       commissioning results using charts or
+                                                                       slides and justify whether the PV system
+                                                                       is ready for operation based on the test
+                                                                       outcomes.
+
+                      ●​ Individual Task: “Safe Site Inspector”
+                            ○​ Learners individually conduct a basic site safety assessment of a designated
+                               workshop area or simulated construction site to identify potential hazards and
+                               evaluate safety compliance.
+                            ○​ Inspect the assigned site area using a safety checklist, identify at least five
+     Suggested                 hazards, and document recommended safety precautions in a short report.
+ Performance Tasks    ●​ Group Task: “Team Site Safety Assessment”
+                            ○​ Learners work in groups to perform a comprehensive site assessment, analyzing
+                               hazards, safety risks, and preventive measures, then presenting their findings.
+                            ○​ In groups, assess a simulated worksite, identify hazards, demonstrate proper
+                               safety precautions, and present your safety improvement plan to the class.
+                      ●​ Individual Task: “PV Component Safety Check”
+
+
+
+                                                                                                         Page 12 of 14
+                                                                                           Last Updated June 10, 2026
+Budget of Work   Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week           Learning Competency                                         Suggested Activities
+
+                          ○​ Learners individually inspect photovoltaic (PV) system components (e.g., solar
+                             panels, wiring, connectors, and mounting structures) to identify defects, damage,
+                             or safety hazards while applying proper safety precautions.
+                          ○​ Using a provided inspection checklist and proper PPE, examine the assigned PV
+                             components and record any defects, hazards, and recommended corrective
+                             actions
+                  ●​   Group Task: “Solar Site Inspection Team”
+                          ○​ Learners work collaboratively to conduct a systematic inspection of a simulated or
+                             actual PV installation, assessing the condition, safety, and functionality of different
+                             PV system components.
+                          ○​ In groups, inspect a PV installation using safety procedures, document component
+                             conditions, and present a brief inspection report with recommended safety
+                             improvements.
+                  ●​   Individual Task: “Solar Panel Mounting Practice”
+                          ○​ Learners individually demonstrate the proper installation of a photovoltaic panel
+                             on a mounting structure, applying correct procedures and observing safety
+                             precautions such as the use of PPE and safe handling of tools and components.
+                          ○​ Install a photovoltaic panel on the provided mounting frame using proper tools
+                             and PPE while following the correct safety and installation procedures.
+                  ●​   Group Task: “Mini Solar System Installation Project”
+                          ○​ Learners work in groups to install a small-scale photovoltaic system, including
+                             panel placement, basic wiring connections, and safety checks, simulating a real
+                             installation process.
+                          ○​ In groups, install a mini photovoltaic system by mounting the panel, connecting
+                             the basic components, and demonstrating proper safety practices during the
+                             installation.
+                  ●​   Individual Task: “PV System Commissioning Check”
+                          ○​ Learners individually perform the basic commissioning procedures of a
+
+
+                                                                                                          Page 13 of 14
+                                                                                            Last Updated June 10, 2026
+Budget of Work   Grade 12 | Tech-Pro: Photovoltaic Systems Installation
+
+
+
+  Week           Learning Competency                                      Suggested Activities
+
+                          photovoltaic system, such as checking electrical connections, measuring voltage
+                          output, and verifying system readiness while observing proper safety precautions
+                          and using appropriate testing tools.
+                       ○​ Using proper PPE and testing tools, perform a commissioning check on the
+                          assigned PV system and record the system’s operational readings and safety
+                          observations.
+                  ●​ Group Task: “Solar System Start-Up and Commissioning Project”
+                       ○​ Learners work in groups to carry out the commissioning process of a photovoltaic
+                          system, including system inspection, start-up procedures, performance
+                          verification, and documentation of safety compliance.
+                       ○​ In groups, conduct the commissioning and start-up of a PV system, verify system
+                          performance, and present a brief commissioning report following safety
+                          procedures.
+
+
+
+
+                                                                                                     Page 14 of 14
+                                                                                       Last Updated June 10, 2026
+
