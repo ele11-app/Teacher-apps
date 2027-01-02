@@ -60,7 +60,7 @@ float field(vec2 v, vec2 b, float r, out vec2 n){
   return max(m - K * log(w.x + w.y), 0.);
 }
 vec3 envAt(vec3 rw, vec2 px){
-  return bgL(px + rw.xy * 60. * uDpr, uBlur + 1.) * .8
+  return bgL(px + rw.xy * 60. * uDpr, uBlur + 1.)
     + pow(max(dot(rw, normalize(vec3(-.5, .62, .6))), 0.), 24.) * 1.1
     + pow(max(dot(rw, normalize(vec3(.55, -.5, .67))), 0.), 40.) * .45;
 }
@@ -90,7 +90,7 @@ vec3 slab(vec2 px, vec2 p, vec2 c, mat3 M, vec3 d, float fd, vec2 n, vec3 g3, ve
   vec3 pw = M * pe, rw = M * r2;
   vec2 s = c + pw.xy + rw.xy * ((-depth * 1.5 - pw.z) / min(rw.z, -.05));
   vec3 col = fl > .05 ? blurBg(s, fl) : bgL(s, 0.);
-  col *= 1. - .18 * k - .25 * tir;
+  col *= 1. - .11 * k - .2 * tir;
   col = mix(col, T.rgb, T.a);
   // Water: each ring has a side in the light and a side in the shade, gathers light on its crest, and glints
   float lit = dot(rip, vec2(-.53, .85));
