@@ -520,6 +520,8 @@ export interface PlanExtras {
 
 export interface PlanData extends Snapshot {
     extras?: PlanExtras | null;
+    /** Parts that could not be written, by task key, with the reason (shown again when the plan is opened later). */
+    failed?: Record<string, string>;
     frame: Frame;
     ptasks?: PerformanceTask[] | null;
     materials?: (SessionMaterials | null)[];

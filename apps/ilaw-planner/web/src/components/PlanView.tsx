@@ -142,8 +142,74 @@ export default function PlanView(props: Props) {
     const has = (kind: 'ppt' | 'ims') => props.extraSlots.some((x) => x.kind === kind);
     const tiles = 1 + (props.slideSlots.length ? 1 : 0) + (ims.length ? 1 : 0) + (props.gameSlots.length ? 1 : 0);
 
+    /** What is being made, or what failed and can be tried again. Failed parts come first on the page: nothing else can follow them. */
+    const progress = (props.building || failed.length > 0) && props.tasks.length > 0 && (
+                <div className="no-print pane rounded-3xl p-5">
+                    <div className="mb-2 flex items-center justify-between text-sm">
+                        <span className="font-semibold text-navy">
+                            {props.building ? 'Building your lesson plan...' : 'Some parts could not be generated'}
+                        </span>
+                        <span className="text-stone-500">
+                            {done} / {props.tasks.length}
+                        </span>
+                    </div>
+                    <div className="mb-3 h-2 overflow-hidden rounded-full bg-stone-100">
+                        <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: Math.round((done / props.tasks.length) * 100) + '%' }} />
+                    </div>
+                    <ul className="flex flex-wrap gap-2 text-xs">
+                        {props.tasks.map((t) => (
+                            <li
+                                key={t.key}
+                                title={t.error || ''}
+                                className={
+                                    'flex items-center gap-1 rounded-full border px-2.5 py-1 ' +
+                                    (t.status === 'done'
+                                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                                        : t.status === 'error'
+                                            ? 'border-red-200 bg-red-50 text-red-800'
+                                            : t.status === 'running'
+                                                ? 'border-amber-300 bg-amber-50 text-amber-900'
+                                                : 'border-stone-200 bg-stone-50 text-stone-500')
+                                }
+                            >
+                                {t.status === 'running' && <Spinner className="!h-3 !w-3" />}
+                                {t.status === 'done' && <Check className="h-3 w-3" />}
+                                {t.label}
+                            </li>
+                        ))}
+                    </ul>
+                    {props.building && props.tasks.some((t) => t.status === 'running' && t.note) && (
+                        <ul className="mt-3 space-y-0.5 text-xs text-stone-600" aria-label="Now working on">
+                            {props.tasks
+                                .filter((t) => t.status === 'running' && t.note)
+                                .map((t) => (
+                                    <li key={t.key}>
+                                        <b className="text-stone-800">{t.label}:</b> {t.note}
+                                    </li>
+                                ))}
+                        </ul>
+                    )}
+                    {failed.length > 0 && !props.building && (
+                        <div className="mt-3 space-y-2">
+                            {/* Each different reason, e.g. one key's daily limit and another part's problem. */}
+                            {Array.from(new Set(failed.map((t) => (/waits for/.test(t.error || '') ? '' : t.label + ': ') + (t.error || 'A part failed to generate.'))))
+                                .slice(0, 4)
+                                .map((msg) => (
+                                    <Notice key={msg} tone="error">
+                                        {msg}
+                                    </Notice>
+                                ))}
+                            <button type="button" className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white" onClick={props.onRetryFailed}>
+                                Retry failed parts
+                            </button>
+                        </div>
+                    )}
+                </div>
+    );
+
     return (
         <div className="space-y-4">
+            {!props.building && progress}
             <div className="no-print pg-dock pg-dock-top">
                 <div className="flex items-center justify-between gap-2">
                     <button type="button" className={small} disabled={props.building} onClick={props.onBack}>
@@ -370,69 +436,7 @@ export default function PlanView(props: Props) {
                 )}
             </div>
 
-            {(props.building || failed.length > 0) && props.tasks.length > 0 && (
-                <div className="no-print pane rounded-3xl p-5">
-                    <div className="mb-2 flex items-center justify-between text-sm">
-                        <span className="font-semibold text-navy">
-                            {props.building ? 'Building your lesson plan...' : 'Some parts could not be generated'}
-                        </span>
-                        <span className="text-stone-500">
-                            {done} / {props.tasks.length}
-                        </span>
-                    </div>
-                    <div className="mb-3 h-2 overflow-hidden rounded-full bg-stone-100">
-                        <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: Math.round((done / props.tasks.length) * 100) + '%' }} />
-                    </div>
-                    <ul className="flex flex-wrap gap-2 text-xs">
-                        {props.tasks.map((t) => (
-                            <li
-                                key={t.key}
-                                title={t.error || ''}
-                                className={
-                                    'flex items-center gap-1 rounded-full border px-2.5 py-1 ' +
-                                    (t.status === 'done'
-                                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                                        : t.status === 'error'
-                                            ? 'border-red-200 bg-red-50 text-red-800'
-                                            : t.status === 'running'
-                                                ? 'border-amber-300 bg-amber-50 text-amber-900'
-                                                : 'border-stone-200 bg-stone-50 text-stone-500')
-                                }
-                            >
-                                {t.status === 'running' && <Spinner className="!h-3 !w-3" />}
-                                {t.status === 'done' && <Check className="h-3 w-3" />}
-                                {t.label}
-                            </li>
-                        ))}
-                    </ul>
-                    {props.building && props.tasks.some((t) => t.status === 'running' && t.note) && (
-                        <ul className="mt-3 space-y-0.5 text-xs text-stone-600" aria-label="Now working on">
-                            {props.tasks
-                                .filter((t) => t.status === 'running' && t.note)
-                                .map((t) => (
-                                    <li key={t.key}>
-                                        <b className="text-stone-800">{t.label}:</b> {t.note}
-                                    </li>
-                                ))}
-                        </ul>
-                    )}
-                    {failed.length > 0 && !props.building && (
-                        <div className="mt-3 space-y-2">
-                            {/* Each different reason, e.g. one key's daily limit and another part's problem. */}
-                            {Array.from(new Set(failed.map((t) => (/waits for/.test(t.error || '') ? '' : t.label + ': ') + (t.error || 'A part failed to generate.'))))
-                                .slice(0, 4)
-                                .map((msg) => (
-                                    <Notice key={msg} tone="error">
-                                        {msg}
-                                    </Notice>
-                                ))}
-                            <button type="button" className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white" onClick={props.onRetryFailed}>
-                                Retry failed parts
-                            </button>
-                        </div>
-                    )}
-                </div>
-            )}
+            {props.building && progress}
 
             <div className="doc-shell overflow-x-auto pane rounded-3xl p-4 sm:p-8">
                 <div ref={docRef} className="ilaw-doc" />

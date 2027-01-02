@@ -1952,7 +1952,7 @@ export default function Generator({
 
     const planData: PlanData | null =
         frame && snapshot
-            ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[], games: games as (GroupActivity | null)[], gameResults, ...(extras ? { extras } : {}) }
+            ? { ...snapshot, frame, materials, sessions, assessment, ptasks, decks: decks as (SlideDeck | null)[], diffs: diffs as (DiffSheets | null)[], games: games as (GroupActivity | null)[], gameResults, ...(extras ? { extras } : {}), ...(tasks.some((t) => t.status === 'error') ? { failed: Object.fromEntries(tasks.filter((t) => t.status === 'error').map((t) => [t.key, t.error || ''])) } : {}) }
             : null;
 
     const planHtml = useMemo(() => {
@@ -1992,8 +1992,12 @@ export default function Generator({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stage, planHtml]);
 
+    /** The session is written: without its lesson flow there is nothing to make slides or materials from. */
+    const hasFlow = (k: number) => !!(sessions[k - 1] && sessions[k - 1]!.flow.length);
+
     /** Makes these PowerPoints ("ppt1") and materials ("ims1") from the finished plan, as PanindutAi and Materials do. */
     const makeExtras = async (keys: string[]) => {
+        keys = keys.filter((key) => hasFlow(Number(key.slice(3))));
         if (!snapshot || !frame || !planData || !extras || !keys.length) return;
         const id = planId;
         const rec = loadPlans().find((p) => p.id === id);
@@ -2051,7 +2055,8 @@ export default function Generator({
 
     /** Asked again by the teacher: free within the day of the purchase, else its price is shown first. */
     const retryExtras = async (keys: string[]) => {
-        if (!snapshot || !frame) return;
+        keys = keys.filter((key) => hasFlow(Number(key.slice(3))));
+        if (!snapshot || !frame || !keys.length) return;
         if (await creditsReady()) {
             try {
                 let lesson = snapshot.lesson;
@@ -2073,7 +2078,7 @@ export default function Generator({
         const k = Number(key.slice(3));
         const now = extraNow[key];
         const fs = frame!.sessions.find((x) => x.session === k);
-        return { key, kind: key.slice(0, 3) as 'ppt' | 'ims', session: k, focus: fs ? fs.focus : '', status: now ? now.status : extras!.made[key] ? 'ready' : 'none', note: now ? now.note : '' };
+        return { key, kind: key.slice(0, 3) as 'ppt' | 'ims', session: k, focus: fs ? fs.focus : '', status: !hasFlow(k) && stage === 'done' ? 'blocked' : now ? now.status : extras!.made[key] ? 'ready' : 'none', note: now ? now.note : '' };
     });
 
     // A plan just finished (and saved by the effect above): what was asked for with it starts by itself.
@@ -2547,7 +2552,10 @@ export default function Generator({
         // What is still being made for this plan keeps showing.
         extrasOf.current = p.id;
         setExtraNow(extraLive.current[p.id] || {});
-        setExtras((p.data && p.data.extras) || null);
+        // A PowerPoint or materials made while their session was still missing are not "ready": they follow nothing.
+        const missing = p.data ? pickedOf(p.data, p.data.frame.sessions.length).filter((k) => !p.data!.sessions[k - 1] || !p.data!.sessions[k - 1]!.flow.length) : [];
+        const ex = (p.data && p.data.extras) || null;
+        setExtras(ex && missing.length ? { ...ex, made: Object.fromEntries(Object.entries(ex.made).filter(([key]) => !missing.includes(Number(key.slice(3))))) } : ex);
         setLoadedHtml(withLetterhead(p.html, { region: form.region, division: form.division, hideSeal: form.hideSeal }));
         autoSaved.current = true;
         if (p.data) {
@@ -2615,7 +2623,10 @@ export default function Generator({
                 ...(test ? ['test'] : []),
                 'whole',
             ];
-            setTasks(keys.map((k) => ({ key: k, label: taskLabel(k), status: 'done' as TaskStatus })));
+            // Parts that are not in the plan are shown as failed, with their reason, so they can be tried again.
+            const why = p.data.failed || {};
+            const lost = (k: string) => (/^s\d+$/.test(k) && missing.includes(Number(k.slice(1))) ? why[k] || 'This session was not written. Tap "Retry failed parts".' : missing.length && (k === 'whole' || (/^r\d+$/.test(k) && missing.includes(Number(k.slice(1))))) ? 'This check waits for the session.' : k === 'test' && !p.data!.assessment ? why[k] || 'The test was not written.' : '');
+            setTasks(keys.map((k) => (lost(k) ? { key: k, label: taskLabel(k), status: 'error' as TaskStatus, error: lost(k) } : { key: k, label: taskLabel(k), status: 'done' as TaskStatus })));
         } else {
             setSnapshot(null);
             setFrame(null);

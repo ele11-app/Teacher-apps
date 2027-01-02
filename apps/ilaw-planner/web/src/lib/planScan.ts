@@ -12,6 +12,8 @@ export const MAX_SESSIONS = 10;
 export interface ScanSession {
     /** Planned, but not written yet (a plan made in parts). */
     unmade?: boolean;
+    /** This session was asked for, but could not be written: it has no lesson flow yet. */
+    failed?: boolean;
     /** As the plan calls it: "Day 1", "Monday", "Session 2". */
     label: string;
     title: string;
@@ -129,7 +131,8 @@ export function scanOfSaved(d: PlanData): PlanScan {
                 objectives: x.objectives.filter(Boolean),
                 activity: sp ? sentences([sp.mainActivity.title, ...sp.mainActivity.procedure], 600) : '',
                 minutes: d.form.minutes,
-                ...(made.includes(i + 1) ? {} : { unmade: true }),
+                // A session without its lesson flow has nothing to make slides or materials from.
+                ...(made.includes(i + 1) ? (sp && sp.flow.length ? {} : { unmade: true, failed: true }) : { unmade: true }),
             };
         }),
     };

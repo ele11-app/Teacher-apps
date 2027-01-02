@@ -8,7 +8,8 @@ export interface ExtraSlot {
     kind: 'ppt' | 'ims';
     session: number;
     focus: string;
-    status: 'waiting' | 'making' | 'ready' | 'failed' | 'none';
+    /** blocked: its session is not written yet. */
+    status: 'waiting' | 'making' | 'ready' | 'failed' | 'none' | 'blocked';
     note: string;
 }
 
@@ -16,6 +17,7 @@ export default function ExtrasPanel(props: { slots: ExtraSlot[]; building: boole
     const { slots } = props;
     const busy = slots.some((s) => s.status === 'making' || s.status === 'waiting');
     const left = slots.filter((s) => s.status === 'failed' || s.status === 'none');
+    const blocked = slots.some((s) => s.status === 'blocked');
     const ready = slots.filter((s) => s.status === 'ready').length;
     const btn = 'inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white disabled:opacity-50';
     return (
@@ -25,7 +27,7 @@ export default function ExtrasPanel(props: { slots: ExtraSlot[]; building: boole
                     ? 'After the lesson plan, these are made too:'
                     : busy
                       ? 'Your lesson plan is ready. Now making the rest: ' + ready + ' of ' + slots.length + ' done'
-                      : left.length
+                      : left.length || blocked
                         ? 'Made with this plan: ' + ready + ' of ' + slots.length
                         : 'Everything is ready'}
             </p>
@@ -40,7 +42,7 @@ export default function ExtrasPanel(props: { slots: ExtraSlot[]; building: boole
                             <span className="min-w-0 flex-1">
                                 <span className="block text-sm font-semibold text-navy">{name}</span>
                                 <span className={'block text-xs ' + (s.status === 'failed' ? 'text-red-800' : 'truncate text-stone-600')}>
-                                    {s.status === 'failed' || s.status === 'making' ? s.note || 'Making it…' : s.status === 'waiting' ? 'Waiting' : s.status === 'none' ? 'Not made yet' : s.focus || 'Ready'}
+                                    {s.status === 'failed' || s.status === 'making' ? s.note || 'Making it…' : s.status === 'waiting' ? 'Waiting' : s.status === 'blocked' ? 'Waits for Session ' + s.session + ': tap "Retry failed parts" first' : s.status === 'none' ? 'Not made yet' : s.focus || 'Ready'}
                                 </span>
                             </span>
                             {s.status === 'ready' &&

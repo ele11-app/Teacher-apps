@@ -19,8 +19,14 @@ export function SessionPicker(props: { scan: PlanScan; chosen: number[]; disable
     const { scan, chosen } = props;
     const all = scan.sessions.flatMap((x, i) => (x.unmade ? [] : [i + 1]));
     const every = chosen.length === all.length;
+    const failed = scan.sessions.flatMap((x, i) => (x.failed ? [i + 1] : []));
     return (
         <>
+            {failed.length > 0 && (
+                <p role="alert" className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+                    Session {failed.join(', ')} of this lesson plan is not finished, so nothing can be made from it yet. Open the plan in MugnAi and tap &quot;Retry failed parts&quot; first.
+                </p>
+            )}
             {all.length > 1 && (
                 <button type="button" disabled={props.disabled} onClick={() => props.onChange(every ? [] : all)} className="mt-1 text-sm font-semibold text-navy underline underline-offset-2">
                     {every ? 'Clear all' : 'Choose all ' + all.length}
@@ -99,6 +105,8 @@ export default function PlanUpload(props: { value: ReadPlan | null; disabled: bo
             const all = parts.join('\n\n').trim();
             if (run.current !== id) return;
             if (all.replace(/\[(PDF page|Photo) \d+\]/g, '').trim().length < 80) throw new Error('Very little text could be read. Upload a clearer file, or photos of each page taken straight on, in good light.');
+            // A plan of ILAW downloaded while a session was missing: nothing could follow it.
+            if (/Session \d+ could not be generated\. Use .Retry failed parts|Sesyon \d+ ay hindi nagawa\. Pindutin ang .Retry failed parts/.test(all)) throw new Error('This ILAW lesson plan is not finished: one of its sessions is missing. Open it in MugnAi, tap "Retry failed parts", then use it here.');
             const notes: string[] = [];
             if (photos.length > REF_MAX_OCR) notes.push('Only the first ' + REF_MAX_OCR + ' photos were read.');
             if (all.length > PLAN_MAX_CHARS) notes.push('This plan is very long, so only its first part was read. If a session is missing, upload just the pages of that week.');
