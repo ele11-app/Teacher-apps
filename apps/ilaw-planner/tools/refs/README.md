@@ -12,3 +12,15 @@ LICENSES. ILAW is a paid app, so only texts that allow commercial use may go in.
 
 First: clone github.com/openstax/{osbooks-biology-bundle,osbooks-chemistry-bundle,osbooks-astronomy,osbooks-physics} with their
 full history (`--filter=blob:none`) into /tmp/os.
+
+## Grade 7 (all subjects)
+
+`python3 grade7.py` makes `g7-*.json` (Science, Mathematics, English, Filipino, Araling Panlipunan, Values, Music and Arts, PE and
+Health, TLE with its ICT part). `books7.py` holds the books and their pins.
+- OpenStax changed these books to CC BY-NC-SA on April 23 to 28, 2026. Each pin is the last commit before March 2026, where both the
+  LICENSE file and the collection say CC BY 4.0. The reader refuses a collection that does not say so. NEVER move the pins forward.
+- Clone github.com/openstax/osbooks-<repo> (`--filter=blob:none`) into /tmp/os for every repo named in books7.py.
+- Notes from government and international pages are facts in ILAW's own words, never copied text, each with its page.
+- `words` are English search words for competencies written in Filipino or in words that the books do not use.
+- No reference: TLE "table napkin folds" and "services in industrial arts". Nothing is given for these rather than a wrong page.
+- No links to DepEd's exemplars for Grade 7 yet.

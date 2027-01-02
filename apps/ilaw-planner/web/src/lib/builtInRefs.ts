@@ -2,7 +2,7 @@
 // competency of a DepEd Budget of Work. A plan takes its facts from them and prints their credits. How they were chosen,
 // and which licenses allow them in a paid app: tools/refs/README.md.
 import type { BowContext, FormState, RefDoc } from '../types';
-import { sameClass } from './depedBow';
+import { depedFor } from './depedBow';
 import { pickExcerpt } from './references';
 
 interface Source {
@@ -26,24 +26,44 @@ export interface RefLibrary {
     parts: Part[];
     /** DepEd's own lesson exemplars: links only. */
     exemplars: { at: string; url: string; for: string[] }[];
+    /** English search words of a competency that is written in Filipino: the books are in English. */
+    words?: Record<string, string>;
 }
 type Class = Pick<FormState, 'gradeLevel' | 'learningArea' | 'noLibrary'>;
 
-const LIBRARIES: { grade: string; area: string; load: () => Promise<{ default: unknown }> }[] = [
-    { grade: 'Grade 8', area: 'Science', load: () => import('../data/refs/g8-science.json') },
-];
+/** By Budget of Work. TLE and its ICT part share one file, as they share one learning area. */
+const LIBRARIES: Record<string, () => Promise<{ default: unknown }>> = {
+    'g8-science': () => import('../data/refs/g8-science.json'),
+    'g7-science': () => import('../data/refs/g7-science.json'),
+    'g7-math': () => import('../data/refs/g7-math.json'),
+    'g7-english': () => import('../data/refs/g7-english.json'),
+    'g7-filipino': () => import('../data/refs/g7-filipino.json'),
+    'g7-ap': () => import('../data/refs/g7-ap.json'),
+    'g7-values': () => import('../data/refs/g7-values.json'),
+    'g7-music-arts': () => import('../data/refs/g7-music-arts.json'),
+    'g7-pe-health': () => import('../data/refs/g7-pe-health.json'),
+    'g7-tle': () => import('../data/refs/g7-tle.json'),
+};
 const READ = 'Retrieved January 2, 2027, from ';
 const loaded = new Map<string, RefLibrary>();
-const find = (f: Class) => LIBRARIES.find((l) => sameClass(l, f.gradeLevel, f.learningArea));
+/** The files of this class: more than one where two Budgets of Work have the same name (MAPEH: Music and Arts, PE and Health). */
+const filesOf = (f: Class) => depedFor(f.gradeLevel, f.learningArea).map((b) => b.id).filter((id) => id in LIBRARIES);
+const find = (f: Class): RefLibrary | undefined => loaded.get(filesOf(f).join('+'));
 
 /** Loads the references of this class, if there are any. Never stops a plan: without them it is made as before. */
 export async function loadRefLibrary(f: Class): Promise<RefLibrary | null> {
-    const l = find(f);
-    if (!l) return null;
-    const key = l.grade + l.area;
+    const files = filesOf(f);
+    if (!files.length) return null;
+    const key = files.join('+');
     if (!loaded.has(key)) {
         try {
-            loaded.set(key, (await l.load()).default as RefLibrary);
+            const all = (await Promise.all(files.map((id) => LIBRARIES[id]()))).map((m) => m.default as RefLibrary);
+            loaded.set(key, {
+                sources: Object.assign({}, ...all.map((l) => l.sources)),
+                parts: all.flatMap((l) => l.parts),
+                exemplars: all.flatMap((l) => l.exemplars),
+                words: Object.assign({}, ...all.map((l) => l.words || {})),
+            });
         } catch {
             return null;
         }
@@ -65,15 +85,17 @@ export function builtInFor(lib: RefLibrary | null, ids: string[]) {
 
 const NOTE =
     'NOTE ON THE NEXT SOURCES: these are free books and government pages that ILAW gives the TEACHER. Learners do not have them: never tell learners to open, read, or look for them, and do not list them as reading for learners. ' +
-    'The books are written for older students: use their facts, but stay within the competency and explain in words for this grade. Cite them exactly as named in the SOURCE line. Use Philippine examples in place of foreign ones.';
+    'The books are written for older students: use their facts, but stay within the competency and explain in words for this grade. Cite them exactly as named in the SOURCE line. Use Philippine examples in place of foreign ones. When the plan is in Filipino, put the facts into natural Filipino.';
 
 /** The built-in parts that match this request, after the teacher's own references. Empty when there are none or they are off. */
 export function builtInExcerpt(f: Class, bow: BowContext, main: string, budget: number, context = ''): string {
-    const l = find(f);
-    const lib = l && !f.noLibrary ? loaded.get(l.grade + l.area) : undefined;
+    const lib = f.noLibrary ? undefined : find(f);
     if (!lib) return '';
     const ids = bow.selected.map((e) => e.id);
+    const ask = [main, ...ids.map((id) => (lib.words || {})[id] || '')].filter(Boolean).join(' ');
     const mine = forThese(lib.parts, ids);
+    // A competency of this very BoW that no reference teaches gets none, rather than a page on something else.
+    if (!mine.length && ids.length && ids.every((id) => filesOf(f).some((b) => id.startsWith(b)))) return '';
     // A competency from another BoW, or one that was typed: the best matches in the whole subject.
     const parts = mine.length ? mine : lib.parts;
     // The short fact notes from government pages for exactly this competency are always there; the books fill the rest.
@@ -94,7 +116,7 @@ export function builtInExcerpt(f: Class, bow: BowContext, main: string, budget: 
         readFor: { grade: f.gradeLevel, area: f.learningArea },
         addedAt: 0,
     }));
-    const found = [notes, pickExcerpt(docs, main, budget - notes.length, context)].filter(Boolean).join('\n\n');
+    const found = [notes, pickExcerpt(docs, ask, budget - notes.length, context)].filter(Boolean).join('\n\n');
     return found ? NOTE + '\n\n' + found : '';
 }
 
@@ -103,8 +125,7 @@ const builtIn = (lib: RefLibrary, place: string) => lib.parts.find((p) => place 
 
 /** The places learners may be sent to: only the teacher's own references. */
 export function ownPlaces(f: Class, places: string[]): string[] {
-    const l = find(f);
-    const lib = l ? loaded.get(l.grade + l.area) : undefined;
+    const lib = find(f);
     return lib ? places.filter((p) => !builtIn(lib, p)) : places;
 }
 
@@ -113,8 +134,7 @@ export function ownPlaces(f: Class, places: string[]): string[] {
  * publisher, license, link), in place of what the AI wrote for them.
  */
 export function withCredits(f: Class, references: string[], places: string[]): string[] {
-    const l = find(f);
-    const lib = l && !f.noLibrary ? loaded.get(l.grade + l.area) : undefined;
+    const lib = f.noLibrary ? undefined : find(f);
     if (!lib) return references;
     const used = Array.from(new Set(places)).map((p) => builtIn(lib, p)).filter((p): p is Part => !!p);
     if (!used.length) return references;
