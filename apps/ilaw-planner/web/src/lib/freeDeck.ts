@@ -114,7 +114,7 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
             out.push({ ...base, kind: 'lesson', layout: 'steps', numbered: true, title, bullets: items.map((x) => x.q), question: '', picture: null, notes: [base.notes, ...items.slice(1).map((x) => x.slide.notes)].filter(Boolean).join('\n') });
         } else items.forEach((x) => out.push(x.slide));
         const pairs = items.map((x) => ({ q: x.q, a: x.a }));
-        packItems(pairs, (x) => Math.min(1, Math.max(0.25, (x.q.length + x.a.length + 30) / 720))).forEach((g, i) =>
+        packItems(pairs, (x) => Math.min(1, Math.max(1 / 6, (x.q.length + x.a.length + 30) / 900))).forEach((g, i) =>
             out.push({ ...base, minutes: undefined, kind: 'answer', layout: 'answer', title: (fil ? 'Mga Sagot' : 'Answers') + (i ? (fil ? ' (karugtong)' : ' (continued)') : ''), bullets: [], question: '', notes: i ? '' : fil ? 'Ipakita lamang ito pagkatapos makolekta ang mga papel. Isang click bawat sagot.' : 'Show this only after the papers are collected. One click for each answer.', pairs: g }),
         );
     };

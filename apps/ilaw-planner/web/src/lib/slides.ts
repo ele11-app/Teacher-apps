@@ -2,6 +2,7 @@
 // The deck follows the lesson flow phase by phase; the check, exit ticket, test, performance task and answer key
 // slides are taken straight from the plan (no AI), so they always match it. The "(Slide n)" labels in the
 // lesson flow come from composeDeck, so they always point to the right slide.
+import { modelOf, stepsOf } from './structures';
 import type { GroupActivity, PerformanceTask, PictureRef, PlanData, SessionMaterials, SessionPlan, TestItem, TestSection } from '../types';
 import { visualAidPictureText } from './normalize';
 import { AK } from './activityKit';
@@ -535,7 +536,9 @@ export type Demo =
     /** Points judged against a boundary: inside or outside, one answer per click (worked out by the app). */
     | { kind: 'check'; spec: DiagramSpec; border: DemoPoint[]; points: (DemoPoint & { verdict: string; why: string; inside: boolean; tag?: string })[] }
     /** Points simply shown on the map (and a boundary, when there is one). */
-    | { kind: 'mark'; spec: DiagramSpec; border?: DemoPoint[]; points: DemoPoint[] };
+    | { kind: 'mark'; spec: DiagramSpec; border?: DemoPoint[]; points: DemoPoint[] }
+    /** A model of something with parts (structures.ts): built by clicks, named by the class, shown (one part bright), or blank to label. */
+    | { kind: 'model'; id: string; mode: 'build' | 'quiz' | 'show' | 'blank'; part?: number };
 
 /** How many PowerPoint slides (clicks) a slide takes: one, or one per frame of its simulation. */
 /**
@@ -566,6 +569,10 @@ export function clicksOf(s: ComposedSlide): number {
     if (d.kind === 'track') return d.points.length;
     if (d.kind === 'reveal') return d.boxes.length + 1;
     if (d.kind === 'mark') return 1;
+    if (d.kind === 'model') {
+        const m = modelOf(d.id);
+        return !m || d.mode === 'show' || d.mode === 'blank' ? 1 : (d.mode === 'quiz' ? m.parts.length : stepsOf(m)) + 1;
+    }
     return s.bullets.length + 1;
 }
 

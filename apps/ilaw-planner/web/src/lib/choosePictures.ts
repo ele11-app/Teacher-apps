@@ -4,7 +4,7 @@
 // board drawing). This replaced taking the top search result, which was often
 // unrelated to the lesson.
 import { post, withRetry } from './api';
-import { candidateForCheck, downloadCandidate, findCandidates } from './pictures';
+import { candidateForCheck, downloadCandidate, findCandidates, findDiagrams } from './pictures';
 import type { FoundPicture, PictureCandidate } from './pictures';
 
 export interface PictureNeed {
@@ -18,6 +18,8 @@ export interface PictureNeed {
     context: string;
     /** Shown full screen (the PowerPoint's background): a wide photo, downloaded larger. */
     big?: boolean;
+    /** A labeled drawing, not a photo. */
+    diagram?: boolean;
 }
 
 /** Said with every picture the AI checks: a diagram labeled in Tamil or German teaches our learners nothing. */
@@ -41,10 +43,10 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
     type List = { need: PictureNeed; candidates: PictureCandidate[]; images: { data: string; mimeType: string }[] };
     const gather = async (need: PictureNeed): Promise<List | null> => {
         try {
-            let candidates = await findCandidates(need.search || need.subject, used, need.big ? 10 : 7);
+            let candidates = need.diagram ? await findDiagrams(need.search || need.subject, used, 6) : await findCandidates(need.search || need.subject, used, need.big ? 10 : 7);
             // A background must be wide (landscape): leave out tall pictures when the collection says their shape.
             if (need.big) candidates = candidates.filter((c) => !c.aspect || c.aspect >= 1.2).slice(0, 7);
-            const checked = await Promise.all(candidates.map((c) => candidateForCheck(c)));
+            const checked = await Promise.all(candidates.map((c) => candidateForCheck(c, !!need.diagram)));
             const keep = candidates.map((c, i) => ({ c, img: checked[i] })).filter((x) => x.img);
             return keep.length ? { need, candidates: keep.map((x) => x.c), images: keep.map((x) => x.img as { data: string; mimeType: string }) } : null;
         } catch {
@@ -75,7 +77,7 @@ export async function choosePictures(needs: PictureNeed[], lesson: LessonInfo, u
                 if (!list || !cand || used.has(cand.fullUrl)) return;
                 used.add(cand.fullUrl);
                 try {
-                    found[list.need.id] = await downloadCandidate(cand, !!list.need.big);
+                    found[list.need.id] = await downloadCandidate(cand, !!list.need.big || !!list.need.diagram, list.need.diagram ? 1500 : undefined);
                 } catch {
                     // could not download the chosen one: leave it out
                 }

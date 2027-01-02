@@ -428,6 +428,8 @@ export interface PictureRef {
     link: string;
     width: number;
     height: number;
+    /** A found drawing with labels: shown whole and large, never cropped like a photo. */
+    diagram?: boolean;
 }
 
 export interface TestItem {

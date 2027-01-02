@@ -16,6 +16,7 @@ import type { FoundPicture } from './pictures';
 import { sessionBrief } from './planScan';
 import { INDUCTIVE_DECK, saysInductive } from './tidyPlan';
 import type { PlanScan } from './planScan';
+import { diagramWishes, modelsFor, structureLesson } from './structures';
 import { addPlotMap, isPlotLesson, plotLesson } from './plotLesson';
 import type { PictureRef } from '../types';
 
@@ -71,6 +72,10 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
     fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
     const searches = Array.from(new Set(fd.slides.filter((x) => pictureFits(x) && !((x.layout === 'question' || x.layout === 'truefalse') && x.answer)).map((x) => x.pictureSearch))).slice(0, plots ? 3 : 12);
     searches.forEach((q, i) => needs.push({ id: 's' + i, subject: q, search: q, context: 'slide photo' }));
+    // A lesson on something with parts: the app's own model when it has one, else a free labeled diagram.
+    const bare = composeFree(fd, { title: null, bySearch: {} }, lang);
+    const wishes = plots || (lang !== 'Filipino' && modelsFor(bare, fd.title).length) ? [] : diagramWishes(fd);
+    wishes.forEach((w, i) => needs.push({ id: 'd' + i, subject: w.subject, search: w.search, context: 'labeled diagram on the slide "' + w.slide.title + '"', diagram: true }));
     const chosen: Record<string, FoundPicture> = {};
     await Promise.race([choosePictures(needs, { gradeLevel: fd.gradeLevel, learningArea: fd.subject, topic: fd.title }, new Set(), chosen), new Promise<void>((res) => window.setTimeout(res, 90000))]);
     const pics: Record<string, string> = {};
@@ -91,7 +96,13 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
     if (pack) {
         await addPlotMap(pack, pics);
         slides = pack.slides;
-    }
+    } else if (lang !== 'Filipino') slides = structureLesson(slides, fd.title);
+    wishes.forEach((w, i) => {
+        const f = chosen['d' + i];
+        if (!f) return;
+        const pic: PictureRef = { ...ref('free-d' + i, w.search, f), diagram: true };
+        slides = slides.map((s) => (s.kind === 'lesson' && s.title === w.slide.title && !s.question && !s.demo ? { ...s, layout: 'picture' as const, picture: pic } : s));
+    });
     // The free books and pages the plan's facts come from are credited in the notes of the first slide.
     const from = creditLine(text);
     if (from && slides[0]) slides[0] = { ...slides[0], notes: [slides[0].notes, from].filter(Boolean).join('\n\n') };

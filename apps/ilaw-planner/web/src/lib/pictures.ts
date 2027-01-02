@@ -320,24 +320,49 @@ export interface PictureCandidate {
 
 const LANGS = 'Tamil|Hindi|Bengali|Telugu|Kannada|Malayalam|Marathi|Gujarati|Punjabi|Urdu|Nepali|Sinhala|Arabic|Persian|Hebrew|Turkish|Russian|Ukrainian|Greek|Chinese|Japanese|Korean|Thai|Lao|Khmer|Burmese|Vietnamese|Indonesian|Malay|German|French|Spanish|Portuguese|Italian|Dutch|Polish|Czech|Slovak|Hungarian|Romanian|Bulgarian|Serbian|Croatian|Slovenian|Swedish|Norwegian|Danish|Finnish|Estonian|Latvian|Lithuanian|Catalan|Basque|Galician|Esperanto|Swahili|Afrikaans|Macedonian|Armenian|Georgian|Kazakh';
 const OTHER_LANGUAGE = new RegExp('\\b(?:' + LANGS + ')[- ]language\\b|\\b(?:in|SVG|diagrams?|version|labels?)[ :(]+(?:' + LANGS + ')\\b|\\((?:' + LANGS + ')\\)', 'i');
-const LANGUAGE_FILE = /[-_ .(](?:ta|hi|bn|te|kn|ml|mr|gu|pa|ur|ne|si|ar|fa|he|tr|ru|uk|el|zh|ja|ko|th|lo|km|vi|id|ms|de|fr|es|pt|it|nl|pl|cs|sk|hu|ro|bg|sr|hr|sl|sv|nb|fi|et|lv|lt|ca|eu|gl|eo|mk|hy|ka|kk)\)?\.(?:svg|png|jpe?g|gif|webp)$/;
+const LANGUAGE_FILE = /[-_ .(](?:ta|hi|bn|te|kn|ml|mr|gu|pa|ur|ne|si|ar|fa|he|tr|ru|uk|el|zh|ja|ko|th|lo|km|vi|id|ms|de|fr|es|pt|it|nl|pl|cs|sk|hu|ro|bg|sr|hr|sl|sv|nb|fi|et|lv|lt|ca|eu|gl|eo|mk|hy|ka|kk|mn|is|ln|an|as|ku|da|no|af|az|be|bs|cy|ga|ha|ig|jv|ms|or|sq|sw|tt|ug|uz|yo|zu|nn|nds|ast|oc|br|lb|lmo|zh-tw|zh-hans|zh-hant|zh-cn|pt-br|sr-latn|sh|tg|ky|ce|su|war|ceb|ilo|hyw|arz)\)?\.(?:svg|png|jpe?g|gif|webp)$/;
 /** A picture whose name says that its labels are in another language ("Cyclone-ta.svg", "Water cycle in German", a Tamil title). */
 export function otherLanguage(name: string, categories = ''): boolean {
     return /[\u0370-\u1cff\u2e80-\ud7ff\uf900-\ufdff\ufe70-\ufeff]{2,}/.test(name) || LANGUAGE_FILE.test(name.trim()) || OTHER_LANGUAGE.test(name) || OTHER_LANGUAGE.test(categories);
 }
 
+/**
+ * How promising a file's name is for a class that reads English labels: "… en.svg" and "with labels" first; never the
+ * versions without labels, with numbers only, or the engravings of old books.
+ */
+export function diagramRank(name: string): number {
+    if (/unlabel|without (?:label|text)|no[- ]labels?|number(?:s|ed)?\b|blank|block diagram|\bi18n?\b|\bEB1911\b|\b(?:18\d\d|19[0-4]\d)\b|\bfig(?:ure)?\.? ?\d|\b[a-z]{2,3} labels\b/i.test(name)) return -99;
+    let n = 0;
+    if (/[-_ .(]en(?:g|glish)?\)?\.(?:svg|png|jpe?g)$/i.test(name) || /\benglish\b/i.test(name)) n += 4;
+    if (/label/i.test(name)) n += 2;
+    if (/diagram|structure|scheme|parts|anatomy|cross.?section|cycle|system/i.test(name)) n += 1;
+    if (/\.svg$/i.test(name)) n += 1;
+    return n;
+}
+
+/** Labeled drawings of a thing or process, from Wikimedia Commons (all free to use with credit). */
+export async function findDiagrams(query: string, used: Set<string>, max = 6): Promise<PictureCandidate[]> {
+    const q = query.trim();
+    if (!q) return [];
+    const none = [] as PictureCandidate[];
+    const [a, b] = await Promise.all([commonsCandidates(q + ' diagram english', max, true).catch(() => none), commonsCandidates(q + ' labeled diagram', 3, true).catch(() => none)]);
+    const seen = new Set<string>();
+    return [...a.slice(0, 4), ...b, ...a.slice(4)].filter((c) => !used.has(c.fullUrl) && !seen.has(c.fullUrl) && !!seen.add(c.fullUrl)).slice(0, max);
+}
+
 /** Up to `max` usable Wikimedia Commons results (pictures only, at least 300 px wide). */
-async function commonsCandidates(query: string, max: number): Promise<PictureCandidate[]> {
+async function commonsCandidates(query: string, max: number, diagram = false): Promise<PictureCandidate[]> {
     const url =
         'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*' +
-        '&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' +
+        '&generator=search&gsrnamespace=6&gsrlimit=' + (diagram ? 40 : 12) + '&gsrsearch=' +
         encodeURIComponent(query) +
         '&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=' +
         MAX_SIDE;
     const res = await fetchWithTimeout(url, 12000);
     if (!res.ok) return [];
     const data = (await res.json()) as { query?: { pages?: Record<string, { index?: number; title?: string; imageinfo?: Record<string, unknown>[] }> } };
-    const pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+    let pages = Object.values((data.query && data.query.pages) || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+    if (diagram) pages = pages.map((pg) => ({ pg, n: diagramRank(String(pg.title || '')) - (pg.index || 0) * 0.12 })).filter((x) => x.n > -50).sort((a, b) => b.n - a.n).map((x) => x.pg);
     const out: PictureCandidate[] = [];
     for (const pg of pages) {
         if (out.length >= max) break;
@@ -490,9 +515,9 @@ export async function findCandidates(query: string, used: Set<string>, max = 6):
 }
 
 /** A small JPEG (at most 320 px) of a picture (data URL), as base64 for the AI. */
-export async function shrinkForCheck(dataUrl: string): Promise<{ data: string; mimeType: string }> {
+export async function shrinkForCheck(dataUrl: string, side = 320): Promise<{ data: string; mimeType: string }> {
     const img = await loadImage(dataUrl);
-    const scale = Math.min(1, 320 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const scale = Math.min(1, side / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
     canvas.height = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
@@ -506,14 +531,15 @@ export async function shrinkForCheck(dataUrl: string): Promise<{ data: string; m
 }
 
 /** A small JPEG (at most 384 px) of a candidate, as base64 for the AI, or null if it cannot be downloaded. */
-export async function candidateForCheck(c: PictureCandidate): Promise<{ data: string; mimeType: string } | null> {
-    for (const src of Array.from(new Set([c.thumbUrl, c.fullUrl]))) {
+/** (A diagram is checked larger: the AI has to read its labels.) */
+export async function candidateForCheck(c: PictureCandidate, diagram = false): Promise<{ data: string; mimeType: string } | null> {
+    for (const src of Array.from(new Set(diagram ? [c.fullUrl, c.thumbUrl] : [c.thumbUrl, c.fullUrl]))) {
         try {
             const res = await fetchWithTimeout(src, 12000);
             if (!res.ok) continue;
             const blob = await res.blob();
             if (!blob.type.startsWith('image/')) continue;
-            return await shrinkForCheck(await blobToDataUrl(blob));
+            return await shrinkForCheck(await blobToDataUrl(blob), diagram ? 720 : 320);
         } catch {
             // try the other size
         }
@@ -523,16 +549,16 @@ export async function candidateForCheck(c: PictureCandidate): Promise<{ data: st
 
 /** Downloads the chosen candidate for the plan. */
 /** Downloads a chosen picture; big = the larger version (for a full-screen background), else the usual size. */
-export async function downloadCandidate(c: PictureCandidate, big = false): Promise<FoundPicture> {
+export async function downloadCandidate(c: PictureCandidate, big = false, side = BIG_SIDE): Promise<FoundPicture> {
     let img: { dataUrl: string; width: number; height: number } | null = null;
     if (big && c.bigUrl && c.bigUrl !== c.fullUrl) {
         try {
-            img = await download(c.bigUrl, BIG_SIDE);
+            img = await download(c.bigUrl, side);
         } catch {
             img = null;
         }
     }
-    if (!img) img = await download(c.fullUrl, big ? BIG_SIDE : MAX_SIDE);
+    if (!img) img = await download(c.fullUrl, big ? side : MAX_SIDE);
     return { ...img, source: c.source, creator: c.creator, license: c.license, link: c.link };
 }
 
