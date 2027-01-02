@@ -1,8 +1,10 @@
 // PanindutAi: the PowerPoints. "Create PowerPoint" makes the PowerPoint of a saved lesson plan's sessions in a design
 // the teacher picks; "My PowerPoints" keeps every PowerPoint made, by subject and term, in folders she makes.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderInput, FolderPlus, Loader2, Pencil, Presentation, Search, Sparkles, Trash2, Upload, X } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, ChevronRight, Download, FileStack, Folder, FolderInput, FolderPlus, GraduationCap, Loader2, Pencil, Presentation, Search, Sparkles, Trash2, Upload, X } from 'lucide-react';
 import DesignGallery from './components/DesignGallery';
+import MadeDecks from './components/MadeDecks';
+import ReportMaker from './components/ReportMaker';
 import { coverOf, termName, useLongPress } from './Plans';
 import { loadForm, loadPlans } from './lib/storage';
 import PlanUpload, { SessionPicker, sessionName } from './components/PlanUpload';
@@ -129,7 +131,7 @@ function SlideReader(props: { deck: DeckEntry; onClose: () => void }) {
                             )}
                             {x.notes.length > 0 && (
                                 <details className="mt-2 text-sm text-stone-700">
-                                    <summary className="cursor-pointer text-xs font-semibold text-stone-600">Teacher notes</summary>
+                                    <summary className="cursor-pointer text-xs font-semibold text-stone-600">{props.deck.name.startsWith('Report - ') ? 'What to say' : 'Teacher notes'}</summary>
                                     {x.notes.map((t, i) => (
                                         <p key={i} className="mt-1">
                                             {t}
@@ -458,35 +460,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     return (
         <div ref={top} className="space-y-6">
             {spend.dialog}
-            {made.length > 0 && (
-                <section className="pane rounded-3xl bg-emerald-50/70 p-5">
-                    <h2 className="flex items-center gap-2 text-base font-bold text-emerald-900">
-                        <Check className="h-5 w-5" /> {made.length > 1 ? 'Your ' + made.length + ' PowerPoints are ready' : 'Your PowerPoint is ready'}
-                    </h2>
-                    {made.map((m) => (
-                    <div key={m.id} className="mt-3 flex items-center gap-3 rounded-xl bg-white px-3 py-2.5">
-                        <Presentation className="h-5 w-5 shrink-0 text-emerald-700" />
-                        <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold text-navy">{m.name}</span>
-                            <span className="block text-xs text-stone-600">{plural(m.slides, 'slide', 'slides') + ' · ' + designName(m.design) + ' · ' + sizeText(m.size)}</span>
-                        </span>
-                        <button
-                            type="button"
-                            onClick={async () => {
-                                const d = await deckData(m.id);
-                                if (d) downloadFile(d, m.name);
-                            }}
-                            className="inline-flex items-center gap-1 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white"
-                        >
-                            <Download className="h-4 w-4" /> Open
-                        </button>
-                    </div>
-                    ))}
-                    <button type="button" onClick={props.openLibrary} className="mt-3 text-sm font-semibold text-emerald-900 underline">
-                        See it in My PowerPoints
-                    </button>
-                </section>
-            )}
+            <MadeDecks made={made} openLibrary={props.openLibrary} />
             {error && <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">{error}</p>}
 
             {upload ? (
@@ -514,7 +488,7 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
                         value={request}
                         onChange={(e) => setRequest(e.target.value)}
                         rows={5}
-                        placeholder={'e.g. A Grade 8 Science lesson on how typhoons form, with a short activity and a 5-item quiz\n\ne.g. A report for our PTA meeting on the school\'s reading program results'}
+                        placeholder={'e.g. A Grade 8 Science lesson on how typhoons form, with a short activity and a 5-item quiz\n\ne.g. A Grade 5 Math lesson on adding fractions, with worked examples'}
                         className={field + ' mt-2'}
                     />
                     <div className="mt-3 grid grid-cols-2 gap-2">
@@ -581,8 +555,30 @@ function FreeDeckMaker(props: { mode: 'upload' | 'prompt'; openLibrary: () => vo
     );
 }
 
-/** Create PowerPoint: from a saved plan, an uploaded plan, or a request. */
-function CreateScreen(props: { openPlan: (id: string) => void; openLibrary: () => void }) {
+/** Create PowerPoint: a lesson for a class, or a student's report. */
+function CreateScreen(props: { report: boolean; choose: (report: boolean) => void; openPlan: (id: string) => void; openLibrary: () => void }) {
+    const kinds = [
+        { report: false, Icon: BookOpen, name: 'Lesson for class', about: 'For teachers: from a lesson plan or your idea' },
+        { report: true, Icon: GraduationCap, name: 'Report or presentation', about: 'For students: present a topic, paper or book' },
+    ];
+    return (
+        <>
+            <div className="mb-5 grid grid-cols-2 gap-3" role="group" aria-label="What to make">
+                {kinds.map((x) => (
+                    <button key={x.name} type="button" aria-pressed={props.report === x.report} onClick={() => props.choose(x.report)} className={'pane flex flex-col items-start gap-1 rounded-3xl p-4 text-left ' + (props.report === x.report ? 'ring-2 ring-navy' : '')}>
+                        <x.Icon className={'h-6 w-6 ' + (props.report === x.report ? 'text-navy' : 'text-stone-500')} />
+                        <span className="text-[15px] font-bold leading-tight text-navy">{x.name}</span>
+                        <span className="text-xs leading-snug text-stone-600">{x.about}</span>
+                    </button>
+                ))}
+            </div>
+            {props.report ? <ReportMaker openLibrary={props.openLibrary} /> : <LessonScreen openPlan={props.openPlan} openLibrary={props.openLibrary} />}
+        </>
+    );
+}
+
+/** A lesson: from a saved plan, an uploaded plan, or a request. */
+function LessonScreen(props: { openPlan: (id: string) => void; openLibrary: () => void }) {
     const [source, setSource] = useState<Source>(() => (loadPlans().some((p) => !!p.data) ? 'saved' : 'upload'));
     const tabs: { id: Source; label: string; Icon: typeof FileStack }[] = [
         { id: 'saved', label: 'My lesson plans', Icon: FileStack },
@@ -1001,9 +997,9 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
     if (screen === 'create')
         return (
             <Page>
-                <Header title="Create PowerPoint" sub="From a lesson plan or your own idea, in the design you choose" back="PanindutAi" onBack={() => props.up('#/panindutai')} />
+                <Header title="Create PowerPoint" sub="A lesson for class, or a report to present" back="PanindutAi" onBack={() => props.up('#/panindutai')} />
                 <main className="mx-auto max-w-5xl px-4 pb-6 pt-5 sm:px-6">
-                    <CreateScreen openPlan={props.openPlan} openLibrary={() => props.go('#/panindutai/library')} />
+                    <CreateScreen report={rest[0] === 'report'} choose={(r) => props.go(r ? '#/panindutai/create/report' : '#/panindutai/create')} openPlan={props.openPlan} openLibrary={() => props.go('#/panindutai/library')} />
                 </main>
             </Page>
         );
@@ -1024,14 +1020,14 @@ export default function Panindutai(props: { path: string[]; go: (hash: string) =
 
     return (
         <Page>
-            <Header title="PanindutAi" sub="PowerPoint presentations from your lesson plans" back={props.backLabel} onBack={() => props.up('')} />
+            <Header title="PanindutAi" sub="PowerPoints for your class or your report" back={props.backLabel} onBack={() => props.up('')} />
             <main className="mx-auto grid max-w-5xl gap-4 px-4 pb-16 pt-6 sm:grid-cols-2 sm:px-6 sm:pt-10">
                 <button type="button" onClick={() => props.go('#/panindutai/create')} className="pane pa-card">
                     <span className="pa-card-icon">
                         <Presentation className="h-8 w-8" />
                     </span>
                     <span className="pa-card-title">Create PowerPoint</span>
-                    <span className="pa-card-text">From your saved lesson plans, an uploaded lesson plan in any format, or just a description, in one of {DESIGNS.length} designs.</span>
+                    <span className="pa-card-text">For teachers: from a lesson plan or your idea. For students: a report on any topic. In one of {DESIGNS.length} designs.</span>
                 </button>
                 <button type="button" onClick={() => props.go('#/panindutai/library')} className="pane pa-card">
                     <span className="pa-card-icon">

@@ -504,6 +504,8 @@ export interface ComposedSlide {
     bulletAt?: number[];
     /** A page for the teacher to print; it is skipped in the slide show. */
     hidden?: boolean;
+    /** A list to look up, not to read aloud (references): normal text, not the largest that fits. */
+    small?: boolean;
 }
 
 /** A point on a grid or map (x = longitude, y = latitude on a map). */

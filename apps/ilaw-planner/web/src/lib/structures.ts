@@ -470,13 +470,13 @@ export function modelsFor(slides: ComposedSlide[], title: string): Model[] {
 }
 
 /** The lesson's slides with its models: built, named, compared and printed. The same slides when it has none. */
-export function structureLesson(slides: ComposedSlide[], title: string): ComposedSlide[] {
+export function structureLesson(slides: ComposedSlide[], title: string, talk = false): ComposedSlide[] {
     const models = modelsFor(slides, title);
     if (!models.length) return slides;
     // The activity makes one of them: the one its own words name, else the lesson's main one.
     const work = slides.find(isWork);
     const made = (work && models.find((m) => m.topic && m.topic.test(textOf(work)))) || models[0];
-    return models.reduceRight((l, m) => withModel(l, m, m === made, models.length > 1), slides);
+    return models.reduceRight((l, m) => withModel(l, m, m === made, models.length > 1, talk), slides);
 }
 
 const GOALS = /\bi can\b|^(?:identify|describe|explain|recognize|assemble|value|demonstrate|learners)\b/im;
@@ -488,7 +488,7 @@ const plain = (s: ComposedSlide) => s.kind === 'lesson' && !s.question && !s.dem
 const isWork = (s: ComposedSlide) => plain(s) && (s.layout === 'steps' || !!s.numbered) && /assembl|build|make|model|draw|label|cut|glue|paste|construct/i.test(s.title + ' ' + s.bullets.join(' ')) && !/exit|quiz|check your understanding|evaluat|assess/i.test(s.title + ' ' + s.tag);
 const isSummary = (s: ComposedSlide) => /summar|takeaway|remember|generali[sz]|conclusion|big idea|what we learned/i.test(s.title + ' ' + s.tag);
 
-function withModel(slides: ComposedSlide[], m: Model, main: boolean, shared: boolean): ComposedSlide[] {
+function withModel(slides: ComposedSlide[], m: Model, main: boolean, shared: boolean, talk: boolean): ComposedSlide[] {
     const many = Math.max(2, Math.ceil(m.parts.length * 0.6));
     const listing = (s: ComposedSlide) => plain(s) && s.layout !== 'steps' && !s.numbered && named(m, textOf(s)) >= many && (!shared || !m.topic || m.topic.test(textOf(s)));
     const onePart = (s: ComposedSlide) => {
@@ -500,11 +500,11 @@ function withModel(slides: ComposedSlide[], m: Model, main: boolean, shared: boo
     const n = stepsOf(m);
     const build = (b: ComposedSlide, keep: boolean) =>
         show(b, {
-            title: keep ? b.title : 'Build it: ' + m.name,
+            title: keep ? b.title : talk ? 'The ' + m.name : 'Build it: ' + m.name,
             demo: { kind: 'model', id: m.id, mode: 'build' },
             bullets: m.steps || m.parts.map((p) => p.name + ': ' + p.job),
             bulletAt: Array.from({ length: n }, (_, i) => i + 1),
-            notes: note(b.notes, ...(keep ? b.bullets : []), 'ASK before each click: What comes next? What does it do? Then click once for each part.'),
+            notes: note(b.notes, ...(keep ? b.bullets : []), talk ? 'Click once for each part and say what it does.' : 'ASK before each click: What comes next? What does it do? Then click once for each part.'),
         });
     const quiz = (b: ComposedSlide, keep: boolean) =>
         show(b, {
@@ -524,7 +524,7 @@ function withModel(slides: ComposedSlide[], m: Model, main: boolean, shared: boo
             notes: 'Show this only after the groups finish. Let them correct their own work.',
         });
 
-    const workAt = slides.findIndex(isWork);
+    const workAt = talk ? -1 : slides.findIndex(isWork);
     const before = (i: number) => workAt < 0 || i < workAt;
     const lists = slides.flatMap((s, i) => (listing(s) && onePart(s) < 0 ? [i] : []));
     const firstPart = slides.findIndex((s) => onePart(s) >= 0);
@@ -536,7 +536,7 @@ function withModel(slides: ComposedSlide[], m: Model, main: boolean, shared: boo
     const insertAt = buildAt >= 0 ? -1 : firstPart >= 0 ? firstPart : workAt >= 0 ? workAt : about >= 0 ? about + 1 : -1;
     if (buildAt < 0 && insertAt < 0) return slides;
     const from = buildAt >= 0 ? buildAt : insertAt;
-    const canQuiz = m.parts.length >= 3;
+    const canQuiz = m.parts.length >= 3 && !talk;
     // The last slide before the activity that lists the parts again becomes the practice; else the practice follows.
     const again = lists.filter((i) => i > from && before(i));
     const quizAt = canQuiz && again.length ? again[again.length - 1] : -1;
@@ -564,6 +564,8 @@ function withModel(slides: ComposedSlide[], m: Model, main: boolean, shared: boo
             out.push(check(s));
         }
     });
+    // A student's report shows the model; the practice and the pages to print are for a class.
+    if (talk) return out;
     // Base pairs: practice in completing a strand, worked out by the app.
     if (m.id === 'dna') {
         const at = out.findIndex((s) => s.demo && s.demo.kind === 'model' && s.demo.id === 'dna' && s.demo.mode === 'quiz');
@@ -603,7 +605,7 @@ export interface DiagramWish {
 /** The slides (at most two) that speak of parts, a structure or a process and would be clearer with a labeled diagram. */
 export function diagramWishes(fd: FreeDeck): DiagramWish[] {
     // Only where a drawing of the thing is the same everywhere (not a government or a society, which differ by country).
-    const science = /scien|biolog|chemis|physic|earth|health|agham/i.test(fd.subject) && !/social/i.test(fd.subject);
+    const science = /scien|biolog|chemis|physic|earth|health|agham|anatom|nurs|medic/i.test(fd.subject) && !/social/i.test(fd.subject);
     if (!science && !/\btle\b|\bepp\b|technology|livelihood|agri|home econ|industrial|\bict\b|\bpe\b|mapeh/i.test(fd.subject)) return [];
     const out: DiagramWish[] = [];
     for (const x of fd.slides) {

@@ -87,7 +87,7 @@ const WRITTEN_PART = /^\W*(?:[a-z0-9]{1,2}[.)]\s*)?(?:(?:formative |summative |e
  * The deck's slides: the title slide, then each slide in its part; a question's answer on the next slide; a worked
  * example's problem, then its solution step by step. pics = the photos found (by search words).
  */
-export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; bySearch: Record<string, PictureRef> }, language: string): ComposedSlide[] {
+export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; bySearch: Record<string, PictureRef> }, language: string, talk = false): ComposedSlide[] {
     const fil = language === 'Filipino';
     const out: ComposedSlide[] = [];
     out.push({
@@ -104,6 +104,7 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
     let lastPart = 0;
     // A written check (exit ticket, quiz): all its questions on one slide while learners write, then the answers one by
     // one, after the papers are collected.
+    // (talk: a student's report, see reportDeck.ts: no written check in it.)
     let waiting: { base: Pick<ComposedSlide, 'phase' | 'tag' | 'notes' | 'minutes'>; title: string; items: { slide: ComposedSlide; q: string; a: string }[] } | null = null;
     const showAnswers = () => {
         if (!waiting) return;
@@ -118,7 +119,7 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
             out.push({ ...base, minutes: undefined, kind: 'answer', layout: 'answer', title: (fil ? 'Mga Sagot' : 'Answers') + (i ? (fil ? ' (karugtong)' : ' (continued)') : ''), bullets: [], question: '', notes: i ? '' : fil ? 'Ipakita lamang ito pagkatapos makolekta ang mga papel. Isang click bawat sagot.' : 'Show this only after the papers are collected. One click for each answer.', pairs: g }),
         );
     };
-    const isWritten = (x: FreeSlide, tag: string) => (x.layout === 'question' || x.layout === 'truefalse') && !!(x.answer || splitAnswer(x.question).answer) && (WRITTEN_TITLE.test(x.title) || WRITTEN_PART.test(tag));
+    const isWritten = (x: FreeSlide, tag: string) => !talk && (x.layout === 'question' || x.layout === 'truefalse') && !!(x.answer || splitAnswer(x.question).answer) && (WRITTEN_TITLE.test(x.title) || WRITTEN_PART.test(tag));
     const partOf = (x: FreeSlide) => fd.parts[x.part - 1] || fd.parts[0];
     const hasCheck = fd.slides.some((x) => isWritten(x, partOf(x).name));
     fd.slides.forEach((x) => {
@@ -129,9 +130,9 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
         const first = x.part !== lastPart;
         lastPart = x.part;
         // How long the part takes is for the teacher: in the notes, not on a slide of its own.
-        const time = first && fd.parts.length > 1 ? tag + (p.minutes ? ' (' + p.minutes + (fil ? ' minuto)' : ' minutes)') : '') : '';
-        const base = { phase: x.part - 1, tag, notes: [time, x.notes].filter(Boolean).join('\n'), minutes: first && p.minutes ? p.minutes : undefined } as const;
-        const picture = (pictureFits(x) && photos.bySearch[x.pictureSearch]) || null;
+        const time = first && fd.parts.length > 1 ? tag + (p.minutes ? ' (' + p.minutes + (fil ? ' minuto)' : p.minutes === 1 ? ' minute)' : ' minutes)') : '') : '';
+        const base = { phase: x.part - 1, tag, notes: [time, x.notes].filter(Boolean).join('\n'), minutes: first && p.minutes && !talk ? p.minutes : undefined } as const;
+        const picture = ((talk || pictureFits(x)) && photos.bySearch[x.pictureSearch]) || null;
         const inQ = splitAnswer(x.question);
         const answer = x.answer || inQ.answer;
         const written = isWritten(x, tag);
@@ -149,12 +150,12 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
             const cut = steps.length >= 4 && all > 6 ? Math.ceil(steps.length / 2) : steps.length;
             [steps.slice(0, cut), steps.slice(cut)].forEach((part, i) => {
                 if (!part.length) return;
-                out.push({ ...base, minutes: i ? undefined : base.minutes, notes: i ? '' : [base.notes, fil ? 'Hayaang subukan muna ng mga mag-aaral. Isang click bawat hakbang.' : 'Let learners try first. One click for each step.'].filter(Boolean).join('\n'), kind: 'answer', layout: 'answer', title: (x.title || (fil ? 'Halimbawa' : 'Example')) + (i ? (fil ? ' (karugtong)' : ' (continued)') : ''), bullets: part, question: '', prompt: problem, numbered: steps.length > 1, startAt: i ? cut + 1 : undefined, demo: { kind: 'list' } });
+                out.push({ ...base, minutes: i ? undefined : base.minutes, notes: i ? '' : [base.notes, talk ? (fil ? 'Isang click bawat hakbang.' : 'One click for each step.') : fil ? 'Hayaang subukan muna ng mga mag-aaral. Isang click bawat hakbang.' : 'Let learners try first. One click for each step.'].filter(Boolean).join('\n'), kind: 'answer', layout: 'answer', title: (x.title || (fil ? 'Halimbawa' : 'Example')) + (i ? (fil ? ' (karugtong)' : ' (continued)') : ''), bullets: part, question: '', prompt: problem, numbered: steps.length > 1, startAt: i ? cut + 1 : undefined, demo: { kind: 'list' } });
             });
             return;
         }
         const ask = x.layout === 'question' || x.layout === 'truefalse';
-        const stepByStep = x.layout === 'steps' && TEACHER_LED.test(tag) && x.bullets.length >= 2 && x.bullets.length <= 6;
+        const stepByStep = x.layout === 'steps' && (talk || TEACHER_LED.test(tag)) && x.bullets.length >= 2 && x.bullets.length <= 6;
         // "Fact or misconception?" is a question of its own kind, not "TRUE or FALSE?".
         // A "big idea" made only of a list is a list: with its title, in large text.
         const layout = x.layout === 'statement' && !inQ.question && x.bullets.length >= 2 ? 'bullets' : x.layout === 'truefalse' && /^\W*(?:fact or|myth or|agree or|fact o|sang-?ayon)/i.test(inQ.question) ? 'question' : x.layout;

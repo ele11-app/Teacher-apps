@@ -2036,7 +2036,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         addList(slide, items, left + 0.25, y + 0.15, tw - 0.5, h - 0.3, theme, true, 28, shownLines);
         return;
     }
-    addList(slide, items, left, y, tw, h, theme, numbered, CLICKS ? 32 : 28, shownLines);
+    addList(slide, items, left, y, tw, h, theme, numbered, s.small ? 20 : CLICKS ? 32 : 28, shownLines);
 }
 
 /**
