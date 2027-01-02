@@ -147,8 +147,8 @@ export default function Home({
                         <ol className="hm-steps">
                             <li>
                                 <b>1</b>
-                                <span>I-upload ang Budget of Work</span>
-                                {bow ? <small className="hm-ok">Nasa ILAW na: {bow.label}</small> : <small>PDF, Word, Excel o malinaw na litrato. Isang beses lang.</small>}
+                                <span>Piliin ang grade, subject at term</span>
+                                {bow ? <small className="hm-ok">Nasa ILAW na: {bow.label}</small> : <small>Lalabas agad ang mga competency mula sa Budget of Work ng DepEd. Pwede ring sarili mong BOW.</small>}
                             </li>
                             <li>
                                 <b>2</b>
