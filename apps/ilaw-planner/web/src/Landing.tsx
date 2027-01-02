@@ -83,13 +83,13 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
                         <ol>
                             <li>
                                 <b>1</b>
-                                <h3>I-upload</h3>
-                                <p>Ang Budget of Work mo: PDF, Word, Excel o malinaw na litrato.</p>
+                                <h3>Piliin ang grade, subject at term</h3>
+                                <p>Lalabas agad ang mga competency mula sa Budget of Work ng DepEd. Pwede ring sarili mong BOW.</p>
                             </li>
                             <li>
                                 <b>2</b>
-                                <h3>Piliin</h3>
-                                <p>Ang competency at ilang session. Lagyan ng tsek kung gusto mo rin ng PowerPoint at IMs.</p>
+                                <h3>Piliin ang competency at ilang session</h3>
+                                <p>Lagyan ng tsek kung gusto mo rin ng PowerPoint at IMs.</p>
                             </li>
                             <li>
                                 <b>3</b>

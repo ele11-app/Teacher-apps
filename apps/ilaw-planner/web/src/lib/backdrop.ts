@@ -25,7 +25,7 @@ export const PICTURES: Record<Theme, [wide: string, phone: string]> = {
 };
 /** The color in the glass, and how frosted its middle is. */
 export const GLASS: Record<Theme, { tint: string; frost: number }> = {
-    books: { tint: '255,253,249,.46', frost: 2 },
+    books: { tint: '255,255,255,.5', frost: 2 },
     stones: { tint: '10,10,10,.5', frost: 0 },
 };
 export const makeBackdrop = (theme: Theme, phone: boolean): Promise<Backdrop> =>

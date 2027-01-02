@@ -231,7 +231,7 @@ export class BookPile implements Backdrop {
     private beat = 0;
     private aspect = 1;
     private readonly wood = new Color('#33261a');
-    private readonly sky = new Color('#fcfaf5');
+    private readonly sky = new Color('#ffffff');
     /** Light from the room. The paper keeps its color from the books to the air; only what lies behind the pages turns white.
      *  In the air some light also comes from below, or the pages would be brown on the side that is turned away. */
     private readonly ground = new HemisphereLight('#f1eee8', '#d3b993', 1.9);

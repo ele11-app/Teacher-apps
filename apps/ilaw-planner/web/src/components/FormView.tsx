@@ -419,6 +419,25 @@ export default function FormView(props: Props) {
                 </div>
             </Card>
 
+            <Card title="Your references for this competency" subtitle="Optional. Upload only the pages that match the competency you chose in step 2.">
+                <RefsPanel
+                    refs={props.references.list}
+                    status={props.references.status}
+                    error={props.references.error}
+                    grade={form.gradeLevel}
+                    area={form.learningArea}
+                    onAdd={props.references.onAdd}
+                    onUpdate={props.references.onUpdate}
+                    onRemove={props.references.onRemove}
+                />
+                <Field
+                    label={props.references.list.length ? 'Other references (typed)' : 'References (typed)'}
+                    hint="Optional: a textbook, LM, or toolkit you will use but did not upload. If none, the generated learning materials are the source. Titles are never invented."
+                >
+                    <textarea className={inputCls + ' min-h-[56px]'} value={form.references} onChange={(e) => set('references', e.target.value)} />
+                </Field>
+            </Card>
+
             <Card
                 step="3"
                 title="Number of sessions"
@@ -673,23 +692,7 @@ export default function FormView(props: Props) {
                 )}
             </Card>
 
-            <Card step="7" title="References and AI declaration">
-                <RefsPanel
-                    refs={props.references.list}
-                    status={props.references.status}
-                    error={props.references.error}
-                    grade={form.gradeLevel}
-                    area={form.learningArea}
-                    onAdd={props.references.onAdd}
-                    onUpdate={props.references.onUpdate}
-                    onRemove={props.references.onRemove}
-                />
-                <Field
-                    label={props.references.list.length ? 'Other references (typed)' : 'References (typed)'}
-                    hint="Optional: a textbook, LM, or toolkit you will use but did not upload. If none, the generated learning materials are the source. Titles are never invented."
-                >
-                    <textarea className={inputCls + ' min-h-[56px]'} value={form.references} onChange={(e) => set('references', e.target.value)} />
-                </Field>
+            <Card step="7" title="Declaration of AI use">
                 <Field label="Declaration of AI use" hint="Required in ILAW plans (DO 003, s. 2026). Edit to match how you used AI.">
                     <textarea className={inputCls + ' min-h-[80px]'} value={form.aiDeclaration} onChange={(e) => set('aiDeclaration', e.target.value)} />
                 </Field>
