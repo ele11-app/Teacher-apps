@@ -42,6 +42,8 @@ export interface DiagramSpec {
     shapeLabel: string;
     /** cycle, flow, timeline: the stages or events in order; cards: the kinds, parts or ideas shown side by side. */
     items: DiagramItem[];
+    /** A map for a slide: the numbers large enough to read from the back of the room, without the small print. */
+    big?: boolean;
     /** cards: the one line to remember, across the bottom. */
     note?: string;
 }

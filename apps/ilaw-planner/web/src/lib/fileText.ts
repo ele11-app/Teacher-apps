@@ -89,6 +89,9 @@ function raisedOf(run: Element): string {
     return how === 'superscript' ? '^' : how === 'subscript' ? '_' : '';
 }
 
+/** Stands for a new row while the spaces are tidied: a table inside a table cell keeps its rows and columns. */
+const ROW = '\u0001';
+
 function nodeText(el: Element): string {
     let out = '';
     const walk = (node: Element) => {
@@ -99,7 +102,8 @@ function nodeText(el: Element): string {
                 return x ? nodeText(x) : '';
             };
             // Word equations and raised or lowered text, so "mv²" is not read as "mv2"
-            if (tag === 'sSup') out += part('e') + '^(' + part('sup') + ')';
+            if (tag === 'tbl') out += ROW + tableText(child).replace(/\n/g, ROW) + ROW;
+            else if (tag === 'sSup') out += part('e') + '^(' + part('sup') + ')';
             else if (tag === 'sSub') out += part('e') + '_{' + part('sub') + '}';
             else if (tag === 'f' && part('num')) out += '(' + part('num') + ')/(' + part('den') + ')';
             else if (tag === 'rad') out += 'sqrt(' + part('e') + ')';
@@ -117,7 +121,7 @@ function nodeText(el: Element): string {
         }
     };
     walk(el);
-    return out.replace(/\s+/g, ' ').trim();
+    return out.replace(/\s+/g, ' ').replace(/ ?\u0001[ \u0001]*/g, '\n').trim();
 }
 
 function tableText(tbl: Element): string {

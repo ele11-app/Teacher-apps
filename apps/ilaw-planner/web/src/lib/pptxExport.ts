@@ -6,8 +6,8 @@ import { hasDrawnMath } from './mathTex';
 import JSZip from 'jszip';
 import type PptxGenJS from 'pptxgenjs';
 import type { PictureRef, PlanData } from '../types';
-import { composeDeck, deckSlideCount, deckStops, framesOf, themeById } from './slides';
-import type { Demo } from './slides';
+import { clicksOf, composeDeck, deckSlideCount, deckStops, framesOf, themeById } from './slides';
+import type { Demo, DemoPoint } from './slides';
 import { pointFrac } from './diagram';
 import { brightOf, photoMainColor, themeFromColor } from './palette';
 import { designOf } from './designs';
@@ -46,7 +46,21 @@ const M = {
  * journey: the lesson's slides are cards on one big board, and PowerPoint's Morph moves the camera from card to card
  * (zooming out to each part of the lesson first). classic: ordinary slides.
  */
-export type DeckStyle = 'journey' | 'classic';
+export type DeckStyle = 'journey' | 'classic' | 'clicks';
+
+/** Slides whose steps happen inside one slide, a click each (style 'clicks'), not on a new slide for every step. */
+let CLICKS = false;
+/** The colors of latitude and longitude, the same in the texts, on the sides of the map and in its lines. */
+const LAT_COLOR = '0B5CAD';
+const LON_COLOR = 'B3460B';
+const POINT_COLOR = 'C4161C';
+const BORDER_COLOR = '5B2A86';
+const INSIDE_COLOR = '1F6B43';
+/** A text with its coordinates in the colors of their lines. */
+function tint(t: string): string | TextRun[] {
+    if (!CLICKS || !/\d\s?°\s?[NSEW]/.test(t)) return t;
+    return t.split(/(\d+(?:\.\d+)?\s?°\s?[NS]|\d+(?:\.\d+)?\s?°\s?[EW])/).filter(Boolean).map((x) => ({ text: x, options: /°\s?[NS]$/.test(x) ? { color: LAT_COLOR, bold: true } : /°\s?[EW]$/.test(x) ? { color: LON_COLOR, bold: true } : {} }));
+}
 const PPTX_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const H = 7.5;
 const FONT = 'Calibri';
@@ -1328,6 +1342,7 @@ function headFit(text: string, wIn: number, hIn: number, max: number, min: numbe
 }
 
 function linesOf(text: string, wIn: number, fs: number, widthFactor = 0.53): number {
+    if (text.includes('\n')) return text.split('\n').reduce((n, t) => n + linesOf(t, wIn, fs, widthFactor), 0);
     const perLine = Math.max(6, Math.floor((wIn * 72 - 10) / (fs * widthFactor)));
     let lines = 1 + tall(text);
     let len = 0;
@@ -1352,24 +1367,24 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
     // never jumps and Morph fades each new line in.
     if (shown !== Infinity && items.length > 6) items = items.slice(0, 6);
     if (!plain && items.length <= 6) {
-        const cols = items.length >= 4 && w > 8 && items.every((t) => t.length <= 70) ? 2 : 1;
+        const cols = items.length >= 4 && w > 8 && items.every((t) => t.length <= 70) && !(CLICKS && (numbered || items.length <= 5)) ? 2 : 1;
         const colGap = 0.4;
         const cw = (w - colGap * (cols - 1)) / cols;
         let sq = 0.46;
         let gap = 0.22;
         const tw = cw - sq - 0.25;
         const rowsN = Math.ceil(items.length / cols);
-        let fs = Math.min(max, items.length <= 3 ? 26 : 24);
+        let fs = Math.min(max, CLICKS ? 32 : items.length <= 3 ? 26 : 24);
         // In a low box (a solution under its problem) the squares and the spaces give way first, never the text: the
         // lines must be read from the back of the room.
         const top = fs;
-        for (const [s, g] of [[0.46, 0.22], [0.42, 0.14], [0.36, 0.08], [0.3, 0.05]]) {
+        for (const [s, g] of [...(CLICKS ? [[0.48, 0.36]] : []), [0.46, 0.22], [0.42, 0.14], [0.36, 0.08], [0.3, 0.05]]) {
             const need = (f: number) => Array.from({ length: rowsN }, (_, r) => Math.max(s + 0.04, ...items.slice(r * cols, r * cols + cols).map((t) => (linesOf(t, tw, f, 0.5) * f * 1.18) / 72 + 0.06))).reduce((a, b) => a + b, 0) + g * (rowsN - 1);
             let f = top;
-            while (f > 14 && need(f) > h) f -= 1;
+            while (f > 14 && need(f) > h * (CLICKS ? 0.92 : 1)) f -= 1;
             // Tighter only when the text really gets larger by it.
-            if (s === 0.46 || f > fs + 1) [sq, gap, fs] = [s, g, f];
-            if (fs >= 20) break;
+            if (s === (CLICKS ? 0.48 : 0.46) || f > fs + 1) [sq, gap, fs] = [s, g, f];
+            if (fs >= (CLICKS && w > 8 ? 26 : 20)) break;
         }
         const rowH = (f: number) =>
             Array.from({ length: rowsN }, (_, r) => Math.max(sq + 0.04, ...items.slice(r * cols, r * cols + cols).map((t) => (linesOf(t, tw, f, 0.5) * f * 1.18) / 72 + 0.06)));
@@ -1381,7 +1396,7 @@ function addList(slide: Slide, items: string[], x: number, y: number, w: number,
                 const i = r * cols + c;
                 const hide = i >= shown;
                 SK.marker(slide, theme, ix, iy + Math.min(0.06, (hs[r] - sq) / 2), sq, numbered ? String(i + startAt) : '›', hide);
-                slide.addText(t, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: SK.ink, transparency: hide ? 100 : 0, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
+                slide.addText(tint(t) as string, { x: ix + sq + 0.25, y: iy - 0.02, w: tw, h: hs[r] + 0.04, fontFace: FONT, fontSize: fs, color: SK.ink, transparency: hide ? 100 : 0, valign: hs[r] <= sq + 0.1 ? 'middle' : 'top', margin: 0 });
             });
             iy += hs[r] + gap;
         }
@@ -1415,11 +1430,22 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
     if (s.pairs && s.pairs.length) {
         const paras: string[] = [];
         s.pairs.forEach((p) => paras.push(p.q, '→ ' + p.a));
-        const fs = fitSize(paras, textW - 0.9, bodyH, 24, 13, 4);
+        const fs = fitSize(paras, textW - 0.9, CLICKS ? bodyH * 0.92 : bodyH, CLICKS ? 30 : 24, 13, 4);
         let y = top;
         const per = bodyH / s.pairs.length;
         // Question i shows on click 2i (the class answers it), its answer on click 2i + 1; everything is drawn on
         // every click (hidden until its turn), so the slide glides from one click to the next.
+        if (CLICKS) {
+            s.pairs.forEach((p, i) => {
+                const show = i < fno;
+                const qh = Math.min(per * 0.62, (linesOf(p.q, textW - 0.65, fs * 0.85, 0.47) * fs * 0.85 * 1.2) / 72 + 0.05);
+                SK.marker(slide, theme, left, y + 0.02, 0.44, String(i + 1), false);
+                slide.addText(tint(p.q) as string, { x: left + 0.65, y, w: textW - 0.65, h: qh, fontFace: FONT, fontSize: fs * 0.85, color: SK.ink, valign: 'top', margin: 0 });
+                slide.addText(tint(p.a) as string, { x: left + 0.65, y: y + qh, w: textW - 0.65, h: per - qh - 0.12, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, transparency: show ? 0 : 100, valign: 'top', margin: 0 });
+                y += per;
+            });
+            return;
+        }
         s.pairs.forEach((p, i) => {
             const q = 2 * i <= fno;
             const a = 2 * i + 1 <= fno;
@@ -1437,10 +1463,10 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
     }
     let y = top;
     if (s.prompt) {
-        const pf = fitSize([s.prompt], textW, 1.0, 20, 13, 0);
+        const pf = fitSize([s.prompt], textW, 1.0, CLICKS ? 26 : 20, 13, 0);
         // Only the height it needs: the answer gets the rest.
         const ph = Math.min(1.0, (linesOf(s.prompt, textW, pf) * pf * 1.2) / 72 + 0.06);
-        slide.addText(s.prompt, { x: left, y, w: textW, h: ph, fontFace: FONT, fontSize: pf, italic: true, color: GRAY, valign: 'top', margin: 0, objectName: M.q });
+        slide.addText(tint(s.prompt) as string, { x: left, y, w: textW, h: ph, fontFace: FONT, fontSize: pf, italic: !CLICKS, bold: CLICKS, color: CLICKS ? SK.ink : GRAY, valign: 'top', margin: 0, objectName: M.q });
         y += ph + 0.12;
     }
     const h = top + bodyH - y;
@@ -1449,9 +1475,9 @@ function answerBody(slide: Slide, s: ComposedSlide, theme: SlideTheme, top: numb
     if (s.bullets.length === 1) {
         SK.marker(slide, theme, left + 0.35, y + h / 2 - 0.25, 0.5, '›', false);
         const fs = fitSize(s.bullets, textW - 1.5, h - 0.4, 34, 18, 0);
-        slide.addText(s.bullets[0], { x: left + 1.1, y: y + 0.2, w: textW - 1.4, h: h - 0.4, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, valign: 'middle', margin: 0, objectName: ANIM_SHAPE });
+        slide.addText(s.bullets[0], { x: left + 1.1, y: y + 0.2, w: textW - 1.4, h: h - 0.4, fontFace: FONT, fontSize: fs, bold: true, color: theme.accent, transparency: CLICKS && shown < 1 ? 100 : 0, valign: 'middle', margin: 0, objectName: ANIM_SHAPE });
     } else {
-        addList(slide, s.bullets, left + 0.35, y + 0.3, textW - 0.7, h - 0.6, theme, !!s.numbered, 26, shown, s.startAt);
+        addList(slide, s.bullets, left + 0.35, y + 0.3, textW - 0.7, h - 0.6, theme, !!s.numbered, CLICKS ? 32 : 26, shown, s.startAt);
     }
 }
 
@@ -1471,11 +1497,11 @@ function boldSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: st
     const fs = headFit(headline, textW, 2.2, headline.length <= 50 ? 40 : 30, 16, 0.98);
     slide.addText(headline, { x: x0, y: 1.8, w: textW, h: 2.25, fontFace: SK.head, bold: SK.head !== 'Arial Black', italic: !!SK.italic, fontSize: fs, color: SK.titleColor(theme), valign: 'middle', margin: 0, lineSpacingMultiple: 0.98, fit: 'shrink', objectName: M.q });
     if (rest.length) {
-        const rf = fitSize(rest, textW, 2.1, 20, 13, 6);
+        const rf = fitSize(rest, textW, 2.1, CLICKS ? 28 : 20, 13, 6);
         slide.addText(rest.join('\n'), { x: x0, y: 4.45, w: textW, h: 2.1, fontFace: FONT, fontSize: rf, color: SK.ink, valign: 'top', margin: 0, objectName: ANIM_LINES });
     }
     SK.button(slide, theme, W - 1.55, H - 1.45, 0.8);
-    slide.addText(footer, { x: x0, y: H - 0.55, w: textW - 1.2, h: 0.4, fontFace: FONT, fontSize: 10, color: theme.accent, margin: 0, valign: 'middle', objectName: M.footer });
+    if (!CLICKS) slide.addText(footer, { x: x0, y: H - 0.55, w: textW - 1.2, h: 0.4, fontFace: FONT, fontSize: 10, color: theme.accent, margin: 0, valign: 'middle', objectName: M.footer });
     if (s.notes) slide.addNotes(s.notes);
 }
 
@@ -1487,7 +1513,7 @@ function boldSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: st
  * moves, grows and fades them.
  */
 function drawGridDemo(slide: Slide, theme: SlideTheme, demo: Demo, f: number, box: { x: number; y: number; w: number; h: number }) {
-    if (demo.kind !== 'plot' && demo.kind !== 'points' && demo.kind !== 'track') return;
+    if (demo.kind === 'list' || demo.kind === 'reveal') return;
     const frac = pointFrac(demo.spec);
     if (!frac) return;
     const at = (x: number, y: number) => {
@@ -1501,6 +1527,11 @@ function drawGridDemo(slide: Slide, theme: SlideTheme, demo: Demo, f: number, bo
         slide.addShape('ellipse', { x: p.x - (show ? d : 0.01) / 2, y: p.y - (show ? d : 0.01) / 2, w: show ? d : 0.01, h: show ? d : 0.01, fill: { color, transparency: show ? 0 : 100 }, line: show ? { color: 'FFFFFF', width: 2 } : { type: 'none' } });
     const label = (p: { x: number; y: number }, text: string, show: boolean) =>
         slide.addText(text, { x: p.x + 0.12, y: p.y - 0.5, w: Math.max(0.5, text.length * 0.16 + 0.25), h: 0.36, fontFace: FONT, fontSize: 15, bold: true, color: theme.accent, fill: { color: 'FFFFFF', transparency: show ? 10 : 100 }, transparency: show ? 0 : 100, align: 'center', valign: 'middle', margin: 0 });
+    if (CLICKS) {
+        clickDemo(slide, demo, f, at);
+        return;
+    }
+    if (demo.kind !== 'plot' && demo.kind !== 'points' && demo.kind !== 'track') return;
     if (demo.kind === 'plot') {
         const pt = demo.point;
         const c = at(pt.x, pt.y);
@@ -1545,6 +1576,100 @@ function drawGridDemo(slide: Slide, theme: SlideTheme, demo: Demo, f: number, bo
     slide.addShape('ellipse', { x: m.x - 0.26, y: m.y - 0.26, w: 0.52, h: 0.52, fill: { color: pop, transparency: 15 }, line: { color: 'FFFFFF', width: 2.5 } });
 }
 
+/**
+ * The simulations of style 'clicks': what the teacher would draw on the board, a click at a time. Lines are thin boxes
+ * named "wipe <from>", so they grow from their side of the map.
+ */
+function clickDemo(slide: Slide, demo: Demo, f: number, at: (x: number, y: number) => { x: number; y: number }) {
+    if (demo.kind === 'list' || demo.kind === 'reveal') return;
+    const { xMin, xMax, yMin, yMax, xStep, yStep } = demo.spec;
+    const T = 0.055;
+    const none = { type: 'none' as const };
+    const across = (y: number, x1: number, x2: number, color: string, show: boolean, from = 'left', t = T) => {
+        const a = at(Math.min(x1, x2), y);
+        const b = at(Math.max(x1, x2), y);
+        slide.addShape('rect', { x: a.x, y: a.y - t / 2, w: b.x - a.x, h: t, fill: { color, transparency: show ? 0 : 100 }, line: none, objectName: 'wipe ' + from } as PptxGenJS.ShapeProps);
+    };
+    const up = (x: number, y1: number, y2: number, color: string, show: boolean, from = 'bottom', t = T) => {
+        const a = at(x, Math.max(y1, y2));
+        const b = at(x, Math.min(y1, y2));
+        slide.addShape('rect', { x: a.x - t / 2, y: a.y, w: t, h: b.y - a.y, fill: { color, transparency: show ? 0 : 100 }, line: none, objectName: 'wipe ' + from } as PptxGenJS.ShapeProps);
+    };
+    const dot = (p: { x: number; y: number }, show: boolean, color = POINT_COLOR, d = 0.24) => {
+        const c = at(p.x, p.y);
+        slide.addShape('ellipse', { x: c.x - d / 2, y: c.y - d / 2, w: d, h: d, fill: { color, transparency: show ? 0 : 100 }, line: { color: 'FFFFFF', width: 1.75 } });
+    };
+    const mid = at((xMin + xMax) / 2, (yMin + yMax) / 2);
+    const label = (p: { x: number; y: number }, text: string, show: boolean, color = '1D2B2A', fs = 13) => {
+        // Away from the middle of the map, so the label does not cover what the class looks at.
+        const c = at(p.x, p.y);
+        const w = Math.max(0.42, text.length * fs * 0.0078 + 0.22);
+        const right = c.x >= mid.x;
+        const x = right ? Math.min(c.x + 0.16, at(xMax, yMin).x - w) : Math.max(c.x - 0.16 - w, at(xMin, yMin).x);
+        slide.addText(text, { shape: 'roundRect', rectRadius: 0.05, x, y: c.y - 0.44, w, h: 0.32, fill: { color: 'FFFFFF', transparency: show ? 0 : 100 }, line: { color, width: 1 }, fontFace: FONT, fontSize: fs, bold: true, color, transparency: show ? 0 : 100, align: 'center', valign: 'middle', margin: 0 } as PptxGenJS.TextPropsOptions);
+    };
+    const side = (a: DemoPoint, b: DemoPoint, show: boolean) => {
+        if (a.y === b.y) across(a.y, a.x, b.x, BORDER_COLOR, show, b.x > a.x ? 'left' : 'right', 0.07);
+        else if (a.x === b.x) up(a.x, a.y, b.y, BORDER_COLOR, show, b.y > a.y ? 'bottom' : 'top', 0.07);
+        else {
+            const p = at(a.x, a.y);
+            const q = at(b.x, b.y);
+            slide.addShape('line', { x: Math.min(p.x, q.x), y: Math.min(p.y, q.y), w: Math.abs(q.x - p.x), h: Math.abs(q.y - p.y), flipV: q.x > p.x !== q.y > p.y, line: { color: BORDER_COLOR, width: 5, transparency: show ? 0 : 100 }, objectName: 'wipe ' + (q.x > p.x ? 'left' : 'right') } as PptxGenJS.ShapeProps);
+        }
+    };
+    const border = (pts: DemoPoint[]) => pts.forEach((p, i) => side(p, pts[(i + 1) % pts.length], true));
+    if (demo.kind === 'lines') {
+        for (let y = yMin + yStep; y < yMax; y += yStep) across(y, xMin, xMax, LAT_COLOR, f >= 1, 'left', 0.045);
+        for (let x = xMin + xStep; x < xMax; x += xStep) up(x, yMin, yMax, LON_COLOR, f >= 2, 'bottom', 0.045);
+    } else if (demo.kind === 'plot') {
+        across(demo.point.y, xMin, xMax, LAT_COLOR, f >= 1);
+        up(demo.point.x, yMin, yMax, LON_COLOR, f >= 2);
+        dot(demo.point, f >= 3);
+        label(demo.point, demo.point.label, f >= 3);
+    } else if (demo.kind === 'read') {
+        across(demo.point.y, xMin, demo.point.x, LAT_COLOR, f >= 1, 'right');
+        up(demo.point.x, yMin, demo.point.y, LON_COLOR, f >= 1, 'top');
+        dot(demo.point, true, POINT_COLOR, 0.3);
+    } else if (demo.kind === 'border') {
+        demo.points.forEach((p, i) => {
+            if (i) side(demo.points[i - 1], p, f >= i + 1);
+        });
+        side(demo.points[demo.points.length - 1], demo.points[0], f >= demo.points.length + 1);
+        demo.points.forEach((p, i) => {
+            dot(p, f >= i + 1, BORDER_COLOR);
+            label(p, p.label, f >= i + 1, BORDER_COLOR, 12);
+        });
+    } else if (demo.kind === 'check') {
+        border(demo.border);
+        demo.points.forEach((p, i) => {
+            dot(p, true, '1D2B2A', 0.18);
+            label(p, String(i + 1), true);
+        });
+    } else if (demo.kind === 'mark') {
+        if (demo.border) border(demo.border);
+        demo.points.forEach((p) => {
+            dot(p, true, POINT_COLOR, 0.34);
+            if (p.label) label(p, p.label, true, POINT_COLOR);
+        });
+    } else if (demo.kind === 'points') {
+        demo.points.forEach((p, i) => {
+            dot(p, f >= i + 1);
+            label(p, p.label, f >= i + 1);
+        });
+    } else if (demo.kind === 'track') {
+        demo.points.forEach((p, i) => {
+            if (!i) return;
+            const a = at(demo.points[i - 1].x, demo.points[i - 1].y);
+            const b = at(p.x, p.y);
+            slide.addShape('line', { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.max(0.01, Math.abs(b.x - a.x)), h: Math.max(0.01, Math.abs(b.y - a.y)), flipH: b.x < a.x !== b.y < a.y ? true : undefined, line: { color: POINT_COLOR, width: 3, dashType: 'dash', transparency: f >= i ? 0 : 100 }, objectName: 'wipe ' + (b.x < a.x ? 'right' : 'left') } as PptxGenJS.ShapeProps);
+        });
+        demo.points.forEach((p, i) => {
+            dot(p, f >= i);
+            label(p, p.label, f >= i);
+        });
+    }
+}
+
 /** The stages of a cycle or process drawing appear one per frame: the ones not reached yet are covered (box = picture). */
 function drawReveal(slide: Slide, demo: Demo, f: number, box: { x: number; y: number; w: number; h: number }) {
     if (demo.kind !== 'reveal') return;
@@ -1558,7 +1683,13 @@ function drawReveal(slide: Slide, demo: Demo, f: number, box: { x: number; y: nu
 
 function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: string, pics: Record<string, string>, language: string, extra: PictureRef | null, fno = 0) {
     // In a step-by-step simulation, how many of the slide's lines are shown in this frame.
-    const shownLines = !s.demo
+    const shownLines = CLICKS
+        ? s.bulletAt
+            ? s.bulletAt.filter((c) => c <= fno).length
+            : s.demo && s.demo.kind !== 'mark'
+              ? fno
+              : undefined
+        : !s.demo
         ? undefined
         : s.demo.kind === 'plot'
           ? fno + 1
@@ -1585,7 +1716,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     // kept whole under the title, at the left, with the text at the right.
     // A map or plotting grid (a drawing about as tall as it is wide): as big as the slide allows, at the left from top
     // to bottom, so learners can read every grid line on the TV; the title and the steps at the right.
-    if (layout === 'picture' && pic && !isPhoto(pic) && pic.width > 0 && pic.height > 0 && pic.width / pic.height < 1.45) {
+    if (layout === 'picture' && pic && !isPhoto(pic) && pic.width > 0 && pic.height > 0 && pic.width / pic.height < (CLICKS ? 1.8 : 1.45)) {
         const a = pic.width / pic.height;
         let mh = H - 0.5;
         let mw = mh * a;
@@ -1597,15 +1728,29 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         const my = (H - mh) / 2;
         const x2 = mx + mw + 0.4;
         // The frame first: it lays the white card (in the journey style) that the map sits on.
-        frame(slide, theme, s, footer, W - 0.6, x2);
+        // (In the narrow column the part's name would run into the design's ornaments: the title is enough there.)
+        frame(slide, theme, CLICKS ? { ...s, tag: '' } : s, footer, W - 0.6, x2);
         slide.addShape('rect', { x: mx, y: my, w: mw, h: mh, fill: { color: 'FFFFFF' }, line: { color: LINE, width: 0.75 }, objectName: M.picFrame });
         slide.addImage({ data: data0(pic), x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08, objectName: M.pic });
         if (s.demo) drawGridDemo(slide, theme, s.demo, fno, { x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08 });
         if (s.demo) drawReveal(slide, s.demo, fno, { x: mx + 0.04, y: my + 0.04, w: mw - 0.08, h: mh - 0.08 });
         const t2 = 2.45;
         const w2 = W - 0.6 - x2;
-        if (s.question) slide.addText(s.question, { x: x2, y: t2, w: w2, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: INK, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
-        addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, H - t2 - 1.0 - (s.question ? 1.4 : 0), theme, !!s.numbered, s.bullets.length > 6 ? 16 : 20, shownLines);
+        if (s.demo && s.demo.kind === 'check') {
+            const few = s.demo.points.length <= 3;
+            const row = Math.min(1.25, (H - t2 - 0.95) / s.demo.points.length);
+            s.demo.points.forEach((p, i) => {
+                const y = t2 + i * row;
+                const show = i < fno;
+                const c = p.inside ? INSIDE_COLOR : POINT_COLOR;
+                slide.addText(String(i + 1), { shape: 'roundRect', rectRadius: 0.06, x: x2, y: y + 0.02, w: 0.4, h: 0.38, fill: { color: '1D2B2A' }, line: { color: '1D2B2A', width: 0 }, fontFace: FONT, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 } as PptxGenJS.TextPropsOptions);
+                slide.addText(tint(p.label) as string, { x: x2 + 0.55, y, w: w2 - 0.55, h: 0.42, fontFace: FONT, fontSize: 24, color: SK.ink, valign: 'middle', margin: 0 });
+                slide.addText([{ text: p.verdict + (p.why ? '. ' : ''), options: { bold: true, color: c } }, ...(p.why ? [{ text: p.why, options: { fontSize: few ? 17 : 15, color: SK.ink } }] : [])], { x: x2 + 0.55, y: y + 0.42, w: w2 - 0.55, h: row - 0.46, fontFace: FONT, fontSize: 21, color: c, transparency: show ? 0 : 100, valign: 'top', margin: 0 });
+            });
+            return;
+        }
+        if (s.question) slide.addText(tint(s.question) as string, { x: x2, y: t2, w: w2, h: 1.3, fontFace: FONT, fontSize: 20, bold: true, color: SK.ink, valign: 'top', margin: 0, fit: 'shrink', objectName: M.q });
+        addList(slide, s.bullets, x2, t2 + (s.question ? 1.4 : 0), w2, H - t2 - 1.0 - (s.question ? 1.4 : 0), theme, !!s.numbered, s.bullets.length > 6 ? 16 : CLICKS ? 24 : 20, shownLines);
         return;
     }
     if (layout === 'picture' && pic && !isPhoto(pic)) {
@@ -1658,7 +1803,8 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     if (layout === 'question' || layout === 'truefalse') {
         const q = s.question || s.bullets[0] || '';
         const rest = s.question ? s.bullets : s.bullets.slice(1);
-        const panelH = rest.length ? 2.8 : bodyH - 0.1;
+        const reveal = CLICKS && s.reveal && s.reveal.length ? s.reveal : null;
+        const panelH = rest.length || reveal ? (reveal ? Math.min(2.3, bodyH * 0.55) : 2.8) : bodyH - 0.1;
         // The question on a white card with a shadow; a round badge with "?" (or a TRUE or FALSE pill) at its left.
         SK.card(slide, theme, left, top, textW, panelH);
         let qx = left + 1.55;
@@ -1675,7 +1821,16 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         const qh = panelH - (qy - top) - 0.25;
         const qw = left + textW - 0.4 - qx;
         const qs = fitSize([q], qw, qh, 36, 20, 0);
-        slide.addText(q, { x: qx, y: qy, w: qw, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: SK.ink, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
+        slide.addText(tint(q) as string, { x: qx, y: qy, w: qw, h: qh, fontFace: FONT, fontSize: qs, bold: true, color: SK.ink, align: 'left', valign: 'middle', margin: 0, objectName: M.q });
+        if (reveal) {
+            const show = fno >= 1;
+            const ay = top + panelH + 0.25;
+            const ah = bodyH - panelH - 0.3;
+            const fs = fitSize(reveal, textW - 0.9, ah - 0.3, 32, 15, 4);
+            slide.addShape('roundRect', { x: left, y: ay, w: textW, h: ah, rectRadius: 0.08, fill: { color: theme.accent, transparency: show ? 0 : 100 }, line: { color: theme.accent, width: 0 } });
+            slide.addText(reveal.map((x, i) => ({ text: x, options: { breakLine: i < reveal.length - 1 } })), { x: left + 0.45, y: ay + 0.12, w: textW - 0.9, h: ah - 0.24, fontFace: FONT, fontSize: fs, bold: true, color: 'FFFFFF', transparency: show ? 0 : 100, valign: 'middle', margin: 0, paraSpaceAfter: 4 });
+            return;
+        }
         if (rest.length) addList(slide, rest, left, top + panelH + 0.25, textW, bodyH - panelH - 0.25, theme, false, 22);
         return;
     }
@@ -1721,6 +1876,20 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         if (!terms.length && s.question) addList(slide, [s.question], left, top, textW, bodyH, theme, false);
         return;
     }
+    if (layout === 'steps' && s.table) {
+        // Group work that needs its data: the steps at the left, the table at the right, for the whole activity.
+        const t = s.table;
+        const tw2 = Math.min(6.2, textW * 0.5);
+        const lw = textW - tw2 - 0.45;
+        addList(slide, s.bullets, left, top, lw, bodyH, theme, true, 24);
+        const rowH = Math.min(0.5, bodyH / (t.rows.length + 1));
+        const fsT = Math.max(12, Math.min(20, Math.floor(rowH * 72 * 0.52)));
+        const head = t.headers.map((h, j) => ({ text: h, options: { bold: true, color: 'FFFFFF', fill: { color: j === 1 ? LAT_COLOR : j === 2 ? LON_COLOR : theme.accent }, fontSize: fsT - 1, align: (j ? 'center' : 'left') as PptxGenJS.HAlign } }));
+        const body = t.rows.map((row, i) => row.map((c, j) => ({ text: c, options: { bold: j === 1 || j === 2, color: j === 1 ? LAT_COLOR : j === 2 ? LON_COLOR : INK, fill: { color: i % 2 ? LIGHT : 'FFFFFF' }, fontSize: fsT, align: (j ? 'center' : 'left') as PptxGenJS.HAlign } })));
+        const widths = t.widths && t.widths.length === t.headers.length ? t.widths : t.headers.map(() => 1 / t.headers.length);
+        slide.addTable([head, ...body] as PptxGenJS.TableRow[], { x: right - tw2, y: top, w: tw2, colW: widths.map((x) => x * tw2), rowH, fontFace: FONT, border: { type: 'solid', pt: 1, color: LINE }, valign: 'middle', margin: 0.05, autoPage: false });
+        return;
+    }
     const numbered = layout === 'steps' || layout === 'example' || !!s.numbered;
     // A question with a numbered list is its lead-in line (e.g., "Answer on your own paper."), not item 1.
     let y = top;
@@ -1732,7 +1901,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
     const h = H - 0.9 - y;
     // A text-only slide gets a round cut-out of a lesson photo at the right (the reference's circle), the text beside it.
     let tw = textW;
-    if (!pic && extra && pics[extra.id] && isPhoto(extra) && (layout === 'bullets' || layout === 'steps') && items.length <= 5 && textW > 9) {
+    if (!CLICKS && !pic && extra && pics[extra.id] && isPhoto(extra) && (layout === 'bullets' || layout === 'steps') && items.length <= 5 && textW > 9) {
         SK.round(slide, theme, extra, pics[extra.id], W - 2.75, 4.35, 3.1);
         tw = textW - 4.2;
     }
@@ -1741,7 +1910,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         addList(slide, items, left + 0.25, y + 0.15, tw - 0.5, h - 0.3, theme, true, 28, shownLines);
         return;
     }
-    addList(slide, items, left, y, tw, h, theme, numbered, 28, shownLines);
+    addList(slide, items, left, y, tw, h, theme, numbered, CLICKS ? 32 : 28, shownLines);
 }
 
 /**
@@ -1761,7 +1930,7 @@ function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Rec
     if (pic) {
         coverPhoto(slide, pic, pics[pic.id], 0, 0, px, H, language);
         const round = extra && pics[extra.id] && extra.id !== pic.id ? extra : pic;
-        circlePhoto(slide, round, pics[round.id], px - 0.6, H / 2 + 0.2, 3.3);
+        if (isPhoto(round)) circlePhoto(slide, round, pics[round.id], px - 0.6, H / 2 + 0.2, 3.3);
     }
     const x0 = pic ? px + 1.55 : 1.0;
     const tw = W - x0 - 0.7;
@@ -2312,6 +2481,37 @@ export async function buildDeck(d: PlanData, k: number, pics: Record<string, str
     return pptx;
 }
 
+/** Hidden in this state: fully transparent. */
+function unseen(o: { options?: Record<string, unknown> }): boolean {
+    const x = o.options || {};
+    const t = (v: unknown) => !!v && typeof v === 'object' && (v as { transparency?: number }).transparency === 100;
+    return x.transparency === 100 || t(x.fill) || t(x.line);
+}
+
+/**
+ * Names what each click shows ("click 2 wipe left 14"): the slide is drawn whole, and once more for each earlier state;
+ * a thing that is not there yet in a state comes with a later click. finishDeck turns the names into animations.
+ */
+function nameClicks(slide: Slide, drawState: (f: number) => Slide, n: number) {
+    const all = (slide as unknown as SlideObjects)._slideObjects as { _type?: string; options?: Record<string, unknown> }[];
+    const first = all.map(() => 0);
+    for (let f = n - 2; f >= 0; f--) {
+        const then = (drawState(f) as unknown as SlideObjects)._slideObjects as { options?: Record<string, unknown> }[];
+        // Everything is drawn in every state, in the same order; if not, this slide simply shows whole.
+        if (then.length !== all.length) return;
+        then.forEach((o, i) => {
+            if (unseen(o) && !first[i]) first[i] = f + 1;
+        });
+    }
+    first.forEach((c, i) => {
+        if (!c) return;
+        const o = all[i];
+        o.options = o.options || {};
+        const wipe = /^wipe (\w+)/.exec(String(o.options.objectName || ''));
+        o.options.objectName = 'click ' + c + (wipe ? ' wipe ' + wipe[1] : '') + ' - ' + (i + 1);
+    });
+}
+
 /** Adds the slides to the presentation, as a journey (cards on a board) or as classic slides. */
 export function deckFromSlides(
     pptx: PptxGenJS,
@@ -2328,6 +2528,7 @@ export function deckFromSlides(
     lesson: LessonArt = {},
 ) {
     theme = useDesign(design, artwork, theme);
+    CLICKS = style === 'clicks';
     let partNo = 0;
     // The lesson's own photos (title and background) for the bold slides that have none of their own, taking turns.
     const lessonPhotos = [slides[0] && slides[0].picture, ...boardPics].filter((p): p is PictureRef => !!p && !!pics[p.id] && isPhoto(p));
@@ -2337,7 +2538,7 @@ export function deckFromSlides(
         if (x.layout === 'statement' && lessonPhotos.length) extraOf.set(x, lessonPhotos[bold++ % lessonPhotos.length]);
     });
     const draw = (target: Slide, s: ComposedSlide, frame = 0) => {
-        const slide = flatSlide(target, !!s.demo);
+        const slide = flatSlide(target, !!s.demo || (CLICKS && clicksOf(s) > 1));
         if (s.layout === 'title' && lesson.cover) artCover(slide, theme, s, lesson.cover);
         else if (s.layout === 'title') titleSlide(slide, theme, s, pics, lang, lessonPhotos.find((x) => !s.picture || x.id !== s.picture.id) || null);
         else if (s.kind === 'partTitle') partTitleSlide(slide, theme, s, lesson.parts && lesson.parts.length ? lesson.parts[partNo++ % lesson.parts.length] : lesson.wide || '');
@@ -2356,6 +2557,24 @@ export function deckFromSlides(
         slide.__flush();
     };
     // A slide with a simulation is shown once per frame (one click each); Morph animates the changes.
+    if (CLICKS) {
+        // A presentation nobody sees: the earlier states of a slide are drawn in it, to learn what each click adds.
+        const aside = new (pptx.constructor as new () => PptxGenJS)();
+        aside.layout = 'LAYOUT_WIDE';
+        slides.forEach((s) => {
+            const n = clicksOf(s);
+            const slide = pptx.addSlide();
+            draw(slide, s, n - 1);
+            if (s.hidden) (slide as unknown as { hidden: boolean }).hidden = true;
+            if (n > 1) nameClicks(slide, (f) => {
+                const t = aside.addSlide();
+                draw(t, s, f);
+                return t;
+            }, n);
+        });
+        CLICKS = false;
+        return;
+    }
     if (style === 'classic') slides.forEach((s) => {
         for (let f = 0; f < framesOf(s); f++) draw(pptx.addSlide(), s, f);
     });
@@ -2470,6 +2689,55 @@ export function animateSlideXml(xml: string, morphMs = 1000): string {
     return xml.replace('</p:sld>', add + '</p:sld>');
 }
 
+/** Style 'clicks': a soft fade between slides, and each click of the slide as PowerPoint animations (from the names). */
+export function clickSlideXml(xml: string): string {
+    if (xml.indexOf('<p:timing') >= 0) return xml;
+    const clicks = new Map<number, { spid: string; wipe: string; sp: boolean }[]>();
+    const shape = /<p:(sp|pic|cxnSp)>(?:(?!<\/p:\1>)[\s\S])*?<p:cNvPr id="(\d+)" name="click (\d+)(?: wipe (\w+))? - /g;
+    let m: RegExpExecArray | null;
+    while ((m = shape.exec(xml))) {
+        const list = clicks.get(Number(m[3])) || [];
+        list.push({ spid: m[2], wipe: m[4] || '', sp: m[1] === 'sp' });
+        clicks.set(Number(m[3]), list);
+    }
+    let timing = '';
+    if (clicks.size) {
+        let id = 2;
+        const SUB: Record<string, [number, string]> = { left: [8, 'left'], right: [2, 'right'], bottom: [4, 'down'], top: [1, 'up'] };
+        const body = Array.from(clicks.keys())
+            .sort((a, b) => a - b)
+            .map((c) => {
+                const outer = ++id;
+                const inner = ++id;
+                const list = clicks.get(c)!;
+                // Lines first, then what they lead to.
+                const late = list.some((x) => x.wipe) ? 700 : 0;
+                const effects = [...list.filter((x) => x.wipe), ...list.filter((x) => !x.wipe)]
+                    .map((e, i) => {
+                        const tgt = '<p:tgtEl><p:spTgt spid="' + e.spid + '"/></p:tgtEl>';
+                        const w = e.wipe ? SUB[e.wipe] || SUB.left : null;
+                        return (
+                            '<p:par><p:cTn id="' + ++id + '" presetID="' + (w ? 22 : 10) + '" presetClass="entr" presetSubtype="' + (w ? w[0] : 0) + '" fill="hold" ' + (e.sp ? 'grpId="0" ' : '') + 'nodeType="' + (i ? 'withEffect' : 'clickEffect') + '">' +
+                            '<p:stCondLst><p:cond delay="' + (w ? 0 : late) + '"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="' + ++id + '" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>' + tgt +
+                            '<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>' +
+                            '<p:animEffect transition="in" filter="' + (w ? 'wipe(' + w[1] + ')' : 'fade') + '"><p:cBhvr><p:cTn id="' + ++id + '" dur="' + (w ? 900 : 350) + '"/>' + tgt + '</p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par>'
+                        );
+                    })
+                    .join('');
+                return '<p:par><p:cTn id="' + outer + '" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="' + inner + '" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>' + effects + '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>';
+            })
+            .join('');
+        const builds = Array.from(clicks.values()).flat().filter((e) => e.sp).map((e) => '<p:bldP spid="' + e.spid + '" grpId="0" animBg="1"/>').join('');
+        timing =
+            '<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>' + body +
+            '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>' +
+            (builds ? '<p:bldLst>' + builds + '</p:bldLst>' : '') + '</p:timing>';
+    }
+    const add = '<p:transition spd="med"><p:fade/></p:transition>' + timing;
+    const at = xml.indexOf('</p:clrMapOvr>');
+    return at >= 0 ? xml.slice(0, at + 14) + add + xml.slice(at + 14) : xml.replace('</p:sld>', add + '</p:sld>');
+}
+
 /** The finished .pptx of session k (with transitions and animations), or null when it has no slides yet. */
 export async function deckFile(d: PlanData, k: number, pics: Record<string, string>, style: DeckStyle = 'journey', design?: DesignId): Promise<ArrayBuffer | null> {
     const pptx = await buildDeck(mathDeep(d), k, pics, style, design || designOf(d.form.design).id);
@@ -2546,7 +2814,7 @@ export async function finishDeck(data: ArrayBuffer, style: DeckStyle): Promise<A
         await drawSlidesMath(zip);
         for (const n of names) {
             const xml = await zip.file(n)!.async('string');
-            zip.file(n, animateSlideXml(xml, style === 'journey' ? 900 : 1000));
+            zip.file(n, style === 'clicks' ? clickSlideXml(xml) : animateSlideXml(xml, style === 'journey' ? 900 : 1000));
         }
         // The package index lists only parts that are in the file (pptxgenjs adds entries for masters it never writes).
         const ct = zip.file('[Content_Types].xml');

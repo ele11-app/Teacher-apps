@@ -10,13 +10,13 @@ import { downloadFile, saveDeck } from './deckLibrary';
 import type { DeckEntry } from './deckLibrary';
 import { DESIGNS } from './designs';
 import type { DesignId } from './designs';
-import { composeFree, freeDeckFile, readFreeDeck } from './freeDeck';
+import { composeFree, freeDeckFile, pictureFits, readFreeDeck } from './freeDeck';
 import { subjectOf } from './library';
 import type { FoundPicture } from './pictures';
 import { sessionBrief } from './planScan';
 import { INDUCTIVE_DECK, saysInductive } from './tidyPlan';
 import type { PlanScan } from './planScan';
-import { deckStops } from './slides';
+import { addPlotMap, isPlotLesson, plotLesson } from './plotLesson';
 import type { PictureRef } from '../types';
 
 const designName = (id: string) => (DESIGNS.find((d) => d.id === id) || DESIGNS[0]).name;
@@ -62,12 +62,14 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
     const fd = (await checkDeck(readFreeDeck(r.deck), { lesson, reference: text || request, language: lang, gradeLevel: gr, subject: sub0, session: k, focus: k && plan ? sessionBrief(plan.scan, k).title : '', strategies: inductive ? ['inductive'] : [] })).value;
     if (sub0.trim()) fd.subject = sub0.trim();
     if (gr.trim()) fd.gradeLevel = gr.trim();
+    // A lesson on plotting places works on a real map, not on photos.
+    const plots = isPlotLesson(fd.slides);
     // Real photos: the title, the background and the slides that asked for one (checked by the AI to fit).
     say('Finding photos for the slides…');
     const needs: PictureNeed[] = [];
     if (fd.titlePictureSearch) needs.push({ id: 'title', subject: fd.titlePictureSearch + ' (title slide photo for "' + fd.title + '"; no text)', search: fd.titlePictureSearch, context: 'title slide' });
     fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
-    const searches = Array.from(new Set(fd.slides.map((x) => x.pictureSearch).filter(Boolean))).slice(0, 12);
+    const searches = plots ? [] : Array.from(new Set(fd.slides.filter((x) => pictureFits(x) && !((x.layout === 'question' || x.layout === 'truefalse') && x.answer)).map((x) => x.pictureSearch))).slice(0, 12);
     searches.forEach((q, i) => needs.push({ id: 's' + i, subject: q, search: q, context: 'slide photo' }));
     const chosen: Record<string, FoundPicture> = {};
     await Promise.race([choosePictures(needs, { gradeLevel: fd.gradeLevel, learningArea: fd.subject, topic: fd.title }, new Set(), chosen), new Promise<void>((res) => window.setTimeout(res, 90000))]);
@@ -84,11 +86,16 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
         if (chosen['s' + i]) bySearch[q] = ref('free-s' + i, q, chosen['s' + i]);
     });
     say('Drawing the PowerPoint in ' + designName(design) + '…');
-    const slides = composeFree(fd, { title, bySearch }, lang);
+    let slides = composeFree(fd, { title, bySearch }, lang);
+    const pack = plots ? plotLesson(slides, text, lang === 'Filipino') : null;
+    if (pack) {
+        await addPlotMap(pack, pics);
+        slides = pack.slides;
+    }
     // The free books and pages the plan's facts come from are credited in the notes of the first slide.
     const from = creditLine(text);
     if (from && slides[0]) slides[0] = { ...slides[0], notes: [slides[0].notes, from].filter(Boolean).join('\n\n') };
-    const data = await freeDeckFile(fd, slides, pics, board, design, lang);
+    const data = await freeDeckFile(fd, slides, pics, board, design, lang, 'clicks', !!pack);
     const sub = subjectOf(fd.subject || 'Other');
     const n = termOf(term || planTerm || fd.term) || (/^\s*(\d)\s*$/.test(term || planTerm || fd.term) ? Number((term || planTerm || fd.term).trim()) : null);
     const entry = await saveDeck(
@@ -102,7 +109,7 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
             planTitle: fd.title,
             session: k,
             design,
-            slides: deckStops(slides).length,
+            slides: slides.filter((x) => !x.hidden).length,
         },
         data,
     );

@@ -497,6 +497,12 @@ export interface ComposedSlide {
     startAt?: number;
     /** A teacher-led simulation: the slide is shown in several frames (one per click), Morph animating the changes. */
     demo?: Demo;
+    /** Question slides: the answer, shown under the question on a click. */
+    reveal?: string[];
+    /** With clicks: the click from which each bullet shows (0 = from the start). */
+    bulletAt?: number[];
+    /** A page for the teacher to print; it is skipped in the slide show. */
+    hidden?: boolean;
 }
 
 /** A point on a grid or map (x = longitude, y = latitude on a map). */
@@ -519,7 +525,17 @@ export type Demo =
     | { kind: 'points'; spec: DiagramSpec; points: DemoPoint[] }
     | { kind: 'track'; spec: DiagramSpec; points: DemoPoint[] }
     | { kind: 'reveal'; boxes: { x: number; y: number; w: number; h: number; label: string; detail: string }[] }
-    | { kind: 'list' };
+    | { kind: 'list' }
+    /** A map on which learners see what latitude and longitude lines are. */
+    | { kind: 'lines'; spec: DiagramSpec }
+    /** From a point to its coordinates: the point first, then the lines back to the sides. */
+    | { kind: 'read'; spec: DiagramSpec; point: DemoPoint }
+    /** A boundary drawn corner by corner. */
+    | { kind: 'border'; spec: DiagramSpec; points: DemoPoint[] }
+    /** Points judged against a boundary: inside or outside, one answer per click (worked out by the app). */
+    | { kind: 'check'; spec: DiagramSpec; border: DemoPoint[]; points: (DemoPoint & { verdict: string; why: string; inside: boolean })[] }
+    /** Points simply shown on the map (and a boundary, when there is one). */
+    | { kind: 'mark'; spec: DiagramSpec; border?: DemoPoint[]; points: DemoPoint[] };
 
 /** How many PowerPoint slides (clicks) a slide takes: one, or one per frame of its simulation. */
 /**
@@ -534,7 +550,23 @@ export function framesOf(s: ComposedSlide): number {
     if (d.kind === 'points') return Math.max(1, d.points.length * 2);
     if (d.kind === 'track') return Math.max(1, d.points.length * 2 - 1);
     if (d.kind === 'reveal') return d.boxes.length + 1;
+    if (d.kind !== 'list') return clicksOf(s);
     return Math.max(1, s.bullets.length);
+}
+
+/** How many states a slide has when its clicks happen inside the one slide (PowerPoint animations). */
+export function clicksOf(s: ComposedSlide): number {
+    const d = s.demo;
+    if (s.reveal && s.reveal.length) return 2;
+    if (!d) return s.pairs && s.pairs.length ? s.pairs.length + 1 : 1;
+    if (d.kind === 'plot' || d.kind === 'lines') return 4;
+    if (d.kind === 'read') return 3;
+    if (d.kind === 'border') return d.points.length + 2;
+    if (d.kind === 'check' || d.kind === 'points') return d.points.length + 1;
+    if (d.kind === 'track') return d.points.length;
+    if (d.kind === 'reveal') return d.boxes.length + 1;
+    if (d.kind === 'mark') return 1;
+    return s.bullets.length + 1;
 }
 
 interface SlideLabels {

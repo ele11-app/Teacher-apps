@@ -1,6 +1,7 @@
 // Rules the app itself keeps, whatever the AI writes and whatever the subject: how a range is worded, when the
 // performance task is due, when an inductive lesson may tell the rule, and what fits at the foot of a slide.
 import type { BowContext, BowEntry, SessionPlan } from '../types';
+import { parText, rightAnswer } from './parWords';
 
 const RANGE = /\b(at least|at most|a minimum of|a maximum of|not less than|not more than|hindi bababa sa|hindi hihigit sa)\s+(\d[\d,]*(?:\.\d+)?)(\s*[^\s\d.,;:()]{0,6})?(\s+(?:to|hanggang)\s+|\s?[–—]\s?|-)(\d[\d,]*(?:\.\d+)?)/gi;
 const value = (t: string) => Number(t.replace(/,/g, ''));
@@ -10,9 +11,14 @@ export const cleanRange = (t: string): string => t.replace(RANGE, (all, _lead: s
 
 /** The same for every text of an answer of the AI. */
 export function tidyWords<T>(v: T): T {
-    if (typeof v === 'string') return cleanRange(v) as unknown as T;
+    if (typeof v === 'string') return parText(cleanRange(v)) as unknown as T;
     if (Array.isArray(v)) return v.map((x) => tidyWords(x)) as unknown as T;
-    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tidyWords(x)])) as T;
+    if (v && typeof v === 'object') {
+        const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tidyWords(x)])) as Record<string, unknown>;
+        // A question and its answer in their own fields (not multiple choice: that answer is one of the choices).
+        if (typeof o.question === 'string' && typeof o.answer === 'string' && !(Array.isArray(o.choices) && o.choices.length)) o.answer = rightAnswer(o.question, o.answer);
+        return o as T;
+    }
     return v;
 }
 

@@ -166,10 +166,10 @@ export function geoLayout(spec: DiagramSpec) {
 
     // Equal degrees across and down (true shape at these low latitudes), at most 1400 x 1500 for the map itself.
     const hasTitle = !!spec.title.trim();
-    const top = hasTitle ? 120 : 70;
-    const left = 128;
-    const right = 70;
-    const bottom = 150;
+    const top = spec.big ? 32 : hasTitle ? 120 : 70;
+    const left = spec.big ? 138 : 128;
+    const right = spec.big ? 58 : 70;
+    const bottom = spec.big ? 78 : 150;
     let pxPerDeg = 1400 / (x1 - x0);
     if ((y1 - y0) * pxPerDeg > 1500) pxPerDeg = 1500 / (y1 - y0);
     const mw = (x1 - x0) * pxPerDeg;
@@ -334,12 +334,12 @@ export function geoMapSvg(spec: DiagramSpec): { svg: string; width: number; heig
 
     // Degree labels on all four sides, at every major line.
     for (let v = Math.ceil(x0 / sx.major - 1e-9) * sx.major; v <= x1 + 1e-9; v += sx.major) {
-        s += '<text x="' + X(v).toFixed(1) + '" y="' + (top + mh + band + 26) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" text-anchor="middle" fill="' + INK + '">' + esc(lonText(v)) + '</text>';
-        s += '<text x="' + X(v).toFixed(1) + '" y="' + (by - 10) + '" font-family="' + FONT + '" font-size="17" text-anchor="middle" fill="#4a5568">' + esc(lonText(v)) + '</text>';
+        s += '<text x="' + X(v).toFixed(1) + '" y="' + (top + mh + band + (spec.big ? 42 : 26)) + '" font-family="' + FONT + '" font-size="' + (spec.big ? 38 : 20) + '" font-weight="bold" text-anchor="middle" fill="' + INK + '">' + esc(lonText(v)) + '</text>';
+        if (!spec.big) s += '<text x="' + X(v).toFixed(1) + '" y="' + (by - 10) + '" font-family="' + FONT + '" font-size="17" text-anchor="middle" fill="#4a5568">' + esc(lonText(v)) + '</text>';
     }
     for (let v = Math.ceil(y0 / sy.major - 1e-9) * sy.major; v <= y1 + 1e-9; v += sy.major) {
-        s += '<text x="' + (bx - 8) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="20" font-weight="bold" text-anchor="end" dominant-baseline="middle" fill="' + INK + '">' + esc(latText(v)) + '</text>';
-        s += '<text x="' + (left + mw + band + 6) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#4a5568">' + esc(latText(v)) + '</text>';
+        s += '<text x="' + (bx - 8) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="' + (spec.big ? 38 : 20) + '" font-weight="bold" text-anchor="end" dominant-baseline="middle" fill="' + INK + '">' + esc(latText(v)) + '</text>';
+        if (!spec.big) s += '<text x="' + (left + mw + band + 6) + '" y="' + Y(v).toFixed(1) + '" font-family="' + FONT + '" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#4a5568">' + esc(latText(v)) + '</text>';
     }
 
     // North arrow (top right, inside the map) and a scale bar (bottom left, inside the map).
@@ -363,6 +363,7 @@ export function geoMapSvg(spec: DiagramSpec): { svg: string; width: number; heig
     s += '<text x="' + (sbx + barPx).toFixed(1) + '" y="' + (sby - 10) + '" font-family="' + FONT + '" font-size="15" text-anchor="middle" fill="' + INK + '">' + km + ' km</text>';
     }
 
+    if (spec.big) return { svg: s + '</svg>', width, height };
     // Axis names and a reading note for learners.
     const xName = spec.xLabel.trim() || 'Longitude';
     const yName = spec.yLabel.trim() || 'Latitude';
