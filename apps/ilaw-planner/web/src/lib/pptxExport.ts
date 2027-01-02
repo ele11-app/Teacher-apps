@@ -1781,6 +1781,7 @@ function titleSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, pics: Rec
         slide.addText(s.bullets[0], { x: x0, y: 4.7, w: tw - 1.3, h: 1.35, fontFace: FONT, fontSize: 22, bold: true, color: INK, valign: 'middle', margin: 0, fit: 'shrink', objectName: M.subtitle });
     }
     circleButton(slide, theme, W - 1.55, 5.0, 0.85);
+    if (s.notes) slide.addNotes(s.notes);
 }
 
 const SMALL_WORD = /^(THE|OF|IN|ON|AT|TO|FOR|AND|OR|A|AN|WITH|BY|FROM|ANG|NG|SA|MGA|AT|NA|NG|KUNG)$/;

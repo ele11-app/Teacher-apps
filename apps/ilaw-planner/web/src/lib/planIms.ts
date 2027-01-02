@@ -1,5 +1,6 @@
 // Learning materials (IMs) for chosen sessions of a lesson plan that is already written: uploaded in any format, or
 // made in ILAW. They follow the plan: its activity, terms and examples.
+import { creditLine } from './builtInRefs';
 import type { FormState, PictureRef, PlanData, SessionMaterials } from '../types';
 import { DEFAULT_FORM } from '../options';
 import { post, withRetry } from './api';
@@ -167,5 +168,7 @@ export async function makeSessionIms(text: string, c: PlanScan, k: number, reque
     const m = normalizeMaterials(r.materials, k);
     if (!m.activitySheet.tasks.length && !m.activitySheet.instructions.length && !m.reading.text) throw new Error('The materials came back empty. Please try again.');
     const done = await addPictures(m, c, used);
-    return checkIms(done, { lesson, input, reference: text, session: k, focus: x.title || c.title, objectives: x.objectives || [] });
+    const checked = await checkIms(done, { lesson, input, reference: text, session: k, focus: x.title || c.title, objectives: x.objectives || [] });
+    const from = creditLine(text);
+    return from ? { ...checked, teacherNotes: { ...checked.teacherNotes, keyConcepts: [...checked.teacherNotes.keyConcepts, from] } } : checked;
 }

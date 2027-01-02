@@ -23,7 +23,7 @@ function meta(r: RefDoc): string {
     return [r.method, count, forWhat].filter(Boolean).join(' · ');
 }
 
-/** Step 7: references the teacher uploads (photos, PDF, Word). The plan takes its content from the parts that match. */
+/** References the teacher uploads (photos, PDF, Word). The plan takes its content from the parts that match. */
 export default function RefsPanel(props: Props) {
     const [confirm, setConfirm] = useState('');
     const busy = !!props.status;
@@ -31,10 +31,10 @@ export default function RefsPanel(props: Props) {
     return (
         <div className="space-y-2">
             <p className="text-sm font-semibold text-stone-800">
-                Upload references <span className="font-normal text-stone-500">(optional)</span>
+                Upload your own references <span className="font-normal text-stone-500">(optional)</span>
             </p>
             <p className="text-xs text-stone-600">
-                Photos of textbook or module pages, PDF, or Word (.docx). The plan and its learning materials take their content from the parts that match each
+                Upload only the pages that match your competency: photos of textbook or module pages, PDF, or Word (.docx). The plan and its learning materials take their content from the parts that match each
                 session and cite the pages. Kept on this device until you remove them.
             </p>
             <label

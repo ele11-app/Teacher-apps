@@ -92,8 +92,8 @@ export async function deleteRef(id: string): Promise<void> {
 
 // ---------- Finding the parts of the references that fit a session ----------
 
-/** A line that starts a page: "[PDF page 12]", "[Photo 2]". */
-const MARK = /^\[((?:PDF page|Photo|Page) \d+)\]\s*$/;
+/** A line that starts a page: "[PDF page 12]", "[Photo 2]"; in a reference that is built in, a part: "[§ Section 5.1, ...]". */
+const MARK = /^\[((?:PDF page|Photo|Page) \d+|§ [^\]]+)\]\s*$/;
 const PASSAGE_CHARS = 1100;
 
 interface Passage {
@@ -156,7 +156,7 @@ function passagesOf(r: RefDoc, refIndex: number): Passage[] {
         const m = line.match(MARK);
         if (m) {
             flush();
-            label = m[1];
+            label = m[1].replace(/^§ /, '');
             // A page read with OCR notes its printed page number ("Printed page: 115"): cite that page.
             for (let j = li + 1; j < lines.length && !MARK.test(lines[j].trim()); j++) {
                 const pg = lines[j].match(/Printed page:\s*([^\s,;]+)/i);

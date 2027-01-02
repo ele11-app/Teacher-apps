@@ -2,6 +2,7 @@
 // when the PowerPoint is asked for together with the lesson plan.
 import { post, withRetry } from './api';
 import { termOf } from './bowWeek';
+import { creditLine } from './builtInRefs';
 import { checkDeck } from './checkWork';
 import { choosePictures } from './choosePictures';
 import type { PictureNeed } from './choosePictures';
@@ -84,6 +85,9 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
     });
     say('Drawing the PowerPoint in ' + designName(design) + '…');
     const slides = composeFree(fd, { title, bySearch }, lang);
+    // The free books and pages the plan's facts come from are credited in the notes of the first slide.
+    const from = creditLine(text);
+    if (from && slides[0]) slides[0] = { ...slides[0], notes: [slides[0].notes, from].filter(Boolean).join('\n\n') };
     const data = await freeDeckFile(fd, slides, pics, board, design, lang);
     const sub = subjectOf(fd.subject || 'Other');
     const n = termOf(term || planTerm || fd.term) || (/^\s*(\d)\s*$/.test(term || planTerm || fd.term) ? Number((term || planTerm || fd.term).trim()) : null);

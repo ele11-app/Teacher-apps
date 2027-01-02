@@ -65,6 +65,8 @@ import {
 } from './lib/normalize';
 import { lookupStandards, splitBowText, standardsSource } from './lib/bowParse';
 import { REF_MAX_OCR, extractReferencePhotos, extractReferenceText, isImageFile } from './lib/fileText';
+import { builtInExcerpt, loadRefLibrary, ownPlaces, withCredits } from './lib/builtInRefs';
+import type { RefLibrary } from './lib/builtInRefs';
 import { REF_MAX_CHARS, deleteRef, loadRefs, pickExcerpt, saveRef, titleFromFile } from './lib/references';
 import { loadPictures, prunePictures, savePicture, shrinkForCheck, stripPictureData, toJpeg } from './lib/pictures';
 import type { FoundPicture } from './lib/pictures';
@@ -259,10 +261,8 @@ const sessionQuery = (fr: Frame, k: number) => {
 };
 
 /** "Science 8 LM — PDF page 12; Science 8 LM — PDF page 13" from an excerpt's SOURCE lines. */
-const refPlaces = (excerpt: string) =>
-    Array.from(new Set((excerpt.match(/^SOURCE: .+$/gm) || []).map((h) => h.slice(8).trim())))
-        .slice(0, 8)
-        .join('; ');
+const placesIn = (excerpt: string): string[] => Array.from(new Set((excerpt.match(/^SOURCE: .+$/gm) || []).map((h) => h.slice(8).trim())));
+const refPlaces = (excerpt: string, form: FormState) => ownPlaces(form, placesIn(excerpt)).slice(0, 8).join('; ');
 
 /** BoW details read with the current reader (performance task kept apart from the assessment). */
 // v4: standards looked up with the competency's term and topic, and checked against it.
@@ -490,9 +490,27 @@ export default function Generator({
     /** The parts of this plan's uploaded references that match `main` (and, at half weight, `context`). */
     const refExcerpt = (snap: Snapshot, main: string, budget: number, context = '') => {
         const ids = snap.refIds || [];
-        if (!ids.length) return '';
-        return pickExcerpt(refs.filter((r) => ids.includes(r.id)), main, budget, context);
+        // The teacher's own references come first and get more of the room; then the free ones that are built in.
+        const own = ids.length ? pickExcerpt(refs.filter((r) => ids.includes(r.id)), main, budget, context) : '';
+        const more = builtInExcerpt(snap.form, snap.bow, main, own ? Math.max(budget - own.length, budget * 0.5) : budget, context);
+        return [own, more].filter(Boolean).join('\n\n');
     };
+
+    /** The frame with the full credits of the built-in references that its sessions are written from. */
+    const credited = (fr: Frame, snap: Snapshot): Frame => {
+        const from = [refExcerpt(snap, lessonQuery(snap), 5000, snap.form.contentStandard), ...fr.sessions.map((_, k) => refExcerpt(snap, sessionQuery(fr, k + 1), 4000, lessonQuery(snap)))];
+        return { ...fr, references: withCredits(snap.form, fr.references, from.flatMap(placesIn)) };
+    };
+
+    const [refLibrary, setRefLibrary] = useState<RefLibrary | null>(null);
+    useEffect(() => {
+        let on = true;
+        loadRefLibrary(form).then((l) => on && setRefLibrary(l));
+        return () => {
+            on = false;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [form.gradeLevel, form.learningArea]);
 
     const setForm = useCallback((u: (f: FormState) => FormState) => setFormState(u), []);
     const setBow = useCallback((u: (b: BowState) => BowState) => setBowState(u), []);
@@ -1118,8 +1136,11 @@ export default function Generator({
     /** Only for these sessions (those added to a plan later); null: for all it has. */
     const extrasFor = useRef<number[] | null>(null);
 
-    const buildPlan = async (fr: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
+    const buildPlan = async (frame0: Frame, snap: Snapshot, fresh: boolean, only?: string[]) => {
         const runStart = Date.now();
+        await loadRefLibrary(snap.form);
+        // The objectives may have been edited since the intentions were drafted: the credits follow what is used now.
+        let fr = only ? frame0 : credited(frame0, snap);
         setSpeed(null);
         taskErrors.current = false;
         const n = fr.sessions.length;
@@ -1620,7 +1641,7 @@ export default function Generator({
                                 materials: summary,
                                 game: gameInfo,
                                 // With materials, only where the reference parts are (so learners can be told which pages to open).
-                                refs: useMats ? refPlaces(sessionRefs) : sessionRefs,
+                                refs: useMats ? refPlaces(sessionRefs, snap.form) : sessionRefs,
                                 fresh: fresh || fix.length > 0,
                                 fix,
                             }),
@@ -1908,6 +1929,7 @@ export default function Generator({
             const t0 = Date.now();
             // (With credits, buying it already checked and counted it.)
             if (!lesson) await startPlan();
+            await loadRefLibrary(snap.form);
             const input = buildInput(snap.form, snap.bow, snap.refTitles);
             const lessonRefs = refExcerpt(snap, lessonQuery(snap), 5000, snap.form.contentStandard);
             const [core, extras] = await Promise.all([
@@ -1916,7 +1938,7 @@ export default function Generator({
             ]);
             const coreObj = core.frame && typeof core.frame === 'object' ? (core.frame as Record<string, unknown>) : {};
             const extrasObj = extras.extras && typeof extras.extras === 'object' ? (extras.extras as Record<string, unknown>) : {};
-            const fr = normalizeFrame({ ...extrasObj, ...coreObj }, sessionCountOf(snap.form), snap.form);
+            const fr = credited(normalizeFrame({ ...extrasObj, ...coreObj }, sessionCountOf(snap.form), snap.form), snap);
             intentionsMs.current = Date.now() - t0;
             intentionsStart.current = t0;
             setFrame(fr);
@@ -2712,7 +2734,7 @@ export default function Generator({
                         onGenerate={() => generate(false)}
                         busy={false}
                         error={formError}
-                        references={{ list: refs, status: refStatus, error: refError, onAdd: addRefs, onUpdate: updateRef, onRemove: removeRef }}
+                        references={{ list: refs, status: refStatus, error: refError, onAdd: addRefs, onUpdate: updateRef, onRemove: removeRef, library: refLibrary }}
                         hasPlan={!!(frame || loadedHtml)}
                         onViewPlan={() => setStage(frame && !tasks.length && snapshot ? 'review' : 'done')}
                     />

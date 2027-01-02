@@ -24,6 +24,8 @@ import type { BowLibraryView, Planner, PlannerActions } from './BowPanel';
 import BowPanel from './BowPanel';
 import DesignGallery from './DesignGallery';
 import RefsPanel from './RefsPanel';
+import BuiltInRefs from './BuiltInRefs';
+import type { RefLibrary } from '../lib/builtInRefs';
 import AiPanel from './AiPanel';
 import { credits, priceOf, unitsOfPlan, useCredits } from '../lib/credits';
 import PhotoKeysPanel from './PhotoKeysPanel';
@@ -111,6 +113,8 @@ interface Props {
         onAdd: (files: File[]) => void;
         onUpdate: (id: string, patch: Partial<Pick<RefDoc, 'title' | 'use'>>) => void;
         onRemove: (id: string) => void;
+        /** The free references that are built in for this class (null: none yet). */
+        library: RefLibrary | null;
     };
 }
 
@@ -419,7 +423,8 @@ export default function FormView(props: Props) {
                 </div>
             </Card>
 
-            <Card title="Your references for this competency" subtitle="Optional. Upload only the pages that match the competency you chose in step 2.">
+            <Card title="References for this competency" subtitle="Where the facts in your plan come from. They are acknowledged in the plan.">
+                {props.references.library && <BuiltInRefs library={props.references.library} ids={props.bow.selectedIds} on={!form.noLibrary} onChange={(on) => set('noLibrary', !on)} />}
                 <RefsPanel
                     refs={props.references.list}
                     status={props.references.status}

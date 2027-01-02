@@ -59,6 +59,8 @@ export interface FormState {
     itemCount: number;
     pisaUnits: number;
     references: string;
+    /** Do not use the free references that are built in (absent = use them). */
+    noLibrary?: boolean;
     includeMaterials: boolean;
     /** Add a picture to each visual aid (absent = on). */
     includePictures?: boolean;
