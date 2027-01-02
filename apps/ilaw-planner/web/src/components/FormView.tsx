@@ -309,7 +309,7 @@ export default function FormView(props: Props) {
                 </div>
             </Card>
 
-            <Card title="Also make with this plan" subtitle="Optional. Made by themselves right after the lesson plan, from the finished plan.">
+            <Card title="Also make with this plan" subtitle="Check the box if you want ILAW to make the PowerPoint or learning materials together with your lesson plan (LP). Leave it unchecked if you need the LP only. You can still make them later.">
                 <div className="grid gap-3 sm:grid-cols-2">
                     {(
                         [
@@ -343,7 +343,7 @@ export default function FormView(props: Props) {
             <Card
                 step="2"
                 title="Budget of Work and competency"
-                subtitle="Choose the term and the competency, so the plan covers exactly that — not less, not beyond."
+                subtitle="Your lesson plan will cover only the competency you choose here."
             >
                 <BowPanel
                     bow={props.bow}
@@ -422,7 +422,7 @@ export default function FormView(props: Props) {
             <Card
                 step="3"
                 title="Number of sessions"
-                subtitle={props.sessionLock ? 'Set by the Budget of Work pacing: one session per day.' : 'Daily, a full week, or any number of days.'}
+                subtitle={props.sessionLock ? 'From the competency you chose in step 2. One session is one class day.' : 'Daily, a full week, or any number of days.'}
             >
                 {props.sessionLock ? (
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-950" role="status" aria-label="Sessions from the BoW">
@@ -430,19 +430,19 @@ export default function FormView(props: Props) {
                             <b className="text-base">
                                 {props.sessionLock.days} session{props.sessionLock.days > 1 ? 's' : ''}
                             </b>{' '}
-                            &mdash; your BoW pacing gives this {props.sessionLock.days} day{props.sessionLock.days > 1 ? 's' : ''}.
+                            for this competency.
                         </p>
                         {props.sessionLock.detail && <p className="mt-0.5 text-xs text-emerald-900">{props.sessionLock.detail}</p>}
                         <p className="mt-1 text-xs text-emerald-900">
                             {props.sessionLock.canAdjust
-                                ? 'To change the days, use − / + under Pacing in step 2; the sessions follow.'
-                                : 'The days come from your BoW.'}
+                                ? 'To change it, tap − or + under the competency in step 2.'
+                                : 'The number of sessions comes from your BoW.'}
                         </p>
                     </div>
                 ) : (
                     <>
                         {props.bow.entries.length > 0 && (
-                            <p className="text-xs text-stone-500">Pick a competency from your BoW in step 2 and its days will set the sessions.</p>
+                            <p className="text-xs text-stone-500">Choose a competency in step 2 first. ILAW then fills in the number of sessions.</p>
                         )}
                         <Segmented<PlanMode>
                             label="Plan length"

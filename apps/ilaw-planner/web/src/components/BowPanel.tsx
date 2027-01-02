@@ -5,7 +5,7 @@ import type { BowState } from '../types';
 import type { PacingView } from '../lib/bowPacing';
 import type { BowSaveResult } from '../lib/storage';
 import type { DepedBow } from '../lib/depedBow';
-import { depedById } from '../lib/depedBow';
+import { depedById, isDeped } from '../lib/depedBow';
 import { ACCEPTED_FILES, extractTextFromFile } from '../lib/fileText';
 import { BOW_READER, keepIds, mayHaveJoinedRows, parseBow } from '../lib/bowParse';
 import { inputCls, Notice, Spinner } from './ui';
@@ -79,12 +79,41 @@ interface Props {
 }
 
 const SOURCE_TEXT: Record<string, string> = {
-    bow: 'Days from your BoW.',
-    ai: 'Days estimated by the app from the scope of each competency. Change them if your class needs more or less time.',
-    teacher: 'Days set by you.',
-    equal: 'Days split evenly because the estimate could not be made.',
-    weeks: 'The BoW gives no days, so the competency takes all the school days of its weeks.',
+    bow: 'The number of sessions is from the Budget of Work.',
+    ai: 'The number of sessions is suggested by ILAW from what each competency asks.',
+    teacher: 'The number of sessions is set by you.',
+    equal: 'The sessions are split evenly because the estimate could not be made.',
+    weeks: 'This competency takes all the school days of its weeks.',
 };
+
+/** The DepEd BoW in use: what it is, and what ILAW did with it. */
+function DepedCard(props: { bow: DepedBow; fromDeped: boolean; busy: boolean; onOwn: () => void }) {
+    const b = props.bow;
+    // "DepEd gives no weeks: two days a week are for ..." keeps only what the teacher needs to know.
+    const rest = (b.note || '').replace(/^DepEd gives [^:;]*[:;]\s*/, '').replace(/^teachers group the competencies for each week\.$/, '');
+    const note = rest ? rest[0].toUpperCase() + rest.slice(1) : '';
+    return (
+        <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-emerald-950" aria-label="About this Budget of Work">
+            <div className="flex items-start gap-2.5">
+                <FileText className="mt-0.5 h-5 w-5 shrink-0 text-emerald-800" />
+                <div className="min-w-0 space-y-1.5">
+                    <p className="text-base font-bold leading-snug">DepEd Budget of Work: {b.title}</p>
+                    <p className="text-xs text-emerald-900">Already in ILAW, nothing to upload. Updated by DepEd on {b.updated}.</p>
+                    <p className="text-sm">
+                        {props.fromDeped
+                            ? 'ILAW has unpacked this Budget of Work. The number of sessions for each competency is from DepEd.'
+                            : 'ILAW has unpacked this Budget of Work and identified the number of sessions for each competency.'}{' '}
+                        You can change the number of sessions if your class needs more or less time.
+                    </p>
+                    {note && <p className="text-xs text-emerald-900">{note}</p>}
+                    <button type="button" disabled={props.busy} onClick={props.onOwn} className="text-xs font-semibold text-navy underline underline-offset-2">
+                        Use my own BoW
+                    </button>
+                </div>
+            </div>
+        </section>
+    );
+}
 
 /** Days per competency for competencies that share weeks, with where each one falls. */
 function PacingPanel(props: {
@@ -99,7 +128,7 @@ function PacingPanel(props: {
         <div className="space-y-2 rounded-xl border border-sky-200 bg-sky-50/60 p-3" aria-label={'Pacing for ' + v.label}>
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-navy">
-                    Pacing for {v.label} &middot; {v.total} school days
+                    Sessions for {v.label} &middot; {v.total} school days
                 </p>
                 <label className="flex items-center gap-1 text-xs text-stone-600">
                     School days per week
@@ -131,13 +160,13 @@ function PacingPanel(props: {
                                 {r.code && <span className="ml-1 font-mono text-stone-500">({r.code})</span>}
                             </span>
                             <span className="flex shrink-0 items-center gap-1">
-                                <button type="button" className={btn} disabled={v.loading || r.days <= 1} onClick={() => props.onDays(v.key, k, r.days - 1)} aria-label={'One day less for competency ' + (k + 1)}>
+                                <button type="button" className={btn} disabled={v.loading || r.days <= 1} onClick={() => props.onDays(v.key, k, r.days - 1)} aria-label={'One session less for competency ' + (k + 1)}>
                                     &minus;
                                 </button>
-                                <span className="w-12 text-center font-semibold text-navy">
-                                    {r.days} day{r.days === 1 ? '' : 's'}
+                                <span className="w-16 text-center font-semibold text-navy">
+                                    {r.days} session{r.days === 1 ? '' : 's'}
                                 </span>
-                                <button type="button" className={btn} disabled={v.loading || r.days >= 30} onClick={() => props.onDays(v.key, k, r.days + 1)} aria-label={'One day more for competency ' + (k + 1)}>
+                                <button type="button" className={btn} disabled={v.loading || r.days >= 30} onClick={() => props.onDays(v.key, k, r.days + 1)} aria-label={'One session more for competency ' + (k + 1)}>
                                     +
                                 </button>
                             </span>
@@ -152,8 +181,8 @@ function PacingPanel(props: {
             </ol>
             <p className={'text-xs ' + (v.sum === v.total ? 'text-stone-600' : 'text-amber-800')}>
                 {v.sum === v.total
-                    ? 'Total: ' + v.sum + ' of ' + v.total + ' school days. A day added to one competency is taken from the next one. '
-                    : 'Total: ' + v.sum + ' days, but ' + v.label + ' has ' + v.total + ' school days (' + v.perWeek + ' per week). '}
+                    ? 'Total: ' + v.sum + ' of ' + v.total + ' school days. A session added to one competency is taken from the next one. '
+                    : 'Total: ' + v.sum + ' sessions, but ' + v.label + ' has ' + v.total + ' school days (' + v.perWeek + ' per week). '}
                 {SOURCE_TEXT[v.source] || ''}{' '}
                 {(v.source === 'ai' || v.source === 'equal') && !v.loading && (
                     <button type="button" className="font-semibold text-navy underline" onClick={() => props.onReestimate(v.key)}>
@@ -306,6 +335,16 @@ export default function BowPanel(props: Props) {
     const visible = comp && pl.termRows ? filtered.filter((e) => pl.termRows!.includes(e.id)) : filtered;
     const smallBtn = 'flex h-6 w-6 items-center justify-center rounded-md border border-stone-300 bg-white text-sm font-bold text-stone-700 disabled:opacity-40';
 
+    const stepBtn = 'flex h-10 w-10 items-center justify-center rounded-lg border border-stone-400 bg-white text-xl font-bold text-stone-800 disabled:opacity-40';
+    /** Where the sessions of a competency are changed. */
+    const paceOf = (id: string) => {
+        for (const v of props.pacing) {
+            const k = v.rows.findIndex((r) => r.id === id);
+            if (k >= 0) return { key: v.key, k, days: v.rows[k].days, loading: v.loading };
+        }
+        return null;
+    };
+
     const toggle = (id: string) => {
         const ids = bow.selectedIds.includes(id) ? bow.selectedIds.filter((x) => x !== id) : [...bow.selectedIds, id];
         props.onSelect(ids);
@@ -349,7 +388,9 @@ export default function BowPanel(props: Props) {
     );
 
     const lib = props.bowLibrary;
-    const saved = lib.items.length > 0;
+    /** The teacher's own BoWs: only these need a list to switch between. The DepEd one opens by itself. */
+    const own = lib.items.filter((i) => !isDeped(i.id));
+    const saved = own.length > 0;
     const mine = depedById(bow.id);
     /** DepEd BoWs of this class that are not the one in use and not in the list yet. */
     const offer = lib.deped.filter((d) => 'deped-' + d.id !== bow.id);
@@ -357,7 +398,8 @@ export default function BowPanel(props: Props) {
 
     return (
         <div className="space-y-3">
-            {saved && (
+            {mine && hasSource && <DepedCard bow={mine} fromDeped={bow.entries.some((e) => e.days > 0)} busy={busy} onOwn={lib.onAdd} />}
+            {saved && !mine && (
                 <div className="space-y-1">
                     <label htmlFor="bow-select" className="block text-sm font-medium text-stone-700">
                         Budget of Work to use
@@ -375,7 +417,7 @@ export default function BowPanel(props: Props) {
                             else lib.onSwitch(e.target.value);
                         }}
                     >
-                        {lib.items.map((i) => (
+                        {own.map((i) => (
                             <option key={i.id} value={i.id}>
                                 {i.label}
                             </option>
@@ -387,7 +429,7 @@ export default function BowPanel(props: Props) {
             {offer.length > 0 && !busy && (
                 <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
                     <p className="text-sm text-emerald-900">
-                        {hasSource ? 'ILAW also has the DepEd Budget of Work for this class.' : 'ILAW already has the DepEd Budget of Work for this class. Nothing to upload.'}
+                        {mine ? 'DepEd has another list for this subject:' : hasSource ? 'ILAW also has the DepEd Budget of Work for this class.' : 'ILAW already has the DepEd Budget of Work for this class. Nothing to upload.'}
                     </p>
                     {offer.length > 4 ? (
                         <select
@@ -399,7 +441,7 @@ export default function BowPanel(props: Props) {
                             }}
                             aria-label="Choose the DepEd BoW"
                         >
-                            <option value="">Choose yours ({offer.length})...</option>
+                            <option value="">{mine ? 'Choose another' : 'Choose yours'} ({offer.length})...</option>
                             {offer.map((d) => (
                                 <option key={d.id} value={d.id}>
                                     {d.title}
@@ -419,7 +461,7 @@ export default function BowPanel(props: Props) {
             )}
             {!hasSource && !saved && !offer.length && !busy && (
                 <Notice>
-                    <b>Upload your Budget of Work first to start.</b> Its competencies, days, and suggested activities set up the plan. You can add a BoW for each subject you teach.
+                    <b>Choose your grade level and learning area in step 1.</b> The DepEd Budget of Work opens by itself. You can also upload your own below.
                 </Notice>
             )}
             {!hasSource && saved && !busy && (
@@ -480,18 +522,13 @@ export default function BowPanel(props: Props) {
 
             {hasSource && (
                 <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
+                    {!mine && <div className="flex items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2">
                         <div className="flex min-w-0 items-center gap-2 text-sm">
                             <FileText className="h-4 w-4 shrink-0 text-navy" />
                             <span className="truncate font-medium text-stone-800">{bow.fileName}</span>
                             {bow.method && <span className="shrink-0 text-xs text-stone-500">({bow.method})</span>}
                         </div>
-                        {mine && (
-                            <button type="button" disabled={busy} onClick={lib.onAdd} className="shrink-0 text-xs font-semibold text-navy underline underline-offset-2">
-                                Use my own BoW
-                            </button>
-                        )}
-                        {!mine && !confirmRemove && (
+                        {!confirmRemove && (
                             <button
                                 type="button"
                                 disabled={busy}
@@ -501,7 +538,7 @@ export default function BowPanel(props: Props) {
                                 <X className="h-3.5 w-3.5" /> Remove
                             </button>
                         )}
-                    </div>
+                    </div>}
                     {confirmRemove && (
                         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900" role="alert">
                             <span>Remove {activeLabel} from this device?</span>
@@ -515,7 +552,6 @@ export default function BowPanel(props: Props) {
                             </span>
                         </div>
                     )}
-                    {mine && <p className="text-xs text-stone-600">Three-Term BoW from DepEd, last updated {mine.updated}. {mine.note ? mine.note + ' ' : ''}{bow.entries.some((e) => e.days) ? 'The days are from DepEd.' : 'The days are estimated by ILAW; change them if your class needs more or less time.'}</p>}
                     {settled && !mine && props.saved === 'ok' && !confirmRemove && (
                         <p className="flex items-center gap-1.5 text-xs text-emerald-800">
                             <Check className="h-3.5 w-3.5 shrink-0" /> Saved on this device. It stays here, even after you close the app, until you tap Remove.
@@ -596,6 +632,16 @@ export default function BowPanel(props: Props) {
                             ))}
                         </div>
                     </div>
+                    {comp && (
+                        <ol className="space-y-1 rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-2.5 text-sm text-stone-800" aria-label="What to do here">
+                            {['Choose the term.', 'Tap the competency you will teach.', 'Check its number of sessions. To change it, tap − or + under the competency.'].map((t, i) => (
+                                <li key={t} className="flex gap-2">
+                                    <b className="w-4 shrink-0 text-amber-800">{i + 1}.</b>
+                                    <span>{t}</span>
+                                </li>
+                            ))}
+                        </ol>
+                    )}
                     {!comp && props.weekBox}
                     {comp && (
                         <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 p-2.5">
@@ -619,7 +665,7 @@ export default function BowPanel(props: Props) {
                             )}
                             {pl.weeksNeeded && (
                                 <label className="flex flex-wrap items-center gap-2 text-xs text-stone-700">
-                                    Your BoW gives no weeks for {pl.termLabel}. School weeks in {pl.termLabel}:
+                                    School weeks in {pl.termLabel}:
                                     <input
                                         type="number"
                                         min={1}
@@ -635,6 +681,7 @@ export default function BowPanel(props: Props) {
                             {termChosen && (
                                 <div className="flex flex-wrap items-center gap-2 text-xs text-stone-700">
                                     <span>Days kept for review and the term test:</span>
+                                    <span className="flex items-center gap-2">
                                     <button type="button" className={smallBtn} disabled={pl.reserve <= 0} onClick={() => act.onReserve(pl.reserve - 1)} aria-label="One review day less">
                                         &minus;
                                     </button>
@@ -642,6 +689,7 @@ export default function BowPanel(props: Props) {
                                     <button type="button" className={smallBtn} disabled={pl.reserve >= 20} onClick={() => act.onReserve(pl.reserve + 1)} aria-label="One review day more">
                                         +
                                     </button>
+                                    </span>
                                 </div>
                             )}
                             {pl.estimating && (
@@ -657,7 +705,7 @@ export default function BowPanel(props: Props) {
                                 ? bow.entries.length + ' competencies found — pick the one(s) to plan:'
                                 : !termChosen
                                   ? 'Choose the term to see its competencies.'
-                                  : visible.length + (visible.length === 1 ? ' competency' : ' competencies') + (pl.terms.length ? ' in ' + pl.termLabel : '') + ' — pick one to plan. Its days set the number of sessions.'}
+                                  : visible.length + (visible.length === 1 ? ' competency' : ' competencies') + (pl.terms.length ? ' in ' + pl.termLabel : '') + ' — tap the one you will teach:'}
                         </p>
                     </div>
                     {termChosen && bow.entries.length > 6 && (
@@ -668,6 +716,7 @@ export default function BowPanel(props: Props) {
                         {visible.map((e) => {
                             const on = bow.selectedIds.includes(e.id);
                             const info = comp ? pl.rows[e.id] : undefined;
+                            const pace = comp && on ? paceOf(e.id) : null;
                             return (
                                 <li key={e.id}>
                                     <button
@@ -693,7 +742,7 @@ export default function BowPanel(props: Props) {
                                             {e.code && <span className="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-stone-700">{e.code}</span>}
                                             {info ? (
                                                 <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-semibold text-emerald-800">
-                                                    {info.days} day{info.days > 1 ? 's' : ''}
+                                                    {info.days} session{info.days > 1 ? 's' : ''}
                                                 </span>
                                             ) : (
                                                 e.days > 0 && <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-800">{e.days} day{e.days > 1 ? 's' : ''}</span>
@@ -733,10 +782,25 @@ export default function BowPanel(props: Props) {
                                             </div>
                                         )}
                                     </button>
+                                    {comp && on && pace && (
+                                        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-white px-3 py-2" role="group" aria-label="Number of sessions">
+                                            <span className="text-sm font-semibold text-stone-800">Number of sessions</span>
+                                            <span className="flex items-center gap-2">
+                                                <button type="button" className={stepBtn} disabled={pace.loading || pace.days <= 1} onClick={() => props.onPaceDays(pace.key, pace.k, pace.days - 1)} aria-label="One session less">
+                                                    &minus;
+                                                </button>
+                                                <b className="w-8 text-center text-lg text-navy">{pace.days}</b>
+                                                <button type="button" className={stepBtn} disabled={pace.loading || pace.days >= 30} onClick={() => props.onPaceDays(pace.key, pace.k, pace.days + 1)} aria-label="One session more">
+                                                    +
+                                                </button>
+                                            </span>
+                                            <span className="w-full text-xs text-stone-600">1 session = 1 class day</span>
+                                        </div>
+                                    )}
                                     {comp && on && pl.parts.length > 1 && (
                                         <div className="mt-1.5 rounded-lg border border-sky-200 bg-sky-50 px-2 py-1.5 text-xs text-stone-700">
                                             <p>
-                                                This competency needs {pl.parts[pl.parts.length - 1].to} days, more than one plan holds (10 sessions). Plan it in parts:
+                                                This competency needs {pl.parts[pl.parts.length - 1].to} sessions, more than one plan holds (10 sessions). Plan it in parts:
                                             </p>
                                             <div className="mt-1 flex flex-wrap gap-1.5" role="group" aria-label="Part to plan">
                                                 {pl.parts.map((p) => (
@@ -763,9 +827,18 @@ export default function BowPanel(props: Props) {
                         {!visible.length && <li className="text-sm text-stone-500">{query ? 'No match for "' + query + '".' : 'No competencies found for this term.'}</li>}
                     </ul>
                     )}
-                    {props.pacing.map((pv) => (
-                        <PacingPanel key={pv.key} view={pv} onDays={props.onPaceDays} onReestimate={props.onReestimate} onPerWeek={props.onDaysPerWeek} />
-                    ))}
+                    {props.pacing.map((pv) => {
+                        const panel = <PacingPanel key={pv.key} view={pv} onDays={props.onPaceDays} onReestimate={props.onReestimate} onPerWeek={props.onDaysPerWeek} />;
+                        // The chosen competency has its own − and +; the others that share its weeks are one tap away.
+                        return comp && !pv.loading ? (
+                            <details key={pv.key} className="rounded-xl border border-stone-200 bg-white px-3 py-2">
+                                <summary className="cursor-pointer text-sm font-semibold text-navy">See the sessions of all competencies in {pv.label}</summary>
+                                <div className="mt-2">{panel}</div>
+                            </details>
+                        ) : (
+                            panel
+                        );
+                    })}
                     {!props.sessionsFromBow && props.allottedDays > 0 && props.allottedDays !== props.sessionCount && (
                         <Notice tone="warn">
                             The BoW allots <b>{props.allottedDays} day{props.allottedDays > 1 ? 's' : ''}</b> {props.forWeek ? 'for this week' : 'for your selection'}, but you are planning{' '}

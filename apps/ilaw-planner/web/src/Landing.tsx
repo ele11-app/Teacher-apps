@@ -59,7 +59,7 @@ export default function Landing({ onSignUp, onSignIn, onApp }: { onSignUp: () =>
                     <section className="lp-hero">
                         <div className="pane lp-say">
                             <h1>Lesson plan na, hindi pa umaga.</h1>
-                            <p className="lp-lead">I-upload ang Budget of Work mo. Gagawin ng ILAW ang lesson plan, PowerPoint at learning materials.</p>
+                            <p className="lp-lead">Piliin ang grade, subject at term. Gagawin ng ILAW ang lesson plan, PowerPoint at learning materials.</p>
                             {actions}
                         </div>
                         <div className="lp-stage">
