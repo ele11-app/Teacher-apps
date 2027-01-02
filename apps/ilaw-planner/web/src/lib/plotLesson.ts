@@ -13,6 +13,8 @@ export interface Place {
     lon: number;
     /** Highest wind in km/h, when the table gives it. */
     wind?: number;
+    /** Which table of the plan it is in. */
+    table?: number;
 }
 
 const DIRS = ['north', 'north-northeast', 'northeast', 'east-northeast', 'east', 'east-southeast', 'southeast', 'south-southeast', 'south', 'south-southwest', 'southwest', 'west-southwest', 'west', 'west-northwest', 'northwest', 'north-northwest'];
@@ -32,12 +34,17 @@ export const stormCategory = (w: number) => (w < 39 ? 'Low pressure area' : w <=
 export function placesInTables(text: string): Place[] {
     const out: Place[] = [];
     let head: string[] = [];
+    let table = 0;
     // A saved plan's cells can end with a new line: the row is put together again first.
     text.replace(/\s*\n\s*\|/g, ' |').split('\n').forEach((line) => {
-        if (!line.includes(' | ')) return;
-        const cells = line.replace(/\s*\|\s*$/, '').split(' | ').map((x) => x.trim());
+        if (!line.includes(' | ')) {
+            table++;
+            return;
+        }
+        const cells = line.replace(/(?:\s*\|)+\s*$/, '').split(' | ').map((x) => x.trim());
         if (cells.some((c) => /\blat/i.test(c)) && cells.some((c) => /\blon/i.test(c)) && !coordsIn(cells.join(', ')).length) {
             head = cells;
+            table++;
             return;
         }
         if (cells.length < 2 || cells.length > 8 || cells.some((c) => c.length > 90)) return;
@@ -62,7 +69,7 @@ export function placesInTables(text: string): Place[] {
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
         const wi = cells.findIndex((c, i) => /\d\s*(?:km\/h|kph|kmph)/i.test(c) || (/wind|hangin/i.test(head[i] || '') && /^\d{2,3}$/.test(c)));
         const wind = wi >= 0 ? parseFloat(cells[wi].replace(/^\D+/, '')) : NaN;
-        out.push({ label: cells[0], lat, lon, wind: Number.isFinite(wind) ? wind : undefined });
+        out.push({ label: cells[0], lat, lon, wind: Number.isFinite(wind) ? wind : undefined, table });
     });
     return distinct(out);
 }
@@ -84,10 +91,12 @@ function placesInSlides(slides: ComposedSlide[]): Place[] {
 
 /** A short name for a place on the map and in the slide's table. */
 function shortLabel(l: string): string {
-    const par = /\bpoint\s+([A-Z])\b/i.exec(l) || /^([A-Z])$/.exec(l.trim());
+    const pos = /\b(?:position|pos\.?|posisyon)\s*(\d+|[A-Z]\b)/i.exec(l);
+    if (pos) return (/posisyon/i.test(l) ? 'Posisyon ' : 'Position ') + pos[1].toUpperCase();
+    const loc = /\b(?:location|lokasyon)\s*(\d+|[A-Z])\b/i.exec(l);
+    if (loc) return (/lokasyon/i.test(l) ? 'Lokasyon ' : 'Location ') + loc[1].toUpperCase();
+    const par = /\b(?:point|punto|corner|sulok)\s*(\d{1,2}|[A-Z])\b/i.exec(l) || /^([A-Z])$/.exec(l.trim());
     if (par) return par[1].toUpperCase();
-    const pos = /\b(?:position|pos\.?|posisyon)\s*(\d+)/i.exec(l);
-    if (pos) return (/posisyon/i.test(l) ? 'Posisyon ' : 'Position ') + pos[1];
     return l.length > 22 ? l.slice(0, 21).trim() + '…' : l;
 }
 
@@ -139,11 +148,14 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
     const text = slides.map(allText).join('\n');
     const inSlides = new Set(coordsIn(text).map(keyOf));
     // The data learners plot: the plan's own table, as far as this session's slides use it.
-    let data = placesInTables(planText).filter((p) => inSlides.has(keyOf(p)));
+    // A table counts whole, also the rows whose numbers the AI left out of the slides: learners have to plot them too.
+    const rowsOf = placesInTables(planText);
+    const mine = new Set(rowsOf.map((p) => p.table).filter((t) => rowsOf.filter((p) => p.table === t && inSlides.has(keyOf(p))).length >= 3));
+    let data = rowsOf.filter((p) => mine.has(p.table)).slice(0, 12);
     if (data.length < 3) data = placesInSlides(slides.filter((s) => s.kind !== 'title' && !s.pairs && !s.question && distinct(coordsIn(s.bullets.join('\n'))).length >= 3));
     // The slides speak of the plan's table without showing it: the table comes from the plan.
-    const tableOnly = placesInTables(planText).length >= 3 && !slides.some((s) => distinct(coordsIn(s.bullets.join('\n'))).length >= 3);
-    if (tableOnly) data = placesInTables(planText).slice(0, 10);
+    const tableOnly = rowsOf.length >= 3 && !slides.some((s) => distinct(coordsIn(s.bullets.join('\n'))).length >= 3);
+    if (tableOnly) data = rowsOf.slice(0, 12);
     const par = aboutPar(text + '\n' + planText);
     const corners = par ? data.filter(isCorner) : [];
     const storm = data.filter((p) => !(par && isCorner(p)));
@@ -166,7 +178,9 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
             bulletAt: [1, 2, 3],
             notes: note(b.notes, say('ASK first: What do the numbers on the side and at the bottom of the map mean?', 'ITANONG muna: Ano ang ibig sabihin ng mga numero sa gilid at sa ibaba ng mapa?'), say('CLICK 1: latitude lines. CLICK 2: longitude lines. CLICK 3: the order.', 'I-CLICK 1: mga guhit ng latitude. 2: mga guhit ng longitude. 3: ang ayos ng pagsulat.')),
         });
-    const plotSlide = (b: ComposedSlide, p: Place, n: number) => {
+    const plotSlide = (b0: ComposedSlide, p: Place, n: number) => {
+        // (The general note of a worked example would say the opposite of "watch first".)
+        const b = { ...b0, notes: b0.notes.split('\n').filter((t) => !/^(?:Let learners try first|Hayaang subukan muna)/.test(t)).join('\n') };
         const steps = [
             say('Find ' + latText(p.lat) + ' on the side. Go across.', 'Hanapin ang ' + latText(p.lat) + ' sa gilid. Sundan nang pahalang.'),
             say('Find ' + lonText(p.lon) + ' at the bottom. Go up.', 'Hanapin ang ' + lonText(p.lon) + ' sa ibaba. Sundan pataas.'),
@@ -200,16 +214,24 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
             minutes: undefined,
         });
 
-    const moves = storm.length >= 2 && /direction|\bpath\b|\btrack|trace|direksiyon|direksyon|landas|tuntun/i.test(text);
+    // Positions of one storm, one after the other; not places A to D that have nothing to do with each other.
+    const inOrder = storm.some((p) => p.wind) || storm.every((p) => /posi|\bpos\b|\bday\b|hour|time|araw|oras|\d{1,2}[:.]\d\d|\b(?:am|pm|utc)\b|^\W*\d+\W*$/i.test(p.label));
+    const moves = inOrder && storm.length >= 2 && /direction|\bpath\b|\btrack|trace|direksiyon|direksyon|landas|tuntun/i.test(text);
     const isStorm = /storm|cyclone|typhoon|bagyo/i.test(text);
     const activity = (b: ComposedSlide, own: string[]) => {
-        const rows = data.slice(0, 10);
+        const rows = data;
+        const names = storm.map((p) => shortLabel(p.label));
+        // "locations A, B, C and D", "positions 1 and 2", or the places' own names.
+        const kinds = new Set(names.map((n) => n.replace(/ \S+$/, '')));
+        const same = kinds.size === 1 && names.every((n) => / (?:\d+|[A-Z])$/.test(n));
+        const join = (l: string[]) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (fil ? ' at ' : ' and ') + l[l.length - 1]);
+        const them = same ? Array.from(kinds)[0].toLowerCase() + (names.length > 1 && !fil ? 's ' : ' ') + join(names.map((n) => n.replace(/^.* /, ''))) : join(names);
         const first = rows.filter((p) => corners.includes(p)).map((p) => shortLabel(p.label));
         const steps = corners.length >= 4
             ? [
                   say('Plot points ' + first[0] + ' to ' + first[first.length - 1] + ' on your group map.', 'I-plot ang mga puntong ' + first[0] + ' hanggang ' + first[first.length - 1] + ' sa mapa ng pangkat.'),
                   say('Connect them in order with a ruler: ' + first.join(', ') + ', then back to ' + first[0] + '.', 'Pagdugtungin nang sunod-sunod gamit ang ruler: ' + first.join(', ') + ', at pabalik sa ' + first[0] + '.'),
-                  ...(storm.length ? [say((isStorm ? 'Plot the storm position' : 'Plot the other point') + (storm.length > 1 ? 's. Mark each with an X.' : '. Mark it with an X.'), 'I-plot ang ' + (storm.length > 1 ? 'mga posisyon' : 'posisyon') + (isStorm ? ' ng bagyo' : '') + '. Markahan ng X.'), say('Write “inside” or “outside” beside each X.', 'Isulat ang “loob” o “labas” sa tabi ng bawat X.')] : []),
+                  ...(storm.length ? [say('Plot ' + them + '. Mark ' + (storm.length > 1 ? 'each' : 'it') + ' with an X.', 'I-plot ang ' + them + '. Markahan ng X.'), say('Write “inside” or “outside” beside each X.', 'Isulat ang “loob” o “labas” sa tabi ng bawat X.')] : []),
               ]
             : moves
               ? [
@@ -258,7 +280,7 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
             out.push(
                 map(b, {
                     title: say('Inside or outside the PAR?', 'Nasa loob o labas ng PAR?'),
-                    demo: { kind: 'check', spec, border, points: list.map((p) => ({ ...pt(p, coordText(p)), ...parVerdict(p.lat, p.lon, fil) })) },
+                    demo: { kind: 'check', spec, border, points: list.map((p) => ({ ...pt(p, coordText(p)), ...parVerdict(p.lat, p.lon, fil), tag: tagOf(p, list) })) },
                     notes: say('For each number: thumbs up for inside, thumbs down for outside. Then click.' + (list.includes(tricky) ? ' The last one is tricky: it is between 115°E and 135°E, but it is west of the slanted side.' : ''), 'Sa bawat numero: thumbs up kung nasa loob, thumbs down kung nasa labas. Saka mag-click.' + (list.includes(tricky) ? ' Mapanlinlang ang huli: nasa pagitan ito ng 115°E at 135°E, pero nasa kanluran ito ng pahilis na gilid.' : '')),
                 }),
             );
@@ -291,6 +313,11 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
         return out;
     };
 
+    /** The short name on the map: "B" for Location B, when all have one; else the number in the list. */
+    const tagOf = (p: Place, list: Place[]) => {
+        const t = list.map((q) => (/ (\d+|[A-Z])$/.exec(shortLabel(q.label)) || [])[1] || '');
+        return new Set(t).size === list.length && t.every(Boolean) ? t[list.indexOf(p)] : undefined;
+    };
     const out: ComposedSlide[] = [];
     let plots = 0;
     let lines = false;
@@ -341,13 +368,18 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
             const ownLines = [...s.bullets];
             let title = s.title;
             let notes = s.notes;
-            while (j + 1 < slides.length && slides[j + 1].tag === s.tag && (isData(slides[j + 1]) || isWork(slides[j + 1]))) {
+            let home2 = s;
+            while (j + 1 < slides.length && ((slides[j + 1].tag === s.tag && isData(slides[j + 1])) || isWork(slides[j + 1]))) {
                 j++;
-                if (isData(s) && !isWork(s)) title = slides[j].title;
+                // The data first, the activity after it (also in the next part of the lesson): one slide, in the activity.
+                if (isData(s) && !isWork(s)) {
+                    title = slides[j].title;
+                    home2 = slides[j];
+                }
                 ownLines.push(...slides[j].bullets);
                 notes = note(notes, slides[j].notes);
             }
-            const base = { ...s, title, notes };
+            const base = { ...home2, title, notes };
             out.push(activity(base, ownLines), ...after(base));
             did = true;
             i = j;
@@ -375,7 +407,12 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
         // What the PAR is, in words: with the real PAR beside them.
         if (did && par && !ruled && !s.question && !s.reveal && !s.numbered && (s.layout === 'bullets' || s.layout === 'statement') && s.bullets.length >= 1 && s.bullets.length <= 4 && aboutPar(t) && !/homework|takdang|family|assignment/i.test(t)) {
             ruled = true;
-            out.push({ ...map(s, { title: s.title, bullets: s.bullets.map(parWords), demo: { kind: 'mark', spec, border, points: [] } }), notes: s.notes, minutes: s.minutes });
+            out.push({ ...map(s, { title: s.title, bullets: [
+                say('PAGASA watches this area closely for storms.', 'Binabantayan nang mabuti ng PAGASA ang lugar na ito para sa mga bagyo.'),
+                say('Six points form its border. One side is slanted.', 'Anim na punto ang bumubuo sa hangganan nito. Pahilis ang isang gilid.'),
+                say('It is much bigger than the country. A storm inside it can still be far from land.', 'Mas malaki ito kaysa sa bansa. Maaaring malayo pa sa lupa ang bagyong nasa loob nito.'),
+                say('It is not the same as Philippine territory. It is an area for watching the weather.', 'Hindi ito ang teritoryo natin. Lugar ito para sa pagbabantay ng panahon.'),
+            ], demo: { kind: 'mark', spec, border, points: [] } }), notes: note(s.notes, ...s.bullets), minutes: s.minutes });
             continue;
         }
         out.push(s);
@@ -384,8 +421,8 @@ export function plotLesson(slides: ComposedSlide[], planText: string, fil: boole
     const last = out[out.length - 1];
     const page = { phase: last.phase, tag: say('For the teacher', 'Para sa guro'), notes: '' } as ComposedSlide;
     out.push(map(page, { title: say('Map to print: one for each group', 'Mapang ipi-print: isa bawat pangkat'), demo: { kind: 'mark', spec, points: [] }, hidden: true, notes: say('This slide does not show during the lesson. In PowerPoint: File, Print, choose this slide only.', 'Hindi ito lumalabas sa klase. Sa PowerPoint: File, Print, piliin lamang ang slide na ito.') }));
-    if (data.length >= 3) out.push(map(page, { title: say('Answer key: the finished map', 'Susi: ang tapos na mapa'), demo: { kind: 'mark', spec, border: corners.length >= 4 ? border : undefined, points: [...corners, ...storm].map((p) => pt(p, shortLabel(p.label).replace(/^(?:Position|Posisyon) /, ''))) }, hidden: true, notes: say('For the teacher. This slide does not show during the lesson.', 'Para sa guro. Hindi ito lumalabas sa klase.') }));
-    return { slides: out.map((s) => (par ? { ...s, question: parWords(s.question), reveal: s.reveal && s.reveal.length === 1 ? [fixParAnswer(s.question, parWords(s.reveal[0]), fil)] : s.reveal, pairs: s.pairs && s.pairs.map((p) => ({ q: parWords(p.q), a: fixParAnswer(p.q, parWords(p.a), fil) })) } : s)), spec };
+    if (data.length >= 3) out.push(map(page, { title: say('Answer key: the finished map', 'Susi: ang tapos na mapa'), demo: { kind: 'mark', spec, border: corners.length >= 4 ? border : undefined, points: [...corners, ...storm].map((p) => pt(p, shortLabel(p.label).replace(/^(?:Position|Posisyon|Location|Lokasyon) /, ''))) }, hidden: true, notes: say('For the teacher. This slide does not show during the lesson.', 'Para sa guro. Hindi ito lumalabas sa klase.') }));
+    return { slides: out.map((s) => (par ? { ...s, title: parWords(s.title), bullets: s.bullets.map(parWords), question: parWords(s.question), reveal: s.reveal && s.reveal.length === 1 ? [fixParAnswer(s.question, parWords(s.reveal[0]), fil)] : s.reveal, pairs: s.pairs && s.pairs.map((p) => ({ q: parWords(p.q), a: fixParAnswer(p.q, parWords(p.a), fil) })) } : s)), spec };
 }
 
 /** Draws the lesson's map once and keeps it with the other pictures. */

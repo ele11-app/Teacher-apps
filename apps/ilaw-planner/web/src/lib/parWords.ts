@@ -61,6 +61,12 @@ export function fixParAnswer(q: string, a: string, fil = false): string {
     const v = parVerdict(c[0].lat, c[0].lon, fil);
     if (!v.why) return a;
     const asksWhy = /\bwhy\b|explain|how do you know|bakit|ipaliwanag/i.test(q);
+    // The AI's own reason stays when it is right and says more than one word.
+    const saysIn = /inside|within|nasa loob/i.test(a);
+    const saysOut = /outside|nasa labas/i.test(a);
+    // (Not when its reason is the rectangle "115°E to 135°E": the PAR is not one.)
+    const rectangle = /115\s?°/.test(a) && /135\s?°/.test(a);
+    if (!rectangle && saysIn !== saysOut && saysIn === v.inside && (asksWhy || a.length > 30)) return a;
     if (asksWhy && v.inside) {
         return fil
             ? 'Nasa loob: nasa pagitan ito ng 5°N at 25°N, nasa kanluran ng 135°E, at nasa silangan ng kanlurang gilid ng PAR.'
@@ -72,8 +78,8 @@ export function fixParAnswer(q: string, a: string, fil = false): string {
 /** The PAR is where PAGASA watches for storms, not Philippine territory. */
 export const parWords = (t: string) =>
     t
-        .replace(/\b(enter(?:s|ed|ing)?|inside|within|into) (?:our|the (?:country|nation)['’]s|the national|the Philippine|Philippine) (?:national )?(?:territory|monitoring (?:domain|zone|boundar(?:y|ies)))\b/gi, '$1 the PAR')
-        .replace(/\bour territory\b/gi, 'the PAR');
+        .replace(/\b(enter(?:s|ed|ing)?|reach(?:es|ed)?|cross(?:es|ed)?|leaves?|exit(?:s|ed)?|approach(?:es|ed)?|inside|within|into) (?:our|the (?:country|nation)['’]s|the national|the Philippine|Philippine) (?:national )?(?:territory|monitoring (?:domain|zone|boundar(?:y|ies)))\b/gi, '$1 the PAR')
+        .replace(/\b(PAR|Philippine Area of Responsibility(?: \(PAR\))?) domain\b/gi, '$1');
 
 /** "between 5°N and 25°N and 115°E and 135°E": not the PAR, whose western side is slanted. */
 const RECTANGLE = /(?:(?:bounded|enclosed) by |between )?(?:latitudes? )?5\s?°\s?N? ?(?:to|and|–|-) ?25\s?°\s?N,?(?: (?:latitude))?,? and (?:between |longitudes? )*115\s?°\s?E? ?(?:to|and|–|-) ?135\s?°\s?E(?: longitude)?/gi;
@@ -85,7 +91,7 @@ const SAID = new RegExp('(' + COORD.source + '\\)?[^.;?\\n]{0,34}?\\b)(?<!not )(
  * the answer after a question, the PAR as a rectangle, and the PAR as "our territory".
  */
 export function parText(t: string): string {
-    if (!aboutPar(t) && !/our territory/i.test(t)) return t;
+    if (!aboutPar(t) && !(/our territory/i.test(t) && /storm|cyclone|typhoon|bagyo/i.test(t))) return t;
     let x = parWords(t).replace(RECTANGLE, 'between 5°N and 25°N, west of 135°E, and east of the slanted western side of the PAR');
     if (!/inside|outside/i.test(x)) return x;
     x = x.replace(SAID, (all, before: string, a: string, ns: string, b: string, ew: string, said: string, tail: string, why: string | undefined, at: number, whole: string) => {
@@ -123,3 +129,6 @@ export function rightAnswer(q: string, a: string): string {
     }
     return !v.why || (w === 'inside') === v.inside ? a : v.verdict + ' the PAR. ' + v.why;
 }
+
+/** An answer about the PAR that does not name it ("it is between 5°N and 25°N and 115°E and 135°E"): its question does. */
+export const parReason = (q: string, a: string): string => (aboutPar(q) ? a.replace(RECTANGLE, 'between 5°N and 25°N, west of 135°E, and east of the slanted western side of the PAR') : a);

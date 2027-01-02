@@ -1643,7 +1643,7 @@ function clickDemo(slide: Slide, demo: Demo, f: number, at: (x: number, y: numbe
         border(demo.border);
         demo.points.forEach((p, i) => {
             dot(p, true, '1D2B2A', 0.18);
-            label(p, String(i + 1), true);
+            label(p, p.tag || String(i + 1), true);
         });
     } else if (demo.kind === 'mark') {
         if (demo.border) border(demo.border);
@@ -1743,7 +1743,7 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
                 const y = t2 + i * row;
                 const show = i < fno;
                 const c = p.inside ? INSIDE_COLOR : POINT_COLOR;
-                slide.addText(String(i + 1), { shape: 'roundRect', rectRadius: 0.06, x: x2, y: y + 0.02, w: 0.4, h: 0.38, fill: { color: '1D2B2A' }, line: { color: '1D2B2A', width: 0 }, fontFace: FONT, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 } as PptxGenJS.TextPropsOptions);
+                slide.addText(p.tag || String(i + 1), { shape: 'roundRect', rectRadius: 0.06, x: x2, y: y + 0.02, w: 0.4, h: 0.38, fill: { color: '1D2B2A' }, line: { color: '1D2B2A', width: 0 }, fontFace: FONT, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0 } as PptxGenJS.TextPropsOptions);
                 slide.addText(tint(p.label) as string, { x: x2 + 0.55, y, w: w2 - 0.55, h: 0.42, fontFace: FONT, fontSize: 24, color: SK.ink, valign: 'middle', margin: 0 });
                 slide.addText([{ text: p.verdict + (p.why ? '. ' : ''), options: { bold: true, color: c } }, ...(p.why ? [{ text: p.why, options: { fontSize: few ? 17 : 15, color: SK.ink } }] : [])], { x: x2 + 0.55, y: y + 0.42, w: w2 - 0.55, h: row - 0.46, fontFace: FONT, fontSize: 21, color: c, transparency: show ? 0 : 100, valign: 'top', margin: 0 });
             });
@@ -1883,11 +1883,11 @@ function lessonSlide(slide: Slide, theme: SlideTheme, s: ComposedSlide, footer: 
         const lw = textW - tw2 - 0.45;
         addList(slide, s.bullets, left, top, lw, bodyH, theme, true, 24);
         const rowH = Math.min(0.5, bodyH / (t.rows.length + 1));
-        const fsT = Math.max(12, Math.min(20, Math.floor(rowH * 72 * 0.52)));
+        const fsT = Math.max(12, Math.min(20, Math.floor(rowH * 72 * 0.58)));
         const head = t.headers.map((h, j) => ({ text: h, options: { bold: true, color: 'FFFFFF', fill: { color: j === 1 ? LAT_COLOR : j === 2 ? LON_COLOR : theme.accent }, fontSize: fsT - 1, align: (j ? 'center' : 'left') as PptxGenJS.HAlign } }));
         const body = t.rows.map((row, i) => row.map((c, j) => ({ text: c, options: { bold: j === 1 || j === 2, color: j === 1 ? LAT_COLOR : j === 2 ? LON_COLOR : INK, fill: { color: i % 2 ? LIGHT : 'FFFFFF' }, fontSize: fsT, align: (j ? 'center' : 'left') as PptxGenJS.HAlign } })));
         const widths = t.widths && t.widths.length === t.headers.length ? t.widths : t.headers.map(() => 1 / t.headers.length);
-        slide.addTable([head, ...body] as PptxGenJS.TableRow[], { x: right - tw2, y: top, w: tw2, colW: widths.map((x) => x * tw2), rowH, fontFace: FONT, border: { type: 'solid', pt: 1, color: LINE }, valign: 'middle', margin: 0.05, autoPage: false });
+        slide.addTable([head, ...body] as PptxGenJS.TableRow[], { x: right - tw2, y: top, w: tw2, colW: widths.map((x) => x * tw2), rowH, fontFace: FONT, border: { type: 'solid', pt: 1, color: LINE }, valign: 'middle', margin: 0.03, autoPage: false });
         return;
     }
     const numbered = layout === 'steps' || layout === 'example' || !!s.numbered;
@@ -2230,7 +2230,8 @@ function cellLines(text: string, widthIn: number, pt: number): number {
 function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: boolean, cardColor: string, slideNo: number): Slide {
     let n = 0;
     const k = cam.s * card.k;
-    const name = () => '!!c' + j + '-' + n++;
+    // (A line that grows from its side keeps that in its name until finishDeck has animated it.)
+    const name = (o?: Record<string, unknown>) => '!!c' + j + '-' + n++ + (o && /^wipe /.test(String(o.objectName || '')) ? '~' + String(o.objectName) : '');
     const place = (o: Record<string, unknown>) => {
         const x = typeof o.x === 'number' ? o.x : 0;
         const y = typeof o.y === 'number' ? o.y : 0;
@@ -2277,7 +2278,7 @@ function cardOnBoard(real: Slide, cam: Cam, card: Pose, j: number, primary: bool
             real.addText(String(slideNo), { ...(sc(o, true) as PptxGenJS.TextPropsOptions), margin: 0, objectName: name() });
         },
         addShape(shape: PptxGenJS.SHAPE_NAME, o: Record<string, unknown>) {
-            real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: name() });
+            real.addShape(shape, { ...(sc(o, true) as PptxGenJS.ShapeProps), objectName: name(o) });
             return target;
         },
         addText(t: unknown, o: Record<string, unknown>) {
@@ -2367,7 +2368,12 @@ function journeyDeck(
     photos: { ref: PictureRef; data: string }[] = [],
     scene = '',
 ) {
-    const stops = deckStops(slides);
+    // With clicks, every card is one slide (its steps are animations on it); pages to print stay outside the journey.
+    const pages = CLICKS ? slides.filter((s) => s.hidden) : [];
+    const stops = CLICKS ? slides.map((s, card) => ({ card, group: 0, frame: clicksOf(s) - 1 })).filter((st) => !slides[st.card].hidden) : deckStops(slides);
+    const aside = CLICKS ? new (pptx.constructor as new () => PptxGenJS)() : null;
+    if (aside) aside.layout = 'LAYOUT_WIDE';
+    const objectsOf = (s: Slide) => (s as unknown as SlideObjects)._slideObjects as { options?: Record<string, unknown> }[];
     const boardColor = mix(theme.soft, theme.accent, 0.14);
     const cardColor = (s: ComposedSlide) => (s.layout === 'divider' ? theme.soft : theme.bg);
     // The cards in order (each once), and where each one sits.
@@ -2434,9 +2440,28 @@ function journeyDeck(
             const last = [...stops.slice(0, i)].reverse().find((x) => x.card === prev);
             draw(cardOnBoard(slide, cam, { x: pPrev.x, y: pPrev.y, r: tilt(prev), k: AWAY }, prev, false, cardColor(slides[prev]), i + 1), slides[prev], last ? last.frame : 0);
         }
-        if (vNext) draw(cardOnBoard(slide, cam, { x: vNext.x, y: vNext.y, r: tilt(next), k: AWAY }, next, false, cardColor(slides[next]), i + 1), slides[next], 0);
+        if (vNext) {
+            const n0 = objectsOf(slide).length;
+            draw(cardOnBoard(slide, cam, { x: vNext.x, y: vNext.y, r: tilt(next), k: AWAY }, next, false, cardColor(slides[next]), i + 1), slides[next], 0);
+            // What comes by a click on the next card is not there yet: nothing for Morph to bring in early.
+            if (CLICKS) {
+                const list = objectsOf(slide);
+                for (let q = list.length - 1; q >= n0; q--) if (unseen(list[q])) list.splice(q, 1);
+            }
+        }
         // This slide's card, filling the screen.
+        const from = objectsOf(slide).length;
         draw(cardOnBoard(slide, cam, own, st.card, true, cardColor(slides[st.card]), i + 1), slides[st.card], st.frame);
+        if (aside && st.frame > 0) nameClicks(slide, from, (f) => {
+            const t = aside.addSlide();
+            draw(cardOnBoard(t, cam, own, st.card, true, cardColor(slides[st.card]), i + 1), slides[st.card], f);
+            return t;
+        }, st.frame + 1);
+    });
+    pages.forEach((s) => {
+        const slide = pptx.addSlide();
+        draw(slide, s, 0);
+        (slide as unknown as { hidden: boolean }).hidden = true;
     });
 }
 
@@ -2489,11 +2514,11 @@ function unseen(o: { options?: Record<string, unknown> }): boolean {
 }
 
 /**
- * Names what each click shows ("click 2 wipe left 14"): the slide is drawn whole, and once more for each earlier state;
+ * Names what each click shows ("!!c3-14 click 2 wipe left", the card's own name first, for Morph): the slide is drawn whole, and once more for each earlier state;
  * a thing that is not there yet in a state comes with a later click. finishDeck turns the names into animations.
  */
-function nameClicks(slide: Slide, drawState: (f: number) => Slide, n: number) {
-    const all = (slide as unknown as SlideObjects)._slideObjects as { _type?: string; options?: Record<string, unknown> }[];
+function nameClicks(slide: Slide, from: number, drawState: (f: number) => Slide, n: number) {
+    const all = (slide as unknown as SlideObjects)._slideObjects.slice(from) as { _type?: string; options?: Record<string, unknown> }[];
     const first = all.map(() => 0);
     for (let f = n - 2; f >= 0; f--) {
         const then = (drawState(f) as unknown as SlideObjects)._slideObjects as { options?: Record<string, unknown> }[];
@@ -2507,8 +2532,9 @@ function nameClicks(slide: Slide, drawState: (f: number) => Slide, n: number) {
         if (!c) return;
         const o = all[i];
         o.options = o.options || {};
-        const wipe = /^wipe (\w+)/.exec(String(o.options.objectName || ''));
-        o.options.objectName = 'click ' + c + (wipe ? ' wipe ' + wipe[1] : '') + ' - ' + (i + 1);
+        const was = String(o.options.objectName || '');
+        const wipe = /wipe (\w+)/.exec(was);
+        o.options.objectName = was.split('~')[0] + ' click ' + c + (wipe ? ' wipe ' + wipe[1] : '');
     });
 }
 
@@ -2534,8 +2560,9 @@ export function deckFromSlides(
     const lessonPhotos = [slides[0] && slides[0].picture, ...boardPics].filter((p): p is PictureRef => !!p && !!pics[p.id] && isPhoto(p));
     const extraOf = new Map<ComposedSlide, PictureRef>();
     let bold = 0;
+    // (With clicks the cover photo stays on the cover: the same photo again and again says nothing.)
     slides.forEach((x) => {
-        if (x.layout === 'statement' && lessonPhotos.length) extraOf.set(x, lessonPhotos[bold++ % lessonPhotos.length]);
+        if (!CLICKS && x.layout === 'statement' && lessonPhotos.length) extraOf.set(x, lessonPhotos[bold++ % lessonPhotos.length]);
     });
     const draw = (target: Slide, s: ComposedSlide, frame = 0) => {
         const slide = flatSlide(target, !!s.demo || (CLICKS && clicksOf(s) > 1));
@@ -2557,28 +2584,11 @@ export function deckFromSlides(
         slide.__flush();
     };
     // A slide with a simulation is shown once per frame (one click each); Morph animates the changes.
-    if (CLICKS) {
-        // A presentation nobody sees: the earlier states of a slide are drawn in it, to learn what each click adds.
-        const aside = new (pptx.constructor as new () => PptxGenJS)();
-        aside.layout = 'LAYOUT_WIDE';
-        slides.forEach((s) => {
-            const n = clicksOf(s);
-            const slide = pptx.addSlide();
-            draw(slide, s, n - 1);
-            if (s.hidden) (slide as unknown as { hidden: boolean }).hidden = true;
-            if (n > 1) nameClicks(slide, (f) => {
-                const t = aside.addSlide();
-                draw(t, s, f);
-                return t;
-            }, n);
-        });
-        CLICKS = false;
-        return;
-    }
     if (style === 'classic') slides.forEach((s) => {
         for (let f = 0; f < framesOf(s); f++) draw(pptx.addSlide(), s, f);
     });
     else journeyDeck(pptx, slides, theme, draw, lang, tween, boardPics.map((p) => ({ ref: p, data: pics[p.id] })).filter((p) => !!p.data), lesson.wide || '');
+    CLICKS = false;
 }
 
 export function deckFileName(d: PlanData, k: number): string {
@@ -2689,11 +2699,11 @@ export function animateSlideXml(xml: string, morphMs = 1000): string {
     return xml.replace('</p:sld>', add + '</p:sld>');
 }
 
-/** Style 'clicks': a soft fade between slides, and each click of the slide as PowerPoint animations (from the names). */
+/** Style 'clicks': Morph flies from card to card, as in the journey, and each click of the slide as PowerPoint animations (from the names). */
 export function clickSlideXml(xml: string): string {
     if (xml.indexOf('<p:timing') >= 0) return xml;
     const clicks = new Map<number, { spid: string; wipe: string; sp: boolean }[]>();
-    const shape = /<p:(sp|pic|cxnSp)>(?:(?!<\/p:\1>)[\s\S])*?<p:cNvPr id="(\d+)" name="click (\d+)(?: wipe (\w+))? - /g;
+    const shape = /<p:(sp|pic|cxnSp)>(?:(?!<\/p:\1>)[\s\S])*?<p:cNvPr id="(\d+)" name="!!c[\d-]+ click (\d+)(?: wipe (\w+))?"/g;
     let m: RegExpExecArray | null;
     while ((m = shape.exec(xml))) {
         const list = clicks.get(Number(m[3])) || [];
@@ -2733,7 +2743,11 @@ export function clickSlideXml(xml: string): string {
             '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>' +
             (builds ? '<p:bldLst>' + builds + '</p:bldLst>' : '') + '</p:timing>';
     }
-    const add = '<p:transition spd="med"><p:fade/></p:transition>' + timing;
+    // The cards' own names again, the same on every slide, so Morph knows them.
+    xml = xml.replace(/name="(!!c\d+-\d+)[ ~][^"]*"/g, 'name="$1"');
+    // The slide number's own id can be the id of another shape on a full slide.
+    xml = xml.replace(/(<p:cNvPr id=")\d+(" name="Slide Number)/g, (_m, x: string, y: string) => x + '9025' + y);
+    const add = morph(900) + timing;
     const at = xml.indexOf('</p:clrMapOvr>');
     return at >= 0 ? xml.slice(0, at + 14) + add + xml.slice(at + 14) : xml.replace('</p:sld>', add + '</p:sld>');
 }

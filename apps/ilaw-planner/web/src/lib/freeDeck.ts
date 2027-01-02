@@ -114,7 +114,7 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
             out.push({ ...base, kind: 'lesson', layout: 'steps', numbered: true, title, bullets: items.map((x) => x.q), question: '', picture: null, notes: [base.notes, ...items.slice(1).map((x) => x.slide.notes)].filter(Boolean).join('\n') });
         } else items.forEach((x) => out.push(x.slide));
         const pairs = items.map((x) => ({ q: x.q, a: x.a }));
-        packItems(pairs, (x) => (x.q.length + x.a.length > 320 ? 1 : x.q.length + x.a.length > 170 ? 0.5 : 1 / 3)).forEach((g, i) =>
+        packItems(pairs, (x) => Math.min(1, Math.max(0.25, (x.q.length + x.a.length + 30) / 720))).forEach((g, i) =>
             out.push({ ...base, minutes: undefined, kind: 'answer', layout: 'answer', title: (fil ? 'Mga Sagot' : 'Answers') + (i ? (fil ? ' (karugtong)' : ' (continued)') : ''), bullets: [], question: '', notes: i ? '' : fil ? 'Ipakita lamang ito pagkatapos makolekta ang mga papel. Isang click bawat sagot.' : 'Show this only after the papers are collected. One click for each answer.', pairs: g }),
         );
     };
@@ -156,7 +156,8 @@ export function composeFree(fd: FreeDeck, photos: { title: PictureRef | null; by
         const ask = x.layout === 'question' || x.layout === 'truefalse';
         const stepByStep = x.layout === 'steps' && TEACHER_LED.test(tag) && x.bullets.length >= 2 && x.bullets.length <= 6;
         // "Fact or misconception?" is a question of its own kind, not "TRUE or FALSE?".
-        const layout = x.layout === 'truefalse' && /^\W*(?:fact or|myth or|agree or|fact o|sang-?ayon)/i.test(inQ.question) ? 'question' : x.layout;
+        // A "big idea" made only of a list is a list: with its title, in large text.
+        const layout = x.layout === 'statement' && !inQ.question && x.bullets.length >= 2 ? 'bullets' : x.layout === 'truefalse' && /^\W*(?:fact or|myth or|agree or|fact o|sang-?ayon)/i.test(inQ.question) ? 'question' : x.layout;
         const slide: ComposedSlide = { ...base, kind: 'lesson', layout, title: x.title, bullets: x.bullets, question: ask ? choiceLines(inQ.question) : x.layout === 'statement' ? inQ.question : x.question, picture, numbered: x.layout === 'steps', demo: stepByStep ? { kind: 'list' } : undefined };
         if (written) {
             if (!waiting) waiting = { base: { phase: base.phase, tag, notes: base.notes, minutes: base.minutes }, title: x.title.replace(/\s*[-–—:]?\s*\(?(?:item|question|number|no\.?|bilang|tanong|aytem)?\s*#?\d+\)?\s*$/i, '').trim() || x.title, items: [] };

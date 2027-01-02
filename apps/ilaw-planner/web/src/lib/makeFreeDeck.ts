@@ -69,7 +69,7 @@ export async function makeFreeDeck(a: DeckAsk): Promise<DeckEntry> {
     const needs: PictureNeed[] = [];
     if (fd.titlePictureSearch) needs.push({ id: 'title', subject: fd.titlePictureSearch + ' (title slide photo for "' + fd.title + '"; no text)', search: fd.titlePictureSearch, context: 'title slide' });
     fd.boardPictureSearches.forEach((q, b) => needs.push({ id: 'board' + b, subject: q + ' (one wide landscape photo shown behind all the slides of "' + fd.title + '"; no text, diagram or chart)', search: q, context: 'slide background', big: true }));
-    const searches = plots ? [] : Array.from(new Set(fd.slides.filter((x) => pictureFits(x) && !((x.layout === 'question' || x.layout === 'truefalse') && x.answer)).map((x) => x.pictureSearch))).slice(0, 12);
+    const searches = Array.from(new Set(fd.slides.filter((x) => pictureFits(x) && !((x.layout === 'question' || x.layout === 'truefalse') && x.answer)).map((x) => x.pictureSearch))).slice(0, plots ? 3 : 12);
     searches.forEach((q, i) => needs.push({ id: 's' + i, subject: q, search: q, context: 'slide photo' }));
     const chosen: Record<string, FoundPicture> = {};
     await Promise.race([choosePictures(needs, { gradeLevel: fd.gradeLevel, learningArea: fd.subject, topic: fd.title }, new Set(), chosen), new Promise<void>((res) => window.setTimeout(res, 90000))]);

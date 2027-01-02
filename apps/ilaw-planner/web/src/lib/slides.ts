@@ -533,7 +533,7 @@ export type Demo =
     /** A boundary drawn corner by corner. */
     | { kind: 'border'; spec: DiagramSpec; points: DemoPoint[] }
     /** Points judged against a boundary: inside or outside, one answer per click (worked out by the app). */
-    | { kind: 'check'; spec: DiagramSpec; border: DemoPoint[]; points: (DemoPoint & { verdict: string; why: string; inside: boolean })[] }
+    | { kind: 'check'; spec: DiagramSpec; border: DemoPoint[]; points: (DemoPoint & { verdict: string; why: string; inside: boolean; tag?: string })[] }
     /** Points simply shown on the map (and a boundary, when there is one). */
     | { kind: 'mark'; spec: DiagramSpec; border?: DemoPoint[]; points: DemoPoint[] };
 
